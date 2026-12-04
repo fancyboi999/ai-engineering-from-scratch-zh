@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node site/build.js",
+  "buildCommand": "node site/deepen-history.js && node site/build.js",
   "outputDirectory": "site",
   "framework": null,
   "installCommand": "npm ci --no-audit --no-fund",

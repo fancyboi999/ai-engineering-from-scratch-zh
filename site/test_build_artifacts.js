@@ -8,6 +8,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 const { HEADER_ASSET_VERSION } = require('../lib/site-navigation');
+const { lessonFacts } = require('../lib/lesson-document');
 
 const {
   FIGURE_PROVIDER_ORDER,
@@ -684,11 +685,22 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
 
   for (const [lessonPath, entry] of Object.entries(lessonManifest.lessons)) {
     assert.equal(entry.path, lessonPath);
-    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt', 'context', 'previous', 'next'];
+    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt'];
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) if (optional in entry) expectedKeys.push(optional);
+    if ('timeRequired' in entry) assert.match(entry.timeRequired, /^PT(?=\d)(?:\d{1,3}H)?(?:\d{1,4}M)?$/);
+    if ('teaches' in entry) assert.ok(entry.teaches.length >= 1 && entry.teaches.length <= 8 && entry.teaches.every(item => item && item.length <= 200));
+    expectedKeys.push('context', 'previous', 'next');
+    // 清单里的课程事实必须与课程文件逐项一致（含「不该有」的情形）。
+    const facts = lessonFacts(fs.readFileSync(path.join(__dirname, '..', lessonPath, 'docs', 'zh.md'), 'utf8'));
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) assert.deepEqual(entry[optional], facts[optional], `${lessonPath} ${optional}`);
     if (entry.context.kind === 'certification') expectedKeys.push('navigationByTrack');
     expectedKeys.push('learningPathIds');
     expectedKeys.push('fromTrackIds');
     expectedKeys.push('sourceUrl', 'canonicalUrl');
+    if ('dateModified' in entry) {
+      assert.match(entry.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+      expectedKeys.push('dateModified');
+    }
     assert.deepEqual(
       Object.keys(entry),
       expectedKeys
@@ -1570,7 +1582,7 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   assert.doesNotMatch(mastheadCta[0], /Start (?:MCP Engineering|Agent Skills)/i);
   assert.match(
     mastheadCta[0],
-    /<a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="lesson\.html\?path=phases\/00-setup-and-tooling\/01-dev-environment">[\s\S]*?<span id="mastheadStartLabel">开始学习第一课<\/span>/
+    /<a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="\/lessons\/00-setup-and-tooling\/01-dev-environment\/">[\s\S]*?<span id="mastheadStartLabel">开始学习第一课<\/span>/
   );
   assert.match(mastheadCta[0], /<a class="masthead-btn" href="learning-paths\.html">[\s\S]*?<span>探索学习路径<\/span>/);
   assert.match(
