@@ -2113,11 +2113,14 @@ function sharedScriptVersion(name, siteDir = __dirname) {
 
 // src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
 function versionSharedAssets(html, siteDir = __dirname) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape)\.js))(?:\?[^"']*)?(["'])/g,
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
     (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
-    .replace(/((?<![\w-])href=["']\/?(?:learning-paths|roadmap|intelligence-check|certifications|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
+    // 起步路径的三张样式表按内容取缓存键，改动后无需手工升级 SHARED_STYLE_VERSION。
+    .replace(/((?<![\w-])href=["']\/?((?:learning-paths|next-step|placement)\.css))(?:\?[^"']*)?(["'])/g,
+      (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
+    .replace(/((?<![\w-])href=["']\/?(?:roadmap|intelligence-check|certifications|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
     .replace(/(\bsrc=["']\/?roadmap\.js)(?:\?[^"']*)?(["'])/g, '$1?v=20261026a$2');
 }
 

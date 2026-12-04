@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="highlights.css?v=20261026a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261026a">
   <link rel="stylesheet" href="code.css?v=20261106a">
+  <link rel="stylesheet" href="next-step.css?v=a7a40c433bd4">
   <style>
     .scroll-progress {
       position: fixed;
@@ -1770,6 +1771,18 @@
       margin: 0 0 14px;
     }
 
+    .lesson-setup-note {
+      margin: -4px 0 16px;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .lesson-setup-note a { color: var(--blueprint); }
+
+    .lesson-next-step { margin: 32px 0 0; }
+
     .ai-panel--complete {
       padding: 20px;
     }
@@ -3131,7 +3144,9 @@
   </script>
   <script src="content-source.js?v=20261012a"></script>
   <script src="playground-loader.js?v=4c51400329e1"></script>
-  <script src="progress.js?v=c7ead5b7897e"></script>
+  <script src="progress.js?v=faa15b0852d1"></script>
+  <script src="start-guide.js?v=0a673c0ccb81"></script>
+  <script src="next-step.js?v=1e0f23d50e19"></script>
   <script src="highlights-anchor.js?v=33623843003c"></script>
   <script src="highlights-store.js?v=f2c6a9e80796"></script>
   <script src="highlights.js?v=196673df0857"></script>
@@ -4420,6 +4435,39 @@
         });
       }
 
+      // 预渲染与运行时课程都经过 enhanceLesson，下一步卡片只挂一次。
+      function renderLessonNextStep(article) {
+        if (!article || certificationMode || learningPathMode || !window.AIFSNextStep) return;
+        if (article.querySelector('.lesson-next-step')) return;
+        var mount = document.createElement('div');
+        mount.className = 'next-step next-step--compact lesson-next-step';
+        mount.hidden = true;
+        var nav = article.querySelector('.lesson-nav-bottom');
+        if (nav) article.insertBefore(mount, nav);
+        else article.appendChild(mount);
+        window.AIFSNextStep.render(mount, { current: lessonPath });
+      }
+
+      // 中文站暂无浏览器内运行时：有代码文件的课都需要本地电脑。
+      // 接入 Playground 后由调用方传入课程的运行信息，能在浏览器里跑的课不再提示。
+      function renderSetupNote(panel, item) {
+        var start = window.AIFSStart;
+        if (!start || !item || item.run === 'browser' || certificationLesson) return;
+        if (start.getLevel() && start.getLevel() !== 'new') return;
+        if (!start.SETUP || lessonPath === start.SETUP.path) return;
+        var subtitle = panel.querySelector('.ai-panel-subtitle');
+        if (!subtitle || panel.querySelector('.lesson-setup-note')) return;
+        var note = document.createElement('p');
+        note.className = 'lesson-setup-note';
+        note.appendChild(document.createTextNode('本课需要在你自己的电脑上运行。第一次？先按'));
+        var setupLink = document.createElement('a');
+        setupLink.href = start.lessonUrl(start.SETUP.path);
+        setupLink.textContent = start.SETUP.title + '（' + start.SETUP.minutes + ' 分钟）';
+        note.appendChild(setupLink);
+        note.appendChild(document.createTextNode('配置好环境。'));
+        subtitle.parentNode.insertBefore(note, subtitle.nextSibling);
+      }
+
       function renderLessonActionPanel(article) {
         if (!article || !window.AIFSProgress) return;
         var entry = currentFocusedPathEntry();
@@ -4599,6 +4647,7 @@
         var article = el && el.querySelector('.lesson-article');
         if (article && !article.querySelector('#lessonActionPanel')) renderLessonActionPanel(article);
         addPlaygroundRunButtons(article);
+        renderLessonNextStep(article);
 
         renderSectionGuides(article);
         renderMermaidBlocks();
@@ -5921,6 +5970,7 @@
           if (!codeEl.isConnected) return;
           restorePlayground(found[1]);
           if (found[1]) renderPlaygroundAction(panel, item);
+          renderSetupNote(panel, item);
           repositoryDirectoryFetch(lessonPath + '/code', function (err, data) {
             if (!codeEl || !codeEl.parentNode) return;
             if (Array.isArray(data)) data = data.filter(function (file) { return !file.type || file.type === 'file'; });
