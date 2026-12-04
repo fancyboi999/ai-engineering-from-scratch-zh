@@ -163,13 +163,44 @@ jobs:
           去偏锚点回归 :: python3 scripts/test_debias_quizzes.py
           交互图表按需加载 :: node scripts/check_figure_loader.js && node scripts/check_figure_locales.js && node scripts/test_figures_i18n_zh.js
           浏览器朗读 :: node scripts/test_tts.js
-          项目、图表、Hub、手册与课程读取集成 :: node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
           演练场界面与运行时客户端 :: node --test site/test_playground_ui.mjs site/test_playground_runtime_client.mjs
           Hub 与手册审计 :: node scripts/check_hubs.js && node scripts/audit_manuals.js --skip-capture && node scripts/check_manual_outputs.js
           手册图表 :: for manual in a2a-101 docker-sandboxes-101 agent-substrate-101 langchain-101; do node manuals/_shared/figkit.js check "manuals/$manual"; done
           手册运行记录 :: (cd manuals/agent-substrate-101 && python3 capture/run.py --check) && (cd manuals/langchain-101 && python3 capture/run.py --check) && python3 manuals/a2a-101/tests/test_static_contract.py
           OG 卡片 :: node scripts/test_og.js && node scripts/check_og_cards.js --require-manifests
           TASKS
+
+  integration:
+    name: site integration suite
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+          cache: false
+      - name: Rust 核心运行器
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: 构建站点，同时取得冻结证据来源
+        run: |
+          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
+          fetch=$!
+          node site/build.js
+          wait "$fetch"
+      # 这组测试会真实编译并运行 Rust/Go/TypeScript 学习者代码（单个用例有 30s 上限），
+      # 单独占一台 runner，不与 site job 的其他检查抢 CPU；node --test 自身仍按文件并行。
+      - name: 项目、图表、Hub、手册与课程读取集成回归
+        run: node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
 
   interviews:
     name: interview bank and scenario evidence

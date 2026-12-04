@@ -58,7 +58,8 @@ async function main() {
     browser = spawn(chromePath, ['--headless=new', '--disable-gpu', '--disable-extensions', '--disable-background-networking', '--no-first-run', '--no-default-browser-check', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
     browser.on('error', error => { browserError = error; });
     const active = path.join(profile, 'DevToolsActivePort');
-    for (let i = 0; i < 200 && !browserError && !fs.existsSync(active); i++) await delay(50);
+    // 轮询到 DevToolsActivePort 出现即继续；30s 上限只决定真正启动失败时多久报错（CI 上多个浏览器检查同时启动）。
+    for (let i = 0; i < 600 && !browserError && !fs.existsSync(active); i++) await delay(50);
     if (browserError) throw browserError;
     if (!fs.existsSync(active)) throw Error('Chrome startup failed; not a passing UI gate');
     port = fs.readFileSync(active, 'utf8').split('\n')[0];
