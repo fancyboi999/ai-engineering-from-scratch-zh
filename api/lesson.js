@@ -11,7 +11,7 @@ const FALLBACK_START = '<!-- AIFS:LESSON-FALLBACK:START -->';
 const FALLBACK_END = '<!-- AIFS:LESSON-FALLBACK:END -->';
 const HUBS_START = '<!-- AIFS:LESSON-HUBS:START -->';
 const HUBS_END = '<!-- AIFS:LESSON-HUBS:END -->';
-const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'ttsTest', 'legacy']);
+const LESSON_QUERY_NAMES = new Set(['path', 'track', 'fromTrack', 'learningPath', 'lang', 'playground', 'ttsTest', 'legacy']);
 const CLEAN_SEGMENT = /^[a-z0-9][a-z0-9-]*$/;
 const learnLessonIndexes = new WeakMap();
 const LEARNING_PATH_ALIASES = Object.freeze(Object.assign(Object.create(null), {
@@ -479,6 +479,11 @@ function normalizedLessonLocation(req, lessonPath, entry, assets) {
     }
   }
 
+  if (hasQuery(req, 'playground')) {
+    if (queryValue(req, 'playground') === '1') params.set('playground', '1');
+    else needsRedirect = true;
+  }
+
   if (hasQuery(req, 'ttsTest')) {
     if (isLocalRequest(req) && queryValue(req, 'ttsTest') === 'silent') {
       params.set('ttsTest', 'silent');
@@ -523,6 +528,10 @@ function learnRedirectLocation(req, lessonPath, entry) {
     if (validTrackId(fromTrack) && listedValue(entry.fromTrackIds, fromTrack)) {
       params.set('fromTrack', fromTrack);
     }
+  }
+
+  if (hasQuery(req, 'playground') && queryValue(req, 'playground') === '1') {
+    params.set('playground', '1');
   }
 
   if (hasQuery(req, 'ttsTest') && isLocalRequest(req) && queryValue(req, 'ttsTest') === 'silent') {

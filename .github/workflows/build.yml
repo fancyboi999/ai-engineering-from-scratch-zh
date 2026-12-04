@@ -7,6 +7,7 @@ name: build
 #   3. 测验答案位置去偏校验，避免新题重新集中到某一个选项槽位。
 #   4. Claude 认证课程、评估、实验和答案位置合约。
 #   5. 交互图表按需加载清单与浏览器朗读状态机回归。
+#   6. 代码演练场（Playground）：打包体积预算、Pyodide 运行时与课程兼容性清单（playground job）。
 # audit_lessons.py 读取 docs/zh.md，校验课程结构、测验与相对链接。
 # build.js --check 负责 README/ROADMAP 的课数契约。
 
@@ -70,6 +71,7 @@ on:
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
+      - "scripts/playground/**"
   pull_request:
 
 jobs:
@@ -239,6 +241,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
           node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
+          node --test site/test_playground_ui.mjs site/test_playground_runtime_client.mjs
           node scripts/check_hubs.js
           node scripts/audit_manuals.js --skip-capture
           node scripts/check_manual_outputs.js
@@ -286,6 +289,42 @@ jobs:
           path: ${{ runner.temp }}/figure-shots
           if-no-files-found: ignore
           retention-days: 7
+
+  playground:
+    name: playground bundle and Pyodide runtime
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: 安装锁定版本的 esbuild、CodeMirror 与 Pyodide
+        run: npm ci --no-audit --no-fund
+      - name: 打包两次字节一致，主 chunk 不超过 gzip 预算
+        run: node --test site/test_playground_build.js && node site/build-playground.js
+      - name: 缓存 Pyodide 依赖包
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pyodide-packages
+          key: pyodide-packages-${{ hashFiles('package.json', 'scripts/playground/compat.json') }}
+          restore-keys: pyodide-packages-
+      - name: Python runner 与校验器回归
+        run: node --test site/test_playground_runtime.mjs scripts/playground/test_verify.mjs
+      # 全量校验在 Node.js 里逐课跑一遍 Pyodide（本机 8 并发约数分钟），只在课程代码、产物或演练场运行时变化时执行。
+      - name: 每节课的浏览器运行结果与 compat.json 一致
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null \
+            && git diff --quiet "$BASE_SHA" HEAD -- 'phases/*/code/**' 'phases/*/outputs/**' site/playground site/build-playground.js site/build-practice.js scripts/playground package.json package-lock.json; then
+            echo "课程代码与演练场运行时未变化，跳过全量兼容性校验"
+            exit 0
+          fi
+          node scripts/playground/verify.mjs --check
 
   lesson-ports:
     name: lesson ports compile and run

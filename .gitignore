@@ -155,3 +155,8 @@ site/interviews.json
 site/sitemap-interviews.xml
 site/landscape-data.js
 site/landscape-logos-*.bin
+
+# 代码演练场（Playground）的打包产物与清单由 site/build.js 在部署时生成。
+site/playground/dist/
+site/playground-map.json
+site/playground-licenses.txt
