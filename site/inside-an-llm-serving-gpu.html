@@ -767,7 +767,7 @@
       <div class="gm-cta">
         <p>在你自己的 GPU 上测量。</p>
         <a class="gm-btn gm-btn--primary" href="manual-sglang-101.html">阅读 SGLang 101 手册</a>
-        <a class="gm-btn" href="/lesson?path=phases%2F17-infrastructure-and-production%2F09-production-quantization">生产环境中的量化</a>
+        <a class="gm-btn" href="/lessons/17-infrastructure-and-production/09-production-quantization/">生产环境中的量化</a>
       </div>
     </section>
   </main>
@@ -1596,7 +1596,7 @@ const INK_CSS = `
 return { PALETTES, LIGHT, inkSolid, hull, silhouetteSvg, castShadowSvg, glassSvg, pillSvg, wobbleFilter, blend, INK_CSS };
 })();
 const C = (() => {
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: `/lessons/${path.replace(/^phases\//, "")}/`, title });
 const manual = (anchor, title) => ({ href: `/manual-sglang-101/${anchor.replace(/^s-/, "")}`, title });
 const P17 = "phases/17-infrastructure-and-production/";
 

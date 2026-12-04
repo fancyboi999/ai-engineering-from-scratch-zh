@@ -45,7 +45,7 @@ test('problem pages use Chinese metadata, the statement and the starter', () => 
     assert.match(html, new RegExp(`<link rel="canonical" href="https://aieng-zh.cn/practice/${problem.id}">`));
     assert.match(html, /<h2 id="task"/);
     assert.match(html, /data-editor-input/);
-    assert.ok(html.includes(`/lesson?path=${encodeURIComponent(problem.meta.lesson)}`), `${problem.id} does not link its lesson`);
+    assert.ok(html.includes(`href="/lessons/${problem.meta.lesson.replace(/^phases\//, '')}/"`), `${problem.id} does not link its lesson`);
     if (problem.meta.cheatsheet) assert.ok(html.includes(`/cheatsheets/${problem.meta.cheatsheet}`));
     assert.match(html, /"@type":"LearningResource"/);
     assert.match(html, /data-pyodide="https:\/\/cdn\.jsdelivr\.net\/pyodide\/v314\.0\.7\/full\/"/);

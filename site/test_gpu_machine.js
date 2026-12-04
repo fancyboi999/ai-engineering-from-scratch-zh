@@ -200,7 +200,7 @@ test('every lesson and manual section the inspector links to exists', async () =
     if (href.startsWith('/manual-sglang-101/')) {
       const slug = href.split('/').pop();
       assert.ok(docs.some((doc) => doc.file.replace(/^.*\//, '').replace(/\.md$/, '').replace(/^\d+-\d+-/, '').replace(/^r-\d+-/, 'ref-') === slug), `${part}: ${href}`);
-    } else assert.ok(fs.existsSync(path.join(root, decodeURIComponent(href.split('path=')[1]), 'docs', 'zh.md')), `${part}: ${href}`);
+    } else assert.ok(fs.existsSync(path.join(root, 'phases', /^\/lessons\/([^/]+\/[^/]+)\/$/.exec(href)[1], 'docs', 'zh.md')), `${part}: ${href}`);
   }
 });
 

@@ -11,7 +11,7 @@ export const CONCEPT = {
   controller: "运行时 · 循环",
 };
 
-const lesson = (path, title) => ({ href: `/lesson.html?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: `/lessons/${path.replace(/^phases\//, "")}/`, title });
 
 export const INFO = {
   carriage: {

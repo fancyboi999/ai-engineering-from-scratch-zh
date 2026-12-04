@@ -1,4 +1,4 @@
-const lesson = (path, title) => ({ href: `/lesson?path=${encodeURIComponent(path)}`, title });
+const lesson = (path, title) => ({ href: `/lessons/${path.replace(/^phases\//, "")}/`, title });
 const manual = (anchor, title) => ({ href: `/manual-sglang-101/${anchor.replace(/^s-/, "")}`, title });
 const P17 = "phases/17-infrastructure-and-production/";
 
