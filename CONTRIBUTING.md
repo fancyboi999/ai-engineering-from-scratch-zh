@@ -53,6 +53,25 @@ Claude 认证课使用独立的目录、测验和实验契约，见 [AGENTS.md](
 构建产物的改动应与源文件相符。课程、时长、术语或路径更新都可能改变站点数据。
 `site/lessons/`、`site/sitemap.xml`、`site/llms.txt` 等忽略文件由部署构建生成。
 
+## 代码演练场
+
+`site/build.js` 还会用 esbuild 打包代码演练场（Playground）：`site/playground/` 的源码打包到
+`site/playground/dist/`，文件名带内容 hash；`site/playground-map.json` 列出每节课的代码文件、能否在浏览器中运行
+（来自 `scripts/playground/compat.json`）以及打包文件名。课程页只在读者点击「在浏览器中运行」或「演练场」时才读取清单并加载打包文件，
+Pyodide 从 cdn.jsdelivr.net 加载。这三类产物都由部署构建生成，不提交。没有安装 esbuild 时构建会跳过打包和清单，
+课程页只显示本地运行命令。`node site/build-playground.js --budget-kb=250` 单独打包，主 chunk 超过 gzip 预算时失败。
+
+修改课程 `code/`、`outputs/` 或演练场运行时后，CI 的 playground job 会在 Node.js 中用 Pyodide 逐课运行，
+并与 `compat.json` 比对。提示文件过期时，在 Node.js 24 或更高版本上重跑改动的课程，写回结果并提交 `compat.json`：
+
+```bash
+npm ci --no-audit --no-fund
+node scripts/playground/verify.mjs --check --only 'phases/03-deep-learning-core/06-optimizers'
+node scripts/playground/verify.mjs --write --only 'phases/03-deep-learning-core/06-optimizers'
+```
+
+校验器会从 cdn.jsdelivr.net 下载课程导入的 Python 包，缓存在 `~/.cache/pyodide-packages`。
+
 ## 可复用产物
 
 将产物放在对应课程的 `outputs/` 中：

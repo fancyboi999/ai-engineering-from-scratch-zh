@@ -513,6 +513,10 @@
       "destination": "/highlights.html"
     },
     {
+      "source": "/playground",
+      "destination": "/playground.html"
+    },
+    {
       "source": "/landscape",
       "destination": "/landscape.html"
     }
@@ -537,6 +541,24 @@
       ]
     },
     {
+      "source": "/playground",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/playground.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/logos/landscape/(.*)\\.svg",
       "headers": [
         {
@@ -551,6 +573,28 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/playground/dist/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/playground-(map\\.json|licenses\\.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },
@@ -848,6 +892,11 @@
     {
       "source": "/highlights.html",
       "destination": "/highlights",
+      "permanent": true
+    },
+    {
+      "source": "/playground.html",
+      "destination": "/playground",
       "permanent": true
     },
     {

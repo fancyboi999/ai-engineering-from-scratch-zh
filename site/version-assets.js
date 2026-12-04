@@ -14,6 +14,9 @@ function versionHtml(html, siteRoot = __dirname, versions = new Map()) {
       const [location, fragment = ''] = url.split('#', 2);
       const [pathname, query = ''] = location.split('?', 2);
       if (!/\.(?:js|css)$/i.test(pathname)) return match;
+      if (/^(?:\.?\/)?playground\/dist\//.test(pathname)) {
+        throw new Error(`${pathname} gets a new name on every build. Load it through playground-loader.js, which reads the name from playground-map.json.`);
+      }
       const filename = path.resolve(siteRoot, decodeURIComponent(pathname).replace(/^\//, ''));
       if (!filename.startsWith(path.resolve(siteRoot) + path.sep)) {
         return match;

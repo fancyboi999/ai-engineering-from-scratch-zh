@@ -2113,7 +2113,7 @@ function sharedScriptVersion(name, siteDir = __dirname) {
 
 // src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
 function versionSharedAssets(html, siteDir = __dirname) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape)\.js))(?:\?[^"']*)?(["'])/g,
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape)\.js))(?:\?[^"']*)?(["'])/g,
     (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
@@ -2228,6 +2228,8 @@ function build() {
   hubs.practicePages = practice.pages;
   hubs.practice = practice;
   console.log(`   wrote ${practice.problems.length} practice problems in ${practice.tracks.length} tracks`);
+  console.log('Writing the playground map and bundle...');
+  hubs.playground = require('./build-playground').writePlayground({ siteDir: __dirname, practice: practice.map.lessons, optional: true, log: line => console.log(`   ${line}`) });
   console.log('Writing pre-rendered lesson code...');
   const lessonCode = require('./build-lessons').writeLessonCode({ siteDir: __dirname });
   console.log(lessonCode.skipped ? '   skipped: Shiki is not installed' : `   wrote ${lessonCode.blocks} code blocks for ${lessonCode.files.size} lessons`);
@@ -2504,6 +2506,10 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
       out += '\n## 编程练习\n';
       out += `- [编程练习](${SITE_ORIGIN}/practice) — ${additions.hubs.practice.problems.length} 道题，在浏览器中实现算法、复现论文方法、训练小模型或运行实验。Python 与 NumPy 在 Web Worker 中运行；也可用 \`python3 scripts/practice/run.py <id> <file>\` 在本机检查。\n`;
       for (const problem of additions.hubs.practice.problems) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) — ${problem.meta.summary}\n`;
+    }
+    if (additions.hubs.playground && !additions.hubs.playground.skipped) {
+      out += '\n## 浏览器内运行课程代码\n';
+      out += `- 在 ${additions.hubs.playground.lessons} 节带代码的课程中，有 ${additions.hubs.playground.browser} 节可以用 Pyodide 直接在浏览器里运行 Python：课程页的「在浏览器中运行」按钮会打开编辑器并运行课程代码。[可运行课程清单](${SITE_ORIGIN}/playground-map.json) 列出每节课的代码文件，以及它能否在浏览器中运行。\n`;
     }
     out += `- [反编译器内部机制](${SITE_ORIGIN}/inside-a-decompiler.html)\n- [LLM 推理 GPU 内部机制](${SITE_ORIGIN}/inside-an-llm-serving-gpu.html)\n`;
     out += '\n## 阶段与术语发现\n';
