@@ -26,6 +26,8 @@ fetch() {
   local sha dir paths repo
   read -r sha dir paths <<<"$(spec "$1")"
   repo="$ROOT/$dir.git"
+  # 缓存恢复出的同一提交直接复用；版本标记缺失或不符时重新取。
+  if [ "$(cat "$ROOT/$dir/.aifs-upstream-revision" 2>/dev/null)" = "$sha" ]; then return 0; fi
   rm -rf "$repo" "$ROOT/$dir"
   git init --quiet --bare "$repo"
   git --git-dir="$repo" fetch --quiet --no-tags --depth=1 "$UPSTREAM" "$sha"

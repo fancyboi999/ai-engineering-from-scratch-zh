@@ -110,6 +110,11 @@ jobs:
         with:
           go-version: "1.25.x"
           cache: false
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
       - name: 构建站点，同时取得冻结证据来源
         run: |
           scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
@@ -189,14 +194,20 @@ jobs:
         with:
           go-version: "1.25.x"
           cache: false
-      - name: Rust 核心运行器
-        run: rustup toolchain install stable --profile minimal && rustup default stable
-      - name: 构建站点，同时取得冻结证据来源
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
+      - name: 构建站点，同时取得冻结证据来源并准备 Rust 运行器
         run: |
           scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
           fetch=$!
+          (rustup toolchain install stable --profile minimal && rustup default stable) &
+          rust=$!
           node site/build.js
           wait "$fetch"
+          wait "$rust"
       # 这组测试会真实编译并运行 Rust/Go/TypeScript 学习者代码（单个用例有 30s 上限），
       # 单独占一台 runner，不与 site job 的其他检查抢 CPU；node --test 自身仍按文件并行。
       - name: 项目、图表、Hub、手册与课程读取集成回归
@@ -212,6 +223,11 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-interview-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
       - name: 冻结题库场景证据来源（中文手册已翻译，逐字节比对只认英文上游）
         run: scripts/ci/fetch-evidence.sh interview
       - name: 题库结构、链接与场景证据校验
@@ -276,9 +292,13 @@ jobs:
           node site/build-practice.js --check
 
   browser:
-    name: real DOM safety and display
+    name: real DOM ${{ matrix.group }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [display, safety]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -288,16 +308,24 @@ jobs:
       - name: build site
         run: node site/build.js
       - name: 真实 DOM 安全与有界显示回归（非视觉验收）
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
           CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$CHROME_PATH" || { echo "缺少 Chrome，真实 DOM gate 未执行"; exit 1; }
           export CHROME_PATH
-          node scripts/ci/parallel.mjs <<'TASKS'
+          # 有界显示回归自身用多个浏览器窗口并发，单独占一台 runner；其余三项共用另一台。
+          case "$GROUP" in
+            display) node scripts/test_ui_display.js ;;
+            safety)
+              node scripts/ci/parallel.mjs <<'TASKS'
           属性注入安全 :: node scripts/test_attribute_safety.js
           项目页布局 :: node scripts/test_project_layout.js
-          有界显示 :: node scripts/test_ui_display.js
           图表动态本地化 :: node scripts/audit_figure_localization.js --mode dynamic --check --output "$RUNNER_TEMP/figure-localization.json"
           TASKS
+              ;;
+            *) echo "unknown group $GROUP"; exit 1 ;;
+          esac
 
   figures:
     name: figure geometry ${{ matrix.shard }}/4
@@ -385,21 +413,48 @@ jobs:
           node scripts/playground/verify.mjs --check
 
 
-  ports-rust:
-    name: Rust lesson ports
+  ports-rust-go:
+    name: Rust and Go lesson ports
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: single-file Rust lessons build without warnings and run
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5
+        with:
+          go-version: "1.24"
+          cache: false
+      # Rust 与 Go 两组互不相关，各自按原样逐课串行，两组同时跑；各自输出写入日志后再显示。
+      - name: Rust and Go lesson ports build, vet and run
         run: |
+          cat > "$RUNNER_TEMP/rust-ports.sh" <<'SH'
+          set -eo pipefail
+          lesson="$RUNNER_TEMP/rust-lesson"
           for file in $(git ls-files 'phases/*/code/*.rs'); do
             [ -f "$(dirname "$file")/Cargo.toml" ] && continue
             echo "::group::$file"
-            rustc --edition 2021 -D warnings -O -o "$RUNNER_TEMP/lesson" "$file"
-            timeout 120 "$RUNNER_TEMP/lesson" > /dev/null
+            rustc --edition 2021 -D warnings -O -o "$lesson" "$file"
+            timeout 120 "$lesson" > /dev/null
             echo "::endgroup::"
           done
+          SH
+          cat > "$RUNNER_TEMP/go-ports.sh" <<'SH'
+          set -eo pipefail
+          for file in $(git grep -l 'Go port of .*Go standard library only' -- 'phases/*/code/*.go'); do
+            echo "::group::$file"
+            test -z "$(gofmt -l "$file")"
+            go vet "$file"
+            (cd "$RUNNER_TEMP" && timeout 120 go run "$GITHUB_WORKSPACE/$file" < /dev/null > /dev/null)
+            echo "::endgroup::"
+          done
+          SH
+          bash "$RUNNER_TEMP/rust-ports.sh" > "$RUNNER_TEMP/rust-ports.log" 2>&1 & rust=$!
+          bash "$RUNNER_TEMP/go-ports.sh" > "$RUNNER_TEMP/go-ports.log" 2>&1 & go=$!
+          status=0
+          wait "$rust" || { status=1; echo "::error::Rust lesson ports failed"; }
+          wait "$go" || { status=1; echo "::error::Go lesson ports failed"; }
+          echo "::group::Rust log"; cat "$RUNNER_TEMP/rust-ports.log"; echo "::endgroup::"
+          echo "::group::Go log"; cat "$RUNNER_TEMP/go-ports.log"; echo "::endgroup::"
+          exit "$status"
 
   ports-julia:
     name: Julia lesson ports
@@ -423,26 +478,6 @@ jobs:
               echo "::error file=$1::Julia execution failed: $1"
               exit 1
             fi' _ {} < "$RUNNER_TEMP/julia-ports.txt"
-
-  ports-go:
-    name: Go lesson ports
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5
-        with:
-          go-version: "1.24"
-          cache: false
-      - name: Go lesson ports format, vet and run
-        run: |
-          for file in $(git grep -l 'Go port of .*Go standard library only' -- 'phases/*/code/*.go'); do
-            echo "::group::$file"
-            test -z "$(gofmt -l "$file")"
-            go vet "$file"
-            (cd "$RUNNER_TEMP" && timeout 120 go run "$GITHUB_WORKSPACE/$file" < /dev/null > /dev/null)
-            echo "::endgroup::"
-          done
 
   ports-typescript:
     name: TypeScript lesson ports ${{ matrix.shard }}/2
@@ -472,10 +507,10 @@ jobs:
 
           # 类型检查是一次整体 tsc 调用，只在第 1 片做；运行按文件序号轮流分到各片。
           if [ "$SHARD" = 1 ]; then
-            echo "::group::TypeScript type-check (${#all_files[@]} files)"
             "$bin/tsc" --strict --noEmit --target es2022 --module nodenext --moduleResolution nodenext \
-              --moduleDetection force --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "${all_files[@]}"
-            echo "::endgroup::"
+              --moduleDetection force --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "${all_files[@]}" \
+              > "$RUNNER_TEMP/tsc.log" 2>&1 &
+            tsc=$!
           fi
 
           echo "::group::TypeScript run (shard $SHARD/$SHARDS)"
@@ -493,3 +528,11 @@ jobs:
           printf "%s\n" "${run_files[@]}" | xargs -P "$cores" -n 1 -I {} \
             sh -c 'NODE_NO_WARNINGS=1 timeout 120 "$1" "$2" > /dev/null || { echo "::error file=$2::TypeScript execution failed: $2"; exit 1; }' _ "$bin/tsx" {}
           echo "::endgroup::"
+
+          if [ -n "${tsc:-}" ]; then
+            echo "::group::TypeScript type-check (${#all_files[@]} files)"
+            status=0; wait "$tsc" || status=$?
+            cat "$RUNNER_TEMP/tsc.log"
+            echo "::endgroup::"
+            [ "$status" -eq 0 ] || { echo "::error::TypeScript type-check failed"; exit 1; }
+          fi
