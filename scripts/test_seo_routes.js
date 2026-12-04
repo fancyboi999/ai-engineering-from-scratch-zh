@@ -893,6 +893,31 @@ test('OG reader adapter uses Chinese helper card IDs and never swallows renderin
   assert.equal(invoke(lesson, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept: 'text/markdown' } }).statusCode, 200);
 });
 
+test('the playground query survives the lesson and /learn/ routes and every redirect ends on a page', function () {
+  const assets = makeAssets();
+  const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+  const land = function (url) {
+    const hops = [];
+    let response = invoke(handler, { method: 'GET', url });
+    while (response.statusCode === 308 && hops.length < 3) {
+      hops.push(response.headers.location);
+      if (hops[hops.length - 1].indexOf('/lessons/') === 0) return { status: 308, hops };
+      response = invoke(handler, { method: 'GET', url: hops[hops.length - 1] });
+    }
+    return { status: response.statusCode, hops };
+  };
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1'), { status: 200, hops: [] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&playground=1'), { status: 200, hops: [] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1&learningPath=math'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&playground=1'] });
+  assert.deepEqual(land('/api/lesson?legacy=1&path=phases%2F01-math%2F01-vectors&playground=1'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&playground=1'] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1&utm_source=feed'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&playground=1'] });
+  for (const value of ['yes', '', '0']) {
+    assert.deepEqual(land(`/lesson?path=phases%2F01-math%2F01-vectors&playground=${value}`), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors'] }, value);
+  }
+  assert.deepEqual(land('/learn/math/vectors?playground=1'), { status: 308, hops: ['/lessons/01-math/01-vectors/?playground=1'] });
+  assert.deepEqual(land('/learn/math/vectors?playground=0'), { status: 308, hops: ['/lessons/01-math/01-vectors/'] });
+});
+
 test('/learn/<phase>/<lesson> with or without trailing slash permanently redirects 308 to /lessons/<phase>/<lesson>/', () => {
   const assets = makeAssets();
   let markdownReads = 0;
