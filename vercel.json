@@ -12,6 +12,10 @@
       "maxDuration": 10,
       "includeFiles": "generated/agent-content.json"
     },
+    "api/v1/search.js": {
+      "maxDuration": 10,
+      "includeFiles": "generated/agent-search.json"
+    },
     "api/v1/resource.js": {
       "maxDuration": 10,
       "includeFiles": "generated/agent-content.json"
@@ -493,6 +497,10 @@
       "destination": "/server.json"
     },
     {
+      "source": "/.well-known/search",
+      "destination": "/api/v1/search"
+    },
+    {
       "source": "/api/openapi.json",
       "destination": "/openapi.json"
     },
@@ -622,6 +630,23 @@
     },
     {
       "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, Accept-Encoding"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
       "headers": [
         {
           "key": "Content-Type",

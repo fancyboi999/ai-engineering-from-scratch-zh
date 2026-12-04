@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ORIGIN, PAGES } = require('../lib/agent-content');
+const { agentFrontMatter } = require('../lib/agent-search');
 
 const ROOT = path.join(__dirname, '..');
 const REPO = 'https://github.com/fancyboi999/ai-engineering-from-scratch-zh';
@@ -16,7 +17,7 @@ function pageMarkdown(html, filename) {
     .replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '')
     .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entity => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&nbsp;': ' ' })[entity])
     .replace(/[ \t]+/g, ' ').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
-  return `# ${title}\n\n规范页面：${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[课程索引](${ORIGIN}/llms.txt) | [API 与 MCP 文档](${ORIGIN}/docs)\n`;
+  return `${agentFrontMatter()}# ${title}\n\n规范页面：${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[课程索引](${ORIGIN}/llms.txt) | [API 与 MCP 文档](${ORIGIN}/docs)\n`;
 }
 
 const DISCOVERY_HEADING = '## API 与 MCP';
@@ -50,7 +51,7 @@ function curriculumMarkdown(phases, manifest) {
 function navigationMarkdown(filename, html, data, manifest) {
   const { phases, glossaryTerms, roadmapPrereqs } = data;
   const title = html.match(/<title>(.*?)<\/title>/i)?.[1] || filename;
-  const header = `# ${title}\n\n规范页面：${ORIGIN}/${filename}\n\n`;
+  const header = `${agentFrontMatter()}# ${title}\n\n规范页面：${ORIGIN}/${filename}\n\n`;
   const footer = `\n\n[课程索引](${ORIGIN}/llms.txt) | [API 与 MCP 文档](${ORIGIN}/docs)\n`;
   if (filename === 'glossary.html') {
     const lines = [`共 ${glossaryTerms.length} 个术语。`];
@@ -122,7 +123,7 @@ function build(navigation) {
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
   for (const filename of new Set(Object.values(PAGES))) {
     const markdown = filename === 'developer.html'
-      ? fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
+      ? agentFrontMatter() + fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
       : (() => {
         const html = fs.readFileSync(path.join(__dirname, filename), 'utf8');
         return navigationMarkdown(filename, html, navigation, manifest) ?? pageMarkdown(html, filename);

@@ -194,9 +194,13 @@ def main() -> None:
     assert sitemap.count("/lesson?path=") == len(certification_lessons)
     assert sitemap.count("/certification?id=") == len(tracks)
     assert "/learn/" not in sitemap
+    # llms.txt 是精简索引；逐课链接在 llms-full.txt，二者都不得出现旧 /learn/ 路由。
     llms_txt = (SITE / "llms.txt").read_text(encoding="utf-8")
+    llms_full = (SITE / "llms-full.txt").read_text(encoding="utf-8")
     assert "https://aieng-zh.cn/learn/" not in llms_txt
-    assert llms_txt.count("https://aieng-zh.cn/lessons/") >= len(core_lessons)
+    assert "https://aieng-zh.cn/learn/" not in llms_full
+    assert "https://aieng-zh.cn/llms-full.txt" in llms_txt
+    assert llms_full.count("https://aieng-zh.cn/lessons/") >= len(core_lessons)
 
     templates_and_markers = (
         ("lesson.html", "AIFS:LESSON-SEO:START", "AIFS:LESSON-FALLBACK:START"),

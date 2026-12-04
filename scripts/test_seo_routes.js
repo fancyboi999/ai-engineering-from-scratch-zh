@@ -979,9 +979,11 @@ test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG ca
   const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'site', 'lesson-seo.json'), 'utf8'));
   const sitemap = fs.readFileSync(path.join(repoRoot, 'site', 'sitemap.xml'), 'utf8');
   const llms = fs.readFileSync(path.join(repoRoot, 'site', 'llms.txt'), 'utf8');
+  const llmsFull = fs.readFileSync(path.join(repoRoot, 'site', 'llms-full.txt'), 'utf8');
 
   assert.doesNotMatch(sitemap, /\/learn\//);
   assert.doesNotMatch(llms, /https:\/\/aieng-zh\.cn\/learn\//);
+  assert.doesNotMatch(llmsFull, /https:\/\/aieng-zh\.cn\/learn\//);
 
   const samplePath = 'phases/00-setup-and-tooling/01-dev-environment';
   const expectedPath = '/lessons/00-setup-and-tooling/01-dev-environment/';
@@ -998,7 +1000,7 @@ test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG ca
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(date <= today, date);
   }
-  assert.ok(llms.includes(`(${expectedCanonical})`));
+  assert.ok(llmsFull.includes(`(${expectedCanonical})`));
 
   const prerenderedHtml = fs.readFileSync(
     path.join(repoRoot, 'site', 'lessons', '00-setup-and-tooling', '01-dev-environment', 'index.html'),

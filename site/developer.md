@@ -8,6 +8,25 @@
 
 不需要 API key 或登录，返回的内容已经公开。不要发送凭据或学习者数据。没有写接口或 webhook，学习进度仍保存在浏览器本地。问题请通过[公开联系渠道](https://aieng-zh.cn/contact.html)反馈。
 
+## 全文搜索
+
+`GET /.well-known/search?q=<关键词或问题>` 检索中文课程、实战项目、术语表、速查表、编程练习、手册和面试题的全文，返回检索到的段落，不生成回答。
+
+```bash
+curl 'https://aieng-zh.cn/.well-known/search?q=%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E6%98%AF%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C%E7%9A%84'
+curl 'https://aieng-zh.cn/.well-known/search?q=attention'
+```
+
+默认返回 Markdown：每个段落一个 `##` 标题（含 0 到 1 的相关度），随后是 `来源：`（页面 URL）、`类型：` 和段落正文。发送 `Accept: application/json` 获取 `{ "query", "results": [{ "url", "title", "section", "kind", "text", "score" }] }`。`limit` 为 1–20，默认 8；同一页面最多返回两段；`q` 最长 300 个字符。
+
+排序使用 BM25，作用于段落正文、章节标题和页面标题，不要求每个词都命中。分数接近时，课程段落排在其他类型之前。中文没有空格，索引和查询都按相邻两字切分，并去掉“什么”“如何”“的”等疑问词和虚词，所以可以直接用整句中文提问；英文术语、代码标识符按单词匹配。段落是不超过 1400 个字符的纯文本，不含代码块，也不含“练习”和“延伸阅读”章节。课程、术语、阶段、编程练习和面试题的 URL 在 `Accept: text/markdown` 时返回整页 Markdown；手册、速查表和实战项目的 URL 返回 HTML。索引只覆盖简体中文内容，返回的课程 URL 是 `https://aieng-zh.cn/lessons/<phase>/<lesson>/`。
+
+该接口也接受 HTTP `QUERY` 方法（[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)），问题放在纯文本正文或 JSON `{"q": "..."}` 中。`QUERY` 响应不缓存。`/api/v1/search` 是同一个处理器。
+
+每个 HTML 页面都在 `agent:instructions`、`agent:endpoint`、`agent:method` 和 `agent:documentation` 四个 meta 标签中声明这个接口；导航页的 Markdown 形式在 YAML front matter 的 `agent` 下带有同样四个字段。
+
+[`/llms.txt`](https://aieng-zh.cn/llms.txt) 是精简的站点索引，保留中文摘要和各分区入口；[`/llms-full.txt`](https://aieng-zh.cn/llms-full.txt) 列出每节课、每个项目、编程练习、面试题和手册章节的完整链接。
+
 ## REST API v1
 
 - [OpenAPI 3.1](https://aieng-zh.cn/openapi.json)
@@ -32,7 +51,7 @@ REST 支持 GET 和 HEAD；HEAD 返回与 GET 相同的元数据，不含正文�
 
 ## 配额与缓存
 
-catalog、resource 和 MCP 各自在每个函数实例上按客户端执行 60 秒固定窗口、120 次请求的配额。一个客户端指一个 IPv4 地址或一个 IPv6 /64 前缀。一个客户端的请求不消耗另一个客户端的配额。共享公网 IPv4 地址或 IPv6 /64 的客户端共享配额。未缓存响应携带：
+search、catalog、resource 和 MCP 各自在每个函数实例上按客户端执行 60 秒固定窗口、120 次请求的配额。一个客户端指一个 IPv4 地址或一个 IPv6 /64 前缀。一个客户端的请求不消耗另一个客户端的配额。共享公网 IPv4 地址或 IPv6 /64 的客户端共享配额。未缓存响应携带：
 
 ```text
 RateLimit-Policy: "client-instance";q=120;w=60
@@ -41,7 +60,7 @@ RateLimit: "client-instance";r=119;t=60
 
 `r` 是剩余请求数，`t` 是窗口重置前的秒数。超限返回 429 和 `Retry-After`。这些结构化字段遵循 [draft-ietf-httpapi-ratelimit-headers-10](https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-10.html)，它是 Internet-Draft，不是正式 RFC。
 
-成功的 catalog 和 resource 响应公开可缓存，使用 `Cache-Control: public, max-age=300, s-maxage=86400`。CDN 命中不运行函数，因此成功响应不携带实例级配额头；错误和 MCP 响应不缓存。
+成功的 GET search、catalog 和 resource 响应公开可缓存，使用 `Cache-Control: public, max-age=300, s-maxage=86400`。CDN 命中不运行函数，因此成功响应不携带实例级配额头；错误和 MCP 响应不缓存。
 
 仅在 Vercel 运行时信任平台的 `x-vercel-forwarded-for`。本地使用 socket 地址、忽略转发头。无效地址共享保守的兜底配额。每个实例最多记录 10000 个地址，窗口重置时清空；容量满时新地址收到 429。地址不持久化。冷启动和扩容会产生独立窗口，因此这不是分布式配额，也不是全局费用上限。页面、静态资源和导航内容协商不消耗这一本地配额。
 

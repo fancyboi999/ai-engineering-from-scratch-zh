@@ -80,6 +80,7 @@ mlruns/
 site/sitemap.xml
 site/sitemap-*.xml
 site/llms.txt
+site/llms-full.txt
 # 由 build.js 每次部署写入，记录本次部署的 git 分支（供 lesson.html 按分支拉取 docs）
 site/build-meta.js
 # 认证课程数据也由 build.js 在部署时生成，不提交。
