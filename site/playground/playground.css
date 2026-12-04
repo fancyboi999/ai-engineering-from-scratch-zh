@@ -929,6 +929,12 @@
   text-overflow: ellipsis;
 }
 
+.pg-readout-cjk {
+  font-family: var(--pg-font-label);
+  font-size: 0.66em;
+  letter-spacing: 0.04em;
+}
+
 .pg-readout-time {
   flex: none;
   opacity: 0.86;

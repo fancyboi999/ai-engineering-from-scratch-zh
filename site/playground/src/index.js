@@ -229,7 +229,9 @@ export function mount(container, { lesson, loadFile, runtime, storage = null, la
 
   function setReadout(kind, label, time = '') {
     readout.dataset.kind = kind;
-    readoutLabel.textContent = label;
+    // 读数字体 VT323 没有中文字形，汉字回退到系统字体后按整号显示，比像素西文大一圈；把中文段单独包起来缩小。
+    readoutLabel.replaceChildren(...String(label).split(/([\u3000-\u9fff\uff00-\uffef]+)/).filter(Boolean)
+      .map((part) => (/[\u3000-\u9fff\uff00-\uffef]/.test(part) ? h('span.pg-readout-cjk', { text: part }) : part)));
     readoutTime.textContent = time;
   }
 

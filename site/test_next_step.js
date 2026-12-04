@@ -75,12 +75,12 @@ test('a builder without a goal or placement is sent to pick one', () => {
   const { next } = load(level('builder'));
   const step = next.step();
   assert.equal(step.path, null);
-  assert.equal(step.href, 'learning-paths.html');
+  assert.equal(step.href, '/learning-paths.html');
 });
 
 test('an advanced learner resumes the last visited lesson, or opens the catalog', () => {
   const { next, progress } = load(level('advanced'));
-  assert.equal(next.step().href, 'catalog.html');
+  assert.equal(next.step().href, '/catalog.html');
   progress.recordVisit('phases/00-setup-and-tooling/06-python-environments');
   const resumed = next.step();
   assert.equal(resumed.path, 'phases/00-setup-and-tooling/06-python-environments');
@@ -192,6 +192,7 @@ test('start guide lessons exist in the Chinese curriculum with matching titles',
   }
   for (const anchor of start.PLACEMENT) {
     assert.ok(fs.existsSync(path.join(root, anchor.lesson, 'docs', 'zh.md')), `placement anchor ${anchor.lesson} is missing`);
+    assert.ok(heading(anchor.lesson).includes(anchor.title), `${anchor.title} is not in ${heading(anchor.lesson)}`);
   }
   for (const item of start.ADVANCED) {
     if (item.repo) assert.ok(fs.existsSync(path.join(root, item.href)), `${item.href} is missing`);

@@ -42,7 +42,7 @@
     {
       id: 'rag',
       title: '交付一个 RAG 应用',
-      outcome: '一个基于你自己文档回答问题的聊天机器人，回答带测试。',
+      outcome: '一个基于你自己文档回答问题的聊天机器人，并为回答写好测试。',
       lessons: [
         'phases/11-llm-engineering/01-prompt-engineering',
         'phases/11-llm-engineering/04-embeddings',
@@ -96,16 +96,16 @@
   ];
 
   var PLACEMENT = [
-    { phase: 0, name: 'Python 基础', lesson: 'phases/00-setup-and-tooling/13-python-for-ai-engineering' },
-    { phase: 1, name: '数学基础', lesson: 'phases/01-math-foundations/02-vectors-matrices-operations' },
-    { phase: 2, name: '机器学习基础', lesson: 'phases/02-ml-fundamentals/02-linear-regression' },
-    { phase: 3, name: '深度学习核心', lesson: 'phases/03-deep-learning-core/03-backpropagation' },
-    { phase: 7, name: 'Transformer', lesson: 'phases/07-transformers-deep-dive/02-self-attention-from-scratch' },
-    { phase: 10, name: '从零实现 LLM', lesson: 'phases/10-llms-from-scratch/01-tokenizers' },
-    { phase: 11, name: 'LLM 工程', lesson: 'phases/11-llm-engineering/06-rag' },
-    { phase: 13, name: '工具与协议', lesson: 'phases/13-tools-and-protocols/06-mcp-fundamentals' },
-    { phase: 14, name: 'Agent 工程', lesson: 'phases/14-agent-engineering/01-the-agent-loop' },
-    { phase: 17, name: '基础设施与生产', lesson: 'phases/17-infrastructure-and-production/04-vllm-serving-internals' }
+    { phase: 0, name: 'Python 基础', lesson: 'phases/00-setup-and-tooling/13-python-for-ai-engineering', title: 'AI 工程的 Python 基础' },
+    { phase: 1, name: '数学基础', lesson: 'phases/01-math-foundations/02-vectors-matrices-operations', title: '向量、矩阵与运算' },
+    { phase: 2, name: '机器学习基础', lesson: 'phases/02-ml-fundamentals/02-linear-regression', title: '线性回归' },
+    { phase: 3, name: '深度学习核心', lesson: 'phases/03-deep-learning-core/03-backpropagation', title: '从零实现反向传播' },
+    { phase: 7, name: 'Transformer', lesson: 'phases/07-transformers-deep-dive/02-self-attention-from-scratch', title: '从零实现 Self-Attention' },
+    { phase: 10, name: '从零实现 LLM', lesson: 'phases/10-llms-from-scratch/01-tokenizers', title: '分词器' },
+    { phase: 11, name: 'LLM 工程', lesson: 'phases/11-llm-engineering/06-rag', title: 'RAG' },
+    { phase: 13, name: '工具与协议', lesson: 'phases/13-tools-and-protocols/06-mcp-fundamentals', title: 'MCP 基础' },
+    { phase: 14, name: 'Agent 工程', lesson: 'phases/14-agent-engineering/01-the-agent-loop', title: 'Agent 循环' },
+    { phase: 17, name: '基础设施与生产', lesson: 'phases/17-infrastructure-and-production/04-vllm-serving-internals', title: '推理服务引擎内部机制' }
   ];
 
   var ADVANCED = [
@@ -239,7 +239,7 @@
     if (level === 'advanced') {
       var recent = progress && progress.lastVisited ? progress.lastVisited('phases/') : null;
       if (recent) return { level: level, path: recent, reason: '上次学到这里。' };
-      return { level: level, path: null, href: 'catalog', reason: '搜索全部课程。' };
+      return { level: level, path: null, href: '/catalog.html', reason: '搜索全部课程。' };
     }
     return null;
   }

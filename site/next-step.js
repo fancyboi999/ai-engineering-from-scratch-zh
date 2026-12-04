@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
 
-  var START_PAGE = 'learning-paths.html';
+  // 卡片也挂在 /lessons/<phase>/<lesson>/ 预渲染页上，相对地址会解析到课程目录下，所以用站点根地址。
+  var START_PAGE = '/learning-paths.html';
   var LESSON_PATH = /(phases\/[^/?#]+\/[^/?#]+)\/?$/;
 
   function phaseList(phases) {
@@ -82,7 +83,7 @@
         result.reason = '你学完那节课之后的下一节。';
       } else {
         result.path = null;
-        result.href = step.level === 'advanced' ? 'catalog' : START_PAGE;
+        result.href = step.level === 'advanced' ? '/catalog.html' : START_PAGE;
         result.reason = step.level === 'advanced' ? '搜索全部课程。' : '选一选接下来学什么。';
       }
     }
@@ -93,7 +94,7 @@
     } else {
       if (!result.href) result.href = step.href || START_PAGE;
       result.href = pageHref(result.href);
-      if (!result.title) result.title = result.href === 'catalog.html' ? '打开课程表' : '选一个目标';
+      if (!result.title) result.title = result.href === '/catalog.html' ? '打开课程表' : '选一个目标';
     }
     return result;
   }

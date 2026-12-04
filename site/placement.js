@@ -11,6 +11,7 @@
   'use strict';
 
   var PER_ANCHOR = 2;
+  var FETCH_TIMEOUT_MS = 15000;
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   var STAGE_RANK = { check: 0, post: 1 };
 
@@ -138,9 +139,18 @@
     var urls = sourceUrls(path);
     var options = urls[0].indexOf('../') === 0 ? { cache: 'no-store' } : undefined;
     function get(url) {
-      return root.fetch(url, options).then(function (res) {
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, FETCH_TIMEOUT_MS) : null;
+      var opts = Object.assign({}, options || {}, controller ? { signal: controller.signal } : {});
+      return root.fetch(url, opts).then(function (res) {
         if (!res.ok) throw new Error('fetch-failed');
         return res.json();
+      }).then(function (data) {
+        if (timer) clearTimeout(timer);
+        return data;
+      }, function (error) {
+        if (timer) clearTimeout(timer);
+        throw error;
       });
     }
     return get(urls[0]).catch(function (error) {
@@ -461,7 +471,7 @@
         ]),
         h('p', { className: 'placement-lede', text: summary }),
         h('div', { className: 'placement-actions' }, [
-          h('a', { className: 'placement-btn placement-btn--primary', 'data-action': 'open', href: lessonHref(result.start), text: '打开《' + (title || result.name) + '》' }),
+          h('a', { className: 'placement-btn placement-btn--primary', 'data-action': 'open', href: lessonHref(result.start), text: '打开《' + (title || (anchorFor(result.phase) || {}).title || result.name) + '》' }),
           h('button', { type: 'button', className: 'placement-btn placement-btn--ghost', 'data-action': 'retake', onclick: begin, text: '重新测试' })
         ]),
         h('ol', { className: 'placement-phases', 'aria-label': '阶段' }, rows),
