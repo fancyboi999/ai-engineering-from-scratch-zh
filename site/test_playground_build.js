@@ -314,7 +314,8 @@ test('hashed bundle files are cached for a year while the map and the loader rev
   assert.match(fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8'), /\|lesson-walkthrough\|playground-loader\|/);
   for (const url of ['/playground', '/playground.html']) assert.equal(responseHeaders(url)['x-robots-tag'], 'noindex', url);
   assert.ok(config.rewrites.some(rule => rule.source === '/playground' && rule.destination === '/playground.html'));
-  assert.equal(config.buildCommand, 'node site/build.js');
+  // 中文站构建前先补全 git 历史（课程日期），构建命令仍以 build.js 结尾。
+  assert.match(config.buildCommand, /(?:^|&& )node site\/build\.js$/);
   assert.ok(config.redirects.some(rule => rule.source === '/playground.html' && rule.destination === '/playground' && rule.permanent));
 });
 
