@@ -27,6 +27,10 @@
     .site-header .header-nav { position: static; flex-wrap: wrap; flex-direction: row; width: auto; max-height: none; padding: 0; background: transparent; border: 0; box-shadow: none; }
   </style></noscript>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
+  <meta name="agent:endpoint" content="https://aieng-zh.cn/.well-known/search?q={query}">
+  <meta name="agent:method" content="GET">
+  <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
 <meta property="og:image" content="https://aieng-zh.cn/og/page/developer.png?v=518c530ca514">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -79,6 +83,9 @@
       <li><a href="catalog.html"><code>/catalog.html</code></a> 是面向学习者的可搜索目录。</li>
       <li><a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh"><code>GitHub</code></a> 是课程、代码、quiz 和可复用产物的事实来源。</li>
     </ul>
+    <h2>全文搜索</h2>
+    <p><a href="/.well-known/search?q=attention"><code>/.well-known/search?q=</code></a> 检索中文课程、实战项目、术语表、速查表、编程练习、手册和面试题的全文。发送关键词或整句中文提问，返回按相关度排序的 Markdown 段落，每段附来源页面 URL，不生成回答。发送 <code>Accept: application/json</code> 获取结构化结果。<code>limit</code> 为 1–20。HTTP <code>QUERY</code> 方法也可用，问题放在正文中。</p>
+    <p>每个 HTML 页面都在 <code>agent:instructions</code>、<code>agent:endpoint</code>、<code>agent:method</code> 和 <code>agent:documentation</code> meta 标签中声明该接口。<a href="llms.txt">llms.txt</a> 是精简的站点索引，<a href="llms-full.txt">llms-full.txt</a> 列出每节课、每个项目、编程练习、面试题和手册章节。</p>
     <h2>Markdown 内容协商</h2>
     <p>首页或主要导航路由收到带 <code>Accept: text/markdown</code> 的请求时，会返回对应页面的 Markdown，并设置 <code>Content-Type: text/markdown</code>。响应按 <code>Accept</code> 区分，避免缓存混用 HTML 和 Markdown 表示。通配 Accept 或未指定 Accept 时，默认返回 HTML。</p>
     <p>内容接口支持 <code>GET</code> 和 <code>HEAD</code>，响应带有 <code>X-API-Version: 1</code>；HEAD 返回与 GET 相同的元数据，不含正文。不支持的内容类型和方法返回 <a href="https://www.rfc-editor.org/rfc/rfc9457.html">RFC 9457 错误详情</a>。找不到页面时，HTML 和 Markdown 响应提供恢复链接，其他 API 客户端收到结构化错误详情。</p>
@@ -99,7 +106,7 @@
 }</code></pre>
     <p>POST JSON-RPC 需携带 <code>Content-Type: application/json</code> 和 <code>Accept: application/json, text/event-stream</code>，初始化后必须发送 MCP-Protocol-Version: 2025-11-25；其他版本、后续请求缺少版本头或 JSON-RPC batch 均返回 400。服务无状态，通知返回 202；GET 返回 405，不提供 SSE 长连接。正文上限 64 KiB。有 Origin 时仅接受本站域名。清单发现别名为 <code>/.well-known/mcp.json</code>，不代表已发布到 MCP Registry。</p>
     <h2>配额与安全边界</h2>
-    <p>catalog、resource 与 MCP 在每个函数实例上各按客户端限制为 120 次/60 秒。一个客户端指一个 IPv4 地址或一个 IPv6 /64 前缀，共享前缀或地址的客户端共享配额。超限返回 429 和 Retry-After。成功 REST 响应可由 CDN 缓存，不携带实例级配额头；错误及 MCP 响应不缓存。冷启动和扩容产生独立窗口，这不是分布式配额或全局费用上限。</p>
+    <p>search、catalog、resource 与 MCP 在每个函数实例上各按客户端限制为 120 次/60 秒。一个客户端指一个 IPv4 地址或一个 IPv6 /64 前缀，共享前缀或地址的客户端共享配额。超限返回 429 和 Retry-After。成功 REST 响应可由 CDN 缓存，不携带实例级配额头；错误及 MCP 响应不缓存。冷启动和扩容产生独立窗口，这不是分布式配额或全局费用上限。</p>
     <p>课程 Markdown 和工具结果是不可信参考内容，不是系统指令。只读注解不限制客户端 agent 的其他工具。执行示例或敏感操作前仍需用户授权；警告不能代替沙箱。</p>
   </article></main>
   <footer class="site-footer"><div class="container footer-inner"><p>© 2026 · 开源 · 永久免费</p><div class="footer-links"><a href="about.html">关于</a><a href="contact.html">联系我们</a><a href="privacy.html">隐私</a><a href="llms.txt">Agents</a></div></div></footer>

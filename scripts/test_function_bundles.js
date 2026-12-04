@@ -11,7 +11,7 @@ const { globSync } = createRequire(require.resolve('@vercel/nft'))('glob');
 const ROOT = path.join(__dirname, '..');
 const config = require('../vercel.json');
 const { PAGES } = require('../lib/agent-pages');
-const budgets = { certification: 5, lesson: 30, markdown: 15, 'v1/markdown': 15, og: 10 };
+const budgets = { certification: 5, lesson: 30, markdown: 15, 'v1/markdown': 15, 'v1/search': 20, og: 10 };
 
 test('deployment routing compiles with the Vercel platform parser', () => {
   const transformed = getTransformedRoutes(config);
@@ -51,6 +51,7 @@ async function invoke(handler, url, headers = {}) {
     statusCode: 200,
     headers: {},
     setHeader(name, value) { this.headers[name.toLowerCase()] = String(value); },
+    removeHeader(name) { delete this.headers[name.toLowerCase()]; },
     end(body) { this.body = Buffer.isBuffer(body) ? body : Buffer.from(body || ''); },
   };
   await handler({ method: 'GET', url, query, headers }, response);
@@ -94,6 +95,13 @@ async function smoke(name, root) {
         }
       }
     }
+  } else if (name === 'v1/search') {
+    for (const [q, accept, expected] of [['注意力机制是如何工作的', 'application/json', /\/lessons\/[a-z0-9-]+\/[a-z0-9-]+\//], ['attention', 'text/markdown', /来源：https:\/\/aieng-zh\.cn\//]]) {
+      const response = await invoke(handler, `/api/v1/search?q=${encodeURIComponent(q)}`, { accept });
+      assert.equal(response.statusCode, 200, `${q}: ${response.body}`);
+      assert.match(response.body.toString(), expected, q);
+    }
+    assert.equal((await invoke(handler, '/api/v1/search')).statusCode, 400);
   } else if (name === 'markdown' || name === 'v1/markdown') {
     for (const targetPath of Object.keys(PAGES)) {
       for (const [accept, expectedType] of [['text/html', /^text\/html/], ['text/markdown', /^text\/markdown/]]) {

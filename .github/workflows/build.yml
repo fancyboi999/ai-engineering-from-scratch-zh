@@ -64,6 +64,7 @@ on:
       - "scripts/test_agent_api.js"
       - "scripts/test_api_state.js"
       - "scripts/test_agent_wire.js"
+      - "scripts/test_agent_search.js"
       - "scripts/serve-agent-site.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_seo_routes.js"
@@ -169,6 +170,8 @@ jobs:
           node scripts/test_agent_api.js
           node scripts/test_api_state.js
           node scripts/test_agent_wire.js
+      - name: Agent 搜索接口、精简 llms.txt 与发现元数据
+        run: node --test scripts/test_agent_search.js
       - name: Agent 可读性与公开资源契约
         run: python3 scripts/test_agent_readiness.py
       - name: SEO 路由与服务端降级页
