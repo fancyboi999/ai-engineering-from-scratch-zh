@@ -65,18 +65,38 @@ function sectionHref(manual, anchorOrDoc) {
   return `/manual-${manual.id}/${doc.anchor.replace(/^s-/, '')}`;
 }
 
-function fileLastModified(files, fallback, shallow) {
+// 一次 git log 建出「文件 → 最近一次改动它的提交」索引，替代每个章节各起一个 git 进程（数百次）。
+// 多个文件取 log 中最靠前的提交，与 `git log -1 -- <files>` 的结果一致。
+let lastCommitIndex = null;
+function lastCommitByFile() {
+  if (lastCommitIndex) return lastCommitIndex;
+  lastCommitIndex = new Map();
   try {
-    const out = require('child_process').execFileSync('git', ['log', '-1', '--format=%H %cs', '--', ...files], {
+    const log = require('child_process').execFileSync('git', ['log', '--no-renames', '--format=%x00%H %cs', '--name-only', '--', 'manuals'], {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    const [hash, date] = out.split(' ');
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date || '') && !shallow.has(hash)) return date;
+      maxBuffer: 256 * 1024 * 1024,
+    });
+    log.split('\0').slice(1).forEach((block, order) => {
+      const [head, ...files] = block.split('\n');
+      const [hash, date] = head.split(' ');
+      for (const file of files) if (file && !lastCommitIndex.has(file)) lastCommitIndex.set(file, { order, hash, date });
+    });
   } catch (error) {
-    return fallback;
+    // 没有 git 时索引为空，章节日期回退到手册核验日期。
   }
+  return lastCommitIndex;
+}
+
+function fileLastModified(files, fallback, shallow) {
+  const index = lastCommitByFile();
+  let newest = null;
+  for (const file of files) {
+    const commit = index.get(file);
+    if (commit && (!newest || commit.order < newest.order)) newest = commit;
+  }
+  if (newest && /^\d{4}-\d{2}-\d{2}$/.test(newest.date || '') && !shallow.has(newest.hash)) return newest.date;
   return fallback;
 }
 

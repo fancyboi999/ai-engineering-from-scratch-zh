@@ -28,19 +28,29 @@ const CONTENT_TYPES = {
 };
 
 function parseArgs(argv) {
-  const options = { only: null, shots: null, json: null, all: false };
+  const options = { only: null, shots: null, json: null, all: false, shard: null, concurrency: 1 };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--all') {
       options.all = true;
       continue;
     }
-    if (!['--only', '--shots', '--json'].includes(arg)) throw new Error(`unknown argument: ${arg}`);
+    if (!['--only', '--shots', '--json', '--shard', '--concurrency'].includes(arg)) throw new Error(`unknown argument: ${arg}`);
     const value = argv[++i];
     if (value === undefined || value === '' || value.startsWith('--')) throw new Error(`${arg} needs a value`);
     if (arg === '--only') {
       options.only = new Set(value.split(',').map(item => item.trim()).filter(Boolean));
       if (!options.only.size) throw new Error('--only needs at least one figure name');
+    } else if (arg === '--shard') {
+      const match = /^(\d+)\/(\d+)$/.exec(value);
+      const index = match ? Number(match[1]) : 0;
+      const count = match ? Number(match[2]) : 0;
+      if (!match || count < 1 || index < 1 || index > count) throw new Error('--shard needs i/n with 1 <= i <= n');
+      options.shard = { index, count };
+    } else if (arg === '--concurrency') {
+      const count = value === 'auto' ? require('node:os').availableParallelism() : Number(value);
+      if (!Number.isInteger(count) || count < 1) throw new Error('--concurrency needs a positive integer or auto');
+      options.concurrency = count;
     } else if (arg === '--shots') {
       options.shots = path.resolve(value);
     } else {
@@ -303,6 +313,16 @@ async function measureInPage(fence, times, textFloor, allowScroll) {
   return findings;
 }
 
+// 分片按图表名稳定切分：同一张图的四种视口/模式组合留在同一分片，失败报告不被拆散。
+function shardTargets(targets, shard) {
+  if (!shard) return targets;
+  return targets.filter(fence => {
+    let hash = 0;
+    for (const char of fence.split(' ')[0]) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+    return hash % shard.count === shard.index - 1;
+  });
+}
+
 async function audit(options = {}) {
   const build = require(path.join(SITE_DIR, 'build.js'));
   const puppeteer = require('puppeteer-core');
@@ -313,72 +333,112 @@ async function audit(options = {}) {
   const server = await serve(SITE_DIR, harnessHtml(SITE_DIR, providers));
   const base = `http://127.0.0.1:${server.address().port}`;
   const rows = [];
+  const pages = new Set();
   let browser;
+  let audited = 0;
   try {
     browser = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox'], timeout: 60000 });
-    for (const viewport of VIEWPORTS) {
-      for (const mode of MODES) {
-        const pageErrors = [];
-        const open = async () => {
-          const fresh = await browser.newPage();
-          fresh.on('pageerror', error => pageErrors.push(error.message));
-          await fresh.setViewport({ width: viewport.width, height: viewport.height });
-          await fresh.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: mode.reduced ? 'reduce' : 'no-preference' }]);
-          await fresh.goto(`${base}/__figure-audit.html`, { waitUntil: 'load' });
-          await fresh.evaluate(column => {
-            document.getElementById('stage').style.width = `${column}px`;
-            return Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 4000))]);
-          }, viewport.column);
-          return fresh;
-        };
-        let page = await open();
-        let targets = [...fences.keys()];
-        if (options.all) {
-          const registered = await page.evaluate(() => Object.keys(window.LESSON_FIGURES));
-          const fenced = new Set(targets.map(fence => fence.split(' ')[0]));
-          targets = targets.concat(registered.filter(name => !fenced.has(name)));
-        }
-        if (options.only) {
-          targets = targets.filter(fence => options.only.has(fence.split(' ')[0]));
-          const found = new Set(targets.map(fence => fence.split(' ')[0]));
-          const unknown = [...options.only].filter(name => !found.has(name));
-          if (unknown.length) throw new Error(`--only names no figure: ${unknown.join(', ')}`);
-        }
-        for (const fence of targets.sort()) {
-          const where = `${viewport.tag}/${mode.tag}`;
+    // 每个页面固定一种视口和动效模式，测量之间不共享状态，所以可以并行。
+    // 每个并行 worker 用独立的浏览器上下文（独立窗口）且同一时刻只开一个页面：同一窗口里的后台标签页
+    // 不跑 requestAnimationFrame，图表会卡在挂载阶段。
+    const open = async (viewport, mode, context = browser) => {
+      const fresh = await context.newPage();
+      pages.add(fresh);
+      fresh.pageErrors = [];
+      fresh.on('pageerror', error => fresh.pageErrors.push(error.message));
+      await fresh.setViewport({ width: viewport.width, height: viewport.height });
+      await fresh.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: mode.reduced ? 'reduce' : 'no-preference' }]);
+      await fresh.goto(`${base}/__figure-audit.html`, { waitUntil: 'load' });
+      const visibility = await fresh.evaluate(column => {
+        document.getElementById('stage').style.width = `${column}px`;
+        return Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 4000))]).then(() => document.visibilityState);
+      }, viewport.column);
+      if (visibility !== 'visible') throw new Error(`audit page is ${visibility}; hidden pages do not animate`);
+      return fresh;
+    };
+    const close = async page => {
+      pages.delete(page);
+      await page.close({ runBeforeUnload: false }).catch(() => {});
+    };
+    let targets = [...fences.keys()];
+    if (options.all) {
+      const probe = await open(VIEWPORTS[0], MODES[0]);
+      const registered = await probe.evaluate(() => Object.keys(window.LESSON_FIGURES));
+      await close(probe);
+      const fenced = new Set(targets.map(fence => fence.split(' ')[0]));
+      targets = targets.concat(registered.filter(name => !fenced.has(name)));
+    }
+    if (options.only) {
+      targets = targets.filter(fence => options.only.has(fence.split(' ')[0]));
+      const found = new Set(targets.map(fence => fence.split(' ')[0]));
+      const unknown = [...options.only].filter(name => !found.has(name));
+      if (unknown.length) throw new Error(`--only names no figure: ${unknown.join(', ')}`);
+    }
+    targets = shardTargets(targets.sort(), options.shard);
+    audited = targets.length;
+    const jobs = [];
+    VIEWPORTS.forEach((viewport, viewportIndex) => MODES.forEach((mode, modeIndex) => {
+      targets.forEach((fence, fenceIndex) => jobs.push({ viewport, mode, fence, order: [viewportIndex, modeIndex, fenceIndex] }));
+    }));
+    const found = [];
+    let next = 0;
+    const worker = async () => {
+      const context = options.concurrency > 1 ? await browser.createBrowserContext() : browser;
+      let page = null;
+      let pageKey = null;
+      try {
+        while (next < jobs.length) {
+          const job = jobs[next++];
+          const { viewport, mode, fence } = job;
+          const key = `${viewport.tag}/${mode.tag}`;
+          if (pageKey !== key) {
+            if (page) await close(page);
+            page = await open(viewport, mode, context);
+            pageKey = key;
+          }
           const name = fence.split(' ')[0];
           const provider = (manifest.providersByFigure[name] || ['lesson-figures.js']).slice(-1)[0];
-          const before = pageErrors.length;
+          const before = page.pageErrors.length;
           let findings;
           let timer;
+          let errors;
           try {
             findings = await Promise.race([
               page.evaluate(measureInPage, fence, mode.times, MIN_TEXT_PX - TEXT_PX_TOLERANCE, viewport.tag === 'phone'),
               new Promise((resolve, reject) => { timer = setTimeout(() => reject(new Error('figure did not settle within 20 seconds')), FIGURE_TIMEOUT_MS); }),
             ]);
+            errors = page.pageErrors.slice(before);
           } catch (error) {
             findings = [{ rule: 'figure-mount', detail: String(error.message || error).split('\n')[0] }];
-            await page.close({ runBeforeUnload: false }).catch(() => {});
-            page = await open();
+            errors = page.pageErrors.slice(before);
+            await close(page);
+            page = await open(viewport, mode, context);
           } finally {
             clearTimeout(timer);
           }
-          for (const message of pageErrors.slice(before)) findings.push({ rule: 'page-error', detail: message });
-          for (const finding of findings) rows.push({ fence, provider, where, ...finding });
+          for (const message of errors) findings.push({ rule: 'page-error', detail: message });
+          for (const finding of findings) found.push({ order: job.order, row: { fence, provider, where: key, ...finding } });
           if (options.shots && findings.length) {
             fs.mkdirSync(options.shots, { recursive: true });
             const host = await page.$('#stage .lesson-figure');
             if (host) await host.screenshot({ path: path.join(options.shots, `${fence.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}-${viewport.tag}-${mode.tag}.png`) });
           }
         }
-        await page.close().catch(() => {});
+      } finally {
+        if (page) await close(page);
+        if (context !== browser) await context.close().catch(() => {});
       }
-    }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(options.concurrency || 1, jobs.length)) }, worker));
+    // 并行完成顺序不固定；按串行时的视口、模式、图表顺序排回，报告与串行运行逐字一致。
+    found.sort((a, b) => a.order[0] - b.order[0] || a.order[1] - b.order[1] || a.order[2] - b.order[2]);
+    for (const item of found) rows.push(item.row);
   } finally {
+    for (const page of pages) await page.close().catch(() => {});
     if (browser) await browser.close();
     server.close();
   }
-  return { rows, figures: fences.size };
+  return { rows, figures: options.shard ? audited : fences.size };
 }
 
 function report(result) {
@@ -411,7 +471,7 @@ if (require.main === module) {
     options = parseArgs(process.argv.slice(2));
   } catch (error) {
     console.error(error.message);
-    console.error('usage: CHROME_PATH=<chrome> node scripts/audit_lesson_figures.js [--only a,b] [--all] [--shots dir] [--json file]');
+    console.error('usage: CHROME_PATH=<chrome> node scripts/audit_lesson_figures.js [--only a,b] [--all] [--shard i/n] [--concurrency n|auto] [--shots dir] [--json file]');
     process.exit(2);
   }
   audit(options).then(result => {
@@ -423,4 +483,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { MIN_TEXT_PX, audit, discoverFences, measureInPage, parseArgs, report };
+module.exports = { MIN_TEXT_PX, audit, discoverFences, measureInPage, parseArgs, report, shardTargets };
