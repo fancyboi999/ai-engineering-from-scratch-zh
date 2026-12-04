@@ -1,10 +1,13 @@
 import argparse
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
 import time
+from collections import deque
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -287,15 +290,29 @@ def failing(report):
     return [result["name"] for result in report["results"] if result["status"] != "pass"]
 
 
-def validate(problem, collections, write=False, log=print):
+def static_checks(problem, collections, write=False):
+    """In-process checks. They load tests.py and solution.py through the
+    practice_check module globals, sys.path and sys.modules, so they must run
+    one problem at a time. Returns (meta, found, final_result_or_None)."""
     meta = json.loads((problem / "meta.json").read_text())
     missing = [name for name in REQUIRED_FILES if not (problem / name).exists() and not (write and name == "fixtures.json")]
     if missing:
-        return {"id": problem.name, "problems": [f"missing {name}" for name in missing], "mutants": {}}
+        return meta, [], {"id": problem.name, "problems": [f"missing {name}" for name in missing], "mutants": {}}
     found = meta_problems(problem, meta, collections)
     if found:
-        return {"id": problem.name, "problems": found, "mutants": {}}
+        return meta, found, {"id": problem.name, "problems": found, "mutants": {}}
     found += shape_problems(problem) + mutant_shape_problems(problem) + entry_problems(problem, meta) + leak_problems(problem) + layer_problems(problem) + fixture_problems(problem, write)
+    return meta, found, None
+
+
+def validate(problem, collections, write=False, log=print):
+    meta, found, result = static_checks(problem, collections, write)
+    return result or candidate_checks(problem, meta, found)
+
+
+def candidate_checks(problem, meta, found):
+    """Run the solution, starter and mutants in subprocesses. Safe to run for
+    several problems at once."""
     limit = meta["time_limit_s"] or DEFAULT_LIMIT
     caught = {}
     report, elapsed, error = run_candidate(problem, problem / "solution.py", limit)
@@ -329,7 +346,12 @@ def main(argv=None):
     parser.add_argument("ids", nargs="*", help="problem ids. The default is every problem")
     parser.add_argument("--write", action="store_true", help="write fixtures.json from solution.py before the checks")
     parser.add_argument("--summary", help="write a JSON summary to this file")
+    parser.add_argument("--jobs", default="1", metavar="N", help="problems checked at once; 0 or auto means the CPU count. Capped at the CPU count because solution.py must finish within a third of its time limit, measured in wall time. --write always runs one at a time")
     args = parser.parse_args(argv)
+    if args.jobs == "auto":
+        args.jobs = "0"
+    if not args.jobs.isdigit():
+        parser.error("--jobs must be a non-negative integer or auto")
     collections = load_collections()
     found = []
     ids = {item["id"] for item in collections}
@@ -340,14 +362,35 @@ def main(argv=None):
     for name in unknown:
         found.append(f"unknown problem {name}")
     results = []
-    for problem in targets:
-        result = validate(problem, collections, args.write)
+
+    def show(result):
         results.append(result)
         mark = "ok" if not result["problems"] else "FAIL"
         mutants = ", ".join(f"{name}: {'/'.join(layers) or '-'}" for name, layers in result["mutants"].items())
         print(f"{mark:4} {result['id']:32} {len(result['mutants'])} mutants caught ({mutants}) {result.get('seconds', 0)}s")
         for problem_text in result["problems"]:
             print(f"       {problem_text}")
+
+    cpus = os.cpu_count() or 1
+    jobs = 1 if args.write else min(int(args.jobs) or cpus, cpus)
+    if jobs == 1:
+        for problem in targets:
+            show(validate(problem, collections, args.write))
+    else:
+        pending = deque()
+        with ThreadPoolExecutor(max_workers=jobs) as executor:
+            for problem in targets:
+                meta, problem_found, result = static_checks(problem, collections, args.write)
+                if result:
+                    future = Future()
+                    future.set_result(result)
+                else:
+                    future = executor.submit(candidate_checks, problem, meta, problem_found)
+                pending.append(future)
+                while pending and pending[0].done():
+                    show(pending.popleft().result())
+            while pending:
+                show(pending.popleft().result())
     used = {name for problem in targets for name in json.loads((problem / "meta.json").read_text()).get("collections", [])}
     if not args.ids:
         for item in collections:

@@ -71,13 +71,30 @@ on:
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
+      - "scripts/ci/**"
+      - "scripts/project_test.py"
+      - "scripts/test_ui_display.js"
+      - "scripts/test_attribute_safety.js"
+      - "scripts/test_project_layout.js"
+      - "scripts/audit_figure_localization.js"
+      - ".github/workflows/build.yml"
       - "scripts/playground/**"
   pull_request:
 
+# 同一 PR 的新推送取消旧运行；main 上的每次推送都跑完。
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# 检查按依赖和耗时拆成并行 job，互相独立的检查在 job 内由 scripts/ci/parallel.mjs 并发运行；
+# 每个 job 的检查集合与拆分前的单个 build job 相同，只改变调度方式。
 jobs:
-  build:
-    name: build site
+  site:
+    name: site build and contracts
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,37 +103,25 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - name: build data.js
-        run: node site/build.js
-      - name: 冻结速查表英文证据来源（不将英文行号冒充中文行号）
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+          cache: false
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
+      - name: 构建站点，同时取得冻结证据来源
         run: |
-          git fetch --no-tags https://github.com/rohitg00/ai-engineering-from-scratch.git 45fa4084de6ba2f88fa96a41e69efa2166f868b3
-          mkdir -p "$RUNNER_TEMP/aifs-cheatsheet-evidence"
-          git archive 45fa4084de6ba2f88fa96a41e69efa2166f868b3 phases manuals projects cheatsheets | tar -x -C "$RUNNER_TEMP/aifs-cheatsheet-evidence"
-          echo 45fa4084de6ba2f88fa96a41e69efa2166f868b3 > "$RUNNER_TEMP/aifs-cheatsheet-evidence/.aifs-upstream-revision"
-          echo "AIFS_CHEATSHEET_EVIDENCE_ROOT=$RUNNER_TEMP/aifs-cheatsheet-evidence" >> "$GITHUB_ENV"
-      - name: 冻结本轮更新的速查表证据来源
-        run: |
-          git fetch --no-tags https://github.com/rohitg00/ai-engineering-from-scratch.git 3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a
-          mkdir -p "$RUNNER_TEMP/aifs-cheatsheet-evidence-updated"
-          git archive 3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a phases manuals projects cheatsheets | tar -x -C "$RUNNER_TEMP/aifs-cheatsheet-evidence-updated"
-          echo 3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a > "$RUNNER_TEMP/aifs-cheatsheet-evidence-updated/.aifs-upstream-revision"
-          echo "AIFS_CHEATSHEET_EVIDENCE_ROOTS=$RUNNER_TEMP/aifs-cheatsheet-evidence:$RUNNER_TEMP/aifs-cheatsheet-evidence-updated" >> "$GITHUB_ENV"
-      - name: 冻结题库场景证据来源（中文手册已翻译，逐字节比对只认英文上游）
-        run: |
-          git fetch --no-tags --depth=1 https://github.com/rohitg00/ai-engineering-from-scratch.git 8fec9cc19ee7c73b92582899b5455333d30d718e
-          mkdir -p "$RUNNER_TEMP/aifs-interview-evidence"
-          git archive 8fec9cc19ee7c73b92582899b5455333d30d718e manuals | tar -x -C "$RUNNER_TEMP/aifs-interview-evidence"
-          echo 8fec9cc19ee7c73b92582899b5455333d30d718e > "$RUNNER_TEMP/aifs-interview-evidence/.aifs-upstream-revision"
-          echo "AIFS_EVIDENCE_ROOT=$RUNNER_TEMP/aifs-interview-evidence" >> "$GITHUB_ENV"
-      - name: verify output
-        run: |
-          test -f site/data.js || { echo "data.js 未生成"; exit 1; }
-          grep -q "const PHASES" site/data.js || { echo "PHASES 缺失"; exit 1; }
-          echo "✅ 站点构建成功，data.js 已生成"
-      - name: 课程数一致性校验（防 README/ROADMAP 课数漂移）
-        run: node site/build.js --check
-      - name: 中文数学与速查表校验
+          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
+          fetch=$!
+          node site/build.js
+          wait "$fetch"
+      - name: 下载并校验锁定版本的 KaTeX
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -131,89 +136,119 @@ jobs:
           if (actual !== integrity) throw new Error('Pinned KaTeX integrity mismatch');
           fs.writeFileSync(process.env.RUNNER_TEMP + '/aieng-katex.cjs', bytes);
           NODE
-          node scripts/check_lesson_math.js --katex "$RUNNER_TEMP/aieng-katex.cjs"
-          node site/build-cheatsheets.js --check
-          node site/build-cheatsheets.js --check-quality
+      - name: 站点、课程、认证、Agent 接口与手册契约（并行）
+        run: |
+          node scripts/ci/parallel.mjs <<'TASKS'
+          data.js 已生成 :: grep -q "const PHASES" site/data.js
+          课程数一致性（防 README/ROADMAP 课数漂移） :: node site/build.js --check
+          中文数学公式 :: node scripts/check_lesson_math.js --katex "$RUNNER_TEMP/aieng-katex.cjs"
+          速查表内容、覆盖与证据 :: node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality
+          中文课程结构与站内链接 :: python3 scripts/audit_lessons.py --strict
+          Claude 认证课程合约 :: python3 scripts/audit_certifications.py
+          认证学习计划调度回归 :: python3 scripts/test_audit_certifications.py
+          MCPA wire checker 回归 :: python3 scripts/test_check_mcpa_wire.py
+          MCPA 课程与认证题结构审计 :: python3 scripts/audit_mcpa.py
+          MCPA 审计回归 :: python3 scripts/test_audit_mcpa.py
+          MCPA 课程 transcript 协议 :: python3 scripts/check_mcpa_wire.py
+          认证补强引用完整性 :: python3 scripts/backfill_certification_references.py --check
+          认证课程实验测试 :: find certifications -path '*/lessons/*/code/tests/test_*.py' -print0 | xargs -0 -r -n1 python3
+          认证课程 demo :: find certifications -path '*/lessons/*/code/main.py' -print0 | xargs -0 -r -n1 python3
+          站点 JavaScript 语法 :: find site -maxdepth 1 -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          部署函数文件追踪与独立 bundle :: npm install --prefix "$RUNNER_TEMP/function-trace" --no-save --no-package-lock @vercel/nft@1.5.0 @vercel/routing-utils@6.6.0 && NODE_PATH="$RUNNER_TEMP/function-trace/node_modules" node --test scripts/test_function_bundles.js
+          Agent 内容协商、REST 和 MCP 协议 :: node scripts/test_agent_negotiation.js && node scripts/test_agent_api.js && node scripts/test_api_state.js && node scripts/test_agent_wire.js
+          Agent 搜索接口与发现元数据 :: node --test scripts/test_agent_search.js
+          Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
+          SEO 路由与服务端降级页 :: node scripts/test_seo_routes.js
+          站点构建产物与学习路径 :: node site/test_build_artifacts.js && node site/test_learning_paths.js && node site/test_static_preview_routes.js
+          课程导师 Skill Bundle :: python3 scripts/test_skill_artifact_bundles.py
+          课程页移动端布局合约 :: node scripts/test_lesson_mobile_css.js
+          测验答案位置去偏 :: python3 scripts/debias_quizzes.py --check
+          测验重排语义 :: if git diff --quiet HEAD^ -- scripts/debias_quizzes.py; then echo "去偏算法未变更，跳过迁移语义审计"; else python3 scripts/audit_quiz_debias.py --base HEAD^; fi
+          统计数值回归 :: python3 phases/01-math-foundations/15-statistics-for-ml/code/test_statistics.py
+          去偏锚点回归 :: python3 scripts/test_debias_quizzes.py
+          交互图表按需加载 :: node scripts/check_figure_loader.js && node scripts/check_figure_locales.js && node scripts/test_figures_i18n_zh.js
+          浏览器朗读 :: node scripts/test_tts.js
+          演练场界面与运行时客户端 :: node --test site/test_playground_ui.mjs site/test_playground_runtime_client.mjs
+          Hub 与手册审计 :: node scripts/check_hubs.js && node scripts/audit_manuals.js --skip-capture && node scripts/check_manual_outputs.js
+          手册图表 :: for manual in a2a-101 docker-sandboxes-101 agent-substrate-101 langchain-101; do node manuals/_shared/figkit.js check "manuals/$manual"; done
+          手册运行记录 :: (cd manuals/agent-substrate-101 && python3 capture/run.py --check) && (cd manuals/langchain-101 && python3 capture/run.py --check) && python3 manuals/a2a-101/tests/test_static_contract.py
+          OG 卡片 :: node scripts/test_og.js && node scripts/check_og_cards.js --require-manifests
+          TASKS
+
+  integration:
+    name: site integration suite
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+          cache: false
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-all-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
+      - name: 构建站点，同时取得冻结证据来源并准备 Rust 运行器
+        run: |
+          scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
+          fetch=$!
+          (rustup toolchain install stable --profile minimal && rustup default stable) &
+          rust=$!
+          node site/build.js
+          wait "$fetch"
+          wait "$rust"
+      # 这组测试会真实编译并运行 Rust/Go/TypeScript 学习者代码（单个用例有 30s 上限），
+      # 单独占一台 runner，不与 site job 的其他检查抢 CPU；node --test 自身仍按文件并行。
+      - name: 项目、图表、Hub、手册与课程读取集成回归
+        run: node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
+
+  interviews:
+    name: interview bank and scenario evidence
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: 缓存冻结证据来源（内容由脚本中的固定提交决定）
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/aifs-*
+          key: aifs-evidence-interview-${{ hashFiles('scripts/ci/fetch-evidence.sh') }}
+      - name: 冻结题库场景证据来源（中文手册已翻译，逐字节比对只认英文上游）
+        run: scripts/ci/fetch-evidence.sh interview
       - name: 题库结构、链接与场景证据校验
         run: |
-          node scripts/interviews/validate.js --check-readmes
-          node --test scripts/interviews/test_validate.js
-      - name: 中文课程结构与站内链接校验
-        run: python3 scripts/audit_lessons.py --strict
-      - name: Claude 认证课程合约校验
-        run: python3 scripts/audit_certifications.py
-      - name: 认证学习计划调度回归
-        run: python3 scripts/test_audit_certifications.py
-      - name: MCPA wire checker 回归
-        run: python3 scripts/test_check_mcpa_wire.py
-      - name: MCPA 课程与认证题结构审计
-        run: python3 scripts/audit_mcpa.py
-      - name: MCPA 审计回归
-        run: python3 scripts/test_audit_mcpa.py
-      - name: MCPA 课程 transcript 协议校验
-        run: python3 scripts/check_mcpa_wire.py
-      - name: 认证补强引用完整性
-        run: python3 scripts/backfill_certification_references.py --check
-      # audit_certifications.py 校验答案位置、长度可预测性和多选组合分布，
-      # 以题目结构与答案分布作为中文认证题的校验依据。
-      - name: 运行认证课程实验测试
-        run: find certifications -path '*/lessons/*/code/tests/test_*.py' -print0 | xargs -0 -r -n1 python3
-      - name: 运行认证课程 demo
-        run: find certifications -path '*/lessons/*/code/main.py' -print0 | xargs -0 -r -n1 python3
-      - name: 站点 JavaScript 语法校验
-        run: find site -maxdepth 1 -name '*.js' -print0 | xargs -0 -r -n1 node --check
-      - name: 部署函数文件追踪与独立 bundle 运行
-        run: |
-          npm install --prefix "$RUNNER_TEMP/function-trace" --no-save --no-package-lock @vercel/nft@1.5.0 @vercel/routing-utils@6.6.0
-          NODE_PATH="$RUNNER_TEMP/function-trace/node_modules" node --test scripts/test_function_bundles.js
-      - name: Agent 内容协商、REST 和 MCP 协议回归
-        run: |
-          node scripts/test_agent_negotiation.js
-          node scripts/test_agent_api.js
-          node scripts/test_api_state.js
-          node scripts/test_agent_wire.js
-      - name: Agent 搜索接口、精简 llms.txt 与发现元数据
-        run: node --test scripts/test_agent_search.js
-      - name: Agent 可读性与公开资源契约
-        run: python3 scripts/test_agent_readiness.py
-      - name: SEO 路由与服务端降级页
-        run: node scripts/test_seo_routes.js
-      - name: 站点构建产物与学习路径契约
-        run: |
-          node site/test_build_artifacts.js
-          node site/test_learning_paths.js
-          node site/test_static_preview_routes.js
-      - name: 课程导师 Skill Bundle 回归
-        run: python3 scripts/test_skill_artifact_bundles.py
-      - name: 课程页移动端布局合约
-        run: node scripts/test_lesson_mobile_css.js
-      - name: 测验答案位置去偏校验
-        run: python3 scripts/debias_quizzes.py --check
-      - name: 测验重排语义校验
-        run: |
-          if git diff --quiet HEAD^ -- scripts/debias_quizzes.py; then
-            echo "去偏算法未变更，跳过迁移语义审计"
-          else
-            python3 scripts/audit_quiz_debias.py --base HEAD^
-          fi
-      - name: 统计数值回归校验
-        run: python3 phases/01-math-foundations/15-statistics-for-ml/code/test_statistics.py
-      - name: 去偏锚点回归校验
-        run: python3 scripts/test_debias_quizzes.py
-      - name: 交互图表按需加载校验
-        run: |
-          node scripts/check_figure_loader.js
-          node scripts/check_figure_locales.js
-          node scripts/test_figures_i18n_zh.js
-      - name: 浏览器朗读回归校验
-        run: node scripts/test_tts.js
-      - name: 冻结图表计算 oracle（不依赖浅克隆的 lane 对象）
-        run: |
-          git fetch --no-tags https://github.com/rohitg00/ai-engineering-from-scratch.git 56c886c8821fc488b6f9608895c983d18f0d1ea3
-          mkdir -p "$RUNNER_TEMP/aifs-figure-frozen"
-          git archive 56c886c8821fc488b6f9608895c983d18f0d1ea3 site/figures/projects | tar -x -C "$RUNNER_TEMP/aifs-figure-frozen"
-          echo "AIFS_FIGURE_FROZEN_ROOT=$RUNNER_TEMP/aifs-figure-frozen" >> "$GITHUB_ENV"
-          echo "AIFS_FIGURES_FROZEN_ROOT=$RUNNER_TEMP/aifs-figure-frozen" >> "$GITHUB_ENV"
+          node scripts/ci/parallel.mjs <<'TASKS'
+          题库结构、链接与场景证据 :: node scripts/interviews/validate.js --check-readmes
+          题库校验器回归 :: node --test scripts/interviews/test_validate.js
+          TASKS
+
+  projects:
+    name: project reference grading
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -223,12 +258,11 @@ jobs:
           cache: false
       - name: Rust 核心运行器
         run: rustup toolchain install stable --profile minimal && rustup default stable
-      - name: 项目严格离线参考评分（缺运行时或 skip 均失败）
+      - name: 项目严格离线参考评分（缺运行时或 skip 均失败；项目间并行）
         env:
-          PYTHONDONTWRITEBYTECODE: "1"
           GOPROXY: "off"
           GOSUMDB: "off"
-        run: python3 scripts/project_test.py --all --solution --strict --report "$RUNNER_TEMP/project-grade.json"
+        run: python3 scripts/project_test.py --all --solution --strict --jobs 0 --report "$RUNNER_TEMP/project-grade.json"
       - name: 逆向验证器真实对象回归
         run: |
           command -v clang
@@ -236,56 +270,108 @@ jobs:
           # Apple clang 冻结字节与 macOS 运行记录不要求 Linux 编译器重现；
           # 此 gate 运行可移植的真实重定位边界，包含符号、addend 和节偏移。
           python3 -m unittest discover -s phases/13-tools-and-protocols/45-ai-assisted-reverse-engineering/code/tests -k ByteFieldTests -v
-      - name: 项目、图表、Hub、手册与课程读取集成回归
-        env:
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: |
-          node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
-          node --test site/test_playground_ui.mjs site/test_playground_runtime_client.mjs
-          node scripts/check_hubs.js
-          node scripts/audit_manuals.js --skip-capture
-          node scripts/check_manual_outputs.js
-          node manuals/_shared/figkit.js check manuals/a2a-101
-          node manuals/_shared/figkit.js check manuals/docker-sandboxes-101
-          node manuals/_shared/figkit.js check manuals/agent-substrate-101
-          (cd manuals/agent-substrate-101 && python3 capture/run.py --check)
-          node manuals/_shared/figkit.js check manuals/langchain-101
-          (cd manuals/langchain-101 && python3 capture/run.py --check)
-          python3 manuals/a2a-101/tests/test_static_contract.py
-          node scripts/test_og.js
-          node scripts/check_og_cards.js --require-manifests
-      - name: 编程练习真实参考解与错误实现校验
+
+  practice:
+    name: practice reference solutions and mutants
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 编程练习真实参考解与错误实现校验（题目间并行）
         run: |
           python3 -m pip install 'numpy>=2.2,<3'
           python3 scripts/practice/test_harness.py
-          python3 scripts/practice/validate.py
+          python3 scripts/practice/validate.py --jobs 0
           node site/build-practice.js --check
+
+  browser:
+    name: real DOM ${{ matrix.group }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [display, safety]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: build site
+        run: node site/build.js
       - name: 真实 DOM 安全与有界显示回归（非视觉验收）
+        env:
+          GROUP: ${{ matrix.group }}
         run: |
           CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$CHROME_PATH" || { echo "缺少 Chrome，真实 DOM gate 未执行"; exit 1; }
           export CHROME_PATH
-          node scripts/test_attribute_safety.js
-          node scripts/test_project_layout.js
-          node scripts/test_ui_display.js
-          node scripts/audit_figure_localization.js --mode dynamic --check --output "$RUNNER_TEMP/figure-localization.json"
+          # 有界显示回归自身用多个浏览器窗口并发，单独占一台 runner；其余三项共用另一台。
+          case "$GROUP" in
+            display) node scripts/test_ui_display.js ;;
+            safety)
+              node scripts/ci/parallel.mjs <<'TASKS'
+          属性注入安全 :: node scripts/test_attribute_safety.js
+          项目页布局 :: node scripts/test_project_layout.js
+          图表动态本地化 :: node scripts/audit_figure_localization.js --mode dynamic --check --output "$RUNNER_TEMP/figure-localization.json"
+          TASKS
+              ;;
+            *) echo "unknown group $GROUP"; exit 1 ;;
+          esac
+
+  figures:
+    name: figure geometry ${{ matrix.shard }}/4
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      # 几何审计量的是中文字形的真实宽高；runner 默认没有中日韩字体，汉字会回退成方框，测得的文字框与线上不一致。
+      # 缓存的是发行版的 fonts-noto-cjk 包本身，dpkg 安装与 apt 安装得到相同的字体文件和 fontconfig 配置。
+      - name: 缓存中文字体包
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fonts-noto-cjk
+          key: fonts-noto-cjk-ubuntu-26.04-v1
+      - name: 安装中文字体与 puppeteer-core
+        run: |
+          if ! ls ~/.cache/fonts-noto-cjk/fonts-noto-cjk_*.deb >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            mkdir -p ~/.cache/fonts-noto-cjk
+            (cd ~/.cache/fonts-noto-cjk && apt-get download fonts-noto-cjk)
+          fi
+          sudo dpkg -i ~/.cache/fonts-noto-cjk/fonts-noto-cjk_*.deb
+          fc-list :lang=zh family | grep -q . || { echo "缺少中文字体，图表几何审计结果不可信"; exit 1; }
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/figures" puppeteer-core@24.10.0
       - name: 课程图表几何审计（中文标签不重叠、不出界、桌面不意外横向滚动）
         env:
           PUPPETEER_SKIP_DOWNLOAD: "1"
         run: |
           node --test scripts/test_audit_lesson_figures.js
-          # 几何审计量的是中文字形的真实宽高；runner 默认没有中日韩字体，汉字会回退成方框，测得的文字框与线上不一致。
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
-          fc-list :lang=zh family | grep -q . || { echo "缺少中文字体，图表几何审计结果不可信"; exit 1; }
-          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/figures" puppeteer-core@24.10.0
           CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$CHROME_PATH" || { echo "缺少 Chrome，图表几何审计未执行"; exit 1; }
-          CHROME_PATH="$CHROME_PATH" NODE_PATH="$RUNNER_TEMP/figures/node_modules" node scripts/audit_lesson_figures.js --shots "$RUNNER_TEMP/figure-shots"
+          CHROME_PATH="$CHROME_PATH" NODE_PATH="$RUNNER_TEMP/figures/node_modules" node scripts/audit_lesson_figures.js \
+            --shard ${{ matrix.shard }}/4 --concurrency "$(nproc)" --shots "$RUNNER_TEMP/figure-shots"
       - name: 上传失败图表截图
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: figure-audit-shots
+          name: figure-audit-shots-${{ matrix.shard }}
           path: ${{ runner.temp }}/figure-shots
           if-no-files-found: ignore
           retention-days: 7
@@ -326,42 +412,33 @@ jobs:
           fi
           node scripts/playground/verify.mjs --check
 
-  lesson-ports:
-    name: lesson ports compile and run
+
+  ports-rust-go:
+    name: Rust and Go lesson ports
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: single-file Rust lessons build without warnings and run
-        run: |
-          for file in $(git ls-files 'phases/*/code/*.rs'); do
-            [ -f "$(dirname "$file")/Cargo.toml" ] && continue
-            echo "::group::$file"
-            rustc --edition 2021 -D warnings -O -o "$RUNNER_TEMP/lesson" "$file"
-            timeout 120 "$RUNNER_TEMP/lesson" > /dev/null
-            echo "::endgroup::"
-          done
-      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9  # v2
-        with:
-          version: "1"
-      - name: Julia lesson ports run
-        run: |
-          failed=0
-          for file in $(git ls-files 'phases/*/code/*.jl'); do
-            [ -f "$(dirname "$file")/Project.toml" ] && continue
-            echo "::group::$file"
-            if ! (cd "$RUNNER_TEMP" && timeout 300 julia --startup-file=no "$GITHUB_WORKSPACE/$file" < /dev/null > /dev/null); then
-              echo "::error file=$file::Julia execution failed: $file"
-              failed=1
-            fi
-            echo "::endgroup::"
-          done
-          exit "$failed"
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff  # v5
         with:
           go-version: "1.24"
           cache: false
-      - name: Go lesson ports format, vet and run
+      # Rust 与 Go 两组互不相关，各自按原样逐课串行，两组同时跑；各自输出写入日志后再显示。
+      - name: Rust and Go lesson ports build, vet and run
         run: |
+          cat > "$RUNNER_TEMP/rust-ports.sh" <<'SH'
+          set -eo pipefail
+          lesson="$RUNNER_TEMP/rust-lesson"
+          for file in $(git ls-files 'phases/*/code/*.rs'); do
+            [ -f "$(dirname "$file")/Cargo.toml" ] && continue
+            echo "::group::$file"
+            rustc --edition 2021 -D warnings -O -o "$lesson" "$file"
+            timeout 120 "$lesson" > /dev/null
+            echo "::endgroup::"
+          done
+          SH
+          cat > "$RUNNER_TEMP/go-ports.sh" <<'SH'
+          set -eo pipefail
           for file in $(git grep -l 'Go port of .*Go standard library only' -- 'phases/*/code/*.go'); do
             echo "::group::$file"
             test -z "$(gofmt -l "$file")"
@@ -369,10 +446,56 @@ jobs:
             (cd "$RUNNER_TEMP" && timeout 120 go run "$GITHUB_WORKSPACE/$file" < /dev/null > /dev/null)
             echo "::endgroup::"
           done
+          SH
+          bash "$RUNNER_TEMP/rust-ports.sh" > "$RUNNER_TEMP/rust-ports.log" 2>&1 & rust=$!
+          bash "$RUNNER_TEMP/go-ports.sh" > "$RUNNER_TEMP/go-ports.log" 2>&1 & go=$!
+          status=0
+          wait "$rust" || { status=1; echo "::error::Rust lesson ports failed"; }
+          wait "$go" || { status=1; echo "::error::Go lesson ports failed"; }
+          echo "::group::Rust log"; cat "$RUNNER_TEMP/rust-ports.log"; echo "::endgroup::"
+          echo "::group::Go log"; cat "$RUNNER_TEMP/go-ports.log"; echo "::endgroup::"
+          exit "$status"
+
+  ports-julia:
+    name: Julia lesson ports
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9  # v2
+        with:
+          version: "1"
+      - name: Julia lesson ports run（课程间并行）
+        run: |
+          for file in $(git ls-files 'phases/*/code/*.jl'); do
+            [ -f "$(dirname "$file")/Project.toml" ] || echo "$file"
+          done > "$RUNNER_TEMP/julia-ports.txt"
+          # 每课独立进程、互不共享状态；全部跑完再汇总失败，与串行版一样逐个报告。
+          xargs -P "$(nproc)" -I {} sh -c '
+            if (cd "$RUNNER_TEMP" && timeout 300 julia --startup-file=no "$GITHUB_WORKSPACE/$1" < /dev/null > /dev/null); then
+              echo "ok $1"
+            else
+              echo "::error file=$1::Julia execution failed: $1"
+              exit 1
+            fi' _ {} < "$RUNNER_TEMP/julia-ports.txt"
+
+  ports-typescript:
+    name: TypeScript lesson ports ${{ matrix.shard }}/2
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: "22"
       - name: TypeScript lesson ports type-check and run
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 2
         run: |
           npm install --prefix "$RUNNER_TEMP/ts" --no-save --no-package-lock tsx@4.19.2 typescript@5.6.3 @types/node@22.10.2
           bin="$RUNNER_TEMP/ts/node_modules/.bin"
@@ -382,21 +505,34 @@ jobs:
           done < <(git grep -l 'TypeScript port of .*Node standard library only' -- 'phases/*/code/*.ts')
           [ ${#all_files[@]} -eq 0 ] && exit 0
 
-          echo "::group::TypeScript type-check (${#all_files[@]} files)"
-          "$bin/tsc" --strict --noEmit --target es2022 --module nodenext --moduleResolution nodenext \
-            --moduleDetection force --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "${all_files[@]}"
-          echo "::endgroup::"
+          # 类型检查是一次整体 tsc 调用，只在第 1 片做；运行按文件序号轮流分到各片。
+          if [ "$SHARD" = 1 ]; then
+            "$bin/tsc" --strict --noEmit --target es2022 --module nodenext --moduleResolution nodenext \
+              --moduleDetection force --types node --typeRoots "$RUNNER_TEMP/ts/node_modules/@types" "${all_files[@]}" \
+              > "$RUNNER_TEMP/tsc.log" 2>&1 &
+            tsc=$!
+          fi
 
-          echo "::group::TypeScript run"
+          echo "::group::TypeScript run (shard $SHARD/$SHARDS)"
           run_files=()
+          index=0
           for file in "${all_files[@]}"; do
             case "$file" in
-              */code/lab.ts|*/code/experiments/*.ts) ;;
-              *) run_files+=("$file") ;;
+              */code/lab.ts|*/code/experiments/*.ts) continue ;;
             esac
+            [ $((index % SHARDS + 1)) -eq "$SHARD" ] && run_files+=("$file")
+            index=$((index + 1))
           done
 
           cores=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
           printf "%s\n" "${run_files[@]}" | xargs -P "$cores" -n 1 -I {} \
             sh -c 'NODE_NO_WARNINGS=1 timeout 120 "$1" "$2" > /dev/null || { echo "::error file=$2::TypeScript execution failed: $2"; exit 1; }' _ "$bin/tsx" {}
           echo "::endgroup::"
+
+          if [ -n "${tsc:-}" ]; then
+            echo "::group::TypeScript type-check (${#all_files[@]} files)"
+            status=0; wait "$tsc" || status=$?
+            cat "$RUNNER_TEMP/tsc.log"
+            echo "::endgroup::"
+            [ "$status" -eq 0 ] || { echo "::error::TypeScript type-check failed"; exit 1; }
+          fi

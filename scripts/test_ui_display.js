@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
+const os = require('node:os');
 const vm = require('node:vm');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
@@ -10,12 +11,14 @@ const assert = require('node:assert/strict');
 const rootFlag = process.argv.indexOf('--root');
 const root = rootFlag < 0 ? path.resolve(__dirname, '..') : path.resolve(process.argv[rootFlag + 1]);
 const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const concurrency = process.env.UI_DISPLAY_CONCURRENCY === undefined ? Math.min(6, os.availableParallelism()) : Number(process.env.UI_DISPLAY_CONCURRENCY);
 const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const longChinese = '这是一个需要保持完整可访问名称的很长中文阶段名称'.repeat(4);
 const longMixed = 'LLM Engineering 与需要验证的中文阶段名称 Long Delivery Pipeline '.repeat(3);
 
 async function main() {
   if (!fs.existsSync(chromePath)) throw Error('UI display gate requires Chrome; set CHROME_PATH');
+  if (!Number.isInteger(concurrency) || concurrency < 1) throw Error('UI_DISPLAY_CONCURRENCY must be a positive integer');
   const data = vm.runInNewContext(fs.readFileSync(path.join(root, 'site/data.js'), 'utf8') + '\n({PHASES,ROADMAP_PREREQS})');
   const sourceServer = require(path.join(root, 'scripts/serve-agent-site')).createServer();
   const sourceRequest = sourceServer.listeners('request')[0];
@@ -31,24 +34,38 @@ async function main() {
     } else sourceRequest(req, res);
   });
   const profile = fs.mkdtempSync('/tmp/aifs-ui-display-');
-  let browser, browserError, socket, watchdog; let sequence = 0;
-  const pending = new Map(), rows = [];
+  let browser, browserError, port, watchdog, timedOut = false;
+  const pages = new Set(), extraTargets = [], rows = [];
+  // One CDP session per page target; the watchdog and finally path reach every session through `pages`.
+  async function connectPage(wsUrl) {
+    const socket = new WebSocket(wsUrl), pending = new Map(); let sequence = 0;
+    await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
+    socket.addEventListener('message', event => { const result = JSON.parse(event.data), operation = pending.get(result.id); if (!operation) return; pending.delete(result.id); if (result.error) operation.reject(Error(JSON.stringify(result.error))); else operation.resolve(result.result); });
+    const fail = error => { for (const operation of pending.values()) operation.reject(error); pending.clear(); };
+    socket.addEventListener('close', () => fail(Error(timedOut ? 'UI DOM gate timeout' : 'CDP socket closed')));
+    const command = (method, params = {}) => new Promise((resolve, reject) => {
+      if (timedOut) return reject(Error('UI DOM gate timeout'));
+      if (socket.readyState !== WebSocket.OPEN) return reject(Error('CDP socket closed'));
+      const id = ++sequence; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params }));
+    });
+    const evaluate = async expression => { const result = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw Error(result.exceptionDetails.text); return result.result.value; };
+    const page = { socket, command, evaluate, fail, close: () => { pages.delete(page); socket.close(); } };
+    pages.add(page);
+    return page;
+  }
   try {
     server.listen(0, '127.0.0.1'); await once(server, 'listening');
     browser = spawn(chromePath, ['--headless=new', '--disable-gpu', '--disable-extensions', '--disable-background-networking', '--no-first-run', '--no-default-browser-check', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
     browser.on('error', error => { browserError = error; });
     const active = path.join(profile, 'DevToolsActivePort');
-    for (let i = 0; i < 200 && !browserError && !fs.existsSync(active); i++) await delay(50);
+    // 轮询到 DevToolsActivePort 出现即继续；30s 上限只决定真正启动失败时多久报错（CI 上多个浏览器检查同时启动）。
+    for (let i = 0; i < 600 && !browserError && !fs.existsSync(active); i++) await delay(50);
     if (browserError) throw browserError;
     if (!fs.existsSync(active)) throw Error('Chrome startup failed; not a passing UI gate');
-    const port = fs.readFileSync(active, 'utf8').split('\n')[0];
+    port = fs.readFileSync(active, 'utf8').split('\n')[0];
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-    socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
-    await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
-    socket.addEventListener('message', event => { const result = JSON.parse(event.data), operation = pending.get(result.id); if (!operation) return; pending.delete(result.id); if (result.error) operation.reject(Error(JSON.stringify(result.error))); else operation.resolve(result.result); });
-    const command = (method, params = {}) => new Promise((resolve, reject) => { const id = ++sequence; pending.set(id, { resolve, reject }); socket.send(JSON.stringify({ id, method, params })); });
-    const evaluate = async expression => { const result = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (result.exceptionDetails) throw Error(result.exceptionDetails.text); return result.result.value; };
-    watchdog = setTimeout(() => { for (const operation of pending.values()) operation.reject(Error('UI DOM gate timeout')); socket.close(); }, 90000);
+    const { command, evaluate } = await connectPage(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
+    watchdog = setTimeout(() => { timedOut = true; for (const page of pages) { page.fail(Error('UI DOM gate timeout')); page.socket.close(); } }, 90000);
     await command('Page.enable'); await command('Network.setCacheDisabled', { cacheDisabled: true });
     for (const width of [390, 1440]) for (const kind of ['long', 'empty']) {
       fixture = kind;
@@ -313,40 +330,65 @@ async function main() {
 
     // Real content: narrow poster tables must stay in the card, not merely in
     // a document whose overflow is hidden. Include all generated topics.
+    // Each (width, file) job runs on one of several page targets: metrics are set before navigation,
+    // exactly as in the serial loop, so every page is still laid out at its width from first load.
     const sheetFiles = fs.readdirSync(path.join(root, 'site/cheatsheets')).filter(file => file.endsWith('.html'));
-    for (const width of [320, 390, 768, 1440]) {
-      await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
-      for (const file of sheetFiles) {
-        await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/cheatsheets/${file}` });
-        let ready = false;
-        for (let attempt = 0; attempt < 100; attempt++) {
-          ready = await evaluate("document.readyState==='complete' && !!document.querySelector('.cs-page')");
-          if (ready) break;
-          await delay(50);
+    const sheetWidths = [320, 390, 768, 1440];
+    const sheetJobs = sheetWidths.flatMap(width => sheetFiles.map(file => ({ width, file })));
+    let sheetFailed = false, sheetChecked = 0;
+    // A separate window per worker keeps every page visible and focused, as the main page is; background tabs
+    // would be hidden and skip rendering work such as requestAnimationFrame.
+    const browserSession = await connectPage((await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl);
+    async function sheetWorker() {
+      const { targetId } = await browserSession.command('Target.createTarget', { url: 'about:blank', newWindow: true });
+      extraTargets.push(targetId);
+      const page = await connectPage(`ws://127.0.0.1:${port}/devtools/page/${targetId}`), { command, evaluate } = page;
+      try {
+        await command('Page.enable'); await command('Network.setCacheDisabled', { cacheDisabled: true });
+        let currentWidth;
+        while (!sheetFailed && sheetJobs.length) {
+          const { width, file } = sheetJobs.shift();
+          if (width !== currentWidth) { await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }); currentWidth = width; }
+          await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/cheatsheets/${file}` });
+          let ready = false;
+          for (let attempt = 0; attempt < 100; attempt++) {
+            ready = await evaluate("document.readyState==='complete' && !!document.querySelector('.cs-page')");
+            if (ready) break;
+            await delay(50);
+          }
+          assert.ok(ready, file + ' did not load');
+          const layout = await evaluate(`({
+            client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+            grid:[...document.querySelectorAll('.cs-tile')].map(tile=>({right:tile.getBoundingClientRect().right,parentRight:tile.parentElement.getBoundingClientRect().right})),
+            tables:[...document.querySelectorAll('.cs-table')].map(table=>({right:table.getBoundingClientRect().right,parentRight:table.closest('.cs-block').getBoundingClientRect().right})),
+            clipped:[...document.querySelectorAll('.cs-table th,.cs-table td')].filter(cell=>cell.scrollWidth>cell.clientWidth+2).map(cell=>cell.textContent.slice(0,60)),
+            diagramLabels:[...document.querySelectorAll('.cs-arch')].filter(svg=>svg.getBoundingClientRect().width>0).flatMap(svg=>[...svg.querySelectorAll('.cs-arch-node')].flatMap(node=>{
+              const box=node.getBBox(),outside=[];
+              for(let text=node.nextElementSibling;text&&!text.classList.contains('cs-arch-node');text=text.nextElementSibling){
+                if(!text.matches('.cs-arch-label,.cs-arch-sub'))continue;
+                const rect=text.getBBox();
+                if(rect.x<box.x-1||rect.x+rect.width>box.x+box.width+1||rect.y<box.y-1||rect.y+rect.height>box.y+box.height+1)outside.push(text.textContent);
+              }
+              return outside;
+            }))
+          })`);
+          assert.ok(layout.scroll <= layout.client + 1, file + ' scrolls horizontally at ' + width);
+          assert.ok(layout.grid.every(box=>box.right<=box.parentRight+1), file + ' tiles escape their grid');
+          assert.ok(layout.tables.every(box=>box.right<=box.parentRight+1), file + ' table escapes its card at ' + width);
+          assert.deepEqual(layout.clipped, [], file + ' has overflowing table-cell content');
+          assert.deepEqual(layout.diagramLabels, [], file + ' SVG labels escape their node boxes at ' + width);
+          sheetChecked++;
         }
-        assert.ok(ready, file + ' did not load');
-        const layout = await evaluate(`({
-          client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
-          grid:[...document.querySelectorAll('.cs-tile')].map(tile=>({right:tile.getBoundingClientRect().right,parentRight:tile.parentElement.getBoundingClientRect().right})),
-          tables:[...document.querySelectorAll('.cs-table')].map(table=>({right:table.getBoundingClientRect().right,parentRight:table.closest('.cs-block').getBoundingClientRect().right})),
-          clipped:[...document.querySelectorAll('.cs-table th,.cs-table td')].filter(cell=>cell.scrollWidth>cell.clientWidth+2).map(cell=>cell.textContent.slice(0,60)),
-          diagramLabels:[...document.querySelectorAll('.cs-arch')].filter(svg=>svg.getBoundingClientRect().width>0).flatMap(svg=>[...svg.querySelectorAll('.cs-arch-node')].flatMap(node=>{
-            const box=node.getBBox(),outside=[];
-            for(let text=node.nextElementSibling;text&&!text.classList.contains('cs-arch-node');text=text.nextElementSibling){
-              if(!text.matches('.cs-arch-label,.cs-arch-sub'))continue;
-              const rect=text.getBBox();
-              if(rect.x<box.x-1||rect.x+rect.width>box.x+box.width+1||rect.y<box.y-1||rect.y+rect.height>box.y+box.height+1)outside.push(text.textContent);
-            }
-            return outside;
-          }))
-        })`);
-        assert.ok(layout.scroll <= layout.client + 1, file + ' scrolls horizontally at ' + width);
-        assert.ok(layout.grid.every(box=>box.right<=box.parentRight+1), file + ' tiles escape their grid');
-        assert.ok(layout.tables.every(box=>box.right<=box.parentRight+1), file + ' table escapes its card at ' + width);
-        assert.deepEqual(layout.clipped, [], file + ' has overflowing table-cell content');
-        assert.deepEqual(layout.diagramLabels, [], file + ' SVG labels escape their node boxes at ' + width);
+      } finally {
+        page.close(); extraTargets.splice(extraTargets.indexOf(targetId), 1);
+        await fetch(`http://127.0.0.1:${port}/json/close/${targetId}`).catch(() => {});
       }
     }
+    await Promise.all(Array.from({ length: concurrency }, () => sheetWorker().catch(error => { sheetFailed = true; throw error; })));
+    browserSession.close();
+    assert.equal(sheetChecked, sheetWidths.length * sheetFiles.length, 'cheat sheet jobs did not all run');
+    // The serial loop left the main page at the last width; later blocks rely on that viewport.
+    await command('Emulation.setDeviceMetricsOverride', { width: sheetWidths.at(-1), height: 900, deviceScaleFactor: 1, mobile: false });
     for (const page of ['contact.html', 'privacy.html', 'developer.html', 'how-to-learn.html']) {
       await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${page}` });
       for (let attempt = 0; attempt < 100; attempt++) {
@@ -454,7 +496,9 @@ async function main() {
     assert.equal(systemTheme.theme, systemTheme.expected);
     console.log('shared header controls: lazy search failure/retry, course result, three theme choices, reload restoration and system mode passed');
   } finally {
-    clearTimeout(watchdog); if (socket) socket.close(); server.closeAllConnections(); server.close();
+    clearTimeout(watchdog); for (const page of [...pages]) page.close();
+    for (const id of extraTargets) await fetch(`http://127.0.0.1:${port}/json/close/${id}`).catch(() => {});
+    server.closeAllConnections(); server.close();
     if (browser && browser.pid && browser.exitCode === null) { const stopped = new Promise(resolve => browser.once('exit', resolve)); browser.kill(); await stopped; }
     fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
   }
