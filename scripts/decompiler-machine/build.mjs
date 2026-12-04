@@ -308,7 +308,7 @@ const html = `<!DOCTYPE html>
       </div>
       <div class="dm-cta">
         <p>从零实现每个工位。</p>
-        <a class="dm-btn dm-btn--primary" href="/lesson?path=phases%2F13-tools-and-protocols%2F32-program-anatomy-elf-from-scratch">从 ELF 读取器开始</a>
+        <a class="dm-btn dm-btn--primary" href="/lessons/13-tools-and-protocols/32-program-anatomy-elf-from-scratch/">从 ELF 读取器开始</a>
         <a class="dm-btn" href="manual-reverse-engineering-101.html">阅读逆向工程入门手册</a>
       </div>
     </section>

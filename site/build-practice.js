@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const markdown = require('./md-render');
 const code = require('./lib/code');
-const { phaseSlug } = require('../lib/hub-routes');
+const { phaseSlug, lessonStaticPath } = require('../lib/hub-routes');
 const { SITE_HEADER } = require('./build-hubs');
 
 const ORIGIN = 'https://aieng-zh.cn';
@@ -338,7 +338,8 @@ function citationHtml(paper) {
 }
 
 function lessonHref(lesson) {
-  return `/lesson?path=${encodeURIComponent(lesson)}`;
+  // 课程用 canonical 静态页地址；非 phases 路径（理论上没有）才回退到旧入口。
+  return lessonStaticPath(lesson) || `/lesson?path=${encodeURIComponent(lesson)}`;
 }
 
 function footer() {

@@ -262,7 +262,7 @@ ${STUDIO ? STUDIO_PANEL : `          <a class="am-btn am-poster" href="anatomy/i
       </div>
       <div class="am-cta">
         <p>从零学习构建每个部件。</p>
-        <a class="am-btn am-btn--primary" href="/lesson.html?path=phases%2F14-agent-engineering%2F01-the-agent-loop">从 agent 循环开始</a>
+        <a class="am-btn am-btn--primary" href="/lessons/14-agent-engineering/01-the-agent-loop/">从 agent 循环开始</a>
         <a class="am-btn" href="catalog.html">浏览完整课程</a>
       </div>
     </section>

@@ -225,7 +225,7 @@ test('the page copy avoids the banned words and outside product names', async ()
 test('every lesson the inspector links to exists', async () => {
   const { INFO } = await import(path.join(dir, 'content.mjs'));
   for (const [part, info] of Object.entries(INFO)) {
-    const target = decodeURIComponent(info.lesson.href.split('path=')[1]);
+    const target = 'phases/' + /^\/lessons\/([^/]+\/[^/]+)\/$/.exec(info.lesson.href)[1];
     assert.ok(fs.existsSync(path.join(root, target, 'docs', 'zh.md')), `${part}: ${target}`);
   }
 });

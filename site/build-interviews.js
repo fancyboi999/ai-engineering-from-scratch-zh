@@ -7,6 +7,7 @@ const markdown = require('./lesson-markdown');
 const code = require('./lib/code');
 const bankLib = require('../scripts/interviews/validate');
 const { SITE_HEADER } = require('./build-hubs');
+const { lessonStaticPath } = require('../lib/hub-routes');
 const { versionHtml } = require('./version-assets');
 
 const ORIGIN = 'https://aieng-zh.cn';
@@ -45,7 +46,8 @@ function siteUrl(repoPath, anchor) {
   const clean = repoPath.replace(/\/+$/, '');
   const hash = anchor ? `#${anchor}` : '';
   let match = /^phases\/(\d\d-[a-z0-9-]+\/\d\d-[a-z0-9-]+)(?:\/.*)?$/.exec(clean);
-  if (match) return `/lesson?path=${encodeURIComponent(`phases/${match[1]}`)}${hash}`;
+  // 课程链接直接写 canonical 的静态页地址，爬虫不必再跟一次 /lesson?path= 的跳转。
+  if (match) return `${lessonStaticPath(`phases/${match[1]}`) || `/lesson?path=${encodeURIComponent(`phases/${match[1]}`)}`}${hash}`;
   match = /^manuals\/([a-z0-9-]+)\/sections\/(.+)\.md$/.exec(clean);
   if (match) {
     const slug = match[2].replace(/^\d+-\d+-/, '').replace(/^r-\d+-/, 'ref-');
