@@ -283,7 +283,7 @@ test('the full screen page uses the loader, stays out of search and links back t
 
 test('CI runs the playground tests in the zh build workflow', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'build.yml'), 'utf8');
-  assert.match(workflow, /node --test (?:--test-shard=\$\{\{ matrix\.shard \}\}\/\d+ )?site\/test\*\.js /, 'the site test glob picks up the .js suites');
+  assert.match(workflow, /node --test site\/test\*\.js /, 'the site test glob picks up the .js suites');
   assert.match(workflow, /node --test site\/test_playground_ui\.mjs site\/test_playground_runtime_client\.mjs/);
   assert.match(workflow, /node --test site\/test_playground_runtime\.mjs scripts\/playground\/test_verify\.mjs/);
 });

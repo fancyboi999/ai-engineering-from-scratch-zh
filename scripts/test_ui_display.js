@@ -12,9 +12,6 @@ const rootFlag = process.argv.indexOf('--root');
 const root = rootFlag < 0 ? path.resolve(__dirname, '..') : path.resolve(process.argv[rootFlag + 1]);
 const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const concurrency = process.env.UI_DISPLAY_CONCURRENCY === undefined ? Math.min(6, os.availableParallelism()) : Number(process.env.UI_DISPLAY_CONCURRENCY);
-// UI_DISPLAY_SHARD=i/n 只检查第 i 份速查表加载（按序号轮流分配）；其余小节每片都完整运行。CI 用它分到多台 runner。
-const shardMatch = /^(\d+)\/(\d+)$/.exec(process.env.UI_DISPLAY_SHARD || '1/1');
-const shard = shardMatch ? { index: Number(shardMatch[1]), count: Number(shardMatch[2]) } : null;
 const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 const longChinese = '这是一个需要保持完整可访问名称的很长中文阶段名称'.repeat(4);
 const longMixed = 'LLM Engineering 与需要验证的中文阶段名称 Long Delivery Pipeline '.repeat(3);
@@ -22,7 +19,6 @@ const longMixed = 'LLM Engineering 与需要验证的中文阶段名称 Long Del
 async function main() {
   if (!fs.existsSync(chromePath)) throw Error('UI display gate requires Chrome; set CHROME_PATH');
   if (!Number.isInteger(concurrency) || concurrency < 1) throw Error('UI_DISPLAY_CONCURRENCY must be a positive integer');
-  if (!shard || shard.index < 1 || shard.index > shard.count) throw Error('UI_DISPLAY_SHARD must be i/n with 1 <= i <= n');
   const data = vm.runInNewContext(fs.readFileSync(path.join(root, 'site/data.js'), 'utf8') + '\n({PHASES,ROADMAP_PREREQS})');
   const sourceServer = require(path.join(root, 'scripts/serve-agent-site')).createServer();
   const sourceRequest = sourceServer.listeners('request')[0];
@@ -338,8 +334,7 @@ async function main() {
     // exactly as in the serial loop, so every page is still laid out at its width from first load.
     const sheetFiles = fs.readdirSync(path.join(root, 'site/cheatsheets')).filter(file => file.endsWith('.html'));
     const sheetWidths = [320, 390, 768, 1440];
-    const sheetJobs = sheetWidths.flatMap(width => sheetFiles.map(file => ({ width, file }))).filter((job, index) => index % shard.count === shard.index - 1);
-    const sheetTotal = sheetJobs.length;
+    const sheetJobs = sheetWidths.flatMap(width => sheetFiles.map(file => ({ width, file })));
     let sheetFailed = false, sheetChecked = 0;
     // A separate window per worker keeps every page visible and focused, as the main page is; background tabs
     // would be hidden and skip rendering work such as requestAnimationFrame.
@@ -391,7 +386,7 @@ async function main() {
     }
     await Promise.all(Array.from({ length: concurrency }, () => sheetWorker().catch(error => { sheetFailed = true; throw error; })));
     browserSession.close();
-    assert.equal(sheetChecked, sheetTotal, 'cheat sheet jobs did not all run');
+    assert.equal(sheetChecked, sheetWidths.length * sheetFiles.length, 'cheat sheet jobs did not all run');
     // The serial loop left the main page at the last width; later blocks rely on that viewport.
     await command('Emulation.setDeviceMetricsOverride', { width: sheetWidths.at(-1), height: 900, deviceScaleFactor: 1, mobile: false });
     for (const page of ['contact.html', 'privacy.html', 'developer.html', 'how-to-learn.html']) {
@@ -434,7 +429,7 @@ async function main() {
       return ['light','dark'].flatMap(theme=>{document.documentElement.setAttribute('data-theme',theme);const style=getComputedStyle(document.documentElement);const probe=document.createElement('span');document.body.appendChild(probe);const colors=['--m-ink-mute','--m-paper','--m-panel','--m-code-bg'].map(key=>{probe.style.color=style.getPropertyValue(key);return luminance(getComputedStyle(probe).color);});probe.remove();return colors.slice(1).map(background=>(Math.max(colors[0],background)+.05)/(Math.min(colors[0],background)+.05));});
     })()`);
     assert.ok(manualContrast.every(ratio=>ratio>=4.5), 'manual muted text contrast: ' + JSON.stringify(manualContrast));
-    console.log(`site layout: ${sheetTotal} of ${sheetWidths.length * sheetFiles.length} cheat sheet page loads (shard ${shard.index}/${shard.count}) at 320/390/768/1440px, four document flows, mobile 404, and 12 muted-text contrasts passed`);
+    console.log(`site layout: ${sheetFiles.length} cheat sheet pages at 320/390/768/1440px, four document flows, mobile 404, and 12 muted-text contrasts passed`);
     // Exercise the real lazy-load boundary, including a failed request and retry.
     await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     await command('Network.enable');

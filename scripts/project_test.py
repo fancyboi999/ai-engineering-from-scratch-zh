@@ -337,7 +337,6 @@ def main(argv=None):
     parser.add_argument("--force", action="store_true", help="配合 --init 覆盖已有文件")
     parser.add_argument("--list", action="store_true", help="列出阶段")
     parser.add_argument("--verbose", action="store_true", help="显示运行器输出（强制串行）")
-    parser.add_argument("--shard", metavar="I/N", help="只评分按项目 ID 排序后第 I 片（共 N 片，轮流分配）；CI 用来把 --all 分到多台机器")
     parser.add_argument("--jobs", default="1", metavar="N",
                         help="并行评分的项目数；0 或 auto 表示 CPU 核数。同一项目的阶段始终串行，输出与报告保持原顺序")
     args = parser.parse_args(argv)
@@ -358,14 +357,6 @@ def main(argv=None):
     jobs = 1 if args.verbose else int(args.jobs) or os.cpu_count() or 1
     try:
         ids = [args.project] if args.project else sorted(p.name for p in PROJECTS.iterdir() if p.is_dir() and not p.name.startswith(("_", ".")) and (p / "project.json").is_file() and json.loads((p / "project.json").read_text()).get("status") == "ready")
-        if args.shard:
-            match = re.fullmatch(r"(\d+)/(\d+)", args.shard)
-            if not match or not 1 <= int(match.group(1)) <= int(match.group(2)):
-                raise ValueError("--shard needs I/N with 1 <= I <= N")
-            if not args.all or args.project:
-                raise ValueError("--shard only applies to --all without a project id")
-            index, count = int(match.group(1)), int(match.group(2))
-            ids = [project_id for position, project_id in enumerate(ids) if position % count == index - 1]
         if not ids:
             raise ValueError("no ready projects found")
         report = {"schemaVersion": 1, "generatedAt": datetime.now(timezone.utc).isoformat(), "projects": [], "certificateEligible": False}

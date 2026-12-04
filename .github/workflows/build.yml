@@ -176,13 +176,9 @@ jobs:
           TASKS
 
   integration:
-    name: site integration suite ${{ matrix.shard }}/2
+    name: site integration suite
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -213,9 +209,9 @@ jobs:
           wait "$fetch"
           wait "$rust"
       # 这组测试会真实编译并运行 Rust/Go/TypeScript 学习者代码（单个用例有 30s 上限），
-      # 不与 site job 的其他检查抢 CPU；node --test 按测试文件分两片，每片内仍按文件并行。
+      # 单独占一台 runner，不与 site job 的其他检查抢 CPU；node --test 自身仍按文件并行。
       - name: 项目、图表、Hub、手册与课程读取集成回归
-        run: node --test --test-shard=${{ matrix.shard }}/2 site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
+        run: node --test site/test*.js lib/test*.js scripts/test_lesson_reader.js scripts/test_site_integration.js scripts/test_hub_negotiation.js scripts/test_reader_sidebar_routes.js
 
   interviews:
     name: interview bank and scenario evidence
@@ -242,13 +238,9 @@ jobs:
           TASKS
 
   projects:
-    name: project reference grading ${{ matrix.shard }}/2
+    name: project reference grading
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -270,7 +262,7 @@ jobs:
         env:
           GOPROXY: "off"
           GOSUMDB: "off"
-        run: python3 scripts/project_test.py --all --solution --strict --jobs 0 --shard ${{ matrix.shard }}/2 --report "$RUNNER_TEMP/project-grade.json"
+        run: python3 scripts/project_test.py --all --solution --strict --jobs 0 --report "$RUNNER_TEMP/project-grade.json"
       - name: 逆向验证器真实对象回归
         run: |
           command -v clang
@@ -306,7 +298,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [display-1, display-2, safety]
+        group: [display, safety]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -322,10 +314,9 @@ jobs:
           CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$CHROME_PATH" || { echo "缺少 Chrome，真实 DOM gate 未执行"; exit 1; }
           export CHROME_PATH
-          # 有界显示回归自身用多个浏览器窗口并发，速查表加载分两片各占一台 runner；其余三项共用另一台。
+          # 有界显示回归自身用多个浏览器窗口并发，单独占一台 runner；其余三项共用另一台。
           case "$GROUP" in
-            display-1) UI_DISPLAY_SHARD=1/2 node scripts/test_ui_display.js ;;
-            display-2) UI_DISPLAY_SHARD=2/2 node scripts/test_ui_display.js ;;
+            display) node scripts/test_ui_display.js ;;
             safety)
               node scripts/ci/parallel.mjs <<'TASKS'
           属性注入安全 :: node scripts/test_attribute_safety.js
@@ -466,13 +457,9 @@ jobs:
           exit "$status"
 
   ports-julia:
-    name: Julia lesson ports ${{ matrix.shard }}/2
+    name: Julia lesson ports
     runs-on: ubuntu-26.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9  # v2
@@ -482,7 +469,7 @@ jobs:
         run: |
           for file in $(git ls-files 'phases/*/code/*.jl'); do
             [ -f "$(dirname "$file")/Project.toml" ] || echo "$file"
-          done | awk -v shard=${{ matrix.shard }} 'NR % 2 == shard % 2' > "$RUNNER_TEMP/julia-ports.txt"
+          done > "$RUNNER_TEMP/julia-ports.txt"
           # 每课独立进程、互不共享状态；全部跑完再汇总失败，与串行版一样逐个报告。
           xargs -P "$(nproc)" -I {} sh -c '
             if (cd "$RUNNER_TEMP" && timeout 300 julia --startup-file=no "$GITHUB_WORKSPACE/$1" < /dev/null > /dev/null); then
