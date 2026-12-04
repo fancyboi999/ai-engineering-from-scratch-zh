@@ -588,7 +588,7 @@ test('shared site asset families use the expected cache keys on every page', () 
 test('every public HTML page shares the real favicon assets', () => {
   const faviconRelease = '20260831a';
   const pages = fs.readdirSync(__dirname)
-    .filter(name => name.endsWith('.html') && !/^google[a-z0-9]+\.html$/i.test(name))
+    .filter(name => name.endsWith('.html') && !/^(?:google[a-z0-9]+|baidu_verify_[A-Za-z0-9_-]+)\.html$/i.test(name))
     .sort();
   const svg = fs.readFileSync(path.join(__dirname, 'favicon.svg'), 'utf8');
   const ico = fs.readFileSync(path.join(__dirname, 'favicon.ico'));
