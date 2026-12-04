@@ -1,24 +1,7 @@
 {
   "base": "f5c9b4ac005ef93cc2200b565387f658660859e9",
   "target": "2ffed0d603f27f40a2b4b14d3afa6280e63eb880",
-  "pending": [
-    {
-      "batch": "seo-834-837",
-      "summary": "课程 JSON-LD 类型/时长/学习目标、git 历史日期与 sitemap lastmod、构建页面课程链接改 canonical（#834 #835 #836 #837）线上验收"
-    },
-    {
-      "batch": "agent-search-833-840",
-      "summary": "Agent 全文搜索接口 /.well-known/search 与 /api/v1/search、精简 llms.txt 与 llms-full.txt（#833 #840）线上验收"
-    },
-    {
-      "batch": "playground-838",
-      "summary": "代码演练场：课程页与 /playground 在浏览器运行课程 Python 代码（#838 及 #842 曲线修复）线上验收"
-    },
-    {
-      "batch": "start-paths-842",
-      "summary": "三种起点学习路径、水平测试、下一步卡片与目录筛选（#842）线上验收"
-    }
-  ],
+  "pending": [],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -449,6 +432,13 @@
         "site/clean-urls.js",
         "site/data.js",
         ".sync-upstream-base",
+        ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "SEO、Agent 搜索、代码演练场与三种起点四个批次（2ffed0d）线上验收并关闭（2026-12-04）",
+      "decision": "连锁 PR #171–#174 依次 squash 合并为 11aacf0e9、2b2fc5a0c、8b489bb1b、d98571281，合并后 main 代码树与 CI 全绿的栈顶逐字节一致，Vercel 生产部署 Ready。通过生产别名实测：/、/lessons/01-math-foundations/08-optimization/、/learning-paths.html、/playground、/playground-map.json、/llms.txt、/llms-full.txt、/sitemap.xml、/developer 均 HTTP 200；课程页 JSON-LD 含 learningResourceType=Build、timeRequired=PT75M、4 条 teaches 与 dateModified=2026-10-26（证明部署时 deepen-history 生效），canonical 指向 aieng-zh.cn；sitemap 1876 条 URL 中 973 条带真实 lastmod；/.well-known/search 中文整句查询首条为注意力机制课，/api/v1/search 英文查询 200；/playground 带 noindex，清单 max-age=0 must-revalidate，538 节有代码、451 节可浏览器运行、Pyodide 314.0.7。真实 Chrome 在生产预渲染课程页打开演练场运行 optimizers.py 退出码 0（166 毫秒）；学习路径页 390 宽选择「我会写代码」后目标面板为中文且无横向溢出。关闭 seo-834-837、agent-search-833-840、playground-838、start-paths-842 四个 pending 批次。",
+      "paths": [
         ".sync-upstream-pending.json"
       ]
     }
