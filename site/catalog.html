@@ -89,6 +89,10 @@
       appearance: none;
     }
 
+    .catalog-filter--pending {
+      visibility: hidden;
+    }
+
     .catalog-count {
       font-family: var(--font-mono);
       font-size: 0.85rem;
@@ -429,10 +433,6 @@
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
-  <meta name="agent:endpoint" content="https://aieng-zh.cn/.well-known/search?q={query}">
-  <meta name="agent:method" content="GET">
-  <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
 <meta property="og:image" content="https://aieng-zh.cn/og/page/catalog.png?v=5fd905224c41">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -493,6 +493,14 @@
           <option value="">全部进度</option>
           <option value="done">已完成</option>
           <option value="todo">未完成</option>
+        </select>
+        <select class="catalog-filter" id="catalogLang" aria-label="按语言筛选">
+          <option value="">全部语言</option>
+        </select>
+        <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="运行位置" disabled>
+          <option value="">运行位置</option>
+          <option value="browser">在浏览器里</option>
+          <option value="local">在你的电脑上</option>
         </select>
       </div>
       <div class="catalog-count" id="catalogCount"></div>
@@ -1100,8 +1108,8 @@
   </footer>
 
   <script src="data.js?v=ce36fa8c2626"></script>
-  <script src="progress.js?v=c7ead5b7897e"></script>
-  <script src="catalog.js?v=19be98bafab2"></script>
+  <script src="progress.js?v=f400cfcdc9b0"></script>
+  <script src="catalog.js?v=90304f2d9c41"></script>
   <script src="header.js?v=20261126a" defer></script>
   <script src="cmdpalette.js?v=8a1cb3121eec" defer></script>
   <script>
@@ -1142,6 +1150,10 @@
         var phaseSelect = document.getElementById('catalogPhase');
         var statusSelect = document.getElementById('catalogStatus');
         var progressSelect = document.getElementById('catalogProgress');
+        var langSelect = document.getElementById('catalogLang');
+        var runsSelect = document.getElementById('catalogRuns');
+        var runMap = null;
+        var canJspi = window.AIFSCatalog ? window.AIFSCatalog.jspiSupported(window) : false;
         var completedPaths = window.AIFSCatalog.readCompletedPaths(window.AIFSProgress);
         var bodyEl = document.getElementById('catalogBody');
         var countEl = document.getElementById('catalogCount');
@@ -1190,6 +1202,16 @@
           }
         }
 
+        allRows.forEach(function (row) {
+          row.langs = window.AIFSCatalog.languagesOf(row.lang);
+        });
+        window.AIFSCatalog.languageOptions(allRows).forEach(function (lang) {
+          var option = document.createElement('option');
+          option.value = lang;
+          option.textContent = lang;
+          langSelect.appendChild(option);
+        });
+
         var sortCol = 'number';
         var sortDir = 1;
 
@@ -1205,6 +1227,10 @@
             else url.searchParams.delete('status');
             if (progressSelect.value) url.searchParams.set('progress', progressSelect.value);
             else url.searchParams.delete('progress');
+            if (langSelect.value) url.searchParams.set('language', langSelect.value);
+            else url.searchParams.delete('language');
+            if (runsSelect.value) url.searchParams.set('runs', runsSelect.value);
+            else url.searchParams.delete('runs');
             if (sortCol !== 'number' || sortDir !== 1) {
               url.searchParams.set('sort', sortCol);
               url.searchParams.set('dir', sortDir === 1 ? 'asc' : 'desc');
@@ -1237,10 +1263,14 @@
           var phaseFilter = phaseSelect.value;
           var statusFilter = statusSelect.value;
           var progressFilter = progressSelect.value;
+          var langFilter = langSelect.value;
+          var runsFilter = runMap ? runsSelect.value : '';
 
           var rows = allRows.filter(function (r) {
             if (phaseFilter && String(r.phase) !== phaseFilter) return false;
             if (statusFilter && r.status !== statusFilter) return false;
+            if (langFilter && r.langs.indexOf(langFilter) === -1) return false;
+            if (runsFilter && window.AIFSCatalog.runsWhere(runMap, r.path, canJspi) !== runsFilter) return false;
             if (progressFilter === 'done' && !r.done) return false;
             if (progressFilter === 'todo' && r.done) return false;
             if (query) {
@@ -1358,6 +1388,10 @@
           phaseSelect.value = Array.prototype.some.call(phaseSelect.options, function (option) { return option.value === urlPhase; }) ? urlPhase : '';
           statusSelect.value = Array.prototype.some.call(statusSelect.options, function (option) { return option.value === urlStatus; }) ? urlStatus : '';
           progressSelect.value = Array.prototype.some.call(progressSelect.options, function (option) { return option.value === urlProgress; }) ? urlProgress : '';
+          var urlLang = params.get('language') || '';
+          var urlRuns = params.get('runs') || '';
+          langSelect.value = Array.prototype.some.call(langSelect.options, function (option) { return option.value === urlLang; }) ? urlLang : '';
+          runsSelect.value = urlRuns === 'browser' || urlRuns === 'local' ? urlRuns : '';
           sortCol = ['number', 'name', 'type', 'lang', 'status'].indexOf(urlSort) !== -1 ? urlSort : 'number';
           sortDir = urlDir === 'desc' ? -1 : 1;
           visibleLimit = PAGE_SIZE;
@@ -1377,6 +1411,26 @@
         phaseSelect.addEventListener('change', function () { changeFilters('push'); });
         statusSelect.addEventListener('change', function () { changeFilters('push'); });
         progressSelect.addEventListener('change', function () { changeFilters('push'); });
+        langSelect.addEventListener('change', function () { changeFilters('push'); });
+        runsSelect.addEventListener('change', function () { changeFilters('push'); });
+
+        // 运行位置筛选依赖 Playground 的 playground-map.json；地图缺失时整组隐藏，不影响其他筛选。
+        if (window.fetch) {
+          window.fetch('playground-map.json').then(function (response) {
+            if (!response.ok) throw new Error('map');
+            return response.json();
+          }).then(function (map) {
+            if (!map || !map.lessons) throw new Error('map');
+            runMap = map;
+            runsSelect.disabled = false;
+            runsSelect.classList.remove('catalog-filter--pending');
+            if (runsSelect.value) render();
+          }).catch(function () {
+            runsSelect.hidden = true;
+          });
+        } else {
+          runsSelect.hidden = true;
+        }
         showMoreButton.addEventListener('click', function () {
           visibleLimit += PAGE_SIZE;
           render();
