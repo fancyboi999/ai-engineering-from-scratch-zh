@@ -3923,7 +3923,18 @@
         ogu.setAttribute('content', url);
 
         var prev = document.getElementById('lessonJsonLd');
-        if (prev) prev.remove();
+        // 类型、时长、学习目标、修改日期由构建（课程文件与 git 历史）和服务端写入；
+        // 客户端只从浏览器拿到 Markdown，不重新推算，直接沿用服务端已写好的字段。
+        var serverFacts = {};
+        if (prev) {
+          try {
+            var serverNode = (JSON.parse(prev.textContent)['@graph'] || [])[0] || {};
+            ['learningResourceType', 'timeRequired', 'dateModified', 'teaches'].forEach(function (key) {
+              if (serverNode[key]) serverFacts[key] = serverNode[key];
+            });
+          } catch (_) {}
+          prev.remove();
+        }
         var breadcrumbs;
         if (certificationLesson) {
           breadcrumbs = [
@@ -3949,9 +3960,9 @@
         var ld = {
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'LearningResource', name: title, description: desc, url: url,
+            Object.assign({ '@type': 'LearningResource', name: title, description: desc, url: url,
               inLanguage: 'zh-CN', isAccessibleForFree: true,
-              isPartOf: { '@type': 'Course', name: courseName, url: contextTrack ? ORIGIN + '/certification.html?id=' + encodeURIComponent(contextTrack.id) : ORIGIN } },
+              isPartOf: { '@type': 'Course', name: courseName, url: contextTrack ? ORIGIN + '/certification.html?id=' + encodeURIComponent(contextTrack.id) : ORIGIN } }, serverFacts),
             { '@type': 'BreadcrumbList', itemListElement: breadcrumbs }
           ]
         };

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { createLimiter } = require('../lib/agent-http');
 const { readBounded } = require('../lib/read-bounded');
 const { readResource, readTranslatedResource, isStaleResource } = require('../lib/agent-content');
-const { lessonDocumentSeo } = require('../lib/lesson-document');
+const { lessonDocumentSeo, lessonFacts } = require('../lib/lesson-document');
 const lessonApi = require('../api/lesson');
 const resource = require('../api/v1/resource');
 const mcp = require('../api/mcp');
@@ -155,6 +155,27 @@ test('MCP keeps the implemented revision only and parses each request body once'
   assert.deepEqual((await rpc(handler, JSON.stringify(message))).json.result, {});
   assert.deepEqual((await rpc(handler, Buffer.from(JSON.stringify(message)))).json.result, {});
   assert.equal((await rpc(handler, JSON.stringify(JSON.stringify(message)))).json.error.code, -32600);
+});
+
+test('lesson documents expose the stated type, time and learning objectives', () => {
+  const lesson = '# T\n\n> 摘要。\n\n**类型：** Build\n**预计时间：** ~75 分钟\n\n## 学习目标\n\n- 说出 `五` 种[模式](https://example.com)。\n- 解释**为什么**。\n\n## 问题\n\n- 这不是学习目标。\n';
+  const facts = lessonDocumentSeo(lesson, 'Fallback');
+  assert.equal(facts.learningResourceType, 'Build');
+  assert.equal(facts.timeRequired, 'PT75M');
+  assert.deepEqual(facts.teaches, ['说出 五 种模式。', '解释为什么。']);
+  const time = value => lessonFacts(`# T\n\n**预计时间：** ${value}\n`).timeRequired;
+  assert.equal(time('约 45 分钟'), 'PT45M');
+  assert.equal(time('30 小时'), 'PT30H');
+  assert.equal(time('1 小时 30 分钟'), 'PT1H30M');
+  assert.equal(time('在一个模拟工作周内完成，约 4 小时'), 'PT4H');
+  assert.equal(lessonFacts('# T\n\n预计时间：~20 分钟\n').timeRequired, undefined, '没有加粗的正文行不是元数据');
+  for (const vague of ['约 8 至 12 小时', '2 小时或 3 小时', '一小会儿', '']) assert.equal('timeRequired' in lessonFacts(`# T\n\n**预计时间：** ${vague}\n`), false, vague);
+  assert.equal(lessonFacts('# T\n\n**类型**： 参考\n').learningResourceType, '参考');
+  const fenced = lessonFacts('# T\n\n```markdown\n**类型：** Learn\n**预计时间：** 15 分钟\n\n## 学习目标\n\n- 仅示例。\n```\n\n**预计时间：** ~45 分钟\n');
+  assert.deepEqual(fenced, { timeRequired: 'PT45M' });
+  assert.deepEqual(lessonFacts('# T\n\n## 学习目标\n\n还没有列表。\n'), {});
+  const many = lessonFacts('# T\n\n## 学习目标\n\n' + Array.from({ length: 12 }, (_, i) => `- 目标 ${i}`).join('\n') + '\n');
+  assert.equal(many.teaches.length, 8);
 });
 
 test('lesson documents keep the first H1 as the title', () => {
