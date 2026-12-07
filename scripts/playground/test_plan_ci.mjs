@@ -4,8 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { REPO_ROOT } from './node-runtime.mjs';
-import { buildOnlyRegex, diffFiles, escapeRegex, planCi } from './plan-ci.mjs';
+import { REPO_ROOT, buildOnlyRegex, diffFiles, escapeRegex, planCi } from './plan-ci.mjs';
 
 function makeFixtureTree(lessons) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'playground-plan-ci-'));

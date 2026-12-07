@@ -3,11 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
-import { REPO_ROOT } from './node-runtime.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { lessonDirs, runFiles } = require('../../site/build-playground.js');
+
+export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 export const DEFAULT_SHARDS = 4;
 export const DEFAULT_MAX_INCREMENTAL = 40;
