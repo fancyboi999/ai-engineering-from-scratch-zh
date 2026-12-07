@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
-import { COMPAT, classify, differences, format, retryTimeouts, roundSeconds, runPayload, summary, verify } from './verify.mjs';
+import { CHECK_LIMIT_MS, COMPAT, RUN_LIMIT_MS, assignShards, classify, differences, format, lessonWeight, limitForLesson, orderByWeight, parseArgs, parseShard, retryTimeouts, roundSeconds, runPayload, staleLessons, summary, verify } from './verify.mjs';
 
 const require = createRequire(import.meta.url);
 const { buildMap, runFiles, supportHash } = require('../../site/build-playground.js');
@@ -232,4 +233,168 @@ test('the verifier sends each browser lesson exactly the files that the map give
     }
   }
   assert.ok(binary > 0, 'no browser lesson receives a binary file');
+});
+
+function runVerifyCli(args) {
+  try {
+    const stdout = execFileSync(process.execPath, [path.join(REPO_ROOT, 'scripts', 'playground', 'verify.mjs'), ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return { status: 0, stdout, stderr: '' };
+  } catch (error) {
+    return { status: error.status ?? 1, stdout: String(error.stdout || ''), stderr: String(error.stderr || '') };
+  }
+}
+
+test('parseShard and parseArgs reject invalid shards and --shard with --write', () => {
+  assert.deepEqual(parseShard('1/4'), { index: 1, total: 4 });
+  assert.deepEqual(parseShard('4/4'), { index: 4, total: 4 });
+  for (const bad of ['0/4', '5/4', 'abc', '1/0', '-1/4', '1.5/4', '1/4/2', '']) {
+    assert.throws(() => parseShard(bad), /Invalid --shard/, bad);
+  }
+  assert.throws(() => parseArgs(['--shard', '1/4', '--write']), /cannot be combined with --write/);
+  assert.throws(() => parseArgs(['--write', '--shard', '2/4']), /cannot be combined with --write/);
+  assert.deepEqual(parseArgs(['--check', '--shard', '2/4']).shard, { index: 2, total: 4 });
+
+  for (const cliArgs of [['--check', '--shard', '0/4'], ['--check', '--shard', '5/4'], ['--check', '--shard', 'abc'], ['--write', '--shard', '1/4']]) {
+    const res = runVerifyCli(cliArgs);
+    assert.notEqual(res.status, 0, cliArgs.join(' '));
+  }
+});
+
+test('LPT sharding partitions lessons completely, disjointly, and balances slow lessons first', () => {
+  const previous = {
+    pyodide: PYODIDE_VERSION,
+    lessons: {
+      'phases/01/01-a': { status: 'ok', seconds: 60 },
+      'phases/01/02-b': { status: 'ok', seconds: 60 },
+      'phases/01/03-c': { status: 'ok', seconds: 30 },
+      'phases/01/04-d': { status: 'ok', seconds: 30 },
+      'phases/01/05-e': { status: 'ok', seconds: 10 },
+      'phases/01/06-f': { status: 'ok', seconds: 5 },
+      'phases/01/07-g': { status: 'ok' },
+      'phases/01/08-h': { status: 'ok' },
+      'phases/01/09-i': { status: 'skip', reason: 'packages' },
+      'phases/01/10-j': { status: 'error', reason: 'timeout' },
+    },
+  };
+  const items = Object.keys(previous.lessons).map(lesson => ({ lesson }));
+  const ordered = orderByWeight(items, previous);
+  assert.equal(ordered[0].lesson, 'phases/01/10-j', 'timeout lesson is scheduled first');
+  assert.deepEqual(ordered.slice(1, 3).map(x => x.lesson), ['phases/01/01-a', 'phases/01/02-b']);
+
+  const buckets = assignShards(items, 4, previous);
+  assert.equal(buckets.length, 4);
+  const seen = new Set();
+  for (const bucket of buckets) {
+    for (let i = 1; i < bucket.length; i++) {
+      // Every shard stays ordered slowest-first for the worker pool.
+      const prevIdx = ordered.findIndex(x => x.lesson === bucket[i - 1].lesson);
+      const currIdx = ordered.findIndex(x => x.lesson === bucket[i].lesson);
+      assert.ok(prevIdx < currIdx, 'bucket preserves LPT order');
+    }
+    for (const item of bucket) {
+      assert.ok(!seen.has(item.lesson), 'no duplicate across shards: ' + item.lesson);
+      seen.add(item.lesson);
+    }
+  }
+  assert.deepEqual([...seen].sort(), items.map(x => x.lesson).sort(), 'union of shards equals full set');
+  assert.equal(lessonWeight('phases/01/09-i', previous), 2, 'skip/packages lessons schedule ahead of 1s lessons and behind 5s+ lessons');
+  assert.ok(ordered.findIndex(x => x.lesson === 'phases/01/06-f') < ordered.findIndex(x => x.lesson === 'phases/01/09-i'));
+  assert.ok(ordered.findIndex(x => x.lesson === 'phases/01/09-i') < ordered.findIndex(x => x.lesson === 'phases/01/07-g'));
+});
+
+test('limitForLesson caps non-ok lessons at RUN_LIMIT_MS during default --check while keeping CHECK_LIMIT_MS for ok lessons and honoring explicit --limit', () => {
+  const previous = {
+    pyodide: PYODIDE_VERSION,
+    lessons: {
+      'phases/01/ok': { entry: 'main.py', status: 'ok' },
+      'phases/01/pkgs': { entry: 'main.py', status: 'skip', reason: 'packages', needs: ['optuna'] },
+      'phases/01/slow': { entry: 'main.py', status: 'error', reason: 'timeout' },
+      'phases/01/err': { entry: 'main.py', status: 'error', reason: 'error' },
+    },
+  };
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: true, limitMs: 0 }), CHECK_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/new', { previous, checkOnly: true, limitMs: 0 }), CHECK_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/pkgs', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/slow', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/err', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+
+  // Explicit --limit overrides per-lesson defaults for both ok and non-ok lessons.
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: true, limitMs: 5000 }), 5000);
+  assert.equal(limitForLesson('phases/01/pkgs', { previous, checkOnly: true, limitMs: 5000 }), 5000);
+
+  // Non-checkOnly (e.g. --write) uses RUN_LIMIT_MS unless explicit --limit is given.
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: false, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: false, limitMs: 7000 }), 7000);
+});
+
+test('verify honors per-lesson limitFor callback when executing lessons', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  try {
+    const { report } = await verify({
+      root,
+      only: /0[19]-/,
+      pool: 2,
+      limitMs: 30_000,
+      limitFor: lesson => (lesson.endsWith('09-timeout') ? 1500 : 10_000),
+    });
+    const row = report.find(item => item.lesson.endsWith('09-timeout'));
+    assert.equal(row.entry.reason, 'timeout');
+    assert.match(row.detail, /^程序运行超过 1\.5 秒，/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('4-shard check covers all fixture lessons, catches status drift in any shard, and detects deleted lessons', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  const out = path.join(root, 'compat.json');
+  try {
+    // Baseline full compat on fixtures (exclude 09-timeout to keep test fast and deterministic).
+    const subset = /^(?!.*09-timeout)/;
+    const baseline = await verify({ root, only: subset, pool: 2, limitMs: 5000 });
+    fs.writeFileSync(out, format(baseline.compat));
+
+    // 1. All 4 shards cover the exact union with empty pairwise intersections.
+    const shardLessons = [];
+    for (let k = 1; k <= 4; k++) {
+      const res = await verify({ root, only: subset, shard: `${k}/4`, previous: baseline.compat, pool: 2, limitMs: 5000 });
+      const keys = Object.keys(res.compat.lessons);
+      assert.deepEqual(differences(baseline.compat, res.compat, lesson => keys.includes(lesson)), []);
+      shardLessons.push(keys);
+    }
+    const union = shardLessons.flat();
+    assert.equal(new Set(union).size, union.length, 'shards must be pairwise disjoint');
+    assert.deepEqual([...union].sort(), Object.keys(baseline.compat.lessons).sort(), 'union must equal full fixture set');
+
+    // 2. Mutating a lesson in compat.json must fail the owning shard's CLI --check.
+    const targetLesson = 'phases/01-fixtures/01-ok';
+    const owningShard = shardLessons.findIndex(list => list.includes(targetLesson)) + 1;
+    assert.ok(owningShard >= 1 && owningShard <= 4);
+    const mutated = JSON.parse(fs.readFileSync(out, 'utf8'));
+    mutated.lessons[targetLesson] = { entry: 'main.py', status: 'error', reason: 'error' };
+    fs.writeFileSync(out, format(mutated));
+    const driftRes = runVerifyCli(['--check', '--root', root, '--out', out, '--only', '^(?!.*09-timeout)', '--shard', `${owningShard}/4`, '--pool', '2', '--limit', '5']);
+    assert.equal(driftRes.status, 1, 'owning shard must fail on status drift');
+    assert.match(driftRes.stdout, /01-ok/);
+
+    // Restore clean baseline compat.json, then delete a lesson directory (and test stale detection).
+    fs.writeFileSync(out, format(baseline.compat));
+    fs.rmSync(path.join(root, 'phases', '01-fixtures', '04-no-python'), { recursive: true, force: true });
+    assert.deepEqual(staleLessons(root, baseline.compat), ['phases/01-fixtures/04-no-python']);
+
+    // Incremental mode targeting an unrelated lesson MUST still catch the deleted lesson.
+    const incDeleted = runVerifyCli(['--check', '--root', root, '--out', out, '--only', '^phases/01-fixtures/01-ok$', '--pool', '1', '--limit', '5']);
+    assert.equal(incDeleted.status, 1, 'incremental mode must fail when a recorded lesson is deleted');
+    assert.match(incDeleted.stdout, /04-no-python/);
+
+    // Shard 1 MUST catch the deleted lesson even if 04-no-python was not in shard 1.
+    const shard1Deleted = runVerifyCli(['--check', '--root', root, '--out', out, '--only', '^(?!.*09-timeout)', '--shard', '1/4', '--pool', '2', '--limit', '5']);
+    assert.equal(shard1Deleted.status, 1, 'shard 1 must fail when a recorded lesson is deleted');
+    assert.match(shard1Deleted.stdout, /04-no-python/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
