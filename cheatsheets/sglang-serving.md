@@ -2,10 +2,10 @@
 id: sglang-serving
 title: 使用 SGLang 提供 LLM 服务
 code: LS
-subtitle: 启动、规划容量、测量并排查 SGLang 服务。基于 SGLang 1.0 手册；GPU 捕获记录来自 0.5.22。
+subtitle: 启动、规划容量、测量并排查 SGLang 服务。基于 SGLang 1.0。
 hue: 200
 sources: manuals/sglang-101
-source_hash: 1a42636253daec70
+source_hash: 05d61e3abde98ec7
 ---
 
 ## 启动服务

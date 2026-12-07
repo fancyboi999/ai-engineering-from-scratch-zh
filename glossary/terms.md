@@ -178,7 +178,7 @@
 - **实际含义:** Autograd 是深度学习框架中替你计算导数的部分。它在前向传播时把对张量的每一步运算记录成一张图，然后沿这张图反向应用链式法则。一次反向传播就能返回损失对每个参数的梯度，哪怕参数有数百万个。
 - **为什么重要:** 你只需写前向计算。没人会手推 100 层模型的梯度，而手推的梯度正是静默 bug 的常见来源。
 - **实际使用:** 对于 `y = sin(x^2)`，autograd 沿链路把各局部导数相乘，返回 `dy/dx = 2x * cos(x^2)`。在 PyTorch 中调用 `loss.backward()`，再读取每个参数的 `.grad`。每步之前要清除旧梯度，因为梯度默认会累加。
-- **常见混淆:** Autograd 与 backpropagation：backpropagation 是算法，即对网络损失做反向模式微分；autograd 是为你写的任何计算构建计算图并运行该算法的软件。Autograd 只计算梯度，不更新权重，更新权重是优化器的工作。
+- **常见混淆:** Autograd 与 反向传播：反向传播 是算法，即对网络损失做反向模式微分；autograd 是为你写的任何计算构建计算图并运行该算法的软件。Autograd 只计算梯度，不更新权重，更新权重是优化器的工作。
 - **名称由来:** 它是 automatic gradient computation（自动梯度计算）的缩写，也叫自动微分。
 - **学习课程:** [Chain Rule and Automatic Differentiation](../phases/01-math-foundations/05-chain-rule-and-autodiff/); [Backpropagation from Scratch](../phases/03-deep-learning-core/03-backpropagation/)
 - **相关术语:** Backpropagation, Gradient, Tensor, Optimizer
@@ -232,10 +232,10 @@
 ### Backpropagation
 - **分类:** 数学与训练
 - **常见说法:** 神经网络如何学习。
-- **实际含义:** Backpropagation 是计算神经网络中每个权重对误差贡献多少的算法。它从损失出发，沿每一层反向运用链式法则，一次反向传播就为每个权重产出梯度。随后优化器用这些梯度更新权重。
+- **实际含义:** 反向传播 是计算神经网络中每个权重对误差贡献多少的算法。它从损失出发，沿每一层反向运用链式法则，一次反向传播就为每个权重产出梯度。随后优化器用这些梯度更新权重。
 - **为什么重要:** 不论模型有多少权重，一次反向传播的代价都只是一次前向传播的一个较小常数倍。正是这种效率，使训练拥有数十亿参数的网络成为可能。
 - **实际使用:** 先做前向传播并保留每层的中间值，计算损失，然后逆序遍历各层，边走边把局部导数相乘。对于 `y = w * x` 和平方误差损失，`w` 的梯度是 `2 * (y - target) * x`。框架会通过 autograd 替你完成这些。
-- **常见混淆:** Backpropagation 与 gradient descent：backpropagation 计算梯度，gradient descent 或其他优化器用梯度改变权重。Backpropagation 并不决定更新规则或学习率；它需要保存的中间激活值，也是训练比推理占用多得多内存的原因。
+- **常见混淆:** 反向传播 与 梯度下降：反向传播 计算梯度，梯度下降 或其他优化器用梯度改变权重。反向传播 并不决定更新规则或学习率；它需要保存的中间激活值，也是训练比推理占用多得多内存的原因。
 - **名称由来:** 导数信息从损失向前面的操作反向传递。
 - **学习课程:** [Backpropagation from Scratch](../phases/03-deep-learning-core/03-backpropagation/); [Chain Rule and Automatic Differentiation](../phases/01-math-foundations/05-chain-rule-and-autodiff/)
 - **相关术语:** Autograd, Gradient, Optimizer, Gradient Descent, Activation Checkpointing
@@ -998,7 +998,7 @@
 - **实际含义:** 梯度下降是训练大多数机器学习模型的算法。它计算损失对每个权重的梯度，然后让每个权重沿相反方向走一小步：`w = w - learning_rate * gradient`。重复数千次后，这些步伐会让模型沿下坡走向更低的损失。
 - **为什么重要:** 深度学习中几乎所有优化器，包括 SGD、动量和 Adam，都是这一更新规则的变体。如果训练发散或停滞，首先要检查这个更新中的学习率。
 - **实际使用:** 取损失 `f(w) = w^2`，`w = 3`，学习率 0.1。梯度是 `2w = 6`，所以新权重是 `3 - 0.1 * 6 = 2.4`。下一步得到 1.92，权重不断缩小，趋向最小值 0。这里学习率超过 1.0 就会冲过头并发散。
-- **常见混淆:** 梯度下降与随机梯度下降：批量梯度下降每步使用整个数据集，稳定但慢；SGD 用一个样本或 32 到 256 个样本的 minibatch 估计梯度，噪声更大但快得多。梯度下降与 backpropagation：backpropagation 计算梯度，梯度下降使用它。
+- **常见混淆:** 梯度下降与随机梯度下降：批量梯度下降每步使用整个数据集，稳定但慢；SGD 用一个样本或 32 到 256 个样本的 minibatch 估计梯度，噪声更大但快得多。梯度下降与 反向传播：反向传播 计算梯度，梯度下降使用它。
 - **学习课程:** [Optimization](../phases/01-math-foundations/08-optimization/); [Optimizers](../phases/03-deep-learning-core/06-optimizers/)
 - **相关术语:** Gradient, Learning Rate, Optimizer, Stochastic Gradient Descent (SGD), Backpropagation
 
@@ -1574,7 +1574,7 @@
 - **实际含义:** 优化器是训练时更新模型权重的算法。它接收损失的梯度并转换成参数更新，决定每个权重移动多远、朝哪个方向。随机梯度下降、带动量的 SGD、Adam 和 AdamW 是深度学习中最常用的优化器。
 - **为什么重要:** 同样的模型和数据，取决于优化器及其学习率，可能收敛得快、慢，或根本不收敛。不同选择在内存、稳定性和调参方面的表现各异。
 - **实际使用:** 朴素 SGD 应用 `w = w - lr * gradient`。动量加入过去梯度的滑动平均，Adam 还会用每个权重梯度平方的滑动平均缩放该权重的步长。常见的起始学习率是 Adam 约 0.001，SGD 为 0.01 到 0.1。优化器要搭配学习率调度。
-- **常见混淆:** 优化器与损失函数：损失函数衡量模型错得多厉害，优化器决定如何改变权重来降低它。优化器与 backpropagation：优化器消费梯度，backpropagation 计算梯度。在机器学习里，优化器一词并不指系统清理工具。
+- **常见混淆:** 优化器与损失函数：损失函数衡量模型错得多厉害，优化器决定如何改变权重来降低它。优化器与 反向传播：优化器消费梯度，反向传播 计算梯度。在机器学习里，优化器一词并不指系统清理工具。
 - **学习课程:** [Optimizers](../phases/03-deep-learning-core/06-optimizers/); [Optimization](../phases/01-math-foundations/08-optimization/)
 - **相关术语:** Adam (Optimizer), AdamW, Stochastic Gradient Descent (SGD), Gradient Descent, Gradient, Learning Rate
 
