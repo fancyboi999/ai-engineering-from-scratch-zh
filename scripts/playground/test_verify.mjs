@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { PYODIDE_VERSION, REPO_ROOT } from './node-runtime.mjs';
-import { COMPAT, assignShards, classify, differences, format, orderByWeight, parseArgs, parseShard, retryTimeouts, roundSeconds, runPayload, staleLessons, summary, verify } from './verify.mjs';
+import { CHECK_LIMIT_MS, COMPAT, RUN_LIMIT_MS, assignShards, classify, differences, format, lessonWeight, limitForLesson, orderByWeight, parseArgs, parseShard, retryTimeouts, roundSeconds, runPayload, staleLessons, summary, verify } from './verify.mjs';
 
 const require = createRequire(import.meta.url);
 const { buildMap, runFiles, supportHash } = require('../../site/build-playground.js');
@@ -300,6 +300,52 @@ test('LPT sharding partitions lessons completely, disjointly, and balances slow 
     }
   }
   assert.deepEqual([...seen].sort(), items.map(x => x.lesson).sort(), 'union of shards equals full set');
+  assert.equal(lessonWeight('phases/01/09-i', previous), 2, 'skip/packages lessons schedule ahead of 1s lessons and behind 5s+ lessons');
+  assert.ok(ordered.findIndex(x => x.lesson === 'phases/01/06-f') < ordered.findIndex(x => x.lesson === 'phases/01/09-i'));
+  assert.ok(ordered.findIndex(x => x.lesson === 'phases/01/09-i') < ordered.findIndex(x => x.lesson === 'phases/01/07-g'));
+});
+
+test('limitForLesson caps non-ok lessons at RUN_LIMIT_MS during default --check while keeping CHECK_LIMIT_MS for ok lessons and honoring explicit --limit', () => {
+  const previous = {
+    pyodide: PYODIDE_VERSION,
+    lessons: {
+      'phases/01/ok': { entry: 'main.py', status: 'ok' },
+      'phases/01/pkgs': { entry: 'main.py', status: 'skip', reason: 'packages', needs: ['optuna'] },
+      'phases/01/slow': { entry: 'main.py', status: 'error', reason: 'timeout' },
+      'phases/01/err': { entry: 'main.py', status: 'error', reason: 'error' },
+    },
+  };
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: true, limitMs: 0 }), CHECK_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/new', { previous, checkOnly: true, limitMs: 0 }), CHECK_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/pkgs', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/slow', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/err', { previous, checkOnly: true, limitMs: 0 }), RUN_LIMIT_MS);
+
+  // Explicit --limit overrides per-lesson defaults for both ok and non-ok lessons.
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: true, limitMs: 5000 }), 5000);
+  assert.equal(limitForLesson('phases/01/pkgs', { previous, checkOnly: true, limitMs: 5000 }), 5000);
+
+  // Non-checkOnly (e.g. --write) uses RUN_LIMIT_MS unless explicit --limit is given.
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: false, limitMs: 0 }), RUN_LIMIT_MS);
+  assert.equal(limitForLesson('phases/01/ok', { previous, checkOnly: false, limitMs: 7000 }), 7000);
+});
+
+test('verify honors per-lesson limitFor callback when executing lessons', { timeout: 180_000 }, async () => {
+  const root = fixtureRoot();
+  try {
+    const { report } = await verify({
+      root,
+      only: /0[19]-/,
+      pool: 2,
+      limitMs: 30_000,
+      limitFor: lesson => (lesson.endsWith('09-timeout') ? 1500 : 10_000),
+    });
+    const row = report.find(item => item.lesson.endsWith('09-timeout'));
+    assert.equal(row.entry.reason, 'timeout');
+    assert.match(row.detail, /^程序运行超过 1\.5 秒，/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('4-shard check covers all fixture lessons, catches status drift in any shard, and detects deleted lessons', { timeout: 180_000 }, async () => {

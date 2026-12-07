@@ -71,7 +71,7 @@ export function lessonWeight(lesson, previous = null) {
   if (typeof entry.seconds === 'number' && entry.seconds > 0) return entry.seconds;
   if (entry.reason === 'timeout') return 120;
   if (entry.status === 'skip' && (entry.reason === 'no-python' || entry.reason === 'no-entry' || entry.reason === 'large')) return 0.1;
-  if (entry.status === 'skip' && entry.reason === 'packages') return 0.5;
+  if (entry.status === 'skip' && entry.reason === 'packages') return 2;
   return 1;
 }
 
@@ -143,9 +143,17 @@ function inventory(root, only = null) {
 }
 
 const SLOW_MS = 60_000;
-const RUN_LIMIT_MS = 120_000;
-const CHECK_LIMIT_MS = 600_000;
+export const RUN_LIMIT_MS = 120_000;
+export const CHECK_LIMIT_MS = 600_000;
 const LOAD_FAILED = 'Python packages did not load, so the results are not valid.';
+
+export function limitForLesson(lesson, { previous = null, checkOnly = false, limitMs = 0 } = {}) {
+  if (limitMs > 0) return limitMs;
+  if (!checkOnly) return RUN_LIMIT_MS;
+  const entry = previous && previous.lessons ? previous.lessons[lesson] : null;
+  if (entry && entry.status !== 'ok') return RUN_LIMIT_MS;
+  return CHECK_LIMIT_MS;
+}
 
 function lockImports() {
   const lock = require('pyodide/pyodide-lock.json');
@@ -231,7 +239,7 @@ export async function retryTimeouts(runnable, outcomes, recordedOk, runAlone) {
   }
 }
 
-export async function verify({ root = REPO_ROOT, only = null, shard = null, previous = null, pool = 4, limitMs = RUN_LIMIT_MS, slowMs = SLOW_MS, retry = null, onProgress = () => {} } = {}) {
+export async function verify({ root = REPO_ROOT, only = null, shard = null, previous = null, pool = 4, limitMs = RUN_LIMIT_MS, limitFor = null, slowMs = SLOW_MS, retry = null, onProgress = () => {} } = {}) {
   const discovered = inventory(root, only);
   let items;
   if (shard) {
@@ -250,7 +258,8 @@ export async function verify({ root = REPO_ROOT, only = null, shard = null, prev
   }
   scanner.dispose();
   const outcomes = new Map();
-  const runItem = async (runtime, item, limit = limitMs) => {
+  const itemLimit = item => (limitFor ? limitFor(item.lesson) : limitMs);
+  const runItem = async (runtime, item, limit = itemLimit(item)) => {
     let stderr = '';
     const result = await runtime.run(
       { lessonPath: item.lesson, files: item.payload, entry: item.entry },
@@ -272,7 +281,7 @@ export async function verify({ root = REPO_ROOT, only = null, shard = null, prev
   await retryTimeouts(runnable, outcomes, retry, async item => {
     const runtime = createNodeRuntime();
     try {
-      return await runItem(runtime, item, Math.min(limitMs, slowMs));
+      return await runItem(runtime, item, Math.min(itemLimit(item), slowMs));
     } finally {
       runtime.dispose();
     }
@@ -346,6 +355,7 @@ async function main() {
     previous,
     retry: checkOnly && previous ? lesson => (previous.lessons[lesson] || {}).status === 'ok' : null,
     limitMs: options.limitMs || (checkOnly ? CHECK_LIMIT_MS : RUN_LIMIT_MS),
+    limitFor: lesson => limitForLesson(lesson, { previous, checkOnly, limitMs: options.limitMs }),
     slowMs: checkOnly ? RUN_LIMIT_MS : SLOW_MS,
     onProgress: (done, total) => {
       if (process.stderr.isTTY || done % 50 === 0 || done === total) process.stderr.write('\r' + done + '/' + total);
