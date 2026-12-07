@@ -28,7 +28,7 @@ const round = (value) => Math.round(value * 1000) / 1000;
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const PILL = 10.5;
-const pillWidth = (text) => text.length * PILL * 0.62 + PILL * 1.6;
+const pillWidth = (text) => ink.pillWidth(text, PILL);
 function placeLabels(rig) {
   const entries = rig.LABELS.map((label) => ({ label, a: k.iso(label.at, rig.P), w: pillWidth(label.text) }));
   const xs = entries.map((e) => e.a[0]);
