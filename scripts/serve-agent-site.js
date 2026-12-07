@@ -114,6 +114,14 @@ function createServer() {
         if (!matched || !conditionParams(rule, req, url)) continue;
         for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
       }
+      const isFile = name => {
+        const filename = path.resolve(SITE, '.' + name);
+        return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
+      };
+      const served = name => {
+        const pathname = name.split('?')[0];
+        return handlers[pathname] || isFile(pathname);
+      };
       let destination = url.pathname;
       let routed = false;
       for (const rule of config.routes) {
@@ -123,21 +131,16 @@ function createServer() {
             res.writeHead(rule.status || 404, rule.headers || {});
             return res.end();
           }
-          destination = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
+          const target = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
+          // 同 Vercel：check 为 true 且目标不存在时跳过这条规则（连同它的响应头），继续匹配。
+          if (rule.check && !served(target)) continue;
+          destination = target;
           for (const [name, value] of Object.entries(rule.headers || {})) res.setHeader(name, value);
           routed = true;
           break;
         }
       }
-      const isFile = name => {
-        const filename = path.resolve(SITE, '.' + name);
-        return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
-      };
       if (!routed && destination === '/') destination = '/index.html';
-      const served = name => {
-        const pathname = name.split('?')[0];
-        return handlers[pathname] || isFile(pathname);
-      };
       // 同 Vercel：重写到不存在的文件时继续匹配后面的规则（例如不存在的术语页落到协商 404）。
       if (!routed && !served(destination)) {
         for (const rule of config.rewrites) {
