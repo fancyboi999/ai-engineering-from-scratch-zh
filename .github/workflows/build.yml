@@ -119,6 +119,8 @@ jobs:
         run: |
           scripts/ci/fetch-evidence.sh cheatsheet cheatsheet-updated interview figure &
           fetch=$!
+          # 与 Vercel buildCommand 一致：先补全 git 历史，sitemap 的 lastmod 才有来源。
+          node site/deepen-history.js
           node site/build.js
           wait "$fetch"
       - name: 下载并校验锁定版本的 KaTeX

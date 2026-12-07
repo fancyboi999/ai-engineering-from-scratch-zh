@@ -2383,10 +2383,11 @@ function hubLlms(hubs) {
 }
 
 // ─── sitemap.xml from the same PHASES the site renders ───────────────────
-// lastmod 只写有真实来源的日期：课程取自 git 历史，手册章节取自各自的提交；
-// 其余页面没有可靠的修改时间，不写（写构建日只会让搜索引擎学会忽略这个字段）。
+// 只列各页面的 canonical 网址；lastmod 取生成该页的源文件在 git 历史里的最后提交日期
+// （见 build-lastmod.js）。拿不到历史时不写 lastmod——写构建日只会让搜索引擎学会忽略这个字段。
 function writeSitemap(phases, glossaryCount, certifications, learningPaths, additions, lessonManifest) {
   const dateOf = lessonPath => ((lessonManifest && lessonManifest.lessons[lessonPath]) || {}).dateModified;
+  const canonicalOf = lessonPath => ((lessonManifest && lessonManifest.lessons[lessonPath]) || {}).canonicalUrl;
   const urls = [
     { loc: '/', priority: '1.0', freq: 'weekly' },
     { loc: '/catalog.html', priority: '0.8', freq: 'weekly' },
@@ -2411,9 +2412,9 @@ function writeSitemap(phases, glossaryCount, certifications, learningPaths, addi
       urls.push({ loc: '/certification?id=' + encodeURIComponent(track.id), priority: '0.8', freq: 'monthly' });
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      const track = lesson.trackIds && lesson.trackIds[0];
-      let loc = '/lesson?path=' + encodeURIComponent(lesson.path);
-      if (track) loc += '&track=' + encodeURIComponent(track);
+      // 与课程页 rel=canonical 一致：不带 track 参数。
+      const canonical = canonicalOf(lesson.path);
+      const loc = canonical ? new URL(canonical).pathname + new URL(canonical).search : '/lesson?path=' + encodeURIComponent(lesson.path);
       urls.push({ loc, priority: '0.7', freq: 'monthly', lastmod: dateOf(lesson.path) });
     }
   }
@@ -2435,14 +2436,27 @@ function writeSitemap(phases, glossaryCount, certifications, learningPaths, addi
     }
     for (const page of [...additions.hubs.phasePages, ...additions.hubs.termPages, ...additions.hubs.cheatsheetPages, ...(additions.hubs.practicePages || [])]) urls.push({ loc: page.href, priority: '0.6', freq: 'monthly' });
   }
-  const body = urls.map(u =>
+  const { repoDates, latest, pageSources } = require('./build-lastmod');
+  const dates = repoDates();
+  const seen = new Set();
+  const unique = [];
+  for (const u of urls) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    unique.push({ ...u, lastmod: u.lastmod || latest(dates, pageSources(u.loc)) });
+  }
+  const undated = unique.filter(u => !u.lastmod);
+  if (undated.length) {
+    console.warn(`   ⚠️  sitemap: ${undated.length} URLs have no lastmod (${dates.size ? 'no source file with git history: ' + undated.slice(0, 5).map(u => u.loc).join(', ') : 'git history unavailable'})`);
+  }
+  const body = unique.map(u =>
     `  <url>\n    <loc>${SITE_ORIGIN}${u.loc.replace(/&/g, '&amp;')}</loc>\n` +
     (u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : '') + `    <changefreq>${u.freq}</changefreq>\n` +
     `    <priority>${u.priority}</priority>\n  </url>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf8');
-  console.log(`   wrote sitemap.xml (${urls.length} URLs)`);
+  console.log(`   wrote sitemap.xml (${unique.length} URLs)`);
 }
 
 // ─── llms.txt: a link-rich map of the curriculum for AI agents ───────────

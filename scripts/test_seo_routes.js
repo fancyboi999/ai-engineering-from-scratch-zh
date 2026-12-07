@@ -1017,13 +1017,24 @@ test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG ca
   assert.equal(entry.canonicalUrl, expectedCanonical);
   assert.equal(ogCards.lessonCard(entry).path, expectedPath);
   assert.ok(sitemap.includes(`<loc>${expectedCanonical}</loc>`));
-  // lastmod 只来自 git 历史：有就必须是不晚于今天的日期，不能是构建日。浅克隆下允许整体缺失。
+  // lastmod 只来自 git 历史：必须是不晚于今天的日期，不能是构建日。
+  // 有完整历史时每条都要有；浅克隆拿不到历史时整体缺失，不能只缺一部分。
   const today = new Date().toISOString().slice(0, 10);
-  for (const block of sitemap.split('<url>').slice(1)) {
-    const date = (block.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1];
-    if (date === undefined) continue;
+  const blocks = sitemap.split('<url>').slice(1);
+  const dates = blocks.map(block => (block.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1]).filter(Boolean);
+  for (const date of dates) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(date <= today, date);
+  }
+  const shallow = require('node:child_process').execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: repoRoot, encoding: 'utf8' }).trim() !== 'false';
+  assert.equal(dates.length, shallow ? 0 : blocks.length, 'every sitemap URL has a lastmod when git history is available');
+
+  // sitemap 只列 canonical：没有 track 等阅读上下文参数，没有重复；认证课与其页面 canonical 一致。
+  const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, '&'));
+  assert.equal(new Set(locs).size, locs.length);
+  assert.ok(locs.every(loc => !/[?&]track=/.test(loc)));
+  for (const [lessonPath, lesson] of Object.entries(manifest.lessons)) {
+    if (lessonPath.startsWith('certifications/')) assert.ok(locs.includes(lesson.canonicalUrl), lesson.canonicalUrl);
   }
   assert.ok(llmsFull.includes(`(${expectedCanonical})`));
 
