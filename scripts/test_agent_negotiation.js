@@ -136,7 +136,7 @@ test('the deployed routes negotiate unknown paths and the API index', async () =
   const get = (route, accept) => fetch(base + route, { headers: { accept } });
   const notFoundHtml = fs.readFileSync(path.join(__dirname, '../site/404.html'), 'utf8');
   try {
-    for (const route of ['/__agent-404-probe', '/glossary/no-such-term', '/compare/no-such-comparison']) {
+    for (const route of ['/__agent-404-probe', '/glossary/no-such-term', '/compare/no-such-comparison', '/practice/no-such-problem', '/practice/tracks/no-such-track', '/project/no-such-project/', '/project/no-such-project/no-such-stage/', '/manual-no-such-101.html']) {
       const markdown = await get(route, 'text/markdown');
       assert.equal(markdown.status, 404, route);
       assert.equal(markdown.headers.get('content-type'), 'text/markdown; charset=utf-8', route);
@@ -171,4 +171,12 @@ test('the deployed routes negotiate unknown paths and the API index', async () =
   } finally {
     server.close();
   }
+});
+
+test('routes that rewrite to agent-pages files fall through when the file is missing', () => {
+  // vercel.json 的 rewrites 会被 Vercel 转成带 check 的路由；手写的 routes 不会，缺 check 时不存在的页面直接落到静态 HTML 404。
+  const { routes } = require('../vercel.json');
+  const fileRoutes = routes.filter(rule => typeof rule.dest === 'string' && rule.dest.startsWith('/agent-pages/'));
+  assert.ok(fileRoutes.length > 0);
+  for (const rule of fileRoutes) assert.equal(rule.check, true, rule.src);
 });

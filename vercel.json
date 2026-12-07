@@ -66,6 +66,7 @@
         }
       ],
       "dest": "/agent-pages/practice/index.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -86,6 +87,7 @@
         }
       ],
       "dest": "/agent-pages/practice/tracks/$1.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -106,6 +108,7 @@
         }
       ],
       "dest": "/agent-pages/practice/$1.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -126,6 +129,7 @@
         }
       ],
       "dest": "/agent-pages/interviews/index.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -162,6 +166,7 @@
         }
       ],
       "dest": "/agent-pages/project/$1.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -182,6 +187,7 @@
         }
       ],
       "dest": "/agent-pages/project/$1/$2.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
@@ -240,6 +246,7 @@
         }
       ],
       "dest": "/agent-pages/$1.md",
+      "check": true,
       "headers": {
         "Vary": "Accept, Accept-Encoding",
         "Cache-Control": "public, max-age=0, must-revalidate",
