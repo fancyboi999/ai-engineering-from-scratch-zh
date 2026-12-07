@@ -13,7 +13,7 @@ tags: [eu-ai-act, gpai-code, caisi, uk-aisi, korean-framework-act]
 
 1. 欧盟敞口。如果部署涉及欧盟用户或基础设施，适用 EU AI Act。确定风险等级（禁止、高风险、具系统性风险的 GPAI、其他 GPAI、有限风险）。写明每类义务的截止日期。
 2. 英国敞口。如果有英国用户，说明 UK AI Security Institute 的评估预期。英国目前（2026）没有综合性 AI 法规，适用的是各行业规则。
-3. 美国敞口。如果有美国用户，找出联邦层面的动向（CAISI、NIST 标准）和州层面的规则（California AB 2013、Colorado AI Act 等）。联邦框架偏向促进增长；州规则划定底线。
+3. 美国敞口。如果有美国用户，找出联邦层面的动向（CAISSI，原 CAISI；NIST 标准）和州层面的规则（California AB 2013、Colorado AI Act 等）。联邦框架偏向促进增长；州规则划定底线。
 4. 韩国敞口。如果有韩国用户，适用韩国 AI 基本法（Korean AI Framework Act）；判断部署属于高影响 AI 还是生成式 AI；标出对境外提供方的本地代表要求。
 5. 约束性规则判定。对每项实质义务（透明度、风险评估、版权），找出各司法辖区中最严格的规则。那条就是约束性规则。
 

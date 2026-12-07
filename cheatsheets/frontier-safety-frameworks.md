@@ -2,7 +2,7 @@
 id: frontier-safety-frameworks
 title: 前沿安全框架与外部评估
 code: FS
-subtitle: 对比 RSP v3.0、PF v2 与 FSF v3，并速查 METR 时间跨度、WMDP、CAIS、CAISI 和 2025 年双重用途证据。
+subtitle: 对比 RSP v3.0、PF v2 与 FSF v3，并速查 METR 时间跨度、WMDP、CAIS、CAISSI 和 2025 年双重用途证据。
 hue: 350
 sources: phases/15-autonomous-systems/19-anthropic-rsp, phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf, phases/15-autonomous-systems/21-metr-external-evaluation, phases/15-autonomous-systems/22-cais-caisi-societal-risk, phases/18-ethics-safety-alignment/17-wmdp-dual-use-evaluation, phases/18-ethics-safety-alignment/18-frontier-safety-frameworks-rsp-pf-fsf, phases/18-ethics-safety-alignment/30-dual-use-risk-cyber-bio-chem-nuclear
 source_hash: 752fa4c228c3aee9
@@ -48,7 +48,7 @@ from: phases/15-autonomous-systems/19-anthropic-rsp/docs/zh.md, phases/15-autono
 - **使用 FSF v3**：检查各领域 CCL 或欺骗性对齐监控。
 - **使用 METR 时间跨度**：需要外部能力数字时使用，它是上界。
 - **使用 WMDP**：需要不诱导有害输出的双重用途代理指标。
-- **使用 CAISI 报告**：需要网络、生物和化学风险的非机密评估。
+- **使用 CAISSI 报告**：需要网络、生物和化学风险的非机密评估。
 - **使用 CAIS 四类风险**：为部署标记社会规模风险。
 
 ## 关键数字
@@ -74,7 +74,7 @@ from: phases/18-ethics-safety-alignment/18-frontier-safety-frameworks-rsp-pf-fsf
 - **CAIS 四类风险**：恶意使用、AI 竞赛、组织风险、失控 AI。
 - **组织措施**：安全文化、审计、多层防御、信息安全。
 - **黄色区域**：接近实施所需的知识，但不是合成配方。
-- **CAIS 与 CAISI**：前者是非营利组织，后者是 NIST 下属中心；检查 URL 中的 nist.gov。
+- **CAIS 与 CAISSI**：前者是非营利组织，后者是 NIST 下属中心，2026 年前称 CAISI；检查 URL 中的 nist.gov。
 
 ## 各领域双重用途概况
 type: comparison

@@ -155,8 +155,8 @@ from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/
 | 比较项 | 欧盟 | 美国 | 英国 | 韩国 |
 |---|---|---|---|---|
 | 取向 | 严格，按风险分级 | 倾向创新 | 聚焦特定安全问题 | MSIT 主导 |
-| 机构 | AI Office | NIST 下的 CAISI | AI Security Institute | MSIT 下的 AISI |
-| 关键日期 | 2024 年 8 月生效 | 2025 年 6 月更名 | 2025 年 2 月更名 | 2026 年 1 月生效 |
+| 机构 | AI Office | NIST 下的 CAISSI | AI Security Institute | MSIT 下的 AISI |
+| 关键日期 | 2024 年 8 月生效 | 2025 年 6 月、2026 年更名 | 2025 年 2 月更名 | 2026 年 1 月生效 |
 | 核心义务 | 风险分级、日志 | 标准支持 | 前沿安全 | 本地代表 |
 
 ## 故障排查

@@ -27,8 +27,8 @@ from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/
 
 | 因素 | 欧盟 | 美国 | 英国 | 韩国 |
 |---|---|---|---|---|
-| 机构或法律 | EU AI Act | NIST 下属 CAISI | AI Security Institute | AI Framework Act |
-| 关键日期 | 2024 年 8 月 1 日生效 | 2025 年 6 月更名 | 2025 年 2 月更名 | 2026 年 1 月生效 |
+| 机构或法律 | EU AI Act | NIST 下属 CAISSI | AI Security Institute | AI Framework Act |
+| 关键日期 | 2024 年 8 月 1 日生效 | 2025 年 6 月和 2026 年更名 | 2025 年 2 月更名 | 2026 年 1 月生效 |
 | 立场 | 严格，按风险分级 | 促进增长 | 聚焦安全 | MSIT 主导 |
 | 主要职责 | 风险分级、第 50 条标签 | 标准与创新 | 前沿能力安全 | 外国 AI 公司设本地代表 |
 | 补充 | 罚款最高 15M 欧元或 3% | 各州填补联邦空缺 | 开源 Inspect | 整合 19 项 AI 法案 |
@@ -162,7 +162,7 @@ type: glossary
 from: phases/18-ethics-safety-alignment/24-regulatory-frameworks-eu-us-uk-korea/docs/zh.md, phases/18-ethics-safety-alignment/27-data-provenance-training-governance/docs/zh.md, phases/18-ethics-safety-alignment/28-alignment-research-ecosystem/docs/zh.md
 
 - **GPAI**：通用人工智能，即大型基础模型。
-- **CAISI**：AI 标准与创新中心，由美国 AISI 更名而来。
+- **CAISSI**：Center for Advancing Innovation and Standards for Super Intelligence，2026 年前称 CAISI。
 - **MSIT**：科学技术信息通信部，韩国 AISI 设于该部。
 - **TDM**：文本与数据挖掘。欧盟版权指令中的例外，允许退出。
 - **CPRA**：隐私权法案，由 AB 2013 第 7 项触发。

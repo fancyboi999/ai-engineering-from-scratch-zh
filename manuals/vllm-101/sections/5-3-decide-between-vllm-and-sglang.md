@@ -15,6 +15,8 @@
 
 每个数据点都是三个随机种子的中位数，并且两个 engine 使用了[同一个 benchmark client](#s-benchmark-your-server-in-15-minutes)。这只是两块 GPU 上的两种模型。应将结果用作自己的测试参考，不要当成普遍规律。
 
+SGLang 1.0.0 于 2026-12-04 发布，晚于这些测试。本页所有 SGLang 数字都是在 SGLang 0.5.22 上测得的，我们还没有在 1.0 上重跑这组对比。1.0 版本移除了 0.5.22 的一些参数，并新增了 kernel 包，所以在依赖某个差距之前，请重新测量。
+
 ## 根据流量选择 {#s-decide-between-vllm-and-sglang-read-the-result-for-your-traffic}
 
 | 流量形态 | 我们的测量 | 选择建议 |
@@ -74,4 +76,4 @@ caption: 线越高，输出越不平滑。带状范围表示三次运行。来�
 - 先根据模型支持、启动时间和硬件做选择，再测量自己的流量。
 ```
 
-来源：capture/gpu/summary/l4.json（vllm 和 sglang 的 load、rate、waves、prefix），capture/gpu/summary/gb10.json（vllm 和 sglang 的 load、mixed、waves），capture/gpu/out-l4/server-h2h-vllm.log、capture/gpu/out-gb10/server-load-vllm.log、capture/gpu/out-l4/load-flushed-vs-unflushed.txt。
+来源：capture/gpu/summary/l4.json（vllm 和 sglang 的 load、rate、waves、prefix），capture/gpu/summary/gb10.json（vllm 和 sglang 的 load、mixed、waves），capture/gpu/out-l4/server-h2h-vllm.log、capture/gpu/out-gb10/server-load-vllm.log、capture/gpu/out-l4/load-flushed-vs-unflushed.txt。另有 SGLang v1.0.0 发布说明，github.com/sgl-project/sglang/releases/tag/v1.0.0（2026-12-04）。
