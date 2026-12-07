@@ -185,8 +185,8 @@ test('the rerun alone stops at the browser limit, not at the longer check limit'
   const root = fixtureRoot();
   const { compat, report } = await verify({ root, only: /0[19]-/, pool: 2, limitMs: 3000, slowMs: 1500, retry: () => true });
   const row = report.find(item => item.lesson.endsWith('09-timeout'));
-  assert.match(row.retried, /ran for more than 3 seconds/, 'the pooled run gets the check limit');
-  assert.match(row.detail, /ran for more than 1\.5 seconds/, 'the rerun gets the browser limit');
+  assert.match(row.retried, /^程序运行超过 3 秒，/, 'the pooled run gets the check limit');
+  assert.match(row.detail, /^程序运行超过 1\.5 秒，/, 'the rerun gets the browser limit');
   assert.deepEqual(compat.lessons['phases/01-fixtures/01-ok'], { entry: 'main.py', status: 'ok' }, 'a lesson inside the browser limit still passes');
   fs.rmSync(root, { recursive: true, force: true });
 });
