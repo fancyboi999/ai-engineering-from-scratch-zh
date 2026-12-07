@@ -858,9 +858,12 @@ test('Hub mount only activates with a declared, matching phase route and filters
   assets.lesson.lessonTerms = { [entry.path]: [{ term: '向量', href: '/glossary/vector' }, { term: '危险', href: 'javascript:alert(1)' }] };
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
   const request = () => invoke(handler, { method: 'GET', query: { path: entry.path } });
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  // 没有匹配的阶段 Hub 时不出现阶段路径和术语，只保留署名英文原文。
+  const unmatched = request().body;
+  assert.doesNotMatch(unmatched, /class="lesson-hub-trail"|\/glossary\/vector/);
+  assert.match(unmatched, /class="lesson-hub-terms lesson-source"/);
   entry.context.hub = '/phase/wrong';
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  assert.doesNotMatch(request().body, /class="lesson-hub-trail"/);
   entry.context.hub = '/phase/math';
   const html = request().body;
   assert.match(html, /class="lesson-hub-links"/);
@@ -868,8 +871,9 @@ test('Hub mount only activates with a declared, matching phase route and filters
   assert.match(html, /href="\/glossary\/vector">向量/);
   assert.doesNotMatch(html, /javascript:alert|危险/);
   assert.match(html, /"item":"https:\/\/aieng-zh\.cn\/phase\/math"/);
+  assert.equal((html.match(/class="lesson-hub-terms lesson-source"/g) || []).length, 1);
   assets.lesson.hubRoutes = null;
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  assert.doesNotMatch(request().body, /class="lesson-hub-trail"/);
 });
 
 test('OG reader adapter uses Chinese helper card IDs and never swallows rendering failures', () => {
@@ -1044,5 +1048,20 @@ test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG ca
   );
   assert.match(prerenderedHtml, new RegExp(`<link rel="canonical" href="${expectedCanonical}">`));
   assert.match(prerenderedHtml, new RegExp(`<meta property="og:url" content="${expectedCanonical}">`));
+  // 署名英文原文：链到原站同一课，canonical 仍自引用，不输出 hreflang。
+  assert.match(prerenderedHtml, /<p class="lesson-hub-terms lesson-source"><span>英文原文：<\/span><a href="https:\/\/aiengineeringfromscratch\.com\/learn\/setup-and-tooling\/dev-environment" lang="en">AI Engineering from Scratch<\/a> · Rohit Ghumare · <a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/LICENSE">MIT 许可<\/a><\/p>/);
+  assert.doesNotMatch(prerenderedHtml, /hreflang/);
   assert.match(prerenderedHtml, /<meta property="og:image" content="https:\/\/aieng-zh\.cn\/og\/lesson\/phases\/00-setup-and-tooling\/01-dev-environment\.png\?v=[0-9a-f]{12}">/);
+});
+
+test('lessons credit the same lesson on the English site with its author and license', function () {
+  assert.equal(lessonApi.upstreamLessonUrl('phases/00-setup-and-tooling/01-dev-environment'),
+    'https://aiengineeringfromscratch.com/learn/setup-and-tooling/dev-environment');
+  assert.equal(lessonApi.upstreamLessonUrl('certifications/claude/lessons/00-certification-strategy'),
+    'https://aiengineeringfromscratch.com/lesson?path=certifications%2Fclaude%2Flessons%2F00-certification-strategy');
+  const assets = makeAssets();
+  const entry = assets.lesson.manifest.lessons['certifications/claude/lessons/01-models'];
+  const html = lessonApi.lessonHubLinks(entry, 'Models', assets.lesson);
+  assert.match(html, /英文原文：<\/span><a href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=certifications%2Fclaude%2Flessons%2F01-models" lang="en">/);
+  assert.match(html, /Rohit Ghumare · <a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/LICENSE">MIT 许可<\/a>/);
 });
