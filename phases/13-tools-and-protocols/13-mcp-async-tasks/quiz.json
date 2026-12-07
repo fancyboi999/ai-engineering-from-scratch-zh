@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "无状态 MCP server 如何支持持续十分钟的工作？",
       "options": [
-        "要求每个 client 使用粘性负载均衡",
-        "保持一条 Mcp-Session-Id 连接十分钟",
-        "返回一个由应用存储支持的显式持久 task handle",
-        "仅在 initialize 状态中保存进度"
+        "要求每个 client 使用粘性负载均衡到某个节点",
+        "保持一条 Mcp-Session-Id 连接直到工作结束",
+        "返回一个由应用存储支持的持久 task handle",
+        "仅在保存于 client 的 initialize 状态中保存进度"
       ],
       "correct": 2,
       "explanation": "无状态描述的是协议请求模型。持久应用状态由显式 task id 和共享存储表示。"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "server 何时可以从 tools/call 返回 resultType task？",
       "options": [
-        "仅当 params._meta.task.required 为 true 时",
+        "仅当 params._meta.task.required 为 true 且 server 有余量时",
         "当前请求宣告扩展，且 task 已可从持久存储读取之后",
-        "持久化之前，让 client 乐观轮询时",
-        "之前的某个 session 曾宣告 Tasks 时"
+        "持久化之前，让 client 可以立即乐观地开始轮询",
+        "之前的某个 session 曾宣告 Tasks 时，即使本次请求没有"
       ],
       "correct": 1,
       "explanation": "task 创建由 server 决定，但当前请求的 capability 支持与先持久化再返回都是强制条件。缺少支持时返回带 data.requiredCapabilities 的 -32021。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "tasks/get 响应的 resultType 是 complete、status 是 working，表示什么？",
       "options": [
-        "该响应违反扩展规范",
-        "底层 job 已完成",
+        "该响应违反扩展规范，应被拒绝",
+        "底层 job 已完成，结果已附上",
         "轮询 RPC 已完成，但 job 仍在运行",
-        "task 已取消"
+        "task 在开始前就被 client 取消"
       ],
       "correct": 2,
       "explanation": "resultType 描述 tasks/get RPC；task status 独立描述持久 job。status 为 completed 时，嵌套 CallToolResult 有自己的 resultType complete 和 serverInfo metadata。"
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "task 已存在后，client 如何回答 input_required？",
       "options": [
-        "打开一个新的 initialize session",
-        "使用同一 id 重试原始 tools/call",
-        "调用带 answer 字段的 tasks/result",
-        "用 tasks/update 向待处理 task keys 发送 inputResponses"
+        "使用同一 id 和答案重试原始 tools/call 请求",
+        "为待处理输入调用带 answer 字段的 tasks/result 来提交",
+        "用 tasks/update 为待处理 task keys 发 inputResponses",
+        "打开一个新的 initialize session，并重发 task 请求"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "创建后的 task 输入由 tasks/get 展示，并通过 tasks/update 完成，不是重试原始调用。"
     },
     {

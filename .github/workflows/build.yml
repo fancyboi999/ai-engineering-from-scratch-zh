@@ -55,6 +55,10 @@ on:
       - "scripts/debias_certification_questions.py"
       - "scripts/debias_quizzes.py"
       - "scripts/test_debias_quizzes.py"
+      - "scripts/check_quiz_bias.py"
+      - "scripts/test_check_quiz_bias.py"
+      - "scripts/rebalance_quiz_lengths.py"
+      - "scripts/quiz_bias_baseline.json"
       - "scripts/check_figure_loader.js"
       - "scripts/test_figures_i18n_zh.js"
       - "scripts/audit_lesson_figures.js"
@@ -168,6 +172,7 @@ jobs:
           测验重排语义 :: if git diff --quiet HEAD^ -- scripts/debias_quizzes.py; then echo "去偏算法未变更，跳过迁移语义审计"; else python3 scripts/audit_quiz_debias.py --base HEAD^; fi
           统计数值回归 :: python3 phases/01-math-foundations/15-statistics-for-ml/code/test_statistics.py
           去偏锚点回归 :: python3 scripts/test_debias_quizzes.py
+          测验答案长度偏置 :: python3 scripts/check_quiz_bias.py --check && python3 scripts/test_check_quiz_bias.py
           交互图表按需加载 :: node scripts/check_figure_loader.js && node scripts/check_figure_locales.js && node scripts/test_figures_i18n_zh.js
           浏览器朗读 :: node scripts/test_tts.js
           演练场界面与运行时客户端 :: node --test site/test_playground_ui.mjs site/test_playground_runtime_client.mjs

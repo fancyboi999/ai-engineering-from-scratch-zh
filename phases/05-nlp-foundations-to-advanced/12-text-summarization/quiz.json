@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "抽取式与生成式摘要在行为上的关键区别是什么？",
       "options": [
-        "抽取式用 TF-IDF；生成式用 Word2Vec",
-        "抽取式只能多语言",
-        "抽取式比生成式慢",
-        "抽取式从源文逐字返回句子；生成式生成新文本并可能产生幻觉"
+        "抽取式逐字复制句子；生成式写出新文本",
+        "抽取式只适用于多语言文本；生成式则不然",
+        "抽取式比生成式慢，因为它要给每个句子排序",
+        "抽取式使用 TF-IDF 权重；生成式使用 Word2Vec 向量"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "抽取式逐字摘取句子；生成式则重写，并有幻觉风险。"
     },
     {
       "stage": "pre",
       "question": "ROUGE 衡量什么？",
       "options": [
-        "token 级困惑度",
-        "系统摘要与参考摘要之间的 n-gram 及最长公共子序列重叠",
-        "阅读时长",
-        "嵌入相似度"
+        "与参考摘要的 n-gram 和最长公共子序列重叠",
+        "根据摘要的字数和音节估算的阅读时间",
+        "语言模型下摘要的 token 级困惑度",
+        "摘要与源文之间的 embedding 相似度"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "ROUGE-1/2/L 衡量与参考摘要的 unigram、bigram 和 LCS 重叠。"
     },
     {
       "stage": "check",
       "question": "在抽取式摘要中，TextRank 如何给句子打分？",
       "options": [
-        "通过与参考摘要比较",
-        "按原始词数",
-        "通过与问题的嵌入余弦",
-        "在以句子相似度为边权的图上运行 PageRank 风格的迭代"
+        "按与文档标题的 embedding 余弦相似度",
+        "把每个句子与人工参考摘要比较",
+        "按每个句子的原始字数，最长的排最前",
+        "在句子相似度图上做 PageRank 风格的迭代"
       ],
       "correct": 3,
       "explanation": "TextRank 在句子相似度图上使用 PageRank；连接度高的句子得分最高。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么在计算 ROUGE 时启用词干提取？",
       "options": [
-        "词干提取规范化大小写",
-        "rouge-score 包要求做词干提取",
-        "不做词干提取，'running' 和 'run' 会被算作不同 token，ROUGE 会低估真实重叠",
-        "为了加速 ROUGE"
+        "通过缩小词汇表来加速 ROUGE 计算",
+        "rouge-score 包要求必须做词干提取",
+        "否则 'running' 和 'run' 会被算作不同的 token",
+        "词干提取规范化大小写，使 'The' 和 'the' 匹配"
       ],
       "correct": 2,
       "explanation": "词干提取合并形态变体，让 ROUGE 给予语义等价形式以信用。"
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "2026 年哪个指标专门通过 NLI 蕴含来检测摘要幻觉？",
       "options": [
-        "BLEU",
-        "ROUGE-L",
-        "忠实度检查（例如 FactCC 或 RAGAS faithfulness），用 NLI 比较源文与摘要论断",
-        "chrF"
+        "像 FactCC 这样用 NLI 蕴含的忠实度检查",
+        "在源文与摘要之间计算的 BLEU",
+        "源文与摘要文本之间的 ROUGE-L",
+        "在源文与摘要之间计算的 chrF"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "基于 NLI 的忠实度评分会标记出摘要中不被源文蕴含的论断。"
     },
     {
       "stage": "post",
       "question": "为什么对涉及合规的内容更偏好抽取式摘要？",
       "options": [
-        "它更快",
-        "ROUGE 分数更高",
-        "输出逐字摘自源文，消除了生成式那一类幻觉",
-        "抽取式支持更长的输出"
+        "抽取式比生成式能支持更长的输出",
+        "它更快，因为不需要审阅最终文本",
+        "文本被逐字复制，消除了生成式幻觉",
+        "按设计，ROUGE 分数在受监管文档上更高"
       ],
       "correct": 2,
       "explanation": "逐字抽取无法捏造内容，这在事实性受监管的场景中很重要。"
@@ -78,22 +78,22 @@
       "stage": "post",
       "question": "以下哪个是需要监控的生成式幻觉类型？",
       "options": [
-        "标点漂移",
-        "长句子",
-        "停用词去除",
-        "实体调换（例如把 'John Smith' 写成 'John Brown'）、数字漂移、极性翻转或捏造事实"
+        "解码器从生成的摘要文本中去除停用词",
+        "超过解码器最大输出长度的长句子",
+        "实体调换、数字漂移、极性翻转或捏造事实",
+        "标点漂移，逗号在相邻分句之间移位"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "实体调换、数字漂移、极性翻转和捏造事实是生成式摘要的典型失败模式。"
     },
     {
       "stage": "post",
       "question": "什么时候你会选用 Pegasus 检查点而非 BART-large-CNN？",
       "options": [
-        "评估 BLEU 时",
-        "在像科学论文摘要这样的领域，Pegasus 的 gap-sentence 预训练目标更契合",
-        "需要抽取式输出时",
-        "输入很短时"
+        "当你需要直接从源文复制的抽取式输出的时候",
+        "对于科学论文摘要，gap-sentence 预训练更契合",
+        "评估摘要译文的 BLEU 分数的时候",
+        "当输入很短、而且摘要必须是一句话的时候"
       ],
       "correct": 1,
       "explanation": "Pegasus 的 gap-sentence 目标在长篇领域摘要（例如 pubmed）上表现出色。"

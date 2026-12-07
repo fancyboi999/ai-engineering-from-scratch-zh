@@ -31,6 +31,7 @@ NN-lesson-name/
 新编课程通常包含 6 题：1 道 `pre`、3 道 `check`、2 道 `post`。同步课程保留上游实际题数与阶段分布。题目使用
 `stage`、`question`、`options`、`correct`、`explanation` 字段；`correct` 为从 0 开始的选项索引。
 翻译时保持选项顺序和答案索引。集成去偏按 `TRANSLATION.md` 重排选项并同步索引，验证正确答案内容不变。
+干扰项与正确选项长度要相当；`python3 scripts/check_quiz_bias.py --check` 与 `python3 scripts/debias_quizzes.py --check` 分别在 CI 中检查长度和答案位置。
 
 Claude 认证课使用独立的目录、测验和实验契约，见 [AGENTS.md](AGENTS.md#claude-认证契约)。
 

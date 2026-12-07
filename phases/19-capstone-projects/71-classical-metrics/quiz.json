@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么 tokenizer 是在 metric 层选定，而不是在 runner 层？",
       "options": [
-        "tokenizer 是模型相关的，而 runner 看不到模型",
+        "tokenizer 是模型相关的，runner 看不到模型，所以必须由 metric 加载它",
         "Numpy 在 import 时就需要一个 tokenizer",
-        "tokenizer 定义了什么才算 token 匹配；换一个就会改变 benchmark",
-        "无论选哪个 tokenizer，metric 实现都是 O(n)"
+        "tokenizer 定义了什么算 token 匹配；换一个就会改变 benchmark",
+        "无论选哪个 tokenizer，metric 实现都是 O(n)，所以不增加成本"
       ],
       "correct": 2,
       "explanation": "BLEU 和 F1 对分词很敏感。把 tokenizer 绑定到 metric 上能让分数可复现，也让你能指着规则说清楚。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "修正后的 n-gram 精度比朴素 n-gram 精度多做了什么？",
       "options": [
-        "它用了不同的对数底",
-        "它比朴素精度跑得更快",
-        "它把每个候选 n-gram 的计数，按任一参考中出现的最大计数进行截断（clip）",
-        "它返回 0 到 100 的值而不是 0 到 1"
+        "它用不同的对数底，让长候选的分数保持可比",
+        "它比朴素精度更快，因为跳过了参考中重复的 n-gram",
+        "它把每个候选 n-gram 的计数，按任一参考中出现的最大计数截断",
+        "它返回 0 到 100 的值而不是 0 到 1，所以分数可以当百分比读"
       ],
       "correct": 2,
       "explanation": "按参考的上限截断，能防止候选靠反复重复某个高精度词来虚高分数。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "BLEU 为什么要用简短惩罚（brevity penalty）？",
       "options": [
-        "长候选会让几何平均在数值上不稳定",
-        "简短惩罚替代了 n-gram 计数上限",
-        "不加的话，一个只匹配上几个词的极短候选会拿到很高的精度，进而拿到不公平的高 BLEU",
-        "它用来补偿加一平滑（additive-one smoothing）"
+        "长候选会让精度乘积下溢，使几何平均不稳定",
+        "简短惩罚替代了 n-gram 计数上限，所以候选计数不再被截断",
+        "不加的话，只匹配几个词的极短候选会拿到高精度和高 BLEU",
+        "它补偿加一平滑对极短候选分数的抬高"
       ],
       "correct": 2,
       "explanation": "光看精度会奖励短输出。BP 用 exp(1 - r/c) 对比参考更短的候选做降权。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "在打分函数里，为什么要按 metric_name 分派而不是按 category？",
       "options": [
-        "metric_name 比 category 更短",
+        "metric_name 比 category 短，所以分派表每次查找占的字节更少",
         "category 比 metric_name 更难校验",
         "runner 访问不到 category 字段",
-        "这样同一个 category 在不同任务里能用不同的 metric，并让分派器对 metric 无感知"
+        "这样同一个 category 在不同任务里能用不同 metric，分派器也对 metric 无感知"
       ],
       "correct": 3,
       "explanation": "metric_name 才是契约。一个 summary 任务可以在某条记录上用 rouge_l、在另一条上用 bleu_4；分派器根本不用操心。"

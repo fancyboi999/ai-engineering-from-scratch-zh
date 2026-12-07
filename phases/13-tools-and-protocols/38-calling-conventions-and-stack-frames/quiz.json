@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "同一 C 函数 double mixed(int i, double d, long long l, float f) 分别编为 Linux x86-64 和 Windows x64。四参数在哪些寄存器？",
       "options": [
-        "System V 用 edi、xmm0、rsi、xmm1（双列表）；Microsoft 用 ecx、xmm1、r8、xmm3（位置槽）",
-        "都用 edi、xmm0、rsi、xmm1，因为都按整数和 SSE 双列表填充",
-        "都用 ecx、xmm0、rdx、xmm1，因为整数列表都从 rcx 开始",
-        "System V 将 d、f 放栈，因为 SSE 仅返回结果"
+        "System V：edi、xmm0、rsi、xmm1；Microsoft x64：ecx、xmm1、r8、xmm3（按位置占槽）",
+        "都用 edi、xmm0、rsi、xmm1，因为两种 ABI 都按顺序填充整数和 SSE 列表",
+        "都用 ecx、xmm0、rdx、xmm1，因为两种 ABI 的整数列表都从 rcx 和 rdx 开始依次分配",
+        "System V 把 d 和 f 放在栈上"
       ],
       "correct": 0,
       "explanation": "psABI 3.2.3 分别从整数和 SSE 列表分配。Microsoft 按位置 k 使用 RCX/RDX/R8/R9 或 XMM0–3，因此槽 1 的 double 用 XMM1，槽 3 的 float 用 XMM3。"
@@ -19,9 +19,9 @@
       "question": "-O2 Microsoft eight_args 没有序言，第五参数在 0x28(%rsp)。0x28 如何得出？",
       "options": [
         "八字节返回地址加四个寄存器参数的三十二字节影子空间",
-        "从 SP 起数五个八字节参数槽",
-        "编译器为十六字节对齐选择的填充",
-        "帧指针偏移加序言保存的 rbp"
+        "从 SP 起依次数五个八字节参数槽的偏移",
+        "编译器为十六字节对齐而自行选择的填充",
+        "帧指针偏移再加上序言中保存的 rbp"
       ],
       "correct": 0,
       "explanation": "入口 0(rsp) 为返回地址，8–39 为四个 home，因此首栈参数从 40 即 0x28 开始。"
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "AArch64 keeps 的序言为 stp x29,x30,[sp,#-0x30]!; str x21,[sp,#0x10]; mov x29,sp; stp x20,x19,[sp,#0x20]。帧记录在哪？",
       "options": [
-        "序言后 sp+0、sp+8：低地址 x29、高地址 x30，x29 指向它",
-        "没有，保存 x21 的函数不需要帧记录",
-        "在 x19/x20，因为最后一次 stp 保存记录",
-        "帧顶部靠调用者，因为记录必须高于保存区"
+        "在帧顶部、靠近调用者，位于所有被调用者保存寄存器槽之上",
+        "序言后的 sp+0 和 sp+8：x29 在低地址，x30 在其上，x29 指向它",
+        "哪里都没有：保存 x21 和 x20 的函数完全不需要帧记录",
+        "在 x19 和 x20 中，因为保存 x20 和 x19 的 stp 最后存入记录"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "前索引 stp 将 x29 存新 sp，x30 存 sp+8，mov x29,sp 指向这对值。相同函数的 Apple arm64 构建将记录放帧顶部。"
     },
     {
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "radare2 6.2.4 对 -O2 System V eight_args 只列 rdi、rsi、rdx、r8、r9 和两栈槽。漏了什么、为什么？",
       "options": [
-        "r9，因为它是被调用者保留寄存器，工具跳过",
-        "rcx，因为唯一读取是 leaq (%rdx,%rcx),%rax 的索引",
-        "没漏，函数只读取七个输入",
-        "第二栈槽，因为 rsp 上十六字节在帧外"
+        "没有漏，因为函数实际只读取七个输入参数",
+        "漏了 r9，因为它是被调用者保留寄存器，工具会跳过",
+        "漏了 rcx，它只在 leaq 的索引里被读取",
+        "漏了第二个栈槽，因为 rsp 上十六字节在帧外"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "源码有八参，字节在 lea 中读取 rcx 一次。本课将基址和索引都计为读，找到六寄存器参数。工具输出与源码不同，应记录为待验证发现。"
     },
     {

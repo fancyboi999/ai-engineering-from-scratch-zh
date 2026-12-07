@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "(epsilon, delta) 差分隐私为一个随机算法 M 保证了什么？",
       "options": [
-        "M 被证明等价于一个非隐私算法",
-        "对于任意相差一个样本的两个数据集和任意事件 S，P(M(D) in S) <= e^epsilon * P(M(D') in S) + delta，因此无法可靠地推断出任何单个个体的贡献",
-        "M 在噪声范围内是确定性的",
-        "M 永远不会记住任何训练数据"
+        "当 epsilon 小于 1 时，M 被证明在输出分布上完全等价于任何非隐私算法，只是运行速度更慢一些，隐私性并无差别",
+        "相差一个样本的 D、D'：P(M(D) in S) <= e^epsilon * P(M(D') in S) + delta",
+        "M 在加性噪声范围内是确定性的，每个输出都只是整个训练数据集 D 的一个固定函数，与随机性无关",
+        "M 永远不会记住任何训练数据，因为训练的每一步都会向梯度和中间激活中加入随机噪声"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "为什么 LoRA + DP-SGD 是常见的 2025 年配置？",
       "options": [
-        "它把 LoRA 用作 tokenizer",
+        "前沿规模的完整 DP-SGD 代价过高；LoRA 的小适配器减少了逐样本梯度",
         "LoRA 在设计上会增大 epsilon",
-        "对前沿模型做完整 DP-SGD 代价高得令人却步；LoRA 把梯度更新限制在一个小适配器上，减少逐样本梯度存储，同时仍能为该适配器提供 DP 保证",
-        "LoRA 消除了对 accountant 的需求"
+        "它把 LoRA 用作 tokenizer，使私有文本不会触及基础模型的权重",
+        "LoRA 消除了对隐私 accountant 的需求"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "2025 年 3 月的审计（arXiv:2503.06808）如何化解「金丝雀-MIA」与「训练数据提取」之间的张力？",
       "options": [
-        "它完全消除了对金丝雀的需求",
-        "它证明 DP-SGD 没有必要",
-        "它表明两者测量的是不同的东西：对插入金丝雀做 MIA 会低估记忆程度，因为金丝雀并非那些「最易被提取、对隐私真正重要」的样本",
-        "它表明两者测量同一种属性"
+        "二者测量的东西不同；金丝雀不是最易提取的样本，MIA 因而低估",
+        "它证明 DP-SGD 没有必要，因为金丝雀测试已经限定了所有记忆",
+        "它表明一旦以高频率插入金丝雀，二者测量的是同一属性",
+        "它用真实用户记录取代金丝雀，完全消除了对金丝雀的需求"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "PMixED（arXiv:2403.15638）提供了什么作为 DP 训练的替代方案？",
       "options": [
-        "推理时差分隐私：在 next-token 分布上用专家混合（mixture of experts）加聚合噪声；完全避免 DP 训练",
-        "一种仅凭 epsilon-delta 核算就能计算 epsilon 的方法",
-        "一个用于 Renyi DP 的新 accountant",
-        "一个更快的 DP-SGD 变体"
+        "推理时 DP：对 next-token 分布做专家混合，无需 DP 训练",
+        "一种仅凭 epsilon-delta 核算就算出 epsilon 的方法，无需改动训练",
+        "一个用于 Renyi DP 的新 accountant，跟踪训练各步的累计隐私损失",
+        "一个更快的 DP-SGD 变体，按批而非按样本裁剪以节省内存"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "「通过 LLM 反馈进行差分隐私逆转」攻击是什么？",
       "options": [
-        "一种把 epsilon 重置为零的方法",
-        "一种针对 tokenizer 熵的攻击",
-        "一种针对金丝雀插入的对策",
-        "把一个 DP 训练模型的置信度分数当作 oracle 来重新识别个体，即便输出本身并不直接泄露"
+        "在每个训练 epoch 后把 epsilon 重置为零以恢复隐私的方法",
+        "对金丝雀插入的对策，在训练前过滤掉被插入的字符串",
+        "把 DP 训练模型的置信度分数当作 oracle 来重新识别个体",
+        "针对 tokenizer 熵的攻击，推断哪些合并来自私有文本"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     }
   ]

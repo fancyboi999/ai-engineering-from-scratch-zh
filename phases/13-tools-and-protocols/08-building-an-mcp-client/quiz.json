@@ -12,21 +12,21 @@
     {
       "stage": "check",
       "question": "发现 probe 返回带有双方支持版本的 -32022。client 应如何做？",
-      "options": ["打开 HTTP GET", "以受支持版本重试现代发现", "发送 initialize", "忽略该 server"],
+      "options": ["忽略该 server 并标记为失败", "以受支持版本重试发现", "发送 initialize 并回退到旧版", "向该 server 打开 HTTP GET 流"],
       "correct": 1,
       "explanation": "-32022 是已识别的现代证据，因此 client 保持现代方式并重试。"
     },
     {
       "stage": "check",
       "question": "选择旧版 era 的充分条件是什么？",
-      "options": ["peer 位于旧版 allowlist", "仅仅一次发现 timeout", "任意 -32601 error", "peer 已 allowlisted，且有限 initialize probe 返回有效、受支持的旧版结果"],
+      "options": ["peer 位于旧版 allowlist，无需 initialize probe 来确认", "仅仅一次发现 timeout，因为慢 server 被假定使用旧版 era", "任意 -32601 error", "peer 已 allowlisted，且有限 initialize probe 返回有效的旧版结果"],
       "correct": 3,
       "explanation": "allowlist 允许探测，但只有为配置旧版 revision 得到结构上有效的正向 initialize 结果，才能证明旧版 era。"
     },
     {
       "stage": "check",
       "question": "client 应如何处理两个都叫 search 的 tools？",
-      "options": ["创建协议 session", "静默覆盖其中一个", "相信启动顺序", "按声明 policy 加前缀或拒绝"],
+      "options": ["为每个 tool 创建协议 session", "静默用其中一个覆盖另一个", "相信启动顺序来决定胜者", "按声明 policy 加前缀或拒绝"],
       "correct": 3,
       "explanation": "显式加前缀或拒绝，能让路由可见且保持确定性。"
     },

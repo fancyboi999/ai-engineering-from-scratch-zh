@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "哪一组内容最能描述完整的训练 checkpoint？",
       "options": [
-        "任何 `torch.save()` 能序列化的内容",
-        "模型状态、optimizer 状态、scheduler 状态、step 计数、loss 历史，以及 Python、NumPy、torch CPU、torch CUDA 的 RNG 状态",
-        "只有 loss 历史",
-        "只有模型权重"
+        "任何 `torch.save()` 能序列化的内容，包括打开的文件句柄和活动的 data loader",
+        "模型、optimizer 和 scheduler 状态、step 计数、loss 历史，以及所有在用的 RNG 状态",
+        "只有 loss 历史和 step 计数，因为权重可以从日志回放得到",
+        "只有模型权重，因为恢复时 optimizer 和 scheduler 状态可以从中重建"
       ],
       "correct": 1,
       "explanation": "恢复后必须沿着同一条轨迹继续。缺少 optimizer 动量、scheduler 位置或 RNG 状态，恢复后的 loss 曲线都会改变。"
@@ -18,34 +18,34 @@
       "stage": "pre",
       "question": "为什么保存器先写临时文件再重命名，而不是直接写目标文件名？",
       "options": [
-        "可以绕过 fsync",
-        "同一目录内的 POSIX rename 是原子的，因此写入途中崩溃时，旧的完好文件仍在，而目标名下不会留下半截文件",
+        "同一目录内的 POSIX rename 是原子的，所以写入途中崩溃时旧的完好文件仍在",
+        "绕过 fsync，因为 rename 会迫使内核把数据块刷到磁盘",
         "I/O 更快",
-        "可以自动去重"
+        "对临时副本做哈希，并在多次 run 之间硬链接相同的分片，从而去重"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "`atomic_save` 在同一目录的临时文件上调用 `os.replace`。跨设备重命名不具备这一原子性，所以临时文件必须位于目标目录。"
     },
     {
       "stage": "check",
       "question": "为什么分片 checkpoint 要在 `index.json` 中为每个 shard 保存 sha256？",
       "options": [
-        "为了 SEO",
-        "让 loader 在加载时发现被截断或篡改的 shard，而不是静默合并损坏的 `state_dict`",
-        "为了压缩文件",
-        "因为 torch 强制要求"
+        "因为 index 中没有匹配的摘要时，torch.load 拒绝打开 shard",
+        "这样相同的 shard 可以在共享存储里按内容地址跨 run 去重",
+        "用指向摘要的引用替换重复的 tensor 块，从而压缩每个 shard",
+        "让 loader 能发现被截断或篡改的 shard，而不是静默合并损坏的 state_dict"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "`load_sharded_checkpoint` 会把每个 shard 和 meta 文件的实际 hash 与记录值比较，任何不匹配都在合并前抛错。静默损坏是最危险的失败模式。"
     },
     {
       "stage": "check",
       "question": "恢复训练时，如何从当前 epoch 内的正确位置继续？",
       "options": [
-        "直接跳到下一个 epoch 边界",
-        "使用特殊数据库",
-        "`TrainState` 记录 `(epoch, batch_in_epoch)` 并恢复 RNG 状态，loader 先让 generator 快进越过已消费 batch，再继续训练",
-        "总是从 step 0 重启"
+        "跳到下一个 epoch 边界，并从日志中重放该 epoch 已有的更新",
+        "总是从 step 0 重启，靠 scheduler 的 warmup 找回丢失的进度，并重放全部数据",
+        "TrainState 记 (epoch, batch_in_epoch) 并恢复 RNG，loader 跳过已读 batch",
+        "查询一个记录已消费样本 id 的小型数据库，并在每个 epoch 都从 loader 里过滤掉这些样本，避免重复训练"
       ],
       "correct": 2,
       "explanation": "没有 `(epoch, batch_in_epoch)` 就只能跳到下一个 epoch 边界并浪费工作；没有 RNG 就会看到不同 batch。两者缺一不可。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "payload 上的 schema 字段带来了什么？",
       "options": [
-        "没有作用",
-        "迁移钩子：未来格式变化时递增 schema 字符串，loader 可以按版本分发，而不必破坏旧 run",
-        "压缩",
-        "更好看的文件名"
+        "权重的校验和，用来拒绝 tensor 被改动过的文件",
+        "迁移钩子：格式变化时递增 schema 字符串，loader 据此分发",
+        "压缩：loader 从 schema 字符串中选择编解码器",
+        "文件名前缀，让轮换策略按版本对旧 checkpoint 排序和清理"
       ],
       "correct": 1,
       "explanation": "本课使用 `ckpt.v1`；下一版本可以是带迁移函数的 `ckpt.v2`。没有这个字段，格式演进只能靠破坏兼容性。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "读取恢复 demo 摘要时，`max_loss_diff_after_resume` 接近 0 证明了什么？",
       "options": [
-        "磁盘很快",
-        "没有实际意义",
-        "模型很好",
-        "恢复后的 loss 轨迹在浮点噪声范围内匹配不中断基线，说明 RNG 状态和 optimizer 状态都被忠实恢复"
+        "相同步数后，恢复的模型在 held-out 集上的准确率胜过不中断的基线，且收敛更快",
+        "恢复的 run 读取 batch 比基线更快，因为分片留在页缓存里",
+        "恢复后的 loss 轨迹与不中断基线一致，RNG 和 optimizer 状态都被恢复",
+        "checkpoint 文件写得足够快，保存期间没有丢失任何训练步"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "忘记 RNG 会得到另一条曲线和明显差值；忘记 optimizer 状态差值会更大。接近零就是该契约的证据。"
     }
   ]

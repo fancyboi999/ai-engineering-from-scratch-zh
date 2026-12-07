@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "loader 为什么需要一张名字映射表？",
       "options": [
-        "发布的 GPT-2 权重用的名字是 wte、wpe、h.N.attn.c_attn 这种；本地模型用的是 tok_embed、pos_embed、blocks.N.attn.qkv 这种；loader 负责把一套名字翻译成另一套",
-        "safetensors 文件是加密的",
-        "预训练 tensor 和本地参数共享相同名字",
-        "PyTorch 要求的"
+        "发布的 GPT-2 名字与本地名字不同，所以由 loader 做映射",
+        "safetensors 文件是加密的，必须先解码 tensor 名字",
+        "预训练 tensor 和本地参数共享相同的名字前缀方案",
+        "Torch 要求先有名字映射，load_state_dict 才会接受 checkpoint"
       ],
       "correct": 0,
       "explanation": "两套命名约定来自不同的历史；映射表就是一个按层展开的字典。"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "conv1d transpose 是什么，哪些 tensor 需要它？",
       "options": [
-        "只有 LayerNorm 的 scale",
-        "只有 embedding",
-        "所有 weight tensor",
-        "发布的 GPT-2 把 c_attn、c_proj 和 c_fc 的权重存成 TensorFlow conv1d layout，与 nn.Linear.weight 期望的布局互为转置；loader 在赋值时对它们调用 .t()"
+        "embedding，它存储的布局与 nn.Embedding 互为转置",
+        "只有 LayerNorm 的 scale，它们存储时与本地布局互为转置",
+        "所有 weight tensor，包括 embedding 和 LayerNorm 的 scale",
+        "c_attn、c_proj 和 c_fc 用的是 conv1d 布局，所以 loader 对它们调用 .t()"
       ],
       "correct": 3,
       "explanation": "三种后缀需要转置；bias 和 LayerNorm 的 shape 本来就是对的。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么 LM head 不在 safetensors 文件里？",
       "options": [
-        "它在运行时由 logits 计算得到",
-        "weight tying：LM head 和 token embedding (wte) 共享存储，所以加载 wte 后再设置 lm_head.weight = tok_embed.weight 就恢复了 head",
-        "它太大了",
-        "它从单独的文件加载"
+        "它在运行时由最后一层 LayerNorm 输出的 logits 计算得到",
+        "weight tying：LM head 与 wte 共享存储，所以别名绑定就能重建它",
+        "它太大，放不进单个 safetensors 文件，所以被丢弃了",
+        "它从与权重压缩包放在一起的另一个文件加载"
       ],
       "correct": 1,
       "explanation": "在 wte 加载完成后设置 lm_head.weight = tok_embed.weight 恢复别名；拷贝则会让参数量翻倍。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "loader 在 shape 不匹配时怎么处理？",
       "options": [
-        "截断较大的 tensor",
-        "对较小的 tensor 做 padding",
-        "把不匹配的信息记录到 LoadReport.shape_mismatch 中，拒绝赋值，保持本地参数不变",
-        "让进程崩溃"
+        "用零对较小的 tensor 做 padding，直到两个 shape 相同",
+        "截断较大的 tensor，直到两个 shape 完全一致",
+        "让进程因 load_state_dict 抛出 RuntimeError 而崩溃",
+        "记录到 LoadReport.shape_mismatch 并拒绝赋值"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "加载到一半的模型是无声的失败机器；拒绝赋值才能让报告保持诚实。"
     },
     {
       "stage": "post",
       "question": "为什么 demo 用的 stub fixture 不是真正的 GPT-2 下载文件？",
       "options": [
-        "真实权重是加密的",
-        "safetensors 无法存储大 tensor",
-        "demo 必须能离线快速运行；stub 用了和预训练完全一致的命名约定，所以 loader 走的代码路径完全相同，换成真实文件对 loader 没有任何影响",
-        "真实文件不是 safetensors 格式"
+        "真实权重是加密的，需要发布方的许可密钥",
+        "safetensors 无法存储超过单 tensor 上限的大 tensor",
+        "demo 必须能离线运行，stub 用的是真实的命名方案",
+        "真实文件不是 safetensors 格式，需要自定义转换器"
       ],
       "correct": 2,
       "explanation": "相同的代码路径，更小的 payload；loader 在两种文件上都一样工作。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么在加载前后各生成一次样本？",
       "options": [
-        "测量推理速度",
-        "预热 GPU 缓存",
-        "设置随机种子",
-        "如果加载后的样本和加载前一模一样，说明加载没有改变模型，意味着映射静默地漏掉了每一个 tensor"
+        "在 CPU 上测量加载权重前后的推理速度",
+        "预热 GPU 缓存和 kernel，让第一个真正的 batch 跑得更快",
+        "设置采样器在两次生成中复用的随机种子",
+        "加载前后样本一模一样，说明映射漏掉了每一个 tensor"
       ],
       "correct": 3,
       "explanation": "sanity generation 是最便宜的验证门：如果样本指纹没有变化，就能暴露出一次失败的加载——而这种失败光看 LoadReport 的摘要是抓不到的。"

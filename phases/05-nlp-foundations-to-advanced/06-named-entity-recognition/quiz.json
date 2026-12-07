@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "什么是 BIO 标注？",
       "options": [
-        "一种分词风格",
-        "一种实体/非实体的二元方案",
-        "实体的树状表示",
-        "逐 token 的标签：B-TYPE 表示实体起始，I-TYPE 表示实体内部，O 表示实体外部"
+        "一种在实体边界处把单词切开的分词风格，用于预处理",
+        "把各个实体按相互嵌套关系组织起来的树形表示结构",
+        "把每个 token 只标成实体或非实体的二元标注方案",
+        "逐 token 标签：B-TYPE 开始，I-TYPE 延续，O 在外"
       ],
       "correct": 3,
       "explanation": "BIO 用 B/I/O 前缀把跨度抽取转化为 token 分类。"
@@ -18,22 +18,22 @@
       "stage": "pre",
       "question": "为什么基于规则的词典表（gazetteer）在生产 NER 中很脆弱？",
       "options": [
-        "它们对新实体毫无覆盖，且无法消歧（例如 Apple 是水果还是公司）",
-        "它们很慢",
-        "它们需要 GPU",
-        "它们无法处理多 token 实体"
+        "它们完全无法匹配 'New York City' 这样的多 token 实体",
+        "它们很慢，因为每个 token 都会触发对整个词典表的扫描",
+        "它们需要 GPU 在运行时把词典表放在内存中",
+        "它们覆盖不到新实体，分不清水果 Apple 和公司 Apple"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "词典表能匹配已知字符串，但无法消歧词义，也无法泛化到未见过的名称。"
     },
     {
       "stage": "check",
       "question": "对于 NER，CRF 相比 HMM 的关键优势是什么？",
       "options": [
-        "CRF 更快",
-        "CRF 永远不需要训练数据",
-        "CRF 避免使用 Viterbi 算法",
-        "CRF 是判别式的，可以混合任意特征（词形、大小写、邻接词）"
+        "CRF 更快，因为它对数据只做一遍线性训练",
+        "CRF 通过独立解码每个标签来避开 Viterbi 算法",
+        "一旦设定了特征模板，CRF 就不再需要带标签的训练数据",
+        "CRF 是判别式的，可以混合词形等任意特征"
       ],
       "correct": 3,
       "explanation": "CRF 是判别式的，让你能基于丰富的、相互重叠的特征做条件建模。"
@@ -42,19 +42,19 @@
       "stage": "check",
       "question": "在 BiLSTM-CRF 架构中，CRF 层起什么作用？",
       "options": [
-        "替代嵌入",
-        "执行分词",
-        "预训练 LSTM",
-        "通过在 LSTM 发射分数之上建模标签到标签的转移，强制生成合法的 BIO 标签序列"
+        "把 LSTM 权重在无标注文本上作为语言模型预训练",
+        "在 LSTM 之前对输入文本做子词分词",
+        "通过建模标签到标签的转移，强制生成合法的 BIO 序列",
+        "用学到的字符特征替换嵌入层"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "位于 LSTM 特征之上的 CRF 建模标签间依赖，并排除非法序列。"
     },
     {
       "stage": "check",
       "question": "为什么 NER 必须用实体级 F1 而非 token 级 F1 来评估？",
       "options": [
-        "预测跨度必须与真实跨度完全匹配；token 级 F1 因计入部分匹配而高估了准确率",
+        "部分跨度匹配会抬高 token 级 F1",
         "实体级 F1 更容易计算",
         "HuggingFace 要求使用实体级 F1",
         "token 级 F1 无法处理 BIO"
@@ -66,36 +66,36 @@
       "stage": "post",
       "question": "在 HuggingFace NER pipeline 中，aggregation_strategy='simple' 做什么？",
       "options": [
-        "只返回置信度最高的实体",
-        "把输出转为小写",
-        "跳过分词",
-        "把连续的 B-X 和 I-X token 合并成单个跨度"
+        "在分配标签之前先把输出文本全部转为小写",
+        "把连续的 B-X 和 I-X token 合并成一个跨度",
+        "跳过分词，直接给每个完整单词打上标签",
+        "每个输入文本只返回置信度最高的那一个实体"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "它把同一类型的连续 BIO token 合并成跨度级别的实体。"
     },
     {
       "stage": "post",
       "question": "为什么标准 BIO 在嵌套实体上会失败？",
       "options": [
-        "BIO 无法表示多 token 实体",
-        "BIO 丢弃了类型标签",
-        "BIO 需要一个 transformer",
-        "BIO 是扁平的逐 token 方案，无法表达两个不同类型、相互重叠的跨度"
+        "BIO 是扁平的，无法表达两种类型相互重叠的跨度",
+        "BIO 无法表示超过两个词的多 token 实体",
+        "只要两个跨度相邻，BIO 就会丢掉实体类型标签",
+        "BIO 需要 transformer 编码器来产生标签输出"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "BIO 给每个 token 分配一个标签；嵌套跨度需要多趟处理或基于跨度的模型。"
     },
     {
       "stage": "post",
       "question": "在 2026 年，经典 NER（CRF 或 BiLSTM-CRF）什么时候仍然胜过 LLM？",
       "options": [
-        "只要输入是英语",
-        "在嵌套实体上",
-        "在开放域叙事文本上",
-        "在严苛的延迟预算、标注数据充足、本体稳定，或非生成式的合规约束下"
+        "严苛的延迟预算、充足的标注或稳定的本体",
+        "在嵌套实体上，比如组织名称里的城市",
+        "在有许多未见实体类型的开放域叙事文本上",
+        "只要输入是英语，因为 LLM 读英语更好"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "在延迟、标注数据充足的场景、固定本体以及私有化部署约束下，经典 NER 占优。"
     }
   ]

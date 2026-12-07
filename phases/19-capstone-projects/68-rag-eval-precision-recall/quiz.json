@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么在生产 RAG 里 recall@k 通常是头号 retrieval 指标？",
       "options": [
-        "OpenAPI 规范要求用 recall",
-        "在 RAG 里 recall 和 precision 是一回事",
-        "生成阶段可以丢掉无关 chunk，但无法从一个它根本没看到的 chunk 里凭空造出答案，所以漏掉对的 chunk 是代价更高的失败",
-        "recall 忽略排名"
+        "OpenAPI 规范要求任何返回召回 chunk 的端点都用 recall",
+        "固定 top-k 截断后，RAG 里 recall 和 precision 是一回事",
+        "生成阶段可以丢掉无关 chunk，但无法依据没见过的 chunk 作答",
+        "Recall 忽略排名，所以 reranker 重排召回的 chunk 时它保持稳定"
       ],
       "correct": 2,
       "explanation": "一个漏掉正确 chunk 的 retriever 在下游无法修复；多余的 chunk 会浪费 token，但很少会污染答案。"
@@ -18,34 +18,34 @@
       "stage": "pre",
       "question": "MRR 计算的是什么？",
       "options": [
-        "第二个相关文档排名的中位数",
-        "各 query 上「第一个相关文档位置的倒数」的均值",
-        "答案的 token 数",
-        "cosine 相似度的几何平均"
+        "所有召回 chunk 的 cosine 相似度的几何平均",
+        "各 query 上第二个相关文档排名的中位数",
+        "答案的 token 数除以召回的 chunk 数",
+        "各 query 上「第一个相关文档位置的倒数」的均值"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "MRR 由列表顶端主导：rank 1 贡献 1.0，rank 2 贡献 0.5，rank 10 贡献 0.1。"
     },
     {
       "stage": "check",
       "question": "什么时候应该用 nDCG 而不是 recall@k？",
       "options": [
-        "当 retriever 不返回分数时",
-        "当标注（gold label）带有分级相关性（比如文档 A 是 3、文档 B 是 2、文档 C 是 1），而二值指标会丢失信息时",
-        "永远不用",
-        "当语料很小时"
+        "当 gold label 带分级相关性（A 是 3、B 是 2），二值指标会丢失信息",
+        "当 retriever 不返回分数，只有排名位置可供奖励时",
+        "永远不用，因为 recall@k 已经考虑了每个相关文档的排名高低",
+        "当语料小到每个文档都能人工标成相关或不相关时"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "nDCG 使用分级增益和位置折扣；recall 则把一切压平成二值。"
     },
     {
       "stage": "check",
       "question": "faithfulness 和答案相关性（answer relevance）的区别是什么？",
       "options": [
-        "faithfulness 问的是「答案是否扎根于召回的上下文」；答案相关性问的是「答案是否切中了问题」",
-        "faithfulness 是 retrieval 指标，relevance 是 chunker 指标",
-        "faithfulness 衡量 precision，relevance 衡量 recall",
-        "它们是同一个指标的两个名字"
+        "faithfulness 问答案是否扎根于上下文；relevance 问答案是否切中问题",
+        "faithfulness 是按 chunk 计算的 retrieval 指标，relevance 是按文档计算的 chunker 指标",
+        "faithfulness 衡量召回 chunk 的 precision，relevance 衡量 gold chunk 的 recall",
+        "它们是同一个指标的两个名字，因为都是拿生成答案对比标准答案文本"
       ],
       "correct": 0,
       "explanation": "一个忠实但跑题的答案在 faithfulness 上得分高、在 relevance 上得分低；一个切题但无依据的答案在 relevance 上得分高、在 faithfulness 上得分低。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "一条 pipeline 的 recall@5 还不错但 MRR 很低，你应该先排查哪个阶段？",
       "options": [
-        "chunker",
-        "generator",
-        "reranker，因为正确的 chunk 在 top-k 里、但没排到最前面",
-        "语料摄入（ingestor）"
+        "chunker，因为它切碎了答案，对的 chunk 排名才低",
+        "generator，因为对的 chunk 一旦召回它就忽略",
+        "reranker，因为对的 chunk 在 top-k 里但没排到最前面",
+        "语料摄入器，因为它用过期的 embedding 索引了对的 chunk"
       ],
       "correct": 2,
       "explanation": "recall@5 高说明 gold 在 top-5 里；MRR 低说明它没排到列表顶端。把它排到顶端正是 rerank 阶段的活。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "什么样的生产隐患会让一个冻结的 qrels 文件随着时间推移变得危险？",
       "options": [
-        "评估套件会占满磁盘空间",
-        "retriever 在半年后就会停止工作",
-        "qrels 会腐坏：语料在变，上个季度还是标准答案的文档如今已不再是对的答案；指标却还在拿过期的标注来报",
-        "embedding 向量会过期"
+        "评估套件会占满磁盘，因为每次运行都把完整的 qrels 追加到结果日志里",
+        "retriever 半年后停止工作，因为冻结的 qrels 文件锁定了索引快照",
+        "qrels 会腐坏：语料在变，上季度的标准文档已过期，指标却拿旧标注来报",
+        "embedding 向量会过期，所以冻结的 qrels 指向已不存在的向量"
       ],
       "correct": 2,
       "explanation": "排一个每季度的 qrels 复核，否则随着语料演变，你的指标会在衡量错误的东西。"

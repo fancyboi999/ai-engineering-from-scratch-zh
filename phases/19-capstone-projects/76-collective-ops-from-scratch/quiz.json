@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "为什么本课的队列网格（queue mesh）是真实集群上 NCCL 的一个诚实替身？",
       "options": [
-        "它用硬件卸载来做 reduce",
-        "它实现了相同的线缆模式（沿 ring 有序点对点发送），只是介质不同",
-        "它压缩消息",
-        "它跑在 CUDA core 上"
+        "它用真实集群上 NCCL 对每条消息应用的同一种编解码器压缩消息",
+        "它用的是相同的线缆模式，沿 ring 有序点对点发送，只是介质不同",
+        "它像真实集群上的 NCCL 一样，把 reduce 硬件卸载到网卡",
+        "它通过 NCCL 为 reduce 启动的同一批 kernel，跑在 CUDA core 上"
       ],
       "correct": 1,
       "explanation": "算法正确性取决于线缆模式而非介质；队列 ring 暴露出的竞态形态和 chunk 调度与 NCCL ring all-reduce 完全一样。"
@@ -31,9 +31,9 @@
       "question": "ring all-reduce 的 reduce-scatter 这一半结束后，rank r 手里拿着什么？",
       "options": [
         "某一个 chunk 的归约和（张量的 1/N）",
-        "两个 chunk 的归约和",
-        "什么都没有",
-        "未归约的完整张量"
+        "两个 chunk 的归约和，分别来自 ring 的两个邻居",
+        "完整张量，仍是第一步之前未归约的状态",
+        "暂时什么都没有；归约后的值要到 gather 那一半才到达"
       ],
       "correct": 0,
       "explanation": "reduce-scatter 把某个 chunk 的和停放在某个 rank 上；接着 all-gather 那一半把这些已完成的 chunk 沿 ring 轮转开来。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "为什么用树形 broadcast，而不是从源头发 N-1 次直连发送？",
       "options": [
-        "直连发送会丢包",
-        "树用更少内存",
-        "PyTorch 里树是强制的",
-        "树每一轮把持有者集合翻倍；深度是 log2(N)，所以延迟按 log 而非 N 增长"
+        "源头排队中的未完成消息超过两条时，直连发送会丢包",
+        "树每一轮把持有者集合翻倍；深度是 log2(N)，所以延迟按 log 而非 N 增长",
+        "树在 PyTorch 里是强制的，因为 c10d 后端会拒绝直连点对点发送",
+        "树更省内存，因为叶子 rank 不需要持有张量副本"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "当每跳延迟是瓶颈时，log2(N) 跳数占主导；N-1 次串行发送要把这个延迟底线付上 N 遍。"
     },
     {
       "stage": "check",
       "question": "为什么要在相同输入上对照 torch.distributed 的 gloo 做校验？",
       "options": [
-        "gloo 是集合通信语义的合法参照；字节相等的输出能在真上集群之前证明你的算法符合规范",
-        "gloo 不用任何 setup",
-        "gloo 会自动写 JSONL",
-        "gloo 更快"
+        "gloo 是集合通信语义的参照；字节相等的输出证明你的算法符合规范",
+        "gloo 不需要 setup，所以无需 process group 或 rendezvous 就能跑同样的 collective",
+        "gloo 会自动写 JSONL，本课再逐行与队列网格日志做 diff",
+        "gloo 比手写的 ring 更快"
       ],
       "correct": 0,
       "explanation": "没有参照，这个原语看起来一直对，直到真实训练的第 10000 步才出岔子；gloo 在 CPU 上给出字节相等的事实基准。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "树形 all-reduce 在什么情况下胜过 ring all-reduce？",
       "options": [
-        "消息很大时",
-        "总是",
-        "永远不会",
-        "小消息或高延迟链路时；在交叉点以下，log2(N) 的跳数会击败带宽项 2T(N-1)/N"
+        "消息很大时，因为树让每个字节经过的链路比 ring 更少",
+        "小消息或高延迟链路时；log2(N) 的跳数胜过 ring 的带宽项",
+        "永远不会：任何消息大小下 ring 的带宽项都更低",
+        "在大集群上：log2(N) 的跳数在任何消息大小下都胜过 ring"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "NCCL 在约 1 MB 以上选 ring、以下选树；交叉点取决于给定集群拓扑上的带宽与延迟之争。"
     }
   ]

@@ -12,36 +12,36 @@
     {
       "stage": "check",
       "question": "2026-07-28 server 在 tools/call 期间如何请求兼容性 Sampling？",
-      "options": ["返回 resultType input_required，并在 inputRequests 中放入 sampling/createMessage", "在同一 connection 上发送反向 JSON-RPC request", "将 prompt 写入 server/discover", "将 prompt 放进 Mcp-Session-Id header"],
+      "options": ["返回 input_required，并在 inputRequests 放 sampling/createMessage", "在同一条打开的 connection 上反向发送 JSON-RPC sampling request", "将 prompt 写入 server/discover 的返回结果，供 client 读取并使用", "将 prompt 放进 tools/call 响应里的 Mcp-Session-Id header 中"],
       "correct": 0,
       "explanation": "MRTR 在 input_required result 中承载 server-to-client requests，避免反向 request channel。已声明的 summarize_repo tool 必须先通过有有效 inputSchema 的确定性 tools/list 提供。"
     },
     {
       "stage": "check",
       "question": "哪项属性证明 MRTR retry 是独立 JSON-RPC request？",
-      "options": ["它省略逐请求 metadata", "它移除原始 tool arguments", "它使用与原始 request 相同的 id", "它使用新的 id，同时重复原始 method 和 arguments"],
-      "correct": 3,
+      "options": ["它移除原始 tool arguments，只发送答案", "它重用原始 request 的 id，并加上 retry 标志", "它使用新的 id，并重复原始 method 和 arguments", "它省略逐请求 metadata，并重用已存储的 session 状态"],
+      "correct": 2,
       "explanation": "client 以新的 JSON-RPC id、当前 inputResponses 和回显的 requestState 重复原始 operation。"
     },
     {
       "stage": "check",
       "question": "当 requestState 影响 resource access 时，必须用什么保护它？",
-      "options": ["clientInfo name", "仅 Base64 encoding", "绑定到 principal、request 与 expiry 的 HMAC 或 authenticated encryption", "长生命周期 transport session"],
-      "correct": 2,
+      "options": ["与已存 principal 匹配的 clientInfo name 和 version 两个字段", "仅用 Base64 encoding 对状态做编码，不做任何完整性保护措施", "在 server 上保存状态的长生命周期 transport session 连接对象", "绑定 principal 和 request 的 HMAC 或 authenticated encryption"],
+      "correct": 3,
       "explanation": "requestState 会经过不可信 client。完整性保护与绑定可防止篡改和跨请求 replay。"
     },
     {
       "stage": "post",
       "question": "client 没有在逐请求 capabilities 中声明 Sampling。server 应使用什么精确协议响应？",
-      "options": ["假定此前请求中有该 capability", "将 capability 加到 client metadata", "仍发送嵌入 sampling request", "返回带 data.requiredCapabilities 的 -32021，或选择非 Sampling 路径"],
+      "options": ["假定同一 workflow 中先前的请求里已经带有该 capability 声明", "发送请求前，先把该 capability 补加到 client metadata 里面", "仍发送嵌入 sampling request，让 client 自行去拒绝它，再继续", "返回 -32021（带 requiredCapabilities），或走非 Sampling 路径"],
       "correct": 3,
       "explanation": "server 不得发出当前请求中 client 未声明支持的 input request。精确的缺少 capability code 是 -32021。"
     },
     {
       "stage": "post",
       "question": "哪种迁移可让两轮兼容性 loop 在协议层保持无状态？",
-      "options": ["将 phase state 存在 Mcp-Session-Id 下", "在隐藏 session 中累积所有 model responses", "在完成前重用原始 request id", "每次新 retry 仅携带当前 round inputResponses 和已签名 phase state"],
-      "correct": 3,
+      "options": ["每次 retry 仅携带当前 round inputResponses 和签名 phase state", "在以 client name 为键的隐藏 session 中累积所有 model responses", "在两轮之间将 phase state 存在 server 上的 Mcp-Session-Id 下", "重用原始 request id，并重放之前的轮次直到完成"],
+      "correct": 0,
       "explanation": "每次 retry 都是自包含的。已签名 requestState 携带已校验 intermediate state，inputResponses 仅包含当前 round。"
     }
   ]

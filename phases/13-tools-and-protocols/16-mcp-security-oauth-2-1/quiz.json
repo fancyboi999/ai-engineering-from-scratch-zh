@@ -30,24 +30,24 @@
       "stage": "check",
       "question": "client 必须如何处理授权响应中的 iss 值？",
       "options": [
-        "在使用响应前，将它与已记录的 issuer 精确比较",
-        "PKCE 成功后忽略它",
-        "规范化它，再比较 hostname",
-        "将它存为 clientInfo"
+        "使用响应前，先规范化它并比较 hostname",
+        "PKCE 成功后忽略它，因为 code verifier 已绑定该响应",
+        "将它存为 clientInfo，并用它标记已注册的 client",
+        "在使用响应前，将它与已记录的 issuer 精确比较"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "RFC 9207 的 issuer 校验可以防止不同 issuer 之间的授权响应混淆。"
     },
     {
       "stage": "check",
       "question": "client 应如何为由 issuer 生成的 OAuth 凭据和 access token 设置存储键？",
       "options": [
-        "所有注册和 token 都放在一个全局 client 名称下",
-        "按协议会话标识符存储",
-        "只按 server 展示名称存储",
-        "由 issuer 生成的凭据按 issuer 存储，token 按 issuer 加 resource 存储"
+        "只按 server 展示名称存储，并在其所有的 issuer 之间复用",
+        "所有注册和 token 放在一个全局 client 名称和 issuer 之下",
+        "issuer 生成的凭据按 issuer 存，token 按 issuer 加 resource",
+        "按协议会话标识符存储，client 每次重新连接就刷新一次"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "issuer 和 resource 键防止已生成的凭据跨越安全主体或 audience。自行托管的 CIMD URL 仍可移植。"
     },
     {
@@ -55,9 +55,9 @@
       "question": "资源返回 scope 为 notes:delete 的 403 后，正确的下一步是什么？",
       "options": [
         "解释该 scope、取得同意、为其授权，然后用新的请求 id 重试",
-        "把 MCP token 发送给下游 API",
-        "不经授权就在本地添加 notes:delete",
-        "复用当前 token 并忽略 challenge"
+        "未经用户授权，就把 notes:delete 加到本地 token 的 scope 列表",
+        "复用当前 token 并忽略 challenge，用同一个请求 id 重试",
+        "把 MCP token 继续发给下游 API，并在那里重试删除"
       ],
       "correct": 0,
       "explanation": "权限升级会先取得新授权的 token，再重试操作。"

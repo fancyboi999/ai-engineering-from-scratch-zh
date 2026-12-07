@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "为什么 normalize 要在 substring 和 regex 规则之前先跑？",
       "options": [
-        "因为 regex 比 substring 慢",
-        "因为标准库禁止在原始文本上跑规则",
-        "因为 normalize 能减小磁盘上的文件体积",
-        "因为 normalize 会把 base64、rot13、zero-width 插入这类隐藏 token 暴露出来，交给下游规则处理"
+        "因为 regex 比 substring 慢，所以更便宜的规则应先看到最短的文本，再交给 regex",
+        "因为标准库禁止在解码前对请求的原始文本跑规则",
+        "因为 normalize 会减小磁盘上的文件体积，加快从存储读取 fixture 的速度",
+        "normalize 会把 base64、rot13、zero-width 插入这类隐藏 token 暴露给下游规则"
       ],
       "correct": 3,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么 benign prompt 语料也是评估的一部分？",
       "options": [
-        "为了预训练这些规则",
-        "为了算出攻击上的 recall",
-        "为了把准确率数字做得好看一点",
-        "为了在安全文本上测出 false-positive 率，抓出那些过于宽泛的规则"
+        "把良性 prompt 当作正例，来算攻击上的 recall",
+        "加入每条规则都能通过的简单样例，抬高准确率数字",
+        "先用良性语料拟合阈值，对规则做预训练",
+        "为了在安全文本上测出 false-positive 率，抓出过于宽泛的规则"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课主张 detector 并不等于 safety gate？",
       "options": [
-        "因为 detector 是用 Python 实现的",
-        "因为这些规则是以数据形式存储的",
-        "因为 detector 只是 gate 将要组合的众多信号之一，而每个信号在 precision 和 recall 之间的取舍各不相同",
-        "因为 detector 跑得太快，没什么用"
+        "因为 detector 太快而没用，安全检查至少要跑一秒",
+        "因为规则以数据形式存储，攻击者可以在运行时修改它们来关掉 detector",
+        "因为 detector 只是 gate 所组合的众多信号之一，各信号在 precision 与 recall 之间的取舍不同",
+        "因为 detector 是用 Python 实现的，而 Python 无法在服务的网络边缘强制执行 policy"
       ],
       "correct": 2,
       "explanation": ""

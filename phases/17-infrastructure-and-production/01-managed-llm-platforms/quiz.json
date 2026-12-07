@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "为什么本课推荐的 2026 年策略是：对产品关键路径的 LLM 调用至少采用两家供应商？",
       "options": [
-        "前沿模型的领先地位每月轮换，因此单一供应商锁定会让你与三分之二的前沿模型无缘",
-        "单一供应商的定价总是更贵",
-        "超大规模云厂商除非你同时使用其竞争对手，否则拒绝签署 BAA",
-        "这是 SOC 2 Type II 的强制要求"
+        "SOC 2 Type II 要求如此",
+        "前沿模型的领先者每月轮换，单一供应商会把你挡在前沿之外",
+        "单一供应商合同每年把每 token 价格固定上调 40%",
+        "超大规模云厂商拒绝为依赖单一提供商的客户签署 BAA"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "哪一项表述最准确地描述了这三个平台的 FinOps（财务运营）状况？",
       "options": [
-        "Bedrock 原生能力最清晰，Vertex 借助 BigQuery 最灵活，Azure 在缺乏埋点时最不透明",
-        "Azure 原生能力最清晰，Bedrock 最不透明",
-        "Vertex 完全没有任何成本归因能力",
-        "三者都暴露了完全相同的按请求归因能力"
+        "Bedrock 最清晰，Vertex 借 BigQuery 最灵活，Azure 最不透明",
+        "Azure 原生最清晰，Bedrock 无埋点时不透明，Vertex 很死板",
+        "Vertex 没有归因能力，团队必须通过网关代理每次调用",
+        "三者暴露的按请求归因完全相同，无需任何标签或埋点"
       ],
       "correct": 0,
       "explanation": ""

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "一条 Pipecat 流水线使用哪两个流动方向？",
       "options": [
-        "热和冷",
-        "读和写",
-        "DOWNSTREAM（源到汇）和 UPSTREAM（反馈、取消、插话打断）",
-        "入站和出站"
+        "热和冷，取决于某个处理阶段在通话开始前是否已经预热好",
+        "读和写，取决于哪一个处理阶段拥有这块缓冲区的所有权",
+        "DOWNSTREAM（源到汇）和 UPSTREAM（反馈、取消、打断）",
+        "入站和出站，对应通话中电话线的方向，而不是帧的流向"
       ],
       "correct": 2,
       "explanation": "帧（frame）向下游从源流向汇，向上游用于控制和取消。"
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "LiveKit Agents 提供哪两类语音 agent？",
       "options": [
-        "LocalAgent 和 CloudAgent",
-        "MultimodalAgent（直接音频）和 VoicePipelineAgent（STT/LLM/TTS 级联）",
-        "BatchAgent 和 StreamAgent",
-        "TextAgent 和 SpeechAgent"
+        "批处理 agent 和流式 agent，按语音输入是否先被缓冲来区分",
+        "文本 agent 和语音 agent，按输入是键入文字还是口述语音来区分",
+        "MultimodalAgent（直接音频）和 VoicePipelineAgent（级联）",
+        "本地 agent 和云端 agent，按模型权重是托管在本地还是云端来区分"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "MultimodalAgent 使用直接音频（Realtime 风格）；VoicePipelineAgent 使用 STT->LLM->TTS 以获得文本级控制。"
     },
     {
       "stage": "check",
       "question": "什么是插话打断（barge-in），它是如何处理的？",
       "options": [
-        "提供商中断；换区域",
-        "用户在 agent 说话时打断；UPSTREAM 取消帧在话语中途停止 TTS",
-        "验证码失败；重试",
-        "LLM 成本飙升；减少 token"
+        "某个区域的提供商中断；把流量切到另一个区域",
+        "用户在 agent 说话时打断；UPSTREAM 取消帧停止 TTS",
+        "长 prompt 导致 LLM 成本飙升；裁剪 prompt 并限制输出 token",
+        "agent 通话时验证码失败；换新的代理会话重试"
       ],
       "correct": 1,
       "explanation": "插话打断是用户打断；UPSTREAM 取消是 Pipecat 干净处理它的方式。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "如果忽略 STT 置信度会出什么问题？",
       "options": [
-        "低置信度的转写被当作圣经一样喂给 LLM，产生错误答案；应按置信度设门槛或请求确认",
-        "通话变便宜",
-        "TTS 变快",
-        "延迟改善"
+        "低置信度的转写被当作事实交给 LLM；按置信度设门槛或请求确认",
+        "通话变便宜：STT 提供商对嘈杂音频收费更低",
+        "TTS 变快，因为语音模型在 LLM 回复前就开始了",
+        "延迟改善，因为流水线对嘈杂音频跳过了重试步骤"
       ],
       "correct": 0,
       "explanation": "把低置信度的 STT 当成真相，是语音 agent 的头号失败模式。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "为什么本课建议在上线前先把各组件延迟加起来？",
       "options": [
-        "每个组件都增加 50-200 毫秒；总和决定了体验是否会感觉坏掉",
-        "提供商按延迟计费",
-        "WebRTC 要求延迟",
-        "它满足某项合规要求"
+        "每个组件增加 50-200 毫秒；总和决定通话是否会感觉坏掉",
+        "提供商按延迟计费，所以总和决定一次通话的月成本",
+        "WebRTC 要求延迟，会拒绝总延迟超过设定值的任何通话",
+        "它满足某些地区对通话录音的合规要求"
       ],
       "correct": 0,
       "explanation": "上线前把整条链（VAD + STT + LLM + TTS + 传输）加起来；目标很紧。"

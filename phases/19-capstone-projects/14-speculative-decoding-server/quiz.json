@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "推测解码背后的两层机制是什么？",
       "options": [
-        "一个嵌入模型和一个综合器",
-        "draft 模型提议 k 个候选 token；目标模型一次性验证它们",
-        "两个目标模型逐 token 交替",
-        "一个检索缓存和一个重排器"
+        "一个嵌入模型和一个改写最终文本的综合器",
+        "draft 模型提议 k 个 token；目标模型一次验证",
+        "两个目标模型逐 token 交替，以掩盖彼此的延迟",
+        "一个检索缓存和一个对缓存 token 重新排序的重排器"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "EAGLE-3 做了 ngram draft 所没有做的什么事？",
       "options": [
-        "它在目标模型的隐藏状态上训练 draft head，以获得更高的接受率",
-        "它完全避免分词",
-        "它只在 CPU 上运行",
-        "它替换目标模型"
+        "它在目标模型的隐藏状态上训练 draft head",
+        "它用一个更小的蒸馏副本替换目标模型",
+        "它只在 CPU 上运行，使 draft 趟不占用 GPU",
+        "它直接解码原始字节，从而避免分词"
       ],
       "correct": 0,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么要在批次大小 1、8、32 上报告 p99 长尾延迟？",
       "options": [
-        "稳态的每秒 token 数可能掩盖了：被拒绝时的验证趟（verify pass）比普通 decode 更昂贵",
-        "vLLM 无法服务低于 8 的批次大小",
-        "p99 只在批次大小 32 时才重要",
-        "长尾延迟与批次大小无关"
+        "平均 tok/s 掩盖了被拒绝的验证比普通解码更昂贵",
+        "vLLM 不打自定义调度器补丁，就无法服务小于 8 的批次大小",
+        "p99 只在批次大小为 32 时才重要，此时请求队列开始形成",
+        "长尾延迟与批次大小和 draft 长度 k 无关"
       ],
       "correct": 0,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么当流量分布变化时接受率会漂移？",
       "options": [
-        "操作系统调度器重新洗牌 GPU 显存",
-        "量化在运行时发生变化",
-        "draft 的对齐取决于输入分布：ShareGPT、代码和领域数据会激发不同的模式",
-        "vLLM 每小时轮换模型"
+        "批次大小越过阈值时，量化会在运行时变化",
+        "流量变化时，操作系统调度器会重新洗牌 GPU 显存",
+        "draft 对齐取决于输入构成，代码和聊天不同",
+        "vLLM 按固定的每小时定时器轮换 draft 模型检查点"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "该部署基于哪个 Kubernetes HPA 信号进行扩缩？",
       "options": [
-        "CPU 利用率",
-        "推理请求的队列等待时间（queue-wait time）",
-        "集群自动扩缩节点",
-        "磁盘 IOPS"
+        "推理请求的队列等待时间",
+        "服务 pod 的 CPU 利用率",
+        "每个节点池的集群自动扩缩节点数",
+        "模型权重卷上的磁盘 IOPS"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "相比串行 EAGLE-3，P-EAGLE 增加了什么？",
       "options": [
-        "移除目标模型",
+        "draft 预热后移除目标模型",
         "量化到 FP4 权重",
-        "跨 draft 分支树的并行推测，在一次目标趟中验证",
-        "自动数据集策展"
+        "跨 draft 分支树的并行推测",
+        "为 draft head 训练自动策展数据集"
       ],
       "correct": 2,
       "explanation": ""

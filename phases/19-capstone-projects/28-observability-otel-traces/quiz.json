@@ -19,9 +19,9 @@
       "question": "在 SpanBuilder.span() 上下文中抛出异常时，本课的 builder 会记录什么？",
       "options": [
         "status 保持 UNSET，异常被静默吞掉。",
-        "该 span 被重命名为 'error'。",
-        "该 span 被丢弃以避免污染 trace。",
-        "status=ERROR，status_message 包含异常类型和消息，并追加一个 'exception' event。"
+        "该 span 被重命名为 'error'，status 保持不变。",
+        "该 span 被丢弃，以免错误污染 trace。",
+        "status=ERROR 并带异常文本，外加一个 'exception' event"
       ],
       "correct": 3,
       "explanation": "status ERROR 加 exception event 符合 OTel 规范。异常被重新抛出，调用方代码可以做相应处理。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Prometheus 直方图的导出包含 _bucket、_sum 和 _count 行。为什么 bucket 计数是累积的（每个 le bucket 包含所有更小的 bucket）？",
       "options": [
-        "累积计数让采集器通过减法就能算出每个 bucket 的计数，无需存储所有观测值。",
-        "它们不是累积的；本课的导出是非标准的。",
-        "累积计数是 Grafana 唯一支持的格式。",
-        "累积计数减少浮点误差。"
+        "累积计数让采集器通过相减得出每个 bucket 的计数",
+        "它们不是累积的；本课的导出是非标准变体。",
+        "累积计数是 Grafana 对直方图唯一支持的格式。",
+        "累积计数在对 bucket 求和时能减少浮点误差。"
       ],
       "correct": 0,
       "explanation": "这是 Prometheus 的设计选择：后端读取累积计数并计算逐 bucket 差值。这让每个 bucket 的时间序列成为一个简单的单调递增计数器。"
@@ -55,21 +55,21 @@
       "question": "你想查询「read_file 调用的 p95 延迟」。应该查哪个产物？",
       "options": [
         "traces.jsonl 中每个 span 的 duration_ms，用脚本解析。",
-        "计数器 tools_called_total 除以时间窗口。",
-        "span 的 status_message 字段。",
-        "通过一个时间窗口采集的 Prometheus 直方图 tool_latency_ms{tool=\"read_file\"}。"
+        "每个 span 的 status_message 字段，按工具名聚合。",
+        "Prometheus 直方图 tool_latency_ms{tool=\"read_file\"}",
+        "计数器 tools_called_total 除以时间窗口。"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "直方图才是算百分位的正确工具。计数器只计数；trace 包含原始 span 但没有预聚合。"
     },
     {
       "stage": "post",
       "question": "审阅者问为什么本课手写实现而不是直接导入 opentelemetry-sdk。正确答案是？",
       "options": [
-        "手写在运行时更快。",
-        "手写是为了教线路格式；后续可以换入 SDK 并沿用相同的属性 key。",
-        "SDK 在 import 时就需要网络连接。",
-        "SDK 不支持 GenAI 约定。"
+        "手写在运行时比 SDK 的导出器更快。",
+        "手写能教会线路格式；SDK 以后可以直接换入",
+        "SDK 在 import 时需要网络连接来获取 schema",
+        "SDK 在 Python 中尚不支持 GenAI 约定"
       ],
       "correct": 1,
       "explanation": "约定在不同实现间保持稳定。手写版本是为了清晰度；生产环境接入 SDK 并复用同样的 gen_ai.* key。"

@@ -18,24 +18,24 @@
       "stage": "pre",
       "question": "为什么 Self-Refine 在 refine 这一步需要历史？",
       "options": [
-        "它加快 token 生成",
-        "计费需要历史",
-        "提供商只对历史做缓存",
-        "没有先前的输出和批评，refine 这一步会重复早先的错误；消融实验显示质量急剧下降"
+        "历史是计费所需，因为提供商按轮次计量 refine 调用",
+        "没有先前的输出和批评，refine 这一步会重复早先的错误",
+        "它让模型复用 key-value 状态，从而加快 token 生成",
+        "提供商只在请求带历史时应用 prompt caching"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "refine 这个 prompt 以完整历史为条件，使模型不重复它早先的错误。"
     },
     {
       "stage": "check",
       "question": "相对于 Self-Refine，CRITIC 改变了什么？",
       "options": [
-        "它把自反馈这一步替换成一个基于外部工具的核实器",
-        "它用更大的模型来生成",
-        "它移除了 refine 这一步",
-        "它并行运行反馈步骤"
+        "它移除 refine 这一步，直接返回第一稿",
+        "它让反馈步骤与生成步骤并行运行",
+        "生成用更大的模型，反馈用更小的模型",
+        "它把自反馈这一步换成基于外部工具的核实器"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "CRITIC 把自我批评换成一个经由搜索、代码解释器、计算器或领域核实器路由的 verify 步骤。"
     },
     {
@@ -54,12 +54,12 @@
       "stage": "check",
       "question": "什么是橡皮图章循环（rubber-stamp loop），本课建议如何避免它？",
       "options": [
-        "一个总是通过的测试；移除这个测试",
-        "同一个模型用同一个 prompt 批评它自己的输出并批准它；改用结构上不同的 prompt 或一个独立的、更小的批评者",
-        "一个总是失败的重试；提高预算",
-        "一个超时的护栏；放宽超时"
+        "在高负载下超时并使运行停滞的护栏；把超时放宽到 10 分钟",
+        "每次运行都失败并烧掉大量 token 的重试循环；把重试预算提到 20",
+        "同一个模型用同一个 prompt 批评自己的输出；改用不同 prompt 或独立批评者",
+        "对任何输入都通过、掩盖回归的测试；从套件中删除并重跑 CI"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "同风格的自我批评会收敛到「我看着挺好」；要把评估器和优化器区分开。"
     },
     {
@@ -67,9 +67,9 @@
       "question": "OpenAI Agents SDK 中哪个 SDK 特性是 CRITIC 形态的？",
       "options": [
         "输出护栏（可以调用工具）",
-        "Sessions",
-        "Handoffs",
-        "Tracing"
+        "Sessions，运行之间存储的对话历史",
+        "Handoffs，把控制权交给另一个 agent",
+        "Tracing，每次模型调用的 span 记录"
       ],
       "correct": 0,
       "explanation": "输出护栏核实 agent 的最终输出，且可以调用工具，对应 CRITIC 的核实器角色。"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "本课为 2026 年的 evaluator-optimizer 循环建议什么停止条件？",
       "options": [
-        "组合：核实器通过 或（模型说行 且 迭代数 >= 2）或 迭代数 >= max_iterations",
-        "永不停止；让 agent 无限自我改进",
-        "仅当模型说「行」时停止",
-        "仅当核实器通过时停止"
+        "永不停止；让 agent 在没有迭代上限的情况下持续改进输出",
+        "模型在自己的批评中说「行」就停止，忽略任何核实器",
+        "核实器通过，或模型 2 次以上迭代后说行，或达到 max_iterations",
+        "核实器通过时停止，无论花多少迭代或 token"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "组合条件避免了单一条件的失败模式。"
     }
   ]

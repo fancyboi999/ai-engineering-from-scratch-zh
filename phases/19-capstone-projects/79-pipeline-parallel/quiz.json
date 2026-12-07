@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "什么是 pipeline bubble？",
       "options": [
-        "流水线首尾的空闲时间：在第一个 microbatch 到达之前各 stage 无活可干，以及最后一个 microbatch 离开之后",
-        "一个网络数据包",
-        "NCCL 里的一个 bug",
-        "内存泄漏"
+        "激活 buffer 里的内存泄漏，随 stage 要持有的每个 microbatch 增长",
+        "在两个 stage 之间传递激活值、停在网卡发送缓冲区里等待的网络数据包",
+        "NCCL 里的 bug，两个相邻 stage 交换 tensor 时会卡住点对点发送",
+        "流水线首尾的空闲时间，stage 在等第一个或最后一个 microbatch"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "有 M 个 microbatch、N 个 stage 时，每 stage 的 bubble 是 (N-1)/(M+N-1)。让 M 远大于 N 就能把它压小。"
     },
     {
       "stage": "pre",
       "question": "为什么 GPipe 的激活内存与 M 成正比？",
       "options": [
-        "硬件限制",
-        "Bug",
-        "所有 M 个 microbatch 的激活都得保留到对应的 backward；在排空（drain）开始之前什么都不会释放",
-        "编译器限制"
+        "硬件限制：运行开始时 GPU 分配器为每个 microbatch 预留一块激活空间",
+        "原始 GPipe 调度里的 bug，backward 之后每个 microbatch 仍多保留一份激活",
+        "所有 M 个 microbatch 的激活都保留到对应的 backward；排空之前什么都不释放",
+        "编译器限制：图编译器对每个 microbatch 展开一次调度并保留每份副本"
       ],
       "correct": 2,
       "explanation": "GPipe 在任何 backward 之前先把所有 forward 灌满流水线。每个在飞的 microbatch 都带着它的激活，直到它的 backward 启动。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "1F1B 相比 GPipe 改进在哪？",
       "options": [
-        "更高的吞吐量",
-        "bubble 相同但激活内存有界；一旦 mb 0 的 forward 到达最后一个 stage，它的 backward 就开始、激活随之释放",
-        "更低的 bubble",
-        "更小的模型"
+        "更高的吞吐量：1F1B 通过交错 forward 和 backward 消除了 bubble",
+        "bubble 相同但激活内存有界；mb 0 一到最后一个 stage 就开始 backward",
+        "更低的 bubble，因为 1F1B 更早开始 backward，缩短了开头的空闲爬升",
+        "更小的模型：1F1B 在每个 rank 上只存一半的层"
       ],
       "correct": 1,
       "explanation": "Megatron-LM 和 PipeDream 用 1F1B 把激活内存的上界从 microbatch 数量改为流水线深度。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么各 stage 的算力相等比参数量相等更重要？",
       "options": [
-        "最慢的那个 stage 卡住每一个周期，其他 stage 都得空等它。embedding 层参数很多但算力很小，所以按参数量切分会让流水线失衡",
-        "内存对齐",
-        "更好写代码",
-        "美观"
+        "最慢的 stage 卡住每个周期，而 embedding 参数多但算力小",
+        "内存对齐：算力相等保证每块 GPU 持有相同字节数的权重",
+        "更容易写代码，因为按算力切分不需要分析各层的 profile 或代价模型",
+        "美观：算力相等让调度图上的时间线更平，更易阅读"
       ],
       "correct": 0,
       "explanation": "Megatron-LM 暴露 --num-layers-per-stage 为一个列表，好在每层开销不同的时候允许不均匀的层数。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "如果每个 stage 都先 send 再 recv，会出什么问题？",
       "options": [
-        "内存泄漏",
-        "慢",
-        "线缆上死锁；标准修法是交错安排：偶数 rank 先发、奇数 rank 先收",
-        "更高的 bubble"
+        "bubble 更高：每个 stage 在发送前都要多等一个周期",
+        "传输变慢，因为发送和接收被每个 rank 里的 NCCL stream 调度器串行化",
+        "线缆上死锁；标准修法是交错：偶数 rank 先发，奇数 rank 先收",
+        "内存泄漏：没有匹配的发送让它们的激活 buffer 一直存活"
       ],
       "correct": 2,
       "explanation": "同步的 send/recv 配对需要一方在另一方发送时正好在接收。本课显式地调度各 rank，好让这个模式看得见。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "pipeline 加上 ZeRO-1 组合了哪两项内存收益？",
       "options": [
-        "什么都没有",
-        "按 stage 的参数分片（每个 rank 只持有一个 stage 的层）外加按 rank 的 optimizer 分片（每个 rank 只持有其 stage 的 1/N optimizer state）",
-        "只省激活",
-        "压缩与量化"
+        "什么也省不了；两种技术分片的是同一份 optimizer state，组合起来没有额外收益",
+        "每个 rank 只持有一个 stage 的参数，外加 stage 内 1/N 的 optimizer 分片",
+        "对激活做压缩，并把每个 stage rank 上的 optimizer state 量化到 int8",
+        "只省激活内存，因为两种技术都在 backward 之前释放每个 microbatch 的激活"
       ],
       "correct": 1,
       "explanation": "pipeline 把层切分到各 rank；ZeRO 在每个 pipeline rank 上的数据并行组内分片 optimizer state。两项收益叠加复利。"

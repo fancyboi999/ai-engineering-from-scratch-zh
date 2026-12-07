@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "经典静态批处理在处理长度不一的请求时，主要问题是什么？",
       "options": [
-        "为最长 prompt 和最长输出做 padding 会浪费显存，并让整个批次卡在最慢的序列上",
-        "它只能用于 FP4",
-        "每对 GPU 之间都必须有 NVLink",
-        "它完全无法使用 GPU"
+        "它无法调度 GPU 内核，每个批次都在 CPU 上跑，GPU 空转",
+        "它能用 FP4 权重，但拒绝 BF16 模型",
+        "按最长序列做 padding 浪费显存，批次卡在最慢的请求上",
+        "它要求每对 GPU 之间都有 NVLink"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "PagedAttention 如何把 KV cache 碎片率从 60–80% 降到 4% 以下？",
       "options": [
-        "把权重量化到 INT4",
-        "按固定大小的 block（默认 16 个 token）分配 KV cache，并通过每条序列的 block table 引用",
-        "把完整 prompt 放在 CPU 内存里",
-        "完全禁用 KV cache"
+        "按固定大小的 block 存放 KV cache，通过每条序列的 block table 映射",
+        "每个 token 之后丢弃 KV cache，再从 prompt 重新计算注意力",
+        "把权重压缩到 INT4",
+        "把完整 prompt 的 KV 放在 CPU 内存里，每个 token 流式传给 GPU"
       ],
-      "correct": 1,
-      "explanation": ""
+      "correct": 0,
+      "explanation": "vLLM v0.34.0 默认分配 64 个 token 的 block；使用 ROCm 的 ROCM_ATTN 后端时则是 16 个 token 的 block。当序列即将计算的 token，加上推测解码的前瞻 token，在它已持有的 block 里放不下时，就会再申请一个 block。"
     },
     {
       "stage": "check",
       "question": "vLLM V1 scheduler 中定义 continuous batching 的不变量是什么？",
       "options": [
-        "每个请求使用独立 GPU stream",
-        "调度器每个请求只运行一次，批次永不变化",
-        "调度器等待 10 ms 窗口凑满批次",
-        "调度器每次 decode 迭代运行一次，移出完成序列并接纳等待序列"
+        "每个请求在整个生命周期内独占一个 CUDA stream 和启动队列",
+        "调度器在请求到达时运行一次，之后批次组成就固定了",
+        "调度器每次都等固定的 10 ms 窗口凑满批次，再运行",
+        "调度器每次 decode 迭代都运行，移出完成的序列，接纳等待的序列"
       ],
       "correct": 3,
       "explanation": ""
@@ -43,9 +43,9 @@
       "question": "混合负载下，chunked prefill 主要保护哪个延迟指标？",
       "options": [
         "P99 token 间延迟（ITL）",
-        "平均吞吐",
-        "网络 RTT",
-        "冷启动时间"
+        "新副本的冷启动时间",
+        "来自客户端的网络 RTT",
+        "以 tokens/sec 计的平均吞吐"
       ],
       "correct": 0,
       "explanation": ""
@@ -55,9 +55,9 @@
       "question": "vLLM v0.18.0 特性兼容性矩阵如何标记 speculative decoding 与 `--enable-chunked-prefill` 的组合？",
       "options": [
         "矩阵标记该组合兼容",
-        "只有草稿模型推测兼容",
-        "任何配置下都不能组合",
-        "只有 EAGLE-1 草稿头兼容"
+        "只有草稿模型推测能与分块 prefill 配合",
+        "EAGLE-1 草稿头可与分块 prefill 配合，其他方法不行",
+        "任何配置下都不能组合"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "为什么 chunked prefill 单独看并不会提高平均吞吐？",
       "options": [
-        "它更激进地压缩权重",
-        "它底层使用 speculative decoding",
-        "它与 decode 运行在不同 GPU 上",
-        "它只减少 decode 抖动；实践中的吞吐收益来自长 prefill 期间仍让 decode 序列前进，而不是减少实际工作量"
+        "它把 prefill 块放在与 decode 批次不同的 GPU 上运行",
+        "它平滑 decode 抖动，但不改变总的工作量",
+        "它依赖推测解码，而推测解码会带来 draft 模型开销",
+        "它在每个 prefill 块运行前更激进地压缩权重"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     }
   ]

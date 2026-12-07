@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么 DDP 在构造时 broadcast 参数，而不是靠各 rank 用同一个 seed？",
       "options": [
-        "PyTorch 禁止同 seed 初始化",
-        "broadcast 比设种子更快",
-        "broadcast 省内存",
-        "同 seed 初始化会在各 rank 间漂移到浮点 epsilon 级别；broadcast 能保证训练开始前各处权重字节相等"
+        "PyTorch 禁止分布式作业用同 seed 初始化，在 process group 建立时报错",
+        "broadcast 更省内存，因为 rank 1 到 N-1 不用分配自己的初始权重",
+        "broadcast 比设种子更快，因为避免了每个 rank 各自运行随机数生成器",
+        "同 seed 初始化会在各 rank 间漂移到浮点 epsilon 级别；broadcast 保证权重字节相等"
       ],
       "correct": 3,
       "explanation": "不同硬件（甚至不同进程顺序）上的浮点运算可能在比特级别有差异。从 rank 0 做一次 broadcast 是让各处权重字节相等的唯一办法。"
@@ -18,9 +18,9 @@
       "stage": "pre",
       "question": "在 backward 之后、optimizer.step 之前，DDP 做了什么？",
       "options": [
-        "什么都不做",
-        "broadcast logits",
-        "存一个 checkpoint",
+        "从 rank 0 broadcast logits，让每个 rank 在下一个 batch 算出相同的 loss",
+        "什么都不做；每个 rank 用自己的本地梯度更新，权重在下个 epoch 再同步",
+        "保存梯度的 checkpoint，让失败的 rank 能从最后一步重启",
         "对每个参数的梯度做 all-reduce-SUM，再除以 world_size 得到平均梯度"
       ],
       "correct": 3,
@@ -31,21 +31,21 @@
       "question": "为什么是 all-reduce-SUM 之后再除以 world_size，而不直接用 all-reduce-MEAN？",
       "options": [
         "world_size 未知",
-        "在每个 rank 上除以 world_size 是本地运算；all-reduce-MEAN 底层其实也是这么实现的",
-        "除法会产生 NaN",
-        "gloo 里没有 all-reduce-MEAN"
+        "梯度 buffer 的元素少于 world_size 时，除法会产生 NaN",
+        "每个 rank 本地除以 world_size；all-reduce-MEAN 底层同样如此",
+        "gloo 里没有 all-reduce-MEAN，所以除法得由用户代码补上"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "两种做法算术结果一样。NCCL 从 2.10 起带了 all-reduce-AVG，gloo 没有，所以 SUM 之后本地除。"
     },
     {
       "stage": "check",
       "question": "生产级 DDP 里的梯度分桶（gradient bucketing）达到了什么效果？",
       "options": [
-        "释放梯度内存",
-        "跳过 backward",
-        "把梯度量化到 int8",
-        "把许多小的 all-reduce 合并成一个大的 all-reduce，摊薄每次调用的延迟底线"
+        "跳过本步没有收到任何梯度的桶的 backward",
+        "每个桶规约完就删掉对应参数的梯度，从而释放梯度内存",
+        "把梯度量化到 int8，减少通信量",
+        "把许多小的 all-reduce 合并成一个大的，摊薄每次调用的延迟"
       ],
       "correct": 3,
       "explanation": "一个 10 亿参数的模型有上千个梯度张量；每个张量做一次 all-reduce，就要把 gloo 或 NCCL 的延迟付上千遍。"
@@ -54,21 +54,21 @@
       "stage": "check",
       "question": "PyTorch DDP 里为什么会有 no_sync()？",
       "options": [
-        "用来调试",
-        "跨 K 个 microbatch 做梯度累积时，需要对其中 K-1 个跳过 backward 后的 all-reduce；no_sync 把这段暂停包起来",
-        "用来关掉 DDP",
-        "用来切换后端"
+        "在评估循环里关掉 DDP，让包装后的模型无需 group 就在单个 rank 上运行并输出结果",
+        "调试挂起：让每个 rank 的 backward 不必等组里最慢的 rank，从而更早暴露问题",
+        "K 个 microbatch 累积梯度时，前 K-1 个跳过 all-reduce；no_sync 包住这段",
+        "在训练中途把后端从 gloo 切到 NCCL，而不用重建 process group，也不会丢失状态，只需重新初始化"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "没有 no_sync，每个累积步里 all-reduce 会触发 K 次，吞吐量跌到底线。"
     },
     {
       "stage": "post",
       "question": "为什么本课的参考实现在单进程里顺序地走完每个 rank 的 micro-batch？",
       "options": [
-        "它给出一个字节相等的基线：顺序计算的平均梯度必须在每一步都等于 DDP all-reduce 后的平均梯度",
-        "它省内存",
-        "单进程更快",
+        "它给出字节相等的基线：顺序算出的平均梯度必须在每一步都等于 DDP all-reduce 后的",
+        "它省内存，因为一份共享的模型和 optimizer state 服务所有 rank",
+        "单进程更快，因为避开了 socket 和 gloo 跨 rank 的 all-reduce 延迟",
         "这是用 gloo 的唯一方式"
       ],
       "correct": 0,

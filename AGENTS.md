@@ -95,7 +95,7 @@ scripts/                       # 审计和构建工具
 }
 ```
 
-新编课程通常采用 6 题：1 道 `pre`、3 道 `check`、2 道 `post`。同步课程保留上游实际题数与阶段分布。`correct` 是从 0 开始的索引；翻译及集成去偏按 `TRANSLATION.md` 执行，并核对正确答案内容不变。
+新编课程通常采用 6 题：1 道 `pre`、3 道 `check`、2 道 `post`。同步课程保留上游实际题数与阶段分布。`correct` 是从 0 开始的索引；翻译及集成去偏按 `TRANSLATION.md` 执行，并核对正确答案内容不变。干扰项与正确选项长度相当，`python3 scripts/check_quiz_bias.py --check` 在 CI 中把关，规则见 `TRANSLATION.md` 的「选项长度」。
 
 ## Claude 认证契约
 
