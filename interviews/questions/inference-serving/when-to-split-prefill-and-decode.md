@@ -13,7 +13,7 @@ manuals: [vllm-101#s-split-prefill-and-decode, sglang-101#s-prefill-decode-disag
 practice: []
 cheatsheet: []
 related: []
-updated: 2026-11-03
+updated: 2026-12-05
 ---
 你的对话用户看到的流一直很平稳，直到有人粘贴了一篇长文档，服务器在做 prefill 时，所有用户的流都停顿了。一位同事建议把 prefill 和 decode 拆分部署：分开部署 prefill 服务器和 decode 服务器。这种拆分什么时候划算？它不能解决什么？你会怎么决定？
 
@@ -31,7 +31,7 @@ vLLM 文档说明，拆分 prefill 不会提高吞吐量。它让首 token 和�
 
 ### 缓存如何传输
 
-在 SGLang 中，网关发起每次交互。它选择一台 prefill 服务器和一台 decode 服务器，附上 prefill 服务器的 bootstrap 主机与端口以及一个随机的 63 位房间号，把相同的请求发送给两端。decode 服务器预留 KV 槽位并公布其地址。prefill 服务器执行正常的 prefill，并把 KV 页直接写入这些槽位中（默认传输后端使用单边 RDMA 写入，在没有 RDMA 卡的集群上走 TCP）。decode 服务器看到传输完成，就把请求加入其运行批次中。每次传输经历 bootstrapping、waiting、transferring 和 success 四个阶段，任何阶段都可能失败。bootstrap 端口默认为 8998，两个超时时间默认为 300 秒，传输队列数默认为 4。
+在 SGLang 中，路由器 `sgl-router` 发起每次交互。它选择一台 prefill 服务器和一台 decode 服务器，附上 prefill 服务器的 bootstrap 主机与端口以及一个随机的 63 位房间号，把相同的请求发送给两端。decode 服务器预留 KV 槽位并公布其地址。prefill 服务器执行正常的 prefill，并把 KV 页直接写入这些槽位中（默认传输后端使用单边 RDMA 写入，在没有 RDMA 卡的集群上走 TCP）。decode 服务器看到传输完成，就把请求加入其运行批次中。每次传输经历 bootstrapping、waiting、transferring 和 success 四个阶段，任何阶段都可能失败。bootstrap 端口默认为 8998，两个超时时间默认为 300 秒，传输队列数默认为 4。
 
 在 vLLM 中，每台服务器获得一个 KV 连接器和一个角色（`kv_producer` 或 `kv_consumer`），常见的连接器需要一个 wheel 包未内置的库（版本固定在 1.4.1）。路由器先将每个请求发送给 prefill 服务器，从其响应中读取传输参数，然后携带参数将请求发送给 decode 服务器。如果传输失败，默认策略会让请求失败；将 `kv_load_failure_policy` 设为 `recompute` 则改为在 decode 服务器上重新计算 prompt。
 
@@ -40,7 +40,7 @@ vLLM 文档说明，拆分 prefill 不会提高吞吐量。它让首 token 和�
 ### 决策顺序
 
 1. 在单台服务器上，使用混合长短 prompt 的基准测试测量 TTFT 和 token 间延迟。
-2. 在网关后增加数据并行副本，再次测量。
+2. 在路由器后增加数据并行副本，再次测量。
 3. 只有当长 prompt 到达时 token 间延迟尾部依然上升，才做拆分；并在真实负载下，将拆分方案与相同 GPU 数的普通服务器对比。
 
 ### 确定两边的配比
