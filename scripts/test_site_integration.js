@@ -81,12 +81,12 @@ test('project, stage, manual and Hub sources are fully generated', () => {
     assert.equal(read('manuals.html').includes('href="manual-' + id + '.html"'), status === 'ready', id + ' listing status');
   }
   assert.equal(fs.readdirSync(path.join(site, 'hubs/phase')).length, 20);
-  assert.equal(fs.readdirSync(path.join(site, 'hubs/glossary')).length, 225);
+  assert.equal(fs.readdirSync(path.join(site, 'hubs/glossary')).length, 280);
   const cards = JSON.parse(read('og-cards.json')).cards;
   assert.equal(Object.keys(cards).filter(key => key.startsWith('project/')).length, 79);
   assert.deepEqual(Object.keys(cards).filter(key => key.startsWith('manual/')).sort(), publishedManualIds.map(id => 'manual/' + id));
   assert.equal(Object.keys(cards).filter(key => key.startsWith('phase/')).length, 20);
-  assert.equal(Object.keys(cards).filter(key => key.startsWith('term/')).length, 225);
+  assert.equal(Object.keys(cards).filter(key => key.startsWith('term/')).length, 280);
   const manualFiles = manualManifests.flatMap(manual => [`manual-${manual.id}.html`, `manual-${manual.id}-print.html`]);
   for (const file of ['index.html', 'catalog.html', 'glossary.html', 'project.html', 'projects.html', 'manuals.html', ...manualFiles]) {
     const head = read(file).split('</head>')[0];
