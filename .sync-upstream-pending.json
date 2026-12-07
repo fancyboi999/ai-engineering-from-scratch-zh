@@ -1,7 +1,12 @@
 {
-  "base": "f5c9b4ac005ef93cc2200b565387f658660859e9",
-  "target": "2ffed0d603f27f40a2b4b14d3afa6280e63eb880",
-  "pending": [],
+  "base": "2ffed0d603f27f40a2b4b14d3afa6280e63eb880",
+  "target": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
+  "pending": [
+    {
+      "batch": "site-848-859",
+      "summary": "对比页、Agent Markdown（.md 地址与 Accept 协商）、agent 友好的 404/JSON 错误与限流头、机器页导入真实轨迹、工具调用与 MCP 学习目标（#848 #849 #850 #853 #857 #859）线上验收"
+    }
+  ],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -440,6 +445,38 @@
       "decision": "连锁 PR #171–#174 依次 squash 合并为 11aacf0e9、2b2fc5a0c、8b489bb1b、d98571281，合并后 main 代码树与 CI 全绿的栈顶逐字节一致，Vercel 生产部署 Ready。通过生产别名实测：/、/lessons/01-math-foundations/08-optimization/、/learning-paths.html、/playground、/playground-map.json、/llms.txt、/llms-full.txt、/sitemap.xml、/developer 均 HTTP 200；课程页 JSON-LD 含 learningResourceType=Build、timeRequired=PT75M、4 条 teaches 与 dateModified=2026-10-26（证明部署时 deepen-history 生效），canonical 指向 aieng-zh.cn；sitemap 1876 条 URL 中 973 条带真实 lastmod；/.well-known/search 中文整句查询首条为注意力机制课，/api/v1/search 英文查询 200；/playground 带 noindex，清单 max-age=0 must-revalidate，538 节有代码、451 节可浏览器运行、Pyodide 314.0.7。真实 Chrome 在生产预渲染课程页打开演练场运行 optimizers.py 退出码 0（166 毫秒）；学习路径页 390 宽选择「我会写代码」后目标面板为中文且无横向溢出。关闭 seo-834-837、agent-search-833-840、playground-838、start-paths-842 四个 pending 批次。",
       "paths": [
         ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "上游 2ffed0d..31b15de 测验长度去偏、SGLang 101 1.0 与站点 Agent 化（2026-12-07）",
+      "decision": "分三批。测验批（#855，中文仓 #179，已上线验收）：1916 题按上游新序重译并按中文重新平衡选项长度，再跑确定性去偏；check_quiz_bias.py 增加中文散文不算代码的规则，基线清空。内容批（#854 #860 及课程勘误，中文仓 #181，已上线验收）：19 节课 docs/zh.md、术语表新增与改写到 283 条、SGLang 101 升到 1.0、面试与速查表证据钉到 31b15de；不移植 build-manuals.js 按段落挂 0.5.22 证据的规则，因中文构建器按文档挂证据；capture/README.md 保持中文。站点批（本 PR）：#849 对比页 20 篇译为中文，上游 searches、difficulty 等流量字段保留在源文件但构建时隐藏；#850 Agent Markdown 以中文构建器为底移植，术语、阶段、练习、面试题四个页面族补回正文并纳入对照测试，课程 Markdown 加三行页头，补 .html.md 地址、/developers、/prereqs、/api 页面与 Content-Language；#853、#857 错误体与提示译为中文，openapi 机器文档沿用英文描述并补齐实际内容类型；#859 机器页导入界面中文化，结束状态显示中文标签；#848 学习目标标题与说明译为中文。跳过 languages.json、api/blogs、run_lesson_tests.py 与 lesson.html 的多语言部分。七个 chore(site): rebuild data.js 由中文源重建。已检视基准前移至 31b15de，站点批在 CI、合并与线上验收前保留 pending。",
+      "paths": [
+        "phases/*/quiz.json",
+        "scripts/check_quiz_bias.py",
+        "scripts/rebalance_quiz_lengths.py",
+        "glossary/terms.md",
+        "manuals/sglang-101/",
+        "interviews/",
+        "cheatsheets/",
+        "compare/",
+        "lib/html-markdown.js",
+        "lib/agent-directive.js",
+        "lib/agent-http.js",
+        "scripts/markdown-parity.js",
+        "scripts/machine-import/",
+        "api/page-not-found.js",
+        "api/v1/index.js",
+        "api/markdown.js",
+        "api/lesson.js",
+        "site/build-compare.js",
+        "site/build-hubs.js",
+        "site/build-practice.js",
+        "site/build-interviews.js",
+        "site/start-guide.js",
+        "site/learning-paths.js",
+        "site/openapi.json",
+        "site/skill.md",
+        "vercel.json"
       ]
     }
   ]
