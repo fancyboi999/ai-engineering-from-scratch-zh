@@ -6,13 +6,15 @@
 
 读完本节，你能说出 SGLang 为你的 GPU 和模型选择哪个后端，并解释原因。你也能为 prefill 和 decode 分别使用两个后端，判断何时应该覆盖默认值。
 
+**实测版本：SGLang 1.0.0。** 本节的 L4 日志和数字来自上游在 SGLang 1.0.0 上的运行。
+
 ## 什么是注意力后端 {#s-attention-backend-what-an-attention-backend-is}
 
 **注意力后端：** 为一个 batch 在分页 KV 缓存上计算注意力的类。每个后端实现同一个接口，构建页表、索引缓冲区等逐 batch 元数据，为 CUDA graph 捕获与重放准备状态，并分别运行 `forward_extend` 完成 prefill、`forward_decode` 完成 decode。
 
 模型代码从不按名称调用内核。每个注意力层调用的都是模型执行器在启动时安装的后端。因此一个参数就能替换所有模型中每层的内核。
 
-v0.5.22 的参数接受 25 个名字。其中两个是别名（`nsa` 对应 `dsa`，`compressed` 对应 `dsv4`），因此实际有 23 个后端。
+1.0.0 的参数接受 24 个名字，没有别名 {{code}}。0.5.22 还接受 `nsa`（对应 `dsa`）、`compressed`（对应 `dsv4`）和 `tokenspeed_mla`。在 1.0.0 上，传入这三个名字都会让启动停止，错误信息改为给出 `dsa`、`dsv4` 或 `cutedsl_mla`。1.0 也不再默认安装 `flash-attn-4` 包。
 
 | 后端 | 用途 |
 |---|---|
@@ -20,8 +22,8 @@ v0.5.22 的参数接受 25 个名字。其中两个是别名（`nsa` 对应 `dsa
 | `fa3` | 面向 Hopper 的 FlashAttention 3。Hopper 的默认后端。 |
 | `fa4` | 面向 Blackwell 的 FlashAttention 4。模型 K 与 V 的头宽度不同时选择它。 |
 | `trtllm_mha`, `trtllm_mla` | 通过 FlashInfer 调用 TensorRT-LLM 内核，面向 Blackwell SM100 和 SM103。 |
-| `flashmla`, `cutedsl_mla`, `tokenspeed_mla` | 面向 DeepSeek 等 MLA 模型的 decode 内核。 |
-| `dsa`, `dsv4`, `qsa`, `minicpm_*` | 各自服务一个模型家族的稀疏注意力。 |
+| `flashmla`, `cutedsl_mla` | 面向 DeepSeek 等 MLA 模型的 decode 内核。 |
+| `dsa`, `dsv4`, `qsa`, `minicpm_*`, `unlimited_ocr_v2`, `ernie55` | 各自服务一个模型家族的稀疏注意力或定制注意力。后两个是 1.0 新增的。 |
 | `triton` | 可移植 Triton 内核。FlashInfer 无法运行模型时的默认值。 |
 | `torch_native`, `flex_attention` | PyTorch 参考路径。Apple MPS 和 ARM64 CPU 默认使用 `torch_native`。 |
 | `aiter`, `wave` | AMD ROCm 内核。AMD 上 MHA 默认使用 `aiter`。 |
@@ -41,14 +43,14 @@ v0.5.22 的参数接受 25 个名字。其中两个是别名（`nsa` 对应 `dsa
 ```figure
 id: fig-4-3
 kind: decision
-title: v0.5.22 的默认注意力后端
+title: 1.0 的默认注意力后端
 claim: SGLang 根据 GPU 代际和模型注意力类型选择后端，每个分支都记录了实测限制。
-caption: 从上往下读。MHA 模型走左侧路径，MLA 模型走右侧。Hopper 指 CUDA 12.3 及以上。依据 v0.5.22 的 get_default_attn_backend。
+caption: 从上往下读。MHA 模型走左侧路径，MLA 模型走右侧。Hopper 指 CUDA 12.3 及以上。在 1.0 上，T-Head SAIL PPU 也走 Hopper 路径。依据 v1.0.0 的 get_default_attn_backend。
 ```
 
 对于 Llama、Qwen 等 MHA 模型，优先级如下：
 
-1. Hopper、CUDA 12.3 及以上、且推测 topk 不大于 1 时，默认 `fa3`。代码注释引用了 issue #17411。
+1. Hopper 且 CUDA 12.3 及以上，或者 T-Head SAIL PPU，并且推测 topk 不大于 1 时，默认 `fa3`。代码注释引用了 issue #17411。
 2. Blackwell SM100 或 SM103 默认 `trtllm_mha`；K 与 V 宽度不同时改用 `fa4`。
 3. AMD 默认 `aiter`，Apple MPS 默认 `torch_native`。
 4. 其余情况，如果安装了 FlashInfer 且模型没有 attention sink，则默认 `flashinfer`，否则为 `triton`。
@@ -63,7 +65,7 @@ Prefill 与 decode 对系统的压力不同。Prefill 读取长 query 块，deco
 
 ## 文档与代码不一致 {#s-attention-backend-docs-and-code-disagree}
 
-v0.5.22 文档的注意力后端页面仍列出了 Cutlass MLA 和 Dual Chunk FlashAttention。PR #32114 在 2026-09-10 删除了两者，该标签下这两个名字都不是有效选项。同一页面称 Blackwell MHA 使用 `trtllm_mha`，但 K 与 V 宽度不对称的模型实际选择 `fa4`。这两种情况都以代码为准，本手册遵循代码。
+在 0.5.22 上，文档的注意力后端页面仍列出了 Cutlass MLA 和 Dual Chunk FlashAttention。PR #32114 在 2026-09-10 删除了两者，该标签下这两个名字都不是有效选项。同一页面称 Blackwell MHA 使用 `trtllm_mha`，但 K 与 V 宽度不对称的模型实际选择 `fa4`。这两种情况都以代码为准，本手册遵循代码。
 
 ## 应该测什么 {#s-attention-backend-what-to-measure}
 
@@ -73,7 +75,7 @@ v0.5.22 文档的注意力后端页面仍列出了 Cutlass MLA 和 Dual Chunk Fl
 
 ## 上游在 L4 上测到了什么 {#s-attention-backend-what-we-measured-on-an-l4}
 
-上游在单张 L4 上用 `Qwen/Qwen3-8B` 运行[第 5.1 节](#s-sglang-benchmark-serving) 的负载扫描，每点三个 seed。默认服务器于 2026-10-16 运行，选择 `flashinfer` 后端；另一台于 2026-10-18 运行，设置 `--attention-backend triton`。两者池容量均为 24,094 token，最多为 48 个运行请求捕获 decode graph。每次运行的 SM 时钟中位数不低于 1,000 MHz。
+上游在单张 L4 上用 `Qwen/Qwen3-8B` 运行[第 5.1 节](#s-sglang-benchmark-serving) 的负载扫描，每点三个 seed。两台服务器都于 2026-12-05 在 SGLang 1.0.0 上运行。默认服务器选择 `flashinfer` 后端，运行在节点的第一张 L4 上；另一台设置 `--attention-backend triton`，同时运行在第二张 L4 上。两者池容量均为 24,094 token，最多为 48 个运行请求捕获 decode graph。每次运行的 SM 时钟中位数不低于 1,000 MHz。
 
 ```listing
 title: 负载下的 Triton 服务器
@@ -81,18 +83,20 @@ source: capture/gpu/out-l4/server-load-triton.log
 lang: text
 note: 启动时的池，以及 33 个运行中请求时的一行 decode 日志。
 ---
-[2026-10-18 14:28:40] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
-[2026-10-18 16:11:42] Decode batch, #running-req: 33, #token: 20422, token usage: 0.85, cuda graph: True, gen throughput (token/s): 311.50, #queue-req: 0
+[2026-12-05 15:37:33 PID2563954] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-05 16:42:42 PID2563954] Decode batch, #running-req: 33, #token: 17782, token usage: 0.74, cuda graph: True, gen throughput (token/s): 403.55, #queue-req: 0
 ```
 
 | 并发 | 输出 tok/s，flashinfer / triton | TPOT 中位数，flashinfer / triton | TTFT 中位数，flashinfer / triton |
 |---|---|---|---|
-| 1 | 13.42 / 13.94 | 60.16 / 59.98 ms | 189 / 183 ms |
-| 8 | 112.62 / 112.90 | 66.01 / 65.83 ms | 170 / 187 ms |
-| 32 | 270.11 / 270.91 | 96.18 / 96.99 ms | 2,970 / 2,833 ms |
-| 64 | 250.85 / 257.29 | 107.42 / 107.76 ms | 18,349 / 18,260 ms |
+| 1 | 13.62 / 16.37 | 60.16 / 60.01 ms | 188 / 186 ms |
+| 8 | 112.48 / 112.68 | 66.01 / 65.88 ms | 167 / 178 ms |
+| 32 | 271.17 / 270.26 | 96.04 / 97.27 ms | 2,931 / 2,878 ms |
+| 64 | 255.40 / 283.29 | 106.98 / 101.03 ms | 18,328 / 17,649 ms |
 
-**上游实测**两者的吞吐量和每 token 耗时中位数接近。各并发下吞吐量差距都不超过 4%，TPOT 中位数差距都不超过 1 ms。TTFT 中位数最多相差 9%，两个方向都有，在并发 2、16 和 32 时超出 seed 波动范围；两台服务器运行日期不同。可能的解释是：稠密 8B 模型的上下文长度低于 1,000 token，注意力内核只占每步的一小部分，权重读取决定速度。
+**上游实测**在 2 到 32 个用户之间，两者的吞吐量和每 token 耗时持平。吞吐量差距不超过 1%，TPOT 中位数差距不超过 1.3 ms。1 个用户时，Triton 服务器吞吐量高 20%，每 token 耗时相同，因此这个差距不在 decode 步骤里。64 个用户时它高 11%，而它所在的显卡时钟更高。TTFT 中位数最多相差 8%，两个方向都有，在 16 和 32 个用户时超出 seed 波动范围。
+
+两台服务器运行在两张显卡上。在 SGLang 0.5.22 上，同一张卡上的同一对服务器也持平。可能的解释是：稠密 8B 模型的上下文长度低于 1,000 token，注意力内核只占每步的一小部分，权重读取决定速度。
 
 ## 我们的建议 {#s-attention-backend-our-position}
 
@@ -113,4 +117,4 @@ note: 启动时的池，以及 33 个运行中请求时的一行 decode 日志�
 - 固定内核库版本，每次升级后重跑延迟测试。
 ```
 
-来源： python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, docs/docs/advanced_features/attention_backend.mdx（v0.5.22）; PR #32114; issue #17411; Varad More 的实践报告（2026-04-22）; capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton).
+来源： python/sglang/srt/arg_groups/model_override_base.py (get_default_attn_backend), arg_groups/choices.py (ATTENTION_BACKEND_CHOICES), layers/attention/base_attn_backend.py, layers/attention/attention_registry.py, model_executor/model_runner_components/attention_backend_setup.py, arg_groups/fields/spec.py, docs/docs/advanced_features/attention_backend.mdx（v1.0.0）; PR #32114; issue #17411; Varad More 的实践报告（2026-04-22）; capture/gpu/out-l4/server-load-triton.log, capture/gpu/summary/l4.json (load.default, load.triton); 捕获文件录制于 SGLang 1.0.0; 正文提到 0.5.22 行为时，依据 v0.5.22 的同一批文件; SGLang v1.0.0 发布说明.

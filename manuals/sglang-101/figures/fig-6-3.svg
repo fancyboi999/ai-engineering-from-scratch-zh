@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="fig-6-3-title fig-6-3-desc" font-family="JetBrains Mono, ui-monospace, monospace">
   <title id="fig-6-3-title">一个分离服务请求</title>
-  <desc id="fig-6-3-desc">四条生命线：客户端、网关、带 8998 端口 bootstrap 服务的 prefill 服务器、decode 服务器。客户端向网关发送请求，网关同时向 prefill/decode 发送请求和 bootstrap room。Decode 查询 prefill rank，发送预留 KV 槽位地址；prefill 前向后通过 RDMA 写入 KV 页；decode 向客户端流式发送 token。</desc>
+  <desc id="fig-6-3-desc">四条生命线：客户端、router、带 8998 端口 bootstrap 服务的 prefill 服务器、decode 服务器。客户端向 router 发送请求，router 同时向 prefill/decode 发送请求和 bootstrap room。Decode 查询 prefill rank，发送预留 KV 槽位地址；prefill 前向后通过 RDMA 写入 KV 页；decode 向客户端流式发送 token。</desc>
   <defs><marker id="fig-6-3-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="fig-6-3-head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-teal-ink, #18696a)"/></marker><marker id="fig-6-3-head-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-indigo-ink, #4b4f9e)"/></marker></defs>
   <rect x="18" y="10" width="132" height="30" fill="var(--m-olive-fill, #eef0dc)" stroke="var(--m-olive-ink, #515f26)"/>
   <text x="84" y="28.75" font-size="12.5" text-anchor="middle" font-weight="700">客户端</text>
   <line x1="84" y1="40" x2="84" y2="370" stroke="var(--m-ink-mute, #666660)" stroke-width="1" stroke-dasharray="2 3"/>
   <rect x="176" y="10" width="132" height="30" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
-  <text x="242" y="28.75" font-size="12.5" text-anchor="middle" font-weight="700">网关</text>
+  <text x="242" y="28.75" font-size="12.5" text-anchor="middle" font-weight="700">sgl-router</text>
   <line x1="242" y1="40" x2="242" y2="370" stroke="var(--m-ink-mute, #666660)" stroke-width="1" stroke-dasharray="2 3"/>
   <rect x="334" y="10" width="132" height="44" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
   <text x="400" y="27.25" font-size="12.5" text-anchor="middle" font-weight="700">预填充</text>

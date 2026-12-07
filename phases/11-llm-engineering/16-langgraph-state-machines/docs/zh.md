@@ -31,7 +31,7 @@ LangGraph 是这层抽象的参考实现。它不是 LangChain 那种意义上�
 
 **Checkpoint。** 每次节点转移都把新状态写进一个存储（测试用内存，生产用 Postgres/Redis/SQLite）。用同一个 `thread_id` 再次调用这张图就能恢复。图从它暂停的地方接着跑。
 
-**中断。** 给一个节点标上 `interrupt_before=["human_review"]`，执行就在那个节点运行之前停下。状态持久化。你的 API 回复用户"等待批准"。之后对同一个 `thread_id` 带 `Command(resume=...)` 的请求恢复执行。
+**中断。** 给一个节点标上 `interrupt_before=["human_review"]`，执行就在那个节点运行之前停下。状态持久化。你的 API 回复用户"等待批准"。之后对同一个 `thread_id` 带 `Command(resume=...)` 的请求恢复执行。当前的 LangGraph 文档还介绍了放在节点内部的动态 `interrupt()` 调用，并把内存 saver 写作 `InMemorySaver`；下面用到的 `MemorySaver` 是同一个类的旧名。
 
 **流式。** `graph.stream(state, mode="updates")` 在状态增量发生时把它们 yield 出来。`mode="messages"` 流式吐模型节点里的 LLM token。`mode="values"` yield 完整快照。你挑要在 UI 里呈现什么。
 

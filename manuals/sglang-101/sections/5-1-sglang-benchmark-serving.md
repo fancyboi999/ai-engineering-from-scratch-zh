@@ -6,6 +6,8 @@
 
 读完本节，你能为 `sglang.benchmark.serving` 的设置给出理由，读懂报告每一行，并找出继续增加并发不再划算的拐点。你也能区分哪些测量结论可推广到 GPU，哪些不能。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** Mac 与 GB10 的运行、缓存清空测试、客户端对比，以及 L4 降频前后的两次扫描来自 SGLang 0.5.22。L4 的波次测试和开环测试来自 SGLang 1.0.0。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 我们运行的命令 {#s-sglang-benchmark-serving-the-command-we-ran}
 
 服务器在捕获记录使用的 Mac 上以单个进程运行 `mlx-community/Qwen3-0.6B-4bit`。本节所有运行都连接这台服务器。
@@ -19,7 +21,7 @@ note: 捕获工具启动服务器时使用的完整命令。
 SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit --disable-cuda-graph --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.4
 ```
 
-命令里有两个参数需要说明。SGLang 的 Apple silicon 指南仍传入 `--disable-cuda-graph`，但 v0.5.22 帮助已将其标为弃用，建议使用 `--cuda-graph-backend-{decode,prefill}=disabled`。MLX 后端除非添加 `--mlx-enable-sampling`，否则 decode 采用贪心路径，我们测的也是它。基准默认发送温度 0，因此这里客户端与服务器行为一致。
+命令里有两个参数需要说明。在 0.5.22 上，Apple silicon 指南传入 `--disable-cuda-graph`，帮助文本将它标为弃用。SGLang 1.0.0 删除了这个参数，所以在 1.0 上应改传 `--disable-decode-cuda-graph --disable-prefill-cuda-graph` {{code}}。MLX 后端除非添加 `--mlx-enable-sampling`，否则 decode 采用贪心路径，我们测的也是它。基准默认发送温度 0，因此这里客户端与服务器行为一致。
 
 客户端使用 SGLang 自带基准模块。我们运行三次，并发上限分别为 1、8、32。上限 8 的命令如下：
 
@@ -29,13 +31,15 @@ python -m sglang.benchmark.serving --backend sglang --port 30000 \
   --random-range-ratio 1.0 --num-prompts 32 --max-concurrency 8 --seed 7
 ```
 
-**路径变了。** 基准工具在 2026-06 移入 `sglang.benchmark` 包。`python -m sglang.bench_serving` 仍可作为弃用别名，导入新模块。但 `python -m sglang.bench_one_batch` 和 `python -m sglang.bench_offline_throughput` 在 v0.5.22 已无法运行。[PR #40795](https://github.com/sgl-project/sglang/pull/40795) 在 2026-09-22 删除了这两个别名 {{code}}。教程若还使用这两条路径，就针对旧版本，它的其他参数也值得怀疑。
+**路径变了。** 基准工具在 2026-06 移入 `sglang.benchmark` 包。在 0.5.22 上，`python -m sglang.bench_serving` 仍可作为弃用别名运行，1.0.0 删除了它 {{code}}。请使用 `python -m sglang.benchmark.serving`。
+
+`python -m sglang.bench_one_batch` 和 `python -m sglang.bench_offline_throughput` 在 0.5.22 上就已无法运行。[PR #40795](https://github.com/sgl-project/sglang/pull/40795) 在 2026-09-22 删除了这两个别名 {{code}}。教程若还使用这两条路径，就针对旧版本，它的其他参数也值得怀疑。
 
 ## 四个改变结果的默认值 {#s-sglang-benchmark-serving-four-defaults-that-change-the-result}
 
 客户端在开始测量前就做了选择。每项都会改变最终报告的数字，多数公开基准却不说保留了哪些默认值。
 
-| 设置 | v0.5.22 默认值 | 如何影响结果 |
+| 设置 | 1.0.0 默认值 | 如何影响结果 |
 |---|---|---|
 | `--random-range-ratio` | 0.0 | 每个长度从 1 到指定长度之间抽取，所以平均 prompt 约为 `--random-input-len` 的一半 |
 | `ignore_eos` | 开启 | 服务器忽略结束 token，每个请求恰好生成 `--random-output-len` 个 token |
@@ -97,7 +101,7 @@ id: fig-5-1b
 kind: structure
 title: 报告每一行由什么计算得到
 claim: Concurrency 和 Peak concurrent requests 都由运行后的请求时间戳计算，因此两者都不是重复你设置的上限。
-caption: 每行从左向右读：报告字段、calculate_metrics 中的公式、上限 8 时的实测值。橄榄色框为客户端测量。来源：capture/out/bench-random-c8.txt 和 v0.5.22 基准模块。
+caption: 每行从左向右读：报告字段、calculate_metrics 中的公式、上限 8 时的实测值。橄榄色框为客户端测量。来源：capture/out/bench-random-c8.txt 和 v1.0.0 基准模块。
 ```
 
 ## 扫描与拐点 {#s-sglang-benchmark-serving-the-sweep-and-the-knee}
@@ -213,44 +217,46 @@ L4 上，在 4 至 16 用户时，清空缓存使 SGLang 的 TTFT 中位数增�
 
 ### 我们在 L4 上检验了波次假设 {#s-sglang-benchmark-serving-we-tested-the-waves-on-an-l4}
 
-只有改变被归因的变量，解释才能超出假设。我们在单张 L4 上运行 Qwen3-8B，上限 16，64 个 prompt，每个点三个 seed。只改变 `--random-range-ratio`，从 1.0 到 0.5，再到 0.0。
+只有改变被归因的变量，解释才能超出假设。我们在单张 L4 上用 SGLang 1.0.0 运行 Qwen3-8B，上限 16，64 个 prompt，每个点三个 seed。只改变 `--random-range-ratio`，从 1.0 到 0.5，再到 0.0。
 
 ```listing
 title: L4 固定长度下的一波请求
 source: capture/gpu/out-l4/server-waves-default.log
 lang: text
-note: 比例 1.0 的运行中连续五行日志。时间本身就是重点，因此保留时间戳。
+note: 比例 1.0 的运行中连续七行日志。时间本身就是重点，因此保留时间戳。
 ---
-[2026-10-17 15:54:33] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 1, token usage: 0.34, #running-req: 1, #queue-req: 0, #pending-token: 513, cuda graph: True, input throughput (token/s): 3509.80
-[2026-10-17 15:54:34] Prefill batch, #new-seq: 8, #new-token: 3583, #cached-token: 0, token usage: 0.34, #running-req: 8, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3503.78
-[2026-10-17 15:54:35] Decode batch, #running-req: 16, #token: 8240, token usage: 0.34, cuda graph: True, gen throughput (token/s): 2.62, #queue-req: 0
-[2026-10-17 15:54:37] Decode batch, #running-req: 16, #token: 8880, token usage: 0.37, cuda graph: True, gen throughput (token/s): 231.07, #queue-req: 0
-[2026-10-17 15:54:40] Decode batch, #running-req: 16, #token: 9520, token usage: 0.40, cuda graph: True, gen throughput (token/s): 229.85, #queue-req: 0
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 56.74
+[2026-12-05 20:05:40 PID2690288] Prefill batch, #new-seq: 2, #new-token: 1022, #cached-token: 0, token usage: 0.23, #running-req: 1, #queue-req: 5, #pending-token: 0, cuda graph: True, input throughput (token/s): 3204.28
+[2026-12-05 20:05:41 PID2690288] Prefill batch, #new-seq: 8, #new-token: 4096, #cached-token: 4, token usage: 0.34, #running-req: 3, #queue-req: 0, #pending-token: 2677, cuda graph: True, input throughput (token/s): 3415.95
+[2026-12-05 20:05:42 PID2690288] Prefill batch, #new-seq: 6, #new-token: 2674, #cached-token: 3, token usage: 0.35, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3162.17
+[2026-12-05 20:05:44 PID2690288] Decode batch, #running-req: 16, #token: 8771, token usage: 0.36, cuda graph: True, gen throughput (token/s): 119.78, #queue-req: 0
+[2026-12-05 20:05:47 PID2690288] Decode batch, #running-req: 16, #token: 9411, token usage: 0.39, cuda graph: True, gen throughput (token/s): 230.42, #queue-req: 0
+[2026-12-05 20:05:50 PID2690288] Decode batch, #running-req: 16, #token: 10051, token usage: 0.42, cuda graph: True, gen throughput (token/s): 229.11, #queue-req: 0
 ```
 
-日志中能看到波次。当时只有一个请求仍在运行，说明十五个请求刚刚一起结束，替补也一起到达。调度器用两个最多 4,096 token 的块做 prefill，随后全部 16 个请求一起 decode。
+日志中能看到波次。当时没有请求在运行，说明全部十六个请求刚刚一起结束，替补也一起到达。调度器分四个 batch 做 prefill，每个最多 4,096 token，随后全部 16 个请求一起 decode。
 
 ```figure
 id: fig-5-1h
 kind: chart
 title: 固定长度用较慢首 token 换取平滑 decode
-claim: 固定长度下，TTFT 中位数为 1,996 ms、P99 ITL 为 82 ms；混合长度则为 291 ms 和 300 ms。
+claim: 固定长度下，TTFT 中位数为 1,835 ms、P99 ITL 为 81 ms；混合长度则为 287 ms 和 299 ms。
 caption: 实线为 TTFT 中位数，虚线为 P99 token 间延迟，每个点三个 seed，对数刻度。梅紫色为 BF16，绿色为 FP8 搭配 FP8 KV 缓存。来源：capture/gpu/summary/l4.json。
 ```
 
 | 比例 | BF16 TTFT 中位数 | BF16 P99 ITL | FP8 TTFT 中位数 | FP8 P99 ITL |
 |---|---|---|---|---|
-| 1.0 | 1,996 ms | 82 ms | 1,526 ms | 55 ms |
-| 0.5 | 364 ms | 396 ms | 130 ms | 95 ms |
-| 0.0 | 291 ms | 300 ms | 129 ms | 95 ms |
+| 1.0 | 1,835 ms | 81 ms | 1,509 ms | 53 ms |
+| 0.5 | 331 ms | 367 ms | 131 ms | 96 ms |
+| 0.0 | 287 ms | 299 ms | 130 ms | 96 ms |
 
-**我们测得**固定长度下，BF16 首 token 耗时为混合长度的 6.9 倍，FP8 为 11.8 倍。FP8 在这两个比例下的运行，其时钟中位数分别为 1,185 和 2,040 MHz。因此，FP8 倍数差距有一部分来自时钟。混合长度发送的 token 更少。seed 1 在比例 0.0 下发送 17,870 个输入 token，比例 1.0 下则为 32,768。因此，部分差距来自工作量减少。
+**我们测得**固定长度下，BF16 首 token 耗时为混合长度的 6.4 倍，FP8 为 11.6 倍。FP8 在这两个比例下的运行，其时钟中位数分别为 1,200 和 1,815 MHz。因此，FP8 倍数差距有一部分来自时钟。混合长度发送的 token 更少。seed 1 在比例 0.0 下发送 17,870 个输入 token，比例 1.0 下则为 32,768。因此，部分差距来自工作量减少。
 
 缓存还能解释另一部分。每个 seed 都先运行比例 1.0，从空缓存开始。随后运行比例 0.5 和 0.0。后两次运行的每个 prompt，都是比例 1.0 时某个 prompt 的开头部分。BF16 的池容量为 24,094 token，只能容纳那次运行 32,768 个 token 的一部分。FP8 的池容量为 142,369 token，能全部容纳。
 
-工作量减少和缓存都解释不了结果的另一面。混合长度下，P99 ITL 从 82 升至 300 ms。新 prompt 逐个到达，每次 prefill 都打断运行中的 decode；固定长度则只在波次之间做 prefill。
+工作量减少和缓存都解释不了结果的另一面。混合长度下，P99 ITL 从 81 升至 299 ms。我们在 0.5.22 上的运行给出相同取舍，首 token 为 1,996 对 291 ms。新 prompt 逐个到达，每次 prefill 都打断运行中的 decode；固定长度则只在波次之间做 prefill。
 
-GB10 上的 Qwen3-30B-A3B 也呈现相同形状，每个点使用三个 seed。固定长度下，BF16 的 TTFT 中位数为 1,650 ms，P99 ITL 为 169 ms。混合长度时，它们分别为 320 ms 和 230 ms。FP8 的对应数值从 1,050 ms 和 92 ms 变为 188 ms 和 127 ms。两张 GPU、两个模型都呈现相同取舍，因此在我们的这两台机器上，这种取舍来自负载，而非硬件。
+GB10 上用 SGLang 0.5.22 运行 Qwen3-30B-A3B，也呈现相同形状，每个点使用三个 seed。固定长度下，BF16 的 TTFT 中位数为 1,650 ms，P99 ITL 为 169 ms。混合长度时，它们分别为 320 ms 和 230 ms。FP8 的对应数值从 1,050 ms 和 92 ms 变为 188 ms 和 127 ms。两张 GPU、两个模型都呈现相同取舍，因此在我们的这两台机器上，这种取舍来自负载，而非硬件。
 
 两种设置实际测了两种不同服务形态。固定长度测突发：首 token 慢，之后输出平滑。混合长度测稳定流量：首 token 快，流式输出中有停顿。比较两个构建时保留 `--random-range-ratio 1.0`，因为它精确可重复。但用它制定延迟目标前，也要测试真实长度分布。
 
@@ -277,6 +283,7 @@ SGLang 0.6B   394     82.5                  289                    77
 
 1. 每次运行从空缓存开始。向 `sglang.benchmark.serving` 传入 `--flush-cache`，它会在预热请求后调用 `/flush_cache` {{code}}。也可以自行调用 `POST /flush_cache`，或重启服务器。
 2. 检查清空操作确已执行。只有没有请求运行或等待时，服务器才会清空缓存。否则路由返回 HTTP 400，日志显示 `Cache not flushed because there are pending requests` {{code}}。
+   用 `--admin-api-key` 启动的服务器，在 `/flush_cache` 上也要求这个 key。我们在 L4 上用 SGLang 1.0.0 测试，不带 `Authorization: Bearer <key>` 头的清空请求返回 401，什么也没清空。用 `--admin-api-key` 或 `SGLANG_ADMIN_API_KEY` 变量把 key 交给基准 {{code}}。
 3. 每次运行使用新的 `--seed`，让客户端发送新的 prompt。
 4. 记录缓存 token 数。在运行前后读取 `/metrics` 的 `sglang:cached_tokens_total`。设置 `--enable-cache-report` 后，每个 OpenAI 风格响应还会提供 `usage.prompt_tokens_details.cached_tokens`。
 5. 在结果旁写明缓存设置和缓存 token 数。
@@ -308,23 +315,23 @@ claim: 输入每秒 1 个请求时，FP8 每秒有 1.03 个请求达标；BF16 �
 caption: 虚线为每秒完成请求数，实线为达标请求数，色带表示三个 seed 的范围。绿色为 FP8 搭配 FP8 KV 缓存，梅紫色为 BF16。来源：capture/gpu/summary/gb10.json 的速率扫描。
 ```
 
-**我们在 GB10 上实测。** 每秒 0.5 个请求时，BF16 每 token 耗时中位数已经达到 177.5 ms。请求会重叠：每秒 0.52 个请求、每个 128 token、每 token 177.5 ms，约有 12 个请求共享每个 decode 步骤。每秒仅 0.07 个请求达标。FP8 在每秒不超过 1 个请求时全部达标，输入速率为 2 时降至每秒 0.17 个达标。
+**我们在 GB10 上实测，版本为 SGLang 0.5.22。** 每秒 0.5 个请求时，BF16 每 token 耗时中位数已经达到 177.5 ms。请求会重叠：每秒 0.52 个请求、每个 128 token、每 token 177.5 ms，约有 12 个请求共享每个 decode 步骤。每秒仅 0.07 个请求达标。FP8 在每秒不超过 1 个请求时全部达标，输入速率为 2 时降至每秒 0.17 个达标。
 
 每秒输入 16 个请求时，BF16 每秒完成 3.88 个，P99 首 token 为 55,640.4 ms；FP8 每秒完成 8.26 个。输入速率不超过每秒 4 个时，GPU 时钟保持 2,496 MHz；达到 16 时，温度升至 89 C，7.3% 的采样处于热降频。最后一个 BF16 点既测了满队列，也测了热 GPU。
 
-我们在单张 24 GB L4 上用 Qwen3-8B 做了相同开环测试，每次运行前降温至 72°C。
+我们在单张 24 GB L4 上用 Qwen3-8B 和 SGLang 1.0.0 做了相同开环测试，每次运行前降温至 72°C。
 
 ```figure
 id: fig-5-1g
 kind: chart
 title: 在 24 GB L4 上运行相同开环测试
-claim: L4 上，输入每秒 4 个请求时，FP8 每秒有 3.18 个达标；BF16 从输入 4 起没有达标请求。
+claim: L4 上，输入每秒 4 个请求时，FP8 每秒有 3.22 个达标；BF16 从输入 4 起没有达标请求。
 caption: 虚线为每秒完成请求数，实线为达标请求数，色带表示三个 seed 的范围。绿色为 FP8 搭配 FP8 KV 缓存，梅紫色为 BF16。来源：capture/gpu/summary/l4.json 的速率扫描。
 ```
 
-**我们在小卡上测到了不同形状。** 两台服务器在每秒不超过 1 个请求时全部达标。输入速率为 2 时，BF16 每秒还有 0.88 个达标；从 4 起没有达标请求。FP8 在输入 4 时，每秒有 3.18 个达标，是 BF16 最佳点的三倍。FP8 服务器的池容量也达到 142,369 token，而 BF16 为 24,094。从每秒输入 4 个请求起，BF16 的池就成了限制。
+**我们在小卡上测到了不同形状。** 两台服务器在每秒不超过 1 个请求时全部达标。输入速率为 2 时，BF16 每秒还有 0.88 个达标；从 4 起没有达标请求。FP8 在输入 4 时，每秒有 3.22 个达标，是 BF16 最佳点的三倍。FP8 服务器的池容量也达到 142,369 token，而 BF16 为 24,094。从每秒输入 4 个请求起，BF16 的池就成了限制。
 
-超过峰值后，输入越多，BF16 完成越少：输入 4 时每秒完成 2.01，输入 8 时完成 1.91，输入 16 时完成 1.62。遥测揭示了原因：SM 时钟中位数从输入 4 时的 1,320 MHz，降至输入 16 时的 465 MHz。输入 16 时，70% 采样显示热降频。被动散热显卡过载时，吞吐量与延迟都会受损。
+超过峰值后，输入越多，BF16 完成越少：输入 4 时每秒完成 2.02，输入 8 时完成 1.94，输入 16 时完成 1.68。遥测揭示了原因：SM 时钟中位数从输入 4 时的 1,320 MHz，降至输入 16 时的 540 MHz。输入 16 时，70% 采样显示热降频。我们在同一张卡上用 0.5.22 做的扫描形状相同，FP8 在输入 4 时为 3.18。被动散热显卡过载时，吞吐量与延迟都会受损。
 
 ## 高请求速率下检查客户端 {#s-sglang-benchmark-serving-check-the-client-at-high-rates}
 
@@ -418,4 +425,4 @@ caption: 蓝色为降至 72 C 且记录时钟的扫描，玫瑰色为无遥测�
 - 每次报告结果都写明客户端和温度，并保持两者不变。
 ```
 
-来源：python/sglang/benchmark/serving.py （calculate_metrics、参数默认值、flush_server_cache、--flush-cache、asyncio 客户端）, python/sglang/benchmark/datasets/common.py (compute_random_lens), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/srt/entrypoints/http_server.py (flush_cache), python/sglang/srt/managers/scheduler.py (flush_cache), python/sglang/srt/observability/metrics_collector.py (cached_tokens_total), python/sglang/srt/entrypoints/openai/usage_processor.py, python/sglang/bench_serving.py, PR #40795, 均为 v0.5.22 (baa9befa); capture/out/serve-help.txt, capture/out/server-default.command.txt, capture/out/server-default.log, capture/out/bench-random-c1.txt, capture/out/bench-random-c8.txt, capture/out/bench-random-c32.txt; capture/gpu/sweep.py, capture/gpu/summarize.py, capture/gpu/summary/gb10.json, capture/gpu/summary/l4.json, capture/gpu/summary/l4-throttled.json, capture/gpu/out-gb10/server-default.command.txt, capture/gpu/out-gb10/bench-random-c8.txt, capture/gpu/out-gb10/bench-random-c32.txt, capture/gpu/incidents/l4-thermal-throttle.txt; issue #3196. capture/gpu/out-l4/server-waves-default.log, capture/gpu/out-l4/waves-default-input-tokens.txt, capture/gpu/out-gb10/server-pools.log, capture/gpu/out-gb10/server-default.log, Chandrasekar and Kramberger, Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks, arXiv 2605.24217 (2026-05), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/bench-client-bias.txt, capture/gpu/out-l4/load-flushed-vs-unflushed.txt
+来源：capture/gpu/out-l4/smoke-1.0/admin.txt, python/sglang/benchmark/serving.py （calculate_metrics、参数默认值、flush_server_cache、--flush-cache、asyncio 客户端）, python/sglang/benchmark/datasets/common.py (compute_random_lens), python/sglang/benchmark/datasets/random.py (sample_random_requests), python/sglang/srt/entrypoints/http_server.py (flush_cache), python/sglang/srt/managers/scheduler.py (flush_cache), python/sglang/srt/observability/metrics_collector.py (cached_tokens_total), python/sglang/srt/entrypoints/openai/usage_processor.py, python/sglang/bench_serving.py（仅 v0.5.22）, PR #40795, 均为 v1.0.0 (baa9befa); capture/out/serve-help.txt, capture/out/server-default.command.txt, capture/out/server-default.log, capture/out/bench-random-c1.txt, capture/out/bench-random-c8.txt, capture/out/bench-random-c32.txt; capture/gpu/sweep.py, capture/gpu/summarize.py, capture/gpu/summary/gb10.json, capture/gpu/summary/l4.json, capture/gpu/summary/l4-throttled.json, capture/gpu/out-gb10/server-default.command.txt, capture/gpu/out-gb10/bench-random-c8.txt, capture/gpu/out-gb10/bench-random-c32.txt, capture/gpu/incidents/l4-thermal-throttle.txt; issue #3196. capture/gpu/out-l4/server-waves-default.log, capture/gpu/out-l4/waves-default-input-tokens.txt, capture/gpu/out-gb10/server-pools.log, capture/gpu/out-gb10/server-default.log, Chandrasekar and Kramberger, Identifying and Mitigating Systemic Measurement Bias in Production LLM Inference Benchmarks, arXiv 2605.24217 (2026-05), capture/gpu/out-l4/prefix-cache-flush.txt, capture/gpu/out-l4/bench-client-bias.txt, capture/gpu/out-l4/load-flushed-vs-unflushed.txt; 捕获文件录制于 SGLang 0.5.22，L4 波次与开环运行录制于 SGLang 1.0.0; 正文提到 0.5.22 行为时，依据 v0.5.22 的同一批文件; SGLang v1.0.0 发布说明

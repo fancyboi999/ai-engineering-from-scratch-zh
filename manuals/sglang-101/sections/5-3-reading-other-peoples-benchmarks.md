@@ -6,6 +6,8 @@
 
 读完本节，你能将公开 SGLang 基准拆解为五项输入，判断是否适用于自己，指出背后的机制。你也能说出独立测试在哪些方面一致，这个清单比标题暗示的短得多。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** L4 上 SGLang 与 vLLM 的对比来自同一时段的 SGLang 0.5.22 运行，因此两种引擎在相同日期运行。下面“我们自己的机器”表格标出了每行的版本。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 每个结果背后的五项输入 {#s-reading-other-peoples-benchmarks-the-five-inputs-behind-every-result}
 
 基准结果是五项输入的函数。公开报告的多数分歧，都能追溯到其中之一。
@@ -62,7 +64,7 @@ caption: 每行从左向右，依次为负载、报告结果、SGLang 机制。�
 
 ## 新硬件上比较脆弱 {#s-reading-other-peoples-benchmarks-fragile-on-new-hardware}
 
-相同报告还显示了另一个规律。[joshua8.ai](https://joshua8.ai/llm-inference-benchmark/) {{field joshua8 2026-01}} 报告，一张 Blackwell 工作站卡只有传入 `--disable-cuda-graph` 才能运行 SGLang。另一套混合集群在旧卡加入时崩溃，因为 FP4 路径要求计算能力 10.0。[Pivot News](https://pivotnews.ai/build/benchmarking-vllm-vs-sglang-vs-llama-cpp-on-a-mixed-blackwel) 转述了该社区帖子 {{field Pivot-News 2026-05}}。快速路径按 GPU 代际编写，其他 GPU 的可用路径更少。面对新硬件，应预期首个 SGLang 版本可能慢或无法工作，并每周重新测量。
+相同报告还显示了另一个规律。[joshua8.ai](https://joshua8.ai/llm-inference-benchmark/) {{field joshua8 2026-01}} 报告，一张 Blackwell 工作站卡只有关闭 CUDA graphs 才能运行 SGLang，在其使用的 0.5 版本中即传入 `--disable-cuda-graph`。另一套混合集群在旧卡加入时崩溃，因为 FP4 路径要求计算能力 10.0。[Pivot News](https://pivotnews.ai/build/benchmarking-vllm-vs-sglang-vs-llama-cpp-on-a-mixed-blackwel) 转述了该社区帖子 {{field Pivot-News 2026-05}}。快速路径按 GPU 代际编写，其他 GPU 的可用路径更少。面对新硬件，应预期首个 SGLang 版本可能慢或无法工作，并每周重新测量。
 
 ## 我们自己的机器展示了什么 {#s-reading-other-peoples-benchmarks-what-our-own-machines-showed}
 
@@ -70,17 +72,20 @@ caption: 每行从左向右，依次为负载、报告结果、SGLang 机制。�
 
 | 环境 | 运行内容 | 结果 | 机制 |
 |---|---|---|---|
-| L4 | 4,096 token 共享 prompt，开关缓存 | TTFT 中位数 479 对 14,706 ms，吞吐量 4.3 倍，关闭缓存的运行时钟为 930 MHz，低于我们的时钟下限，[第 3.3 节](#s-radixcache) | 基数缓存 |
-| L4 | 64 用户，FP8 权重和 KV 对 BF16 | 736 对 251 tok/s，池容量 142,369 对 24,094 token，[第 4.3 节](#s-quantization) | 每 GB 容纳更多 KV |
-| GB10 | Qwen3-30B-A3B 开启 EAGLE-3 | 每 token 耗时的加速比为 1.56 至 1.89，在 16 至 64 用户时收益最大，[第 4.4 节](#s-speculative-decoding) | MoE 验证复用已读取的专家权重 |
-| L4 | 稠密 Qwen3-8B 开启 EAGLE-3 | 单用户吞吐量 2.37 倍，但默认配置的时钟低 19%；32 用户时为 1.00 倍，[第 4.4 节](#s-speculative-decoding) | 草稿占掉 59% 的池 |
-| 两张 L4 | 一张卡与其他任务共享，`--dp-size 2` | 64 用户时 42 对 251 tok/s，双卡运行的时钟为 675 MHz，低于我们的时钟下限，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 轮询把请求交给池容量只有八分之一的副本 |
-| L4 | SGLang 0.5.22 对 vLLM 0.31.0，相同池，64 用户 | 257 对 241 tok/s，P99 ITL 114 对 1,363 ms，TTFT 中位数 18,356 对 10,953 ms，[见下文](#s-reading-other-peoples-benchmarks) | 满池时不同的准入选择 |
-| L4 | 同一对引擎，4,096 token 共享 prompt | 88.4 对 86.8 tok/s，TTFT 中位数 474 对 375 ms，[见下文](#s-reading-other-peoples-benchmarks) | 两个都能命中的前缀缓存 |
-| L4 | 同一对引擎，泊松到达，每秒 4 个请求 | 257.5 对 286.6 tok/s，P99 TPOT 127 对 187 ms，[见下文](#s-reading-other-peoples-benchmarks) | 固定速率下相同的准入取舍 |
-| L4 | 同一对引擎，混合 prompt 长度，16 用户 | 159.6 对 169.6 tok/s，P99 ITL 363 对 191 ms，[见下文](#s-reading-other-peoples-benchmarks) | 各引擎如何将 prefill 混入流式输出 |
-| 两张 L4 | 一张卡与其他任务共享，`--tp-size 2` | 启动时被拒绝，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 内存平衡检查 |
-| 两张 L4 | 通过 TCP 分离 prefill 和 decode | 第三分钟后所有请求都返回 HTTP 200，但内容为空，[第 6.3 节](#s-prefill-decode-disaggregation) | 传输会话失败且未恢复 |
+| L4，SGLang 1.0.0 | 4,096 token 共享 prompt，开关缓存 | TTFT 中位数 486 对 14,537 ms，吞吐量 3.7 倍，关闭缓存的运行时钟为 975 MHz，低于我们的时钟下限，[第 3.3 节](#s-radixcache) | 基数缓存 |
+| L4，SGLang 1.0.0 | 64 用户，FP8 权重和 KV 对 BF16 | 736 对 255 tok/s，池容量 142,369 对 24,094 token，[第 4.3 节](#s-quantization) | 每 GB 容纳更多 KV |
+| GB10，SGLang 0.5.22 | Qwen3-30B-A3B 开启 EAGLE-3 | 每 token 耗时的加速比为 1.56 至 1.89，在 16 至 64 用户时收益最大，[第 4.4 节](#s-speculative-decoding) | MoE 验证复用已读取的专家权重 |
+| L4，SGLang 1.0.0 | 稠密 Qwen3-8B 开启 EAGLE-3 | 单用户吞吐量 2.35 倍，但默认配置的时钟低 17%；32 用户时为 1.00 倍，[第 4.4 节](#s-speculative-decoding) | 草稿占掉 59% 的池 |
+| 两张 L4，SGLang 0.5.22 | 一张卡与其他任务共享，`--dp-size 2` | 64 用户时 42 对 251 tok/s，双卡运行的时钟为 675 MHz，低于我们的时钟下限，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 轮询把请求交给池容量只有八分之一的副本 |
+| 两张 L4，SGLang 1.0.0 | 两张卡都空闲，`--dp-size 2` | 64 用户时 542 对 255 tok/s，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 两个相同的池让 KV 空间翻倍 |
+| L4，SGLang 0.5.22 | SGLang 0.5.22 对 vLLM 0.31.0，相同池，64 用户 | 257 对 241 tok/s，P99 ITL 114 对 1,363 ms，TTFT 中位数 18,356 对 10,953 ms，[见下文](#s-reading-other-peoples-benchmarks) | 满池时不同的准入选择 |
+| L4，SGLang 0.5.22 | 同一对引擎，4,096 token 共享 prompt | 88.4 对 86.8 tok/s，TTFT 中位数 474 对 375 ms，[见下文](#s-reading-other-peoples-benchmarks) | 两个都能命中的前缀缓存 |
+| L4，SGLang 0.5.22 | 同一对引擎，泊松到达，每秒 4 个请求 | 257.5 对 286.6 tok/s，P99 TPOT 127 对 187 ms，[见下文](#s-reading-other-peoples-benchmarks) | 固定速率下相同的准入取舍 |
+| L4，SGLang 0.5.22 | 同一对引擎，混合 prompt 长度，16 用户 | 159.6 对 169.6 tok/s，P99 ITL 363 对 191 ms，[见下文](#s-reading-other-peoples-benchmarks) | 各引擎如何将 prefill 混入流式输出 |
+| 两张 L4，SGLang 0.5.22 | 一张卡与其他任务共享，`--tp-size 2` | 启动时被拒绝，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 内存平衡检查 |
+| 两张 L4，SGLang 1.0.0 | 两张卡都空闲，`--tp-size 2` | 卡在 NCCL 初始化，没有结果，[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size) | 两个 rank 始终没有完成初始化 |
+| 两张 L4，SGLang 0.5.22 | 通过 TCP 分离 prefill 和 decode | 第三分钟后所有请求都返回 HTTP 200，但内容为空，[第 6.3 节](#s-prefill-decode-disaggregation) | 传输会话失败且未恢复 |
+| 两张 L4，SGLang 1.0.0 | 通过 TCP 分离 prefill 和 decode，经由 `sgl-router` | 所有请求都返回了文本，64 用户时 246 对 255 tok/s，[第 6.3 节](#s-prefill-decode-disaggregation) | 用更慢的首 token 换来更平稳的流式输出 |
 
 多数行体现相同规律：无论哪种引擎，某种机制移除重复工作时，就能带来大幅收益，例如共享 prompt 的 prefill，以及每个缓存 token 占用的字节数。某项功能占用了 batch 所需内存，或部署的两个部分容量不一致时，就会受损。运行时的这些损失都没有输出仪表盘能显示的错误，其中两项在基准汇总里还像成功。
 
@@ -125,10 +130,10 @@ id: fig-5-3c
 kind: chart
 title: 相同吞吐量，满池时两种选择
 claim: L4 上 64 用户时，vLLM 首 token 快 1.7 倍，SGLang 的 P99 token 间延迟则低 12 倍。
-caption: 实线为 TTFT 中位数，虚线为 P99 token 间延迟，每点三个 seed，对数刻度。蓝色为 SGLang，琥珀色为 vLLM。来源：capture/gpu/summary/l4.json。
+caption: 实线为 TTFT 中位数，虚线为 P99 token 间延迟，每点三个 seed，对数刻度。蓝色为 SGLang，琥珀色为 vLLM。来源：capture/gpu/summary/v0.5.22/l4.json。
 ```
 
-**我们测得吞吐量基本持平。** 不超过 32 用户时，两者差距在 3% 内，每 token 耗时差距在 6% 内。64 用户时，每 token 耗时中位数 SGLang 为 106 ms，vLLM 为 129 ms。池未满时，SGLang 更早给出首 token：8 用户时为 170 对 253 ms。
+**我们在 SGLang 0.5.22 上测得吞吐量基本持平。** 不超过 32 用户时，两者差距在 3% 内，每 token 耗时差距在 6% 内。64 用户时，每 token 耗时中位数 SGLang 为 106 ms，vLLM 为 129 ms。池未满时，SGLang 更早给出首 token：8 用户时为 170 对 253 ms。
 
 超过这个点后，引擎做了不同选择，统计日志展示了两者。SGLang 运行 37 个请求、27 个等待，池使用率 92%。vLLM 运行 40 个、11 个等待，池使用率 99.5%，同时以每秒 460 token 做新 prompt 的 prefill。
 
@@ -165,10 +170,10 @@ id: fig-5-3d
 kind: chart
 title: 两个前缀缓存，相同结果
 claim: L4 上，两种前缀缓存在各共享长度都将 TTFT 中位数保持在 500 ms 以下，关闭缓存的运行则达到 14,706 ms。
-caption: 8 用户下 TTFT 中位数与共享 prompt 长度的关系，每点三个 seed，对数刻度。蓝色为基数缓存开启的 SGLang，琥珀色为前缀缓存开启的 vLLM。玫瑰色虚线为第 3.3 节此前测得的关闭缓存 SGLang。来源：capture/gpu/summary/l4.json。
+caption: 8 用户下 TTFT 中位数与共享 prompt 长度的关系，每点三个 seed，对数刻度。蓝色为基数缓存开启的 SGLang，琥珀色为前缀缓存开启的 vLLM。玫瑰色虚线为第 3.3 节此前测得的关闭缓存 SGLang。来源：capture/gpu/summary/v0.5.22/l4.json。
 ```
 
-**我们测得吞吐量持平**，各共享长度差距在 2% 内。两种引擎的 TTFT 中位数都保持在 354 至 488 ms。共享 0 和 256 token 时，SGLang 首 token 更早，且差距超过 seed 波动范围，分别为 354 对 408 ms、470 对 488 ms。从 1,024 token 起，seed 范围重叠。
+**我们在 SGLang 0.5.22 上测得吞吐量持平**，各共享长度差距在 2% 内。两种引擎的 TTFT 中位数都保持在 354 至 488 ms。共享 0 和 256 token 时，SGLang 首 token 更早，且差距超过 seed 波动范围，分别为 354 对 408 ms、470 对 488 ms。从 1,024 token 起，seed 范围重叠。
 
 vLLM 的尾部略占优势。从共享 256 token 起，它的 P99 TTFT 更低；1,024 时为 1,303 对 1,887 ms。4,096 时，SGLang 的每 token 耗时更短，为 75.6 对 80.8 ms。所有运行的 SM 时钟中位数均不低于 1,395 MHz。
 
@@ -192,7 +197,7 @@ INFO 10-21 08:07:49 [loggers.py:320] Engine 000: Avg prompt throughput: 1607.0 t
 | 1,024 | 466 / 2,202 ms | 396 / 1,213 ms | 70.2 / 70.9 |
 | 4,096 | 474 / 14,706 ms | 375 / 13,353 ms | 20.8 / 19.6 |
 
-**我们测得**两种引擎获得了同等量级的收益。共享 4,096 token 时，缓存使 SGLang 的首 token 中位数降至约 1/31，vLLM 降至约 1/36。输出吞吐量分别增至 4.2 倍和 4.4 倍。关闭缓存时，两种引擎的吞吐量差距在 7% 内，基本持平。
+**我们测得**，在 SGLang 0.5.22 上，两种引擎获得了同等量级的收益。共享 4,096 token 时，缓存使 SGLang 的首 token 中位数降至约 1/31，vLLM 降至约 1/36。输出吞吐量分别增至 4.2 倍和 4.4 倍。关闭缓存时，两种引擎的吞吐量差距在 7% 内，基本持平。
 
 没有缓存时，共享 256 至 2,048 token 的 vLLM 服务器更早给出首 token。对应的 SGLang 运行在另一天。vLLM 关闭缓存的运行日期为 2026-10-21，比开启缓存的运行晚四天。共享 4,096 token 的运行重试三次后，时钟仍低于我们的下限，分别为 930 和 675 MHz。这一行应看量级，而非精确值。
 
@@ -234,10 +239,10 @@ id: fig-5-3e
 kind: chart
 title: 固定到达速率下的相同取舍
 claim: L4 上每秒 4 个请求时，vLLM 多生成 11% 输出，SGLang 的 P99 每 token 耗时低 32%。
-caption: 实线为 TTFT 中位数，虚线为 P99 每输出 token 耗时，每点三个 seed，对数刻度。蓝色为 SGLang，琥珀色为 vLLM。来源：capture/gpu/summary/l4.json。
+caption: 实线为 TTFT 中位数，虚线为 P99 每输出 token 耗时，每点三个 seed，对数刻度。蓝色为 SGLang，琥珀色为 vLLM。来源：capture/gpu/summary/v0.5.22/l4.json。
 ```
 
-**我们测得每秒不超过 2 个请求时持平。** 两种引擎都跟得上到达速率，吞吐量差距在 1% 内。每秒 0.5 和 1 时，SGLang 首 token 更早，差距超出 seed 波动，中位数分别为 284 对 317 ms、166 对 180 ms。vLLM 每 token 耗时更短：每秒 1 时为 68 对 74 ms，超出波动范围；每秒 2 时为 89 对 100 ms。
+**我们在 SGLang 0.5.22 上测得每秒不超过 2 个请求时持平。** 两种引擎都跟得上到达速率，吞吐量差距在 1% 内。每秒 0.5 和 1 时，SGLang 首 token 更早，差距超出 seed 波动，中位数分别为 284 对 317 ms、166 对 180 ms。vLLM 每 token 耗时更短：每秒 1 时为 68 对 74 ms，超出波动范围；每秒 2 时为 89 对 100 ms。
 
 Goodput 展示了这对延迟目标的含义。我们设首 token 1 s、每 token 100 ms 为目标。每秒输入 2 个请求时，vLLM 每秒达标请求数中位数为 1.36，SGLang 为 0.88。Seed 范围有重叠，分别为 1.09 至 1.44 和 0.54 至 1.18。SGLang 的每 token 耗时中位数为 99.9 ms，恰在目标边界。
 
@@ -267,7 +272,7 @@ INFO 10-18 19:14:22 [loggers.py:320] Engine 000: Avg prompt throughput: 960.0 to
 | 0.5，混合 | 159.6 / 169.6 | 325 / 353 ms | 87.8 / 81.4 ms | 363 / 191 ms |
 | 0.0，混合 | 158.2 / 174.4 | 283 / 284 ms | 86.7 / 75.0 ms | 302 / 202 ms |
 
-**我们测得不同流量形态下，胜出者不同。** 等长时两种引擎吞吐量持平，取舍与满池时一致。vLLM 首 token 更早，为 1,499 对 1,775 ms，差距超过 seed 波动范围。SGLang 流式输出更平稳，P99 ITL 为 81 对 502 ms。
+**我们在 SGLang 0.5.22 上测得不同流量形态下，胜出者不同。** 等长时两种引擎吞吐量持平，取舍与满池时一致。vLLM 首 token 更早，为 1,499 对 1,775 ms，差距超过 seed 波动范围。SGLang 流式输出更平稳，P99 ITL 为 81 对 502 ms。
 
 混合长度时，vLLM 领先。比例为 0.5 时，输出为 169.6 对 159.6 tok/s，高 6%，差距超过 seed 波动范围。每 token 耗时中位数为 81.4 对 87.8 ms，P99 ITL 为 191 对 363 ms。比例为 0.0 时，吞吐量范围重叠，但 vLLM 的每 token 耗时和 P99 ITL 仍更低。所有时钟中位数均不低于 1,410 MHz。
 
@@ -292,7 +297,7 @@ note: 启动时的池、16 用户时的一次 decode，以及与 15 个 decode �
 | 0.5，混合 | 171.8 / 169.6 | 80.8 / 81.4 ms | 363 / 193 / 191 ms |
 | 0.0，混合 | 171.9 / 174.4 | 76.8 / 75.0 ms | 302 / 196 / 202 ms |
 
-**我们测得** mixed chunk 消除了差距。混合长度下，SGLang 的吞吐量、每 token 耗时和 P99 ITL 现在与 vLLM 持平，所有 seed 范围都重叠。相比未设置此参数的 SGLang，比例 0.5 时，P99 ITL 从 363 降至 193 ms；比例 0.0 时，从 302 降至 196 ms。输出吞吐量增加约 8%。
+**我们测得**，在 SGLang 0.5.22 上，mixed chunk 消除了差距。混合长度下，SGLang 的吞吐量、每 token 耗时和 P99 ITL 现在与 vLLM 持平，所有 seed 范围都重叠。相比未设置此参数的 SGLang，比例 0.5 时，P99 ITL 从 363 降至 193 ms；比例 0.0 时，从 302 降至 196 ms。输出吞吐量增加约 8%。
 
 等长时，这个参数也有代价。P99 ITL 的中位数从 81 升至 203 ms，三个 seed 的范围为 83 至 349 ms。整波请求同时到达时，prefill 现在与 decode 共用步骤，流式输出因此失去原先波次间清晰分隔的空档。vLLM 在这里仍更差，为 502 ms。
 
@@ -320,7 +325,7 @@ GB10 上的 Qwen3-30B-A3B，与同一天的默认配置运行相比，也朝相�
 
 **看似内存优势，实为参数错误。** [vLLM discussion #17221](https://github.com/vllm-project/vllm/discussions/17221) 中，用户最初在单张 A10 上看到 SGLang 使用 7 GB、vLLM 使用 21 GB {{field vLLM-discussion 2025-04}}。随后发现，对应 vLLM `--max-model-len` 的参数是 `--context-length`，不是 `--max-total-tokens`。使用正确参数后，内存占用基本相同。
 
-**已经无法解析的建议。** 2026 年的实践报告建议用 `--cuda-graph-max-bs` 提高 decode graph 上限。v0.5.22 已将它拆为 `--cuda-graph-max-bs-decode` 和 `--cuda-graph-max-bs-prefill`。**代码**拒绝旧写法，`sglang serve` 参数解析器会停止并返回 `ambiguous option: --cuda-graph-max-bs could match --cuda-graph-max-bs-decode, --cuda-graph-max-bs-prefill`。调优配置与基准一样，严格依赖版本。
+**已经无法解析的建议。** 2026 年的实践报告建议用 `--cuda-graph-max-bs` 提高 decode graph 上限。0.5.22 和 1.0.0 已将它拆为 `--cuda-graph-max-bs-decode` 和 `--cuda-graph-max-bs-prefill`。**代码**拒绝旧写法，`sglang serve` 参数解析器会停止并返回 `ambiguous option: --cuda-graph-max-bs could match --cuda-graph-max-bs-decode, --cuda-graph-max-bs-prefill`。调优配置与基准一样，严格依赖版本。
 
 **被重复转述的数字。** 本节开头 29% 的对照在 2026-08-04 被 DeepInfra 质疑版本差距 {{field DeepInfra 2026-08}}。作者在 2026-10-14 回应，该结果不能推广到长上下文 {{field AIMultiple 2026-10}}。SGLang 团队在 2024 年给过更大的主张：Llama-70B 吞吐量最高达到 3.1 倍 {{team 2024-07}}。本次研究找到的独立报告中，没有一份在稠密模型、独立 prompt 上复现这种差距。
 
@@ -335,7 +340,7 @@ GB10 上的 Qwen3-30B-A3B，与同一天的默认配置运行相比，也朝相�
 - 对照 GPU 的 decode graph 上限检查测试并发。
 - 用混合 prompt 长度比较前，开启 SGLang 的 --enable-mixed-chunk，并同时测试等长情况。
 - 标明来源是独立研究、GPU 云、厂商、竞争对手还是 SGLang 团队。
-- v0.5.22 使用 `--cuda-graph-max-bs-decode`，旧参数有歧义。
+- 使用 `--cuda-graph-max-bs-decode`，旧参数有歧义。
 ```
 
-来源：python/sglang/srt/arg_groups/memory_hook.py （GPU 内存分档）, python/sglang/srt/arg_groups/fields/exec_.py (cuda_graph_max_bs_decode), python/sglang/srt/arg_groups/fields/schedule.py, 均为 v0.5.22 (baa9befa); 正文链接的实践报告，获取日期为 2026-10-16; aimultiple.com/inference-engines; deepinfra.com/blog/vllm-vs-sglang; lmsys.org/blog/2024-07-25-sglang-llama3; inferencex.semianalysis.com/blog/mi355x-deepseek-v4-pro-sglang-110x-in-26-days. capture/gpu/out-l4/server-h2h-sglang.log, capture/gpu/out-l4/server-h2h-vllm.log, capture/gpu/out-l4/server-h2h-prefix-sglang.log, capture/gpu/out-l4/server-h2h-prefix-vllm.log, capture/gpu/out-l4/server-h2h-rate-sglang.log, capture/gpu/out-l4/server-h2h-rate-vllm.log, capture/gpu/out-l4/server-h2h-waves-vllm.log, capture/gpu/summary/l4.json, capture/gpu/sweep.py （vllm 和 sglang-h2h 配置）, capture/gpu/incidents/l4-vllm-flashinfer-jit.txt; capture/gpu/out-l4/server-h2h-prefix-vllm-no-cache.log, capture/gpu/summary/l4.json (prefix.vllm-no-prefix-cache); capture/gpu/out-l4/server-waves-mixed-chunk.log, capture/gpu/summary/l4.json (waves.mixed-chunk), capture/gpu/summary/gb10.json (waves.mixed-chunk, waves.graphs-on-b).
+来源：python/sglang/srt/arg_groups/memory_hook.py （GPU 内存分档）, python/sglang/srt/arg_groups/fields/exec_.py (cuda_graph_max_bs_decode), python/sglang/srt/arg_groups/fields/schedule.py, 均为 v1.0.0 (baa9befa); 正文链接的实践报告，获取日期为 2026-10-16; aimultiple.com/inference-engines; deepinfra.com/blog/vllm-vs-sglang; lmsys.org/blog/2024-07-25-sglang-llama3; inferencex.semianalysis.com/blog/mi355x-deepseek-v4-pro-sglang-110x-in-26-days. capture/gpu/out-l4/server-h2h-sglang.log, capture/gpu/out-l4/server-h2h-vllm.log, capture/gpu/out-l4/server-h2h-prefix-sglang.log, capture/gpu/out-l4/server-h2h-prefix-vllm.log, capture/gpu/out-l4/server-h2h-rate-sglang.log, capture/gpu/out-l4/server-h2h-rate-vllm.log, capture/gpu/out-l4/server-h2h-waves-vllm.log, capture/gpu/summary/v0.5.22/l4.json, capture/gpu/sweep.py （vllm 和 sglang-h2h 配置）, capture/gpu/incidents/l4-vllm-flashinfer-jit.txt; capture/gpu/out-l4/server-h2h-prefix-vllm-no-cache.log, capture/gpu/summary/v0.5.22/l4.json (prefix.vllm-no-prefix-cache); capture/gpu/out-l4/server-waves-mixed-chunk.log, capture/gpu/summary/v0.5.22/l4.json (waves.mixed-chunk), capture/gpu/summary/gb10.json, capture/gpu/summary/l4.json (waves.mixed-chunk, waves.graphs-on-b); 捕获文件录制于 SGLang 0.5.22，“我们自己的机器”表格中标为 1.0.0 的 L4 行除外; 正文提到 0.5.22 行为时，依据 v0.5.22 的同一批文件; SGLang v1.0.0 发布说明.

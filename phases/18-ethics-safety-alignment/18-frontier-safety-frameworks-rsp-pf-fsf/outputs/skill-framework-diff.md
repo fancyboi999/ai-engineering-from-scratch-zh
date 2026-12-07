@@ -19,7 +19,7 @@ tags: [rsp, pf, fsf, frontier-safety, safety-case]
 
 直接否决：
 - 安全框架没有分级的能力阈值。
-- 框架没有交叉引用外部治理机构（UK AISI、US CAISI、EU AI Office）。
+- 框架没有交叉引用外部治理机构（UK AISI、US CAISSI、EU AI Office）。
 - 框架声称"我们与所有已发布框架保持一致"，却给不出具体阈值数字。
 
 拒绝规则：

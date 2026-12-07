@@ -2,17 +2,17 @@
   "id": "sglang-101",
   "title": "SGLang 101",
   "subtitle": "用 SGLang 部署语言模型，从单个请求到 GPU 集群，补上参数列表之外的判断",
-  "summary": "SGLang 如何把 GPU 内存与时间转化为 token，各项功能为何存在，以及哪些默认值可以信赖。示例来自上游记录的 SGLang 0.5.22 运行。",
+  "summary": "SGLang 如何把 GPU 内存与时间转化为 token，各项功能为何存在，以及哪些默认值可以信赖。命令和默认值以 SGLang 1.0.0 为准。L4 的 listing 和数字来自上游记录的 SGLang 1.0.0 运行，DGX Spark、Mac、vLLM 和事故记录来自 SGLang 0.5.22。",
   "audience": "已经调用过模型 API，希望自行部署开源模型的工程师。你知道 token 和 GPU 是什么，尚未读过推理服务引擎的调度器或缓存实现，希望在付费前弄清哪些设置真正重要。",
-  "edition": "2026.10",
+  "edition": "2026.12",
   "status": "ready",
   "pin": {
     "subject": "SGLang",
-    "version": "0.5.22",
+    "version": "1.0.0",
     "source": "https://github.com/sgl-project/sglang",
-    "commit": "baa9befa381511cd4d56f83980951e5a45fffc6d",
-    "date": "2026-10-13",
-    "verified": "2026-10-16"
+    "commit": "168f85b3a1d85935da845cef2dd7fdd777329db1",
+    "date": "2026-12-04",
+    "verified": "2026-12-06"
   },
   "outcomes": [
     "安装 SGLang，启动模型，并让它通过两种 API 返回首个答案。",
@@ -66,13 +66,23 @@
   "sources": [
     {
       "name": "发布标签对应的 SGLang 源码",
-      "path": "v0.5.22 (baa9befa)",
+      "path": "v1.0.0 (168f85b3)",
       "usedFor": "所有默认值和机制；每节来源行列出所用文件"
     },
     {
+      "name": "SGLang v1.0.0 发布说明",
+      "path": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "usedFor": "0.5 到 1.0 的变化：移除的 flag、管理路由、sgl-router 和默认值，均与源码核对"
+    },
+    {
       "name": "捕获的运行记录",
-      "path": "capture/out/ (SGLang 0.5.22, MLX, Qwen3-0.6B-4bit, macOS 26.2 arm64)",
-      "usedFor": "每段 listing 和每个标为实测的数字"
+      "path": "capture/out/ and capture/gpu/ (L4 on SGLang 1.0.0, two NVIDIA L4, Qwen3-8B; Mac, GB10 and vLLM on SGLang 0.5.22)",
+      "usedFor": "每段 listing 和每个标为实测的数字，各节注明对应版本"
+    },
+    {
+      "name": "实测所用标签的 SGLang 源码",
+      "path": "v0.5.22 (baa9befa)",
+      "usedFor": "产生 0.5.22 实测结果的代码，用于与 1.0 不同之处"
     },
     {
       "name": "SGLang GitHub issue 与 PR",
@@ -86,7 +96,7 @@
     },
     {
       "name": "发布标签对应的 SGLang 文档",
-      "path": "docs/ at baa9befa",
+      "path": "docs/ at 168f85b3",
       "usedFor": "文档描述的行为，并与代码核对"
     },
     {
@@ -124,7 +134,7 @@
   "plate": {
     "figure": "plate-sglang-request",
     "title": "一张 L4 上的一棵基数树",
-    "caption": "在我们的 L4 上，system prompt 是基数树中共享节点，重复请求从该节点继续分支。重复请求缓存了 2,998/2,999 个 token，首 token 时间从 2,143.9 ms 降到 82.5 ms。来源：capture/gpu/out-l4/server-h2h-prefix-vllm-no-cache.log 等记录。"
+    "caption": "在我们的 L4 上，system prompt 是基数树中共享节点，重复请求从该节点继续分支。重复请求缓存了 2,998/2,999 个 token，在 SGLang 1.0.0 上，首 token 时间从 913.2 ms 降到 80.7 ms。来源：capture/gpu/out-l4/cache-experiment.txt 和 capture/gpu/out-l4/server-default.log。"
   },
   "parts": [
     {

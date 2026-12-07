@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 const layers = [
   { hue: 'olive', title: "客户端", sub: "curl、OpenAI SDK、sglang.benchmark.serving", owner: '使用者' },
-  { hue: 'grey', title: 'sgl-model-gateway', sub: "跨服务器路由，第 6.4 节", owner: '独立部署', dash: 'dashed' },
+  { hue: 'grey', title: 'sgl-router', sub: "跨服务器路由，第 6.4 节", owner: '独立部署', dash: 'dashed' },
   { hue: 'blue', title: 'TokenizerManager', sub: "HTTP / OpenAI API，文本转 token ID", owner: 'SGLang' },
   { hue: 'blue', title: '调度器', sub: "批次、准入、回撤、重叠", owner: 'SGLang' },
   { hue: 'green', title: "KV 池与 UnifiedRadixCache", sub: "181,574 槽位，缓存前缀", owner: 'SGLang' },
@@ -17,7 +17,7 @@ const layers = [
 module.exports = figure('fig-1-2', {
   height: 470,
   title: "SGLang 的职责",
-  desc: "九层结构从顶部客户端到底部硬件。SGLang 负责 tokenizer manager、scheduler、含基数缓存的 KV 池、前向传播和 detokenizer。模型网关是独立组件。模型权重决定答案质量，运维者决定内存预算。",
+  desc: "九层结构从顶部客户端到底部硬件。SGLang 负责 tokenizer manager、scheduler、含基数缓存的 KV 池、前向传播和 detokenizer。router（sgl-router）是独立组件。模型权重决定答案质量，运维者决定内存预算。",
 }, f => {
   f.kicker(20, 18, '层次');
   f.kicker(540, 18, '负责方');

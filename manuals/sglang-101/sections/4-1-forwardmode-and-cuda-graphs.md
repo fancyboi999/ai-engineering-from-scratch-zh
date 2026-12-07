@@ -6,6 +6,8 @@
 
 读完本节，你能判断每次前向传播的模式，解释 CUDA graph 省下了什么。你也能看懂 SGLang 捕获的 batch 大小，让繁忙的 decode 仍在计算图中运行。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** Mac、GB10 的运行和第一次降频的 L4 扫描来自 SGLang 0.5.22。降温后的 L4 对照来自 SGLang 1.0.0。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 每次前向传播都有模式 {#s-forwardmode-and-cuda-graphs-every-forward-pass-has-a-mode}
 
 **ForwardMode：** 标在 batch 上、告诉模型执行器该运行哪种前向传播的标签。调度器设置它，模型执行器、注意力后端和计算图执行器都会读取它。
@@ -36,14 +38,14 @@ id: fig-4-1
 kind: comparison
 title: 一个 decode 步骤：逐个启动与重放
 claim: Eager 模式下，CPU 启动每层的每个内核；计算图模式下，一次重放调用运行整段已记录的 decode 步骤。
-caption: 每列从上往下读。内核名称对应 Llama 风格一层中的操作。右列仅在 batch 能放入已捕获大小时运行。依据 v0.5.22 的 decode CUDA graph runner。
+caption: 每列从上往下读。内核名称对应 Llama 风格一层中的操作。右列仅在 batch 能放入已捕获大小时运行。依据 v1.0.0 的 decode CUDA graph runner。
 ```
 
 记录也有代价。每种捕获的形状都会占用 GPU 内存，batch 必须与某个已捕获形状完全一致。SGLang 为 decode 承担这项开销，把每个 batch 填充到下一个已捕获的大小。
 
 ## SGLang 捕获什么，何时放弃重放 {#s-forwardmode-and-cuda-graphs-what-sglang-captures-and-when-it-gives-up}
 
-**捕获桶：** SGLang 在启动时为之记录 decode 计算图的某个 batch 大小。不使用推测解码时，v0.5.22 会捕获 1、2、4、8、12，之后从 16 到 256 每隔 8 捕获一次；超过 256 后每隔 16 捕获一次，直到 511；再往上每隔 32 捕获一次，直到最大值。13 个请求的 batch 会重放大小为 16 的计算图，浪费三个槽位。
+**捕获桶：** SGLang 在启动时为之记录 decode 计算图的某个 batch 大小。不使用推测解码时，1.0.0 会捕获 1、2、4、8、12，之后从 16 到 256 每隔 8 捕获一次；超过 256 后每隔 16 捕获一次，直到 511；再往上每隔 32 捕获一次，直到最大值。13 个请求的 batch 会重放大小为 16 的计算图，浪费三个槽位。
 
 最大桶 `max_bs` 取决于 GPU 内存和张量并行规模。不设置 `--cuda-graph-max-bs-decode` 时，启动代码会替你选择。
 
@@ -63,7 +65,7 @@ id: fig-4-2
 kind: decision
 title: 哪些 decode batch 能重放计算图
 claim: Decode batch 不超过 max_bs 时，重放下一个已捕获大小的计算图；超过时以 eager 模式逐个启动内核。
-caption: 从左向右读。桶列表来自 v0.5.22 在 80 GB GPU、TP 1、不使用推测解码时的默认值。大小为 300 的 batch 运行 eager 模式。
+caption: 从左向右读。桶列表来自 1.0.0 在 80 GB GPU、TP 1、不使用推测解码时的默认值。大小为 300 的 batch 运行 eager 模式。
 ```
 
 代码不会以同样方式改变 prefill 的形状。从 PR #29458（2026-07-01）起，CUDA 构建为 prefill 使用可中断计算图。**可中断计算图：** 遇到标记为 eager 执行的操作就结束当前片段，单独执行该操作，再开始下一片段。即使模型中有一个操作无法放进计算图，其余操作仍可使用计算图。其他平台默认关闭 prefill 计算图，我们的 Mac 捕获日志记录了这两点。
@@ -108,39 +110,39 @@ Jarvislabs 的实践报告 {{field Jarvislabs 2026-05}} 在一张 H100 上使用
 
 上游最初在 L4 上用稠密 `Qwen/Qwen3-8B` 做的扫描有误。显卡温度达到 87 C，发生热降频，SM 时钟仅为 360 MHz，额定值为 2,040 MHz。降频使每一步都变慢，节省的启动时间被噪声淹没。上游已移除那组数字。每次基准都应记录 GPU 时钟和温度，方法见[第 5.1 节](#s-sglang-benchmark-serving)。
 
-上游先在不同日期重复了降温后的 L4 对照，随后在 2026-10-21 同一天、连续运行两台服务器。同日对照中的每次运行都从不超过 72 C 开始，SM 时钟中位数低于 1,000 MHz 时最多重试三次。两台服务器的池容量均为 24,094 token。下表列出同日运行的结果。
+随后上游在降温后的 L4 上用 SGLang 1.0.0 重跑了这组对照。两台服务器于 2026-12-06 在第二张 L4 上先后运行，池容量均为 24,094 token。每次运行都从不超过 72 C 开始，每个点的 SM 时钟中位数都在 1,200 MHz 以上。
 
 ```listing
 title: 相同 batch 开启和关闭计算图
 source: capture/gpu/out-l4/server-load-graphs-on-off.log
 lang: text
-note: 早期两台服务器各截取一行 33 个运行中请求的 decode 日志，运行日期不同。第一台重放计算图，第二台使用 eager 模式。
+note: 两台服务器各截取一行 33 个运行中请求的 decode 日志。第一台重放计算图，第二台使用 eager 模式。
 ---
-[2026-10-16 20:32:22] Decode batch, #running-req: 33, #token: 19597, token usage: 0.81, cuda graph: True, gen throughput (token/s): 319.70, #queue-req: 0
-[2026-10-18 18:01:00] Decode batch, #running-req: 33, #token: 20422, token usage: 0.85, cuda graph: False, gen throughput (token/s): 350.78, #queue-req: 0
+[2026-12-06 01:49:25 PID2811265] Decode batch, #running-req: 33, #token: 17221, token usage: 0.71, cuda graph: True, gen throughput (token/s): 139.21, #queue-req: 0
+[2026-12-06 02:54:55 PID2838040] Decode batch, #running-req: 33, #token: 16462, token usage: 0.68, cuda graph: False, gen throughput (token/s): 147.50, #queue-req: 0
 ```
 
 | 并发 | TPOT 中位数，开启 / 关闭计算图 | 输出 tok/s，开启 / 关闭 | P99 ITL，开启 / 关闭 |
 |---|---|---|---|
-| 1 | 60.15 / 60.64 ms | 13.93 / 14.67 | 104 / 104 ms |
-| 8 | 66.01 / 66.60 ms | 112.60 / 111.67 | 70 / 68 ms |
-| 16 | 70.08 / 70.59 ms | 201.21 / 200.16 | 80 / 73 ms |
-| 32 | 95.65 / 94.12 ms | 270.61 / 270.81 | 103 / 87 ms |
-| 64，见下文 | 103.39 / 103.12 ms | 264.10 / 265.30 | 109 / 90 ms |
+| 1 | 60.19 / 60.71 ms | 16.32 / 16.13 | 61 / 62 ms |
+| 8 | 66.09 / 66.71 ms | 112.36 / 111.42 | 72 / 68 ms |
+| 16 | 70.01 / 70.80 ms | 200.81 / 199.53 | 81 / 73 ms |
+| 32 | 95.81 / 94.14 ms | 269.68 / 269.55 | 105 / 87 ms |
+| 64，见下文 | 100.82 / 100.24 ms | 283.55 / 283.94 | 110 / 94 ms |
 
 L4 的服务器只为最多 48 个运行请求捕获 decode graph。64 用户时，超过 48 的 batch 在两台服务器上都会用 eager，因此最后一行不衡量计算图。
 
-**上游实测** L4 上的差异仍很小。不超过 16 用户时，计算图在 60 至 70 ms 的一步中节省 0.5 至 0.7 ms，约 1%。从 2 个用户起，吞吐量差距不超过 1.2%；1 用户时差距为 5%。
+**上游实测** L4 上的差异仍很小。不超过 16 用户时，计算图在 60 至 70 ms 的一步中节省 0.5 至 0.8 ms，约 1%。所有并发下，吞吐量差距都不超过 1.2%。上游 2026-10-21 在 0.5.22 上的对照结论相同。
 
-16 与 32 用户时，关闭计算图的服务器 P99 ITL 更低，且 seed 范围没有重叠。分别是 73 对 80 ms，以及 87 对 103 ms。上游尚未找到这种差距的机制，因此只报告结果，不做解释。
+8、16 与 32 用户时，关闭计算图的服务器 P99 ITL 更低，且 seed 范围没有重叠。分别是 68 对 72 ms、73 对 81 ms，以及 87 对 105 ms。0.5.22 的对照在 16 与 32 用户时也有同样的差距。上游尚未找到这种差距的机制，因此只报告结果，不做解释。
 
-这些 batch 大小低于默认捕获上限，但原文在此称两台服务器都重放了计算图，与关闭侧配置不一致。扫描配置为 `graphs-off-b` 的两个计算图后端都设为 `disabled`；较早对照中，33 个请求的日志也分别显示 `cuda graph: True` 和 `cuda graph: False`。现有同日记录只有起始温度与汇总指标，不能逐 batch 证明同日这两档的重放状态。
+这些 batch 大小低于默认捕获上限，但原文在此称两台服务器都重放了计算图，与关闭侧配置不一致。扫描配置为 `graphs-off-b` 的两个计算图后端都设为 `disabled`；上面 33 个请求的日志也分别显示 `cuda graph: True` 和 `cuda graph: False`。现有记录只有这一行和汇总指标，不能逐 batch 证明这几档并发下的重放状态。
 
-同日的 GB10 对照没有出现这种差距：所有并发下，开启与关闭计算图的 P99 ITL 相差不超过 7%，TPOT 中位数相差不超过 2%。
+GB10 在 0.5.22 上的对照没有出现这种差距：所有并发下，开启与关闭计算图的 P99 ITL 相差不超过 7%，TPOT 中位数相差不超过 2%。
 
 我们的解释是，batch 为 1 时，8B 模型每步约从内存读取 16 GB 权重。计算图消除的启动时间相对这次读取很短。
 
-[Inside an LLM Serving GPU 示意图](https://aieng-zh.cn/inside-an-llm-serving-gpu?graphs=off&users=1)展示了 L4 上无计算图的一步如何读取权重并继续处理。该入口展示关闭计算图、只有一个用户的运行。每个内核的启动命令都要跨越 PCIe；在上游最早的对照中，这一步多耗时 0.47 ms，总计 60.63 ms。
+[Inside an LLM Serving GPU 示意图](https://aieng-zh.cn/inside-an-llm-serving-gpu?graphs=off&users=1)展示了 L4 上无计算图的一步如何读取权重并继续处理。该入口展示关闭计算图、只有一个用户的运行。每个内核的启动命令都要跨越 PCIe。在 1.0 的负载扫描中，一个用户时，关闭计算图的服务器每步耗时 60.65 ms，比默认配置多 0.49 ms。
 
 ## 我们的建议 {#s-forwardmode-and-cuda-graphs-our-position}
 
@@ -150,10 +152,10 @@ L4 的服务器只为最多 48 个运行请求捕获 decode graph。64 用户时
 
 不要靠关闭计算图解决内存问题。捕获时内存不足，应降低 `--cuda-graph-max-bs-decode` 或 `--mem-fraction-static`。没有 decode 计算图的服务器，必须为每位用户的每个 token 支付启动开销。
 
-v0.5.22 改了两个参数名，旧配置会因此失效。`--disable-cuda-graph` 仍然有效，但帮助文本已标记为弃用。
+0.5 系列版本改了两个参数名，旧配置会因此失效。1.0.0 已删除 `--disable-cuda-graph`：启动时传入它，进程会停止，错误信息给出 `--disable-decode-cuda-graph --disable-prefill-cuda-graph` {{code}}。在 0.5.22 上，该参数仍然有效，帮助文本将它标为弃用。
 
 ```listing
-title: sglang serve --help 中已弃用的计算图参数
+title: 0.5.22 的 sglang serve --help 中已弃用的计算图参数
 source: capture/out/serve-help.txt
 lang: text
 note: 帮助文本末尾弃用参数部分的两行。
@@ -177,7 +179,7 @@ note: 帮助文本末尾弃用参数部分的两行。
 - 基准测试前，将 --cuda-graph-max-bs-decode 和 --max-running-requests 设为峰值并发。
 - 用更小的计算图 batch 大小解决捕获内存问题，保持计算图开启。
 - 调优前，先在自己的 GPU 和模型上分别测量开启与关闭计算图的 decode。
-- 将旧配置的 --cuda-graph-max-bs 和 --disable-cuda-graph 换成 v0.5.22 按阶段设置的参数。
+- 将旧配置的 --cuda-graph-max-bs 和 --disable-cuda-graph 换成按阶段设置的参数。
 ```
 
-来源： capture/out/server-default.log, capture/out/serve-help.txt, capture/gpu/out-gb10/server-default.log, capture/gpu/out-gb10/server-no-cuda-graph.log, capture/gpu/summary/gb10.json, capture/gpu/incidents/l4-thermal-throttle.txt, capture/gpu/out-l4/server-load-graphs-on-off.log, capture/gpu/out-l4/server-no-cuda-graph.command.txt, capture/gpu/sweep.py (graphs-on-b, graphs-off-b), capture/gpu/summary/l4.json (load.default, load.no-cuda-graph, load.graphs-on-b, load.graphs-off-b), python/sglang/srt/model_executor/forward_batch_info.py (ForwardMode), model_executor/model_runner.py (_forward_raw), model_executor/cuda_graph_config.py (default_prefill_backend), model_executor/runner/decode_cuda_graph_runner.py (can_run_graph), arg_groups/memory_hook.py (_handle_gpu_memory_settings), arg_groups/cuda_graph_hook.py (generate_decode_cuda_graph_batch_sizes), server_args.py（已弃用参数）（v0.5.22）; 已安装 v0.5.22 包的参数解析器; PR #23906, #29458, #37898, #42285; issue #23769、#36478; Hazy Research（2025-09-28）、Jarvislabs（2026-05-18）、joshua8.ai（2026-01-10）及 SemiAnalysis InferenceX（2026-05-26）的实践报告, capture/gpu/out-l4/graphs-sameday-starts.log, capture/gpu/out-gb10/cuda-graph-max-bs-ambiguous.txt
+来源： capture/out/server-default.log, capture/out/serve-help.txt, capture/gpu/out-gb10/server-default.log, capture/gpu/out-gb10/server-no-cuda-graph.log, capture/gpu/summary/gb10.json, capture/gpu/incidents/l4-thermal-throttle.txt, capture/gpu/out-l4/server-load-graphs-on-off.log, capture/gpu/out-l4/server-no-cuda-graph.command.txt, capture/gpu/sweep.py (graphs-on-b, graphs-off-b), capture/gpu/summary/l4.json (load.default, load.no-cuda-graph, load.graphs-on-b, load.graphs-off-b), python/sglang/srt/model_executor/forward_batch_info.py (ForwardMode), model_executor/model_runner.py (_forward_raw), model_executor/cuda_graph_config.py (default_prefill_backend), model_executor/runner/decode_cuda_graph_runner.py (can_run_graph), arg_groups/memory_hook.py (_handle_gpu_memory_settings), arg_groups/cuda_graph_hook.py (generate_decode_cuda_graph_batch_sizes), server_args.py（已弃用参数）（v1.0.0）; 已安装 v0.5.22 包的参数解析器; PR #23906, #29458, #37898, #42285; issue #23769、#36478; Hazy Research（2025-09-28）、Jarvislabs（2026-05-18）、joshua8.ai（2026-01-10）及 SemiAnalysis InferenceX（2026-05-26）的实践报告, capture/gpu/out-l4/graphs-sameday-starts.log, capture/gpu/out-gb10/cuda-graph-max-bs-ambiguous.txt; 捕获文件录制于 SGLang 0.5.22，降温后的 L4 对照录制于 SGLang 1.0.0; 正文提到 0.5.22 行为时，依据 v0.5.22 的同一批文件; SGLang v1.0.0 发布说明

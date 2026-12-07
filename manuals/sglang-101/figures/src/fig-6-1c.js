@@ -4,7 +4,7 @@ const path = require('path');
 const { figure } = require('../../../_shared/figkit.js');
 const { chart, legend, load } = require('../../../_shared/chart.js');
 
-const runs = load(path.join(__dirname, '../../capture/gpu/summary/l4.json')).load;
+const runs = load(path.join(__dirname, '../../capture/gpu/summary/v0.5.22/l4.json')).load;
 const series = [
   { key: 'default', name: "一张 L4，24,094-token 池", hue: 'plum' },
   { key: 'dp2', name: "--dp-size 2，池 24,094 和 2,925", hue: 'rose' },

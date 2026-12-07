@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 const lanes = [
   { x: 84, name: "客户端", hue: 'olive' },
-  { x: 242, name: "网关", hue: 'blue' },
+  { x: 242, name: 'sgl-router', hue: 'blue' },
   { x: 400, name: "预填充", sub: "引导服务 :8998", hue: 'blue' },
   { x: 558, name: "解码", hue: 'blue' },
 ];
@@ -21,7 +21,7 @@ const rows = [
 module.exports = figure('fig-6-3', {
   height: 380,
   title: "一个分离服务请求",
-  desc: "四条生命线：客户端、网关、带 8998 端口 bootstrap 服务的 prefill 服务器、decode 服务器。客户端向网关发送请求，网关同时向 prefill/decode 发送请求和 bootstrap room。Decode 查询 prefill rank，发送预留 KV 槽位地址；prefill 前向后通过 RDMA 写入 KV 页；decode 向客户端流式发送 token。",
+  desc: "四条生命线：客户端、router、带 8998 端口 bootstrap 服务的 prefill 服务器、decode 服务器。客户端向 router 发送请求，router 同时向 prefill/decode 发送请求和 bootstrap room。Decode 查询 prefill rank，发送预留 KV 槽位地址；prefill 前向后通过 RDMA 写入 KV 页；decode 向客户端流式发送 token。",
 }, f => {
   for (const lane of lanes) {
     f.box({ x: lane.x, y: 10, w: 132, h: lane.sub ? 44 : 30, hue: lane.hue, title: lane.name, sub: lane.sub ? [lane.sub] : undefined, anchor: 'middle' });

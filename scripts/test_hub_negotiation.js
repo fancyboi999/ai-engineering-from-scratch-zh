@@ -49,9 +49,9 @@ for (const route of ['/phase/setup-and-tooling', '/glossary/attention']) {
   });
 }
 
-test('all 245 source-generated Hub routes and unknown paths remain a finite allowlist', async t => {
+test('all 300 source-generated Hub routes and unknown paths remain a finite allowlist', async t => {
   const base = await listen(t);
-  assert.equal(Object.keys(manifest.pages).length, 245);
+  assert.equal(Object.keys(manifest.pages).length, 300);
   for (const [route, page] of Object.entries(manifest.pages)) {
     const response = await fetch(base + route, { headers: { Accept: 'text/markdown' } });
     assert.equal(response.status, 200, route);

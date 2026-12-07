@@ -1,6 +1,6 @@
 # 自托管推理服务选型——让引擎匹配硬件与规模
 
-> 引擎选型取决于硬件、规模和生态，而不是照着排行榜抄答案。2026 年主导自托管推理的是 llama.cpp、Ollama、vLLM 和 SGLang，TGI 则落在维护模式之后。**llama.cpp** 在 CPU 上最快，模型支持最广，也能完全掌控量化和线程。**Ollama** 是开发笔记本上的一条命令安装，比 llama.cpp 慢约 15-30%（Go + CGo + HTTP 序列化），在类生产负载下吞吐可差 3 倍。**TGI 于 2025 年 12 月 11 日进入维护模式**，只修 bug，裸吞吐比 vLLM 慢约 10%，但历来可观测性和 HF 生态集成出色；长期采用风险使 SGLang 或 vLLM 成为新项目更稳妥的默认。**vLLM** 是通用生产默认，v0.15.1（2026 年 2 月）增加了 PyTorch 2.10、RTX Blackwell SM120 和 H200 优化。**SGLang** 擅长 agentic 多轮与前缀密集负载，已在生产中部署于 400,000+ 块 GPU。硬件约束：CPU 优先时选 llama.cpp；AMD / 非 NVIDIA 环境中，vLLM 是支持最强的路径，TRT-LLM 则锁定 NVIDIA。2026 年常见流水线是开发用 Ollama、预发用 llama.cpp、生产用 vLLM 或 SGLang。注意各引擎采用不同权重格式：llama.cpp 系列使用 GGUF，GPU 引擎使用 HF safetensors，阶段之间可能需要格式转换。
+> 引擎选型取决于硬件、规模和生态，而不是照着排行榜抄答案。2026 年主导自托管推理的是 llama.cpp、Ollama、vLLM 和 SGLang，TGI 则落在维护模式之后。**llama.cpp** 在 CPU 上最快，模型支持最广，也能完全掌控量化和线程。**Ollama** 是开发笔记本上的一条命令安装；把它放到类生产负载之前，先在自己的硬件上和 llama.cpp、vLLM 对比测一遍。**TGI 于 2025 年 12 月 11 日进入维护模式**，只修 bug，裸吞吐比 vLLM 慢约 10%，但历来可观测性和 HF 生态集成出色；长期采用风险使 SGLang 或 vLLM 成为新项目更稳妥的默认。**vLLM** 是通用生产默认，发版频繁：v0.15.1（2026 年 2 月）是带有 RTX Blackwell（SM120）修复的补丁版本，v0.34.0 于 2026 年 11 月跟进。**SGLang** 擅长 agentic 多轮与前缀密集负载，已在生产中部署于 400,000+ 块 GPU。硬件约束：CPU 优先时选 llama.cpp；AMD / 非 NVIDIA 环境中，vLLM 是支持最强的路径，TRT-LLM 则锁定 NVIDIA。2026 年常见流水线是开发用 Ollama、预发用 llama.cpp、生产用 vLLM 或 SGLang。注意各引擎采用不同权重格式：llama.cpp 系列使用 GGUF，GPU 引擎使用 HF safetensors，阶段之间可能需要格式转换。
 
 **类型：** Learn
 **语言：** Python、TypeScript（标准库，引擎决策树遍历器）
@@ -27,9 +27,9 @@
 | 引擎 | 最适合 | 备注 |
 |--------|----------|-------|
 | **llama.cpp** | CPU / 边缘 / 最少依赖 / 模型支持最广 | CPU 上最快，完全掌控 |
-| **Ollama** | 开发笔记本、单用户、一条命令安装 | 比 llama.cpp 慢 15-30%；生产吞吐差 3 倍 |
+| **Ollama** | 开发笔记本、单用户、一条命令安装 | 为单机而设计；上类生产负载前先压测 |
 | **TGI** | HF 生态、受监管行业 | **2025 年 12 月 11 日维护模式** |
-| **vLLM** | 通用生产、100+ 用户 | 广泛的生产默认；v0.15.1 2026 年 2 月 |
+| **vLLM** | 通用生产、100+ 用户 | 广泛的生产默认；v0.34.0 2026 年 11 月 |
 | **SGLang** | agentic 多轮、prefix 重的工作负载 | 生产里 400,000+ 块 GPU |
 
 ### 硬件优先的决策
@@ -42,7 +42,7 @@
 
 **NVIDIA Blackwell（B200 / GB200）** → TRT-LLM 是吞吐领头羊（阶段 17 · 07）。vLLM 和 SGLang 紧随其后。
 
-**Apple Silicon（M 系列）** → llama.cpp（Metal）。Ollama 是对它的封装。
+**Apple Silicon（M 系列）** → llama.cpp（Metal）。Ollama 是对它的封装。vLLM 的快速入门里也列出了一条经 vLLM-Metal 的 macOS 路径。
 
 ### 规模第二的决策
 
@@ -87,9 +87,9 @@ Ollama 对开发很棒。它对共享生产不棒：Go HTTP 序列化加开销�
 ### 你该记住的数字
 
 - TGI 维护模式：2025 年 12 月 11 日。
-- vLLM v0.15.1：2026 年 2 月；PyTorch 2.10；Blackwell SM120 支持。
+- vLLM v0.15.1：2026 年 2 月，RTX Blackwell（SM120）修复。v0.34.0：2026 年 11 月。
 - SGLang 生产足迹：400,000+ 块 GPU。
-- Ollama 相比 llama.cpp 的吞吐差距：慢 15-30%；生产负载下差 3 倍。
+- Ollama 相对 llama.cpp 或 vLLM 的吞吐：没有一手来源的数字；请在你的硬件上测。
 
 ```figure
 data-parallel

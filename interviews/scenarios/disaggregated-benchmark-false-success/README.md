@@ -13,7 +13,7 @@ manuals: [sglang-101#s-prefill-decode-disaggregation, sglang-101#s-sglang-benchm
 practice: []
 cheatsheet: [async-disaggregated-inference, inference-load-testing]
 related: [scenarios/prefix-cache-inflated-benchmark]
-updated: 2026-11-03
+updated: 2026-12-05
 system:
   version: SGLang 0.5.22 with the mooncake_tcp transfer backend
   model: Qwen/Qwen3-8B
@@ -60,9 +60,9 @@ source:
 
 ## Resolution
 
-在这两张卡上，分离部署没有有效的负载测试结果，团队不能声称已有结果。在不对称的池下，两台服务器之间的传输会话失败且没有恢复，之后路由器把空响应算成了成功。
+在这两张卡上，分离部署没有有效的负载测试结果，团队不能声称已有结果。在不对称的池下，两台服务器之间的传输会话失败且没有恢复，之后路由器把空响应算成了成功。证据采集于 SGLang 0.5.22 及其 `sgl-model-gateway`。SGLang 1.0 用 `sgl-router` 取代了这个网关，目前还没有人用新路由器跑过这种拆分。不要假定它会报告同样的假成功，也不要假定它已经修好了这个问题。
 
-由此有三项修复。第一，基准测试套件拒绝任何所有请求首 token 时间都为 0 的运行，并在每份摘要里把 `Total generated tokens (retokenized)` 放在生成 token 数旁边。第二，分离部署需要两个大小与流量匹配的池，共享卡给不了这一点；运行期间，指标 `sglang:num_transfer_failed_reqs_total` 和 `sglang:num_bootstrap_failed_reqs_total` 必须保持不变。第三，团队退回单服务器，测量长 prompt 到达时的 token 间延迟；只有测量显示存在 prefill 干扰，而网关后面的数据并行副本又消除不了它时，才做分离。
+由此有三项修复。第一，基准测试套件拒绝任何所有请求首 token 时间都为 0 的运行，并在每份摘要里把 `Total generated tokens (retokenized)` 放在生成 token 数旁边。第二，分离部署需要两个大小与流量匹配的池，共享卡给不了这一点；运行期间，指标 `sglang:num_transfer_failed_reqs_total` 和 `sglang:num_bootstrap_failed_reqs_total` 必须保持不变。第三，团队退回单服务器，测量长 prompt 到达时的 token 间延迟；只有测量显示存在 prefill 干扰，而路由器后面的数据并行副本又消除不了它时，才做分离。
 
 ## Wrong turns
 
@@ -78,4 +78,4 @@ source:
 
 ## Taught in
 
-SGLang 手册在[分离部署页面](../../../manuals/sglang-101/sections/6-3-prefill-decode-disaggregation.md)记录了两种拆分，在[基准测试页面](../../../manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md)给出了基准测试客户端，在[网关页面](../../../manuals/sglang-101/sections/6-4-sgl-model-gateway.md)给出了路由器，vLLM 手册在[prefill 与 decode 页面](../../../manuals/vllm-101/sections/6-3-split-prefill-and-decode.md)讲了同样的拆分，[负载测试这一课](../../../phases/17-infrastructure-and-production/22-load-testing-llm-apis/docs/en.md)解释了客户端为什么会说谎。
+SGLang 手册在[分离部署页面](../../../manuals/sglang-101/sections/6-3-prefill-decode-disaggregation.md)记录了两种拆分，在[基准测试页面](../../../manuals/sglang-101/sections/5-1-sglang-benchmark-serving.md)给出了基准测试客户端，在[路由器页面](../../../manuals/sglang-101/sections/6-4-sgl-model-gateway.md)给出了路由器，vLLM 手册在[prefill 与 decode 页面](../../../manuals/vllm-101/sections/6-3-split-prefill-and-decode.md)讲了同样的拆分，[负载测试这一课](../../../phases/17-infrastructure-and-production/22-load-testing-llm-apis/docs/en.md)解释了客户端为什么会说谎。

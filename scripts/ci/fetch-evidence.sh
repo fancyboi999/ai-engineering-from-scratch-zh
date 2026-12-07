@@ -14,8 +14,10 @@ spec() {
     # 速查表英文证据（不将英文行号冒充中文行号）与本轮更新的速查表证据。
     cheatsheet) echo "45fa4084de6ba2f88fa96a41e69efa2166f868b3 aifs-cheatsheet-evidence phases manuals projects cheatsheets" ;;
     cheatsheet-updated) echo "3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a aifs-cheatsheet-evidence-updated phases manuals projects cheatsheets" ;;
+    # SGLang 1.0 手册与 CAISSI 改名后刷新的速查表证据。
+    cheatsheet-1206) echo "31b15de75b93b3f679e68a6c970d9b6f01ea5f86 aifs-cheatsheet-evidence-1206 phases manuals projects cheatsheets" ;;
     # 题库场景证据：中文手册已翻译，逐字节比对只认英文上游。
-    interview) echo "8fec9cc19ee7c73b92582899b5455333d30d718e aifs-interview-evidence manuals" ;;
+    interview) echo "31b15de75b93b3f679e68a6c970d9b6f01ea5f86 aifs-interview-evidence manuals" ;;
     # 冻结图表计算 oracle，不依赖浅克隆的 lane 对象。
     figure) echo "56c886c8821fc488b6f9608895c983d18f0d1ea3 aifs-figure-frozen site/figures/projects" ;;
     *) echo "unknown evidence source: $1" >&2; return 1 ;;
@@ -38,7 +40,7 @@ fetch() {
   rm -rf "$repo"
 }
 
-[ "$#" -gt 0 ] || { echo "usage: $0 <cheatsheet|cheatsheet-updated|interview|figure>..." >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 <cheatsheet|cheatsheet-updated|cheatsheet-1206|interview|figure>..." >&2; exit 2; }
 for name in "$@"; do spec "$name" >/dev/null; done
 pids=()
 for name in "$@"; do fetch "$name" & pids+=("$!"); done
@@ -49,7 +51,9 @@ for pid in "${pids[@]}"; do wait "$pid" || status=1; done
 for name in "$@"; do
   case "$name" in
     cheatsheet) echo "AIFS_CHEATSHEET_EVIDENCE_ROOT=$ROOT/aifs-cheatsheet-evidence" >> "$ENV_FILE" ;;
-    cheatsheet-updated) echo "AIFS_CHEATSHEET_EVIDENCE_ROOTS=$ROOT/aifs-cheatsheet-evidence:$ROOT/aifs-cheatsheet-evidence-updated" >> "$ENV_FILE" ;;
+    # 多个冻结版本的速查表证据按请求的名称拼成一个查找路径。
+    cheatsheet-updated) roots="${roots:+$roots:}$ROOT/aifs-cheatsheet-evidence-updated" ;;
+    cheatsheet-1206) roots="${roots:+$roots:}$ROOT/aifs-cheatsheet-evidence-1206" ;;
     interview) echo "AIFS_EVIDENCE_ROOT=$ROOT/aifs-interview-evidence" >> "$ENV_FILE" ;;
     figure)
       echo "AIFS_FIGURE_FROZEN_ROOT=$ROOT/aifs-figure-frozen" >> "$ENV_FILE"
@@ -57,3 +61,4 @@ for name in "$@"; do
       ;;
   esac
 done
+if [ -n "${roots:-}" ]; then echo "AIFS_CHEATSHEET_EVIDENCE_ROOTS=$ROOT/aifs-cheatsheet-evidence:$roots" >> "$ENV_FILE"; fi

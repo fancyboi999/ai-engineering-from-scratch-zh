@@ -220,12 +220,12 @@ AIFS_EVIDENCE_ROOT=/path/to/upstream-snapshot node scripts/interviews/validate.j
 
 This command checks the bank, as CI does.
 
-The evidence listings are copied from the English upstream manuals at revision `8fec9cc19ee7c73b92582899b5455333d30d718e`. This repository has translated those manuals, so the text and the line numbers are different. The validator compares each listing with the file in `AIFS_EVIDENCE_ROOT`, not with the file in this repository. The folder must have the upstream `manuals` folder and a `.aifs-upstream-revision` file that holds the revision. If the variable is not set, or the revision does not match, the validator reports one error and fails. It does not skip the comparison. The CI job in `.github/workflows/build.yml` fetches the revision and makes the snapshot. To make it on your computer from a clone of the upstream repository:
+The evidence listings are copied from the English upstream manuals at revision `31b15de75b93b3f679e68a6c970d9b6f01ea5f86`. This repository has translated those manuals, so the text and the line numbers are different. The validator compares each listing with the file in `AIFS_EVIDENCE_ROOT`, not with the file in this repository. The folder must have the upstream `manuals` folder and a `.aifs-upstream-revision` file that holds the revision. If the variable is not set, or the revision does not match, the validator reports one error and fails. It does not skip the comparison. The CI job in `.github/workflows/build.yml` fetches the revision and makes the snapshot. To make it on your computer from a clone of the upstream repository:
 
 ```bash
 mkdir -p .local/interview-evidence
-git -C <upstream-clone> archive 8fec9cc19ee7c73b92582899b5455333d30d718e manuals | tar -x -C .local/interview-evidence
-echo 8fec9cc19ee7c73b92582899b5455333d30d718e > .local/interview-evidence/.aifs-upstream-revision
+git -C <upstream-clone> archive 31b15de75b93b3f679e68a6c970d9b6f01ea5f86 manuals | tar -x -C .local/interview-evidence
+echo 31b15de75b93b3f679e68a6c970d9b6f01ea5f86 > .local/interview-evidence/.aifs-upstream-revision
 ```
 
 The site build does not have the snapshot. It runs all the other checks and does not compare the evidence. The CI job compares it. To make the generated READMEs current, run it with `--write` and commit them with the items. The validator checks:

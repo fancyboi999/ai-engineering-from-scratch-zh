@@ -16,7 +16,7 @@ const series = [
 module.exports = figure('fig-4-4c', {
   height: 340,
   title: "24 GB 卡上每 token 更快，服务器却未更快",
-  desc: "NVIDIA L4 上 Qwen3-8B 的 EAGLE-3 相对 BF16 默认配置的两个比值，每点三个种子。各并发的每输出 token 时间约减半。输出吞吐量并发 1 时为 2.37 倍，32 时降至 1.00，64 时 0.98，因为 KV 池从 24,094 缩至 9,951 token。",
+  desc: "NVIDIA L4 上 Qwen3-8B 的 EAGLE-3 相对 BF16 默认配置的两个比值，每点三个种子。各并发的每输出 token 时间约减半。输出吞吐量并发 1 时为 2.35 倍，32 时降至 1.00，64 时 0.92，因为 KV 池从 24,094 缩至 9,951 token。",
 }, f => {
   const c = chart(f, { x: 66, y: 64, w: 540, h: 222, xScale: 'log2', xDomain: [1, 64], yDomain: [0, 3], xTicks: [1, 2, 4, 8, 16, 32, 64], yTicks: [0, 1, 2, 3], xLabel: "最大并发", yLabel: "比值", yFormat: v => `x${v}` });
   f.rule(c.px(1), c.py(1), c.px(64), c.py(1), { hue: 'rose', dash: 'dashed' });
