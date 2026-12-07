@@ -256,7 +256,7 @@ const offsetOf = (r, asm) => mul(r.EXPLODE[asm] || [0, 0, 0], state.explode.shar
 const explodedAt = (r, label) => K.iso(add(label.at, offsetOf(r, label.asm)), r.P);
 function phoneLayout(r) {
   if (r._phone) return r._phone;
-  const width = (text) => text.length * PHONE_PILL * 0.62 + PHONE_PILL * 1.6;
+  const width = (text) => Ink.pillWidth(text, PHONE_PILL);
   const entries = r.LABELS.map((label) => ({ label, a: K.iso(label.at, r.P), w: width(label.text) }));
   const ys = entries.map((e) => e.a[1]);
   const mid = (Math.min(...ys) + Math.max(...ys)) / 2;
@@ -408,11 +408,15 @@ function draw() {
   }
   const phone = narrow.matches;
   const layout = phone ? phoneLayout(r) : r.LABELS;
+  // Paint pills in the direction their leads travel, so a later pill covers the
+  // leads that run behind it instead of a lead crossing a pill's text.
   const pills = layout.map((label) => {
     const home = K.iso(label.at, r.P);
     const moved = explodedAt(r, label);
-    return Ink.pillSvg(moved, label.dx + home[0] - moved[0], label.dy + home[1] - moved[1], label.text, label.stations.some((s) => hotStations.has(s)) || state.selected === label.id, phone ? PHONE_PILL : undefined);
-  }).join("");
+    const cy = label.dy + home[1];
+    const svg = Ink.pillSvg(moved, label.dx + home[0] - moved[0], cy - moved[1], label.text, label.stations.some((s) => hotStations.has(s)) || state.selected === label.id, phone ? PHONE_PILL : undefined);
+    return { svg, order: moved[1] >= cy ? cy : 1e4 - cy };
+  }).sort((a, b) => a.order - b.order).map((pill) => pill.svg).join("");
   const box = phone ? PHONE_BOX : FULL_BOX;
   if (svg.getAttribute("viewBox") !== box) {
     svg.setAttribute("viewBox", box);
