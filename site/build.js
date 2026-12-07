@@ -2498,7 +2498,8 @@ function writeSitemap(phases, glossaryCount, certifications, learningPaths, addi
     urls.push({ loc: '/projects.html', priority: '0.8', freq: 'weekly' }, { loc: '/manuals.html', priority: '0.8', freq: 'monthly' });
     for (const project of additions.projects.projects) {
       urls.push({ loc: '/project/' + project.id + '/', priority: '0.7', freq: 'monthly' });
-      for (const stage of project.stages) urls.push({ loc: '/project/' + project.id + '/' + stage.id + '/', priority: '0.6', freq: 'monthly' });
+      // 第 1 阶段页的 canonical 是项目总览页（见 writeProjectPages），sitemap 只列 canonical。
+      for (const stage of project.stages.slice(1)) urls.push({ loc: '/project/' + project.id + '/' + stage.id + '/', priority: '0.6', freq: 'monthly' });
     }
     for (const manual of additions.manuals) {
       urls.push({ loc: '/manual-' + manual.id + '.html', priority: '0.7', freq: 'monthly' });
@@ -2995,6 +2996,10 @@ function writeProjectPages(projects, ogCards) {
 
     for (const stage of project.stages) {
       const stageUrl = `${SITE_ORIGIN}/project/${project.id}/${stage.id}/`;
+      // 总览页是默认打开第 1 阶段的工作区，渲染后与第 1 阶段页正文相同；
+      // 第 1 阶段页把 canonical 交给总览页，避免 Google 判为重复页后自行改选。
+      // projects.js 的 updateProjectSeo 在运行时按同一规则改写 canonical。
+      const stageCanonical = stage === project.stages[0] ? projectUrl : stageUrl;
       const stageTitle = `${stage.title} - ${project.title} - 项目 - 从零开始学 AI 工程`;
       const stageDesc = stage.summary || `${project.title} 的第 ${stage.number} 阶段：${stage.title}`;
       const difficultyLabels = { starter: '入门', builder: '构建', engineer: '工程', systems: '系统', frontier: '前沿', core: '核心' };
@@ -3007,7 +3012,7 @@ function writeProjectPages(projects, ogCards) {
             '@type': 'LearningResource',
             name: stage.title,
             description: stageDesc,
-            url: stageUrl,
+            url: stageCanonical,
             inLanguage: 'zh-CN',
             isAccessibleForFree: true,
             educationalLevel: difficultyLabel,
@@ -3049,8 +3054,8 @@ function writeProjectPages(projects, ogCards) {
         );
       }
       stagePage = stagePage.replace('</head>',
-        `  <link rel="canonical" href="${stageUrl}">\n` +
-        `  <meta property="og:url" content="${stageUrl}">\n` +
+        `  <link rel="canonical" href="${stageCanonical}">\n` +
+        `  <meta property="og:url" content="${stageCanonical}">\n` +
         `  <script type="application/ld+json" data-project-seo>${stageJsonLd}</script>\n</head>`);
       stagePage = projectPageContent(stagePage, project, stage);
 
