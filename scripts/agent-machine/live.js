@@ -119,7 +119,7 @@ function beatsFor(sim) {
     context = ev.context.slice();
     const added = context.filter((id) => !before.includes(id));
     const mark = beats.length;
-    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
+    const kindOf = (id) => (id.startsWith("req") ? "request" : id.startsWith("mem") ? "memory" : id.startsWith("inv") || id.startsWith("doc") ? "doc" : id.startsWith("res") ? "result" : id.startsWith("err") ? "tool-error" : id.startsWith("fb") ? "feedback" : "plain");
     if (before.some((id, i) => context[i] !== id && context.includes(id))) {
       b(0.01, {}, { start: (pose) => relayout(pose, context, kindOf) });
     }
@@ -132,12 +132,14 @@ function beatsFor(sim) {
     switch (ev.type) {
       case "intake": {
         travel(STOP.intake);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.intake.from[0], RIG.intake.from[1] + SLOT[i].y, RIG.intake.from[2]], [0, trackAt(STOP.intake)[1] + SLOT[i].y, RIG.intake.lip[2]], [`card${i}`]);
         break;
       }
       case "memory": {
         travel(STOP.memory);
+        if (!added.length) break;
         const i = slotOf(added[0]);
         chute(added[0], [RIG.memory.from[0], trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.from[2]], [0, trackAt(STOP.memory)[1] + SLOT[i].y, RIG.memory.lip[2]], [`card${i}`]);
         break;
@@ -152,7 +154,8 @@ function beatsFor(sim) {
       case "retrieve": {
         travel(STOP.retrieval);
         const ids = added;
-        const slots = ids.map(slotOf);
+        const slots = ids.map(slotOf).filter((i) => i >= 0);
+        if (!slots.length) break;
         const R = RIG.retrieval;
         const hot = ["rhead", "rgrip", "drawer", ...slots.map((i) => `card${i}`)];
         b(0.55, { drawer: R.open }, { hot: ["drawer"] });
@@ -212,7 +215,8 @@ function beatsFor(sim) {
         break;
       }
       case "execute":
-      case "timeout": {
+      case "timeout":
+      case "tool-error": {
         const T = RIG.tools;
         if (ev.attempt === 1) {
           b(0.5, { tY: T.slotY }, { hot: ["thead", "tgrip", "slip"] });
@@ -222,10 +226,13 @@ function beatsFor(sim) {
         if (ev.type === "execute") {
           b(0.9, (pose) => ({ crank: pose.crank + Math.PI * 4 }), { hot: ["calculator"], tick: (pose, t) => (pose.calc = spin(t, ev.result)) });
           b(0.3, {}, { hot: ["calculator"], start: (pose) => (pose.calc = calcText(ev.result)) });
-        } else {
+        } else if (ev.type === "timeout") {
           b(0.5, (pose) => ({ crank: pose.crank + Math.PI * 0.6 }), { hot: ["calculator", "timer"] });
           b(1.3, { timer: 1 }, { hot: ["timer"] });
-          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[ev.attempt - 1] = 1) });
+          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[Math.min(ev.attempt, 3) - 1] = 1) });
+        } else {
+          b(0.5, (pose) => ({ crank: pose.crank + Math.PI * 0.6 }), { hot: ["calculator"] });
+          b(0.35, {}, { hot: ["retries"], start: (pose) => (pose.flags[Math.min(ev.attempt, 3) - 1] = 1) });
         }
         break;
       }
@@ -236,7 +243,8 @@ function beatsFor(sim) {
       }
       case "observe": {
         const id = added[0];
-        const i = slotOf(id);
+        const i = id === undefined ? -1 : slotOf(id);
+        if (i < 0) break;
         if (ev.observation === "feedback") {
           const Vf = RIG.verifier;
           b(0.3, { plunger: 0 }, { hot: ["verifier"], start: (pose) => (pose.slip.vis = false) });
@@ -289,6 +297,11 @@ function beatsFor(sim) {
         b(0.9, {}, { hot: ["lamp"] });
         break;
       }
+      case "span": {
+        if (ev.at && STOP[ev.at] !== undefined) travel(STOP[ev.at]);
+        b(0.5, {}, { hot: ev.at === "retrieval" ? ["drawer"] : [] });
+        break;
+      }
       default:
         b(0.3, {});
     }
@@ -326,6 +339,7 @@ function spin(t, result) {
 const state = {
   config: M.decode(location.search),
   sim: null,
+  imported: null,
   beats: [],
   bi: 0,
   bt: 0,
@@ -343,9 +357,26 @@ D.ASSEMBLIES.forEach((asm) => (state.explode.shares[asm] = { x: 0, v: 0 }));
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.imported = null;
   state.sim = M.simulate(state.config);
+  start(autoplay);
+  writeUrl();
+}
+
+function loadImported(sim, name, { autoplay = true } = {}) {
+  state.imported = { sim, name };
+  state.sim = sim;
+  start(autoplay);
+}
+
+function restart() {
+  if (state.imported) loadImported(state.imported.sim, state.imported.name, { autoplay: false });
+  else load(state.config);
+}
+
+function start(autoplay) {
   state.beats = beatsFor(state.sim);
-  state.pose = freshPose(state.config);
+  state.pose = freshPose(state.sim.config);
   state.bi = 0;
   state.bt = 0;
   state.done = false;
@@ -353,7 +384,7 @@ function load(config, { autoplay = false } = {}) {
   state.trace = [];
   state.stopAt = -1;
   syncControls();
-  writeUrl();
+  renderImport();
   renderPanels(null);
   draw();
   if (autoplay) play();
@@ -532,11 +563,12 @@ function draw() {
   for (let i = 0; i < 5; i++) setText(`odo${i}`, odo[i]);
   setText("laps", "L" + (ev ? ev.laps : 0));
   const clock = ev ? ev.clock : 0;
-  const ca = (clock / 12000) * Math.PI * 2;
+  const ca = (clock / (state.imported ? Math.max(1, state.sim.totals.clock) : 12000)) * Math.PI * 2;
   const cd = RIG.clock;
   live("clock").setAttribute("d", K.lineOnTop([cd.x - Math.sin(ca) * 2.5, cd.y + Math.cos(ca) * 2.5], [cd.x + Math.sin(ca) * 10.5, cd.y - Math.cos(ca) * 10.5], cd.z, P));
   const turns = ev ? ev.turn : 0;
-  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, 4) * Math.PI * 0.8) / 4 + Math.PI / 2;
+  const turnMax = state.imported ? Math.max(1, state.sim.totals.turns) : 4;
+  const qa = -Math.PI / 2 - Math.PI * 0.4 + (Math.min(turns, turnMax) * Math.PI * 0.8) / turnMax + Math.PI / 2;
   const q = RIG.quad;
   live("turns").setAttribute("d", K.lineOnTop([q.x, q.y], [q.x + Math.sin(qa) * 6, q.y - Math.cos(qa) * 6], q.z, P));
   const cores = state.explode.shares.model.x;
@@ -670,7 +702,7 @@ function stepExplode(dt) {
 }
 
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -683,7 +715,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -744,7 +776,7 @@ function flash(text) {
 }
 const politely = $("[data-am-live]");
 function announce(ev) {
-  if (ev.type === "exit") politely.textContent = "运行结束：" + ev.outcome.status + ". " + ev.outcome.text;
+  if (ev.type === "exit") politely.textContent = "运行结束：" + M.STATUS_LABEL[ev.outcome.status] + "。" + ev.outcome.text;
 }
 
 const STAGE_NAMES = {
@@ -765,44 +797,102 @@ const STAGE_NAMES = {
   exit: "出口：答案与执行轨迹离开机器",
 };
 
+const IMPORT_STAGES = {
+  intake: "入口：执行轨迹的顶层 span",
+  memory: "记忆：一个记忆 span",
+  retrieve: "检索：一个检索 span",
+  model: "模型：一次模型调用 span",
+  execute: "工具：成功的工具 span",
+  timeout: "工具：超时的工具 span",
+  "tool-error": "工具：失败的工具 span",
+  backoff: "重试：同一工具再次运行前的间隔",
+  observe: "观察：返回上下文",
+  verify: "校验器：一个 verify span",
+  bypass: "校验器：执行轨迹里没有 verify span",
+  span: "span：这个操作没有对应工位",
+  exit: "出口：执行轨迹结束",
+};
+const SIM_HONEST = $("[data-am-honest]").textContent;
+const IMPORT_HONEST = "这是你自己的执行轨迹，只在当前标签页读取，不会上传。每个 span 在它的操作名对应的工位上回放。时间上重叠的 span 依次回放，时钟显示已到达的最晚结束时间。计算器显示每个工具 span 的运行时长，单位 ms。";
+const SIM_CLOCK_LABEL = $("[data-am-clock]").previousElementSibling.textContent;
+const SIM_REQUEST = $("[data-am-request]").textContent;
+const traceTime = (value) => (value < 1000 ? `${value.toLocaleString("en-US")} ms` : `${(value / 1000).toFixed(2)} s`);
+
 function renderPanels(index, final = false) {
   const sim = state.sim;
+  const imported = state.imported;
   const ev = index === null || index < 0 ? null : sim.events[index];
   const corner = document.querySelector("[data-readout]");
-  const stageText = ev ? STAGE_NAMES[ev.type] : "就绪 · 点击运行";
+  const stageText = ev ? (imported ? `${IMPORT_STAGES[ev.type] || ev.type} · ${ev.trace}` : STAGE_NAMES[ev.type]) : imported ? "执行轨迹已就绪 · 点击运行" : "就绪 · 点击运行";
   if (corner) corner.textContent = ev ? `第 ${ev.index + 1} / ${sim.events.length} 步 · ${ev.type}` : `就绪 · 共 ${sim.events.length} 步`;
   $("[data-am-stage-name]").textContent = stageText;
   const evidence = ev ? ev.evidence : [];
   $("[data-am-evidence]").textContent = evidence.length ? evidence.join(", ") : "无";
   $("[data-am-calls]").textContent = ev ? `${ev.calls} 次调用 · ${ev.attempts} 次尝试` : "0 次调用";
-  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "通过 · " + ev.verdict.code : "拒绝 · " + ev.verdict.code) : state.config.verification ? "尚未运行" : "已关闭";
+  const verdict = ev && ev.verdict ? (ev.verdict.ok ? "通过 · " + ev.verdict.code : "拒绝 · " + ev.verdict.code) : sim.config.verification ? "尚未运行" : imported ? "没有 verify span" : "已关闭";
   $("[data-am-verdict]").textContent = verdict;
-  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · 第 ${ev.turn} / ${M.LIMITS.turns} 轮` : `0 / ${sim.events.length}`;
-  $("[data-am-clock]").textContent = ev ? (ev.clock / 1000).toFixed(2) + " s" : "0.00 s";
+  const turns = imported ? sim.totals.turns : M.LIMITS.turns;
+  $("[data-am-steps]").textContent = ev ? `${ev.index + 1} / ${sim.events.length} · 第 ${ev.turn} / ${turns} 轮` : `0 / ${sim.events.length}`;
+  $("[data-am-clock]").previousElementSibling.textContent = imported ? "轨迹时间" : SIM_CLOCK_LABEL;
+  $("[data-am-clock]").textContent = imported ? (ev ? `轨迹内 ${traceTime(ev.clock)}` : "轨迹内 0 ms") : ev ? (ev.clock / 1000).toFixed(2) + " s" : "0.00 s";
+  $("[data-am-request]").textContent = imported ? sim.source.request : SIM_REQUEST;
+  $("[data-am-honest]").textContent = imported ? IMPORT_HONEST : SIM_HONEST;
   const list = $("[data-am-trace]");
-  list.innerHTML = state.trace
-    .map((item) => `<li data-type="${item.type}"><span class="am-n">${String(item.index + 1).padStart(2, "0")}</span><span class="am-t">${item.type}</span><span class="am-d">${escapeHtml(item.trace)}</span><span class="am-c">+${item.cost} ms</span></li>`)
-    .join("");
+  renderTraceList(list, state.trace, (item) => [
+    ["am-n", String(item.index + 1).padStart(2, "0")],
+    ["am-t", item.type],
+    ["am-d", item.trace],
+    ["am-c", imported ? `${item.cost.toLocaleString("en-US")} ms` : `+${item.cost} ms`],
+  ]);
   list.scrollTop = list.scrollHeight;
   const out = $("[data-am-output]");
   const status = $("[data-am-status]");
   const truth = $("[data-am-truth]");
   if (final || (ev && ev.type === "exit")) {
     const o = sim.outcome;
-    status.textContent = ({ verified: "已校验", declined: "拒答", unchecked: "未校验", failed: "失败" })[o.status];
+    status.textContent = M.STATUS_LABEL[o.status];
     status.dataset.status = o.status;
     out.textContent = o.text;
-    truth.innerHTML = truthNote(o);
+    if (imported) truth.textContent = `自身耗时最长的 span：${sim.source.slowest}。`;
+    else truth.innerHTML = truthNote(o);
   } else {
     status.textContent = ev ? "运行中" : "等待中";
     status.dataset.status = ev ? "running" : "idle";
-    out.textContent = ev && ev.proposal && ev.proposal.kind === "answer" ? "草稿：" + ev.proposal.text : "尚无答案。";
+    out.textContent = ev && ev.proposal && ev.proposal.kind === "answer" ? "草稿：" + ev.proposal.text : imported ? "执行轨迹里没有答案文本。span 只记录耗时、状态和 token。" : "尚无答案。";
     truth.textContent = "";
   }
-  if (ev) {
-    const contextIds = ev.context;
-    $("[data-am-context]").innerHTML = contextIds.map((id) => `<li>${escapeHtml(id)}</li>`).join("") || "<li>空</li>";
-  } else $("[data-am-context]").innerHTML = "<li>空</li>";
+  const labels = imported ? sim.labels : null;
+  const items = ev ? ev.context.map((id) => (labels && labels[id]) || id) : [];
+  $("[data-am-context]").replaceChildren(
+    ...(items.length ? items : ["空"]).map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+}
+
+function renderImport() {
+  const box = $("[data-am-import-banner]");
+  const imported = state.imported;
+  $$("[data-am-share]").forEach((button) => (button.hidden = Boolean(imported)));
+  if (!imported) return clearImportBanner(box);
+  const src = imported.sim.source;
+  renderImportBanner(box, {
+    heading: `${src.format} · ${imported.name}`,
+    exitLabel: "回到模拟",
+    onExit: () => {
+      load(state.config);
+      flash("已回到内置模拟。");
+    },
+    facts: [
+      ["span 数", src.replayed === src.spans ? src.spans.toLocaleString("en-US") : `回放 ${src.replayed} / ${src.spans.toLocaleString("en-US")}`],
+      ["总耗时", traceTime(src.wallMs)],
+      ["token", src.tokens.toLocaleString("en-US")],
+      ["出错 span", String(src.errors)],
+    ],
+    warnings: imported.sim.warnings,
+  });
 }
 
 function truthNote(outcome) {
@@ -812,9 +902,6 @@ function truthNote(outcome) {
   if (outcome.status === "failed") return `运行在限制内停止，并留下执行轨迹。 ${fixture}`;
   if (outcome.correct) return `答案未经检查，本次碰巧正确。 ${fixture}`;
   return `<strong>答案未经检查，而且是错的。</strong> ${fixture}`;
-}
-function escapeHtml(text) {
-  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 $("[data-am-run]").addEventListener("click", () => (state.playing ? pause() : play()));
@@ -948,7 +1035,29 @@ $("[data-am-tour-next]").addEventListener("click", () => {
   showTour(tourAt + 1);
 });
 
-window.__agentMachine = { state, load, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
+mountImport({
+  id: "am-import",
+  trigger: $("[data-am-import]"),
+  title: "回放你自己的 agent 执行轨迹",
+  intro: "载入你的 agent 导出的执行轨迹，机器会逐个 span 回放。每个 span 在它的操作名对应的工位上运行。没有对应操作的 span 只出现在执行轨迹列表里，不占工位。",
+  formats: [
+    "OTLP JSON：OpenTelemetry 的 trace 导出（resourceSpans、scopeSpans、spans），可以是一个完整文档，也可以每行一份导出。gen_ai.operation.name 决定工位：chat、text_completion 或 generate_content 走模型，execute_tool 走工具，retrieval 或 embeddings 走检索。token 取自 gen_ai.usage.input_tokens 和 gen_ai.usage.output_tokens。",
+    "Span JSON Lines：每行一个 span，格式与 Agent Trace Debugger 项目相同：id、parent、name、以 ms 计的 start 和 end、取值 ok 或 error 的 status、tokens。可选的 op 字段按同样的操作名选择工位，另外支持 memory 和 verify。",
+  ],
+  accept: ".json,.jsonl,.ndjson,application/json",
+  maxBytes: MIC.LIMITS.bytes,
+  samples: MI_SAMPLES,
+  workerSource: MI_WORKER,
+  parseHere: MIA.parse,
+  onLoad: (sim, name) => {
+    $$("[data-am-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+    loadImported(sim, name);
+    showTab("run");
+    flash(`已从 ${name} 载入 ${sim.source.spans.toLocaleString("en-US")} 个 span，开始回放。`);
+  },
+});
+
+window.__agentMachine = { state, load, loadImported, play, pause, step, breakOne, repair, toggleExplode, inspect, finish: () => advance(1e6), seek: (n) => { state.stopAt = n; state.playing = true; advance(1e6); state.playing = false; draw(); }, by: (sec) => { state.playing = true; advance(sec); state.playing = false; draw(); } };
 load(state.config);
 let started = false;
 if (document.documentElement.hasAttribute("data-poster")) {

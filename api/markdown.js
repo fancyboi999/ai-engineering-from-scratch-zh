@@ -4,7 +4,9 @@ const path = require('path');
 const SITE_ROOT = path.join(__dirname, '..', 'site');
 const { PAGES: HTML_BY_PATH } = require('../lib/agent-pages');
 
-const { representation } = require('../lib/agent-http');
+const { representation, prefersJson, pageError } = require('../lib/agent-http');
+
+const ORIGIN = 'https://aieng-zh.cn';
 
 const HUB_PATH = /^\/(phase|glossary)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
@@ -73,23 +75,22 @@ function createHandler({ readSite = readSiteFile, readHubPages = () => JSON.pars
   }
   const file = page && page.html;
   if (!file) {
-    res.setHeader('Cache-Control', 'no-store');
-    if (type === 'text/markdown') {
-      send(404, 'text/markdown', '# 页面不存在\n\n请查看[课程索引](/llms.txt)、[站点地图](/sitemap.xml)或[课程目录](/catalog.html)。\n');
-    } else if (type === 'text/html') {
-      send(404, 'text/html', readSite('404.html'));
-    } else {
-      problem(404, 'Not Found', 'resource_not_found', '请通过 /llms.txt 或 /sitemap.xml 查找公开资源。');
-    }
+    pageError(req, res, { status: 404, code: 'resource_not_found', title: '页面不存在', detail: 'AI Engineering from Scratch 中文版没有这个路径。', html: readSite('404.html') });
     return;
   }
 
-  if (!type) {
-    problem(406, 'Not Acceptable', 'representation_not_supported', '请请求 text/html 或 text/markdown。');
+  // 明确偏好 JSON 的客户端拿到 { path, url, markdown }，便于直接解析。
+  const json = prefersJson(req.headers.accept);
+  if (!type && !json) {
+    problem(406, 'Not Acceptable', 'representation_not_supported', '请在 Accept 头中指定 text/html、text/markdown 或 application/json。');
     return;
   }
 
   try {
+    if (json) {
+      send(200, 'application/json', JSON.stringify({ path: requestPath, url: ORIGIN + requestPath, markdown: readSite(page.markdown) }) + '\n');
+      return;
+    }
     if (type === 'text/markdown') {
       send(200, 'text/markdown', readSite(page.markdown));
       return;

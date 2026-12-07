@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Engineering from Scratch 中文版公开资源",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "AI Engineering from Scratch 中文课程的公开只读机器可读资源。课程源码仍以 GitHub 中文仓库为准。"
   },
   "servers": [
@@ -71,6 +71,53 @@
                 "schema": {
                   "type": "string"
                 }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "kind",
+                    "title",
+                    "url",
+                    "lang",
+                    "markdown"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "const": "lesson"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "sourceUrl": {
+                      "type": "string"
+                    },
+                    "lang": {
+                      "type": "string",
+                      "const": "zh-CN"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           },
@@ -83,6 +130,16 @@
               "text/html": {
                 "schema": {
                   "type": "string"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -243,9 +300,16 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
                 "schema": {
                   "type": "string"
                 }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -264,6 +328,14 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
             }
           },
           "404": {
@@ -273,6 +345,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -284,6 +364,14 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
             }
           },
           "406": {
@@ -293,6 +381,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -304,6 +400,17 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
             }
           },
           "503": {
@@ -313,6 +420,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           }
@@ -323,25 +438,84 @@
         "summary": "读取响应元数据，不返回正文",
         "responses": {
           "200": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "400": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "404": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "405": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "406": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "429": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
           },
           "503": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           }
         }
       }
@@ -386,10 +560,16 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
-                "description": "public, max-age=300, s-maxage=86400。内容只在部署时变化。",
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
                 "schema": {
                   "type": "string"
                 }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -413,18 +593,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -442,18 +614,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               },
               "Allow": {
                 "schema": {
@@ -477,18 +641,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -506,25 +662,13 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               },
               "Retry-After": {
-                "description": "重试前需等待的秒数。",
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
+                "$ref": "#/components/headers/RetryAfter"
               }
             },
             "content": {
@@ -542,18 +686,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -578,10 +714,16 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
-                "description": "public, max-age=300, s-maxage=86400。内容只在部署时变化。",
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
                 "schema": {
                   "type": "string"
                 }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -592,18 +734,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -614,18 +748,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               },
               "Allow": {
                 "schema": {
@@ -642,18 +768,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -664,25 +782,13 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               },
               "Retry-After": {
-                "description": "重试前需等待的秒数。",
-                "schema": {
-                  "type": "integer",
-                  "minimum": 1
-                }
+                "$ref": "#/components/headers/RetryAfter"
               }
             }
           },
@@ -693,18 +799,10 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "RateLimit-Policy": {
-                "description": "在此函数实例上按客户端 IP 执行的固定窗口配额，遵循 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享配额。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";q=120;w=60"
+                "$ref": "#/components/headers/RateLimitPolicy"
               },
               "RateLimit": {
-                "description": "此客户端 IP 在该实例上的剩余请求数和距离重置的秒数。冷启动和扩容的实例各有独立窗口。记录容量耗尽时同样报告 0。",
-                "schema": {
-                  "type": "string"
-                },
-                "example": "\"client-instance\";r=119;t=60"
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           }
@@ -747,9 +845,16 @@
                 "$ref": "#/components/headers/ApiVersion"
               },
               "Cache-Control": {
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
                 "schema": {
                   "type": "string"
                 }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             },
             "content": {
@@ -768,6 +873,14 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
             }
           },
           "404": {
@@ -777,6 +890,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -788,6 +909,14 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
             }
           },
           "406": {
@@ -797,6 +926,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           },
@@ -808,6 +945,17 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
             }
           },
           "503": {
@@ -817,6 +965,14 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
               }
             }
           }
@@ -827,25 +983,84 @@
         "summary": "读取响应元数据，不返回正文",
         "responses": {
           "200": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "400": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "404": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "405": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "406": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           },
           "429": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
           },
           "503": {
-            "description": "与 GET 相同的状态和响应头，不含正文"
+            "description": "与 GET 相同的状态和响应头，不含正文",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
           }
         }
       }
@@ -889,6 +1104,31 @@
               "text/markdown": {
                 "schema": {
                   "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "url",
+                    "markdown"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "description": "The requested navigation path."
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "markdown": {
+                      "type": "string",
+                      "description": "The page content in Markdown."
+                    }
+                  }
                 }
               }
             }
@@ -985,6 +1225,244 @@
           }
         }
       }
+    },
+    "/api/v1": {
+      "get": {
+        "operationId": "getApiIndexV1",
+        "summary": "列出公开 REST API 端点",
+        "description": "列出 REST v1 端点，并给出 OpenAPI 文档、开发者文档、MCP server 和 llms.txt 的链接。请求 /api 且优先接受 application/json 时返回同一份文档。",
+        "responses": {
+          "200": {
+            "description": "公开 REST API 端点列表",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "Cache-Control": {
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "version",
+                    "description",
+                    "openapi",
+                    "docs",
+                    "mcp",
+                    "llms",
+                    "endpoints"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string",
+                      "const": "1"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "openapi": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "docs": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "mcp": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "Streamable HTTP MCP 端点。"
+                    },
+                    "llms": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "endpoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "operationId",
+                          "method",
+                          "url",
+                          "description"
+                        ],
+                        "properties": {
+                          "operationId": {
+                            "type": "string",
+                            "description": "该端点在本文档中的 operationId。"
+                          },
+                          "method": {
+                            "type": "string",
+                            "const": "GET"
+                          },
+                          "url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, HEAD"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "headApiIndexV1",
+        "summary": "列出公开 REST API 端点",
+        "description": "列出 REST v1 端点，并给出 OpenAPI 文档、开发者文档、MCP server 和 llms.txt 的链接。请求 /api 且优先接受 application/json 时返回同一份文档。",
+        "responses": {
+          "200": {
+            "description": "公开 REST API 端点列表",
+            "headers": {
+              "X-API-Version": {
+                "$ref": "#/components/headers/ApiVersion"
+              },
+              "Cache-Control": {
+                "description": "private, max-age=300。CDN 不缓存成功响应，所以 RateLimit 总是反映本次请求。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
+          },
+          "405": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string",
+                  "const": "GET, HEAD"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              }
+            }
+          },
+          "429": {
+            "description": "RFC 9457 error; not cached",
+            "headers": {
+              "RateLimit-Policy": {
+                "$ref": "#/components/headers/RateLimitPolicy"
+              },
+              "RateLimit": {
+                "$ref": "#/components/headers/RateLimit"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1043,6 +1521,27 @@
         "schema": {
           "type": "string",
           "const": "1"
+        }
+      },
+      "RateLimitPolicy": {
+        "description": "按客户端 IP 在单个函数实例上执行的固定窗口限额，格式见 draft-ietf-httpapi-ratelimit-headers-10。共享 IP 的客户端共享额度。",
+        "schema": {
+          "type": "string"
+        },
+        "example": "\"client-instance\";q=120;w=60"
+      },
+      "RateLimit": {
+        "description": "该客户端 IP 在当前实例上剩余的请求数，以及距离重置的秒数。冷启动和扩容出的实例各自计数；跟踪容量耗尽时也报告 0。",
+        "schema": {
+          "type": "string"
+        },
+        "example": "\"client-instance\";r=119;t=60"
+      },
+      "RetryAfter": {
+        "description": "重试前需要等待的秒数。",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },

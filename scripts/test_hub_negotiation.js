@@ -26,7 +26,7 @@ for (const route of ['/phase/setup-and-tooling', '/glossary/attention']) {
       ['text/html, text/markdown', 200, 'text/markdown'],
       ['text/markdown;q=0, */*;q=1', 200, 'text/html'],
       ['text/html;q=0, text/markdown;q=0', 406, 'application/problem+json'],
-      ['application/json', 406, 'application/problem+json'],
+      ['image/png', 406, 'application/problem+json'],
     ];
     for (const [accept, status, type] of cases) {
       const get = await fetch(base + route, { headers: { Accept: accept } });

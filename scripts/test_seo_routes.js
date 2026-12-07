@@ -763,7 +763,7 @@ function withLessonMarkdown(assets) {
   return assets;
 }
 
-test('lesson Markdown negotiation returns exact Chinese source and byte-accurate HEAD metadata', () => {
+test('lesson Markdown negotiation returns the Chinese source under a fixed header and byte-accurate HEAD metadata', () => {
   const assets = withLessonMarkdown(makeAssets());
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
   const query = { path: 'phases/01-math/01-vectors' };
@@ -771,7 +771,11 @@ test('lesson Markdown negotiation returns exact Chinese source and byte-accurate
     const get = invoke(handler, { method: 'GET', query, headers: { accept } });
     const head = invoke(handler, { method: 'HEAD', query, headers: { accept } });
     assert.equal(get.statusCode, 200);
-    assert.equal(get.body, assets.lesson.readMarkdown());
+    // 一级标题下多出 agent 提示、阶段与规范页面的固定页头，其余行与中文源逐行一致。
+    const served = get.body.split('\n');
+    assert.match(served[2], /^> 给 AI agent：本站索引是 \[\/llms\.txt\]/);
+    assert.match(served[5], /^规范页面：https:\/\/aieng-zh\.cn\//);
+    assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), assets.lesson.readMarkdown());
     assert.equal(get.headers['content-type'], 'text/markdown; charset=utf-8');
     assert.equal(get.headers['content-language'], 'zh-CN');
     assert.equal(get.headers.vary, 'Accept, Accept-Encoding');
@@ -803,11 +807,23 @@ test('lesson HTML uses the shared renderer for full Chinese body and safely embe
 test('lesson negotiation fails closed for unsupported types and source failures', () => {
   const assets = withLessonMarkdown(makeAssets());
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
-  for (const accept of ['application/json', '*/*;q=0', 'text/html;q=0, text/markdown;q=0']) {
+  for (const accept of ['image/png', '*/*;q=0', 'text/html;q=0, text/markdown;q=0']) {
     const response = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept } });
     assert.equal(response.statusCode, 406);
     assert.equal(response.headers['cache-control'], 'no-store');
   }
+  const json = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept: 'application/json' } });
+  assert.equal(json.statusCode, 200);
+  assert.match(json.headers['content-type'], /^application\/json/);
+  const body = JSON.parse(json.body);
+  assert.deepEqual(Object.keys(body), ['path', 'kind', 'title', 'description', 'url', 'sourceUrl', 'lang', 'markdown']);
+  assert.equal(body.markdown, assets.lesson.readMarkdown());
+  const missing = invoke(handler, { method: 'GET', query: { path: 'phases/99-none/01-none' }, headers: { accept: 'application/json' } });
+  assert.equal(missing.statusCode, 404);
+  assert.match(missing.headers['content-type'], /^application\/problem\+json/);
+  const missingMarkdown = invoke(handler, { method: 'GET', query: { path: 'phases/99-none/01-none' }, headers: { accept: 'text/markdown' } });
+  assert.equal(missingMarkdown.statusCode, 404);
+  assert.match(missingMarkdown.body, /^# 找不到课程/);
   assets.lesson.readMarkdown = () => { throw new Error('SourceBoundary: symlink'); };
   for (const accept of ['text/html', 'text/markdown']) {
     const response = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept } });
@@ -823,7 +839,9 @@ test('both published certification programs serve Markdown and independent-prepa
   for (const lessonPath of ['certifications/claude/lessons/01-models', 'certifications/mcpa/lessons/01-discovery']) {
     const markdown = invoke(handler, { method: 'GET', query: { path: lessonPath }, headers: { accept: 'text/markdown' } });
     assert.equal(markdown.statusCode, 200);
-    assert.equal(markdown.body, assets.lesson.readMarkdown());
+    const served = markdown.body.split('\n');
+    assert.match(served[4], /独立社区备考课程.*不保证通过考试。 {2}$/);
+    assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), assets.lesson.readMarkdown());
     const html = invoke(handler, { method: 'GET', query: { path: lessonPath } });
     assert.equal(html.statusCode, 200);
     assert.match(html.body, /独立社区备考/);

@@ -110,7 +110,7 @@ test('real HTTP negotiates Hub and static lesson Markdown, serves dynamic PNG, a
   const base = `http://127.0.0.1:${server.address().port}`;
   const entry = Object.values(lessons).find(entry => entry.path.startsWith('phases/'));
   for (const [route, markdown] of [
-    [entry.canonicalUrl.replace('https://aieng-zh.cn', ''), fs.readFileSync(path.join(root, entry.path, 'docs/zh.md'), 'utf8')],
+    [entry.canonicalUrl.replace('https://aieng-zh.cn', ''), require('../api/lesson').servedMarkdown(fs.readFileSync(path.join(root, entry.path, 'docs/zh.md'), 'utf8'), entry, entry.path)],
     ['/phase/setup-and-tooling', read('agent-pages/phase/setup-and-tooling.md')],
     ['/glossary/attention', read('agent-pages/glossary/attention.md')],
   ]) {

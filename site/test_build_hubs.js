@@ -70,7 +70,7 @@ test('build-hubs: 中文正文、导航、FAQ、JSON-LD 和 canonical', t => {
   assert.match(termPage.html, /什么是 Backpropagation？/);
   assert.match(termPage.html, /category=%E6%95%B0%E5%AD%A6%E4%B8%8E%E8%AE%AD%E7%BB%83/);
   assert(termPage.html.includes(explanation));
-  assert.match(termPage.markdown, /## 课程/);
+  assert.match(termPage.markdown, /## 学习 Backpropagation 的课程/);
   assert.match(hubs.glossaryJsonLd, /"inLanguage":"zh-CN"/);
   assert.match(hubs.glossaryIndex, /href="\/glossary\/backpropagation"/);
   assert.deepEqual(hubs.lessonTerms[lessonPath], [{ term: 'Backpropagation', href: '/glossary/backpropagation' }]);

@@ -1,5 +1,7 @@
 # AI Engineering from Scratch 中文版 API 与 MCP 文档
 
+> 给 AI agent：本站索引是 [/llms.txt](https://aieng-zh.cn/llms.txt)。其中列出的每个页面都有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：https://aieng-zh.cn/.well-known/search?q=<问题>。
+
 规范页面：https://aieng-zh.cn/developer.html
 
 使用自己的工具检索公开中文课程、读取原始 Markdown。REST API 和 MCP server 均为只读：不运行课程代码、不评卷、不存储学习进度、不访问用户账户。
@@ -19,7 +21,7 @@ curl 'https://aieng-zh.cn/.well-known/search?q=attention'
 
 默认返回 Markdown：每个段落一个 `##` 标题（含 0 到 1 的相关度），随后是 `来源：`（页面 URL）、`类型：` 和段落正文。发送 `Accept: application/json` 获取 `{ "query", "results": [{ "url", "title", "section", "kind", "text", "score" }] }`。`limit` 为 1–20，默认 8；同一页面最多返回两段；`q` 最长 300 个字符。
 
-排序使用 BM25，作用于段落正文、章节标题和页面标题，不要求每个词都命中。分数接近时，课程段落排在其他类型之前。中文没有空格，索引和查询都按相邻两字切分，并去掉“什么”“如何”“的”等疑问词和虚词，所以可以直接用整句中文提问；英文术语、代码标识符按单词匹配。段落是不超过 1400 个字符的纯文本，不含代码块，也不含“练习”和“延伸阅读”章节。课程、术语、阶段、编程练习和面试题的 URL 在 `Accept: text/markdown` 时返回整页 Markdown；手册、速查表和实战项目的 URL 返回 HTML。索引只覆盖简体中文内容，返回的课程 URL 是 `https://aieng-zh.cn/lessons/<phase>/<lesson>/`。
+排序使用 BM25，作用于段落正文、章节标题和页面标题，不要求每个词都命中。分数接近时，课程段落排在其他类型之前。中文没有空格，索引和查询都按相邻两字切分，并去掉“什么”“如何”“的”等疑问词和虚词，所以可以直接用整句中文提问；英文术语、代码标识符按单词匹配。段落是不超过 1400 个字符的纯文本，不含代码块，也不含“练习”和“延伸阅读”章节。站内每个页面（课程、术语、阶段、编程练习、面试题、速查表、手册小节、实战项目和认证路线）在 `Accept: text/markdown` 时返回整页 Markdown，在路径后加 `.md` 也能取到同一份 Markdown。索引只覆盖简体中文内容，返回的课程 URL 是 `https://aieng-zh.cn/lessons/<phase>/<lesson>/`。
 
 该接口也接受 HTTP `QUERY` 方法（[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)），问题放在纯文本正文或 JSON `{"q": "..."}` 中。`QUERY` 响应不缓存。`/api/v1/search` 是同一个处理器。
 
@@ -47,7 +49,9 @@ curl -H 'Accept: application/json' \
 
 REST 支持 GET 和 HEAD；HEAD 返回与 GET 相同的元数据，不含正文。JSON 响应是结构化数据，而不是包在 JSON 中的 HTML。
 
-错误采用 [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) 的 `application/problem+json`，字段为 `type`、`title`、`status`、`code`、`detail` 和 `hint`。未知 API 路径返回 404，参数错误返回 400，不支持的方法返回 405，不支持的表示返回 406，达到本地配额返回 429，内容暂不可用返回 503。平台故障可能在应用运行前发生。
+`GET /api/v1` 列出全部 REST 端点及其 `operationId`，并链接 OpenAPI 文档、本文档、MCP server 和 `llms.txt`；请求 `/api` 并优先接受 `application/json` 时返回同一份 JSON。
+
+错误采用 [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) 的 `application/problem+json`，字段为 `type`、`title`、`status`、`code`、`detail` 和 `hint`。未知 API 路径总是返回 problem details 的 404，并计入配额；参数错误返回 400，不支持的方法返回 405，不支持的表示返回 406，达到本地配额返回 429，内容暂不可用返回 503。平台故障可能在应用运行前发生。
 
 ## 配额与缓存
 
@@ -60,13 +64,24 @@ RateLimit: "client-instance";r=119;t=60
 
 `r` 是剩余请求数，`t` 是窗口重置前的秒数。超限返回 429 和 `Retry-After`。这些结构化字段遵循 [draft-ietf-httpapi-ratelimit-headers-10](https://www.ietf.org/archive/id/draft-ietf-httpapi-ratelimit-headers-10.html)，它是 Internet-Draft，不是正式 RFC。
 
-成功的 GET search、catalog 和 resource 响应公开可缓存，使用 `Cache-Control: public, max-age=300, s-maxage=86400`。CDN 命中不运行函数，因此成功响应不携带实例级配额头；错误和 MCP 响应不缓存。
+成功的 GET search、catalog 和 resource 响应使用 `Cache-Control: private, max-age=300`：客户端可以缓存，CDN 不缓存，所以每个响应都由函数实例给出真实的配额头。过时的翻译资源使用 `private, max-age=0, must-revalidate`。错误和 MCP 响应不缓存。
 
 仅在 Vercel 运行时信任平台的 `x-vercel-forwarded-for`。本地使用 socket 地址、忽略转发头。无效地址共享保守的兜底配额。每个实例最多记录 10000 个地址，窗口重置时清空；容量满时新地址收到 429。地址不持久化。冷启动和扩容会产生独立窗口，因此这不是分布式配额，也不是全局费用上限。页面、静态资源和导航内容协商不消耗这一本地配额。
 
 客户端应处理缺少 JSON 或配额头的平台 429。有 `Retry-After` 时遵循它，否则使用有上限、带随机抖动的指数退避。
 
 ## Markdown 与版本约定
+
+本站页面都可以用 Markdown 阅读，有两种方式：
+
+- 在页面 URL 的路径后、查询串前加 `.md`，例如 `https://aieng-zh.cn/glossary/attention.md`、`https://aieng-zh.cn/compare/rag-vs-fine-tuning.md`。课程页 `/lessons/<阶段>/<课程>/` 的 Markdown 地址是 `/lessons/<阶段>/<课程>.md`，项目页 `/project/<项目>/` 和阶段页 `/project/<项目>/<阶段>/` 分别是 `/project/<项目>.md` 和 `/project/<项目>/<阶段>.md`。课程 Markdown 在一级标题下多出 agent 提示、所属阶段和规范页面三行，正文中的相对链接改为 GitHub 绝对地址。整本手册的 Markdown 只列出各小节，小节正文在各自的 `.md` 地址上。`.md` 响应带 `X-Robots-Tag: noindex`，并用 `Link: <页面 URL>; rel="alternate"; type="text/html"` 指回 HTML 页面。
+- 请求页面 URL 并发送 `Accept: text/markdown`。`text/markdown;q=0` 视为拒绝 Markdown。
+
+每个 HTML 页面在 `<body>` 后有一句视觉隐藏的 agent 提示，指向 `/llms.txt`、Markdown 版本和搜索接口；每个 Markdown 页面在一级标题下有同样内容的引用行。
+
+不存在的页面按 Accept 返回：浏览器得到 404 HTML 页面，`Accept: text/markdown` 得到 Markdown 说明，`Accept: application/json` 得到 problem details。课程页与导航页在优先接受 `application/json` 时返回 JSON（含 `path`、`url` 和 `markdown` 字段）。
+
+站点技能 `https://aieng-zh.cn/skill.md` 说明 agent 如何搜索和阅读本站；发现索引在 `/.well-known/agent-skills/index.json`（含 SHA-256 摘要）和 `/.well-known/skills/index.json`。
 
 向 `/api/v1/markdown?path=/about` 请求 `Accept: text/markdown` 可读取对应页面的 Markdown，默认及通配 Accept 返回 HTML。响应带 `Vary: Accept, Accept-Encoding`。`/api/markdown` 是兼容别名。
 

@@ -160,7 +160,7 @@ function badgeOf(timing) {
   return ratio >= 1 ? `x1/${Math.round(ratio).toLocaleString("en-US")}` : `x${Math.round(1 / ratio).toLocaleString("en-US")}`;
 }
 
-const state = { config: M.decode(location.search), sim: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
+const state = { config: M.decode(location.search), sim: null, imported: null, beats: [], bi: 0, bt: 0, pose: null, playing: false, stopAt: -1, shown: -1, done: false, speed: 1, selected: null, rigName: "", explode: { target: 0, shares: {} } };
 
 function rig() {
   return RIGS[state.config.gpu];
@@ -168,7 +168,25 @@ function rig() {
 
 function load(config, { autoplay = false } = {}) {
   state.config = M.configOf(config);
+  state.imported = null;
   state.sim = M.simulate(state.config);
+  start(autoplay);
+  writeUrl();
+}
+
+function loadImported(result, name, { autoplay = true } = {}) {
+  const gpu = state.config.gpu;
+  state.imported = { result, name };
+  state.sim = MIA.simulateRun(result.run, gpu, RIGS[gpu].cells.length, M.MACHINE[gpu].bandwidth);
+  start(autoplay);
+}
+
+function restart() {
+  if (state.imported) loadImported(state.imported.result, state.imported.name, { autoplay: false });
+  else load(state.config);
+}
+
+function start(autoplay) {
   if (state.rigName !== state.config.gpu) {
     state.rigName = state.config.gpu;
     for (const [name, r] of Object.entries(RIGS)) r.layer.style.display = name === state.rigName ? "" : "none";
@@ -184,7 +202,7 @@ function load(config, { autoplay = false } = {}) {
   Object.assign(state, { pose: freshPose(rig()), bi: 0, bt: 0, shown: -1, done: false, stopAt: -1, time: 0 });
   lastCells = "";
   syncControls();
-  writeUrl();
+  renderImport();
   render(-1);
   draw();
   autoplay ? play() : pause();
@@ -235,7 +253,7 @@ function advance(dt) {
     state.playing = false;
     state.pose.hot = [];
     render(state.sim.events.length - 1);
-    $("[data-gm-live]").textContent = `运行结束。${localizeOutcome(state.sim)}`;
+    $("[data-gm-live]").textContent = `运行结束。${state.imported ? state.sim.outcome.text : localizeOutcome(state.sim)}`;
     syncButtons();
     if (mode === "auto" && !renderMode) setTimeout(() => mode === "auto" && state.done && play(), 1600);
   }
@@ -565,7 +583,7 @@ new IntersectionObserver((entries) => {
 }, { rootMargin: "120px 0px" }).observe(stage);
 
 function play() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.stopAt = -1;
   state.playing = true;
   state.explode.target = 0;
@@ -578,7 +596,7 @@ function pause() {
   kick();
 }
 function step() {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = state.shown + 1;
   state.playing = true;
@@ -689,6 +707,10 @@ function localize(event, sim) {
     default: return localizeSourceText(event.trace);
   }
 }
+// 导入的压测结果在 import.mjs 里直接生成中文轨迹文本，不走模拟的本地化。
+function traceText(event, sim) {
+  return state.imported ? event.trace : localize(event, sim);
+}
 function localizeOutcome(sim) {
   const { config, admission: adm, pool, point, outcome } = sim;
   const parts = [];
@@ -700,6 +722,7 @@ function localizeOutcome(sim) {
   return parts.join(" ");
 }
 function renderStatic() {
+  if (state.imported) return renderImportedStatic();
   const sim = state.sim;
   const c = sim.config;
   const dec = sim.decode;
@@ -730,6 +753,68 @@ function renderStatic() {
   status.textContent = ({ served: "已响应", queued: "排队等待", recomputed: "重新计算", throttled: "已降频" }[outcome.status] || outcome.status);
   status.dataset.status = outcome.status;
   $("[data-gm-measured]").textContent = point ? `实测结果：${sim.run.set === "l4-hot" ? "L4 过热测试" : sim.run.set === "l4" ? "L4 正常散热测试" : "GB10 测试"}，${sim.run.key}，三个随机种子，显示中位数。` : "没有与当前配置匹配的实测结果。缓存池容量和计算结果仍来自日志。";
+}
+
+const SIM_HONEST = $("[data-gm-honest]").textContent;
+const IMPORT_HONEST = "这是你自己的压测记录，只在当前标签页读取，不会上传。首 token 时间、单步时间和吞吐量都是你这次运行实测的中位数。KV 缓存池和分块大小取自记录里的服务端设置。排队情况和 prefill 分块是用这些数字和平均请求长度算出来的。记录里没有 GPU 型号和权重大小，所以画面沿用你当前选中的机器，页面也不把单步时间拆成权重读取和计算。";
+
+function renderImportedStatic() {
+  const sim = state.sim;
+  const run = sim.imported;
+  const c = sim.config;
+  $("[data-gm-model]").textContent = `${run.model} · KV 缓存 ${run.kvDtype}${run.version ? ` · SGLang ${run.version}` : ""} · 画在 ${D.specs[c.gpu].name} 上`;
+  $("[data-gm-work]").textContent = `${n(run.users)} 个用户，输入 ${n(run.input)} 个 token，输出 ${n(run.output)} 个 token（${n(run.completed)} 个请求的平均值）`;
+  $("[data-step-text]").textContent = `单步解码：你的运行实测 ${ms(run.tpot)}。${sim.decode.basis}。`;
+  $("[data-step-read]").style.width = "0%";
+  $("[data-step-rest]").style.width = "100%";
+  $("[data-gauge-peak]").textContent = `峰值 ${sim.decode.bandwidth} GB/s`;
+  const rows = [["kv", "KV 缓存池", `${n(sim.pool)} 个 token`, `${sim.memory.kvCells} 个格，每格约 ${n(sim.pool / sim.memory.kvCells)} 个 token`]];
+  $("[data-gm-memory]").replaceChildren(
+    ...rows.map(([key, name, size, cells]) => {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.className = "gm-key";
+      swatch.dataset.c = key;
+      const label = document.createElement("span");
+      const strong = document.createElement("strong");
+      strong.textContent = name;
+      label.append(strong, ` ${size}`);
+      const count = document.createElement("span");
+      count.textContent = cells;
+      li.append(swatch, label, count);
+      return li;
+    }),
+  );
+  $("[data-gm-memory-note]").textContent = "记录只给出以 token 计的 KV 缓存池大小，没有权重大小和显存容量，所以这里每个格都代表 KV 缓存池。";
+  $("[data-gm-outcome]").textContent = sim.outcome.text;
+  const status = $("[data-gm-status]");
+  status.textContent = ({ served: "已响应", queued: "排队等待" }[sim.outcome.status] || sim.outcome.status);
+  status.dataset.status = sim.outcome.status;
+  $("[data-gm-measured]").textContent = `你的运行：${state.imported.name}，第 ${run.line} 行的记录，显示中位数。`;
+}
+
+function renderImport() {
+  const box = $("[data-gm-import-banner]");
+  const imported = state.imported;
+  $("[data-gm-honest]").textContent = imported ? IMPORT_HONEST : SIM_HONEST;
+  $("[data-gm-copy]").hidden = Boolean(imported);
+  if (!imported) return clearImportBanner(box);
+  const run = imported.result.run;
+  renderImportBanner(box, {
+    heading: `SGLang 压测 · ${imported.name}`,
+    exitLabel: "回到模拟",
+    onExit: () => {
+      load(state.config);
+      flash("已回到 SGLang 101 的实测运行。");
+    },
+    facts: [
+      ["KV 缓存池", `${n(run.pool)} 个 token`],
+      ["用户数", n(run.users)],
+      ["首 token", ms(run.ttft)],
+      ["输出吞吐", `${run.tokS.toLocaleString("en-US")} tok/s`],
+    ],
+    warnings: imported.result.warnings,
+  });
 }
 
 const stepButtons = $$("[data-gm-stepbtn]");
@@ -766,7 +851,7 @@ function syncSteps() {
   $$("[data-gm-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.gmMode === mode)));
 }
 function playStep(index) {
-  if (state.done) load(state.config);
+  if (state.done) restart();
   state.explode.target = 0;
   state.stopAt = stepLast(index);
   state.playing = true;
@@ -788,7 +873,7 @@ $$("[data-gm-mode]").forEach((button) =>
 $("[data-gm-restart]").addEventListener("click", (event) => {
   event.preventDefault();
   state.explode.target = 0;
-  load(state.config);
+  restart();
   mode === "auto" ? play() : syncSteps();
 });
 
@@ -799,7 +884,7 @@ function render(index) {
   const point = sim.point;
   const corner = document.querySelector("[data-readout]");
   if (corner) corner.textContent = ev ? `步骤 ${ev.index + 1}/${sim.events.length} · ${EVENT_LABEL[ev.type] || ev.type}` : `就绪 · ${sim.events.length} 步`;
-  $("[data-gm-stage-name]").textContent = ev ? `${pick(C.NAMES[ev.station], c.gpu) || ev.station} · ${localize(ev, sim)}` : "就绪 · 点击运行";
+  $("[data-gm-stage-name]").textContent = ev ? `${pick(C.NAMES[ev.station], c.gpu) || ev.station} · ${traceText(ev, sim)}` : state.imported ? "压测结果已就绪 · 点击运行" : "就绪 · 点击运行";
   const sv = sim.serve;
   const used = ev ? ev.poolUsed : 0;
   $("[data-gm-pool]").textContent = `${n(used)}/${n(sv.kvPagesTotal)} 个 token · ${Math.round((used / sv.kvPagesTotal) * 100)}%`;
@@ -811,7 +896,11 @@ function render(index) {
   $("[data-gm-ttft]").textContent = ms(sv.firstTokenMs);
   $("[data-gm-clock]").textContent = point && point.smMhz ? `${n(point.smMhz)} MHz SM · ${point.maxTemp} °C` : c.clock === "hot" ? "360 MHz SM · 87 °C（nvidia-smi）" : "未记录";
   const list = $("[data-gm-trace]");
-  list.innerHTML = sim.events.slice(0, index + 1).map((item) => `<li data-type="${item.type}"><span class="gm-n">${String(item.index + 1).padStart(2, "0")}</span><span class="gm-t">${EVENT_LABEL[item.type] || item.type}</span><span class="gm-d">${escapeHtml(localize(item, sim))}${item.clock !== null && item.clock !== undefined ? ` <em>${n(item.clock)} ms</em>` : ""}</span></li>`).join("");
+  renderTraceList(list, sim.events.slice(0, index + 1), (item) => [
+    ["gm-n", String(item.index + 1).padStart(2, "0")],
+    ["gm-t", EVENT_LABEL[item.type] || item.type],
+    ["gm-d", traceText(item, sim), item.clock !== null && item.clock !== undefined ? `${n(item.clock)} ms` : ""],
+  ]);
   list.scrollTop = list.scrollHeight;
   syncSteps();
 }
@@ -946,9 +1035,31 @@ function setLabels(on) {
 $("#gm-labels").addEventListener("change", (event) => setLabels(event.target.checked));
 if (query.get("labels") === "0") document.documentElement.classList.add("iso-nolabels"), ($("#gm-labels").checked = false);
 
+mountImport({
+  id: "gm-import",
+  trigger: $("[data-gm-import]"),
+  title: "回放你自己的推理服务压测",
+  intro: "用 --output-file 对你自己的服务跑一次 SGLang 推理服务压测，再载入这个文件。机器会回放一个请求，使用你实测的首 token 时间、单步时间和吞吐量，以及服务端报告的缓存池和分块大小。",
+  formats: [
+    "SGLang 压测结果：python -m sglang.bench_serving --output-file 输出的 JSON Lines，每次运行一条记录。页面读取 completed、total_input_tokens、total_output_tokens、max_concurrency、median_ttft_ms、median_tpot_ms、output_throughput，以及 server_info 里的 max_total_num_tokens 和 chunked_prefill_size。有多条记录时回放最后一条。",
+  ],
+  accept: ".jsonl,.json,.ndjson,application/json",
+  maxBytes: MIC.LIMITS.bytes,
+  samples: MI_SAMPLES,
+  workerSource: MI_WORKER,
+  parseHere: MIA.parse,
+  onLoad: (result, name) => {
+    $$("[data-gm-scenario]").forEach((other) => other.setAttribute("aria-pressed", "false"));
+    loadImported(result, name);
+    showTab("run");
+    flash(`已载入 ${name}：${result.run.users} 个用户，${result.run.tokS.toLocaleString("en-US")} tok/s，开始回放。`);
+  },
+});
+
 window.__machine = {
   state,
   load,
+  loadImported,
   play,
   pause,
   step,
@@ -978,7 +1089,7 @@ window.__machine = {
 window.__steps = M.stepOf;
 window.__configs = M.allConfigs;
 window.seek = (t) => {
-  load(state.config);
+  restart();
   state.playing = true;
   advance(Math.max(0, Number(t) || 0));
   state.playing = false;

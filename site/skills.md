@@ -1,8 +1,10 @@
 # 技能 · 从零开始学 AI 工程
 
-规范页面： https://aieng-zh.cn/skills.html
+> 给 AI agent：本站索引是 [/llms.txt](https://aieng-zh.cn/llms.txt)。其中列出的每个页面都有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：https://aieng-zh.cn/.well-known/search?q=<问题>。
 
-安装全部技能： `npx skills add fancyboi999/ai-engineering-from-scratch-zh`. 安装单个技能时加 `--skill <name>`. 支持 Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent。
+规范页面：https://aieng-zh.cn/skills.html
+
+安装全部技能：`npx skills add fancyboi999/ai-engineering-from-scratch-zh`。安装单个技能时加 `--skill <name>`。支持 Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent。
 
 ## 01 开始学习
 

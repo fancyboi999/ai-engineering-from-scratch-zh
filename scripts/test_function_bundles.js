@@ -70,6 +70,10 @@ async function smoke(name, root) {
     assert.equal(response.statusCode, 200, response.body.toString());
     assert.match(response.body.toString(), /data-server-rendered="true"/);
     assert.match(response.body.toString(), /\/og\/track\/[^" ]+\.png\?v=[a-f0-9]+/);
+    const markdown = await invoke(handler, `/certification.md?id=${encodeURIComponent(track.id)}&format=md`);
+    assert.equal(markdown.statusCode, 200, markdown.body.toString());
+    assert.match(markdown.headers['content-type'], /^text\/markdown/);
+    assert.match(markdown.body.toString(), /^# .+\n\n> 给 AI agent：/);
   } else if (name === 'lesson') {
     const lessons = Object.values(manifest(root, 'lesson-seo').lessons);
     for (const kind of ['course', 'certification']) {
@@ -83,7 +87,27 @@ async function smoke(name, root) {
       const markdown = await invoke(handler, url, { accept: 'text/markdown' });
       assert.equal(markdown.statusCode, 200);
       assert.match(markdown.headers['content-type'], /^text\/markdown/);
-      assert.equal(markdown.body.toString(), fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'zh.md'), 'utf8'));
+      // 课程 Markdown 在一级标题下多出固定的页头（agent 提示、阶段或认证项目、规范页面）；其余每行对应 docs/zh.md，
+      // 只有相对链接改成以 sourceUrl 为基准的 GitHub 绝对地址，代码围栏内不变。
+      const served = markdown.body.toString().split('\n');
+      const source = fs.readFileSync(path.join(ROOT, entry.path, 'docs', 'zh.md'), 'utf8').split('\n');
+      assert.match(served[2], /^> 给 AI agent：本站索引是 \[\/llms\.txt\]/);
+      assert.match(served[5], /^规范页面：https:\/\/aieng-zh\.cn\//);
+      const body = served.slice(0, 2).concat(served.slice(7));
+      assert.equal(body.length, source.length);
+      const doc = `${entry.sourceUrl.replace('/tree/', '/blob/')}/docs/zh.md`;
+      const rawDoc = doc.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      const links = line => Array.from(line.matchAll(/(!?)\[[^\]]*\]\(([^)\s]+)/g), match => ({ image: match[1], target: match[2] }));
+      const shape = line => line.replace(/\]\([^)\s]+/g, '](');
+      let fence = null;
+      body.forEach((line, at) => {
+        const open = /^\s*(`{3,}|~{3,})/.exec(source[at]);
+        if (open && (!fence || (open[1][0] === fence[0] && open[1].length >= fence.length))) fence = fence ? null : open[1];
+        if (fence || open) return assert.equal(line, source[at], `line ${at + 1}`);
+        assert.equal(shape(line), shape(source[at]), `line ${at + 1}`);
+        const expected = links(source[at]).map(({ image, target }) => (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target) ? target : new URL(target, image ? rawDoc : doc).href));
+        assert.deepEqual(links(line).map(link => link.target), expected, `line ${at + 1}`);
+      });
       if (kind === 'course') {
         const [, phaseDir, lessonDir] = /^phases\/([^/]+)\/([^/]+)$/.exec(entry.path);
         const cleanBase = `/learn/${phaseDir.replace(/^\d+-/, '')}/${lessonDir.replace(/^\d+-/, '')}`;
