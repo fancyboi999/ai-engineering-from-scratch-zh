@@ -13,7 +13,7 @@ const series = [
 module.exports = figure('fig-3-5c', {
   height: 340,
   title: "HiCache 保存 GPU 池淘汰的 prompt",
-  desc: "NVIDIA L4 上 Qwen3-8B 的 TTFT 中位数对不同 2,048-token system prompt 数，每点三个种子，对数刻度。GPU 池容纳 24,094 token。四份 prompt 时双方约 360 ms；16、32 份时默认 3,259、5,449 ms，HiCache 553、817 ms；64 份超过 GPU 与主机池合计容量，默认 6,821 ms，HiCache 3,610 ms。",
+  desc: "NVIDIA L4 上 Qwen3-8B 的 TTFT 中位数对不同 2,048-token system prompt 数，每点三个种子，对数刻度。GPU 池容纳 24,094 token。四份 prompt 时双方约 356 ms；16、32 份时默认 2,147、3,458 ms，HiCache 362、336 ms；64 份超过 GPU 与主机池合计容量，默认 5,047 ms，HiCache 2,609 ms。",
 }, f => {
   const c = chart(f, { x: 70, y: 64, w: 536, h: 222, xScale: 'log2', xDomain: [4, 64], yScale: 'log10', yDomain: [100, 10000], xTicks: [4, 8, 16, 32, 64], yTicks: [100, 300, 1000, 3000, 10000], xLabel: "不同的 2,048-token system prompt 数", yLabel: "TTFT 中位数，ms（对数刻度）" });
   for (const s of series) {

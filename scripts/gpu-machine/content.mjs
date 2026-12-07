@@ -74,7 +74,7 @@ export const INFO = {
     name: { l4: "GDDR6 中的权重", gb10: "LPDDR5X 中的权重" },
     is: { l4: "存放模型的内存区域。启动日志显示，Qwen3-8B 的 BF16 权重占 15.28 GB，FP8 检查点占 8.81 GB。", gb10: "存放模型的统一内存区域。启动日志显示，Qwen3-30B-A3B 的 BF16 权重占 57.75 GB，FP8 权重占 29.75 GB。" },
     does: { l4: "内存交错分布在 32 位通道上，因此每个封装都会保存每个张量的一部分。解码时，六个通道会同时读取全部权重。峰值带宽为 300 GB/s 时，读取 16.41 GB 需要 54.7 ms。单用户实测一步耗时 60.16 ms。", gb10: "该模型采用混合专家结构，因此每步解码只会读取 token 选中的专家。内存由 CPU 共用，带宽为 273 GB/s。" },
-    why: "这次读取决定了解码速度。减少一半字节数就能缩短单步时间：L4 单用户实测从 60.16 ms 降到 39.66 ms。",
+    why: "这次读取决定了解码速度。减少一半字节数就能缩短单步时间：L4 单用户实测从 60.16 ms 降到 39.65 ms。",
     without: "模型权重不存在。",
     lesson: lesson(P17 + "09-production-quantization", "生产环境中的量化"),
   },
@@ -113,14 +113,14 @@ export const INFO = {
 };
 
 export const SCENARIOS = [
-  { label: "L4 正常运行", note: "BF16、8 个用户、112.62 tok/s。", config: {} },
+  { label: "L4 正常运行", note: "BF16、8 个用户、112.48 tok/s。", config: {} },
   { label: "单用户", note: "读取权重决定单步时间：60.16 ms。", config: { users: 1 } },
   { label: "缓存池已满", note: "64 个请求中可运行 37 个，另有 27 个等待。", config: { users: 64 } },
-  { label: "64 个用户，FP8", note: "缓存池可容纳 142,369 个 token，吞吐 735.91 tok/s。", config: { dtype: "fp8", users: 64 } },
+  { label: "64 个用户，FP8", note: "缓存池可容纳 142,369 个 token，吞吐 736.22 tok/s。", config: { dtype: "fp8", users: 64 } },
   { label: "小缓存池与长前缀", note: "内存比例 0.74、共享前缀 2,048 个 token：部分前缀无法放入。", config: { workload: "shared", shared: 2048, frac: "0.74" } },
   { label: "同一场景，使用 FP8", note: "107,299 个 token 的容量可以保留全部前缀。", config: { workload: "shared", shared: 2048, frac: "0.74", dtype: "fp8" } },
   { label: "关闭 radix cache", note: "重新计算 4,096 个共享 token。", config: { workload: "shared", shared: 4096, radix: false } },
-  { label: "关闭 CUDA graphs", note: "60.63 ms 的单步耗时中，启动间隔为 0.47 ms。", config: { graphs: false, users: 1 } },
+  { label: "关闭 CUDA graphs", note: "60.65 ms 的单步耗时中，启动间隔为 0.49 ms。", config: { graphs: false, users: 1 } },
   { label: "显卡过热", note: "降频后，每步耗时 103.38 ms。", config: { clock: "hot", users: 1 } },
   { label: "GB10，单用户", note: "统一内存，每步耗时 32.52 ms。", config: { gpu: "gb10", users: 1 } },
   { label: "GB10 使用 FP8", note: "读取字节数减半，每步耗时 18.41 ms。", config: { gpu: "gb10", dtype: "fp8", users: 1 } },

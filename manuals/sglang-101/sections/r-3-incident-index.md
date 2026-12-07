@@ -9,7 +9,7 @@
 | 事故 | 症状 | 原因 | 修复或状态 | 章节 |
 |---|---|---|---|---|
 | 并发 32 时内存耗尽（[日志](manuals/sglang-101/capture/out/oom-exploratory.log)） | Metal 报告 `Insufficient Memory`，整个服务器进程树退出 | 池占用了启动时所见空闲内存的 87% | `--mem-fraction-static 0.4` | [3.2](#s-mem-fraction-static-and-startup-sizing) |
-| MLX 上的 `--disable-overlap-schedule`（[日志](manuals/sglang-101/capture/out/server-no-overlap.log)） | 首个真实 batch 报 `RuntimeError`，随后服务器通过 SIGQUIT 退出并终止进程树 | 非重叠路径仍调用 `FutureMap.stash`，张量位于两个设备 | 0.5.22 尚未解决，保持重叠开启 | [2.4](#s-the-overlap-scheduler) |
+| MLX 上的 `--disable-overlap-schedule`（[日志](manuals/sglang-101/capture/out/server-no-overlap.log)） | 首个真实 batch 报 `RuntimeError`，随后服务器通过 SIGQUIT 退出并终止进程树 | 非重叠路径仍调用 `FutureMap.stash`，张量位于两个设备 | 0.5.22 尚未解决，未在 1.0 上测试；保持重叠开启 | [2.4](#s-the-overlap-scheduler) |
 | 向进程组发 SIGTERM（[日志](manuals/sglang-101/capture/out/server-default.log)） | 关闭时日志报告崩溃 | 调度器子进程先退出，父进程进入崩溃路径，未排空请求 | 只向主进程发送 SIGTERM | [7.1](#s-operating-sglang) |
 | GB10 内存保护（[记录](manuals/sglang-101/capture/gpu/incidents/gb10-memory-guard-pauses.txt)） | 启动在调度器分配 KV 池时停止，未保留这些启动的服务器日志 | 主机保护守护进程暂停了调度器，其内存在 5 s 内增长至 36.7 GiB | 停止保护程序，或为服务器调整其配置 | [3.2](#s-mem-fraction-static-and-startup-sizing) |
 | GB10 驱动 `NV_ERR_NO_MEMORY`（[记录](manuals/sglang-101/capture/gpu/incidents/gb10-driver-no-memory.txt)） | 内核日志突发驱动内存不足信息 | 突发发生在首次启动的 2026-10-16，未保留当日服务器日志，无法逐一对应启动 | 后续捕获中各服务器均变为健康，应对健康状态告警，不能只凭该行 | [3.2](#s-mem-fraction-static-and-startup-sizing) |
@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | LinkedIn 实践报告，2026-02 | 小排序模型的 P99 延迟达数秒 | 分词、ZMQ 消息、垃圾回收、GIL 和调度器 | 批量分词、打分路径、预热后 `gc.freeze`（PR 9241） | [1.2](#s-check-that-the-server-is-healthy)、[2.1](#s-sglang-serve-and-the-three-processes) |
 | [#36889](https://github.com/sgl-project/sglang/issues/36889) | 接受 `--max-running-requests 8`，吞吐量却停在 2 条流 | Mamba 状态缓存把运行请求限制为 2 | 只有 info 日志报告此上限 | [2.2](#s-the-scheduler-loop-and-schedule-policy) |
-| [#8463](https://github.com/sgl-project/sglang/issues/8463) | 反复 `KV cache pool is full. Retract requests.`，随后健康检查失败 | retract 未能释放足够内存，反复发生 | 未修复即关闭；0.5.22 调度器会中止最后一个请求 | [2.3](#s-admission-and-retraction) |
+| [#8463](https://github.com/sgl-project/sglang/issues/8463) | 反复 `KV cache pool is full. Retract requests.`，随后健康检查失败 | retract 未能释放足够内存，反复发生 | 未修复即关闭；1.0.0 调度器会中止最后一个请求 | [2.3](#s-admission-and-retraction) |
 | [#26248](https://github.com/sgl-project/sglang/issues/26248) | retract 后 decode 从约每秒 429 降至 20 至 38 token | 未记录 | 因不活跃关闭 | [2.3](#s-admission-and-retraction) |
 | [#14972](https://github.com/sgl-project/sglang/issues/14972) | 开启重叠，使用率 94% 时出现 `KV cache pool is full`，随后分配失败 | retract 未计入晚一步完成的请求 | PR [#15626](https://github.com/sgl-project/sglang/pull/15626)未合并即关闭，0.5.22 调度器已处理此情况 | [2.4](#s-the-overlap-scheduler) |
 | [#34740](https://github.com/sgl-project/sglang/issues/34740) | 反分词工作量随输出长度平方增长 | 无法组成完整字符的字节 token 一直不能推进 offset | 未关闭 | [2.5](#s-streaming-stop-strings-and-the-openai-api) |
@@ -94,7 +94,7 @@
 | [#12591](https://github.com/sgl-project/sglang/issues/12591) | 分离后的 TTFT 高于单服务器 | 旧版 Mooncake 传输引擎 | 升级 Mooncake | [6.3](#s-prefill-decode-disaggregation) |
 | [#9266](https://github.com/sgl-project/sglang/issues/9266) | 64 个并发请求时报 `Prefill bootstrap failed` | 路由器的 prefill 客户端超时太短 | PR [#9803](https://github.com/sgl-project/sglang/pull/9803) | [6.3](#s-prefill-decode-disaggregation) |
 | [#9926](https://github.com/sgl-project/sglang/issues/9926) | `Aborted by AbortReq` 错误 | 客户端或路由器发起中止 | 检查传输前先查超时 | [6.3](#s-prefill-decode-disaggregation) |
-| Novita AI 实践报告，2026-01 | 分离与重叠使 TTFT 大幅恶化 | KV 传输等待下次内核启动 | 他们的参数不在 0.5.22 代码中 | [6.3](#s-prefill-decode-disaggregation) |
+| Novita AI 实践报告，2026-01 | 分离与重叠使 TTFT 大幅恶化 | KV 传输等待下次内核启动 | 他们的参数不在 0.5.22 和 1.0.0 代码中 | [6.3](#s-prefill-decode-disaggregation) |
 | [#22095](https://github.com/sgl-project/sglang/issues/22095) | GB200 NVL72 上吞吐量退化两倍 | SGLang 外的路由器变更版本 | 一起固定并测试路由器与引擎 | [6.4](#s-sgl-model-gateway) |
 | [#10608](https://github.com/sgl-project/sglang/issues/10608) | `cache_aware` 报 `Failed to select prefill/decode worker` | 分离和 Kubernetes 发现模式下的路由 | 用户改用轮询 | [6.4](#s-sgl-model-gateway) |
 | CERIT-SC 实践报告，2026-04 | 推理输出中出现工具调用，罕见挂起，循环占用 KV | prompt 很长的 agent 流量 | 32K 输出上限和 presence penalty | [7.1](#s-operating-sglang) |
@@ -104,4 +104,4 @@
 | [radixark/miles#3714](https://github.com/radixark/miles/issues/3714) | 权重传输报 `Message truncated` | 确定性服务将 NCCL 通道上限固定为 8，训练器使用 24 | 未关闭 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 | [radixark/miles#3277](https://github.com/radixark/miles/issues/3277) | retract 后，新 MoE 路由搭配旧对数概率 | 新权重下重新 prefill 覆盖了所记录路由 | 未关闭 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 
-来源：sections/ 下各节事故段落；capture/out/oom-exploratory.log、server-no-overlap.log、server-default.log；capture/gpu/incidents/gb10-memory-guard-pauses.txt、gb10-driver-no-memory.txt、l4-toolchain-failures.txt、l4-thermal-throttle.txt；capture/gpu/out-gb10/determinism.txt 和 deterministic-determinism.txt；v0.5.22 的 docs/cookbook/specbundle/specbundle_usage.mdx；表中链接的 GitHub issue 和 PR；capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt、capture/gpu/incidents/l4-tp-unbalanced-memory.txt、capture/gpu/incidents/l4-pd-mooncake-tcp-queue.txt、capture/gpu/incidents/l4-pd-summary-lines.txt、capture/gpu/incidents/l4-vllm-flashinfer-jit.txt、capture/gpu/incidents/gb10-boot-list.txt、capture/gpu/out-miles/true-on-policy-error.log、capture/gpu/out-miles/true-on-policy-fa3-error.log。
+来源：sections/ 下各节事故段落；capture/out/oom-exploratory.log、server-no-overlap.log、server-default.log；capture/gpu/incidents/gb10-memory-guard-pauses.txt、gb10-driver-no-memory.txt、l4-toolchain-failures.txt、l4-thermal-throttle.txt；capture/gpu/out-gb10/determinism.txt 和 deterministic-determinism.txt；v1.0.0 的 docs/cookbook/specbundle/specbundle_usage.mdx；表中链接的 GitHub issue 和 PR；capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt、capture/gpu/incidents/l4-tp-unbalanced-memory.txt、capture/gpu/incidents/l4-pd-mooncake-tcp-queue.txt、capture/gpu/incidents/l4-pd-summary-lines.txt、capture/gpu/incidents/l4-vllm-flashinfer-jit.txt、capture/gpu/incidents/gb10-boot-list.txt、capture/gpu/out-miles/true-on-policy-error.log、capture/gpu/out-miles/true-on-policy-fa3-error.log；录制于 SGLang 0.5.22 的捕获文件；正文提到 0.5.22 行为之处，对应 v0.5.22 的同名文件；SGLang v1.0.0 发布说明。

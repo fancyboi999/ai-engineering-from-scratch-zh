@@ -2,7 +2,7 @@
 id: sglang-serving
 title: 使用 SGLang 提供 LLM 服务
 code: LS
-subtitle: 启动、规划容量、测量并排查 SGLang 服务。基于上游 SGLang 0.5.22 手册与 GPU 捕获记录。
+subtitle: 启动、规划容量、测量并排查 SGLang 服务。基于 SGLang 1.0 手册；GPU 捕获记录来自 0.5.22。
 hue: 200
 sources: manuals/sglang-101
 source_hash: 1a42636253daec70
@@ -76,7 +76,7 @@ from: manuals/sglang-101/sections/r-1-flags-and-defaults.md, manuals/sglang-101/
 | `--kv-cache-dtype` | `auto` | 保持模型数据类型 |
 | `--stream-interval` | 1 | 每步后流式输出 |
 | `--tp-size` | 1 | 除非权重需要更多卡，否则用单 GPU |
-| `--cache-threshold` | 0.3 | 网关用于前缀亲和性的匹配率 |
+| `sgl-router --policy` | `round_robin` | 聊天流量传 `cache_aware`，并在每台服务器上设置 `--kv-events-config` |
 
 ## 修正这些错误
 type: troubleshooting

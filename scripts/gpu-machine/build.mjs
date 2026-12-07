@@ -259,7 +259,7 @@ const html = `<!DOCTYPE html>
           <p class="gm-label">结果 <span class="gm-status" data-gm-status data-status="served">已响应</span></p>
           <p class="gm-truth" data-gm-outcome></p>
           <p class="gm-muted" data-gm-measured></p>
-          <p class="gm-honest">这是交互模拟。页面不会在浏览器中运行模型。缓存池大小、权重大小、分块大小、单步时间、首 token 时间和吞吐量，均取自 SGLang 101 在 NVIDIA L4 与 NVIDIA GB10 上采用三个随机种子运行所得数据的中位数。接纳请求数和权重读取占比，是根据这些数据和公开带宽计算得出。页面会标出未实测的设置。动画速度便于阅读，未按真实时间缩放。</p>
+          <p class="gm-honest">这是交互模拟。页面不会在浏览器中运行模型。缓存池大小、权重大小、分块大小、单步时间、首 token 时间和吞吐量，均取自 SGLang 101 采用三个随机种子运行所得数据的中位数：NVIDIA L4 除高温降频那组外跑在 SGLang 1.0.0 上，NVIDIA GB10 跑在 SGLang 0.5.22 上。接纳请求数和权重读取占比，是根据这些数据和公开带宽计算得出。页面会标出未实测的设置。动画速度便于阅读，未按真实时间缩放。</p>
           <div class="gm-share">
             <button type="button" class="gm-btn" data-gm-copy>复制当前配置链接</button>
           </div>
@@ -295,9 +295,9 @@ const html = `<!DOCTYPE html>
       <h2>机器展示了什么</h2>
       <div class="gm-why-grid">
         <p><strong>Decode 就是读取内存。</strong>L4 上以 BF16 运行 Qwen3-8B 时，每步解码读取 16.41 GB 权重。按 300 GB/s 峰值带宽计算，至少需要 54.7 ms；单用户实测一步耗时 60.16 ms。此时 SM 在等待数据。</p>
-        <p><strong>读取字节更少，单步速度更快。</strong>L4 上的 FP8 权重为 8.81 GB。单用户每步降至 39.66 ms，释放的内存让 KV 缓存池从 24,094 扩大到 142,369 个 token。64 个用户时，输出速度从 250.85 提升到 735.91 tok/s。</p>
-        <p><strong>缓存池决定哪些请求能运行。</strong>只有池中有空间时，调度器才会接纳请求。64 个用户同时请求时，BF16 缓存池只能容纳 37 个，其余请求需要等待。内存比例为 0.74 时，四个 2,048-token 前缀无法同时放入，首 token 中位时间为 12.6 秒；共享前缀为 1,024 个 token 时则为 0.47 秒。</p>
-        <p><strong>启动间隔很短。</strong>未启用 CUDA graphs 时，每次 kernel 启动都要由主机发起。L4 单用户每步约 60 ms，启动间隔只增加 0.47 ms。相比读取权重的时间，启动路径影响很小。</p>
+        <p><strong>读取字节更少，单步速度更快。</strong>L4 上的 FP8 权重为 8.81 GB。单用户每步降至 39.65 ms，释放的内存让 KV 缓存池从 24,094 扩大到 142,369 个 token。64 个用户时，输出速度从 255.40 提升到 736.22 tok/s。</p>
+        <p><strong>缓存池决定哪些请求能运行。</strong>只有池中有空间时，调度器才会接纳请求。64 个用户同时请求时，BF16 缓存池只能容纳 37 个，其余请求需要等待。内存比例为 0.74 时，四个 2,048-token 前缀无法同时放入，首 token 中位时间为 12.2 秒；共享前缀为 1,024 个 token 时则为 0.49 秒。</p>
+        <p><strong>启动间隔很短。</strong>未启用 CUDA graphs 时，每次 kernel 启动都要由主机发起。L4 单用户每步约 60 ms，启动间隔只增加 0.49 ms。相比读取权重的时间，启动路径影响很小。</p>
       </div>
       <div class="gm-cta">
         <p>在你自己的 GPU 上测量。</p>

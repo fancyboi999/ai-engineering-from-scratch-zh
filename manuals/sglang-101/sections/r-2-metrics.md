@@ -46,4 +46,4 @@
 
 counter 覆盖服务器整个生命周期，两台服务器在抓取前运行的基准集合不同。默认服务器共计 286,134 个 prompt token，即 286,102 个流式 token 加 32 个。其中 182,079 来自缓存，生命周期比率为 0.64。每组标签各有一行 counter，先将各行求和，再相除。
 
-来源：v0.5.22 的 python/sglang/srt/observability/；capture/out/metrics.txt、no-radix-cache-metrics.txt、small-pool-metrics.txt。
+来源：v1.0.0 的 python/sglang/srt/observability/；capture/out/metrics.txt、no-radix-cache-metrics.txt、small-pool-metrics.txt；录制于 SGLang 0.5.22 的捕获文件；正文提到 0.5.22 行为之处，对应 v0.5.22 的同名文件；SGLang v1.0.0 发布说明。

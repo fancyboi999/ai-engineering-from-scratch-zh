@@ -6,6 +6,8 @@
 
 读完本节，你能用 `sglang serve` 启动 SGLang，说出它启动的三个进程，并从启动日志读出决定后续行为的数字。
 
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自我们在 SGLang 0.5.22 上的 Mac 运行。关于错误前缀的说明来自我们在 SGLang 1.0.0 上的 L4 运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 成本：一个 Python 线程做不完所有事 {#s-sglang-serve-and-the-three-processes-the-cost-one-python-thread-cannot-do-everything}
 
 语言模型服务器做两类工作。GPU 工作是前向传播，每几毫秒执行一次 prefill 或 decode。CPU 工作是周边的一切：解析 HTTP、应用聊天模板、分词、把 token ID 还原为文本，以及检查停止字符串。
@@ -22,7 +24,7 @@ LinkedIn 在 H100 和小型排序模型上测过：每秒 500 次查询时，仅
 
 **DetokenizerManager：** 第三个进程，将输出 token ID 逐小段转为文本，再送回 TokenizerManager。
 
-进程通过 ZMQ socket 通信。TokenizerManager 向 scheduler 发送 `TokenizedGenerateReqInput`，scheduler 向 detokenizer 发送 `BatchTokenIDOutput`，detokenizer 返回 `BatchStrOutput`。v0.5.22 默认用 pickle 序列化消息，因为 `SGLANG_USE_PICKLE_IPC` 为 true {{code}}。
+进程通过 ZMQ socket 通信。TokenizerManager 向 scheduler 发送 `TokenizedGenerateReqInput`，scheduler 向 detokenizer 发送 `BatchTokenIDOutput`，detokenizer 返回 `BatchStrOutput`。1.0.0 默认用 pickle 序列化消息，因为 `SGLANG_USE_PICKLE_IPC` 为 true {{code}}。
 
 ```figure
 id: fig-2-1
@@ -36,7 +38,7 @@ caption: 按编号读箭头。蓝框是 SGLang 进程，橄榄色框为客户端
 
 ## 上游运行的命令 {#s-sglang-serve-and-the-three-processes-the-command-we-ran}
 
-上游在 Apple silicon Mac 上使用 MLX 后端和 4-bit Qwen3 0.6B 模型。v0.5.22 推荐 `sglang serve`。旧命令 `python -m sglang.launch_server` 仍可用，但警告会指出推荐入口是 `sglang serve` {{code}}。
+上游在 Apple silicon Mac 上使用 MLX 后端和 4-bit Qwen3 0.6B 模型。1.0.0 推荐 `sglang serve`。旧命令 `python -m sglang.launch_server` 仍可用，但警告会指出推荐入口是 `sglang serve` {{code}}。在 1.0.0 的 L4 上，`python -m sglang.launch_server` 遇到错误参数时也会打印 `sglang serve: error:`，所以这个前缀可能来自两种命令中的任何一种。
 
 ```listing
 title: 所有默认捕获的服务命令
@@ -48,9 +50,15 @@ SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit --disab
 
 三个参数不是默认值，且都有意设置。`--enable-cache-report` 在每个 OpenAI 风格响应中添加缓存 token 数，[第 2.5 节](#s-streaming-stop-strings-and-the-openai-api)会展示。`--enable-metrics` 开启 `/metrics` 端点，[第 5.2 节](#s-the-metrics-endpoint)会读取它。`--mem-fraction-static 0.4` 限制 KV 池，[第 3.2 节](#s-mem-fraction-static-and-startup-sizing)解释不加它时上游遇到的崩溃。
 
-日志对另一个参数提出异议。SGLang 文档的 Apple silicon 页面要求传 `--disable-cuda-graph`，但日志第二行说该参数“已弃用，将在未来版本移除”，替代项是 `--cuda-graph-backend-{decode,prefill}=disabled`。
+日志对另一个参数提出异议。在 0.5.22 中，SGLang 文档的 Apple silicon 页面传入 `--disable-cuda-graph`，但日志第二行说该参数“已弃用，将在未来版本移除”，替代项是 `--cuda-graph-backend-{decode,prefill}=disabled`。
 
-文档与代码冲突，以代码为准。该参数在 v0.5.22 仍可用，但应在后续版本移除前替换。
+SGLang 1.0.0 移除了这个参数。传入它的启动会直接失败，错误信息给出 `--disable-decode-cuda-graph --disable-prefill-cuda-graph` {{code}}。1.0.0 的 Apple 页面传入这两个参数，所以在 1.0 上这样启动服务：
+
+```bash
+SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit \
+  --disable-decode-cuda-graph --disable-prefill-cuda-graph \
+  --host 127.0.0.1 --port 30000 --enable-cache-report --enable-metrics --mem-fraction-static 0.4
+```
 
 ## 先读启动日志 {#s-sglang-serve-and-the-three-processes-read-the-startup-log-before-anything-else}
 
@@ -93,7 +101,7 @@ lang: text
 [2026-10-16 13:58:08] The server is fired up and ready to roll!
 ```
 
-`/freeze_gc` 有它的历史。LinkedIn 观察到每隔几秒发生 100至300 ms 的垃圾回收停顿，用预热加 `gc.freeze()` 修复 {{field LinkedIn 2026-02}}。v0.5.22 会在预热后自动做同样的事，scheduler 与 detokenizer 也包括在内 {{code}}。
+`/freeze_gc` 有它的历史。LinkedIn 观察到每隔几秒发生 100至300 ms 的垃圾回收停顿，用预热加 `gc.freeze()` 修复 {{field LinkedIn 2026-02}}。1.0.0 会在预热后自动做同样的事，scheduler 与 detokenizer 也包括在内 {{code}}。
 
 ## 关闭日志中的进程 {#s-sglang-serve-and-the-three-processes-the-processes-in-the-shutdown-log}
 
@@ -123,4 +131,4 @@ lang: text
 - 先读关闭日志退出码，再判断是否崩溃。
 ```
 
-来源： python/sglang/srt/entrypoints/engine.py (Engine docstring 和 process launch), python/sglang/srt/managers/io_struct.py, python/sglang/srt/environ.py (SGLANG_USE_PICKLE_IPC), python/sglang/srt/managers/scheduler_components/request_receiver.py, python/sglang/launch_server.py, python/sglang/srt/entrypoints/http_server.py (warm-up 和 /freeze_gc), python/sglang/srt/arg_groups/fields/serving.py，v0.5.22; docs/docs/hardware-platforms/apple_metal.mdx，v0.5.22; capture/out/server-default.command.txt 和 capture/out/server-default.log; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn", 2026-02-20, https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin.
+来源： capture/gpu/out-l4/smoke-1.0/removed-flags.txt, python/sglang/srt/entrypoints/engine.py (Engine docstring 和 process launch), python/sglang/srt/managers/io_struct.py, python/sglang/srt/environ.py (SGLANG_USE_PICKLE_IPC), python/sglang/srt/managers/scheduler_components/request_receiver.py, python/sglang/launch_server.py, python/sglang/srt/entrypoints/http_server.py (warm-up 和 /freeze_gc), python/sglang/srt/arg_groups/fields/serving.py，v1.0.0; docs/docs/hardware-platforms/apple_metal.mdx，v1.0.0; capture/out/server-default.command.txt 和 capture/out/server-default.log; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn", 2026-02-20, https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin; 捕获文件记录于 SGLang 0.5.22; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.
