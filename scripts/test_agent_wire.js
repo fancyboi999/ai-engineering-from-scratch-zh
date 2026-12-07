@@ -100,7 +100,7 @@ test('real REST wire preserves Chinese source, GET/HEAD parity and typed error p
   const entry = await read.json();
   assert.equal(entry.markdown, fs.readFileSync(path.join(__dirname, '..', sourcePath, 'docs/zh.md'), 'utf8'));
   assert.match(entry.sourceUrl, /fancyboi999\/ai-engineering-from-scratch-zh\/blob\/main\/.*\/docs\/zh\.md$/);
-  assert.equal(read.headers.get('ratelimit'), null);
+  assert.match(read.headers.get('ratelimit'), /^"client-instance";r=\d+;t=\d+$/);
   const head = await fetch(base + '/api/v1/resource?path=' + encodeURIComponent(sourcePath), { method: 'HEAD' });
   assert.equal(head.status, 200); assert.equal(await head.text(), '');
   for (const header of ['content-type', 'content-length', 'cache-control', 'vary', 'x-api-version', 'link']) assert.equal(head.headers.get(header), read.headers.get(header));

@@ -13,6 +13,8 @@ const SOURCES = [
   { type: 'Cheat sheet', dir: 'cheatsheets', url: name => (name === 'index' ? '/cheatsheets' : `/cheatsheets/${name}`) },
   { type: 'Phase', dir: 'hubs/phase', url: name => `/phase/${name}` },
   { type: 'Glossary', dir: 'hubs/glossary', url: name => `/glossary/${name}` },
+  { type: 'Comparison', dir: 'hubs/compare', url: name => `/compare/${name}` },
+  { type: 'How-to guide', dir: 'hubs/how-to', url: name => `/how-to/${name}` },
 ];
 const DROP = /<(script|style|svg|textarea|nav|form|button|template|noscript)\b[\s\S]*?<\/\1>/gi;
 

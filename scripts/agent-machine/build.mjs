@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import * as k from "./kit/iso-kit.mjs";
 import * as Gm from "./geometry.mjs";
 import { CONCEPT, INFO, PART_ORDER, SCENARIOS, TOUR } from "./content.mjs";
+import { importBundle, sample } from "../machine-import/bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -64,10 +65,18 @@ const DATA = {
 };
 DATA.STOPS.verifier = round(Gm.STOPS.verifier);
 
+const IMPORT = importBundle(join(HERE, "import.mjs"));
+const SAMPLES = [
+  sample(join(HERE, "samples", "agent-spans.jsonl"), "Span JSON Lines", "10 个 span：记忆、检索、一次超时的工具调用及其重试、一次未通过的检查，最后通过"),
+  sample(join(HERE, "samples", "agent-otlp.json"), "OTLP JSON", "8 个带 gen_ai 属性的 span：一次被拒绝的工具调用、一次超时和一次重试"),
+];
+
 const script = [
   module("kit/iso-kit.mjs", "K"),
   module("model.mjs", "M"),
   `const D = ${JSON.stringify(DATA)};`,
+  IMPORT.script,
+  `const MI_SAMPLES = ${JSON.stringify(SAMPLES)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
   ...(STUDIO ? [readFileSync(join(HERE, "export.js"), "utf8")] : []),
 ].join("\n");
@@ -139,7 +148,7 @@ const html = `<!DOCTYPE html>
       var poster = /[?&]poster(?:=([a-z0-9]))?\\b/.exec(location.search); if (poster) root.setAttribute('data-poster', poster[1] || '1');
     })();
   </script>
-  <style>${kitCss}${css}</style>
+  <style>${kitCss}${css}${IMPORT.css}</style>
 </head>
 <body data-am-depth="intro">
   <a href="#main" class="skip-link">跳到正文</a>
@@ -164,6 +173,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="am-btn" data-am-repair>修复</button>
           <button type="button" class="am-btn" data-am-explode aria-pressed="false">展开</button>
           <button type="button" class="am-btn" data-am-reset>重置</button>
+          <button type="button" class="am-btn" data-am-import aria-haspopup="dialog">载入执行轨迹</button>
         </div>
         <div class="am-switches">
           <label class="am-switch"><input type="checkbox" id="am-retrieval" checked><span>检索</span></label>
@@ -223,14 +233,15 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="am-tab-trace" aria-controls="am-panel-trace" aria-selected="false" tabindex="-1" data-am-tab="trace">执行轨迹</button>
         </div>
         <div class="am-panel" id="am-panel-run" role="tabpanel" aria-labelledby="am-tab-run" data-am-panel="run">
+          <div data-am-import-banner hidden></div>
           <p class="am-label">请求</p>
-          <p class="am-request">比较四月和五月的云账单。支出增加了多少？</p>
+          <p class="am-request" data-am-request>比较四月和五月的云账单。支出增加了多少？</p>
           <p class="am-label">当前上下文</p>
           <ul class="am-context" data-am-context><li>空</li></ul>
           <p class="am-label">输出 <span class="am-status" data-am-status data-status="idle">等待中</span></p>
           <p class="am-output" data-am-output>尚无答案。</p>
           <p class="am-truth" data-am-truth></p>
-          <p class="am-honest">这是模拟。模型步骤由固定脚本读取车架卡片并选择下一步，浏览器中没有运行真实模型。账单、算术和检查都实际执行。时间是模拟设定的固定成本，并非实测。</p>
+          <p class="am-honest" data-am-honest>这是模拟。模型步骤由固定脚本读取车架卡片并选择下一步，浏览器中没有运行真实模型。账单、算术和检查都实际执行。时间是模拟设定的固定成本，并非实测。</p>
           <div class="am-share">
             <button type="button" class="am-btn" data-am-share>复制当前配置链接</button>
           </div>

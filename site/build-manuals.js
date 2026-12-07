@@ -9,6 +9,7 @@ const { localPath, within } = require('./build-projects.js');
 const figkit = require('../manuals/_shared/figkit.js');
 const { validateSvg } = require('../manuals/_shared/svg.js');
 const code = require('./lib/code.js');
+const { documentMarkdown } = require('../lib/html-markdown');
 
 const ROOT = path.resolve(__dirname, '..');
 const MANUALS = path.join(ROOT, 'manuals');
@@ -663,7 +664,7 @@ function blockHtml(block, doc, manual, acc) {
     }
     case 'figure-index': return tableHtml(['图', '图中说明的结论'], [...manual.figures.values()].map(figure => ({ accent: figure.accent, cells: [`<a class="m-xref" href="#${figure.id}">${figure.number}</a>`, figure.claimHtml] })));
     case 'contents': return tocHtml(manual, 'web');
-    case 'listing': return `<figure class="m-listing" data-source="${escapeHtml(block.source)}">${code.render(block.code, block.lang, { extra: `<span class="m-listing-title">${inline(block.title)}</span>${evidenceLink(evidenceUrl(block.sourceFile, where))}` })}${block.note ? `<figcaption class="m-listing-note">${inline(block.note)}</figcaption>` : ''}</figure>`;
+    case 'listing': return `<figure class="m-listing" data-source="${escapeHtml(block.source)}">${code.render(block.code, block.lang, { extra: ` <span class="m-listing-title">${inline(block.title)}</span> ${evidenceLink(evidenceUrl(block.sourceFile, where))}` })}${block.note ? `<figcaption class="m-listing-note">${inline(block.note)}</figcaption>` : ''}</figure>`;
     case 'takeaways': return `<aside class="m-takeaways"><div class="m-box-label">${TAKEAWAYS_LABEL}</div><ul>${block.items.map(item => `<li>${inline(item)}</li>`).join('')}</ul></aside>`;
     case 'rule': return `<aside class="m-rule"><div class="m-box-label">${escapeHtml(block.label)}</div><p>${inline(block.quote)}</p></aside>`;
     case 'lab-runs': return labRunsHtml(manual, where);
@@ -974,14 +975,38 @@ function sectionPage(manual, order, index, targets, modified) {
 
 function writeSections(manual, siteDir = SITE) {
   const dir = path.join(siteDir, 'manual', `manual-${manual.id}`);
+  const markdownDir = path.join(siteDir, 'agent-pages', 'manual', `manual-${manual.id}`);
   fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(markdownDir, { recursive: true, force: true });
+  fs.rmSync(path.join(siteDir, 'agent-pages', `manual-${manual.id}.md`), { force: true });
   if (manual.status !== 'ready') return 0;
   const order = readingOrder(manual);
   const targets = sectionTargets(manual);
   const pages = new Map(manualSectionPages(manual).map(page => [page.href, page.lastmod]));
   fs.mkdirSync(dir, { recursive: true });
-  order.forEach(({ doc }, index) => fs.writeFileSync(path.join(dir, `${doc.anchor.replace(/^s-/, '')}.html`), sectionPage(manual, order, index, targets, pages.get(sectionHref(manual, doc))), 'utf8'));
+  fs.mkdirSync(markdownDir, { recursive: true });
+  order.forEach(({ doc }, index) => {
+    const name = doc.anchor.replace(/^s-/, '');
+    const html = sectionPage(manual, order, index, targets, pages.get(sectionHref(manual, doc)));
+    fs.writeFileSync(path.join(dir, `${name}.html`), html, 'utf8');
+    fs.writeFileSync(path.join(markdownDir, `${name}.md`), documentMarkdown(html, `${SITE_ORIGIN}${sectionHref(manual, doc)}`), 'utf8');
+  });
+  fs.writeFileSync(path.join(siteDir, 'agent-pages', `manual-${manual.id}.md`), manualMarkdown(manual), 'utf8');
   return order.length;
+}
+
+// llms.txt 逐条列出手册小节，与手册 Markdown 页面的小节列表同一来源。
+function manualSectionLinks(manual) {
+  return readingOrder(manual).map(({ doc }) => `- [${doc.kind === 'front' ? '' : `${doc.id} `}${doc.title}](${SITE_ORIGIN}${sectionHref(manual, doc)})：${sectionDescription(doc)}`);
+}
+
+// 整本手册的 HTML 超过 50 万字符，Markdown 版本只列出各小节；每个小节在自己的 URL 上另有 Markdown。
+function manualMarkdown(manual) {
+  const lines = [`# ${manual.title}：${manual.subtitle}`, '', `规范页面：${SITE_ORIGIN}/${pageName(manual.id)}`, '', `${manual.summary} 固定版本：${manual.pin.subject} ${manual.pin.version}。`, '',
+    '本 Markdown 页面列出手册的各个小节。HTML 页面在一页内包含全文。下面每个小节都在自己的 URL 上提供 Markdown。', '', '## 小节', ''];
+  lines.push(...manualSectionLinks(manual));
+  lines.push('', `[全部手册](${SITE_ORIGIN}/manuals.html) | [课程索引](${SITE_ORIGIN}/llms.txt)`, '');
+  return lines.join('\n');
 }
 
 function indexPage(listed) {
@@ -1076,6 +1101,9 @@ function writeWeb(manuals, siteDir = SITE, options = {}) {
     if (fs.existsSync(sectionRoot)) {
       for (const name of fs.readdirSync(sectionRoot).filter(file => /^manual-[a-z0-9-]+$/.test(file))) fs.rmSync(path.join(sectionRoot, name), { recursive: true, force: true });
     }
+    fs.rmSync(path.join(siteDir, 'agent-pages', 'manual'), { recursive: true, force: true });
+    const agentPages = path.join(siteDir, 'agent-pages');
+    for (const name of fs.existsSync(agentPages) ? fs.readdirSync(agentPages).filter(file => /^manual-[a-z0-9-]+\.md$/.test(file)) : []) fs.rmSync(path.join(agentPages, name));
   }
   for (const manual of manuals) {
     fs.writeFileSync(path.join(siteDir, pageName(manual.id)), webPage(manual), 'utf8');
@@ -1085,7 +1113,10 @@ function writeWeb(manuals, siteDir = SITE, options = {}) {
   if (options.only) return null;
   const listed = manuals.filter(manual => options.drafts || manual.status === 'ready');
   fs.writeFileSync(path.join(siteDir, 'manuals-data.js'), `window.AIFS_MANUALS = ${JSON.stringify(listed.map(manualSummary), null, 2)};\n`, 'utf8');
-  fs.writeFileSync(path.join(siteDir, 'manuals.html'), indexPage(listed), 'utf8');
+  const index = indexPage(listed);
+  fs.writeFileSync(path.join(siteDir, 'manuals.html'), index, 'utf8');
+  fs.mkdirSync(path.join(siteDir, 'agent-pages'), { recursive: true });
+  fs.writeFileSync(path.join(siteDir, 'agent-pages', 'manuals.md'), documentMarkdown(index, `${SITE_ORIGIN}/manuals.html`), 'utf8');
   return listed.length;
 }
 
@@ -1131,6 +1162,7 @@ module.exports = {
   inlineHtml,
   loadAll,
   loadManual,
+  manualSectionLinks,
   manualSectionPages,
   sectionHref,
   newInline,

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { ORIGIN, SEARCH_PATH, agentMeta } = require('../lib/agent-search');
+const { ORIGIN, SEARCH_PATH, agentMeta, agentDirectiveHtml, withAgentDirective, withMarkdownDirective } = require('../lib/agent-search');
 
 const SITE = __dirname;
 const ROOT = path.join(SITE, '..');
@@ -160,6 +160,52 @@ function injectAgentMeta(siteDir = SITE) {
   return changed;
 }
 
+// 页面是否有对应的 Markdown 版本（.md URL 或 Accept: text/markdown）。没有的页面只给索引与搜索提示。
+function hasMarkdown(siteDir, rel) {
+  const parts = rel.split(path.sep);
+  if (['lessons', 'practice', 'interviews'].includes(parts[0])) return true;
+  if (parts[0] === 'hubs') return ['phase', 'glossary', 'compare', 'how-to', 'index'].includes(parts[1]);
+  // 速查表、手册小节、项目与阶段页的 Markdown 由各自构建器写进 agent-pages 的同名路径。
+  if (['cheatsheets', 'manual', 'project'].includes(parts[0])) {
+    const twin = (parts[0] === 'project' ? parts.join('/').replace(/\/index\.html$/, '') : parts.join('/')).replace(/\.html$/, '');
+    return fs.existsSync(path.join(siteDir, 'agent-pages', `${twin}.md`));
+  }
+  if (parts.length !== 1) return false;
+  const name = parts[0].replace(/\.html$/, '');
+  return name === 'index' || name === 'lesson' || name === 'certification' || fs.existsSync(path.join(siteDir, 'agent-pages', `${name}.md`));
+}
+
+function injectAgentDirective(siteDir = SITE) {
+  let changed = 0;
+  for (const file of htmlFiles(siteDir)) {
+    const source = fs.readFileSync(file, 'utf8');
+    const markdown = hasMarkdown(siteDir, path.relative(siteDir, file));
+    // 已跟踪的根页面带着上次构建写入的提示；页面新增或失去 Markdown 版本时换成对应的句子。
+    const output = withAgentDirective(source.replace(agentDirectiveHtml({ markdown: !markdown }), () => agentDirectiveHtml({ markdown })), { markdown });
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
+function markdownFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return markdownFiles(full);
+    return entry.name.endsWith('.md') ? [full] : [];
+  });
+}
+
+function injectMarkdownDirective(siteDir = SITE) {
+  let changed = 0;
+  for (const file of markdownFiles(path.join(siteDir, 'agent-pages'))) {
+    const source = fs.readFileSync(file, 'utf8');
+    const output = withMarkdownDirective(source);
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
 function build() {
   if (!fs.existsSync(path.join(ROOT, 'generated/agent-content.json'))) {
     console.log('缺少 generated/agent-content.json，已跳过 Agent 搜索索引；先运行 node site/build.js 生成它。');
@@ -168,9 +214,12 @@ function build() {
   const passages = writeSearchIndex();
   const split = splitLlms();
   const pages = injectAgentMeta();
+  const directives = injectAgentDirective();
+  const markdown = injectMarkdownDirective();
   console.log(`已写入 ${passages} 个搜索段落到 generated/agent-search.json；${split ? '已把 llms.txt 拆成精简索引和 llms-full.txt' : 'llms.txt 已是拆分后的版本'}；已为 ${pages} 个页面补上 Agent 搜索元数据。`);
+  console.log(`已在 ${directives} 个 HTML 页面和 ${markdown} 个 Markdown 页面加入 Agent 提示。`);
 }
 
-module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, build, SEARCH_HEADING };
+module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, injectAgentDirective, injectMarkdownDirective, hasMarkdown, build, SEARCH_HEADING };
 
 if (require.main === module) build();

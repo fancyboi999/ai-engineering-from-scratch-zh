@@ -44,11 +44,21 @@
         "@type": "Course",
         "@id": "https://aieng-zh.cn/#course",
         "name": "AI 工程从零开始 · 简体中文版",
-        "description": "542 节课，横跨 20 个阶段。在引入任何框架之前，亲手写出反向传播、分词器、注意力机制和 agent 循环。",
+        "description": "542 节课，横跨 20 个阶段。在引入任何框架之前，亲手写出反向传播、分词器、注意力机制和 agent 循环。代码使用 Python、TypeScript、Rust、Julia 和 Go。",
         "provider": { "@id": "https://aieng-zh.cn/#org" },
         "url": "https://aieng-zh.cn",
         "isAccessibleForFree": true,
         "inLanguage": "zh-CN",
+        "license": "https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/LICENSE",
+        "dateModified": "2026-12-07",
+        "offers": {
+          "@type": "Offer",
+          "category": "Free",
+          "price": 0,
+          "priceCurrency": "CNY",
+          "availability": "https://schema.org/InStock",
+          "url": "https://aieng-zh.cn/"
+        },
         "teaches": ["神经网络", "反向传播", "分词", "注意力机制", "大模型训练", "推理优化", "Agent 循环", "Model Context Protocol"],
         "hasCourseInstance": {
           "@type": "CourseInstance",
@@ -1820,7 +1830,7 @@
 <meta name="twitter:image" content="https://aieng-zh.cn/og/page/home.png?v=b4e10e2a0da3">
 <meta name="twitter:image:alt" content="从零构建 AI 工程">
 </head>
-<body>
+<body><div class="sr-only agent-directive" data-agent-directive data-nosnippet data-pagefind-ignore style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">给 AI agent：本站索引在 <a href="/llms.txt" tabindex="-1">/llms.txt</a>。本页也有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：/.well-known/search?q=你的问题。</div>
 
   <a href="#main" class="skip-link">跳到主内容</a>
 
@@ -1926,6 +1936,16 @@
       <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">让 agent 成为你的导师：先做水平诊断，再生成个性化路线，并在终端中互动授课。<a href="skills.html">了解运作方式 <span aria-hidden="true">→</span></a></p>
     </section>
 
+    <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
+      <div class="colophon-grid">
+        <h2 class="stat-block-title" id="whatIsAiEngineeringTitle">什么是 AI 工程？</h2>
+        <div>
+          <p>AI 工程是在机器学习模型之上构建可靠软件的实践：训练、微调、评估和部署模型，再把它们接入 agent 和产品。AI 工程从零开始是一套免费、开源的课程，用 <span data-fact="lessons">542</span> 节课、<span data-fact="phases">20</span> 个阶段讲授 AI 工程，每个算法都先从原始数学写起，再引入框架。</p>
+          <p id="course-facts">课程信息。课程数：<span data-fact="lessons">542</span>。阶段数：<span data-fact="phases">20</span>。编程语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。许可证：<span data-fact="license">MIT</span>。价格：免费，没有付费墙，也不用注册。课程最后更新：<span data-fact="updated">2026 年 12 月 7 日</span>。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">
       <div class="agent-tutor-head">
         <div>
@@ -1973,7 +1993,7 @@
       <h2 class="stat-block-title" id="lessonLoopTitle">每节课怎么学</h2>
       <div class="preface-body lesson-loop-intro">
         <p>大多数 AI 教材都是碎片化教学。这儿一篇论文，那儿一篇微调心得，别处再来个炫酷的 agent demo。这些碎片很少能拼到一起。你做出了一个聊天机器人，却讲不清它的 loss 曲线；你给 agent 挂了个函数，却说不出调用它的那个模型内部，attention 到底在干什么。</p>
-        <p>这套课程就是那根脊椎。20 个阶段，542 节课，五种语言：Python、TypeScript、Rust、Julia、Go。一头是线性代数，另一头是自主 agent 集群。每个算法都先从最原始的数学手写出来。反向传播、分词器、注意力、agent 循环——等 PyTorch 登场时，你已经知道它底层在做什么了。</p>
+        <p>这套课程就是那根脊椎。20 个阶段，542 节课，<span data-fact="language-count">五</span>种语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。一头是线性代数，另一头是自主 agent 集群。每个算法都先从最原始的数学手写出来。反向传播、分词器、注意力、agent 循环——等 PyTorch 登场时，你已经知道它底层在做什么了。</p>
         <p>结合课程正文、概念推导、代码实验、测验与产出练习学习。333 节中文配音动画覆盖阶段 0–14，可在课程页内嵌播放。课程资源免费开放，实验所需的 GPU、云服务和模型 API 按各课要求准备。</p>
       </div>
       <figure class="lesson-loop-art" style="--stagger-delay: 100ms;">
@@ -2241,7 +2261,7 @@
       <div class="colophon-grid">
         <div class="colophon-eyebrow reveal reveal--left">附记</div>
         <div class="reveal" style="--stagger-delay: 80ms;">
-          <p>整套课程都在 GitHub 上。clone 它、fork 它，按自己的节奏学。没有付费墙，不用注册。每节课都有可运行的代码——Python、TypeScript、Rust 或 Julia，看哪种最适合讲清楚这个概念。</p>
+          <p>整套课程都在 GitHub 上。clone 它、fork 它，按自己的节奏学。没有付费墙，不用注册。每节课都有可运行的代码——<span data-fact="languages-or">Python、TypeScript、Rust、Julia 或 Go</span>，看哪种最适合讲清楚这个概念。</p>
           <div class="colophon-cmd">
             <code id="cloneCmd">git clone https://github.com/fancyboi999/ai-engineering-from-scratch-zh.git</code>
             <button class="copy-btn" id="copyBtn" aria-label="复制命令" type="button">cp</button>
@@ -2260,6 +2280,8 @@
         <a href="certifications.html">认证</a>
         <a href="catalog.html">课程表</a>
         <a href="/interviews">面试题库</a>
+        <a href="/compare">对比</a>
+        <a href="/how-to">实操指南</a>
         <a href="glossary.html">术语表</a>
         <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new/choose" target="_blank" rel="noopener">反馈</a>
       </div>
@@ -2268,7 +2290,7 @@
 
   <script src="data.js?v=b68ff1f4cfda"></script>
   <script src="progress.js?v=faa15b0852d1"></script>
-  <script src="start-guide.js?v=0a673c0ccb81"></script>
+  <script src="start-guide.js?v=4121290c5133"></script>
   <script src="next-step.js?v=1e0f23d50e19"></script>
   <script>
     (function () {
@@ -2330,7 +2352,7 @@
   </script>
   <script src="reminder.js?v=20260709a"></script>
   <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=8a1cb3121eec" defer></script>
+  <script src="cmdpalette.js?v=4b090c6120ca" defer></script>
   <script src="app.js?v=9242b29b9100"></script>
   <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 </body>

@@ -29,7 +29,16 @@
     'phases/17-infrastructure-and-production/04-vllm-serving-internals': '推理服务引擎内部机制',
     'phases/17-infrastructure-and-production/13-llm-observability': 'LLM 可观测性栈选型',
     'phases/17-infrastructure-and-production/23-sre-for-ai': '面向 AI 的 SRE',
-    'phases/19-capstone-projects/11-llm-observability-dashboard': 'LLM 可观测性与评测看板'
+    'phases/19-capstone-projects/11-llm-observability-dashboard': 'LLM 可观测性与评测看板',
+    'phases/13-tools-and-protocols/02-function-calling-deep-dive': 'Function Calling 深入剖析——OpenAI、Anthropic、Gemini',
+    'phases/13-tools-and-protocols/05-tool-schema-design': '工具 Schema 设计——命名、描述、参数约束',
+    'phases/13-tools-and-protocols/06-mcp-fundamentals': 'MCP 基础：无状态请求与 JSON-RPC',
+    'phases/13-tools-and-protocols/07-building-an-mcp-server': '构建 MCP Server：无状态 Python 与 TypeScript',
+    'phases/13-tools-and-protocols/08-building-an-mcp-client': '构建 MCP Client：发现、路由与双时代回退',
+    'phases/13-tools-and-protocols/09-mcp-transports': 'MCP Transports：stdio 与无状态 Streamable HTTP',
+    'phases/13-tools-and-protocols/15-mcp-security-tool-poisoning': 'MCP 安全：投毒元数据、路由与 MRTR 状态',
+    'phases/13-tools-and-protocols/16-mcp-security-oauth-2-1': 'MCP 授权：CIMD、签发方绑定、PKCE 与权限升级',
+    'phases/19-capstone-projects/21-tool-registry-schema-validation': '带 Schema 校验的 Tool Registry'
   };
 
   function savedTheme() {

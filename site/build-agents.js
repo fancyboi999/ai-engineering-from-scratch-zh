@@ -2,21 +2,50 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ORIGIN, PAGES } = require('../lib/agent-content');
 const { agentFrontMatter } = require('../lib/agent-search');
+const { htmlToMarkdown } = require('../lib/html-markdown');
+const { loadLandscape, publicData } = require('./build-landscape');
 
 const ROOT = path.join(__dirname, '..');
 const REPO = 'https://github.com/fancyboi999/ai-engineering-from-scratch-zh';
 
+// 没有 Markdown 源、内容由浏览器填充的页面：构建时把列表写进 HTML 再转换，Markdown 才不缺内容。
+const LISTED_PAGES = ['landscape.html'];
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+}
+
+function landscapeHtml(data) {
+  let html = '';
+  let group = null;
+  for (const category of data.categories) {
+    const entries = data.entries.filter(entry => (entry.categories || [entry.category]).includes(category.id));
+    if (!entries.length) continue;
+    if (category.group !== group) {
+      group = category.group;
+      html += `<h2>${escapeHtml(group)}</h2>`;
+    }
+    const items = entries.map(entry => {
+      const license = entry.open_source ? '开源' : '闭源';
+      const links = [`<a href="${escapeHtml(entry.url)}">官网</a>`].concat(entry.repo ? [`<a href="${escapeHtml(entry.repo)}">源码</a>`] : []).join(' · ');
+      return `<li><a href="/landscape#tool=${encodeURIComponent(entry.slug)}">${escapeHtml(entry.name)}</a>（${license}）：${escapeHtml(entry.description)} ${links}</li>`;
+    }).join('');
+    html += `<h3>${escapeHtml(category.name)}</h3><p>${escapeHtml(category.summary)}</p><ul>${items}</ul>`;
+  }
+  return html;
+}
+
+function withListings(html, filename, { landscape = () => publicData(loadLandscape()) } = {}) {
+  if (filename === 'landscape.html') {
+    const listing = landscapeHtml(landscape());
+    return listing ? html.replace(/(<div\b[^>]*\bid="landscapeGrid"[^>]*>)<\/div>/, (_, open) => `${open}${listing}</div>`) : html;
+  }
+  return html;
+}
+
 function pageMarkdown(html, filename) {
-  const content = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
   const title = html.match(/<title>(.*?)<\/title>/i)?.[1] || filename;
-  const text = content.replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_, level, value) => '\n\n' + '#'.repeat(Number(level)) + ' ' + value + '\n\n')
-    .replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, value) => `[${value.replace(/<[^>]*>/g, '').trim()}](${new URL(href.replace(/&amp;/g, '&'), ORIGIN + '/' + filename).href})`)
-    .replace(/<li\b[^>]*>/gi, '\n- ').replace(/<\/(?:p|div|section|ul|ol|pre)>/gi, '\n\n')
-    .replace(/<br\s*\/?\s*>/gi, '\n').replace(/<[^>]*>/g, '')
-    .replace(/&(?:amp|lt|gt|quot|apos|nbsp);/g, entity => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&nbsp;': ' ' })[entity])
-    .replace(/[ \t]+/g, ' ').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const text = htmlToMarkdown(html, { base: ORIGIN + '/' + filename, keepHeading: true }).body;
   return `${agentFrontMatter()}# ${title}\n\n规范页面：${ORIGIN}/${filename === 'index.html' ? '' : filename}\n\n${text}\n\n[课程索引](${ORIGIN}/llms.txt) | [API 与 MCP 文档](${ORIGIN}/docs)\n`;
 }
 
@@ -121,21 +150,21 @@ function build(navigation) {
   fs.mkdirSync(path.join(ROOT, 'generated'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'generated/agent-content.json'), JSON.stringify(entries));
   fs.mkdirSync(path.join(__dirname, 'agent-pages'), { recursive: true });
-  for (const filename of new Set(Object.values(PAGES))) {
-    const markdown = filename === 'developer.html'
-      ? agentFrontMatter() + fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8')
-      : (() => {
-        const html = fs.readFileSync(path.join(__dirname, filename), 'utf8');
-        return navigationMarkdown(filename, html, navigation, manifest) ?? pageMarkdown(html, filename);
-      })();
+  const pages = [...new Set(Object.values(PAGES)), ...LISTED_PAGES];
+  for (const filename of pages) {
+    const html = withListings(fs.readFileSync(path.join(__dirname, filename), 'utf8'), filename);
+    // 技能页的 Markdown 是仓库里维护的 skills.md；/skills.md 与 Accept: text/markdown 返回同一份内容。
+    const markdown = filename === 'skills.html' ? fs.readFileSync(path.join(__dirname, 'skills.md'), 'utf8') : filename === 'developer.html'
+      ? `${agentFrontMatter()}${fs.readFileSync(path.join(__dirname, 'developer.md'), 'utf8').trimEnd()}\n\n## HTML 页面上的摘要\n\n${htmlToMarkdown(html, { base: ORIGIN + '/developer' }).body}\n`
+      : navigationMarkdown(filename, html, navigation, manifest) ?? pageMarkdown(html, filename);
     fs.writeFileSync(path.join(__dirname, 'agent-pages', filename.replace('.html', '.md')), markdown);
   }
   const llmsPath = path.join(__dirname, 'llms.txt');
   const llms = fs.readFileSync(llmsPath, 'utf8');
   const next = withDiscovery(llms);
   if (next !== llms) fs.writeFileSync(llmsPath, next);
-  console.log(`Built ${entries.length} Chinese agent resources and ${new Set(Object.values(PAGES)).size} Markdown pages.`);
+  console.log(`Built ${entries.length} Chinese agent resources and ${pages.length} Markdown pages.`);
 }
 
 if (require.main === module) build();
-module.exports = { pageMarkdown, navigationMarkdown, withDiscovery, build };
+module.exports = { pageMarkdown, navigationMarkdown, withDiscovery, withListings, build };

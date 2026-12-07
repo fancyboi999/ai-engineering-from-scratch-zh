@@ -24,6 +24,7 @@ on:
       - "interviews/**"
       - "scripts/interviews/**"
       - "scripts/agent-machine/**"
+      - "scripts/machine-import/**"
       - "scripts/check_lesson_math.js"
       - "scripts/build-og-fonts.js"
       - "projects/**"
@@ -39,6 +40,7 @@ on:
       - "README.md"
       - "ROADMAP.md"
       - "glossary/**"
+      - "compare/**"
       - "phases/**"
       - "certifications/**"
       - "skills/**"
@@ -72,6 +74,8 @@ on:
       - "scripts/test_agent_search.js"
       - "scripts/serve-agent-site.js"
       - "scripts/test_agent_readiness.py"
+      - "scripts/test_agent_markdown.js"
+      - "scripts/markdown-parity.js"
       - "scripts/test_seo_routes.js"
       - "scripts/test_function_bundles.js"
       - "scripts/test_skill_artifact_bundles.py"
@@ -164,6 +168,8 @@ jobs:
           Agent 内容协商、REST 和 MCP 协议 :: node scripts/test_agent_negotiation.js && node scripts/test_agent_api.js && node scripts/test_api_state.js && node scripts/test_agent_wire.js
           Agent 搜索接口与发现元数据 :: node --test scripts/test_agent_search.js
           Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
+          Agent Markdown 页面族、.md 地址与正文覆盖 :: node --test scripts/test_agent_markdown.js
+          对比与实操指南页面契约 :: node site/build-compare.js --check
           SEO 路由与服务端降级页 :: node scripts/test_seo_routes.js
           站点构建产物与学习路径 :: node site/test_build_artifacts.js && node site/test_learning_paths.js && node site/test_static_preview_routes.js
           课程导师 Skill Bundle :: python3 scripts/test_skill_artifact_bundles.py

@@ -1,0 +1,21 @@
+{
+  "q-learning-update": {
+    "title": "Q-learning 更新规则：公式与 Python 练习",
+    "description": "用一行公式和一句话说明 Q-learning 更新规则，旁边对照 SARSA 规则，再做一道能检查你实现的 Python 练习。",
+    "answer": "Q-learning 更新规则把表中的一个条目 Q(s, a) 向目标值移动：目标值是奖励加上下一状态最佳动作的折扣价值。SARSA 则使用 agent 实际选择的下一动作。",
+    "heading": "Q-learning 更新规则",
+    "formulas": [
+      { "label": "Q-learning 更新规则", "formula": "Q(s, a) ← Q(s, a) + α · (r + γ · max_a′ Q(s′, a′) − Q(s, a))" },
+      { "label": "SARSA 更新规则", "formula": "Q(s, a) ← Q(s, a) + α · (r + γ · Q(s′, a_next) − Q(s, a))" }
+    ],
+    "words": "用文字说：新值 = 旧值 + 步长 × (目标值 − 旧值)。Q-learning 的目标值是奖励加上折扣因子乘以下一状态中最大的动作价值。SARSA 的目标值使用 agent 实际选择的下一动作的价值。下一状态是终止状态时，目标值只有奖励。",
+    "symbols": [
+      ["Q(s, a)", "状态 s 下动作 a 的价值"],
+      ["α", "步长，取值 0 到 1"],
+      ["γ", "折扣因子，取值 0 到 1"],
+      ["r", "这次状态转移的奖励"],
+      ["s′", "下一状态"],
+      ["a_next", "下一动作，SARSA 使用"]
+    ]
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "rollback": {
+    "title": "Rollback（回滚）是什么：定义与示例",
+    "faq": [
+      {
+        "question": "软件部署里的 rollback 是什么意思？",
+        "answer": "在部署中，rollback（回滚）指把服务恢复到出问题的发布之前运行的版本。在 Kubernetes 上，`kubectl rollout undo` 会把 Deployment 退回上一个 revision。团队会保留带版本的制品和配置，事先定好触发条件（例如错误率阈值），并在恢复后确认服务健康。"
+      },
+      {
+        "question": "rollback 和 roll forward 有什么区别？",
+        "answer": "rollback 把系统退回旧版本，roll forward 则在有问题的发布之上再发一个新修复。代码回滚不会自动撤销数据库迁移、外部副作用、已缓存的输出，也不会撤销有问题的版本写入的数据。"
+      },
+      {
+        "question": "什么时候应该回滚模型或 prompt 的发布？",
+        "answer": "当新的模型、prompt 或配置没有通过运行、质量或安全检查时就回滚。触发条件要在上线前定好，例如错误率或 eval 分数阈值。如果 canary 在 5% 流量上出现错误，就应该在影响其余 95% 之前触发回滚。"
+      },
+      {
+        "question": "已经执行了操作的 AI agent 怎么回滚？",
+        "answer": "每个有后果的操作在执行前都要有回滚方案。方案可以直接撤销副作用，也可以运行一个抵消它的补偿操作，或者通知人工并暂停工作流。无法撤销的操作必须在提案中写明这一点，并在提交前获得更严格的人工批准。"
+      },
+      {
+        "question": "rollback 和 checkpoint 有什么区别？",
+        "answer": "checkpoint 是保存下来的状态，rollback 是回到这个状态的动作。checkpoint 让长时间运行的进程从已知位置恢复；rollback 则在发布没通过检查时，把之前的代码、模型、prompt 或配置换回来。"
+      }
+    ]
+  },
+  "sft-supervised-fine-tuning": {
+    "title": "SFT 是什么意思：监督微调详解",
+    "faq": [
+      {
+        "question": "AI 里的 SFT 是什么的缩写？",
+        "answer": "SFT 是 supervised fine-tuning（监督微调）的缩写。它指用“输入—期望输出”配对数据训练一个预训练模型，让模型学会产出示范的行为。把只会续写的基础语言模型变成能回答问题、遵循指令的助手，SFT 通常是第一步。"
+      },
+      {
+        "question": "什么是监督微调？",
+        "answer": "监督微调用成对的示例输入和你想要的输出来训练预训练模型。每条示例先套上 chat template，再跑和预训练相同的下一个 token 训练循环。损失只在 assistant 的 token 上计算，所以模型学到的是怎么写回答。"
+      },
+      {
+        "question": "SFT 和 RLHF 有什么区别？",
+        "answer": "SFT 从正确答案的示范中学习，RLHF 从不同答案之间的偏好中学习。RLHF 通常在 SFT 之后进行。基础模型只会续写文本，是 SFT 教会它回答问题、遵循指令或拒绝请求。"
+      },
+      {
+        "question": "SFT 和 DPO 有什么区别？",
+        "answer": "SFT 用“输入—期望输出”配对来训练。DPO 和 RLHF 一样，从答案之间的偏好中学习，通常也在 SFT 之后进行。SFT 主要改变模型的行为，而不是它的知识，因为事实是在预训练阶段学到的。"
+      },
+      {
+        "question": "SFT 需要多少数据？",
+        "answer": "没有固定数量。Stanford Alpaca 用了 52,000 条指令—回答对。质量比数量更重要：几万条高质量示例通常胜过一百万条带噪声的数据，因为示例质量决定了哪些行为会被强化。"
+      },
+      {
+        "question": "SFT 和指令微调是一回事吗？",
+        "answer": "指令微调就是在指令—回答数据上做 SFT，所以它是 SFT 的一种用法，不是另一种方法。SFT 还能调整聊天之外的许多行为，示例质量决定哪些行为被强化。训练循环和预训练用的下一个 token 循环相同。"
+      }
+    ]
+  },
+  "perplexity": {
+    "title": "Perplexity（困惑度）是什么：语言模型中的定义",
+    "faq": [
+      {
+        "question": "perplexity 是什么意思？",
+        "answer": "在日常英语里，perplexity 的意思是困惑。在机器学习中，perplexity（困惑度）衡量语言模型读到一段文本时有多“意外”。困惑度为 20，表示模型每一步的不确定程度相当于在 20 个 token 里均匀地猜。数值越低越好。"
+      },
+      {
+        "question": "语言模型的困惑度是什么？",
+        "answer": "困惑度是一段文本上每个 token 平均负对数似然的指数。它是检验语言模型是否学到留出文本统计规律的标准内在指标。验证集困惑度下降，说明模型给没见过的文本分配了更高的概率。"
+      },
+      {
+        "question": "困惑度怎么计算？",
+        "answer": "把留出语料中每个 token 的负对数概率加起来，除以 token 数，再取指数。例如每个 token 平均 2.0 nats，结果就是 `exp(2.0)`，约等于 7.4。求平均和取指数时要用同一个对数底。"
+      },
+      {
+        "question": "多少困惑度算好？",
+        "answer": "越低越好，但没有一个对所有模型都适用的数字。困惑度为 1 意味着每个 token 都被确定无误地预测；在整个词表上均匀乱猜的模型，困惑度等于词表大小。只在分词器和评测设置都相同的模型之间比较分数。"
+      },
+      {
+        "question": "为什么不能跨分词器比较困惑度？",
+        "answer": "困惑度是按 token 求的平均值，而不同分词器切分文本的方式不同。两个分词器不同的模型是在不同单位上求平均，所以分数不可比。困惑度在不同评测设置之间也不可比，而且它并不直接衡量事实性或有用性。"
+      }
+    ]
+  },
+  "token": {
+    "title": "Token 是什么：AI 与大模型中的 token 定义",
+    "faq": [
+      {
+        "question": "一个 token 等于几个词？",
+        "answer": "没有固定比例。常见词通常是一个 token：“the”就是一个 token。少见或较长的词会被拆成几个：“unhappiness”可能拆成“un”“happi”“ness”。比例随语言、内容和分词器变化，所以要用目标模型自己的分词器来计数。"
+      },
+      {
+        "question": "token 和词有什么区别？",
+        "answer": "词是语言单位，token 是模型的分词器产出的单位。常见词通常是一个 token，少见或较长的词会被拆成几个，而且不同分词器的拆法不同。标点、空格和特殊边界标记也可以是 token。"
+      },
+      {
+        "question": "大模型为什么用 token 而不是词？",
+        "answer": "子词 token 让词表保持在可控规模，通常是 30,000 到 128,000 个条目，同时仍能覆盖任意单词。常见词保持完整，少见词拆成更小的片段，因此未知 token 基本消失。按字符切分也能避免未知 token，但会让序列长得多。"
+      },
+      {
+        "question": "API 计费时 token 怎么计数？",
+        "answer": "API 价格按 token 计，不按词或字符计。上下文上限和生成速度也按 token 计。要估算费用，就用目标模型自己的分词器或服务商提供的工具来数 token，因为字符与 token 的比例随语言、内容和分词器变化。"
+      },
+      {
+        "question": "什么是特殊 token？",
+        "answer": "特殊 token 用来标记边界（例如一轮对话的开始），本身不是文本。分词器会在代表单词、词片段、标点和空格的 token 之外加入特殊 token。链接的课程以 padding、序列结束和未知 token 为例。"
+      }
+    ]
+  },
+  "optimizer": {
+    "title": "Optimizer（优化器）是什么：机器学习中的作用",
+    "faq": [
+      {
+        "question": "机器学习里的 optimizer 是什么意思？",
+        "answer": "在机器学习中，optimizer（优化器）是训练时更新模型权重的算法。它接收损失的梯度，把梯度变成参数更新，决定每个权重朝哪个方向、移动多远。这里它不是指系统清理工具。"
+      },
+      {
+        "question": "优化器在神经网络里做什么？",
+        "answer": "它把梯度变成权重更新。普通 SGD 执行 `w = w - lr * gradient`。Momentum 加入过去梯度的滑动平均，Adam 还会用梯度平方的滑动平均来缩放每个权重的步长。优化器消费梯度，计算梯度的是反向传播。"
+      },
+      {
+        "question": "Adam 和 SGD 该用哪个？",
+        "answer": "链接的课程指出，Adam 用默认设置就能解决大约 80% 的问题，AdamW 是 transformer 和大模型的常用默认选择。对 CNN，很多从业者仍偏好带 momentum 的 SGD。常见的起始学习率是 Adam 约 0.001，SGD 为 0.01 到 0.1。"
+      },
+      {
+        "question": "Adam 和 AdamW 有什么区别？",
+        "answer": "Adam 结合梯度的滑动平均和梯度平方的滑动平均，为每个权重自适应调整步长。AdamW 是 Adam 的变体，把 weight decay 和基于梯度的更新解耦：它直接对权重施加衰减，因此自适应缩放不会改变衰减量。"
+      },
+      {
+        "question": "学习率和优化器是什么关系？",
+        "answer": "学习率决定优化器每次更新的幅度。同样的模型和数据，取决于优化器及其学习率，可能收敛得快、收敛得慢，或者根本不收敛。常见起始值是 Adam 约 0.001，SGD 为 0.01 到 0.1，并配合学习率调度。"
+      }
+    ]
+  },
+  "cuda": {
+    "title": "CUDA 是什么：NVIDIA GPU 计算详解",
+    "faq": [
+      {
+        "question": "CUDA 用来做什么？",
+        "answer": "CUDA 用来把神经网络的矩阵运算同时分布到数千个 GPU 核心上执行。PyTorch 和 TensorFlow 通过 CUDA 库完成张量运算，这也是大多数模型训练都跑在装有兼容 CUDA 版本的 NVIDIA 显卡上的原因。"
+      },
+      {
+        "question": "运行 PyTorch 一定需要 CUDA 吗？",
+        "answer": "不需要。没有 CUDA 时，PyTorch 代码在 CPU 上运行，这往往就是训练慢得出乎意料的原因。要用 NVIDIA GPU，需要安装 CUDA 版本的 PyTorch。CUDA 版 PyTorch 自带 CUDA 运行时，所以已安装的 NVIDIA 驱动只要足够新即可。"
+      },
+      {
+        "question": "CUDA 能在 AMD 或 Apple 的 GPU 上用吗？",
+        "answer": "不能。CUDA 只支持 NVIDIA GPU。AMD 显卡用 ROCm，Apple 芯片用 Metal 后端，PyTorch 里称为 MPS。GPU 是硬件，CUDA 是 NVIDIA 为它编程提供的软件，所以其他厂商的硬件要用另一套软件层。"
+      },
+      {
+        "question": "CUDA 和 cuDNN 有什么区别？",
+        "answer": "CUDA 是 NVIDIA 用于在其 GPU 上运行通用代码的平台和编程模型。cuDNN 是构建在 CUDA 之上的库，提供卷积等经过调优的深度学习例程。GPU 环境配置那节课在本地安装步骤里把 CUDA 和 cuDNN 列在一起。"
+      },
+      {
+        "question": "怎么查看自己的 CUDA 版本？",
+        "answer": "运行 `nvidia-smi` 查看 GPU、显存和驱动。在 PyTorch 中，`torch.version.cuda` 显示当前 PyTorch 构建所需的 CUDA 版本，`torch.cuda.is_available()` 告诉你 GPU 能否使用。已安装的驱动只要足够新、能支持 CUDA 版 PyTorch 自带的运行时即可。"
+      }
+    ]
+  },
+  "stochastic-gradient-descent-sgd": {
+    "title": "随机梯度下降（SGD）：定义与公式",
+    "faq": [
+      {
+        "question": "什么是随机梯度下降？",
+        "answer": "随机梯度下降（SGD）是一种优化算法：它用单个随机样本或一个小批量上的损失梯度来更新模型参数，而不是用整个数据集。每一步都有噪声但很便宜，所以 SGD 在遍历一遍数据的过程中能做很多次快速更新。"
+      },
+      {
+        "question": "梯度下降和随机梯度下降有什么区别？",
+        "answer": "批量梯度下降每一步都在全部数据上计算精确梯度。随机梯度下降用一个随机样本，所以每一步是更便宜、噪声更大的估计。这让 SGD 能扩展到全量梯度下降根本处理不了的大数据集。在现在的实践中，SGD 通常指小批量 SGD。"
+      },
+      {
+        "question": "为什么叫“随机”？",
+        "answer": "“随机”（stochastic）指每个梯度都来自随机抽取的数据样本，所以它是真实梯度的估计值，而不是精确值。这种噪声既有代价也有用处：它可以帮助权重跳出尖锐的极小值。"
+      },
+      {
+        "question": "SGD 的更新公式是什么？",
+        "answer": "更新公式是 `w = w - lr * g`，其中 `w` 是权重，`lr` 是学习率，`g` 是在一个小批量上平均后的梯度，小批量通常为 32 到 256 个样本。加入 momentum 时，用速度项 `v = momentum * v + g` 替代 `g`，让更新路径更平滑。"
+      },
+      {
+        "question": "SGD 和 Adam 有什么区别？",
+        "answer": "SGD 对所有权重使用同一个学习率，Adam 则为每个权重自适应调整步长。理解梯度噪声、momentum、batch 缩放以及现代训练中的自适应优化器，都以 SGD 为基线。常见起始学习率是 Adam 约 0.001，SGD 为 0.01 到 0.1。"
+      },
+      {
+        "question": "什么是小批量梯度下降？",
+        "answer": "小批量梯度下降每次更新都用一小批随机样本（通常 32 到 256 个）计算，而不是用单个样本或整个数据集。如今人们说 SGD，通常就是指它。梯度先在小批量上取平均，再用来更新权重。"
+      }
+    ]
+  },
+  "cnn-convolutional-neural-network": {
+    "title": "卷积神经网络（CNN）是什么：定义",
+    "faq": [
+      {
+        "question": "CNN 是怎么工作的？",
+        "answer": "典型的 CNN 重复“卷积、激活、下采样”，最后接一个小的分类头。每次卷积都把一个小滤波器在输入上滑动。输出尺寸是 `floor((H + 2P - K) / S) + 1`：32 像素的输入经过 3x3 卷积核、padding 1、stride 1 后仍是 32。"
+      },
+      {
+        "question": "CNN 用来做什么？",
+        "answer": "CNN 用于图像分类、检测和分割，在小型设备上尤其常见。权重共享和局部性符合图像的结构，所以 CNN 在数据不多时也能学好，运行也高效。卷积同样适用于音频、时间序列和其他网格状数据。"
+      },
+      {
+        "question": "CNN 和普通神经网络有什么区别？",
+        "answer": "CNN 把学到的小滤波器在输入上滑动，同一个滤波器在每个位置复用。由于这种权重共享，CNN 需要的权重远少于全连接网络；LeNet-5 只有约 60,000 个。权重共享和局部性也符合图像的结构。"
+      },
+      {
+        "question": "CNN 和 Vision Transformer 有什么区别？",
+        "answer": "CNN 内置了局部性和权重共享；Vision Transformer 把图像切成 patch，用注意力让任意 patch 与任意其他 patch 建立关系。Vision Transformer 往往需要更多数据或预训练。CNN 在数据不多时也能学好，在小型设备上仍是有力的选择。"
+      },
+      {
+        "question": "CNN 有哪些层？",
+        "answer": "典型的 CNN 重复三类层：卷积、激活和下采样，最后接一个小的分类头。浅层找到边缘和纹理，深层把它们组合成形状和物体。stride 为 2 的卷积会把输出尺寸减半。"
+      }
+    ]
+  },
+  "hyperparameter": {
+    "title": "Hyperparameter（超参数）：定义、示例与调参方法",
+    "faq": [
+      {
+        "question": "参数和超参数有什么区别？",
+        "answer": "参数是优化器学出来的权重和偏置。超参数是你选定的、决定学习过程的设置，例如学习率和 batch size。有些超参数在训练前选定，有些可以在调度过程中或推理时改变。"
+      },
+      {
+        "question": "超参数有哪些例子？",
+        "answer": "典型的超参数有学习率、batch size、层数、dropout 率和采样温度。一个搜索空间可以把学习率设为 0.001 到 1.0、batch size 设为 16 到 512。同一架构的两次运行，仅因为这些设置不同，结果就可能相差很大。"
+      },
+      {
+        "question": "怎么调超参数？",
+        "answer": "先确定搜索空间，再用网格搜索、随机搜索或贝叶斯优化尝试各种组合。在验证集上给每次运行打分，测试集留到最后再用。学习率通常最重要。网格搜索会评估每一种组合，所以成本随超参数个数呈指数增长。"
+      },
+      {
+        "question": "学习率是超参数吗？",
+        "answer": "是。学习率是你选定的设置，不是模型从数据中学到的值，所以它是超参数。它通常也最重要：同一架构在同一数据上的两次运行，仅因超参数不同，结果就可能相差很大。"
+      },
+      {
+        "question": "大模型的温度是超参数吗？",
+        "answer": "是。采样温度是典型的超参数：它是你选定的设置，不是模型从数据中学到的值。有些超参数在训练前选定，有些可以在调度过程中或推理时改变。温度是采样设置，属于后一类。"
+      }
+    ]
+  },
+  "worktree": {
+    "title": "Git Worktree 是什么：命令与示例",
+    "faq": [
+      {
+        "question": "怎么创建 git worktree？",
+        "answer": "运行 `git worktree add ../app-login -b feature/login`，在新分支上创建一个新目录。新目录挂在同一个仓库上，有自己的文件和自己的 index。运行 `git worktree list` 可以查看仓库的全部 worktree。"
+      },
+      {
+        "question": "worktree 和分支有什么区别？",
+        "answer": "分支是一条有名字的提交线，worktree 是检出某个分支的目录。一个仓库可以有多个 worktree，各自检出自己的分支或提交，因此你可以同时在几个分支上工作，不用 stash。"
+      },
+      {
+        "question": "git worktree 和 git clone 有什么区别？",
+        "answer": "clone 会复制整个仓库，而多个 worktree 共享同一个仓库。同一仓库的 worktree 共用一个对象库，但各自保留独立的文件和 index。这样你可以并排检出几个分支，而不必再 clone 一次仓库。"
+      },
+      {
+        "question": "怎么删除 git worktree？",
+        "answer": "分支合并后，用要删除的 worktree 路径运行 `git worktree remove ../app-login`。可以先运行 `git worktree list` 查看全部 worktree。worktree 只是检出分支的目录；分支本身是一条有名字的提交线。"
+      },
+      {
+        "question": "编程 agent 为什么要用 worktree？",
+        "answer": "独立的 worktree 让人和 agent 可以并发工作，不必切换或覆盖同一份检出。四个编程 agent 可以同时在各自目录里编辑各自的分支。worktree 隔离的是检出的文件，并不隔离机器上的每个进程、端口、缓存、数据库或密钥。"
+      }
+    ]
+  },
+  "checkpoint": {
+    "title": "Checkpoint 是什么：机器学习与工作流中的定义",
+    "faq": [
+      {
+        "question": "checkpoint 的定义是什么？",
+        "answer": "checkpoint 是保存下来的状态快照，让长时间运行的进程从已知位置恢复，而不必从头开始。长时间运行的工作流和训练任务用 checkpoint 从中断中恢复，不用重放已完成的工作，也不会丢失代价高昂的进度。"
+      },
+      {
+        "question": "机器学习里的 checkpoint 是什么？",
+        "answer": "在模型训练中，checkpoint 保存权重、优化器状态、调度器状态和当前步数，这样中断后可以继续训练。只含权重的文件足够用于推理，但无法恢复训练，因为缺少优化器和调度器的状态。"
+      },
+      {
+        "question": "模型 checkpoint 里保存了什么？",
+        "answer": "训练 checkpoint 包含权重、优化器状态、调度器状态和当前步数。要精确恢复，还要保存随机状态和数据位置。先写到同一目录下的临时文件再重命名，这样保存到一半崩溃也不会留下损坏的文件。"
+      },
+      {
+        "question": "checkpoint 和最终模型有什么区别？",
+        "answer": "最终模型可以只是一个权重文件。它足够用于推理，但无法恢复训练，因为缺少优化器和调度器的状态。训练 checkpoint 还保存了这些状态和当前步数，所以训练能从停下的位置继续。"
+      },
+      {
+        "question": "多久保存一次 checkpoint？",
+        "answer": "链接课程的规则是：每 N 步保存一次，同时按固定时间间隔保存，哪个先到就先保存。否则一个耗时很长的步骤崩溃，就会浪费整整一个窗口的工作。计划关机前也要保存，并且先写临时文件，避免保存过程中崩溃留下损坏的文件。"
+      },
+      {
+        "question": "checkpoint 和 gradient checkpointing 有什么区别？",
+        "answer": "checkpoint 是保存下来的状态，让停止或崩溃的训练可以恢复。gradient checkpointing 在单个训练步骤内节省显存，无法恢复崩溃的训练。它只保留部分前向传播激活值，在反向传播时重算其余部分，用额外计算换取更低的显存占用。"
+      }
+    ]
+  },
+  "orchestration": {
+    "title": "Orchestration（编排）是什么：AI agent 与软件中的含义",
+    "faq": [
+      {
+        "question": "orchestration 的定义是什么？",
+        "answer": "orchestration（编排）是协调许多独立的步骤或服务，让它们按正确顺序运行、达成同一个结果。编排器集中指挥每一步。自动化是让单个任务无需人工运行，编排则把许多自动化任务协调成一个流程。"
+      },
+      {
+        "question": "AI 里的编排是什么意思？",
+        "answer": "在 AI 系统中，编排是模型之外的控制逻辑。它安排模型调用和工具调用的顺序，处理分支，委派给其他 agent，重试失败，暂停等待批准，并判断工作何时完成。可靠的 agent 行为取决于这些明确的工作流决策。"
+      },
+      {
+        "question": "什么是 agent 编排？",
+        "answer": "agent 编排是引导一个或多个 agent 达成目标的工作流逻辑。它把稳定的步骤写成工作流或状态机，只把有边界的决策交给模型，并在外部写入之前持久化状态转换。一个 agent 也可以通过确定性工作流来编排，并不要求多个 agent。"
+      },
+      {
+        "question": "编排和协同（choreography）有什么区别？",
+        "answer": "编排器集中指挥每一步。在 choreography 中，每个服务对事件做出反应，没有中央指挥。编排让工作流决策保持明确，并放在模型之外；当任务之间有依赖、或有后果严重的副作用时，这一点最重要。一个 agent 也可以通过确定性工作流来编排。"
+      },
+      {
+        "question": "常见的 agent 编排模式有哪些？",
+        "answer": "各种 agent 框架里反复出现四种模式：supervisor 与 worker、swarm（点对点）、层级式和辩论式。先从单个 agent 开始，不够用时再增加拓扑。在 supervisor 模式中，由一个路由 agent 分派每个任务；在 swarm 中，agent 之间直接交接。"
+      }
+    ]
+  },
+  "top-k-sampling": {
+    "title": "Top-k Sampling：大模型中的 top k 是什么",
+    "faq": [
+      {
+        "question": "大模型里的 top k 是什么？",
+        "answer": "在大模型中，top k 是一个采样设置。模型只保留最可能的 k 个下一个 token，重新归一化它们的概率，再从这个短名单中采样。它切掉了长尾中不太可能的 token。在检索里，top k 指的是另一回事：为查询返回的排名最高的 k 篇文档。"
+      },
+      {
+        "question": "什么是 top-k 采样？",
+        "answer": "top-k 采样是一种解码方法：模型只保留最可能的 k 个下一个 token，重新归一化它们的概率，再从这个短名单中采样。如果四个 token 的概率是 0.5、0.3、0.15 和 0.05，k = 2 时，前两个会被重新缩放为 0.625 和 0.375。"
+      },
+      {
+        "question": "top-k 和 top-p 有什么区别？",
+        "answer": "top-k 使用固定的候选数量，top-p 使用概率质量阈值，候选数量每一步都会变化。top-k 总是保留同样数量的 token。top-p 保留累积概率超过 p 的最小 token 集合，所以集合大小随分布变化。"
+      },
+      {
+        "question": "top k 取多少合适？",
+        "answer": "没有一个值适合所有任务。k 越大，生成的文本越多样；k = 1 就是贪心解码。链接的课程之一在温度 0.8 下比较了 top-k = 50 和 top-p = 0.95。要把 k 和温度、top-p、停止条件一起评估，并记录完整的采样器配置。"
+      },
+      {
+        "question": "top k 和温度怎么配合？",
+        "answer": "温度会重塑整个概率分布，然后 top-k 把它截断到最可能的 k 个 token。保留下来的概率重新归一化，再抽取一个 token。要把 k 和温度、top-p、停止条件一起评估，并把完整的采样器配置和生成结果一起记录下来。"
+      },
+      {
+        "question": "top k 为 1 时会怎样？",
+        "answer": "k 设为 1 时，top-k 采样就变成贪心解码：只有最可能的那个 token 留下来，模型总是选它。k 越大，短名单里留下的候选越多，生成的文本就越多样。"
+      }
+    ]
+  },
+  "swarm": {
+    "title": "Swarm 是什么：多 agent AI 集群的定义",
+    "faq": [
+      {
+        "question": "AI 里的 swarm 是什么？",
+        "answer": "在 AI 工程中，swarm 通常指一种多 agent 系统：LLM agent 之间直接交接任务。agent 通过局部决策和消息协调，没有单一的中央控制器。这个词用得比较宽泛，所以要核实实际的拓扑和停止规则。"
+      },
+      {
+        "question": "swarm 和 supervisor 模式有什么区别？",
+        "answer": "在 supervisor 模式中，由一个路由 agent 分派每个任务，各专家之间从不直接交流。在 swarm 中，agent 直接交接。任务能拆成很多独立部分时用 swarm；任务需要一个连贯的计划时用 supervisor。"
+      },
+      {
+        "question": "什么是群体智能？",
+        "answer": "群体智能（swarm intelligence）是 swarm 这个名字所借用的更早的概念，来自蚁群和鸟群。在其中，群体通过局部决策而不是单一的中央控制器来协调，整体行为从相互作用中涌现出来。多个有名字的 agent 并不保证带来有用的分工或涌现的协作。"
+      },
+      {
+        "question": "什么时候该用 agent swarm？",
+        "answer": "任务能拆成很多独立部分时用 swarm。去掉中央路由可以减少跳数，让许多独立子问题并行运行。代价是确定性和可追溯性。任务需要一个连贯的计划时用 supervisor。"
+      },
+      {
+        "question": "swarm 中的 agent 怎么交接工作？",
+        "answer": "agent 读取共享的事件总线或调用交接工具，领取工作，再把结果写回去。它们直接把任务交给彼此，中间没有路由 agent。运行 swarm 之前，要先明确状态归属、交接次数上限和终止条件。"
+      }
+    ]
+  },
+  "vision-transformer-vit": {
+    "title": "ViT 是什么：Vision Transformer 详解",
+    "faq": [
+      {
+        "question": "Vision Transformer 是怎么工作的？",
+        "answer": "Vision Transformer 把图像切成固定大小的 patch，并把每个 patch 投影成一个 embedding。在 ViT-Base 中，一个卷积核为 16、stride 为 16 的卷积产出 768 维的 embedding。前面加上一个可学习的 class token，再加入位置信息，class token 的最终输出送入分类器。"
+      },
+      {
+        "question": "ViT 和 CNN 有什么区别？",
+        "answer": "CNN 内置了局部性和共享滤波器，ViT 则通过注意力学习 patch 之间的关系。ViT 通常需要更多数据或预训练才能追上 CNN。选择 ViT 之前，先在目标数据集上和合适的视觉基线比较一下。"
+      },
+      {
+        "question": "Vision Transformer 的 patch size 是什么？",
+        "answer": "patch size 是 Vision Transformer 把图像切成的方块的边长（以像素计）。每个 patch 变成一个 token。一张 224×224 的图像切成 16×16 的 patch，就得到 196 个 token。性能和计算量取决于 patch size 和分辨率。"
+      },
+      {
+        "question": "ViT 用来做什么？",
+        "answer": "ViT 用于图像分类，由 class token 的最终输出送入分类器。ViT 编码器也是 CLIP 和大多数视觉语言模型里的视觉塔。这一架构为视觉数据提供了序列模型的接口。ViT 是一个架构家族，并不是所有能接收图像的 transformer 都叫 ViT。"
+      },
+      {
+        "question": "ViT 需要比 CNN 更多的数据吗？",
+        "answer": "通常需要。CNN 内置了局部性和共享滤波器，ViT 则必须通过注意力学习 patch 之间的关系，通常需要更多数据或预训练才能追上 CNN。性能还取决于 patch size、分辨率、预训练和归纳偏置。"
+      }
+    ]
+  }
+}

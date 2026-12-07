@@ -6,8 +6,8 @@ const SITE = path.join(__dirname, '../site');
 const ROOT = path.resolve(__dirname, '..');
 const handlers = {
   '/api/markdown': require('../api/markdown'), '/api/v1/markdown': require('../api/v1/markdown'),
-  '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
-  '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'),
+  '/api/v1': require('../api/v1/index'), '/api/v1/catalog': require('../api/v1/catalog'), '/api/v1/search': require('../api/v1/search'), '/api/v1/resource': require('../api/v1/resource'),
+  '/api/mcp': require('../api/mcp'), '/api/not-found': require('../api/not-found'), '/api/page-not-found': require('../api/page-not-found'),
   '/api/og': require('../api/og'),
   '/api/lesson': require('../api/lesson'), '/api/certification': require('../api/certification'),
 };
@@ -29,10 +29,48 @@ function matches(rule, req) {
   });
 }
 
+const TYPES = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.md':'text/markdown; charset=utf-8','.txt':'text/markdown','.xml':'application/xml','.py':'text/x-python','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'};
+
+// 按 Vercel 的 has/missing 规则判断请求头和查询参数；命名分组可用于目标地址。
+function conditionParams(rule, req, url) {
+  const params = {};
+  const actual = condition => (condition.type === 'query' ? url.searchParams.get(condition.key) : req.headers[condition.key]);
+  for (const condition of rule.has || []) {
+    const value = actual(condition);
+    if (value == null) return null;
+    if (condition.value === undefined) continue;
+    const insensitive = condition.value.startsWith('(?i)');
+    const source = insensitive ? condition.value.slice(4) : condition.value;
+    const match = String(value).match(new RegExp(condition.type === 'query' ? `^(?:${source})$` : source, insensitive ? 'i' : ''));
+    if (!match) return null;
+    Object.assign(params, match.groups || {});
+  }
+  return (rule.missing || []).some(condition => actual(condition) != null) ? null : params;
+}
+
+// 把 path-to-regexp 风格的 source（:name、:name(正则)、:name*）编译成正则。
 function compile(source) {
   const names = [];
-  const pattern = source.replace(/:(\w+)\(([^)]+)\)/g, (_, name, body) => { names.push(name); return `(${body})`; }).replace(/\.html$/, '\\.html');
+  const literal = text => text.replace(/\./g, '\\.');
+  let pattern = '';
+  let last = 0;
+  for (const match of source.matchAll(/:(\w+)(?:\(((?:[^()]|\([^()]*\))+)\))?(\*)?/g)) {
+    const before = literal(source.slice(last, match.index));
+    names.push(match[1]);
+    if (match[2]) pattern += `${before}(${match[2]})`;
+    else if (match[3] && before.endsWith('/')) pattern += `${before.slice(0, -1)}(?:/(.*))?`;
+    else pattern += `${before}${match[3] ? '(.*)' : '([^/]+)'}`;
+    last = match.index + match[0].length;
+  }
+  pattern += literal(source.slice(last));
   return { names, regex: new RegExp('^' + pattern + '$') };
+}
+
+function headerMatch(rule, pathname) {
+  if (!/:\w/.test(rule.source)) return new RegExp('^' + rule.source + '$').test(pathname) ? { names: [], match: [] } : null;
+  const { names, regex } = compile(rule.source);
+  const match = pathname.match(regex);
+  return match ? { names, match } : null;
 }
 
 function fill(destination, names, match) {
@@ -65,20 +103,26 @@ function createServer() {
       for (const rule of config.redirects || []) {
         const { names, regex } = compile(rule.source);
         const match = url.pathname.match(regex);
-        if (!match || (rule.missing || []).some(condition => url.searchParams.has(condition.key))) continue;
-        const destination = fill(rule.destination, names, match);
+        const params = match && conditionParams(rule, req, url);
+        if (!params) continue;
+        const destination = Object.entries(params).reduce((out, [name, value]) => out.replace(`:${name}`, value), fill(rule.destination, names, match));
         res.writeHead(rule.permanent ? 308 : 307, { Location: destination + url.search });
         return res.end();
       }
       for (const rule of config.headers) {
-        const matcher = /:\w+\(/.test(rule.source) ? compile(rule.source).regex : new RegExp('^' + rule.source + '$');
-        if (matcher.test(url.pathname)) for (const header of rule.headers) res.setHeader(header.key, header.value);
+        const matched = headerMatch(rule, url.pathname);
+        if (!matched || !conditionParams(rule, req, url)) continue;
+        for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
       }
       let destination = url.pathname;
       let routed = false;
       for (const rule of config.routes) {
         const match = url.pathname.match(new RegExp('^' + rule.src + '$'));
         if (match && (!rule.methods || rule.methods.includes(req.method)) && matches(rule, req)) {
+          if (!rule.dest) {
+            res.writeHead(rule.status || 404, rule.headers || {});
+            return res.end();
+          }
           destination = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
           for (const [name, value] of Object.entries(rule.headers || {})) res.setHeader(name, value);
           routed = true;
@@ -90,11 +134,19 @@ function createServer() {
         return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
       };
       if (!routed && destination === '/') destination = '/index.html';
-      if (!routed && !handlers[destination] && !isFile(destination)) {
-        const paramMatch = rule => /:\w+\(/.test(rule.source) && url.pathname.match(compile(rule.source).regex);
-        const rule = config.rewrites.find(rule => ((rule.source === url.pathname || paramMatch(rule)) && matches(rule, req))
-          || (rule.source === '/api/:missing*' && url.pathname.startsWith('/api/')));
-        if (rule) destination = fill(rule.destination, compile(rule.source).names, paramMatch(rule) || []);
+      const served = name => {
+        const pathname = name.split('?')[0];
+        return handlers[pathname] || isFile(pathname);
+      };
+      // 同 Vercel：重写到不存在的文件时继续匹配后面的规则（例如不存在的术语页落到协商 404）。
+      if (!routed && !served(destination)) {
+        for (const rule of config.rewrites) {
+          const current = destination.split('?')[0];
+          const match = /:\w/.test(rule.source) ? current.match(compile(rule.source).regex) : rule.source === current && [];
+          if (!match || !matches(rule, req)) continue;
+          destination = fill(rule.destination, compile(rule.source).names, match);
+          if (served(destination)) break;
+        }
       }
       const target = new URL(destination, 'http://127.0.0.1');
       const directory = path.resolve(SITE, '.' + target.pathname);
@@ -115,8 +167,7 @@ function createServer() {
         res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(path.join(SITE, '404.html')));
       }
-      const type = ({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.md':'text/markdown','.txt':'text/markdown','.xml':'application/xml','.py':'text/x-python','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'})[path.extname(target.pathname)] || 'application/octet-stream';
-      res.setHeader('Content-Type', type);
+      if (!res.hasHeader('Content-Type')) res.setHeader('Content-Type', TYPES[path.extname(target.pathname)] || 'application/octet-stream');
       if (req.method === 'HEAD') return res.end();
       fs.createReadStream(path.join(SITE, target.pathname)).pipe(res);
     } catch {

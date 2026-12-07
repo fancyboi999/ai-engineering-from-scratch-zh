@@ -257,7 +257,12 @@ test('real local HTTP lesson route negotiates Chinese source and preserves legac
     assert.equal(get.status, 200);
     assert.equal(get.headers.get('vary'), 'Accept, Accept-Encoding');
     const text = await get.text();
-    if (accept === 'text/markdown') assert.equal(text, markdown);
+    if (accept === 'text/markdown') {
+      // Markdown 版在一级标题下加 agent 提示、阶段与规范页面页头，其余逐行保持中文源。
+      assert.equal(text, require('../api/lesson').servedMarkdown(markdown, entry, lessonPath));
+      assert.match(text, /^# 向量\n\n> 给 AI agent：/);
+      assert.ok(text.endsWith('> 方向与长度。\n\n## 核心概念\n\n中文完整正文。\n'));
+    }
     else assert.match(text, /中文完整正文。/);
     const head = await fetch(route, { method: 'HEAD', headers: { Accept: accept } });
     assert.equal(head.status, get.status);

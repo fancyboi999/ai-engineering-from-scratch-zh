@@ -9,7 +9,7 @@ const resource = require('../api/v1/resource');
 const mcp = require('../api/mcp');
 
 const PERCEPTRON = 'phases/03-deep-learning-core/01-the-perceptron';
-const RETRY_CACHE = 'public, max-age=0, s-maxage=300, must-revalidate';
+const RETRY_CACHE = 'private, max-age=0, must-revalidate';
 
 function recorder() {
   const output = { statusCode: 200, headers: {}, body: '' };
@@ -43,7 +43,7 @@ function lessonAssets(overrides) {
 test('resource API caches stale resources briefly and fresh resources normally', async () => {
   const entry = { path: 'phases/01-math/01-vectors', kind: 'lesson', title: '向量', description: '向量与矩阵', url: 'https://aieng-zh.cn/lesson?path=phases%2F01-math%2F01-vectors', markdown: '# 向量\n' };
   const read = path => (path === entry.path ? entry : null);
-  for (const [stale, cache] of [[true, RETRY_CACHE], [false, 'public, max-age=300, s-maxage=86400']]) {
+  for (const [stale, cache] of [[true, RETRY_CACHE], [false, 'private, max-age=300']]) {
     const staleEntry = { ...entry };
     const readTranslated = () => {
       if (stale && typeof isStaleResource === 'function') {
@@ -90,7 +90,7 @@ test('lesson Content-Language is set only after the page renders', async () => {
   const response = await invoke(handler, { url: `/lesson?path=${encodeURIComponent(PERCEPTRON)}` });
   assert.equal(response.statusCode, 500);
   assert.equal(response.headers['content-language'], undefined);
-  assert.equal(response.headers.vary, undefined);
+  assert.equal(response.headers.vary, 'Accept, Accept-Encoding');
 });
 
 test('readBounded cancels oversized bodies and keeps the original error', async () => {

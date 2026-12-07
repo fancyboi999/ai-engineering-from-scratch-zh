@@ -61,10 +61,12 @@ test('resource returns exact source without permitting traversal or URL fetching
 test('REST methods, Accept, query errors, HEAD, missing content, and service failures', async () => {
   for (const [handler, query] of [[catalog.createHandler(), { q: 'attention', limit: '2' }], [resource.createHandler(), { path: 'phases/00-setup-and-tooling/01-dev-environment' }]]) {
     const get = await invoke(handler, { query }); assert.equal(get.status, 200);
-    assert.equal(get.headers['cache-control'], 'public, max-age=300, s-maxage=86400');
-    assert.equal(get.headers.ratelimit, undefined); assert.equal(get.headers['ratelimit-policy'], undefined);
+    assert.equal(get.headers['cache-control'], 'private, max-age=300');
+    assert.equal(get.headers['ratelimit-policy'], '"client-instance";q=120;w=60'); assert.match(get.headers.ratelimit, /^"client-instance";r=\d+;t=\d+$/);
     const head = await invoke(handler, { query, method: 'HEAD' }); assert.equal(head.status, 200); assert.equal(head.body, '');
-    assert.deepEqual(head.headers, get.headers);
+    // HEAD 也计入限额，所以剩余次数比 GET 少一；其余响应头必须一致。
+    const { ratelimit: headLimit, ...headRest } = head.headers; const { ratelimit: getLimit, ...getRest } = get.headers;
+    assert.deepEqual(headRest, getRest); assert.equal(Number(/r=(\d+)/.exec(headLimit)[1]), Number(/r=(\d+)/.exec(getLimit)[1]) - 1);
     const rejected = await invoke(handler, { query, accept: 'text/html' }); assert.equal(rejected.status, 406);
     assert.equal(rejected.headers['cache-control'], 'no-store'); assert.match(rejected.headers.ratelimit, /r=\d+/);
     const post = await invoke(handler, { method: 'POST' }); assert.equal(post.status, 405); assert.equal(post.headers.allow, 'GET, HEAD');

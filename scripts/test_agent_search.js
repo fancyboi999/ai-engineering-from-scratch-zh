@@ -109,7 +109,7 @@ test('invalid search arguments are rejected', () => {
 
 test('results render as Markdown with a source URL for each passage', () => {
   const markdown = resultsMarkdown(searchIndex(index, { q: 'tokenizer' }));
-  assert.match(markdown, /^# 搜索结果："tokenizer"\n\n## What is a Tokenizer\?（相关度：1\.000）\n\n来源：https:\/\/aieng-zh\.cn\/glossary\/tokenizer\n类型：glossary\n\nA tokenizer splits/);
+  assert.match(markdown, /^# 搜索结果："tokenizer"\n\n> 给 AI agent：本站索引是 \[\/llms\.txt\]\(https:\/\/aieng-zh\.cn\/llms\.txt\)[^\n]*\n\n## What is a Tokenizer\?（相关度：1\.000）\n\n来源：https:\/\/aieng-zh\.cn\/glossary\/tokenizer\n类型：glossary\n\nA tokenizer splits/);
   assert.match(resultsMarkdown(searchIndex(index, { q: 'attention' })), /## Self-Attention from Scratch: The Concept（相关度：/);
   assert.match(resultsMarkdown(searchIndex(index, { q: '梯度下降' })), /## 梯度下降（相关度：1\.000）\n\n来源：https:\/\/aieng-zh\.cn\/glossary\/gradient-descent/);
   assert.match(resultsMarkdown({ query: 'none', results: [] }), /没有匹配的段落/);
@@ -119,7 +119,7 @@ test('the handler serves Markdown by default, JSON on request, and caches GET', 
   const markdown = await invoke(run, { query: { q: 'attention', limit: '1' } });
   assert.equal(markdown.status, 200);
   assert.equal(markdown.headers['content-type'], 'text/markdown; charset=utf-8');
-  assert.equal(markdown.headers['cache-control'], 'public, max-age=300, s-maxage=86400');
+  assert.equal(markdown.headers['cache-control'], 'private, max-age=300');
   assert.equal(markdown.headers.vary, 'Accept, Accept-Encoding');
   assert.equal(markdown.body.split('\n## ').length - 1, 1);
   const json = await invoke(run, { accept: 'application/json', query: { q: 'attention' } });
@@ -254,7 +254,7 @@ test('every HTML page and Markdown navigation page names the search endpoint onc
 
   const markdown = pageMarkdown(html, 'about.html');
   assert.ok(markdown.startsWith(agentFrontMatter() + '# T\n'));
-  assert.match(markdown, /^---\nagent:\n  instructions: ".+"\n  endpoint: "https:\/\/aieng-zh\.cn\/\.well-known\/search\?q=\{query\}"\n  method: "GET"\n  documentation: "https:\/\/aieng-zh\.cn\/docs"\n---\n/);
+  assert.match(markdown, /^---\nagent:\n  index: "https:\/\/aieng-zh\.cn\/llms\.txt"\n  instructions: ".+"\n  endpoint: "https:\/\/aieng-zh\.cn\/\.well-known\/search\?q=\{query\}"\n  method: "GET"\n  documentation: "https:\/\/aieng-zh\.cn\/docs"\n---\n/);
 });
 
 test('the deployment routes, bundles, and documents the search endpoint', () => {

@@ -1,10 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 const { parseMd, readLessonMarkdown, prerenderedCode } = require('../site/lesson-markdown');
-const { representation, quality, problem } = require('../lib/agent-http');
+const { representation, prefersJson, quality, problem, pageError } = require('../lib/agent-http');
 const { lessonCleanPath, lessonStaticPath } = require('../lib/hub-routes');
+const { AGENT_DIRECTIVE_MARKDOWN, withMarkdownDirective } = require('../lib/agent-directive');
 
 const ORIGIN = 'https://aieng-zh.cn';
+const SOURCE_BLOB = 'https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/';
+const SOURCE_RAW = 'https://raw.githubusercontent.com/fancyboi999/ai-engineering-from-scratch-zh/main/';
 const SEO_START = '<!-- AIFS:LESSON-SEO:START -->';
 const SEO_END = '<!-- AIFS:LESSON-SEO:END -->';
 const FALLBACK_START = '<!-- AIFS:LESSON-FALLBACK:START -->';
@@ -38,9 +41,7 @@ function loadProductionAssets() {
       },
       ogCards: fs.existsSync(path.join(__dirname, '..', 'lib', 'og-cards.js')) ? require('../lib/og-cards') : null,
       hubRoutes: fs.existsSync(path.join(__dirname, '..', 'lib', 'hub-routes.js')) ? require('../lib/hub-routes') : null,
-      lessonTerms: fs.existsSync(path.join(__dirname, '..', 'site', 'lesson-terms.json'))
-        ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'lesson-terms.json'), 'utf8')).lessons
-        : {},
+      ...lessonLinkMaps(path.join(__dirname, '..', 'site', 'lesson-terms.json')),
       cheatsheets: fs.existsSync(path.join(__dirname, '..', 'site', 'cheatsheet-map.json'))
         ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'cheatsheet-map.json'), 'utf8')).lessons : {},
       practice: fs.existsSync(path.join(__dirname, '..', 'site', 'practice-map.json'))
@@ -53,6 +54,16 @@ function loadProductionAssets() {
     };
   }
   return productionAssets;
+}
+
+// lesson-terms.json 同时携带本课术语、面试题与对比文章三张映射。
+function lessonLinkMaps(file) {
+  try {
+    const links = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return { lessonTerms: links.lessons || {}, interviews: links.interviews || {}, comparisons: links.comparisons || {} };
+  } catch (_) {
+    return { lessonTerms: {}, interviews: {}, comparisons: {} };
+  }
 }
 
 function escapeHtml(value) {
@@ -348,9 +359,7 @@ function lessonFallback(entry, lessonPath, contextParams, heading, markdown, ass
   const summary = entry.description || entry.excerpt;
   const blocks = readLessonCode(assets, lessonPath);
   const body = markdown ? `<h1>${escapeHtml(heading)}</h1>` + parseMd(markdown, { renderCode: prerenderedCode(blocks) }).replace(/<h1 id="[^"]*">[\s\S]*?<\/h1>/, '') : '';
-  const disclaimer = entry.context && entry.context.kind === 'certification'
-    ? entry.context.disclaimer || '这是独立社区备考课程，与认证提供方没有隶属、认可、赞助或授权关系。不包含真实考题，不颁发证书，也不保证通过考试。'
-    : '';
+  const disclaimer = certificationDisclaimer(entry);
 
   return [
     '        <article class="lesson-article lesson-seo-fallback" data-server-rendered="true">',
@@ -358,8 +367,8 @@ function lessonFallback(entry, lessonPath, contextParams, heading, markdown, ass
     disclaimer ? `          <aside class="cert-notice lesson-cert-notice" aria-label="独立社区备考"><strong>独立社区备考</strong><p>${escapeHtml(disclaimer)}</p></aside>` : '',
     body || `          <h1>${escapeHtml(heading)}</h1>`,
     !body && summary ? `          <p class="motto">${escapeHtml(summary)}</p>` : '',
-    `          <p>这是 AI Engineering from Scratch 简体中文版的免费课程。你可以阅读完整说明、运行课程代码，并在交互阅读器或仓库源码中核验结果。</p>`,
-    '          <p><a href="catalog.html">浏览完整课程目录</a>' + (sourceUrl ? `，或<a href="${escapeHtml(sourceUrl)}">在 GitHub 打开本课</a>` : '') + '。</p>',
+    `          <p data-markdown-ignore>这是 AI Engineering from Scratch 简体中文版的免费课程。你可以阅读完整说明、运行课程代码，并在交互阅读器或仓库源码中核验结果。</p>`,
+    '          <p data-markdown-ignore><a href="catalog.html">浏览完整课程目录</a>' + (sourceUrl ? `，或<a href="${escapeHtml(sourceUrl)}">在 GitHub 打开本课</a>` : '') + '。</p>',
     links.length ? `          <nav class="lesson-nav-bottom" aria-label="课程导航">${links.join('')}</nav>` : '',
     '        </article>',
     markdown ? `        <script type="application/json" id="lessonMarkdown">${jsonForHtml({ path: lessonPath, lang: 'zh', markdown })}</script>` : '',
@@ -374,18 +383,24 @@ function declaredLessonHub(entry, assets) {
   return hub === assets.hubRoutes.phaseHubPath(entry.path) ? hub : '';
 }
 
+const MAX_HUB_LINKS = 6;
+const MAX_COMPARISON_LINKS = 3;
+
+function mappedLinks(lessonPath, map, pattern, label = 'title') {
+  const list = map && Object.prototype.hasOwnProperty.call(map, lessonPath) && Array.isArray(map[lessonPath]) ? map[lessonPath] : [];
+  return list
+    .filter(item => item && typeof item[label] === 'string' && pattern.test(item.href || ''))
+    .slice(0, MAX_HUB_LINKS)
+    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item[label])}</a>`);
+}
+
 function sheetLinks(lessonPath, sheets) {
-  const list = sheets && Object.prototype.hasOwnProperty.call(sheets, lessonPath) && Array.isArray(sheets[lessonPath]) ? sheets[lessonPath] : [];
-  const links = list
-    .filter(item => item && typeof item.title === 'string' && /^\/cheatsheets\/[a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>`);
+  const links = mappedLinks(lessonPath, sheets, /^\/cheatsheets\/[a-z0-9-]+$/);
   return links.length ? `        <p class="lesson-hub-terms"><span>速查表：</span> ${links.join(', ')}</p>` : '';
 }
 
 function practiceLinks(lessonPath, practice) {
-  const list = practice && Object.prototype.hasOwnProperty.call(practice, lessonPath) && Array.isArray(practice[lessonPath]) ? practice[lessonPath] : [];
-  const links = list.filter(item => item && typeof item.title === 'string' && /^\/practice\/[a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a>`);
+  const links = mappedLinks(lessonPath, practice, /^\/practice\/[a-z0-9-]+$/);
   return links.length ? `<p class="lesson-hub-terms lesson-practice"><span>动手练习：</span>${links.join('、')}</p>` : '';
 }
 
@@ -405,22 +420,30 @@ function sourceAttribution(lessonPath) {
   return `        <p class="lesson-hub-terms lesson-source"><span>英文原文：</span><a href="${escapeHtml(upstreamLessonUrl(lessonPath))}" lang="en">AI Engineering from Scratch</a> · Rohit Ghumare · <a href="${UPSTREAM_LICENSE}">MIT 许可</a></p>`;
 }
 
+function interviewLinks(lessonPath, interviews) {
+  const links = mappedLinks(lessonPath, interviews, /^\/interviews\/[a-z0-9-]+\/[a-z0-9-]+$/);
+  return links.length ? `        <p class="lesson-hub-terms lesson-interviews"><span>面试题：</span> ${links.join('、')}</p>` : '';
+}
+
+function comparisonLinks(lessonPath, comparisons) {
+  const links = mappedLinks(lessonPath, comparisons, /^\/compare\/[a-z0-9-]+$/).slice(0, MAX_COMPARISON_LINKS);
+  return links.length ? `        <p class="lesson-hub-terms lesson-comparisons"><span>对比：</span> ${links.join('、')}</p>` : '';
+}
+
 function lessonHubLinks(entry, heading, assets) {
   const hub = declaredLessonHub(entry, assets);
   const source = sourceAttribution(entry.path);
   // 认证课没有阶段 Hub，只保留署名原文这一行。
   if (!hub) return source ? ['      <nav class="lesson-hub-links" aria-label="英文原文">', source, '      </nav>'].join('\n') : '';
-  const terms = assets.lessonTerms && Object.prototype.hasOwnProperty.call(assets.lessonTerms, entry.path)
-    ? assets.lessonTerms[entry.path] : [];
-  const links = (Array.isArray(terms) ? terms : [])
-    .filter(item => item && typeof item.term === 'string' && /^\/glossary[/#][a-z0-9-]+$/.test(item.href || ''))
-    .map(item => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.term)}</a>`);
+  const links = mappedLinks(entry.path, assets.lessonTerms, /^\/glossary[/#][a-z0-9-]+$/, 'term');
   return [
     '      <nav class="lesson-hub-links" aria-label="阶段与术语链接">',
     `        <ol class="lesson-hub-trail"><li><a href="/">首页</a></li><li><a href="${escapeHtml(hub)}">${escapeHtml(contextLabel(entry.context))}</a></li><li aria-current="page">${escapeHtml(heading)}</li></ol>`,
     links.length ? `        <p class="lesson-hub-terms"><span>本课术语：</span> ${links.join('、')}</p>` : '',
     sheetLinks(entry.path, assets.cheatsheets),
     practiceLinks(entry.path, assets.practice),
+    interviewLinks(entry.path, assets.interviews),
+    comparisonLinks(entry.path, assets.comparisons),
     source,
     '      </nav>',
   ].filter(Boolean).join('\n');
@@ -438,6 +461,64 @@ function send(res, method, status, body, cacheControl, type = 'text/html') {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Length', String(Buffer.byteLength(payload)));
   res.end(method === 'HEAD' ? '' : payload);
+}
+
+// 404、405、500 按 Accept 返回 HTML 错误页、Markdown 或 problem details。
+function sendError(req, res, status, code, title, detail) {
+  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
+}
+
+// /lessons/<阶段>/<课程>.md 与 /lesson.md 由 vercel.json 重写成 format=md，总是返回 Markdown。
+function markdownSuffix(req) {
+  return queryValue(req, 'format') === 'md';
+}
+
+// 相对链接按构建记录在 sourceUrl 里的仓库与版本解析；sourceUrl 不指向本课时回退到中文仓 main。
+function sourceBases(entry, lessonPath) {
+  const match = /^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)\/(?:tree|blob)\/([^?#]+)$/.exec(String(entry.sourceUrl || ''));
+  const location = match ? match[3].replace(/\/+$/, '') : '';
+  const suffix = `/${lessonPath}`;
+  const revision = location.endsWith(suffix) ? location.slice(0, -suffix.length) : '';
+  if (!/^[^/]+(?:\/[^/]+)*$/.test(revision)) return { blob: SOURCE_BLOB, raw: SOURCE_RAW };
+  return { blob: `https://github.com/${match[1]}/${match[2]}/blob/${revision}/`, raw: `https://raw.githubusercontent.com/${match[1]}/${match[2]}/${revision}/` };
+}
+
+// 课程正文里的相对链接（../code/main.py、图片等）在站点地址下会 404，改成 GitHub 绝对地址；代码围栏内不改。
+function absoluteLinks(markdown, lessonPath, { blob, raw }) {
+  const base = `${blob}${lessonPath}/docs/zh.md`;
+  let fence = null;
+  return markdown.split('\n').map(function (line) {
+    const open = /^\s*(`{3,}|~{3,})/.exec(line);
+    if (open && !fence) { fence = open[1]; return line; }
+    if (open && fence && open[1][0] === fence[0] && open[1].length >= fence.length) { fence = null; return line; }
+    if (fence) return line;
+    return line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, function (match, image, label, target, title) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) return match;
+      try {
+        const url = new URL(target, base).href;
+        return `${image}[${label}](${image ? url.replace(blob, raw) : url}${title})`;
+      } catch (_) {
+        return match;
+      }
+    });
+  }).join('\n');
+}
+
+const CERTIFICATION_DISCLAIMER = '这是独立社区备考课程，与认证提供方没有隶属、认可、赞助或授权关系。不包含真实考题，不颁发证书，也不保证通过考试。';
+
+function certificationDisclaimer(entry) {
+  const context = entry && entry.context;
+  if (!context || context.kind !== 'certification') return '';
+  return typeof context.disclaimer === 'string' && context.disclaimer.trim() ? context.disclaimer.trim() : CERTIFICATION_DISCLAIMER;
+}
+
+// 课程 Markdown 在一级标题下补四行页头：agent 提示、阶段（或认证项目）、规范页面。
+// 页头行数固定，除此之外的每一行与 docs/zh.md 一一对应（只有相对链接变成绝对链接）。
+function servedMarkdown(markdown, entry, lessonPath) {
+  const disclaimer = certificationDisclaimer(entry);
+  const canonical = entry.canonicalUrl || `${ORIGIN}/lesson?path=${encodeURIComponent(lessonPath)}`;
+  const lines = [AGENT_DIRECTIVE_MARKDOWN, '', `${contextLabel(entry.context)}${disclaimer ? `：${disclaimer}` : ''}  `, `规范页面：${canonical}`];
+  return withMarkdownDirective(absoluteLinks(markdown, lessonPath, sourceBases(entry, lessonPath))).replace(AGENT_DIRECTIVE_MARKDOWN, () => lines.join('\n'));
 }
 
 function normalizedLessonLocation(req, lessonPath, entry, assets) {
@@ -569,22 +650,25 @@ function createHandler(options) {
     const method = String(req.method || 'GET').toUpperCase();
     if (method !== 'GET' && method !== 'HEAD') {
       res.setHeader('Allow', 'GET, HEAD');
-      send(res, method, 405, errorPage('不支持该方法', '课程页面只接受 GET 或 HEAD。'), 'no-store');
+      sendError(req, res, 405, 'method_not_allowed', '不支持该方法', '课程页面只接受 GET 或 HEAD。');
       return;
     }
 
     const accept = req.headers && req.headers.accept;
     const requestedRepresentation = representation(accept);
-    if (!requestedRepresentation) {
+    const suffix = markdownSuffix(req);
+    if (suffix) res.setHeader('X-Robots-Tag', 'noindex');
+    const jsonRequested = !suffix && prefersJson(accept);
+    if (!suffix && !requestedRepresentation && !jsonRequested) {
       res.setHeader('Vary', 'Accept, Accept-Encoding');
-      send(res, method, 406, errorPage('不支持该内容格式', '请请求 text/html 或 text/markdown。'), 'no-store');
+      send(res, method, 406, errorPage('不支持该内容格式', '请在 Accept 头中指定 text/html 或 text/markdown。'), 'no-store');
       return;
     }
     const isLearn = isLearnRequest(req);
     const learnRequest = isLearn ? learnRequestPath(req) : '';
     const queryPath = isLearn ? '' : queryValue(req, 'path');
     if (!learnRequest && !validLessonPath(queryPath)) {
-      send(res, method, 404, errorPage('找不到课程', '这个课程路径不存在。请从课程目录、站点地图或 agent 课程索引继续。'), 'no-store');
+      sendError(req, res, 404, 'resource_not_found', '找不到课程', '这个课程路径不存在。请从课程目录、站点地图或 agent 课程索引继续。');
       return;
     }
     try {
@@ -598,7 +682,7 @@ function createHandler(options) {
         ? manifest.lessons[lessonPath]
         : null;
       if (!entry || entry.path !== lessonPath || !entry.title) {
-        send(res, method, 404, errorPage('找不到课程', '这个路径不在当前课程中。请从课程目录、站点地图或 agent 课程索引继续。'), 'no-store');
+        sendError(req, res, 404, 'resource_not_found', '找不到课程', '这个路径不在当前课程中。请从课程目录、站点地图或 agent 课程索引继续。');
         return;
       }
       if (learnRequest) {
@@ -606,7 +690,7 @@ function createHandler(options) {
         return;
       }
       const normalized = normalizedLessonLocation(req, lessonPath, entry, assets);
-      if (normalized.needsRedirect) {
+      if (normalized.needsRedirect && !suffix) {
         sendRedirect(res, method, normalized.location);
         return;
       }
@@ -616,14 +700,30 @@ function createHandler(options) {
       }
       const heading = lessonHeading(entry, manifest);
       const markdown = typeof assets.readMarkdown === 'function' ? assets.readMarkdown(lessonPath) : null;
-      const markdownRequested = requestedRepresentation === 'text/markdown';
+      const markdownRequested = suffix || requestedRepresentation === 'text/markdown';
+      if (jsonRequested && typeof markdown === 'string' && markdown.trim()) {
+        res.setHeader('Vary', 'Accept, Accept-Encoding');
+        res.setHeader('Content-Language', 'zh-CN');
+        send(res, method, 200, JSON.stringify({
+          path: lessonPath,
+          kind: 'lesson',
+          title: heading,
+          description: entry.description || '',
+          url: entry.canonicalUrl || `${ORIGIN}/lesson?path=${encodeURIComponent(lessonPath)}`,
+          sourceUrl: entry.sourceUrl || '',
+          lang: 'zh-CN',
+          markdown,
+        }) + '\n', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800', 'application/json');
+        return;
+      }
       if (markdownRequested && typeof markdown === 'string' && markdown.trim()) {
         res.setHeader('Vary', 'Accept, Accept-Encoding');
         res.setHeader('Content-Language', 'zh-CN');
-        send(res, method, 200, markdown, 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800', 'text/markdown');
+        if (suffix && entry.canonicalUrl) res.setHeader('Link', `<${entry.canonicalUrl}>; rel="alternate"; type="text/html"`);
+        send(res, method, 200, servedMarkdown(markdown, entry, lessonPath), 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800', 'text/markdown');
         return;
       }
-      if (markdownRequested && !quality(accept, 'text/html')) {
+      if ((markdownRequested || jsonRequested) && (suffix || !quality(accept, 'text/html'))) {
         res.setHeader('Vary', 'Accept, Accept-Encoding');
         problem({ method }, res, 406, 'representation_not_supported', 'This lesson has no Markdown source. Request text/html.');
         return;
@@ -635,7 +735,7 @@ function createHandler(options) {
       res.setHeader('Content-Language', 'zh-CN');
       send(res, method, 200, html, 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
     } catch (_) {
-      send(res, method, 500, errorPage('课程页面暂不可用', '课程页面组装失败，请先从课程目录继续。'), 'no-store');
+      sendError(req, res, 500, 'content_unavailable', '课程页面暂不可用', '课程页面组装失败，请先从课程目录继续。');
     }
   };
 }
@@ -650,3 +750,5 @@ module.exports.loadProductionAssets = loadProductionAssets;
 module.exports.lessonHubLinks = lessonHubLinks;
 module.exports.upstreamLessonUrl = upstreamLessonUrl;
 module.exports.lessonResourceFacts = lessonResourceFacts;
+module.exports.lessonLinkMaps = lessonLinkMaps;
+module.exports.servedMarkdown = servedMarkdown;
