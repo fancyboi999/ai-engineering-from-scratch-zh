@@ -38,7 +38,11 @@ test('all 542 static lessons preserve Chinese source rendering, canonical, quiz 
     assert.match(html, /id="lessonContent"><article class="lesson-article">/, file);
     assert.ok(html.includes(`href="${entry.context.hub}"`), file);
     assert.match(html, /\/og\/lesson\/phases\/.+\.png\?v=[a-f0-9]+/, file);
-    assert.doesNotMatch(html, /(?:>,+<meta|aiengineeringfromscratch\.com)/, file);
+    // 原站域名只允许出现在署名英文原文的那一行；canonical、OG 等其它位置不得指向原站。
+    const source = html.match(/<p class="lesson-hub-terms lesson-source">.*?<\/p>/g) || [];
+    assert.equal(source.length, 1, file);
+    assert.ok(source[0].includes('href="https://aiengineeringfromscratch.com/learn/'), file);
+    assert.doesNotMatch(html.replace(source[0], ''), /(?:>,+<meta|aiengineeringfromscratch\.com)/, file);
     const payload = JSON.parse(html.match(/window\.__PRERENDERED__ = ([^\n]+);<\/script>/)[1]);
     assert.equal(payload.path, entry.path);
     const quizPath = path.join(root, entry.path, 'quiz.json');
