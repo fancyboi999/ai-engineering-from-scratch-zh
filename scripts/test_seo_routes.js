@@ -683,6 +683,17 @@ test('site runtime sources keep zh static lesson canonicals and contextual route
   });
 });
 
+test('command palette destinations resolve from the site root', function () {
+  // 命令面板挂在 /lessons/<phase>/<lesson>/、/project/<id>/<stage>/ 等子目录页上，相对地址会解析成 404。
+  const source = fs.readFileSync(path.join(__dirname, '..', 'site', 'cmdpalette.js'), 'utf8');
+  const branch = source.slice(source.indexOf("r.kind === 'certification-lesson'"), source.indexOf("r.kind === 'certification-track'"));
+  assert.match(branch, /dest = '\/lesson\?path=' \+ encodeURIComponent\(r\.lessonPath\)/);
+  assert.match(source, /url: +'\/certification\?id=' \+ encodeURIComponent\(trackId\)/);
+  assert.match(source, /'\/glossary\.html#' \+ encodeURIComponent\(r\.slug\)/);
+  assert.match(source, /'\/glossary\.html\?q=' \+ encodeURIComponent\(r\.name\)/);
+  assert.doesNotMatch(source, /'(?:lesson|certification|glossary)(?:\.html)?[?#]/);
+});
+
 test('GitHub source links use immutable preview revisions and main in production', function () {
   const build = require('../site/build.js');
   const names = [

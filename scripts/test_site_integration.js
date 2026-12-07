@@ -64,7 +64,8 @@ test('project, stage, manual and Hub sources are fully generated', () => {
     for (const stage of project.stages) {
       const source = fs.readFileSync(path.join(root, project.path, 'stages', stage.id, 'docs/zh.md'), 'utf8');
       assert.equal(read(`project-content/${project.id}/stages/${stage.id}/docs/zh.md`), source);
-      assert.ok(sitemap.includes('/project/' + project.id + '/' + stage.id + '/'));
+      // sitemap 只列 canonical：第 1 阶段页的 canonical 是项目总览页。
+      assert.equal(sitemap.includes('/project/' + project.id + '/' + stage.id + '/'), stage !== project.stages[0], stage.id);
       stages++;
     }
   }
