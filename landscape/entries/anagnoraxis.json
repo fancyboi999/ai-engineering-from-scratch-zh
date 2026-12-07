@@ -1,0 +1,8 @@
+{
+  "name": "Anagnoraxis 会话凭据转换器",
+  "url": "https://anagnoraxis.com/tools/session-cookie/",
+  "category": "identity",
+  "description": "将本人有效的 ChatGPT 会话内容在浏览器本地整理为 Cookie-Editor 可导入的 JSON。",
+  "open_source": false,
+  "logo_url": "https://anagnoraxis.com/favicon.svg"
+}
