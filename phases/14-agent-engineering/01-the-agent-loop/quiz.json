@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么单凭一个 LLM 的行为更像自动补全，而不像一个 agent？",
       "options": [
-        "没有 system prompt 它就拒绝回答",
-        "它的上下文窗口太小，装不下一个问题",
-        "它一次只能产出一个 token",
-        "它无法读取文件、运行查询，或对照外部世界核实主张"
+        "没有提供 system prompt 前，它拒绝回答任何问题",
+        "它的上下文窗口太小，装不下一个用户问题",
+        "它一次只产出一个 token，看不到自己先前的输出",
+        "它无法观察外部世界，也无法根据所见采取行动"
       ],
       "correct": 3,
       "explanation": "一个没有循环、没有工具的 LLM 只能从它的权重里产出文本；它无法观察状态或对状态采取行动。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "相比基于 prompt 的 Thought token，2025-2026 的原生推理（native-reasoning）转变改变了什么？",
       "options": [
-        "Thought token 现在在一个单独的推理通道（reasoning channel）上发出，并贯穿各轮传递",
-        "循环控制流被替换成了 DAG",
-        "模型不再使用工具调用，只依赖思维链",
-        "Observation 被从 prompt 中完全移除"
+        "Thought token 现在走单独的推理通道，并贯穿各轮传递",
+        "循环控制流被替换为任何工具调用前就规划好的固定 DAG",
+        "模型不再使用工具调用，在一次长回复里只靠思维链文本",
+        "Observation 被从 prompt 中移除，换成滚动摘要"
       ],
       "correct": 0,
       "explanation": "推理内容移到一个专用通道（在各提供商间通常是加密的），但「观察-思考-行动」的控制流不变。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课说工具输出是不可信输入（untrusted input）？",
       "options": [
-        "工具结果总是大于模型的上下文窗口",
-        "工具运行时又慢又不可靠",
-        "检索到的内容可能携带隐藏指令（比如「删掉这个 repo」），而只有直接的用户输入才算授权",
-        "提供商默认会剥离工具输出的字节"
+        "工具结果总是大于模型的上下文窗口，会被从 prompt 中丢掉",
+        "工具运行时又慢又不可靠，输出可能迟到、被截断或乱码",
+        "检索到的内容可能携带隐藏指令，所以只有直接的用户输入才算授权",
+        "提供商默认剥离工具输出的字节，模型看不到任何真实内容"
       ],
       "correct": 2,
       "explanation": "OpenAI CUA 文档明确指出，只有直接的用户指令才算授权；工具输出可能携带对抗性指令，必须被当作不可信对待。"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "为什么本课声称 2026 年的每个框架底层仍在运行 ReAct？",
       "options": [
-        "因为「观察-思考-行动」的控制流是不变量；框架的差异在于围绕它的检查点、actor、角色模板和 tracing",
-        "因为 Yao 等人拥有这个循环的专利",
-        "因为 LangGraph 强迫所有其他框架继承自它",
-        "因为提供商要求 prompt 里出现 ReAct 关键词"
+        "因为模型提供商要求每个 system prompt 含 Thought、Action、Observation 关键词",
+        "因为 Yao 等人拥有这个循环的专利，要求每个框架厂商授权",
+        "因为 LangGraph 强迫所有其他框架继承其图运行时和节点类",
+        "因为观察-思考-行动的控制流从不改变；框架只增加检查点、actor 和 tracing"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Claude Agent SDK、OpenAI Agents SDK、LangGraph、AutoGen、CrewAI、Agno 和 Mastra 之间的差异在于包裹循环的东西，而非循环本身。"
     }
   ]

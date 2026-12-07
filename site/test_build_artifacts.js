@@ -1399,7 +1399,7 @@ test('the vectors and matrices quiz has parallel choices and varied answer posit
   const questions = JSON.parse(fs.readFileSync(file, 'utf8')).questions;
   const expectedAnswers = [
     '第一个矩阵的列数等于第二个矩阵的行数',
-    '与兼容矩阵相乘后保持该矩阵不变的方阵',
+    '对角线为 1、其余位置为 0 的方阵',
     '逐元素乘法按对应位置相乘；矩阵乘法计算行与列的点积',
     '在相加前把 b 扩展到兼容的 batch 维度',
     '矩阵奇异，不能有逆矩阵',

@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "为什么高效的 self-attention block 用一个输出 3*D 特征的单线性层？",
       "options": [
-        "它在数学上等价于三个 Linear(D, D) 层，但只跑一次 matmul",
-        "它避免了使用 causal mask",
-        "它强制 Q、K、V 之间共享权重",
-        "它减少了模型参数量"
+        "它强制 Q、K、V 投影之间共享权重",
+        "它通过共享偏置减少模型参数量",
+        "它等价于三个 Linear(D, D) 层，但只跑一次 matmul",
+        "它免去了 softmax 步骤中对 causal mask 的需要"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "把三个 (D, D) 的投影矩阵叠成一个 (3D, D) 的矩阵，输出完全一致，但前向传播只需一次对加速器友好的 matmul。"
     },
     {
       "stage": "check",
       "question": "d_model、n_heads 和 d_head 之间是什么关系？",
       "options": [
-        "d_head = d_model + n_heads",
-        "d_head 与 d_model 无关",
-        "d_head = d_model * n_heads",
-        "d_head = d_model // n_heads，且 d_model 必须能被 n_heads 整除"
+        "d_head = d_model + n_heads，两者相加",
+        "d_head 与 d_model 无关，可任意设定",
+        "d_head = d_model * n_heads，两者相乘",
+        "d_head = d_model // n_heads，需整除"
       ],
       "correct": 3,
       "explanation": "该 block 把 d_model 均匀分配给各个 head。d_model % n_heads == 0 这个约束在构造时强制检查。"
@@ -43,11 +43,11 @@
       "question": "causal mask 如何保证位置 t 不能 attend 到位置 t+1？",
       "options": [
         "为未来位置使用不同的 attention head",
-        "从输入中移除未来的 token",
-        "将未来位置的 key 乘以零",
-        "在 softmax 之前将上三角的 score 设为负无穷"
+        "在打分前，把未来位置的 key 乘以零",
+        "把对角线以上的 score 设为负无穷",
+        "在每一步从输入序列中移除未来的 token"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "将未来 entry 设为 -inf，softmax 就会给它们分配零权重。过去和当前位置保留有效的权重分布。"
     },
     {
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "shape 为 (B, H, T, T) 的 attention weight 矩阵告诉你什么？",
       "options": [
-        "每个 head 有多少参数",
-        "下一个 token 的输出 logits",
-        "对于每个 batch 元素、每个 head，每个 query 位置 attend 到了哪些 key 位置",
-        "query 和 value 向量之间的余弦相似度"
+        "每个 head 在每个位置上对下一个 token 的输出 logits",
+        "每个 head 中 query 向量与 value 向量之间的余弦相似度",
+        "每个 head 在其 Q、K、V 切片中各自拥有多少个参数",
+        "对每个 head 和 batch 元素，各 query attend 到哪些 key 位置"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "per-head 矩阵中第 t 行是 query 位置 t 在 key 位置上的分布。检查它就能看到每个 head 在关注哪里。"
     }
   ]

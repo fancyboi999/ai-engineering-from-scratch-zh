@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "Reflexion 替换了标准强化学习中的什么？",
       "options": [
-        "用一个恒定奖励替换奖励塑形",
-        "用存储在试验之间的自然语言反思替换梯度更新",
-        "用随机搜索替换策略网络",
-        "用参数化记忆替换情景记忆"
+        "用在固定候选动作集上的随机搜索替换策略网络",
+        "用存在模型权重内的参数化记忆替换情景记忆",
+        "用每个环境步骤都加的恒定奖励替换奖励塑形",
+        "用存储在试验之间的自然语言反思替换梯度更新"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Reflexion 用情景记忆中的自然语言反思代替权重更新。"
     },
     {
@@ -42,46 +42,46 @@
       "stage": "check",
       "question": "为什么自评估比标量反馈是更弱的信号？",
       "options": [
-        "模型评判自己时没有外部基准，所以它可能给自己的答案盖橡皮图章式通过",
-        "它计算起来更慢",
-        "它总是需要更大的模型",
-        "它无法在工具上运行"
+        "计算更慢，因为评判者每次都要重读完整轨迹",
+        "模型自评没有外部基准，可能给自己的答案盖橡皮图章",
+        "它总是需要比产出原答案更大的模型",
+        "它无法在工具上运行，评判者看不到真实的环境输出"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "自评估缺乏外部检查，所以一个自信的幻觉也能得高分；要把它和基于工具的核实配对。"
     },
     {
       "stage": "check",
       "question": "本课把哪种情况列为 Reflexion 帮不上忙的地方？",
       "options": [
-        "测试可以打分的代码生成",
-        "ALFWorld 导航任务",
-        "HotpotQA 多跳问题",
-        "外部瞬时故障，比如网络中断"
+        "用维基百科搜索工具回答的 HotpotQA 多跳问题",
+        "可由单元测试给每次尝试打分的代码生成",
+        "外部瞬时故障，比如网络中断",
+        "模拟家庭环境中的 ALFWorld 导航任务"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "对一次瞬时的外部中断做反思，产生的反思对未来的运行毫无帮助。"
     },
     {
       "stage": "post",
       "question": "Reflexion 模式中的记忆腐烂（memory rot）是什么？",
       "options": [
-        "情景缓冲区被过时或错误的反思填满，拖慢或带偏未来的试验",
-        "反思被提供商加密了",
-        "反思 prompt 超出了上下文窗口",
-        "进程重启时丢失反思"
+        "反思被提供商加密，后续试验无法读取",
+        "反思 prompt 超出上下文窗口，最旧条目被截掉",
+        "两次试验之间 agent 进程重启时反思丢失",
+        "情景缓冲区被过时或错误的反思填满，使后续试验产生偏差"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "累积的陈旧或错误反思会降低行为质量；用压实（compaction）或 TTL 来缓解。"
     },
     {
       "stage": "post",
       "question": "哪种生产模式是本课对 Reflexion 最清晰的对应？",
       "options": [
-        "Cursor 的 apply-edits 流程",
-        "Anthropic 的 prompt caching",
+        "Cursor 把模型 diff 合并进文件的 apply-edits 流程",
+        "Anthropic 对长而共享的 system prompt 前缀做 prompt caching",
         "Claude Code 把 CLAUDE.md 中的经验教训前置到未来会话",
-        "OpenAI 的 batch API"
+        "OpenAI 提供折扣异步补全的 batch API"
       ],
       "correct": 2,
       "explanation": "CLAUDE.md 的经验教训、pro-workflow 的 learn-rule，以及 Letta 的 sleep-time compute，都把情景反思缓冲区外置了。"

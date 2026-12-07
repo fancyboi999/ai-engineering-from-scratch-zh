@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "在线路上，JSON-RPC 的 notification 和 request 有什么区别？",
       "options": [
-        "Notification 省略了 id 字段；服务端不得对其响应",
-        "jsonrpc 版本号字段不同",
-        "Notification 被包裹在数组里",
-        "Notification 使用不同的 method 命名空间"
+        "Notification 的 jsonrpc 版本字段取值不同",
+        "Notification 被包在数组里，而 request 是单独的",
+        "Notification 省略 id 字段；服务端不得响应它们",
+        "Notification 使用与 request 不同的 method 命名空间"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "没有 id 是唯一标记。服务端不响应，因为没有 id 可以用来关联。"
     },
     {
       "stage": "pre",
       "question": "为什么换行分隔 JSON 足以作为 stdio 的帧定界方案？",
       "options": [
-        "因为 UTF-8 中没有换行字节",
-        "因为管道保证换行符的原子性",
-        "因为 JSON 不允许字符串内出现未转义的换行符，所以每个对象可以占一行",
-        "因为规范强制要求这样"
+        "因为 JSON-RPC 规范对 stdio 和 HTTP 一律强制要求",
+        "因为 UTF-8 中没有换行字节，所以帧定界无需转义",
+        "因为 JSON 字符串会转义换行，所以每个对象占一行",
+        "因为管道保证大块缓冲写入时换行的原子性"
       ],
       "correct": 2,
       "explanation": "json.dumps 每个对象输出一行；字符串内的换行符会被转义。这使得 \\n 成为安全的记录分隔符。"
@@ -43,8 +43,8 @@
       "question": "如果 handler 抛出一个普通的 ValueError，传输层返回什么？",
       "options": [
         "Invalid params (-32602)",
-        "不返回任何东西；连接断开",
-        "Internal error (-32603)，并在 data 中包含异常类名",
+        "不返回；连接断开，客户端重试",
+        "Internal error (-32603)，data 带异常类名",
         "Method not found (-32601)"
       ],
       "correct": 2,
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "会话中间收到一行破损的 JSON，之后的行会怎样？",
       "options": [
-        "传输层写一个 -32700 响应，然后继续读取下一行作为新的输入",
-        "后续行被缓冲，直到破损行被重试",
-        "传输层关闭流",
-        "后续行全部被 -32600 拒绝"
+        "它们全部被 -32600 拒绝，直到会话重置",
+        "它写出一个 -32700 响应，并继续读取后面的行",
+        "传输层关闭流，客户端必须重新连接",
+        "它们被缓冲，直到客户端重试那条破损的行"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "帧定界层不能污染整个流。一次解析错误只产生一个错误响应，循环继续运行。"
     },
     {
       "stage": "post",
       "question": "为什么传输层不直接查询工具注册中心？",
       "options": [
-        "因为注册中心是异步的",
-        "因为注册中心存有机密信息",
-        "为了让传输层只负责 JSON-RPC 协议；由 handler 来连接传输层和注册中心",
-        "因为传输层运行在不同的进程中"
+        "因为注册中心是异步的，而传输层读取的是阻塞式 stdio",
+        "因为注册中心存有机密，传输层日志可能泄露",
+        "为让传输层保持 JSON-RPC 形态；由 handler 连接注册中心",
+        "因为传输层与注册中心运行在不同的进程中"
       ],
       "correct": 2,
       "explanation": "传输层只管线路协议。Dispatcher（下一课）才是传输层、注册中心和超时逻辑汇合的地方。"

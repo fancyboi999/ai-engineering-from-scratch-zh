@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么报告中同时包含 pass@1 和 pass@k？",
       "options": [
-        "pass@1 是验证器注册中心支持的版本；pass@k 留给未来的验证器使用。",
-        "当 k > 1 时 pass@k 和 pass@1 在数学上完全相同。",
-        "pass@1 是面板上给用户看的值；pass@k 供内部调试使用。",
-        "pass@k 可能掩盖一个只在多次采样中偶尔答对的模型，所以 pass@1 用首次尝试质量来锚定结果。"
+        "pass@1 是验证器注册中心支持的版本；pass@k 留给未来的验证器。",
+        "当 k > 1 时，pass@k 和 pass@1 在数学上完全相同。",
+        "pass@1 是用户在面板上看到的值；pass@k 供内部调试使用。",
+        "pass@k 可能掩盖只偶尔答对的模型，pass@1 则锚定首次尝试质量。"
       ],
       "correct": 3,
       "explanation": "pass@k 会让那些多次中碰巧答对一次的模型看起来很强；pass@1 是首次尝试的下限。两者都报告可以防止过度宣称。"
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "驱动层在每个 sample 之前都调用 _prepare_scratch。为什么这对 pass@k > 1 很重要？",
       "options": [
-        "避免共享临时目录上的竞态条件。",
-        "确保每个 sample 从有 bug 的初始状态开始，而不是前一个 sample 的输出。",
-        "只和 shell 验证器有关。",
-        "这纯粹是性能优化。"
+        "它避免了各 worker 之间共享临时目录上的竞态条件。",
+        "它只与向磁盘写文件的 shell 验证器有关。",
+        "它使每个 sample 从有 bug 的初始状态开始，而非上一次的输出。",
+        "它纯粹是预热文件缓存的性能优化。"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "如果不重置 scratch，第 N+1 个 sample 会从第 N 个 sample 的输出开始。驱动层测的就变成了「第二次尝试收尾」而不是首次尝试成功率。"
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "审阅者问：「这个回归是模型的问题还是驱动层的问题？」哪个产物能回答这个问题？",
       "options": [
-        "Agent 的思维链记录。",
-        "Fixture JSON 文件。",
-        "验证器注册中心的源码。",
-        "逐任务、逐 sample 的 SampleResult 加验证器详情消息。"
+        "失败 sample 的 agent 思维链记录",
+        "定义每个 bug 及其单元测试的 fixture JSON 文件",
+        "验证器注册中心的源码及其近期 git 历史",
+        "逐任务、逐 sample 的 SampleResult 和验证器详情消息"
       ],
       "correct": 3,
       "explanation": "每个 sample 的延迟、验证器详情和通过/失败结果让你能分诊：同样的 fixture、不同的判定说明模型变了；同样的判定但延迟不同，说明其他东西在动。"

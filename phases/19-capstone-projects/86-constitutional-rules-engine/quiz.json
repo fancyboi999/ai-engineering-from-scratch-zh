@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么要用声明式的 YAML constitution，而不是临时写在代码里的检查？",
       "options": [
-        "因为 YAML 解析比 Python 快",
-        "因为标准库更偏好 YAML",
-        "因为 YAML 里的规则非工程师也能 review，能进版本控制，还能不改代码就替换",
-        "因为 YAML 支持 anchor"
+        "因为 YAML 比 Python 解析更快，引擎启动时加载 constitution 很快",
+        "因为标准库偏好 YAML，自带 YAML 加载器，校验 schema 的方式也相同",
+        "因为 YAML 规则非工程师也能 review，能进 git 做版本控制，不改代码就能替换",
+        "因为 YAML 支持 anchor，让一条规则继承另一条规则的 predicate 和 severity"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,48 +30,48 @@
       "stage": "check",
       "question": "这个 engine 是怎么组合 predicate 的？",
       "options": [
+        "每条规则只能用单个 contains_regex，不能嵌套 predicate",
+        "把规则里每个原子 predicate 的置信度分数相乘",
         "通过 all_of、any_of 和 not_ 递归地包裹原子 predicate",
-        "每条规则只能用单个 contains_regex",
-        "靠一个神经网络 classifier",
-        "靠把置信度分数相乘"
+        "靠一个神经网络 classifier 学出该组合哪些 predicate"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "applies_when 的作用是什么？",
       "options": [
-        "它覆盖 severity",
-        "它永远求值为 true",
-        "它挑选 fixer 操作",
-        "它给 must predicate 加了道门：不适用的规则会被记为 not_applicable，而不是 violation"
+        "它给 must predicate 加一道门，不适用的规则记为 not_applicable",
+        "它挑选规则被违反时要运行的 fixer 操作，比如 append 或 prepend",
+        "后面的 predicate 满足时，它会覆盖规则的 severity",
+        "它永远求值为 true，所以每条规则都会对每段候选文本检查"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "Fixer 是做什么的？",
       "options": [
-        "它重写规则文件",
-        "它调用一个远程模型来修复文本",
-        "它应用每条规则上声明的 fix（append、prepend、replace_regex），产出一段修订后的文本",
-        "它从 fix 里算出 severity"
+        "它调用远程模型修复文本，并把模型的改写作为修订文本返回",
+        "它由所应用的 fix 算出 severity，并把这个数字存进请求 trace 记录里",
+        "它改写规则文件，把每条被违反的规则放宽到候选文本通过为止",
+        "它应用每条规则声明的 fix（append、prepend、replace_regex），产出修订文本"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "为什么 demo 在 fixer 之后要再跑一遍 engine？",
       "options": [
-        "因为第一遍只是 dry run",
-        "为了验证修订后的文本确实满足规则，并暴露出 fixer 在本地修不了的规则",
-        "为了重新加载 constitution",
-        "为了把报告撑大"
+        "把报告撑大，让 demo 输出看起来和真实生产请求的 trace 一样大",
+        "因为第一遍只是 dry run，不记录违规，也不影响输出",
+        "从磁盘重新加载 constitution，好让 fixer 阶段对规则的编辑生效",
+        "为了验证修订后的文本满足规则，并暴露 fixer 本地修不了的规则"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     }
   ]

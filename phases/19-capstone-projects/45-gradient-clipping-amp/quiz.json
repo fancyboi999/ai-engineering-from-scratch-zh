@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "全局 L2 gradient clipping 解决了什么问题？",
       "options": [
-        "训练太慢。",
-        "一个 bad batch 就能让 gradient norm 飙升好几个数量级；clipping 限制了最坏情况下的优化器步长，防止一个 batch 抹掉几小时的训练成果。",
-        "随机重启。",
-        "词表漂移。"
+        "坏 batch 会让梯度飙升；clipping 限制了步长",
+        "tokenizer 与 embedding 表行之间的词表漂移",
+        "学习率设得过小导致的训练太慢",
+        "大幅 loss 飙升后对优化器状态的随机重启"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Clipping 是安全带，防止一个噪声 batch 把 loss 曲线搞崩。"
     },
     {
       "stage": "check",
       "question": "GradScaler 各操作的正确顺序是？",
       "options": [
-        "backward, step, scale, update",
-        "任意顺序；scaler 内部会重排。",
-        "scaler.scale(loss).backward(); scaler.unscale_(optimizer); clip_grad_norm_; scaler.step(optimizer); scaler.update()",
-        "step, scale, unscale, backward, update"
+        "backward, step, scale, update 这个顺序",
+        "任意顺序均可；scaler 内部会自动重排",
+        "scale、backward、unscale_、clip、step、update",
+        "step, scale, unscale, backward, update 这个顺序"
       ],
       "correct": 2,
       "explanation": "在 unscale_ 和 step 之间对未缩放的梯度做 clip；update 必须始终调用。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "在跳过的步上 scaler.update() 做了什么？",
       "options": [
-        "把 scaling factor 翻倍。",
-        "关闭整个 run。",
-        "什么都不做。",
-        "把 scaling factor 减半并重置 no-inf 计数器；如果跳过路径上忘记调它，就会出现 'scaling factor 一直没变' 的 bug。"
+        "把 scaling factor 翻倍并重置 no-inf 计数器",
+        "关闭运行并把最终 checkpoint 写入磁盘",
+        "什么都不做，因为那个 batch 的 optimizer step 被跳过了",
+        "把 scaling factor 减半并重置 no-inf 计数器"
       ],
       "correct": 3,
       "explanation": "Scaler 根据最近若干步的 skip/clean 比例来调整自己的 factor。"
@@ -42,34 +42,34 @@
       "stage": "check",
       "question": "即使有 GradScaler，为什么还需要检查 loss 是否有限？",
       "options": [
-        "纯装饰性的。",
-        "GradScaler 处理的是反向传播的溢出，而非有限的 loss 根本产生不了有用的梯度；在 backward 之前跳过能省计算、避免污染 scaler 状态。",
-        "因为 GradScaler 很慢。",
-        "PyTorch 强制要求。"
+        "非有限的 loss 产生不了有用的梯度，跳过能省计算",
+        "PyTorch 要求在对缩放后的 loss 调用 backward 之前检查",
+        "纯装饰性的，去掉也不会改变行为",
+        "因为 GradScaler 在训练最初几百步很慢"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Loss 检查覆盖前向传播的故障；scaler 覆盖反向传播的故障。"
     },
     {
       "stage": "post",
       "question": "滚动 skip rate 的生产信号是什么？",
       "options": [
-        "只有连续 skip 才报警。",
-        "任何一次 skip 都应该报警。",
-        "一轮训练里偶尔几次 skip 是正常的；每个 epoch 上百次 skip（滚动率超过约 5%）就是硬告警，说明模型处在 FP16 扛不住的区间。",
-        "Skip rate 无所谓。"
+        "每次运行偶尔几次 skip 是正常的；滚动率超过 5% 就告警",
+        "只有连续 skip 才报警",
+        "任何一次 skip 都要报警，因为每次都说明模型权重已损坏",
+        "Skip rate 无所谓，因为 scaler 会重试每个被跳过的 batch"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "基于比率的告警能捕捉到偶发式告警抓不到的静默失败模式。"
     },
     {
       "stage": "post",
       "question": "skip 频繁时，为什么从 FP16 切换到 BF16 autocast？",
       "options": [
-        "随意的传统。",
-        "BF16 的指数范围比 FP16 宽，几乎不需要 loss scaling；同一模型上 skip rate 通常直接降到零。",
-        "BF16 更新。",
-        "BF16 更慢所以 skip 更少。"
+        "老 GPU 训练配方中偏爱该格式的随意传统",
+        "BF16 的指数范围比 FP16 宽，几乎不需要 loss scaling",
+        "BF16 更新",
+        "BF16 更慢，所以 skip 更少，每秒完成的步数也更少"
       ],
       "correct": 1,
       "explanation": "FP16 在尾数精度和范围之间偏向精度；BF16 反过来，从根本上消除了溢出这一类问题。"

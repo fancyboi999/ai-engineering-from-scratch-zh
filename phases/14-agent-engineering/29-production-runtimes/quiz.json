@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "本课列出哪六种运行时形态？",
       "options": [
-        "Read、write、exec、fork、exit、wait",
-        "REST、gRPC、GraphQL、WebSocket、SSE、MQTT",
+        "Read、write、exec、fork、exit、wait，即操作系统级进程原语",
+        "REST、gRPC、GraphQL、WebSocket、SSE、MQTT，即 API 传输协议",
         "请求-响应、流式、持久化执行、基于队列、事件驱动、定时调度",
-        "Map、filter、reduce、fold、scan、group"
+        "Map、filter、reduce、fold、scan、group，如函数式流水线"
       ],
       "correct": 2,
       "explanation": "这是六种运行时形态；先选形态再选框架。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "什么时候请求-响应是糟糕的选择？",
       "options": [
-        "在 REST API 上",
-        "当任务耗时超过约 30 秒、用户挂断而 worker 堆积时",
-        "在内部服务上",
-        "在一个 1 秒的分类上"
+        "在 1 秒的分类任务上",
+        "当任务耗时超过约 30 秒，用户挂断而 worker 堆积时",
+        "在其他团队通过专用网络链路调用的内部服务上",
+        "在 REST API 上，因为 HTTP 无法承载 agent 的响应体"
       ],
       "correct": 1,
       "explanation": "同步 HTTP 只对短任务可行；长任务需要队列/持久化/事件形态。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "持久化执行的核心属性是什么？",
       "options": [
-        "更低的 token 成本",
-        "原生语音支持",
-        "每一步之后对状态做检查点，使运行时在失败时能从上一个成功步骤恢复",
-        "更快的推理"
+        "更低的 token 成本，因为检查点式运行在重试时跳过重复的模型调用",
+        "原生语音支持，因为检查点保存每轮的音频流",
+        "每步之后对状态做检查点，失败时从上一个成功步骤恢复",
+        "更快的推理，因为检查点式运行跨步骤复用注意力缓存"
       ],
       "correct": 2,
       "explanation": "检查点-恢复是关键差异；LangGraph 是本课的参考。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Anthropic 的哪个观察为长程 agent 的基于队列运行时提供了正当理由？",
       "options": [
-        "任务总在 5 秒内完成",
-        "cron 解决一切",
-        "计算机使用的公告：每个任务数十到数百步是常态",
-        "任务必须同步运行"
+        "任务总在 5 秒内完成，所以不需要队列",
+        "cron 解决一切，所以 worker 队列没有价值",
+        "计算机使用的公告：每个任务数十到数百步",
+        "任务必须在一个 web 请求处理器内同步运行"
       ],
       "correct": 2,
       "explanation": "Anthropic 指出每个任务数十到数百步是常态；这种工作负载需要队列或持久化运行时。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "本课所说的「可观测性是承重的」是什么意思？",
       "options": [
-        "没有 OTel GenAI span 和一个 Langfuse/Phoenix/Opik 后端，你无法调试一个在第 40 步失败的多步 agent",
-        "日志很漂亮",
-        "磁盘满了",
-        "提供商为计费而要求它"
+        "没有 OTel GenAI span 和 Langfuse 等后端，就无法调试第 40 步的失败",
+        "日志读起来很漂亮，一个精致的 trace 视图本身就能让 agent 变得可靠",
+        "磁盘满了，因为长时 agent 运行产生的 trace 数据一天之内就会占满整个日志存储卷",
+        "提供商为计费而要求它，因为 token 用量是根据你发送给提供商的 span 流来计量的"
       ],
       "correct": 0,
       "explanation": "对多步 agent 而言，可观测性不是可选的；它决定了你是调试还是从头重放。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么队列 worker 必须有死信队列（DLQ）？",
       "options": [
-        "DLQ 让任务更快",
+        "DLQ 默认静态加密",
         "没有 DLQ，失败的任务会静默消失",
-        "DLQ 是加密的",
-        "DLQ 是 AWS 要求的"
+        "DLQ 让重试的任务运行得快得多",
+        "AWS 对每个队列都要求 DLQ"
       ],
       "correct": 1,
       "explanation": "没有 DLQ 的失败任务会消失；DLQ 是失败任务的停车场。"
@@ -79,9 +79,9 @@
       "question": "本课建议把 cron 形态的 agent 与什么配对？",
       "options": [
         "持久化执行，使一次失败的夜间运行能在下一个时刻恢复",
-        "GPU 自动扩缩器",
-        "WebRTC",
-        "流式 SSE"
+        "GPU 自动扩缩器，使失败的夜间运行获得更多算力",
+        "WebRTC，使失败的夜间运行向用户流式输出音频",
+        "流式 SSE，使夜间运行实时报告每个 token"
       ],
       "correct": 0,
       "explanation": "cron + 持久化执行能从失败的定时运行中干净地恢复。"

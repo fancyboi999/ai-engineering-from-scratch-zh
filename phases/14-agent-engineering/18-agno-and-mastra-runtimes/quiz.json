@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "Agno 推荐的生产部署形态是什么？",
       "options": [
-        "一个仅 WebSocket 的服务器",
-        "一个无状态、会话作用域的 FastAPI 后端；每个请求启动一个全新的 agent，会话状态存在数据库里",
-        "只用 serverless cron worker",
-        "一个长存活的有状态守护进程"
+        "仅 WebSocket 的服务器，每个打开的连接持有一个 agent，直到套接字关闭",
+        "按计划运行的 serverless cron worker，把 agent 结果写入 S3 桶",
+        "长存活的有状态守护进程，在请求之间把每个 agent 及其会话留在内存里",
+        "无状态、会话作用域的 FastAPI 后端；每个请求启动全新 agent，状态存在数据库"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "每请求无状态 FastAPI；会话状态外置到数据库。"
     },
     {
@@ -55,9 +55,9 @@
       "question": "Mastra 的统一模型路由器（Unified Model Router）提供了什么？",
       "options": [
         "跨众多提供商、面向数千个模型的单一客户端接口",
-        "一个向量数据库层",
-        "工具调用的队列",
-        "一个图检查点器"
+        "在步骤之间保存工作流状态的图检查点器",
+        "按顺序重试失败请求的工具调用队列",
+        "存储和搜索 agent 记忆条目的向量数据库层"
       ],
       "correct": 0,
       "explanation": "Mastra 的统一模型路由器引用横跨 94 个提供商的 3300+ 模型。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "什么时候「为性能而性能」是选用 Agno 的错误理由？",
       "options": [
-        "当使用 Langfuse 时",
-        "当部署到 AWS 时",
-        "当使用 Python 3.13 时",
-        "当工作负载是每个请求一次慢的 agent 调用，且开销不是瓶颈时"
+        "使用 Langfuse 做 tracing 时",
+        "部署到 AWS 时，因为 Lambda 冷启动掩盖了框架开销",
+        "使用 Python 3.13 时，因为新解释器消除了 Agno 的开销",
+        "每个请求的一次慢 agent 调用占主导、开销不是瓶颈时"
       ],
       "correct": 3,
       "explanation": "2 微秒在聊天扇入规模下才重要，对每请求一次慢调用并无意义。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "在 fork Mastra 之前，你应该仔细阅读哪部分许可证面？",
       "options": [
-        "没有许可证文件",
-        "Mastra 要求 CLA 但无需许可证审查",
-        "Mastra 全部是 GPL",
-        "ee/ 目录是 source-available 而非 Apache 2.0，并限制商业使用"
+        "没有许可证文件，所以代码未授权，不能 fork",
+        "Mastra 要求签署 CLA，但 fork 前无需许可证审查",
+        "Mastra 全部是 GPL，所以任何 fork 也必须以 GPL 发布",
+        "ee/ 目录是 source-available 而非 Apache 2.0，限制商业使用"
       ],
       "correct": 3,
       "explanation": "Mastra 除 ee/ 外是 Apache 2.0，ee/ 是 source-available；fork 前先看清其限制。"

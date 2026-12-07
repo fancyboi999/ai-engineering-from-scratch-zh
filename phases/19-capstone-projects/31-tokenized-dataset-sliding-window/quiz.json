@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "因果语言模型训练 batch 的 shape 约定是什么？",
       "options": [
-        "(B, 2) input id 和 label 的配对",
-        "(B, T) input ids 和 (B, T) target ids，其中 target 是 input 左移一位",
-        "(B, T, T) attention mask，input ids 放在对角线上",
-        "(B, V) 词表上的 one-hot 向量"
+        "(B, 2) 的 input id 和 label 配对",
+        "(B, T) 的 input ids 和左移一位的 (B, T) targets",
+        "(B, T, T) 的 attention mask，input ids 放在对角线上",
+        "词表上的 (B, V) one-hot 向量"
       ],
       "correct": 1,
       "explanation": "因果 LM 训练读入 (B, T) 的 input ids，预测同样 shape 的 target ids，其中 target[t] = input[t+1]。"
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "在长度为 N 的 id 流中，步长为 S 时，能放下多少个长度为 T+1 的 window？",
       "options": [
-        "(N - T) * S",
-        "N - T - S",
-        "N // (T + 1)",
+        "(N - T) * S，窗口数随步长线性增长",
+        "N - T - S，总长度减去窗口和步长",
+        "N // (T + 1)，忽略步长 S 的影响",
         "max(0, 1 + (N - (T + 1)) // S)"
       ],
       "correct": 3,
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "为什么要给 DataLoader 传一个显式的 torch.Generator？",
       "options": [
-        "让 shuffle 在相同 seed 下跨次运行可复现",
-        "加快数据加载速度",
-        "不需要 batch padding",
-        "启用多 GPU 训练"
+        "它通过预取下一个 batch 来加快数据加载",
+        "它启用单机上的多 GPU 数据并行训练",
+        "它免去了对参差尾部做 batch padding",
+        "它让相同 seed 下的 shuffle 可重复"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "设置了 seed 的 generator 能复现相同的 shuffle 顺序。相同 seed 多次运行看到的 batch 顺序一样，这对公平地做超参比较是必要的。"
     },
     {
       "stage": "post",
       "question": "为什么 dataset 从大小为 T+1 的每个 window 中返回 (input[:-1], input[1:])？",
       "options": [
-        "从输入中移除一个 special token",
-        "实现了 shift-by-one 的 target，使 loss 衡量的是 next-token prediction",
-        "丢掉一个 id 来节省内存",
-        "这只是 PyTorch tensor 索引的一个怪癖"
+        "它从输入 window 中移除一个 special token",
+        "它构造出 next-token loss 所需的错位一位的 target",
+        "它为节省 GPU 显存，每个 window 丢掉一个 id",
+        "这是 PyTorch tensor 索引和视图的一个怪癖"
       ],
       "correct": 1,
       "explanation": "位置 t 的 target 是位置 t+1 的 input。把 window 切成 [:-1] 和 [1:] 就是在表达这个约定。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课丢弃不完整的尾部 window 而不是 padding？",
       "options": [
-        "padding 会改变词表大小",
-        "丢弃后每个样本长度一致，不需要 loss mask",
-        "模型不支持 padded token",
-        "被丢弃的数据会在下一个 epoch 恢复"
+        "padding 会改变词表大小和 embedding 表",
+        "丢弃使样本长度一致，所以不需要 loss mask",
+        "模型的 embedding 层不支持 padded token",
+        "被丢弃的数据会由下一个 epoch 打乱后的 window 补回"
       ],
       "correct": 1,
       "explanation": "所有样本的长度都恰好是 T 个 token，batch 就是一个干净的矩形 tensor，loss 可以均匀地施加，不需要 mask。"

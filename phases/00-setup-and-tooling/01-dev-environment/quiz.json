@@ -16,10 +16,10 @@
       "stage": "pre",
       "question": "CUDA 为 AI 工作负载提供了什么？",
       "options": [
-        "用于 ML 库的 Python 包管理器",
-        "用于部署模型的 Web 框架",
-        "用于模型服务的容器运行时",
-        "在 NVIDIA GPU 上进行矩阵运算的并行计算"
+        "用于安装 ML 库的 Python 包管理器",
+        "用于通过 API 部署模型的 Web 框架",
+        "用于打包模型以供服务的容器运行时",
+        "用于在 NVIDIA GPU 上做并行矩阵运算的平台"
       ],
       "correct": 3,
       "explanation": "CUDA 是 NVIDIA 的并行计算平台，让你能在数千个 GPU 核心上同时运行矩阵运算。PyTorch 和 TensorFlow 在底层都使用它。"
@@ -40,12 +40,12 @@
       "stage": "post",
       "question": "在 Python AI 项目中，uv 的用途是什么？",
       "options": [
-        "一个 GPU 监控工具",
-        "一个神经网络可视化库",
-        "一个超快的 Python 包安装器和依赖解析器",
-        "一个用于自定义内核的 CUDA 编译器"
+        "一个快速的 Python 包安装器和依赖解析器",
+        "用于可视化神经网络计算图的库",
+        "用于构建自定义 GPU 内核的 CUDA 编译器",
+        "显示各进程显存占用的 GPU 监控工具"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "uv 是用 Rust 编写的快速 Python 包安装器。它替代 pip，依赖解析和安装速度快得多，通常快 10 到 100 倍。"
     },
     {
@@ -54,7 +54,7 @@
       "options": [
         "python -c 'import gpu'",
         "import torch; print(torch.__version__)",
-        "nvidia-smi --query",
+        "nvidia-smi --query-gpu=name --format=csv",
         "import torch; print(torch.cuda.is_available())"
       ],
       "correct": 3,

@@ -30,10 +30,10 @@
       "stage": "check",
       "question": ".rela.text 中有记录：偏移 0x36、R_X86_64_PC32、.rodata+0x10；包含该字段的 lea 指令在 0x3a 结束。链接后 lea 指向哪里？",
       "options": [
-        ".text+0x10，重定位始终指向被修补节内部",
-        ".rodata+0x36，即字段偏移",
-        ".rodata+0x14，因为 S + A - P 被加到指令末尾地址",
-        ".rodata+0x10，加数就是目标"
+        "指向 .text+0x10，重定位始终落在被修补的节内部",
+        "指向 .rodata+0x36，即重定位记录中的字段偏移",
+        "指向 .rodata+0x14（S + A - P，P 取指令末尾）",
+        "指向 .rodata+0x10，因为加数就是最终的目标地址"
       ],
       "correct": 2,
       "explanation": "处理器将存储值加到 0x3a。存储值为 S + A - P，其中 P = 0x36，因此结果为 .rodata + 0x10 + 4 = .rodata + 0x14。"

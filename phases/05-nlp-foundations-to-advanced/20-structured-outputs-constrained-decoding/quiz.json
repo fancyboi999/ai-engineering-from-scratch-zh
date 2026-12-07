@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么仅靠 prompt 让模型“返回 JSON”对生产环境不够？",
       "options": [
-        "JSON 太冗长",
-        "prompt 无法描述 schema",
-        "prompt 太长",
-        "前沿模型大多数时候会遵从但并非总是；那一小部分格式错误的输出会破坏下游解析器"
+        "JSON 太冗长，会把大部分输出 token 额度浪费在键上",
+        "一旦在输入里加入完整 JSON schema，prompt 就太长了",
+        "prompt 根本无法用自然语言描述嵌套的 schema",
+        "模型大多数时候会遵从，但格式错误的输出会破坏解析器"
       ],
       "correct": 3,
       "explanation": "仅靠 prompt 约束在前沿模型上约 80% 的时候有效；生产需要更硬的保证。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "受约束解码在每个生成步修改什么？",
       "options": [
-        "logit 向量，屏蔽掉会使目标语法失效的 token，使得只能采样合法的后续 token",
-        "训练损失",
-        "tokenizer",
-        "KV cache"
+        "logit，屏蔽会违反目标语法的 token",
+        "训练损失，为无效的语法 token 加惩罚",
+        "tokenizer 词汇表，删除破坏语法的 token",
+        "KV 缓存，逐出会破坏语法规则的条目"
       ],
       "correct": 0,
       "explanation": "一个 logit 处理器把非法 token 设为 -inf，使 softmax 无法采样它们。"
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "为什么受约束解码可能比自由生成更快？",
       "options": [
-        "模型更小",
-        "强制的脚手架 token（例如 '{\"name\": \"'）可以直接发出而无需采样，且合法 token 的搜索空间缩小",
-        "它跳过反向传播",
-        "它完全避免了 softmax"
+        "脚手架 token 无需采样就能发出，token 空间也缩小了",
+        "模型更小，因为语法规则取代了若干解码器层",
+        "它跳过反向传播，所以每个生成步都不需要计算梯度",
+        "它完全避免 softmax，每步直接取唯一合法的 token"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "已确定的 token 跳过采样，缩小的合法 token 集降低了解码成本。"
     },
     {
       "stage": "check",
       "question": "哪种 schema 设计选择能防止模型过早做出认定？",
       "options": [
-        "使用 snake_case",
-        "使用更短的键名",
-        "把推理字段放在答案/决策字段之前，让模型先思考再认定",
-        "把 'answer' 放在最前面"
+        "先放 'answer' 字段，使其尽早被决定",
+        "把推理字段放在答案字段之前",
+        "用更短的键，使每个字段占用更少的 token",
+        "用 snake_case"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "字段顺序即逻辑：把推理放在前面，让模型在锁定答案之前先思考。"
     },
     {
       "stage": "check",
       "question": "像 Outlines 这样基于有限状态机（FSM）的受约束解码工具有什么局限？",
       "options": [
-        "它们只支持枚举",
-        "它们不是确定性的",
-        "递归 schema 必须被展平；真正递归的结构需要基于 CFG 的引擎，如 XGrammar",
-        "它们把你锁定到 OpenAI"
+        "它们只支持枚举值，不允许自由文本字符串字段",
+        "它们不具确定性，因为 FSM 在状态之间随机选择",
+        "递归 schema 必须被展平；真正的递归需要 CFG 引擎",
+        "它们通过专有的 logit-bias 接口把你锁定在 OpenAI 模型上"
       ],
       "correct": 2,
       "explanation": "FSM 无法表示无界递归；CFG 引擎能处理它。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么说 Instructor 不修改 logit？",
       "options": [
-        "Instructor 把 schema 格式化进 prompt 并对输出做解析/重试；logit 屏蔽发生在服务端或根本不发生",
-        "Anthropic 所要求",
-        "它编辑 prompt",
-        "它使用梯度更新"
+        "它把 schema 放进 prompt，再对输出解析并重试",
+        "Anthropic 要求如此，其 API 会拒绝所有基于 schema 的请求",
+        "它通过附加语法文件来编辑 prompt，供服务器读取",
+        "它用梯度更新在每次调用时让模型适应 schema"
       ],
       "correct": 0,
       "explanation": "Instructor 使用提供方侧的结构化输出加上客户端校验和重试，而非 logit 屏蔽。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "像 date='YYYY-MM-DD' 这样严格的正则会引入什么问题？",
       "options": [
-        "正则很慢",
-        "它移除了未知值的任何退路，于是模型会捏造一个日期，而非返回 null/哨兵值",
-        "它破坏 JSON 解析",
-        "它需要 CFG 支持"
+        "正则很慢，会给每个生成的 token 增加整秒的延迟",
+        "它没有给未知值留出路，所以模型会捏造一个日期",
+        "它会破坏 JSON 解析，因为字符串内的连字符必须转义",
+        "它需要 CFG 支持，因为正则无法表示四位数年份"
       ],
       "correct": 1,
       "explanation": "过严的语法迫使模型臆造值；对未知值始终允许 null/哨兵值。"
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "什么时候应该选用 vLLM 引导解码而非厂商的结构化输出 API？",
       "options": [
-        "总是用厂商",
-        "仅配合字节级 BPE",
-        "自托管推理，你掌控模型并希望在不重试的情况下获得 logit 级别的保证",
-        "仅对极小的 schema"
+        "总是用厂商的，因为托管 API 提供比 logit 屏蔽更强的保证",
+        "对小 schema，因为屏蔽成本随每个额外字段增长",
+        "自托管推理，想要不重试就获得 logit 级别的保证",
+        "只要 tokenizer 是字节级 BPE"
       ],
       "correct": 2,
       "explanation": "vLLM 引导解码适合带 logit 级约束的自托管服务；厂商 API 会把你锁定到其技术栈。"

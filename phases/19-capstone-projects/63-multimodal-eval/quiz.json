@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么单看训练 loss 不足以衡量一个多模态模型的质量？",
       "options": [
-        "loss 值是随机的",
-        "loss 很难算",
-        "训练 loss 衡量的是在训练分布上的拟合；评测面（检索、VQA、captioning）衡量的是模型能否泛化到留出任务上",
-        "loss 是个字符串"
+        "loss 值随种子随机变化，所以没法用它在两次运行之间给同一模型排名",
+        "loss 在 trainer 日志里存成字符串，所以不同的两次运行之间无法比较",
+        "训练 loss 衡量训练数据上的拟合；检索和 VQA 等评测面衡量留出数据上的泛化",
+        "在多模态 batch 上 loss 很难计算"
       ],
       "correct": 2,
       "explanation": "最小化 loss 是必要的，但不充分。在三个任务面上的留出指标，才衡量模型到底能做什么。"
@@ -18,46 +18,46 @@
       "stage": "pre",
       "question": "在一个 100 样本的检索评测里，R@5 衡量的是什么？",
       "options": [
-        "在 100 个候选里，正确匹配落进检索 top 5 的 query 所占的比例",
-        "第五个 caption 总是对的",
-        "每秒 5 个 query",
-        "5% 的准确率"
+        "5% 的准确率，即 100 个样本里有 5 个在第一名被正确检索",
+        "第五个 caption 总是对的，所以 R@5 等于排名第五那一项的准确率",
+        "每秒 5 个 query，即检索器在 100 样本评测集上的吞吐量",
+        "100 个候选中，正确匹配落进检索 top 5 的 query 所占比例"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "R@K = 目标落在排序后 top K 候选里的 query 所占比例。越高越好。"
     },
     {
       "stage": "check",
       "question": "为什么 BLEU-4 对 1 到 4-gram 的 precision 取几何平均，而不是算术平均？",
       "options": [
-        "算术平均更慢",
-        "只要任何一个 n-gram precision 为零，几何平均就是零，这正是 BLEU 想要的严格匹配特性；平滑负责处理这个零的情况",
-        "几何平均数值更大",
-        "PyTorch 只支持几何平均"
+        "算术平均更慢，因为每个候选的每个 n-gram 阶都要单独遍历一遍",
+        "在对四个 n-gram 阶的 precision 取平均时，PyTorch 只支持几何平均",
+        "几何平均比算术平均大，所以 BLEU 分数更高也更稳定",
+        "任何 n-gram precision 为零，几何平均就为零，正是 BLEU 要的严格匹配；平滑处理零"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "几何平均强制所有 n-gram 阶数都得有贡献；4-gram precision 为零会在平滑之前直接把分数压垮。"
     },
     {
       "stage": "check",
       "question": "BLEU-4 里的简短惩罚（brevity penalty）防的是什么？",
       "options": [
-        "长 caption 被惩罚",
-        "tokenizer 错误",
-        "短 caption 靠只输出安全的高频 token 来刷高 precision；当生成长度 < 参考长度时 BP < 1",
-        "内存泄漏"
+        "短 caption 只靠几个安全 token 刷高 precision；生成短于参考时 BP < 1",
+        "n-gram 计数器在长时间评测中无限增长造成的内存泄漏",
+        "生成长度超过参考长度时，长 caption 被 BP < 1 惩罚",
+        "tokenizer 把一个词切成几块，抬高了 n-gram precision 计数"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "没有 BP 的话，一个只匹配一个参考词的单词 caption 就能得 1.0。BP 会把过短生成的分数压低。"
     },
     {
       "stage": "check",
       "question": "为什么对同一个生成结果，多参考 BLEU 通常比单参考 BLEU 得分更高？",
       "options": [
-        "数学不一样",
-        "单参考是坏的",
-        "生成里的每个 n-gram 都能匹配任意一个参考，所以参考越多，clipped count 越高",
-        "参考会多占内存"
+        "数学不同，因为多参考 BLEU 是对各参考的 precision 取平均",
+        "单参考是坏的，因为匹配前它把每个 n-gram 计数都截到 1",
+        "每个 n-gram 可匹配任意一个参考，所以参考越多 clipped count 越高",
+        "参考要多占内存，scorer 把它折算成最终分数上的加成"
       ],
       "correct": 2,
       "explanation": "更多参考给了 n-gram 更多被匹配的机会；clipped count 增长，precision 随之上升。"
@@ -67,9 +67,9 @@
       "question": "哪个评测面不用任何模型 embedding，只做 id 级别的匹配？",
       "options": [
         "BLEU-4",
-        "检索",
-        "余弦相似度",
-        "VQA 精确匹配：预测的答案 id 直接和参考 id 比较，没有 embedding 这一步"
+        "检索：query 和候选的 embedding 按相似度排名，并在某个名次截断计分",
+        "余弦相似度：预测和参考的 embedding 用点积比较",
+        "VQA 精确匹配：预测答案 id 直接与参考 id 比较，没有 embedding 步骤"
       ],
       "correct": 3,
       "explanation": "VQA 精确匹配是模型吐出答案 token 之后的一次整数比较，不涉及任何 embedding 或相似度计算。"

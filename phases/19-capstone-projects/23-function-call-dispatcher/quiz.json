@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "为什么对非幂等工具，超时后默认不重试？",
       "options": [
-        "因为分发器无法度量非幂等调用",
-        "因为非幂等 handler 执行更快",
-        "因为工具可能已经部分提交了；重试会导致副作用重复",
-        "因为幂等 key 的生成很慢"
+        "因为分发器无法度量超时的非幂等调用",
+        "因为非幂等 handler 运行更快，很少需要重试",
+        "因为对大 payload 计算幂等 key 很慢",
+        "因为工具可能已部分提交，重试会重复执行"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "一次在 4.9 秒超时的 db.write 被重试后可能产生第二次写入。除非 handler 告知该调用可以安全重复，否则分发器会拒绝重试。"
     },
     {
       "stage": "pre",
       "question": "幂等 key 去重保护的是什么场景？",
       "options": [
-        "网络慢",
-        "Schema 校验错误",
-        "重试触发时原始调用仍在进行中",
-        "进程重启"
+        "由格式错误的参数引发的 schema 校验错误",
+        "慢网络使每次调用都超过超时时间",
+        "重试触发时，第一次调用仍在进行中",
+        "进程重启清空了内存中的结果缓存"
       ],
       "correct": 2,
       "explanation": "没有去重的话，5 秒处触发的重试会和仍在等待的原始调用形成竞争。缓存把两者合并为一次 handler 调用。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "_run_with_retries 外面的信号量保护的是什么？",
       "options": [
-        "重试计数器",
-        "validator",
-        "后端不被 gather() 扇出的大量并发调用压垮",
-        "handler 不和自己冲突"
+        "防止重试计数器在异步任务间丢失更新",
+        "防止 validator 被各任务并发编译 schema",
+        "防止后端被 gather() 扇出的过多调用压垮",
+        "防止 handler 递归调用另一个工具时与自身冲突"
       ],
       "correct": 2,
       "explanation": "四十个调用的 gather 如果没有限制就会同时打开四十个并发分发。信号量限制了并发波峰。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "为什么幂等 key 由调用方派生，而不是由分发器生成？",
       "options": [
-        "因为 Python 的 hash 不稳定",
-        "因为缓存不能存字符串",
-        "因为仅凭参数派生会导致两个语义不同但参数相同的调用发生碰撞",
-        "因为注册中心拿不到 key"
+        "因为 Python 的 hash 不稳定，短字符串上会碰撞",
+        "因为缓存无法存储超过 key 长度限制的字符串",
+        "因为仅凭参数可能让语义不同的调用发生碰撞",
+        "因为分发时注册中心还没有这个 key"
       ],
       "correct": 2,
       "explanation": "调用方知道 step id、planner 意图、用户身份。仅靠参数无法提供足够的上下文来安全去重。"
@@ -79,9 +79,9 @@
       "question": "对幂等工具连续超时直到 max_attempts 用尽后，返回什么？",
       "options": [
         "DispatchError，kind=timeout，attempts==max_attempts",
-        "DispatchOk 但没有结果",
-        "抛出异常",
-        "DispatchError，kind=internal"
+        "DispatchOk，结果为空，并附带超时警告，attempts==max_attempts",
+        "向 dispatch 的调用方抛出异常，而不是返回 DispatchError 对象",
+        "DispatchError，kind=internal，attempts==max_attempts"
       ],
       "correct": 0,
       "explanation": "分发器返回类型化的错误信封。kind 反映最后一次失败模式，attempts 反映总共尝试了多少次。"

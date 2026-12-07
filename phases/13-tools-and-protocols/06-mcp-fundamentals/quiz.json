@@ -12,7 +12,7 @@
     {
       "stage": "check",
       "question": "每条现代请求的 params._meta 中，哪两个字段是必填项？",
-      "options": ["protocolVersion 和 clientCapabilities", "clientInfo 和 cacheScope", "serverInfo 和 ttlMs", "sessionId 和 capabilities"],
+      "options": ["protocolVersion 和 clientCapabilities", "clientInfo 和 requestedCacheScope", "serverInfo 和 supportedVersions", "sessionId 和 serverCapabilities"],
       "correct": 0,
       "explanation": "协议版本和 client capabilities 是必填项。client identity 是建议项。"
     },
@@ -26,7 +26,7 @@
     {
       "stage": "check",
       "question": "错误码 -32022 表示什么？",
-      "options": ["不支持的协议版本", "method 不存在", "内部错误", "header 不匹配"],
+      "options": ["不支持的协议版本", "server 内部错误", "请求 header 不匹配", "server 中 method 不存在"],
       "correct": 0,
       "explanation": "UnsupportedProtocolVersionError 包含请求的版本和 server 支持的版本。"
     },

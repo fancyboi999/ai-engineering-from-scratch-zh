@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么 runner 要为每个候选起一个全新的 Python 子进程，而不是内联调用 exec？",
       "options": [
-        "它避免污染 builtins",
-        "exec 在现代 Python 里已经废弃了",
+        "它避免污染 builtins，因为 exec 会永久改写它们，影响之后的测试运行",
+        "exec 在现代 Python 里已废弃，下个小版本就会移除",
         "它把超时、输出溢出和危险的 import 与宿主 eval 进程隔离开",
-        "它比 exec 更快"
+        "它比 exec 更快，因为新的解释器跳过了每个候选的编译步骤"
       ],
       "correct": 2,
       "explanation": "候选代码里的死循环或失控的内存分配只会拖垮子进程。宿主 eval 仍然能继续推进。"
@@ -42,21 +42,21 @@
       "stage": "check",
       "question": "为什么挂钟超时（wall-clock timeout）才是真正承重的控制手段，而不是 import 黑名单？",
       "options": [
+        "挂钟在编译时就检查了，所以慢的候选在运行前就被拒绝",
         "大多数失败都是死循环，而且铁了心的攻击者能绕过任何进程内黑名单",
-        "subprocess.run 不支持黑名单",
-        "挂钟在编译时就检查了",
-        "Python 里没法禁掉 import"
+        "除非用自定义 import 钩子重新编译解释器，否则 Python 里没法禁止 import",
+        "subprocess.run 在任何层级都不支持对子进程做模块黑名单"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "黑名单只能拦住偷懒的代码，超时才能拦死循环。黑名单是兜底，超时才是底线。"
     },
     {
       "stage": "check",
       "question": "当 n - c < k 时，pass_at_k(n, c, k) 返回什么？",
       "options": [
-        "抛出 ValueError",
+        "抛出 ValueError，因为 k 不能超过失败样本的数量",
         "一，因为采样里必然至少包含一个通过的解",
-        "零，因为这个采样没有定义",
+        "零，因为失败的解少于 k 个时这个采样没有定义",
         "c / n，经验通过率"
       ],
       "correct": 1,
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "runner 如何暴露输出溢出，又为什么上限是 256 KB？",
       "options": [
-        "分数值，用两位小数的百分比表示",
-        "只看 stderr；大小与操作系统管道默认值一致",
-        "子进程的 stdout 是流式读取的；一旦累计运行量越过 256 KB，子进程就被杀掉，任务记为 exit_code=error，detail 为「output overflow」",
-        "候选源码大小，设上限好让生成代码保持精简"
+        "候选源码大小，设上限让生成代码保持精简，能放进 256 KB 的 prompt 窗口",
+        "分数值，用两位小数的百分比表示；256 KB 是结果文件的大小上限",
+        "只看 stderr，在子进程退出后捕获并截断；256 KB 与操作系统管道默认值一致",
+        "stdout 流式读取，累计越过 256 KB 就杀掉子进程，任务记为 output overflow"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "这个上限是为了保护宿主。狂刷 stdout 的候选代码会被中途杀掉；runner 把结果归一化为 exit_code=error、detail 为「output overflow」，而不是新造一个退出码。"
     }
   ]

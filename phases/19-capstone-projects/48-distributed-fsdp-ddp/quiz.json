@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "从零实现 DDP wrapper 的核心是哪两个 collective op？",
       "options": [
-        "仅 reduce_scatter。",
-        "send 和 recv。",
-        "构造时 broadcast 让每个 rank 从相同参数起步，backward 后 all_reduce 让每个 rank 拿到平均梯度。",
-        "barrier 和 barrier。"
+        "前向之后 send、反向之后 recv，由 rank 0 把激活值转发给其他所有 rank",
+        "前向之前 barrier 让各 rank 同步，反向之后 gather 收集各 loss",
+        "构造时 broadcast 让各 rank 共享参数，反向后 all_reduce 平均梯度",
+        "仅 reduce_scatter"
       ],
       "correct": 2,
       "explanation": "初始化时 broadcast 保证 step 0 各 rank 同步。之后每步 backward 后 all_reduce 保持同步。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "为什么这节课不需要 CUDA 就能在 CPU 上跑？",
       "options": [
-        "它只是个 stub。",
-        "torch.distributed 自带 gloo 后端，通过普通 socket 跑 collective，所以 CPU 上的 torch.multiprocessing worker 就能组成真正的 process group；在 GPU 机器上只需换设备标签。",
-        "它根本没用 torch.distributed。",
-        "它用的是模拟 tensor。"
+        "它把每个 collective 都换成模拟 tensor，在同一进程内的各 rank 之间拷贝数值",
+        "gloo 后端用普通 socket 跑 collective，CPU worker 就能组成真正的 process group",
+        "它是个 stub，collective 都是 mock 的，打印的数字由 demo 脚本直接写死",
+        "它根本没用 torch.distributed，而是用共享内存 numpy 数组来平均各 rank 的梯度，不涉及 socket"
       ],
       "correct": 1,
       "explanation": "Gloo 是 CPU collective 后端。同样的调用在 GPU 上用 nccl，API 表面完全一样。"
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "manual_all_reduce_matches_single_process 测试证明了什么？",
       "options": [
-        "什么都没证明。",
-        "把各 rank 梯度求和再除以 world_size，能在浮点噪声内恢复出单进程在拼接输入上计算的梯度。",
-        "CUDA 不是必需的。",
-        "优化器收敛了。"
+        "在每个 rank 的每一步，CUDA kernel 的梯度与 gloo CPU 后端逐位一致",
+        "构造时 broadcast 之后，优化器在每个 rank 上收敛到相同的 loss",
+        "broadcast 和 all_reduce 返回同一个 tensor，所以二者可以互相替代",
+        "把各 rank 梯度求和再除以 world_size，能恢复单进程的梯度"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "全 batch 上的 cross entropy mean reduction 等于各 rank mean 的平均。Sum-and-divide 是正确操作；这个测试把它可视化了。"
     },
     {
       "stage": "check",
       "question": "这节课的 FSDP 草案在每次前向传播时对每个参数做了什么？",
       "options": [
-        "把扁平参数 pad 到 world_size 的整数倍、切片、在每个 rank 上 all_gather 切片、去掉 pad、并验证重建结果与原始一致。",
-        "什么都没做。",
-        "重新初始化参数。",
-        "计算哈希。"
+        "在每个 rank 上用种子重新初始化参数，再在各 rank 间平均副本",
+        "前向时什么都不做；切片只在 checkpoint 时 gather 一次，写成一个完整文件",
+        "把扁平参数 pad 到 world_size 的整数倍、切片、all_gather 切片，并验证结果",
+        "在每个 rank 上计算扁平参数的 sha256，再与 rank 0 的副本比对"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "每个 rank 持有每个参数的 1/world_size。Gather 重建完整 tensor 用于计算；生产级 FSDP 会把 gather 和前一层的计算做 overlap。"
     },
     {
       "stage": "check",
       "question": "为什么 gloo 的 all_gather 需要 world_size 个等大小的 shard，即使参数长度不能被 world_size 整除？",
       "options": [
-        "随意选择。",
-        "这是个 bug。",
-        "Gloo 的 all_gather 要求每个 rank 的输出 tensor 大小相同，所以扁平参数会右 pad 到 world_size 的整数倍再切片，gather 后再裁掉 padding。",
-        "加快网络速度。"
+        "这是个 bug，会让 rank 0 多出一块更长的 shard，最后的 all_reduce 再悄悄修正",
+        "让 shard 数量与层数一致，使每个 rank 持有相同数量的层切片",
+        "Gloo 的 all_gather 要求各 rank 输出 tensor 大小相等，所以右 pad 后再丢掉 padding",
+        "大小相等的 shard 让 gloo 把每个 rank 打包进一个网络包，加快慢速链路上的 gather"
       ],
       "correct": 2,
       "explanation": "Gloo（和 nccl）的 all_gather 要求等大小输出。Padding 是最低成本的修复；草案在 gather 后把结果裁回原始长度。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "看 demo 输出，各 rank 间 param_sum_spread 接近零说明了什么？",
       "options": [
-        "Loss 很低。",
-        "每个 rank 在 run 结束时参数值相同，说明构造时的 broadcast 和每步 backward 后的 all-reduce 都正常工作了；如果任一环节出错，spread 会随步数增长。",
-        "网络很快。",
-        "没有意义。"
+        "gloo all-reduce 延迟足够低，能与 backward 计算完全重叠",
+        "学习率到最后衰减为零，所以没有 rank 还在更新参数",
+        "每个 rank 最终参数值相同，说明 broadcast 和每步 all-reduce 都正常",
+        "每个 rank 上的 loss 都降到了由 world_size 和 batch size 设定的阈值以下"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "DDP 的不变量是各 rank 参数一致。Spread 就是审计指标；demo 断言它保持在 1e-3 以下。"
     }
   ]

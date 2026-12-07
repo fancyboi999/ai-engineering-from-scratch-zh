@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "本课认定 agent 在真实任务上失败的根本原因是什么？",
       "options": [
-        "工作台失败：模型周围缺失了一些面（surface），而非 LLM 的局限",
-        "网络慢",
-        "训练数据过时",
-        "模型参数不足"
+        "agent 与远程工具服务器之间的网络链路缓慢",
+        "模型参数不足，无法完成真实任务所需的推理",
+        "过时的训练数据，使模型不知道新的库",
+        "工作台失败：模型周围缺失了一些面，而非 LLM 的局限"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "模型对 Python 没搞错；它搞错的是这份工作。模型周围的面缺失了。"
     },
     {
@@ -19,9 +19,9 @@
       "question": "本课命名的七个工作台面是什么？",
       "options": [
         "指令、状态、范围、反馈、验证、审查、交接",
-        "Read、write、exec、fork、exit、wait、kill",
-        "Train、eval、deploy、monitor、retrain、scale、retire",
-        "Plan、act、reflect、refine、debate、vote、ship"
+        "Read、write、exec、fork、exit、wait、kill，即 OS 进程调用",
+        "Train、eval、deploy、monitor、retrain、scale、retire，即 MLOps 阶段",
+        "Plan、act、reflect、refine、debate、vote、ship，即循环阶段"
       ],
       "correct": 0,
       "explanation": "七个面是指令、状态、范围、反馈、验证、审查、交接。"
@@ -44,7 +44,7 @@
       "options": [
         "20% 到 60%",
         "50% 到 70%，靠加 RAG",
-        "80% 到 100%，靠删掉 agent 80% 的工具",
+        "80% 到 100%，靠删掉 80% 的工具",
         "0% 到 100%，靠换模型"
       ],
       "correct": 2,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "Terminal Bench 2.0 关于模型 vs harness 展示了什么？",
       "options": [
-        "harness 改动无关紧要",
-        "只有模型本身决定排名",
-        "只有 GPU 重要",
-        "仅改变 harness，同一个模型就从 30 名开外升到了第五名"
+        "harness 改动无关紧要，因为得分取决于基座模型的规模",
+        "只有模型本身决定排名；harness 代码无法改变名次",
+        "只有 GPU 重要；更快的硬件决定每个模型的最终得分",
+        "仅改变 harness，同一个模型就从 30 名开外升到第五名"
       ],
       "correct": 3,
       "explanation": "LangChain 的《Anatomy of an Agent Harness》：同一模型，改 harness，排名跳升 25+ 名。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "本课建议在你听到新的 harness 词汇时怎么做？",
       "options": [
-        "原样照搬这套词汇",
-        "拒绝它",
-        "等 OpenAI 把它标准化",
-        "在采纳之前，把它翻译回原语（函数、worker、触发器、运行时、HTTP/RPC、队列、持久化、策略）"
+        "原样采用这套词汇，使文档与各厂商的名称一致",
+        "等 OpenAI 把它标准化，再在每个 repo 中采用标准形式",
+        "采纳前把它翻译回原语（函数、worker、触发器、队列、策略）",
+        "直接拒绝，继续用团队文档里已有的 harness 术语"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "从原语出发推理，而非从厂商分类法；词汇会变，但工程不变。"
     },
     {
@@ -79,9 +79,9 @@
       "question": "聊天历史相对于工作台处于什么位置？",
       "options": [
         "聊天是易失的；repo 才是记录系统",
-        "两者都不重要",
-        "两者等价",
-        "聊天是记录系统（system of record）"
+        "两者都不重要，因为模型自己保存状态",
+        "两者等价，所以都可以保存状态",
+        "聊天是记录系统；repo 只是备份"
       ],
       "correct": 0,
       "explanation": "循环闭合在状态文件上，而非聊天历史上。"

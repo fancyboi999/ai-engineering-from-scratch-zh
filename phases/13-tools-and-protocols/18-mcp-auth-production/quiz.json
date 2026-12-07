@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "已废弃 DCR 请求描述一个 loopback desktop client。哪项 metadata 对正确分类至关重要？",
       "options": [
-        "可复用 bearer token",
-        "通配符 redirect URI",
-        "Mcp-Session-Id",
-        "设为 native 的 application_type"
+        "可复用的长期 bearer token，用于后续请求",
+        "通配符形式的 redirect URI，匹配任意回调",
+        "值设为 native 的 application_type",
+        "由 server 签发的 Mcp-Session-Id 会话标识"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "当前兼容指引要求正确的 application type。loopback desktop client 是 native；web client 使用 HTTPS redirect URI。"
     },
     {
       "stage": "check",
       "question": "client 为什么要在兑换 authorization code 前校验 RFC 9207 iss 值？",
       "options": [
-        "从 server/discover 中选择一个 tool",
-        "用 issuer discovery 取代 PKCE",
+        "在 code 兑换时用 issuer discovery metadata 取代 PKCE",
+        "在发起 token 调用前，从 server/discover 中选择一个 tool",
         "防止在错误的 token endpoint 兑换诚实 issuer 的 code",
-        "避免刷新 JWKS 缓存"
+        "避免在 issuer 每次轮换密钥时刷新 JWKS 缓存"
       ],
       "correct": 2,
       "explanation": "issuer 检查防御 authorization-server mix-up。它通过确认 response 来自 redirect 前记录的 issuer，与 PKCE 相互补充。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "在当前无状态 transport 中，MCP resource server 应将授权决定缓存在哪里？",
       "options": [
-        "不作为 protocol-session 决策缓存；每个请求都校验 bearer token",
-        "存于 Mcp-Session-Id 下，直到 client 发送 DELETE",
-        "放到 server/discover 结果中，供之后所有调用使用",
-        "放在 SSE connection 中，直到其重连"
+        "不作为 session 决策缓存；每个请求都校验 bearer token",
+        "存于 Mcp-Session-Id 下，直到 client 发送 DELETE 或 token 过期",
+        "放到 server/discover 结果中，供该 client 之后所有调用复用",
+        "放在 SSE connection 状态中，直到流重连或 token 过期"
       ],
       "correct": 0,
       "explanation": "MCP 2026-07-28 移除了 protocol session。每个请求都独立跨越 authorization boundary，因此每次都检查身份、受众、过期时间和 scope。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "在信任 authorization server 前，哪项部署证据最有力？",
       "options": [
-        "一次未检查 token audience 的成功登录",
-        "声称支持 OAuth 的产品页面",
-        "对照 PKCE、issuer、入册和 resource-binding 要求检查目标 server 发现到的 metadata",
-        "从旧课程复制的 vendor category table"
+        "一次不检查 token audience 声明的成功登录和 token 响应",
+        "声称支持 OAuth、并链接到厂商安全概览的产品页面",
+        "对照 PKCE、issuer、入册和 resource-binding，检查目标发现到的 metadata",
+        "从旧课程复制的 vendor category table，并套用到它列出的每个 server"
       ],
       "correct": 2,
       "explanation": "能力会随部署和版本变化。具体需要检查的是 live discovery document，之后还要做端到端 issuer 和 audience 校验。"

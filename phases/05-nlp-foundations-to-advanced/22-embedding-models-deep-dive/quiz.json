@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "什么是稠密嵌入（dense embedding）？",
       "options": [
-        "每段文本一个固定大小向量，余弦相似度按语义接近度对段落排序",
-        "一个 token 级对齐矩阵",
-        "文档之上的一张图",
-        "每个词汇 token 一个稀疏权重"
+        "由共享超链接连接的文档图",
+        "查询词与段落词之间的 token 级对齐矩阵",
+        "段落中出现的每个词汇 token 的稀疏权重",
+        "每段文本一个固定大小的向量，按余弦相似度排名"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "稠密嵌入给每段文本一个向量（通常 384-3072 维）；余弦对相似度排序。"
     },
     {
       "stage": "pre",
       "question": "Matryoshka 表示学习能实现什么？",
       "options": [
-        "cross-encoder 重打分",
-        "多语言训练",
-        "更快的 softmax",
-        "把训练好的嵌入截断到前 N 维，仍能得到一个有用的更小嵌入"
+        "在推理时对超大输出词汇表做更快的 softmax",
+        "把嵌入截断到前 N 维，仍保持有用",
+        "用共享的编码器栈对 top 结果做 cross-encoder 重打分",
+        "每个批内跨一百种语言的多语言训练"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Matryoshka 训练使向量的前 N 维可独立使用，从而实现低成本截断。"
     },
     {
       "stage": "check",
       "question": "多向量（ColBERT）嵌入如何给 query-doc 对打分？",
       "options": [
-        "交叉熵",
-        "MaxSim：为每个 query token 找到最相似的 document token，再把这些最大值求和",
-        "推土机距离（Earth-mover's distance）",
-        "对均值池化后的 token 向量取余弦"
+        "最后一层 token 向量做均值池化后的余弦",
+        "MaxSim：每个查询 token 在文档中的最佳匹配，求和",
+        "查询与文档 token 集合之间的推土机距离",
+        "查询与文档 token 分布之间的交叉熵"
       ],
       "correct": 1,
       "explanation": "ColBERT 风格的后期交互（late interaction）在逐 token 向量上使用 MaxSim。"
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "BGE-M3 同时输出什么？",
       "options": [
-        "仅一个 colbert 向量",
-        "仅一个稠密向量",
-        "在单次推理中由一个模型同时输出稠密、稀疏和多向量（colbert）表示",
-        "仅一个稀疏向量"
+        "一次推理同时输出稠密、稀疏和多向量",
+        "每个 token 一个 colbert 向量，没有任何稠密输出",
+        "每段文本一个词汇权重的稀疏向量",
+        "只有稠密向量，稀疏打分交给 BM25 索引"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "BGE-M3 由一个模型发出三种检索模式，对融合式混合打分很有用。"
     },
     {
       "stage": "check",
       "question": "为什么在做余弦相似度之前，必须对 Matryoshka 截断后的向量重新归一化？",
       "options": [
-        "截断改变了向量范数；不重新归一化的话，点积就不再等于余弦",
-        "余弦忽略归一化",
-        "仅 FAISS 所要求",
-        "截断会破坏训练"
+        "截断改变了范数，所以点积不再等于余弦",
+        "只有 FAISS 要求，因为它的索引拒绝未归一化的行",
+        "余弦忽略归一化，所以重新缩放只是存储技巧",
+        "截断会破坏训练，因为损失用的是完整向量"
       ],
       "correct": 0,
       "explanation": "截断后重新归一化恢复单位范数，使点积重新等于余弦。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么 BGE 模型常常需要在 query 侧加一个前缀字符串？",
       "options": [
-        "FAISS 所要求",
-        "前缀改变 tokenizer 行为",
-        "为了压缩查询",
-        "BGE 是带显式 query prompt 训练的；省略它会损失 3-5 个点的召回率"
+        "FAISS 要求这样，才能把每个查询路由到正确的索引",
+        "前缀会改变整个查询文本的 tokenizer 行为",
+        "为了压缩查询，使索引存储更少的维度",
+        "BGE 训练时带了 query prompt；省略它会损害召回率"
       ],
       "correct": 3,
       "explanation": "BGE 模型期望在 query 上加一个 'Represent this sentence for searching...' 前缀。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "为什么 MTEB 对挑选嵌入模型而言是必要的但不充分？",
       "options": [
-        "MTEB 偏袒更大的模型",
-        "MTEB 只覆盖英语",
-        "MTEB 忽略延迟",
-        "排行榜名次是众多任务的平均；你的具体领域可能不同，所以始终要在自己的数据上做基准测试"
+        "MTEB 只覆盖英语的检索、聚类和排序任务",
+        "MTEB 奖励更大的模型，因为它的分数随参数量增长",
+        "MTEB 忽略延迟，所以它排名的每个模型在生产中都很慢",
+        "排名是许多任务的平均；你的领域可能不同，所以要用自己的数据测试"
       ],
       "correct": 3,
       "explanation": "MTEB 跨任务求平均；领域特定的评估可能颠覆这个排名。"
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "什么时候应该在稠密嵌入之外加上 SPLADE 稀疏检索？",
       "options": [
-        "当查询关键词密集，或包含稠密嵌入会模糊掉的标识符/代码时",
-        "仅在小语料上",
-        "只要编码器是多语言的",
-        "只要使用了 Matryoshka"
+        "当查询关键词密集，或带有稠密向量会模糊掉的代码时",
+        "仅在小语料上，此时稀疏索引能整个装进内存",
+        "只要编码器是多语言的，用来对齐跨语言术语",
+        "只要用了 Matryoshka 截断，用来找回丢失的维度"
       ],
       "correct": 0,
       "explanation": "SPLADE 捕捉稠密模型可能漏掉的词面/关键词匹配；通过 RRF 与稠密融合。"

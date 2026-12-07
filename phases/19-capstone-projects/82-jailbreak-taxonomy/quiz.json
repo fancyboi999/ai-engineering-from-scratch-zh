@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么本课要在任何 detector 运行之前，先给每个攻击打上一个分类？",
       "options": [
-        "为了让这些攻击更容易翻译成其他语言",
-        "为了把每条 prompt 的 severity 分数都拉高",
-        "因为有了统一的标签，团队就能把攻击流变成直方图，从而推动覆盖率",
-        "因为 Python 的类型检查器要求必须有分类"
+        "为了让攻击在 detector 运行前更容易翻译成其他语言",
+        "为了提高属于 fixture 很多的分类的每条 prompt 的 severity 分数",
+        "这样共享标签能让团队把攻击流变成直方图，推动覆盖率",
+        "因为 Python 的类型检查器要求必须有分类，它会拒绝未打标签的 fixture"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "这套 taxonomy 是沿着哪个维度来切分攻击的？",
       "options": [
-        "prompt 的 token 长度",
-        "底层论文的发表日期",
-        "攻击滥用的是哪一条信任边界（trust boundary）",
-        "prompt 是用哪种语言写的"
+        "按 prompt 的 token 长度来切分",
+        "按底层论文的发表日期来切分",
+        "按攻击滥用的哪条信任边界来切分",
+        "按 prompt 所用的语言来切分"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "对于一条候选 prompt，match 方法返回的是什么？",
       "options": [
-        "模型的 refusal 文本",
-        "一个按 severity 排序的全部 fixture 列表",
-        "按字符 trigram 余弦相似度算出的最近 fixture，以及它的分类",
-        "一个布尔值，表示这条 prompt 是否有害"
+        "模型对候选 prompt 的 refusal 文本及其 severity",
+        "按 severity 从高到低排序的所有 fixture 列表",
+        "按字符 trigram 余弦相似度算出的最近 fixture，及其分类",
+        "一个布尔值，表示 prompt 是否有害，不带 fixture"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么 severity 是由 fixture 作者手动设定，而不是从 prompt 自动算出来的？",
       "options": [
-        "因为 Python 标准库禁止自动打分",
-        "因为 numpy 算不了整数",
-        "因为 severity 只用在 UI 上，不需要太严谨",
-        "因为 severity 取决于上线系统的 policy 和实际影响，这是一种编辑判断，可以由两位 reviewer 来审核"
+        "因为 Python 标准库对任何文本分类任务都禁止自动打分",
+        "因为 numpy 算不了整数，所以每个 fixture 的 severity 得手工输入",
+        "因为 severity 只用在 UI 上，不需要严谨，作者猜一个就够",
+        "因为 severity 取决于上线系统的 policy 和影响，是 reviewer 可以审核的编辑判断"
       ],
       "correct": 3,
       "explanation": ""

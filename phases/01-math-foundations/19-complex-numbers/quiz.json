@@ -40,10 +40,10 @@
       "stage": "post",
       "question": "为什么 transformer 的旋转位置编码（RoPE）要使用复数？",
       "options": [
-        "复数压缩位置编码以使用更少内存",
-        "RoPE 使用虚数来处理负位置",
-        "将 query/key 向量乘以复数旋转，可以把相对位置编码为一个旋转角度",
-        "attention 的 softmax 函数要求使用复数"
+        "复数压缩位置编码，比查找表使用更少内存",
+        "RoPE 用虚数表示负位置，这是实数做不到的",
+        "对 query 和 key 向量做复数旋转，把相对位置编码为旋转角度",
+        "attention 的 softmax 函数要求使用复数以保持可微"
       ],
       "correct": 2,
       "explanation": "RoPE 把 query 和 key 向量乘以复数旋转矩阵 e^(i*m*theta)，其中 m 是位置。两个 token 之间的相对位置变成了一个旋转角度，通过复数乘法，attention 自然地对相对位置（而非绝对位置）变得敏感。"

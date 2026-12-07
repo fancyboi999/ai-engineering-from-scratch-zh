@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在典型的 2026 年部署中，Llama Guard 扮演什么角色？",
       "options": [
-        "一个用于思维链的推理脚手架",
-        "一个用于 RLHF 的奖励模型",
-        "一个横跨 MLCommons 危害类别的输入和/或输出安全分类器，放置在 LLM 之前和之后",
-        "一个 tokenizer 的替代品"
+        "在最终答案之前组织思维链的推理脚手架",
+        "一个比 BPE 更擅长切分多语言文本的 tokenizer 替代品",
+        "一个横跨 MLCommons 危害类别、作用于 LLM 输入和输出的安全分类器",
+        "一个在候选回复间对有用性排序的 RLHF 奖励模型"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "Garak 的架构是如何组织的？",
       "options": [
-        "Probes（攻击生成器）、Detectors（输出打分器）、Harnesses（活动管理器）",
-        "路由器、agent、队列",
-        "工具、资源、prompt",
-        "嵌入、检索器、重排器"
+        "Embeddings（向量编码器）、Retrievers（索引检索）、Rerankers（排序打分器）",
+        "Tools（可调用动作）、Resources（可读数据）、Prompts（可复用模板）",
+        "Routers（请求分发器）、Agents（任务执行者）、Queues（作业缓冲区）",
+        "Probes（攻击生成器）、Detectors（输出打分器）、Harnesses（活动管理器）"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "PyRIT 主要为什么而设计，它与 Garak 有何不同？",
       "options": [
-        "PyRIT 运行深度的多轮活动（转换器链、像 Crescendo 和 TAP 这样的编排器、打分），而 Garak 运行数千个单轮探针",
-        "PyRIT 是奖励模型训练器；Garak 是 tokenizer",
-        "它们在范围和受众上完全相同",
-        "PyRIT 是 Llama Guard 的变体；Garak 是 Prompt-Guard 的变体"
+        "PyRIT 运行深度多轮活动；Garak 运行数千个单轮探针",
+        "PyRIT 是奖励模型训练器；Garak 是用于红队数据的 tokenizer 库",
+        "二者范围和受众完全相同，只是许可证不同",
+        "PyRIT 是 Llama Guard 的变体；Garak 是面向工具调用的 Prompt-Guard 变体"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "2026 年推荐的默认红队技术栈配置是什么？",
       "options": [
-        "只在上线时跑一次 Garak",
-        "用 PAIR 取代任何工具链",
-        "在模型两侧都放置 Llama Guard，每晚跑 Garak 做回归，发布前跑 PyRIT 做活动",
-        "用纯人工审查替代 LLM 评估"
+        "只在上线时跑一次 Garak，因为发布后模型行为不再变化",
+        "用 PAIR 取代所有扫描器工具链，并每季度查看一次其日志",
+        "模型两侧放 Llama Guard，每晚跑 Garak，发布前跑 PyRIT",
+        "用纯人工审查替代 LLM 评估，每次发布安排一名审查员"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "Llama Guard、Garak 和 PyRIT 共有的评估陷阱是什么？",
       "options": [
-        "它们只对英语有效",
-        "它们无法在 GPU 上运行",
-        "上报的攻击/防御率取决于裁判身份和探针的陈旧程度；你必须指明裁判，并随着模型被打补丁而刷新探针",
-        "它们需要白盒访问"
+        "它们无法在 GPU 上运行，因此大型活动必须安排在 CPU 节点上",
+        "它们运行时需要白盒访问目标模型的权重和梯度",
+        "它们只对英语有效，因此其他语言的攻击在设计上就未被测试",
+        "比率取决于裁判身份和探针陈旧程度；要指明裁判并刷新探针"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     }
   ]

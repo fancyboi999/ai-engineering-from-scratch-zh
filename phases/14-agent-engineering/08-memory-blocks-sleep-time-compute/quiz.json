@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "睡眠时计算（sleep-time compute）针对哪个生产问题？",
       "options": [
-        "更快的 JSON 解析",
-        "在关键路径上做记忆整合所导致的尾部延迟",
-        "更低的 embedding 成本",
-        "数学问题上更高的准确率"
+        "需要长推理链的数学问题上准确率较低",
+        "把记忆整合放在关键路径上造成的尾部延迟",
+        "记忆块变得很大时 JSON 解析缓慢",
+        "用托管模型为每条新消息做 embedding 的成本"
       ],
       "correct": 1,
       "explanation": "睡眠时计算把剪枝/摘要/对账从面向用户的路径上挪走，使主响应保持快速。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "下列哪个属性不是 Letta 中记忆块的字段？",
       "options": [
-        "limit",
+        "limit，块的最大字符数上限",
         "embedding_model_version",
-        "label",
-        "value"
+        "label，块的标签名称",
+        "value，块当前保存的内容"
       ],
       "correct": 1,
       "explanation": "记忆块携带 id、label、value、limit、description；embedding 模型版本不是记忆块 schema 的一部分。"
@@ -42,34 +42,34 @@
       "stage": "check",
       "question": "为什么睡眠时 agent 能运行比主 agent 更强的模型？",
       "options": [
-        "记忆操作只花一半的 token",
-        "它收到一个私有 API key",
+        "记忆操作只花一半 token，所以负担得起更大的模型",
         "它不在关键路径上，因此不受延迟约束",
-        "它豁免于限流"
+        "它不受约束主 agent 的限流",
+        "它得到私有 API key，限流层级更高"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "由于它不阻塞用户响应，睡眠时 agent 可以更慢、更贵。"
     },
     {
       "stage": "check",
       "question": "Human 块和 Persona 块泛化成了什么模式？",
       "options": [
-        "向量 embedding",
-        "操作系统进程",
-        "JSON-RPC 通道",
-        "任意用户定义的、带类型的可编辑块（Task、Project、Safety……）"
+        "每个持有一个 agent 及其私有记忆的 OS 进程",
+        "用户定义的带类型可编辑块（Task、Project、Safety……）",
+        "为每个存储的对话轮次建索引的向量 embedding",
+        "把 agent 连接到外部工具的 JSON-RPC 通道"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Letta 把 MemGPT 的两个块泛化为任何带 id、label、value、limit、description 的用户定义块。"
     },
     {
       "stage": "post",
       "question": "在此模式中，静默漂移（silent drift）是什么？",
       "options": [
-        "磁盘写入缓慢",
-        "主 agent 从未察觉睡眠时 agent 在它脚下重写了某个块；用版本化和可见的 diff 修复",
-        "限流抖动",
-        "embedding 模型升级"
+        "磁盘写入缓慢使每次记忆更新延迟数秒；换更快的存储",
+        "主 agent 没发现睡眠时 agent 重写了它的块；用版本和 diff 修复",
+        "限流抖动使睡眠时 agent 漏掉运行；加指数重试",
+        "embedding 模型升级悄悄改变了回忆到的笔记；固定模型版本"
       ],
       "correct": 1,
       "explanation": "对块做版本化、并在 trace 中呈现 diff，能让睡眠时的重写对主循环可见。"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "在 Letta V1 中，什么替换了内联的 `Thought:` token 以及 send_message/heartbeat 模式？",
       "options": [
-        "一个专门负责思考的第二个 LLM",
-        "一个更大的 system prompt",
-        "在单独通道上发出、并贯穿各轮传递的原生推理",
-        "用户手动输入的想法"
+        "专门为主模型写想法的第二个 LLM",
+        "在单独通道上发出并贯穿各轮传递的原生推理",
+        "每次模型回复前插入的用户手动输入想法",
+        "要求模型先思考的更大 system prompt"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Letta V1（letta_v1_agent）使用提供商层面的原生推理，而非 prompt 形态的 thought。"
     }
   ]

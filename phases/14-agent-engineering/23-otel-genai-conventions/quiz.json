@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在 GenAI 约定中，哪个 span 名称代表一次 agent 运行？",
       "options": [
-        "invoke_agent（可选地以 gen_ai.agent.name 作后缀）",
-        "run_chain",
-        "agent_loop",
-        "agent.start"
+        "invoke_agent（可加 agent 名后缀）",
+        "run_chain，沿用早期链式框架的命名",
+        "agent_loop，按循环迭代次数命名",
+        "agent.start，只在启动时记录一次"
       ],
       "correct": 0,
       "explanation": "invoke_agent 是规范名称；设置了 agent 名称属性时，它会出现在 span 名称中。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "invoke_agent span 什么时候用 kind CLIENT 而非 INTERNAL？",
       "options": [
-        "总是 INTERNAL",
-        "总是 CLIENT",
-        "只有 HTTPS 才用 CLIENT",
-        "远程 agent 服务（OpenAI Assistants、Bedrock Agents）用 CLIENT；进程内框架（LangChain、CrewAI、本地 ReAct）用 INTERNAL"
+        "总是 CLIENT，因为每次调用都算跨越某个服务边界",
+        "INTERNAL，因为 span 在调用方自己的进程内创建，所以对该进程是本地的",
+        "HTTPS 请求用 CLIENT，其余传输（包括 gRPC 调用和 stdio 管道）都用 INTERNAL",
+        "远程 agent 服务（如 Bedrock Agents）用 CLIENT；进程内框架（如 CrewAI）用 INTERNAL"
       ],
       "correct": 3,
       "explanation": "远程 agent 调用是 CLIENT；进程内 agent 运行是 INTERNAL。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "内容捕获（输入和输出）的默认规则是什么？",
       "options": [
-        "只捕获输出，绝不捕获输入",
-        "只在错误时捕获",
-        "默认捕获一切",
-        "instrumentation 默认不应捕获；捕获通过 gen_ai.* 属性显式选择开启"
+        "只捕获输出，不捕获输入，并保留在 span 上",
+        "出错时捕获，否则丢弃输入和输出",
+        "默认捕获一切，通过配置标志退出",
+        "instrumentation 默认不应捕获；捕获需显式选择开启"
       ],
       "correct": 3,
       "explanation": "默认关闭的内容捕获保护 PII 和秘密；选择开启是显式的。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "本课建议在生产中如何存储 prompt 内容？",
       "options": [
-        "在每个 span 上以明文捕获完整 prompt",
-        "在 span 属性中加密 prompt",
-        "把内容外部存储（S3、日志存储），转而在 span 上记录引用 ID",
-        "绝不存储任何内容"
+        "把内容外部存储（S3、日志存储），在 span 上记录引用 ID",
+        "在每个 span 上以明文捕获完整 prompt，以便重放",
+        "用 collector 服务持有的密钥加密 span 属性中的 prompt",
+        "绝不存储任何内容；每个 span 只保留延迟和 token 数"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "外部存储加指针 ID 避免 PII 泄露进运维可读的 trace 中。"
     },
     {
       "stage": "post",
       "question": "如何选择开启 GenAI 约定的实验性稳定预览？",
       "options": [
-        "从源码重建 SDK",
-        "为许可证付费",
+        "启用 gen_ai 构建标签，然后从源码重新构建整个 SDK 以及全部依赖项",
+        "向 OpenTelemetry 指导委员会申请并购买一份专门的预览许可证",
         "设置 OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental",
-        "编辑 OTel collector 配置"
+        "在 OTel collector 的配置文件里启用 gen_ai 管线，然后重启 collector"
       ],
       "correct": 2,
       "explanation": "这个环境变量固定实验性约定，使属性不会被悄悄改名。"

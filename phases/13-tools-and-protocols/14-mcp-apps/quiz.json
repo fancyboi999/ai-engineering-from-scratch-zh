@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "现代 MCP App 应在何处将其 UI 资源绑定到工具？",
       "options": [
-        "在独立的 HTTP GET 流中",
+        "在随每个请求发送的 MCP 会话 cookie 中",
+        "在宿主持有的独立 HTTP GET 流中",
         "在 tools/list 返回的工具定义中",
-        "在 MCP 会话 cookie 中",
-        "只在最终文本结果中"
+        "只在 tool call 的最终文本结果中"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "工具定义上嵌套的 _meta.ui.resourceUri 让宿主能在调用前预加载并审查 UI。"
     },
     {
       "stage": "check",
       "question": "2026-07-28 client 如何声明对 MCP Apps 的支持？",
       "options": [
-        "接受所有 ui:// 资源",
-        "使用 Mcp-Session-Id",
-        "在每个请求的 io.modelcontextprotocol/clientCapabilities.extensions 中声明",
-        "使用 notifications/initialized"
+        "接受 server 在发现中列出的每个 ui:// 资源",
+        "使用 notifications/initialized 通知",
+        "在每个请求的 clientCapabilities.extensions 中声明",
+        "使用 server 在首个响应中返回的 Mcp-Session-Id 请求头"
       ],
       "correct": 2,
       "explanation": "扩展通过每个请求的 client 能力映射选择加入。"
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "ui/initialize 初始化的是什么？",
       "options": [
-        "Streamable HTTP GET 通道",
-        "协议级 server 会话",
-        "OAuth client 注册",
-        "iframe 与宿主之间的 Apps postMessage 桥接"
+        "为应用 iframe 源做的 OAuth client 注册",
+        "用于 server 事件的 Streamable HTTP GET 通道",
+        "iframe 与宿主之间的 Apps postMessage 桥接",
+        "宿主与 server 之间的协议级 server 会话"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "ui/initialize 属于 Apps 桥接方言，与已移除的 MCP 核心握手分离。"
     },
     {
       "stage": "check",
       "question": "对一个与用户无关的打包 App，哪种资源响应最安全？",
       "options": [
-        "在 HTML 中嵌入会话 token",
-        "ttlMs 无上限且 CSP 域名通配",
-        "resultType 为 complete、ttlMs 有上限、cacheScope 为 public，且 CSP 默认拒绝",
-        "没有 resultType，也没有缓存策略"
+        "ttlMs 无上限，cacheScope 为 public，脚本的 CSP 域名通配符",
+        "resultType complete、ttlMs 有上限、cacheScope public、CSP 默认拒绝",
+        "HTML 中嵌入会话 token，cacheScope 为 private，且 ttlMs 较短",
+        "没有 resultType，没有缓存策略，宿主应用设置了很宽松的 CSP"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "完整结果、显式缓存提示和收窄的 CSP 让传输与浏览器策略都可审查。"
     },
     {
       "stage": "post",
       "question": "宿主收到一个读取某 URI 的 resources/read body，但 Mcp-Name 请求头指向不同 URI。应如何处理？",
       "options": [
-        "打开两个资源",
-        "优先使用请求头",
+        "在不同 frame 中分别打开这两个资源，让用户自行选择",
+        "优先使用请求头，忽略 body 中的 URI 并继续处理",
         "返回 HTTP 400 和 JSON-RPC 错误 -32020",
-        "优先使用 body"
+        "优先使用 body，忽略请求头中的名称并继续处理"
       ],
       "correct": 2,
       "explanation": "应在评估版本支持或功能策略前匹配路由请求头与 body；传输返回 HTTP 400 和 JSON-RPC 错误 -32020。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "未支持 MCP Apps 的宿主应使用什么正确回退？",
       "options": [
-        "自动授予扩展",
-        "让工具通过普通文本或结构化输出继续可用，并省略 UI 绑定",
-        "将 HTML 作为受信任的宿主 chrome 返回",
-        "创建隐藏会话后重试"
+        "自动授予扩展，并在聊天中渲染 UI",
+        "返回普通文本或结构化输出，并省略 UI 绑定",
+        "将 HTML 作为受信任的宿主 chrome 返回，并跳过沙箱 iframe",
+        "创建隐藏会话后启用 UI 重试该调用"
       ],
       "correct": 1,
       "explanation": "可选扩展不能让底层工具对未协商该扩展的 client 失效。"
