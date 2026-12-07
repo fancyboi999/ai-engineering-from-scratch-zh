@@ -1,12 +1,7 @@
 {
   "base": "2ffed0d603f27f40a2b4b14d3afa6280e63eb880",
   "target": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
-  "pending": [
-    {
-      "batch": "site-848-859",
-      "summary": "对比页、Agent Markdown（.md 地址与 Accept 协商）、agent 友好的 404/JSON 错误与限流头、机器页导入真实轨迹、工具调用与 MCP 学习目标（#848 #849 #850 #853 #857 #859）线上验收"
-    }
-  ],
+  "pending": [],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -477,6 +472,13 @@
         "site/openapi.json",
         "site/skill.md",
         "vercel.json"
+      ]
+    },
+    {
+      "scope": "测验、内容与站点三个批次（31b15de）线上验收并关闭（2026-12-07）",
+      "decision": "#179 测验、#181 内容、#182 站点均已合并并完成生产验证：新测验文本与 canonical 在线；SGLang 101 1.0、新增术语页、15-22 课程、GPU 机器页与 SGLang 速查表正常；28 个顶层 .html 页面的 .html.md、页面族 .md 地址与 Accept 协商返回 text/markdown 且带 Content-Language: zh-CN；未知路径按 Accept 返回 problem+json 或 Markdown 404；/api 返回 RateLimit 头；课程页同时显示英文原文署名、面试题与对比链接。pending 清空。",
+      "paths": [
+        ".sync-upstream-pending.json"
       ]
     }
   ]
