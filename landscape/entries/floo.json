@@ -1,0 +1,9 @@
+{
+  "name": "Floo",
+  "url": "https://getfloo.com",
+  "category": "sandboxes",
+  "description": "通过 API 提供隔离代码执行沙箱，并托管 agent 构建的生产 Web 应用、Postgres 与定时任务的平台。",
+  "open_source": false,
+  "x": "floolabs",
+  "logo_url": "https://getfloo.com/logo.svg"
+}
