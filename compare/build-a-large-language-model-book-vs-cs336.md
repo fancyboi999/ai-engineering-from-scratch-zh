@@ -9,7 +9,7 @@ searches: 3600
 difficulty: 39
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-19. The book's title phrase (1,300 searches) is reserved for a separate guide, so this page targets the course name."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/07-transformers-deep-dive/02-self-attention-from-scratch
   - phases/07-transformers-deep-dive/07-gpt-causal-language-modeling
@@ -38,7 +38,7 @@ faq:
   - q: "CS336 和这本书哪个更难？"
     a: "CS336 的要求高得多。它要求熟练掌握 Python，有深度学习和系统优化经验，学过大学微积分、线性代数、概率和一门机器学习课，并且说明学生拿到的脚手架很少。这本书的仓库要求扎实的 Python 基础，Manning 页面补充说要懂一些机器学习，附录会介绍 PyTorch。"
   - q: "三样可以一起用吗？"
-    a: "可以。一个可行的顺序是：先读这本书，在笔记本上做出一个完整的小模型；再做 CS336 的作业，用更高难度练系统、数据和 scaling 方面的功夫。我们自己课程里的课，可以当作单个主题的文字参考，也是你转去做应用时的下一步。"
+    a: "可以。一个可行的顺序是：先读这本书，在笔记本上做出一个完整的小模型；再做 CS336 的作业，用更高难度练系统、数据和 scaling 方面的功夫。发布本页的 AI Engineering from Scratch 的课，可以当作单个主题的文字参考，也是你转去做应用时的下一步。"
 ---
 
 想要一个能在笔记本上跑完的、有人带着做的完整项目，读 Sebastian Raschka 的《Build a Large Language Model (From Scratch)》。已经懂深度学习，想做研究生水平、脚手架很少的作业（包括系统和数据方面），就跟斯坦福 CS336。AI Engineering from Scratch 用免费的文字课程覆盖同一个核心，并继续讲到应用。

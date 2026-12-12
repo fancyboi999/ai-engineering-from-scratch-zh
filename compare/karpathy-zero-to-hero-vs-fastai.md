@@ -9,7 +9,7 @@ searches: 320
 difficulty: 18
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-22. The three-way comparison phrase returned no row, so this is the nearest measured phrase."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/01-math-foundations/05-chain-rule-and-autodiff
   - phases/03-deep-learning-core/03-backpropagation
@@ -41,7 +41,7 @@ faq:
     a: "不能。AI Engineering from Scratch 是我们发布的文字课程，带可运行代码，不是视频课。它在反向传播、PyTorch 和小型 GPT 上与两者重叠，然后继续讲检索、工具、agent 和生产。很多主题先看视频、再读文字课会更容易学。"
 ---
 
-想靠亲手敲出每一行，弄懂神经网络和 GPT，学 Karpathy 的 Neural Networks: Zero to Hero。想先拿到能跑的模型、再补理论，学 fast.ai 的 Practical Deep Learning for Coders。想要继续讲到检索、agent 和生产的文字课程，用 AI Engineering from Scratch。
+想靠亲手敲出每一行，弄懂神经网络和 GPT，学 Karpathy 的 Neural Networks: Zero to Hero。想先拿到能跑的模型、再补理论，学 fast.ai 的 Practical Deep Learning for Coders。想要继续讲到检索、agent 和生产的文字课程，选发布本页的 AI Engineering from Scratch。
 
 本页由 AI Engineering from Scratch 的维护者撰写。
 

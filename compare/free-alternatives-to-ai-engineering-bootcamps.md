@@ -9,7 +9,7 @@ searches: 590
 difficulty: 4
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-20"
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/11-llm-engineering/01-prompt-engineering
   - phases/11-llm-engineering/06-rag
@@ -35,23 +35,23 @@ sources:
   - https://github.com/fancyboi999/ai-engineering-from-scratch-zh
 faq:
   - q: "有免费的 AI 工程训练营吗？"
-    a: "最接近的是 DataTalks.Club 的 LLM Zoomcamp。它免费，为期十周，实时班有截止日期、评分作业、同伴互评和证书。讲座是录播，没有直播课。Full Stack Deep Learning 也公开了它 2023 年 4 月举办的两天 LLM 训练营的免费录像。"
+    a: "最接近的是 DataTalks.Club 的 LLM Zoomcamp。它免费，六周模块加一个结课项目，实时班有截止日期、评分作业、同伴互评和证书。讲座是录播，没有直播课。Full Stack Deep Learning 也公开了它 2023 年 4 月举办的两天 LLM 训练营的免费录像。"
   - q: "付费 AI 工程训练营要多少钱？"
     a: "价格各不相同，我们只在 2026 年 12 月 4 日读了一个页面。AI Makerspace 标出的十周 AI FDE Certification 为个人 5,250 美元，团体价每人 3,200 美元。另一类付费选项是 DeepLearning.AI Pro，订阅制，按年付费每月 25 美元，按月付费 30 美元。"
   - q: "不付费能拿到证书吗？"
-    a: "能，这里有三门课可以。LLM Zoomcamp 给完成实时班的人发证书。Hugging Face Agents Course 提供两张免费证书，没有截止日期。CS50 AI 对每个项目都拿到至少 70% 的人颁发免费的 CS50 Certificate；它的 edX 认证证书是另一回事。我们自己的课程只提供自我声明的项目证书。"
+    a: "能，这里有三门课可以。LLM Zoomcamp 给完成实时班的人发证书。Hugging Face Agents Course 提供两张免费证书，没有截止日期。CS50 AI 对每个项目都拿到至少 70% 的人颁发免费的 CS50 Certificate；它的 edX 认证证书是另一回事。发布本页的 AI Engineering from Scratch 只提供自我声明的项目证书。"
   - q: "选免费课程而不选训练营，会失去什么？"
     a: "主要是人和压力。我们读到的那个付费项目，每个模块有三小时课堂时间，与讲师和同学一起上，另有综合项目，以及开课日期固定的班级。免费的自定进度课程给你教材，进度安排、反馈和动力都要自己解决。"
   - q: "在职软件工程师应该从哪门免费课开始？"
-    a: "想要结构，就加入下一期 LLM Zoomcamp；它要求熟练的 Python、命令行和基础 Docker，不要求机器学习。想今天就按自己的节奏开始，就选 Hugging Face Agents Course，或本页末尾列出的应用类课程。"
+    a: "想要结构，就加入下一期 LLM Zoomcamp；它要求熟练的 Python、命令行和基础 Docker，不要求机器学习。想今天就按自己的节奏开始，就选 Hugging Face Agents Course，或本页末尾列出的、发布本页的 AI Engineering from Scratch 的应用类课程。"
 ---
-免费课程能覆盖付费 AI 工程训练营所教的内容，但你会失去现场授课、固定的截止日期和教职人员的反馈。最接近的免费替代是 DataTalks.Club 的 LLM Zoomcamp，它保留了实时班、评分作业和证书。下面另外七门都是自定进度，其中一门由我们自己发布。
+免费课程能覆盖付费 AI 工程训练营所教的内容，但你会失去现场授课、固定的截止日期和教职人员的反馈。最接近的免费替代是 DataTalks.Club 的 LLM Zoomcamp，它保留了实时班、评分作业和证书。下面另外七门都是自定进度，其中一门是 AI Engineering from Scratch，由我们发布。
 
 ## 免费替代 AI 工程训练营的方案速览
 
 | 课程 | 适合 | 费用 | 时长 | 截止日期与反馈 | 证书 |
 |---|---|---|---|---|---|
-| LLM Zoomcamp (DataTalks.Club) | 不花钱就有训练营的结构 | 免费；约 1 到 5 美元 API 额度 | 10 周 | 实时班：有截止日期、评分作业、同伴互评。自定进度：作业不评分 | 仅限实时班 |
+| LLM Zoomcamp (DataTalks.Club) | 不花钱就有训练营的结构 | 免费；约 1 到 5 美元 API 额度 | 六周模块加一个结课项目 | 实时班：有截止日期、评分作业、同伴互评。自定进度：作业不评分 | 仅限实时班 |
 | Hugging Face Agents Course | 构建 agent 方向的免费证书 | 免费 | 4 个单元加 3 个附加单元，每个约每周 3 到 4 小时 | 无截止日期；有作业和带排行榜的最终挑战 | 两张，都免费 |
 | fast.ai Practical Deep Learning for Coders | 视频形式的深度学习基础 | 免费 | 第 1 部分：9 节课，每节约 90 分钟。第 2 部分：30 多小时 | 未说明；有论坛可提问 | 未说明 |
 | MIT 6.S191 Introduction to Deep Learning | 简短而密集的大学入门课 | 免费；资料采用 MIT 许可证 | 2026 年版为 9 讲和 3 个软件实验 | 每周发布；评分只针对 MIT 学生 | 网络学习者未说明 |
@@ -80,7 +80,7 @@ faq:
 ### 选 LLM Zoomcamp 的情况
 
 - 你想免费获得班级带来的压力。它的 README 说"实时班"意味着有截止日期、评分作业、同伴互评和证书，讲座为录播。
-- 你已经会写 Python，想用十周学完检索、向量搜索、agent、评测和监控。
+- 你已经会写 Python，想用六周模块加结课项目学完检索、向量搜索、agent、评测和监控。
 - 你没有 GPU。课程说任何笔记本都能用。
 
 ### 选自定进度视频课的情况

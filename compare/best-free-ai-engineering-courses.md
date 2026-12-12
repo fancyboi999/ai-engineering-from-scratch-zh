@@ -9,7 +9,7 @@ searches: 210
 difficulty: 37
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-19. The same pull measured 'free ai engineering courses' at 70 searches and 'best free ai engineering courses' at 10."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/00-setup-and-tooling/01-dev-environment
   - phases/03-deep-learning-core/03-backpropagation
@@ -39,23 +39,23 @@ sources:
   - https://github.com/fancyboi999/ai-engineering-from-scratch-zh
 faq:
   - q: "2026 年最好的免费 AI 工程课程是哪门？"
-    a: "没有唯一答案，因为这十门课讲的内容不同。想做 LLM 应用，又要截止日期和证书，这份清单里两样都有的是 LLM Zoomcamp。想弄懂模型如何工作，通常从 Karpathy 的 Zero to Hero 和 fast.ai 开始。按你缺什么来选，不要按排名选。"
+    a: "没有唯一答案，因为这十门课讲的内容不同。想做 LLM 应用，又要截止日期和证书，这份清单里两样都有的是 LLM Zoomcamp。想弄懂模型如何工作，通常从 Karpathy 的 Zero to Hero 和 fast.ai 开始。两样都想学、又偏好文字课而不是视频，AI Engineering from Scratch 是免费的；它的维护者发布这份清单，并把它排在第五。按你缺什么来选，不要按排名选。"
   - q: "这些 AI 工程课程真的免费吗？"
     a: "十门里有六门明确说免费，另外四门在我们 2026 年 12 月 4 日读到的页面上没有标价。免费也可能有花费：LLM Zoomcamp 估计要 1 到 5 美元的 API 额度，CS336 列出了自学所需的 GPU 租用价格，DeepLearning.AI 的证书在付费方案里。"
   - q: "哪些免费 AI 工程课程提供证书？"
-    a: "有两门无需付费：LLM Zoomcamp 给完成实时班（cohort）的学员发证书；Hugging Face Agents Course 提供两张免费证书，没有截止日期。DeepLearning.AI 的证书需要 Pro 方案。其余课程没有说明。我们这门只提供自我声明的项目证书，没有监考。"
+    a: "有两门无需付费：LLM Zoomcamp 给完成实时班（cohort）的学员发证书；Hugging Face Agents Course 提供两张免费证书，没有截止日期。DeepLearning.AI 的证书需要 Pro 方案。其余课程没有说明。发布这份清单的 AI Engineering from Scratch 只提供自我声明的项目证书，没有监考。"
   - q: "为什么 AI Engineering from Scratch 在自己的榜单上只排第五？"
     a: "因为前四门各有它没有的东西。LLM Zoomcamp 有实时班和证书；Hugging Face 的课程出自相关库的维护者，并带免费证书；fast.ai 和 Zero to Hero 用视频授课，从头到尾是同一位讲师。本课程只有文字，唯一的证书是自我声明的项目证书。"
   - q: "上这些课之前需要先学数学或机器学习吗？"
     a: "看课程。LLM Zoomcamp 说不要求机器学习基础。fast.ai 要求一年编程经验和高中数学。Zero to Hero 要求扎实的 Python 和入门数学。Stanford CS336 要求开课前就具备深度学习、系统经验、微积分、线性代数和概率。"
 ---
-没有唯一的最佳免费 AI 工程课程，合适与否取决于你是要构建 LLM 应用，还是要弄懂模型本身。做应用，从 LLM Zoomcamp 或 Hugging Face 的课程开始。看内部原理，从 fast.ai 或 Karpathy 的 Zero to Hero 开始。这份清单由 AI Engineering from Scratch 的维护者发布，它自己排在第五。
+没有唯一的最佳免费 AI 工程课程，合适与否取决于你是要构建 LLM 应用，还是要弄懂模型本身。做应用，从 LLM Zoomcamp 或 Hugging Face 的课程开始。看内部原理，从 fast.ai 或 Karpathy 的 Zero to Hero 开始。两样都想学、又偏好文字课而不是视频，AI Engineering from Scratch 是免费的；这份清单由它的维护者发布，并把它排在第五。
 
 ## 10 门免费 AI 工程课程速览
 
 | # | 课程 | 适合 | 费用 | 时长与形式 | 证书 |
 |---|---|---|---|---|---|
-| 1 | LLM Zoomcamp (DataTalks.Club) | 跟着实时班构建 LLM 应用 | 免费；约 1 到 5 美元 API 额度 | 10 周；录播讲座、作业、一个项目 | 仅限实时班 |
+| 1 | LLM Zoomcamp (DataTalks.Club) | 跟着实时班构建 LLM 应用 | 免费；约 1 到 5 美元 API 额度 | 六周模块加一个结课项目；录播讲座、作业 | 仅限实时班 |
 | 2 | Hugging Face LLM Course 和 Agents Course | 用 Hugging Face 的库做开源模型和 agent | 免费 | LLM：12 章图文，内嵌视频，每章 6 到 8 小时。Agents：每单元约 3 到 4 小时 | LLM：无。Agents：两张，免费 |
 | 3 | fast.ai Practical Deep Learning for Coders | 从能跑的模型起步学深度学习 | 免费 | 第 1 部分：9 节视频课，每节约 90 分钟。第 2 部分：30 多小时 | 未说明 |
 | 4 | Neural Networks: Zero to Hero (Andrej Karpathy) | 通过亲手构建理解反向传播和 GPT | 未标价；YouTube 公开视频 | 8 个视频，共 14 小时 32 分 | 未说明 |
@@ -112,7 +112,7 @@ faq:
 - **没有课程证书，也没有实时班。** 第 1 行两样都免费提供，第 2 行提供免费证书。我们的是自我声明的项目证书，没有监考，也未经独立核验。
 - **没有人工评分。** 每课都有可运行的代码，多数课有简短测验（2026 年 12 月 4 日为 542 课中的 392 课），但没有人批改。
 - **一位维护者加若干贡献者。** 其他多数课程出自大学、公司或已运营多年的课程团队。
-- **体量。** 542 节课又没有截止日期，很容易半途而废。十周的实时班更容易完成。
+- **体量。** 542 节课又没有截止日期，很容易半途而废。六周模块加结课项目的实时班更容易完成。
 
 如果你想走付费、有讲师带的路线，请看[免费替代 AI 工程训练营的方案](/compare/free-alternatives-to-ai-engineering-bootcamps)，了解学费买到的是什么。
 
