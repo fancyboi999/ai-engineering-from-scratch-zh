@@ -177,6 +177,7 @@ jobs:
           Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
           Agent Markdown 页面族、.md 地址与正文覆盖 :: node --test scripts/test_agent_markdown.js
           对比与实操指南页面契约 :: node site/build-compare.js --check
+          免费额度目录契约 :: node --test site/test_credits.js && node site/build-credits.js --check
           SEO 路由与服务端降级页 :: node scripts/test_seo_routes.js
           站点构建产物与学习路径 :: node site/test_build_artifacts.js && node site/test_learning_paths.js && node site/test_static_preview_routes.js
           课程导师 Skill Bundle :: python3 scripts/test_skill_artifact_bundles.py

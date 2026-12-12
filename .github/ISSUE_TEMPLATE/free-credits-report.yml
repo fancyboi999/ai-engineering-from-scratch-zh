@@ -1,0 +1,50 @@
+name: "免费额度：报告收录问题"
+description: 告诉我们 /free-credits 上哪条收录有误、已过时或已经结束。
+title: "免费额度修正："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你核对。请指出 [/free-credits](https://aieng-zh.cn/free-credits) 上的收录条目，以及显示变更内容的页面。
+  - type: input
+    id: listing
+    attributes:
+      label: 哪条收录
+      description: 项目和服务商名称，或它在 /free-credits 上对应行的链接。
+      placeholder: 例如：Acme for Startups（Acme）
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: 哪里有误
+      options:
+        - 权益或金额已变更
+        - 该项目已经结束
+        - 符合资格者或申请方式已变更
+        - 链接已失效
+        - 其他问题
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 发生了什么变化
+      description: 收录现在写的是什么、应该改成什么。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 来源 URL
+      description: 显示该变更的服务商页面或公告，以 https:// 开头。
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: 你核对的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false

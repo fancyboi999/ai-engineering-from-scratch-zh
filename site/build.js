@@ -14,6 +14,7 @@ const crypto = require('crypto');
 const { lessonDates, pathDates, headingDates } = require('./build-dates.js');
 const { courseFacts, syncFacts } = require('./course-facts.js');
 const { writeCompare } = require('./build-compare.js');
+const { writeCredits, syncMenuTotal } = require('./build-credits.js');
 const { normalizeHeaderNavigation, HEADER_ASSET_VERSION } = require('../lib/site-navigation');
 const { writeLandscape } = require('./build-landscape.js');
 
@@ -2182,6 +2183,7 @@ function stampSiteCards(cards) {
 }
 
 function build() {
+  syncMenuTotal();
   console.log('📖 Reading source files...');
   writeBuildMeta();
   writeLangs();
@@ -2275,6 +2277,9 @@ function build() {
   hubs.interviewPages = interviews.pages;
   hubs.interviews = interviews;
   hubs.comparePages = comparisons.pages;
+  const credits = writeCredits({ siteDir: __dirname });
+  hubs.credits = credits.page;
+  console.log(`   wrote the free credits page with ${hubs.credits.count} programs`);
   // 课程页的“相关术语 / 面试题 / 对比”链接都从这一份映射读取。
   fs.writeFileSync(path.join(__dirname, 'lesson-terms.json'), JSON.stringify({ lessons: hubs.lessonTerms, interviews: interviews.map.lessons, comparisons: comparisons.map.lessons }) + '\n', 'utf8');
   console.log(`   wrote ${interviews.questions.length} interview questions and ${interviews.scenarios.length} scenarios`);
@@ -2413,6 +2418,7 @@ function writeHubSitemaps(hubs, siteDir = __dirname, latest = () => '') {
     ['sitemap-practice.xml', entries('practice', hubs.practicePages, '0.6')],
     ['sitemap-interviews.xml', entries('interviews', hubs.interviewPages, '0.6')],
     ['sitemap-compare.xml', (hubs.comparePages || []).map(page => ({ loc: page.href, priority: '0.7', freq: 'monthly', lastmod: page.lastmod }))],
+    ['sitemap-credits.xml', hubs.credits ? [{ loc: hubs.credits.href, priority: '0.6', freq: 'weekly', lastmod: hubs.credits.lastmod }] : []],
   ].filter(([, urls]) => urls.length).map(([name, urls]) => {
     fs.writeFileSync(path.join(siteDir, name), urlsetXml(urls), 'utf8');
     return name;
@@ -2569,6 +2575,7 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
   if (learningPaths && learningPaths.length) out += `- [AI 工程学习路径](${SITE_ORIGIN}/learning-paths.html) — ${learningPaths.length} 条按目标组织的学习路线\n`;
   if (glossaryCount > 0) out += `- [术语表](${SITE_ORIGIN}/glossary.html) — ${glossaryCount} 个术语的通俗定义\n`;
   out += `- [AI 工程工具全景](${SITE_ORIGIN}/landscape.html) — 按用途分类的开源与闭源 AI 工程工具图谱，数据位于 landscape/entries\n`;
+  if (additions.hubs && additions.hubs.credits) out += `- [免费额度](${SITE_ORIGIN}${additions.hubs.credits.href}) — ${additions.hubs.credits.count} 个面向创业团队、开源维护者与研究者的免费额度与权益项目，逐项对照服务商页面核对，数据位于 credits/programs.json\n`;
   out += `- [开发者资源](${SITE_ORIGIN}/developer.html) — 机器可读入口和内容协商说明\n`;
   out += `- [OpenAPI 描述](${SITE_ORIGIN}/openapi.json) — 公开只读资源接口\n`;
   if (certifications && certifications.programs && certifications.programs.length) {
