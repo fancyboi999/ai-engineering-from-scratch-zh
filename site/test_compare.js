@@ -416,7 +416,7 @@ test('routes serve the new pages without colliding with existing ones', async t 
       assert.ok(!pattern.test(`/${name}`) && !pattern.test(`/${name}/some-page`), `${rule.source} redirects /${name}`);
     }
   }
-  assert.ok(config.redirects.some(rule => rule.source === '/hubs/index/:page(compare|how-to).html' && rule.destination === '/:page' && rule.permanent));
+  assert.ok(config.redirects.some(rule => rule.source === '/hubs/index/:page(compare|how-to|free-credits).html' && rule.destination === '/:page' && rule.permanent));
   // 部署构建命令必须运行 build.js，对比页由它生成；Vercel 拒绝超过 256 个字符的构建命令。
   assert.ok(config.buildCommand.length <= 256, 'Vercel rejects a build command over 256 characters');
   assert.ok(config.buildCommand.split(' && ').includes('node site/build.js'));
