@@ -9,7 +9,7 @@ searches: 10
 difficulty: 0
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-20. Labs returned no difficulty score for this phrase, so 0 here means not scored."
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/03-deep-learning-core/03-backpropagation
   - phases/04-computer-vision/05-transfer-learning
@@ -43,7 +43,7 @@ faq:
     a: "两者都接受会写代码的新手。fast.ai 要求约一年编码经验和高中数学，从能跑的模型起步。Deep Learning Specialization 要求中级 Python，建议懂基础线性代数，用 Python 和 TensorFlow 从底层构建网络。看你喜欢先看例子还是先打基础来选。"
 ---
 
-想要一门免费、从能跑的模型起步的实战深度学习课，选 fast.ai。想要结构化的视频课，并在付费方案下获得评分作业和证书，选 DeepLearning.AI。想要免费的、基于文字的、教它自家库的培训，选 Hugging Face 的课程。AI Engineering from Scratch 是一套免费的文字课程，每个部分都亲手构建。
+想要一门免费、从能跑的模型起步的实战深度学习课，选 fast.ai。想要结构化的视频课，并在付费方案下获得评分作业和证书，选 DeepLearning.AI。想要免费的、基于文字的、教它自家库的培训，选 Hugging Face 的课程。想用免费的文字课程、每个部分都亲手构建，选发布本页的 AI Engineering from Scratch。
 
 本页由 AI Engineering from Scratch 的维护者撰写。
 

@@ -9,7 +9,7 @@ searches: 30
 difficulty: 5
 searches_date: 2026-12-04
 searches_source: "DataForSEO Labs keyword_overview (US, en), pulled 2026-12-04 via treg; data last updated 2026-11-14"
-updated: 2026-12-04
+updated: 2026-12-09
 lessons:
   - phases/10-llms-from-scratch/01-tokenizers
   - phases/11-llm-engineering/01-prompt-engineering
@@ -42,10 +42,10 @@ faq:
   - q: "该照着路线图学，还是上课程？"
     a: "两者都要，但权重不同。先用路线图通览一遍领域，标出你已经会的部分。之后把时间花在课程或项目上，技能是在那里长出来的。每隔几周回到路线图查缺口。"
   - q: "哪门课程和 roadmap.sh 的范围最接近？"
-    a: "只看应用层的话，DataTalks.Club 的 LLM Zoomcamp 比较接近：一门免费的十周课程，覆盖检索、向量搜索、agent、评估和监控。AI Engineering from Scratch 在 LLM 工程、工具和 agent 几个阶段覆盖同样的应用主题，另外还有路线图有意略去的模型构建阶段。"
+    a: "只看应用层的话，DataTalks.Club 的 LLM Zoomcamp 比较接近：一门免费课程，六周模块加一个结课项目，覆盖检索、向量搜索、agent、评估和监控。AI Engineering from Scratch 在 LLM 工程、工具和 agent 几个阶段覆盖同样的应用主题，另外还有路线图有意略去的模型构建阶段。"
 ---
 
-roadmap.sh 的 AI Engineer 路线图是一张地图：200 多个主题节点，标出应用层 AI engineer 该知道什么。完整课程则是内容本身，有讲解、可运行的代码和检验理解的测验。用路线图做规划、找缺口，用课程学会每个主题。
+roadmap.sh 的 AI Engineer 路线图是一张地图：200 多个主题节点，标出应用层 AI engineer 该知道什么。完整课程则是内容本身，有讲解、可运行的代码和检验理解的测验。用路线图做规划、找缺口，用课程学会每个主题；本页以我们发布的 AI Engineering from Scratch 为例。
 
 ## roadmap.sh AI Engineer 路线图 vs 完整课程：一览
 
