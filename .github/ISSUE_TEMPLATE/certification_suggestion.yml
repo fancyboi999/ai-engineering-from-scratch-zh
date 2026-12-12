@@ -1,0 +1,56 @@
+name: 认证路线或课程建议
+description: 建议新增认证路线，或修正现有路线的考试蓝图与学习路径。
+title: "[certification] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        路线以公开考试指南和最新官方文档为准。每节课和每道练习题均为原创。不收录考题泄露内容、不使用机密题目、不承诺包过。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 请求类型
+      options:
+        - 新增认证路线
+        - 修改现有路线
+        - 为某条路线补充课程或学习资源
+    validations:
+      required: true
+  - type: input
+    id: credential
+    attributes:
+      label: 证书名称与颁发机构
+      placeholder: "Model Context Protocol Associate，颁发机构为……"
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: 官方考试指南或蓝图 URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: 核查该指南的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 要新增或修改什么
+      description: 指南中的领域与权重、已覆盖这些内容的课程，以及缺口。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过 `certifications/` 和未关闭的 issue。
+          required: true
+        - label: 我已阅读[认证规则](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/README.md#规则)。此处内容均不来自机密考试。
+          required: true

@@ -72,6 +72,11 @@ on:
       - "scripts/test_api_state.js"
       - "scripts/test_agent_wire.js"
       - "scripts/test_agent_search.js"
+      - "scripts/test_issue_templates.py"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
+      - ".github/PULL_REQUEST_TEMPLATE/**"
+      - "landscape/categories.json"
       - "scripts/serve-agent-site.js"
       - "scripts/test_agent_readiness.py"
       - "scripts/test_agent_markdown.js"
@@ -168,6 +173,7 @@ jobs:
           Agent 内容协商、REST 和 MCP 协议 :: node scripts/test_agent_negotiation.js && node scripts/test_agent_api.js && node scripts/test_api_state.js && node scripts/test_agent_wire.js
           Agent 搜索接口与发现元数据 :: node --test scripts/test_agent_search.js
           WebMCP 工具注册 :: node --test site/test_webmcp.js
+          Issue 表单与 PR 模板 :: python3 scripts/test_issue_templates.py
           Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
           Agent Markdown 页面族、.md 地址与正文覆盖 :: node --test scripts/test_agent_markdown.js
           对比与实操指南页面契约 :: node site/build-compare.js --check

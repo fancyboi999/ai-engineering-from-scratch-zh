@@ -327,7 +327,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
         <a href="catalog.html">课程表</a>
         <a href="skills.html" >技能</a>
         <a href="glossary.html">术语表</a>
-        <a href="${GITHUB}/issues/new/choose" target="_blank" rel="noopener">报告问题</a>
+        <a href="${GITHUB}/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20skills%20page%3A%20" target="_blank" rel="noopener">报告问题</a>
       </div>
     </div>
   </footer>

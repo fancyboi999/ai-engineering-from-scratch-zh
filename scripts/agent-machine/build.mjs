@@ -287,7 +287,7 @@ ${STUDIO ? STUDIO_PANEL : `          <a class="am-btn am-poster" href="anatomy/i
         <a href="about.html">关于</a>
         <a href="catalog.html">课程表</a>
         <a href="glossary.html">术语表</a>
-        <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new/choose" target="_blank" rel="noopener">报告问题</a>
+        <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20inside-an-ai-agent%3A%20" target="_blank" rel="noopener">报告问题</a>
       </div>
     </div>
   </footer>
