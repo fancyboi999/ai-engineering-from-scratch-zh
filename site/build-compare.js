@@ -643,7 +643,9 @@ function entryMarkdown(entry, context) {
     if (FAQ_MARK.test(line.trim())) return faq;
     if (line.startsWith('## ')) learning = isLearnHeading(line);
     if (!learning) return line;
-    return line.replace(/\[[^\]]*\]\((\/learn\/[a-z0-9-]+\/[a-z0-9-]+)\)/g, (whole, href) => (context.cleanLessons.has(href) ? `[${context.cleanLessons.get(href).title}](${href})` : whole));
+    return line
+      .replace(/\[[^\]]*\]\((\/learn\/[a-z0-9-]+\/[a-z0-9-]+)\)/g, (whole, href) => (context.cleanLessons.has(href) ? `[${context.cleanLessons.get(href).title}](${href})` : whole))
+      .replace(/\[[^\]]*\]\((\/lessons\/[a-z0-9-]+\/[a-z0-9-]+\/)\)/g, (whole, href) => (context.staticLessons.has(href) ? `[${context.staticLessons.get(href).title}](${href})` : whole));
   }));
   const lines = [`# ${data.title}`, '', `规范页面：${ORIGIN}${entry.href}`, `最后更新：${data.updated}`, `原文作者：${AUTHOR.name}；中文版维护：${TRANSLATOR.name}`, '', body];
   if (!proseLines(entry.body).some(isLearnHeading)) {
