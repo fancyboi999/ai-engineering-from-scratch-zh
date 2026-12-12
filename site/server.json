@@ -9,5 +9,26 @@
     "url": "https://github.com/fancyboi999/ai-engineering-from-scratch-zh",
     "source": "github"
   },
-  "remotes": [{ "type": "streamable-http", "url": "https://aieng-zh.cn/mcp" }]
+  "icons": [
+    {
+      "src": "https://aieng-zh.cn/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://aieng-zh.cn/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aieng-zh.cn/mcp"
+    }
+  ]
 }

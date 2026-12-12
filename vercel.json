@@ -740,6 +740,10 @@
       "destination": "/server.json"
     },
     {
+      "source": "/.well-known/ard.json",
+      "destination": "/ard.json"
+    },
+    {
       "source": "/.well-known/search",
       "destination": "/api/v1/search"
     },
@@ -1420,6 +1424,23 @@
         {
           "key": "Content-Type",
           "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(ard\\.json|\\.well-known/ard\\.json)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },

@@ -221,10 +221,18 @@
     return { start: last.lesson, phase: last.phase, name: last.name, known: known, done: true };
   }
 
-  function lessonUrl(path) {
+  function lessonUrl(path, params) {
     var value = String(path || '').replace(/\/+$/, '');
-    if (/^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(value)) return '/lessons/' + value.slice('phases/'.length) + '/';
-    return '/lesson?path=' + encodeURIComponent(value);
+    var url = /^phases\/[a-z0-9-]+\/[a-z0-9-]+$/.test(value)
+      ? '/lessons/' + value.slice('phases/'.length) + '/'
+      : '/lesson?path=' + encodeURIComponent(value);
+    if (params) {
+      var query = Object.keys(params).map(function (key) {
+        return encodeURIComponent(key) + '=' + encodeURIComponent(params[key]);
+      }).join('&');
+      if (query) url += (url.indexOf('?') < 0 ? '?' : '&') + query;
+    }
+    return url;
   }
 
   function nextStep(progress) {
