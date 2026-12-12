@@ -1,0 +1,82 @@
+name: 缺陷报告
+description: 课程代码运行失败，或网站页面无法正常显示。
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        当某段代码跑不起来或页面渲染不出来时使用本表单。如果是事实错误、错别字或过时讲解，请改用[课程或内容错误](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new?template=content_error.yml)表单。
+        请勿粘贴 API 密钥、令牌或私人数据。安全问题请私下报告，不要发在这里。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 缺陷出现在哪里？
+      options:
+        - 课程代码（phases/）
+        - 认证课程代码（certifications/）
+        - 项目或编程练习代码
+        - 网站页面
+        - Playground（浏览器内运行）
+        - 构建或 CI 脚本
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 课程路径或页面 URL
+      description: 仓库内路径，或完整的页面地址。
+      placeholder: "phases/04-computer-vision/06-object-detection-yolo 或 https://aieng-zh.cn/lessons/04-computer-vision/06-object-detection-yolo/"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 你实际运行的命令及所在目录，或在页面上的操作步骤。
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 粘贴完整的报错或堆栈信息。页面问题附上截图会很有帮助。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统、语言运行时版本、运行方式（本地、Colab、Docker），页面问题请注明浏览器。
+      placeholder: "macOS 15，Python 3.12.4，本地 venv"
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: 核查的提交或日期
+      description: 你运行的提交（`git rev-parse --short HEAD`），或在网站上看到该问题的日期。
+      placeholder: "abc1234 或 2026-12-08"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过未关闭和已关闭的 issue，这不是重复报告。
+          required: true
+        - label: 我按该课 `docs/zh.md` 所述方式、在其指定的目录中运行了课程。
+          required: false
+        - label: 报告中不含密钥、令牌或私人数据。
+          required: true

@@ -1,0 +1,64 @@
+name: 中文翻译修订
+description: 修订简体中文译文、认领审校，或提出翻译改进计划。
+title: "[i18n] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库是上游英文课程的简体中文镜像。中文正文保存在每节课的 `docs/zh.md`，翻译契约以根目录的 `TRANSLATION.md` 为唯一权威：术语、章节标题、quiz 选项长度等规则都在其中。英文原文有误时请先走内容错误表单，不要只改中文掩盖原文问题。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 请求类型
+      options:
+        - 修订课程中文正文（docs/zh.md）
+        - 修订 quiz.json 中文题面或选项
+        - 修订 README 或其他文档的中文
+        - 修订网站界面文案
+        - 认领审校或维护某部分中文翻译
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: 翻译范围
+      description: 涉及的阶段、课程或文档范围；整仓审校请写明认领的批次。
+      placeholder: "phases/05-* 全部课程正文，或 README.md"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 文件、课程或页面
+      placeholder: "phases/00-setup-and-tooling/01-dev-environment/docs/zh.md"
+  - type: textarea
+    id: current
+    attributes:
+      label: 当前译文
+  - type: textarea
+    id: proposed
+    attributes:
+      label: 建议译文或计划
+      description: 修订后的文本；若是认领审校，写明由谁审校、多久一次。
+    validations:
+      required: true
+  - type: dropdown
+    id: fluency
+    attributes:
+      label: 你的中文熟练程度
+      options:
+        - 母语
+        - 流利
+        - 学习中
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过未关闭和已关闭的 issue，确认没有同范围的翻译任务在进行。
+          required: true
+        - label: 我已阅读 [TRANSLATION.md](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/TRANSLATION.md)，包括术语与 quiz 选项长度规则。
+          required: true

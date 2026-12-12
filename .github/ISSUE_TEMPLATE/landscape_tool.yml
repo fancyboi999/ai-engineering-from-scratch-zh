@@ -1,23 +1,26 @@
 name: 提交工具到 AI 工程工具全景
 description: 申请将工具收录到 AI 工程工具全景（aieng-zh.cn/landscape）。
 title: "landscape: 添加 <工具名>"
-labels: ["landscape"]
+labels: ["landscape", "enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
         最快的方式是使用站点上的 [提交工具表单](https://aieng-zh.cn/landscape#add)，约两分钟即可自动生成 Pull Request。
-        仅在无法提交 Pull Request 时使用本 Issue 模板。收录完全免费。
+        仅在无法提交 Pull Request 时使用本 Issue 模板。收录完全免费，与赞助无关。
+        链接必须是纯净链接：不带联盟、推荐或追踪参数。开源工具的公开仓库需有 2,500 颗星以上；闭源工具需有自有域名上的在线产品和公开文档。
   - type: input
     id: name
     attributes:
       label: 工具名称
+      description: 不超过 60 个字符。
     validations:
       required: true
   - type: input
     id: url
     attributes:
       label: 官网地址
+      description: 产品自有 https:// 域名。不带联盟、推荐或追踪参数，也不要 vercel.app 等预览域名。
       placeholder: https://
     validations:
       required: true
@@ -104,13 +107,44 @@ body:
     id: repo
     attributes:
       label: 源码仓库
-      description: 仅开源工具需要填写。
+      description: 仅开源工具需要填写。GitHub、GitLab 或 Codeberg 上的公开仓库。
       placeholder: https://github.com/owner/name
   - type: input
     id: logo
     attributes:
       label: Logo 链接（SVG 或 PNG）
+      description: 不超过 100 KB。SVG 不得包含脚本、嵌入图片或外部链接。
       placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: x
+    attributes:
+      label: X 账号
+      description: 可选。不带 @。
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 开源工具填星数；闭源工具填公开文档 URL；两者都填最近一次发布或提交的日期。
+      placeholder: |
+        Stars: 3,100
+        Docs: https://
+        Latest release: 2026-11-30
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: 核对证据的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么属于这个分类
+      description: 一两句话。说明它做的事与同分类其他工具相同之处。
     validations:
       required: true
   - type: checkboxes
@@ -118,7 +152,11 @@ body:
     attributes:
       label: 确认事项
       options:
+        - label: 我已搜索过开放和已关闭的 issue 以及 `landscape/entries/`，确认该工具尚未收录。
+          required: true
         - label: 我参与该工具的开发或维护，并有权分享其 Logo。
           required: true
         - label: 我已阅读 [收录规则](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/landscape/README.md#收录规则)。
+          required: true
+        - label: 链接不带联盟、推荐或追踪参数。
           required: true

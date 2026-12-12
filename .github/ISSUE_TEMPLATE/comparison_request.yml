@@ -1,0 +1,55 @@
+name: 对比或指南请求
+description: 申请基于课程内容构建的「X vs Y」对比页或操作指南。
+title: "[compare] X vs Y"
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        对比页和指南位于 `compare/`。每一页都基于现有课程构建，只陈述官方来源支持的事实，不对未实测的内容做排名。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 对比（X vs Y）
+        - 指南（如何做）
+    validations:
+      required: true
+  - type: input
+    id: sides
+    attributes:
+      label: 要对比的对象，或指南主题
+      placeholder: "vLLM vs SGLang"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 读者的问题
+      description: 这一页要帮助读者做的决策。
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: 讲解各方的课程
+      placeholder: "phases/17-infrastructure-and-production/04-vllm-serving-internals"
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 各方的官方来源
+      description: 官方文档或规范，并注明各自的核查日期。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过 `compare/` 和未关闭的 issue，确认没有这一页。
+          required: true
+        - label: 我已阅读 [AGENTS.md](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/AGENTS.md)。我与任何一方都没有商业利益关系，或已在上方声明。
+          required: true

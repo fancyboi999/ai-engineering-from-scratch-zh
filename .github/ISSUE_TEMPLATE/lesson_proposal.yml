@@ -1,0 +1,91 @@
+name: 新课程提案
+description: 动手写之前先提议一节新课。
+title: "[lesson] Phase NN · "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        每节课都先从原始数学或纯代码构建概念，再用生产级库跑一遍。它包含 `docs/zh.md`、带 5 个以上测试的可运行代码、6 道题的 `quiz.json`，通常还有 `outputs/` 中的产出物。`python3 scripts/audit_lessons.py --strict` 检查目录结构。
+  - type: input
+    id: phase
+    attributes:
+      label: 所属阶段
+      description: 这节课归入的阶段目录。
+      placeholder: "phases/05-nlp-foundations-to-advanced"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 暂定标题
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 课程类型
+      options:
+        - Build
+        - Learn
+        - Reference
+    validations:
+      required: true
+  - type: dropdown
+    id: languages
+    attributes:
+      label: 实现语言
+      multiple: true
+      options:
+        - Python
+        - TypeScript
+        - Rust
+        - Julia
+        - Go
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么需要这节课
+      description: 没有这节课，学习者做不到什么？哪些现有课程最接近、它们缺了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: 前置课程
+      placeholder: "phases/03-deep-learning-core/04-activation-functions"
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: 大纲
+      description: 从零构建做什么、之后用哪个库跑一遍、学习者最终产出什么。
+      placeholder: |
+        - 问题：
+        - 从零构建：
+        - 用什么库实现：
+        - 产出物（提示词、技能、Agent、MCP 服务器、工具）：
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 一手来源
+      description: 课程依据的论文、RFC、规范或官方文档，并注明各自的核查日期。
+      placeholder: "https://arxiv.org/abs/1706.03762（核查于 2026-12-08）"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过未关闭和已关闭的 issue，以及 `ROADMAP.md` 中的现有课程。
+          required: true
+        - label: 我已阅读 [AGENTS.md](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/AGENTS.md)。课程只用允许的依赖和原创代码，不引用其他课程。
+          required: true
+        - label: 我打算自己来写这节课。
+          required: false
