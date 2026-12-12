@@ -344,7 +344,7 @@ test('door choice is applied before first paint and persisted through the shared
   assert.match(learningPathsJs, /showDoor\(null, true\)/);
   assert.match(learningPathsJs, /Start\.setGoal\(goal\.id\)/);
   assert.match(learningPathsJs, /var keyboard = event\.detail === 0;/);
-  assert.match(learningPathsJs, /lessonHref\(first\.path\) \+ '\?playground=1'/);
+  assert.match(learningPathsJs, /Start\.lessonUrl\(first\.path, \{ playground: '1' \}\)/);
   const head = learningPaths.slice(0, learningPaths.indexOf('</head>'));
   assert.ok(head.indexOf('start-guide.js') < head.indexOf('learning-paths.js'), 'start guide loads before the page script');
   assert.doesNotMatch(head, /learning-paths\.js[^"]*" (?:defer|async)/);

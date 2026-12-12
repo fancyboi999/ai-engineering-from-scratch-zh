@@ -188,6 +188,8 @@ test('builder goal steps name the goal in Chinese and certification paths keep t
   assert.equal(step.reason, '你的目标「交付一个 RAG 应用」的下一步。');
   assert.equal(start.lessonUrl('phases/11-llm-engineering/01-prompt-engineering'), '/lessons/11-llm-engineering/01-prompt-engineering/');
   assert.equal(start.lessonUrl('certifications/claude/lessons/01-x'), '/lesson?path=certifications%2Fclaude%2Flessons%2F01-x');
+  assert.equal(start.lessonUrl('phases/00-setup-and-tooling/01-dev-environment', { playground: '1' }), '/lessons/00-setup-and-tooling/01-dev-environment/?playground=1');
+  assert.equal(start.lessonUrl('certifications/claude/lessons/01-x', { playground: '1' }), '/lesson?path=certifications%2Fclaude%2Flessons%2F01-x&playground=1');
 });
 
 test('start guide lessons exist in the Chinese curriculum with matching titles', () => {

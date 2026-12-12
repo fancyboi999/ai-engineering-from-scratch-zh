@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ORIGIN, SEARCH_PATH, agentMeta, agentDirectiveHtml, withAgentDirective, withMarkdownDirective } = require('../lib/agent-search');
+const { ARD_LINK, ardManifest } = require('../lib/agent-ard');
 
 const SITE = __dirname;
 const ROOT = path.join(SITE, '..');
@@ -10,6 +11,7 @@ const LIST_LIMIT = 30;
 const SEARCH_HEADING = '## 搜索与完整索引';
 const SKIPPED_SECTIONS = /^(?:练习|延伸阅读|参考资料|参考文献|exercises?|further reading|references)$/i;
 const KINDS = { Practice: 'practice', 'Cheat sheet': 'cheatsheet', Phase: 'phase', Glossary: 'glossary', Manual: 'manual' };
+const WEBMCP_SCRIPT = '<script src="/webmcp.js" defer></script>';
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&nbsp;': ' ' };
 
 function chunks(text, size = CHUNK) {
@@ -206,6 +208,37 @@ function injectMarkdownDirective(siteDir = SITE) {
   return changed;
 }
 
+function withAgentHead(html) {
+  const at = html.search(/<\/head>/i);
+  if (at < 0) return html;
+  const tags = [];
+  if (!/<link\b[^>]*\brel="ard"/i.test(html)) tags.push(ARD_LINK);
+  if (!/<script\b[^>]*\bsrc="\/webmcp\.js(?:\?[^"]*)?"/i.test(html)) tags.push(WEBMCP_SCRIPT);
+  return tags.length ? html.slice(0, at) + tags.map(tag => `  ${tag}\n`).join('') + html.slice(at) : html;
+}
+
+function injectAgentHead(siteDir = SITE) {
+  let changed = 0;
+  for (const file of htmlFiles(siteDir)) {
+    const source = fs.readFileSync(file, 'utf8');
+    const output = withAgentHead(source);
+    if (output !== source) { fs.writeFileSync(file, output); changed += 1; }
+  }
+  return changed;
+}
+
+function writeArdManifest({ root = ROOT, siteDir = SITE } = {}) {
+  const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const manifest = ardManifest({
+    server: read(path.join(siteDir, 'server.json')),
+    tools: require(path.join(root, 'api/mcp')).TOOLS,
+    openapi: read(path.join(siteDir, 'openapi.json')),
+    skills: read(path.join(siteDir, 'agent-skills/index.json')),
+  });
+  fs.writeFileSync(path.join(siteDir, 'ard.json'), JSON.stringify(manifest, null, 2) + '\n');
+  return manifest.entries.length;
+}
+
 function build() {
   if (!fs.existsSync(path.join(ROOT, 'generated/agent-content.json'))) {
     console.log('缺少 generated/agent-content.json，已跳过 Agent 搜索索引；先运行 node site/build.js 生成它。');
@@ -214,12 +247,15 @@ function build() {
   const passages = writeSearchIndex();
   const split = splitLlms();
   const pages = injectAgentMeta();
+  const heads = injectAgentHead();
+  const ard = writeArdManifest();
   const directives = injectAgentDirective();
   const markdown = injectMarkdownDirective();
   console.log(`已写入 ${passages} 个搜索段落到 generated/agent-search.json；${split ? '已把 llms.txt 拆成精简索引和 llms-full.txt' : 'llms.txt 已是拆分后的版本'}；已为 ${pages} 个页面补上 Agent 搜索元数据。`);
   console.log(`已在 ${directives} 个 HTML 页面和 ${markdown} 个 Markdown 页面加入 Agent 提示。`);
+  console.log(`已写入 ${ard} 条 ARD 记录到 ard.json，并在 ${heads} 个页面链接 ARD 清单与 WebMCP 脚本。`);
 }
 
-module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, injectAgentDirective, injectMarkdownDirective, hasMarkdown, build, SEARCH_HEADING };
+module.exports = { chunks, markdownSections, htmlText, htmlSections, collectPassages, writeSearchIndex, withSearch, compactLlms, splitLlms, withAgentMeta, injectAgentMeta, withAgentHead, injectAgentHead, writeArdManifest, injectAgentDirective, injectMarkdownDirective, hasMarkdown, build, SEARCH_HEADING };
 
 if (require.main === module) build();

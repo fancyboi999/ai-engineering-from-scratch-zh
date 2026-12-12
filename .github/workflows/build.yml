@@ -167,6 +167,7 @@ jobs:
           部署函数文件追踪与独立 bundle :: npm install --prefix "$RUNNER_TEMP/function-trace" --no-save --no-package-lock @vercel/nft@1.5.0 @vercel/routing-utils@6.6.0 && NODE_PATH="$RUNNER_TEMP/function-trace/node_modules" node --test scripts/test_function_bundles.js
           Agent 内容协商、REST 和 MCP 协议 :: node scripts/test_agent_negotiation.js && node scripts/test_agent_api.js && node scripts/test_api_state.js && node scripts/test_agent_wire.js
           Agent 搜索接口与发现元数据 :: node --test scripts/test_agent_search.js
+          WebMCP 工具注册 :: node --test site/test_webmcp.js
           Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
           Agent Markdown 页面族、.md 地址与正文覆盖 :: node --test scripts/test_agent_markdown.js
           对比与实操指南页面契约 :: node site/build-compare.js --check
