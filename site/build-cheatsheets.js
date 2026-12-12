@@ -1370,7 +1370,7 @@ function qualityReport(topic) {
 
 function checkLinks(built, root = REPO_ROOT) {
   const known = new Set(built.pages.map(page => page.href));
-  const fixed = new Set(['/', '/catalog', '/roadmap', '/prereqs', '/glossary', '/about', '/practice', '/interviews', BASE]);
+  const fixed = new Set(['/', '/catalog', '/roadmap', '/prereqs', '/glossary', '/about', '/practice', '/interviews', '/free-credits', BASE]);
   const broken = [];
   const manuals = new Set(fs.existsSync(path.join(root, 'manuals')) ? fs.readdirSync(path.join(root, 'manuals')) : []);
   for (const page of built.pages) {

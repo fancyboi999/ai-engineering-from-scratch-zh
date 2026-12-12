@@ -1,0 +1,97 @@
+name: "免费额度：推荐一个项目"
+description: 为 /free-credits 目录推荐一个免费额度项目。
+title: "免费额度："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [/free-credits](https://aieng-zh.cn/free-credits) 上的每条收录都会对照服务商自己的项目页面核对。请按页面原文抄录权益内容和规则。
+        如需报告某条收录有误或已过时，请改用[报告表单](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new?template=free-credits-report.yml&title=%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6%E4%BF%AE%E6%AD%A3%EF%BC%9A)。
+  - type: input
+    id: name
+    attributes:
+      label: 项目名称
+      placeholder: 例如：Acme for Startups
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: 服务商
+      placeholder: 例如：Acme
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官方项目 URL
+      description: 服务商自己的项目页面，以 https:// 开头。不要带推荐、联盟或追踪参数。
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: offer
+    attributes:
+      label: 你能获得什么
+      description: 页面上写明的权益内容，包括金额、期限和限制。
+    validations:
+      required: true
+  - type: textarea
+    id: eligibility
+    attributes:
+      label: 谁符合资格
+      description: 页面上写明的资格规则，每行一条。
+    validations:
+      required: true
+  - type: textarea
+    id: apply
+    attributes:
+      label: 如何申请
+    validations:
+      required: true
+  - type: input
+    id: deadline
+    attributes:
+      label: 截止日期
+      description: 页面未写明截止日期时留空。
+      placeholder: YYYY-MM-DD
+    validations:
+      required: false
+  - type: dropdown
+    id: access
+    attributes:
+      label: 申请方式
+      options:
+        - 直接申请
+        - 需要投资人
+        - 合作伙伴或邀请制
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - AI 与开发者工具
+        - 云与基础设施
+        - 其他权益
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: 你核对该页面的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认事项
+      options:
+        - label: 该权益写在服务商自己的页面上。
+          required: true
+        - label: 这不是付费套餐的折扣。
+          required: true
+        - label: 该 URL 不是推荐或联盟链接。
+          required: true

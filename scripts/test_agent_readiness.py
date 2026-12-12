@@ -83,7 +83,7 @@ def assert_markdown_urls(config: dict) -> None:
     rewrites = {r["source"]: r["destination"] for r in config["rewrites"]}
     for source, destination in {
         "/index.md": "/agent-pages/index.md",
-        "/:index(practice|interviews|compare|how-to).md": "/agent-pages/:index/index.md",
+        "/:index(practice|interviews|compare|how-to|free-credits).md": "/agent-pages/:index/index.md",
         "/:family(glossary|phase|practice|interviews|compare|how-to)/:page([a-z0-9-]+).md": "/agent-pages/:family/:page.md",
         "/lessons/:phase([a-z0-9-]+)/:lesson([a-z0-9-]+).md": "/api/lesson?path=phases/:phase/:lesson&format=md",
         "/:page([a-z0-9-]+).md": "/agent-pages/:page.md",

@@ -1,7 +1,12 @@
 {
-  "base": "2ffed0d603f27f40a2b4b14d3afa6280e63eb880",
-  "target": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
-  "pending": [],
+  "base": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
+  "target": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
+  "pending": [
+    "site-ard-webmcp-862-877",
+    "compare-872-873",
+    "github-templates-866",
+    "free-credits-864-865"
+  ],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -478,6 +483,31 @@
       "scope": "测验、内容与站点三个批次（31b15de）线上验收并关闭（2026-12-07）",
       "decision": "#179 测验、#181 内容、#182 站点均已合并并完成生产验证：新测验文本与 canonical 在线；SGLang 101 1.0、新增术语页、15-22 课程、GPU 机器页与 SGLang 速查表正常；28 个顶层 .html 页面的 .html.md、页面族 .md 地址与 Accept 协商返回 text/markdown 且带 Content-Language: zh-CN；未知路径按 Accept 返回 problem+json 或 Markdown 404；/api 返回 RateLimit 头；课程页同时显示英文原文署名、面试题与对比链接。pending 清空。",
       "paths": [
+        ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "上游 31b15de..01eb60d 站点、对比、模板与免费额度四批（2026-12-12）",
+      "decision": "分四批堆叠。站点批：#862 ARD manifest、MCP 图标、WebMCP 只读工具语义移植，域名与 URN 发布者为 aieng-zh.cn，工具描述与 ARD 示例查询中文化，curriculum.yml 的 WebMCP 检查并入 build.yml，ard.json 构建生成不跟踪；#877 学习路径首课演练场链接改走 Start.lessonUrl 参数拼接（中文站新增 params 支持，预渲染与运行时路由均正确）。对比批：#872 新增 12 篇 compare 逐篇译为简体中文，流量字段保留源文件、构建隐藏，站内链接改 /lessons/ 路由；#873 修正四处说法（含 LLM Zoomcamp 六周模块加结课项目）译入既有 6 篇。模板批：#866 的 12 份 issue forms 与 4 份 PR 专项模板中文化并指向中文仓，删除旧 Markdown 模板，landscape 表单补证据/核对字段，站点反馈链接直达对应表单，test_issue_templates.py 并入 build.yml；跳过上游 sponsorship 表单（中文站赞助政策独立）。免费额度批：#864/#865 的 credits/programs.json 共 285 条，offer/summary/eligibility/apply/notes 译简体中文，金额/条件/链接保留原文，282 个 logo 原样同步，build-credits.js 语义移植并接导航/OG/sitemap/llms/vercel 路由，界面中文化，free-credits 两份表单随批加入；上游菜单分组/图标 pill 不移植（中文站导航结构不同），仅保留 FREE_CREDITS_TOTAL 同步。跳过 #867 首页累计浏览量与赞助商行（上游流量统计与赞助政策，与既有决策一致）；七个 chore(site): rebuild data.js 由中文源重建，不复制。已检视基准前移至 01eb60d，四批在 CI、合并与线上生产验证前保留 pending。",
+      "paths": [
+        "lib/agent-ard.js",
+        "site/webmcp.js",
+        "site/build-discovery.js",
+        "site/server.json",
+        "vercel.json",
+        "compare/",
+        ".github/ISSUE_TEMPLATE/",
+        ".github/PULL_REQUEST_TEMPLATE/",
+        "scripts/test_issue_templates.py",
+        "credits/programs.json",
+        "site/build-credits.js",
+        "site/credits.css",
+        "site/credits.js",
+        "site/logos/credits/",
+        "lib/site-navigation.js",
+        "lib/og-cards.js",
+        "site/build.js",
+        ".sync-upstream-base",
         ".sync-upstream-pending.json"
       ]
     }

@@ -11,6 +11,7 @@
   var NARROW_HEADER_QUERY = '(max-width: 820px)';
   var COMPACT_HEADER_QUERY = '(max-width: 1180px)';
   var COMPACT_PRIORITY_COUNT = 3;
+  var FREE_CREDITS_TOTAL = '$4.8M';
   var TAB_ITEMS = [
     { href: 'catalog.html', label: '课程', icon: 'M3 4h7v16H3zM14 4h7v16h-7z' },
     { href: 'learning-paths.html', label: '路径', icon: 'M5 19V9M5 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 5v10M19 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 19h8a6 6 0 0 0 6-6' },
