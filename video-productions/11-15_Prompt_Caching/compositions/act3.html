@@ -1,0 +1,90 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="62.848">
+    <div class="kicker">03 · 三家 provider · 四组账本</div>
+    <div id="a115-board" class="card board-card">
+      <div class="label">本机 demo · 公开定价模拟</div>
+      <div id="a115-scenario" class="scenario"><b>500 请求</b><span>3 个轮换前缀 · 各 15,000 token<br>间隔 4 秒</span></div>
+      <div id="a115-panel-a" class="provider-panel">
+        <div id="a115-anth5" class="provider anth">
+          <div class="p-head"><b>Anthropic · 5 分钟</b><em>省 83.0%</em></div>
+          <div class="p-meta">21 写 / 479 读 / 0 未命中</div>
+          <div id="a115-anth5-cost" class="p-cost"><b>$19.6838</b><span>对照 $115.5000</span></div>
+          <div id="a115-anth5-per" class="p-per">$39.3675 / 1K 请求</div>
+        </div>
+        <div id="a115-anth1h" class="provider anth">
+          <div class="p-head"><b>Anthropic · 1 小时</b><em>省 86.6%</em></div>
+          <div class="p-meta">3 写 / 497 读 / 0 未命中</div>
+          <div id="a115-anth1h-cost" class="p-cost"><b>$15.5325</b><span>对照 $115.5000</span></div>
+          <div id="a115-anth1h-per" class="p-per">$31.0650 / 1K 请求</div>
+        </div>
+      </div>
+      <div id="a115-panel-b" class="provider-panel">
+        <div id="a115-openai" class="provider openai">
+          <div class="p-head"><b>OpenAI GPT-5 · 自动</b><em>省 48.4%</em></div>
+          <div class="p-meta">3 写 / 497 读 / 0 未命中</div>
+          <div id="a115-openai-cost" class="p-cost"><b>$19.8625</b><span>对照 $38.5000</span></div>
+          <div id="a115-openai-per" class="p-per">$39.7250 / 1K 请求</div>
+        </div>
+        <div id="a115-gemini" class="provider gemini">
+          <div class="p-head"><b>Gemini 3 Pro · 显式</b><em>省 72.6%</em></div>
+          <div class="p-meta">3 写 / 497 读 / 0 未命中</div>
+          <div id="a115-gemini-cost" class="p-cost"><b>$2.6359</b><span>+ $0.0006 存储<br>对照 $9.6250</span></div>
+          <div id="a115-gemini-per" class="p-per">$5.2730 / 1K 请求</div>
+        </div>
+      </div>
+      <div class="source-note">全部为公开定价模拟 · 不是真实账单<br>未调用外部 API</div>
+    </div>
+    <div class="fade" id="a115-a3-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 28px; line-height: 1.4; color: #666666; margin-bottom: 16px; }
+    .board-card { top: 70px; height: 930px; }
+    .scenario { padding: 14px 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; opacity: 0; }
+    .scenario b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #8ce6a6; }
+    .scenario span { display: block; margin-top: 4px; font-size: 28px; line-height: 1.45; color: #dddddd; }
+    .provider-panel { position: absolute; left: 34px; right: 34px; top: 232px; opacity: 0; }
+    .provider { margin-top: 12px; padding: 12px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .provider:first-child { margin-top: 0; }
+    .p-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .p-head b { font-size: 28px; line-height: 1.2; color: #1757ac; }
+    .p-head em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: #006c10; white-space: nowrap; }
+    .p-meta { margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.2; color: #444444; }
+    .p-cost { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; opacity: 0; }
+    .p-cost b { font-family: "JetBrains Mono", monospace; font-size: 32px; color: #24292f; white-space: nowrap; }
+    .p-cost span { font-size: 28px; line-height: 1.2; color: #555555; text-align: right; }
+    .p-per { margin-top: 2px; text-align: right; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.2; color: #8a3b12; opacity: 0; }
+    .provider.anth { border-color: #2E9E4F; background: #f2faf4; }
+    .provider.openai { border-color: #257de0; background: #f4f7fb; }
+    .provider.gemini { border-color: #f47230; background: #fff8ee; }
+    .source-note { position: absolute; left: 34px; right: 34px; bottom: 28px; text-align: center; font-size: 28px; line-height: 1.4; color: #666666; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a115-a3-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a115-board", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a115-scenario", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a115-panel-a", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 6.196);
+      tl.fromTo("#a115-anth5", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.196);
+      tl.fromTo("#a115-anth5-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 11.880);
+      tl.fromTo("#a115-anth5-per", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 18.261);
+      tl.fromTo("#a115-anth1h", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 22.098);
+      tl.fromTo("#a115-anth1h-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 22.098);
+      tl.fromTo("#a115-anth1h-per", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.641);
+      tl.to("#a115-panel-a", { opacity: 0, duration: 0.35 }, 33.000);
+      tl.fromTo("#a115-panel-b", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.033);
+      tl.fromTo("#a115-openai", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.033);
+      tl.fromTo("#a115-openai-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.033);
+      tl.fromTo("#a115-openai-per", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 41.141);
+      tl.fromTo("#a115-gemini", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 48.120);
+      tl.fromTo("#a115-gemini-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 48.120);
+      tl.fromTo("#a115-gemini-per", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 54.500);
+      tl.to("#a115-a3-fade", { opacity: 1, duration: 0.4 }, 62.448);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,10 @@
+{
+  "duration": 29.521,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#a2-experiment", "bySec": 4.2},
+    {"kind": "appearsBy", "selector": "#a2-chart", "bySec": 11.6},
+    {"kind": "appearsBy", "selector": "#a2-reorder", "bySec": 21.2},
+    {"kind": "appearsBy", "selector": "#a2-conclusion", "bySec": 25.4},
+    {"kind": "staysInFrame", "selector": "#a2-chart"}
+  ]
+}

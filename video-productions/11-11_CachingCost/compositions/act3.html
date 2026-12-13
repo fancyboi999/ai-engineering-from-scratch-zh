@@ -1,0 +1,109 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="45.750">
+    <div class="kicker">03 · 限流与路由</div>
+
+    <div id="a113-rate" class="card rate-card">
+      <div class="label">令牌桶限流 · 免费档</div>
+      <div id="a113-config" class="rate-config">容量 50,000 token　·　10 请求 / 分钟</div>
+      <div id="a113-pass" class="request-grid">
+        <span class="chip ok">1</span>
+        <span class="chip ok">2</span>
+        <span class="chip ok">3</span>
+        <span class="chip ok">4</span>
+        <span class="chip ok">5</span>
+        <span class="chip gap">6-10</span>
+        <span class="chip block">11</span>
+        <span class="chip block">12</span>
+      </div>
+      <div id="a113-blocked" class="blocked-note">Request 11–12 · BLOCKED (rate_limit)</div>
+      <div id="a113-usage" class="usage-row">
+        <div class="usage-line"><b>tokens_remaining</b><span>40000 / 50000</span></div>
+        <div class="usage-line"><b>utilization</b><span>0.2</span></div>
+      </div>
+    </div>
+
+    <div id="a113-routing" class="card routing-card">
+      <div class="label">模型路由 · 按复杂度分配</div>
+      <div id="a113-simple" class="route-row"><b>simple × 4</b><span>gpt-4o-mini</span></div>
+      <div id="a113-coding" class="route-row"><b>complex × 1</b><span>gpt-4o · 二分查找</span></div>
+      <div id="a113-cost" class="cost-block">
+        <div class="cost-head">10 万次请求成本</div>
+        <div class="cost-row"><b>gpt-4o</b><span>$750.00</span></div>
+        <div class="cost-row"><b>gpt-4o-mini</b><span>$45.00</span></div>
+        <div class="cost-row"><b>claude-sonnet-4</b><span>$1050.00</span></div>
+        <div class="cost-row"><b>claude-haiku-3.5</b><span>$280.00</span></div>
+      </div>
+    </div>
+
+    <div id="a113-alerts" class="card alert-card">
+      <div class="label">预算告警 · 三档熔断</div>
+      <div id="a113-warn" class="alert-row warning"><b>70%</b><span>WARNING · 发告警</span></div>
+      <div id="a113-throttle" class="alert-row throttle"><b>85%</b><span>THROTTLE · 切到便宜模型</span></div>
+      <div id="a113-stop" class="alert-row stop"><b>95%</b><span>STOP · 拒绝新请求</span></div>
+      <div class="alert-note">演示预算 $0.01 · 5 次调用依次触发三档</div>
+    </div>
+
+    <div class="fade" id="a113-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .rate-card { top: 60px; height: 560px; }
+    .rate-config { padding: 14px 16px; border: 2px solid #257de0; border-radius: 10px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .request-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 20px; opacity: 0; }
+    .chip { height: 44px; border: 2px solid #191919; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 800; }
+    .chip.ok { border-color: #2E9E4F; background: #eaf7ee; color: #006c10; }
+    .chip.gap { border-color: #999999; background: #f2f2f2; color: #666666; }
+    .chip.block { border-color: #dc3c3d; background: #fff4f4; color: #b42318; }
+    .blocked-note { max-width: 536px; margin: 22px auto 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 800; color: #b42318; opacity: 0; }
+    .usage-row { margin-top: 22px; padding: 14px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .usage-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; }
+    .usage-line:first-child { margin-top: 0; }
+    .usage-line b { font-family: "JetBrains Mono", monospace; font-size: 19px; color: #1757ac; }
+    .usage-line span { font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 800; }
+    .routing-card { top: 60px; height: 620px; }
+    .route-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .route-row b { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #1757ac; }
+    .route-row span { font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 800; }
+    .cost-block { margin-top: 22px; padding: 16px 18px; border: 2px solid #257de0; border-radius: 12px; background: #f4f7fb; opacity: 0; }
+    .cost-head { font-size: 20px; font-weight: 700; color: #1757ac; }
+    .cost-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; }
+    .cost-row b { font-family: "JetBrains Mono", monospace; font-size: 18px; color: #191919; }
+    .cost-row span { font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 800; }
+    .alert-card { top: 60px; height: 500px; }
+    .alert-row { display: flex; align-items: center; gap: 18px; margin-top: 16px; padding: 18px 20px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .alert-row b { flex: none; width: 76px; font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 800; }
+    .alert-row span { font-size: 21px; line-height: 1.35; font-weight: 700; }
+    .alert-row.warning { border-color: #f47230; background: #fff4df; }
+    .alert-row.throttle { border-color: #d97706; background: #fff8e8; }
+    .alert-row.stop { border-color: #dc3c3d; background: #fff4f4; }
+    .alert-row.stop b { color: #b42318; }
+    .alert-note { max-width: 536px; margin: 26px auto 0; text-align: center; font-size: 21px; line-height: 1.4; color: #555555; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a113-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a113-rate", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a113-config", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.044);
+      tl.fromTo("#a113-pass", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.935);
+      tl.fromTo("#a113-blocked", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 10.957);
+      tl.fromTo("#a113-usage", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.946);
+      tl.to("#a113-rate", { opacity: 0, duration: 0.3 }, 18.300);
+      tl.fromTo("#a113-routing", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 18.794);
+      tl.fromTo("#a113-simple", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 23.066);
+      tl.fromTo("#a113-coding", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 29.359);
+      tl.fromTo("#a113-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.680);
+      tl.to("#a113-routing", { opacity: 0, duration: 0.3 }, 34.000);
+      tl.fromTo("#a113-alerts", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 34.370);
+      tl.fromTo("#a113-warn", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.370);
+      tl.fromTo("#a113-throttle", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 40.816);
+      tl.fromTo("#a113-stop", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 41.100);
+      tl.to("#a113-fade", { opacity: 1, duration: 0.4 }, 45.350);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

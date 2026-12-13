@@ -1,0 +1,49 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.3">
+    <div id="t115-cover" class="cover">
+      <div class="cover-question">同样的 15,000 token 前缀，为什么每轮都付全价？</div>
+      <div class="cover-flow">
+        <div class="cover-node input"><small>每个请求</small><b><span>同一段</span><span>15K 前缀</span></b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node model"><small>每次都重发</small><b><span>从头</span><span>重新编码</span></b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node output"><small>prompt caching</small><b><span>命中只付</span><span>0.1x</span></b></div>
+      </div>
+      <div class="cover-note">同样前缀，为什么每轮全价？</div>
+    </div>
+    <div id="t115-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">Prompt Caching 与上下文缓存</div>
+      <div class="course-rule" id="t115-rule"></div>
+      <div class="course-chapter">阶段 11 · LLM 工程　第 15 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+    .cover-flow { position: absolute; left: 656px; top: 440px; width: 608px; height: 190px; display: grid; grid-template-columns: 176px 28px 176px 28px 176px; align-items: center; gap: 6px; }
+    .cover-node { height: 150px; border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px; text-align: center; }
+    .cover-node small { font-size: 17px; color: #666666; }
+    .cover-node b { font-family: "JetBrains Mono", monospace; font-size: 20px; line-height: 1.3; }
+    .cover-node b span { display: block; }
+    .cover-node.input { background: #f4f7fb; border-color: #257de0; }
+    .cover-node.model { background: #fff4df; border-color: #f47230; }
+    .cover-node.output { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-arrow { text-align: center; font-size: 34px; font-weight: 700; color: #666666; }
+    .cover-note { position: absolute; left: 656px; top: 760px; width: 608px; text-align: center; font-size: 28px; line-height: 1.4; color: #444444; }
+    .course { position: absolute; left: 656px; top: 64px; width: 608px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }
+    .course-name { font-size: 20px; letter-spacing: .12em; color: #5f6469; max-width: 608px; text-align: center; }
+    .course-title { font-size: 26px; line-height: 1.3; max-width: 608px; text-align: center; font-weight: 700; color: #2b2f33; }
+    .course-rule { width: 88px; height: 4px; border-radius: 2px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 18px; letter-spacing: .06em; color: #2E9E4F; max-width: 608px; text-align: center; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t115-course", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 0.400);
+      tl.to("#t115-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.500);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

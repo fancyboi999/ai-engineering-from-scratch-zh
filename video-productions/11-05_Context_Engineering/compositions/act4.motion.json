@@ -1,0 +1,11 @@
+{
+  "duration": 33.202,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#a4-pipeline", "bySec": 0.7},
+    {"kind": "appearsBy", "selector": "#a4-output-budget", "bySec": 9.8},
+    {"kind": "appearsBy", "selector": "#a4-compare", "bySec": 13.8},
+    {"kind": "appearsBy", "selector": "#a5-cta", "bySec": 23.3},
+    {"kind": "appearsBy", "selector": "#a4-next", "bySec": 29.4},
+    {"kind": "staysInFrame", "selector": "#a5-cta"}
+  ]
+}

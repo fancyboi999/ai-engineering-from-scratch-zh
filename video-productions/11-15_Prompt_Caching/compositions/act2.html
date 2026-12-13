@@ -1,0 +1,83 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="53.152">
+    <div class="kicker">02 · 缓存友好布局与收支平衡</div>
+    <div id="a115-layout" class="card layout-card">
+      <div class="label">把稳定放上面，把变化放下面</div>
+      <div id="a115-stable" class="stack-group">
+        <div class="stack stable"><em>01</em><b>system prompt</b><span>稳定 · 缓存</span></div>
+        <div class="stack stable"><em>02</em><b>工具定义</b><span>稳定 · 缓存</span></div>
+        <div class="stack stable"><em>03</em><b>few-shot 示例</b><span>稳定 · 缓存</span></div>
+      </div>
+      <div id="a115-variable" class="stack-group">
+        <div class="stack maybe"><em>04</em><b>检索文档</b><span>复用才缓存</span></div>
+        <div class="stack maybe"><em>05</em><b>对话历史</b><span>缓存到最后一轮</span></div>
+        <div class="stack never"><em>06</em><b>当前用户消息</b><span>绝不缓存</span></div>
+      </div>
+      <div id="a115-antipattern" class="antipattern">用户消息放最上面 · 示例之间插动态检索 → 永不命中</div>
+      <div id="a115-byte" class="boundary">命中要求前缀逐字节一致</div>
+      <div id="a115-dupe" class="note">"Helpful" 和 "helpful" 只有大小写不同 = 完全未命中</div>
+      <div id="a115-drift" class="note">顶部的动态时间戳，或工具重排序，也会让每次请求落空</div>
+    </div>
+
+    <div id="a115-break" class="card break-card">
+      <div class="label">收支平衡 · 单次请求的平均成本</div>
+      <div id="a115-one-one" class="math"><b>1 写 + 1 读</b><strong>0.675x</strong><span>首次读取就已回本 · 省约 32%</span></div>
+      <div id="a115-one-ten" class="math"><b>1 写 + 10 读</b><strong>0.205x</strong><span>省约 80% · 复用越多越划算</span></div>
+      <div id="a115-hour" class="math warn"><b>1 小时 TTL</b><strong>写入 2x</strong><span>需要两次读取才回本</span></div>
+      <div id="a115-loss" class="boundary">TTL 内复用不足会亏本</div>
+      <div class="source-note">收益按公开定价模拟 · 不是真实账单</div>
+    </div>
+    <div class="fade" id="a115-a2-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 18px; }
+    .layout-card { top: 70px; height: 900px; }
+    .stack-group { opacity: 0; }
+    .stack { display: grid; grid-template-columns: 40px 1fr 150px; gap: 10px; align-items: center; margin-top: 10px; padding: 14px 16px; border: 2px solid #191919; border-radius: 12px; }
+    .stack em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #666666; }
+    .stack b { font-family: "JetBrains Mono", monospace; font-size: 21px; color: #24292f; }
+    .stack span { text-align: right; font-size: 18px; color: #444444; }
+    .stack.stable { background: #eaf7ee; border-color: #2E9E4F; }
+    .stack.stable span { color: #006c10; font-weight: 700; }
+    .stack.maybe { background: #fff4df; border-color: #f47230; }
+    .stack.maybe span { color: #8a3b12; }
+    .stack.never { background: #fff1f1; border-color: #dc3c3d; }
+    .stack.never span { color: #b52b2c; font-weight: 700; }
+    .antipattern { margin-top: 18px; padding: 16px; border: 2px dashed #dc3c3d; border-radius: 12px; background: #fff1f1; text-align: center; font-size: 20px; line-height: 1.4; color: #b52b2c; opacity: 0; }
+    .boundary { max-width: 536px; margin-top: 18px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .note { margin-top: 16px; text-align: center; font-size: 20px; line-height: 1.45; color: #555555; opacity: 0; }
+    .break-card { top: 70px; height: 850px; }
+    .math { margin-top: 22px; padding: 22px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; text-align: center; opacity: 0; }
+    .math b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #24292f; }
+    .math strong { display: block; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 46px; color: #1757ac; }
+    .math span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .math.warn { background: #fff4df; border-color: #f47230; }
+    .math.warn strong { color: #b25213; }
+    .source-note { margin-top: 24px; text-align: center; font-size: 18px; line-height: 1.4; color: #666666; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a115-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a115-layout", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a115-stable", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a115-variable", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 5.087);
+      tl.fromTo("#a115-antipattern", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.695);
+      tl.fromTo("#a115-byte", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.989);
+      tl.fromTo("#a115-dupe", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 18.717);
+      tl.fromTo("#a115-drift", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 25.250);
+      tl.to("#a115-layout", { opacity: 0, duration: 0.3 }, 30.417);
+      tl.fromTo("#a115-break", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 30.717);
+      tl.fromTo("#a115-one-one", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 36.554);
+      tl.fromTo("#a115-one-ten", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 41.402);
+      tl.fromTo("#a115-hour", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 46.587);
+      tl.fromTo("#a115-loss", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 46.587);
+      tl.to("#a115-a2-fade", { opacity: 1, duration: 0.4 }, 52.752);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

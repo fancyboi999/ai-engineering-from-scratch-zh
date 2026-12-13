@@ -1,0 +1,114 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="57.875">
+    <div class="kicker">04 · 上下文组织与评估</div>
+
+    <div id="a74-parent" class="parent-card">
+      <div class="label">parent-child 分块</div>
+      <div class="stats">
+        <div><strong>555</strong><span>总词数</span></div>
+        <div><strong>6</strong><span>父块 · 最多 100 词</span></div>
+        <div><strong>23</strong><span>子块 · 最多 25 词</span></div>
+      </div>
+      <div class="ratio">3.8 子块 / 父块</div>
+      <p>最后一个父块和子块都会更短</p>
+    </div>
+
+    <div id="a74-context" class="context-card">
+      <small>检索粒度</small>
+      <div class="pc-flow">
+        <div class="child">子块 25 词<br>精确匹配</div>
+        <div class="arrow">→</div>
+        <div class="parent">父块 100 词<br>补足上下文</div>
+      </div>
+      <p>小块负责找得准，大块负责答得全</p>
+    </div>
+
+    <div id="a74-eval" class="eval-card">
+      <div class="label">评估定义</div>
+      <div class="eval-row"><b>Recall@k</b><span>该找的块有没有找回来</span><em>定义</em></div>
+      <div class="eval-row measured"><b>Faithfulness</b><span>答案有没有超出上下文</span><em>本地实测</em></div>
+      <div class="eval-row"><b>Answer correctness</b><span>答案本身对不对</span><em>定义</em></div>
+      <p>只有 faithfulness 有本地实测值</p>
+    </div>
+
+    <div id="a74-faith" class="faith-card">
+      <div class="faith-row good"><small>标准答案</small><b>1.00</b><span>全部有上下文支撑</span></div>
+      <div class="faith-row bad"><small>故意写错</small><b>0.67</b><span>无依据说法：$50 processing fee</span></div>
+    </div>
+
+    <div id="a74-boundary" class="boundary-card">
+      <b>Recall@k 与 answer correctness：定义，不是本地测量结果</b>
+      <span>五条查询只证明 source-level HIT，不等于答案正确</span>
+      <span class="strong">小样本演示，不代表生产效果</span>
+    </div>
+
+    <div id="a74-cta" class="cta">你的 RAG 最常卡在哪：<br>检索、重排，还是生成？<span>评论区选一个。</span></div>
+    <div id="a74-sub" class="sub">下期按票数拆开讲</div>
+    <div class="fade" id="a74-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .parent-card { position: absolute; left: 656px; top: 150px; width: 608px; height: 520px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; }
+    .stats strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 52px; color: #1757ac; }
+    .stats span { display: block; margin-top: 10px; font-size: 19px; line-height: 1.4; color: #666666; }
+    .ratio { margin-top: 44px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 38px; font-weight: 700; color: #006c10; }
+    .parent-card p { margin-top: 34px; text-align: center; font-size: 25px; color: #555555; }
+    .context-card { position: absolute; left: 656px; top: 180px; width: 608px; height: 420px; border: 3px solid #2E9E4F; border-radius: 22px; background: #eaf7ee; padding: 38px; text-align: center; opacity: 0; z-index: 10; }
+    .context-card small { font-size: 23px; color: #666666; }
+    .pc-flow { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 44px; }
+    .pc-flow div { border: 3px solid #191919; border-radius: 16px; padding: 26px 18px; font-size: 24px; line-height: 1.45; background: #ffffff; }
+    .pc-flow .child { border-color: #257de0; background: #f4f7fb; }
+    .pc-flow .parent { border-color: #2E9E4F; }
+    .pc-flow .arrow { border: 0; font-size: 34px; color: #666666; padding: 0; background: transparent; }
+    .context-card p { margin-top: 44px; font-size: 27px; font-weight: 700; color: #006c10; }
+    .eval-card { position: absolute; left: 656px; top: 100px; width: 608px; height: 560px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .eval-row { display: grid; grid-template-columns: 1fr 96px; gap: 8px; padding: 24px 0; border-bottom: 2px solid #e5e5e5; }
+    .eval-row:last-of-type { border-bottom: 0; }
+    .eval-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 27px; }
+    .eval-row span { display: block; grid-column: 1; margin-top: 8px; font-size: 23px; color: #555555; }
+    .eval-row em { grid-row: 1 / span 2; grid-column: 2; align-self: center; justify-self: end; font-style: normal; font-size: 21px; font-weight: 700; color: #666666; }
+    .eval-row.measured em { color: #006c10; }
+    .eval-card p { margin-top: 28px; text-align: center; font-size: 25px; font-weight: 700; color: #006c10; }
+    .faith-card { position: absolute; left: 656px; top: 160px; width: 608px; border-radius: 22px; opacity: 0; z-index: 10; }
+    .faith-row { height: 220px; margin-bottom: 24px; border: 3px solid #191919; border-radius: 20px; padding: 30px 34px; }
+    .faith-row.good { background: #eaf7ee; border-color: #2E9E4F; }
+    .faith-row.bad { background: #fff4f4; border-color: #dc3c3d; }
+    .faith-row small { display: block; font-size: 22px; color: #666666; }
+    .faith-row b { display: block; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 56px; }
+    .faith-row.good b { color: #006c10; }
+    .faith-row.bad b { color: #dc3c3d; }
+    .faith-row span { display: block; margin-top: 10px; font-size: 24px; color: #555555; }
+    .boundary-card { position: absolute; left: 656px; top: 200px; width: 608px; height: 380px; border: 3px solid #f47230; border-radius: 22px; background: #fff8e8; padding: 38px; opacity: 0; z-index: 10; }
+    .boundary-card b { display: block; font-size: 30px; line-height: 1.45; color: #b45309; }
+    .boundary-card span { display: block; margin-top: 30px; font-size: 24px; line-height: 1.5; color: #555555; }
+    .boundary-card span.strong { font-size: 27px; font-weight: 800; color: #dc3c3d; }
+    .cta { position: absolute; left: 656px; top: 720px; width: 608px; text-align: center; font-size: 30px; line-height: 1.3; font-weight: 800; opacity: 0; z-index: 20; }
+    .cta span { display: block; margin-top: 14px; font-size: 31px; line-height: 1.3; color: #1757ac; }
+    .sub { position: absolute; left: 656px; top: 840px; width: 608px; text-align: center; font-size: 26px; line-height: 1.5; font-weight: 700; color: #006c10; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a74-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a74-parent", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a74-parent", { opacity: 0, duration: 0.3 }, 16.7);
+      tl.fromTo("#a74-context", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 16.8);
+      tl.to("#a74-context", { opacity: 0, duration: 0.3 }, 22.7);
+      tl.fromTo("#a74-eval", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 22.8);
+      tl.to("#a74-eval", { opacity: 0, duration: 0.3 }, 32.9);
+      tl.fromTo("#a74-faith", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 33.0);
+      tl.to("#a74-faith", { opacity: 0, duration: 0.3 }, 42.5);
+      tl.fromTo("#a74-boundary", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 42.6);
+      tl.to("#a74-boundary", { opacity: 0, duration: 0.3 }, 51.8);
+      tl.fromTo("#a74-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 51.9);
+      tl.fromTo("#a74-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 56.3);
+      tl.to("#a74-cta, #a74-sub", { opacity: 0, duration: 0.3 }, 57.4);
+      tl.to("#a74-fade", { opacity: 1, duration: 0.46 }, 57.4);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

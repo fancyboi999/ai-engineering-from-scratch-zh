@@ -1,0 +1,40 @@
+{
+  "title_duration": 3.2,
+  "total_duration": 179.6,
+  "first_speech": 3.3,
+  "cue_count": 33,
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Knowledge gap and RAG vs fine-tuning",
+      "start": 3.3,
+      "first_cue": 1,
+      "last_cue": 8,
+      "duration": 41.606
+    },
+    {
+      "id": "act2",
+      "label": "Offline indexing and chunking",
+      "start": 44.906,
+      "first_cue": 9,
+      "last_cue": 14,
+      "duration": 33.261
+    },
+    {
+      "id": "act3",
+      "label": "Online retrieval, grounding, and evaluation boundary",
+      "start": 78.167,
+      "first_cue": 15,
+      "last_cue": 25,
+      "duration": 59.837
+    },
+    {
+      "id": "act4",
+      "label": "Production trade-offs, pipeline, and comment prompt",
+      "start": 138.004,
+      "first_cue": 26,
+      "last_cue": 33,
+      "duration": 41.596
+    }
+  ]
+}

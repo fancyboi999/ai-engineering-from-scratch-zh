@@ -1,0 +1,48 @@
+{
+  "offset_seconds": 3.2,
+  "speech_duration": 142.663,
+  "total_duration": 145.904,
+  "caption_cues": 40,
+  "acts": [
+    {
+      "id": "act1",
+      "sentences": [
+        1,
+        9
+      ],
+      "start": 3.3,
+      "speech_end": 31.297,
+      "duration": 27.997
+    },
+    {
+      "id": "act2",
+      "sentences": [
+        10,
+        20
+      ],
+      "start": 31.297,
+      "speech_end": 76.558,
+      "duration": 45.261
+    },
+    {
+      "id": "act3",
+      "sentences": [
+        21,
+        29
+      ],
+      "start": 76.558,
+      "speech_end": 110.21,
+      "duration": 33.652
+    },
+    {
+      "id": "act4",
+      "sentences": [
+        30,
+        40
+      ],
+      "start": 110.21,
+      "speech_end": 145.863,
+      "duration": 35.694
+    }
+  ]
+}

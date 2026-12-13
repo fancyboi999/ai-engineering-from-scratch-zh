@@ -1,0 +1,90 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="39.022">
+    <div class="kicker">03 · QLoRA：把基座压到 4-bit</div>
+
+    <div id="a83-intro" class="card intro-card">
+      <div class="label">生产 QLoRA</div>
+      <div class="intro-big">4-bit 冻结基座<br>+ 高精度适配器</div>
+      <div class="intro-note">基座不训练，只把它放得更小</div>
+    </div>
+
+    <div id="a83-tricks" class="card tricks-card">
+      <div class="label">生产 QLoRA 的三件套</div>
+      <div class="trick-row"><b>NF4</b><span>量化级别放在正态分布分位数上</span></div>
+      <div class="trick-row"><b>双重量化</b><span>量化常数再压到 fp8，降低开销</span></div>
+      <div class="trick-row"><b>分页优化器</b><span>显存不够时把优化器状态分页到 CPU</span></div>
+      <div id="a83-adapter" class="adapter-note">适配器仍然保持更高精度来训练</div>
+    </div>
+
+    <div id="a83-memory" class="card memory-card">
+      <div class="label">7B 课程显存表</div>
+      <div class="memory-row"><span class="name">全量微调</span><div class="track"><i class="fill full"></i></div><b>约 56 GB</b></div>
+      <div class="memory-row"><span class="name">LoRA</span><div class="track"><i class="fill lora"></i></div><b>约 18 GB</b></div>
+      <div class="memory-row"><span class="name">QLoRA</span><div class="track"><i class="fill qlora"></i></div><b>约 6 GB</b></div>
+      <div id="a83-memory-label" class="memory-label">课程显存示例，不是本机实测</div>
+    </div>
+
+    <div id="a83-sim" class="card sim-card">
+      <div class="label">课程代码：4-bit 分块量化</div>
+      <div id="a83-sim-detail" class="sim-detail">
+        <div class="sim-row"><b>按块对称 INT4</b><span>每 64 个权重一块，absmax / 7 定标</span></div>
+        <div class="sim-row"><b>反量化回 fp32</b><span>量化后立刻还原，基座不留 4-bit</span></div>
+        <div class="sim-boundary">不是 NF4，也不用 bitsandbytes</div>
+      </div>
+      <div id="a83-sim-label" class="sim-label">4-bit 分块量化教学模拟，不是 NF4/bitsandbytes</div>
+    </div>
+    <div class="fade" id="a83-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 32px 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .intro-card { top: 200px; height: 380px; }
+    .intro-big { margin-top: 26px; text-align: center; font-size: 38px; line-height: 1.45; font-weight: 800; color: #1757ac; }
+    .intro-note { margin-top: 36px; text-align: center; font-size: 25px; color: #555555; }
+    .tricks-card { top: 100px; height: 640px; }
+    .trick-row { margin-top: 18px; padding: 22px 24px; border: 3px solid #191919; border-radius: 16px; background: #f7f7f7; }
+    .trick-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #1757ac; }
+    .trick-row span { display: block; margin-top: 10px; font-size: 22px; line-height: 1.45; color: #555555; }
+    .adapter-note { margin-top: 26px; text-align: center; font-size: 24px; font-weight: 700; color: #006c10; opacity: 0; }
+    .memory-card { top: 100px; height: 640px; }
+    .memory-row { display: grid; grid-template-columns: 128px 1fr 128px; align-items: center; gap: 14px; margin-top: 26px; }
+    .memory-row .name { font-size: 25px; font-weight: 700; }
+    .memory-row b { font-family: "JetBrains Mono", monospace; font-size: 25px; text-align: right; }
+    .track { height: 42px; border: 3px solid #191919; border-radius: 12px; background: #f2f2f2; overflow: hidden; }
+    .fill { display: block; height: 100%; }
+    .fill.full { width: 100%; background: #f2a7a7; }
+    .fill.lora { width: 32%; background: #f7c98b; }
+    .fill.qlora { width: 11%; background: #9ed3a9; }
+    .memory-label { max-width: 536px; margin: 50px auto 0; text-align: center; font-size: 27px; line-height: 1.45; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .sim-card { top: 90px; height: 680px; }
+    .sim-detail { opacity: 0; }
+    .sim-row { margin-top: 22px; padding: 22px 24px; border: 3px solid #191919; border-radius: 16px; background: #f7f7f7; }
+    .sim-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 29px; color: #b45309; }
+    .sim-row span { display: block; margin-top: 10px; font-size: 22px; line-height: 1.45; color: #555555; }
+    .sim-boundary { margin-top: 26px; text-align: center; font-size: 25px; font-weight: 800; color: #dc3c3d; }
+    .sim-label { max-width: 536px; margin: 40px auto 0; text-align: center; font-size: 25px; line-height: 1.5; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a83-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a83-intro", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a83-intro", { opacity: 0, duration: 0.3 }, 4.3);
+      tl.fromTo("#a83-tricks", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 4.6);
+      tl.fromTo("#a83-adapter", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 10.1);
+      tl.to("#a83-tricks", { opacity: 0, duration: 0.3 }, 13.0);
+      tl.fromTo("#a83-memory", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 13.3);
+      tl.fromTo("#a83-memory-label", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.8);
+      tl.to("#a83-memory", { opacity: 0, duration: 0.3 }, 22.2);
+      tl.fromTo("#a83-sim", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 22.6);
+      tl.fromTo("#a83-sim-detail", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 27.6);
+      tl.fromTo("#a83-sim-label", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.2);
+      tl.to("#a83-sim", { opacity: 0, duration: 0.3 }, 38.8);
+      tl.to("#a83-fade", { opacity: 1, duration: 0.25 }, 38.8);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

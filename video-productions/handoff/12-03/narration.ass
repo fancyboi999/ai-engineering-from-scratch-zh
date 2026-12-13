@@ -1,0 +1,51 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.38,Default,1,0,0,0,,1.88 亿参数的桥，\N凭什么接上 80 亿的\N大模型？
+Dialogue: 0,0:00:07.38,0:00:13.24,Default,2,0,0,0,,先划清边界：\N这集的交叉注意力是标\N准库玩具，\N不是加载过的权重。
+Dialogue: 0,0:00:13.24,0:00:17.56,Default,3,0,0,0,,CLIP 对齐了图和文，\N可它生不出描述，\N也答不了问题。
+Dialogue: 0,0:00:17.56,0:00:22.85,Default,4,0,0,0,,缺的是中间的桥：\N一边是冻结的 ViT，\N一边是冻结的 LLM。
+Dialogue: 0,0:00:22.85,0:00:28.23,Default,5,0,0,0,,最直白的桥是线性层，\N把 256 个 patch\Ntoken 全塞进上下文。
+Dialogue: 0,0:00:28.23,0:00:34.79,Default,6,0,0,0,,每张图 256 个 token，\N32 张图一批，\N光视觉就吃掉 8192 个。
+Dialogue: 0,0:00:34.79,0:00:40.70,Default,7,0,0,0,,BLIP-2 的答案是压缩：\N先把 256 压成 32，\N再交给 LLM。
+Dialogue: 0,0:00:40.70,0:00:45.29,Default,8,0,0,0,,压缩器就是 Q-Former，\N32 个可学习的 query\N向量。
+Dialogue: 0,0:00:45.29,0:00:49.36,Default,9,0,0,0,,这些 query 是模型参数，\N所有图像共用同一组。
+Dialogue: 0,0:00:49.36,0:00:54.00,Default,10,0,0,0,,交叉注意力里，\NQ 来自 query，\NK 和 V 来自图像\Npatch。
+Dialogue: 0,0:00:54.00,0:00:58.43,Default,11,0,0,0,,每个 query 学一份压\N缩摘要：主体、背景、\N数量。
+Dialogue: 0,0:00:58.43,0:01:03.25,Default,12,0,0,0,,它不固定对应某个语义\N标签，\N学的是让下游损失下降\N的编码。
+Dialogue: 0,0:01:03.25,0:01:07.90,Default,13,0,0,0,,Q-Former 有两条路径：\Nquery 路径，\N和类 BERT 的文本路径。
+Dialogue: 0,0:01:07.90,0:01:13.30,Default,14,0,0,0,,两条路径共享自注意力和\NFFN，\N文本路径关掉交叉注意力。
+Dialogue: 0,0:01:13.30,0:01:17.98,Default,15,0,0,0,,阶段一只训 Q-Former，\NViT 冻结，\N根本不碰 LLM。
+Dialogue: 0,0:01:17.98,0:01:22.62,Default,16,0,0,0,,三个损失：ITC 对比，\NITM 匹配，ITG 生成。
+Dialogue: 0,0:01:22.62,0:01:27.61,Default,17,0,0,0,,ITC 在池化 query\N和文本 CLS 之间做\NCLIP 式对比。
+Dialogue: 0,0:01:27.61,0:01:32.34,Default,18,0,0,0,,ITM 做二分类，\N靠难负例逼 query 分辨\N细粒度不匹配。
+Dialogue: 0,0:01:32.34,0:01:37.85,Default,19,0,0,0,,ITG 在 query 上接\N因果 LM 头，\N逼它编码可解码成文本\N的内容。
+Dialogue: 0,0:01:37.85,0:01:42.12,Default,20,0,0,0,,阶段二接上冻结的 LLM，\N只训投影加 Q-Former。
+Dialogue: 0,0:01:42.12,0:01:46.88,Default,21,0,0,0,,32 个 query 经一个线\N性层，\N投影到 LLM 的嵌入维度。
+Dialogue: 0,0:01:46.88,0:01:51.04,Default,22,0,0,0,,拼在文本 prompt 前面，\N用 LM 损失训整座桥。
+Dialogue: 0,0:01:51.04,0:01:56.26,Default,23,0,0,0,,玩具里是 8 个 query\N关注 64 个 patch，\N维度从 16 到 24。
+Dialogue: 0,0:01:56.26,0:01:59.95,Default,24,0,0,0,,还没训练时，\N注意力几乎全压在一个\Npatch 上。
+Dialogue: 0,0:01:59.95,0:02:04.75,Default,25,0,0,0,,query 0 的熵是 0.000，\Ntop-1 权重是 1.000。
+Dialogue: 0,0:02:04.75,0:02:08.84,Default,26,0,0,0,,平均熵 0.199，\N均匀基线是 4.159。
+Dialogue: 0,0:02:08.84,0:02:14.51,Default,27,0,0,0,,也有两个 query 摊在\N两个 patch 上：\Nquery 5 是 0.536 和\N0.456。
+Dialogue: 0,0:02:14.51,0:02:18.44,Default,28,0,0,0,,把 query 初始化成指定\Npatch 后，\N8 个全部命中。
+Dialogue: 0,0:02:18.44,0:02:23.38,Default,29,0,0,0,,命中权重从 0.155 到\N0.857，\N说明对齐能学出来。
+Dialogue: 0,0:02:23.38,0:02:28.09,Default,30,0,0,0,,输出是 8 个 24 维\Ntoken，\N正好拼进 LLM 输入。
+Dialogue: 0,0:02:28.09,0:02:33.98,Default,31,0,0,0,,论文的账：\NViT-g 1.1B 加 OPT\N6.7B，\N只训 188M 的桥。
+Dialogue: 0,0:02:33.98,0:02:39.84,Default,32,0,0,0,,可训参数约占整栈 2.4%，\N几张 A100 几天，\N端到端要几周。
+Dialogue: 0,0:02:39.84,0:02:44.55,Default,33,0,0,0,,零样本 VQA 追平\NFlamingo-80B，\N体量小 50 倍。
+Dialogue: 0,0:02:44.55,0:02:50.22,Default,34,0,0,0,,LLaVA 反着走：\N2 层 MLP 投影全部\N576 个 patch token。
+Dialogue: 0,0:02:50.22,0:02:54.90,Default,35,0,0,0,,取舍只看一件事：\N你缺 token 预算，\N还是缺单 token 质量。
+Dialogue: 0,0:02:54.90,0:02:59.81,Default,36,0,0,0,,你的下一座桥会选哪个：\NQ-Former、MLP，\N还是重采样器？
+Dialogue: 0,0:02:59.81,0:03:01.40,Default,37,0,0,0,,评论区选一个。

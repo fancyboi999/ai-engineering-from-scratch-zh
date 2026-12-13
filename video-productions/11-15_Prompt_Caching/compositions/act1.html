@@ -1,0 +1,80 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="46.378">
+    <div class="kicker">01 · 前缀账单与缓存机制</div>
+    <div id="a115-hook" class="hook-bridge">同样的 15,000 token 前缀，为什么每轮都付全价？</div>
+
+    <div id="a115-bill" class="card bill-card">
+      <div class="label">编码 agent · 每轮重发同一段 system prompt</div>
+      <div id="a115-local" class="boundary">记账按公开定价模拟，不是真实账单</div>
+      <div class="prefix-grid">
+        <span>15K</span><span>15K</span><span>15K</span><span>15K</span><span>15K</span>
+        <span>15K</span><span>15K</span><span>15K</span><span>15K</span><span>15K</span>
+        <span>15K</span><span>15K</span><span>15K</span><span>15K</span><span>15K</span>
+        <span>15K</span><span>15K</span><span>15K</span><span>15K</span><span>15K</span>
+      </div>
+      <div class="grid-caption">20 轮 · 每轮 15,000 token · 同一段前缀</div>
+      <div id="a115-perconv" class="stat"><b>$0.90</b><span>按 $3/M 输入价 · 20 轮对话的输入账单</span></div>
+      <div id="a115-daily" class="stat dark"><b>$9,000 / 天</b><span>10,000 段对话 · 为一段从不改变的文本付费</span></div>
+    </div>
+
+    <div id="a115-mech" class="card mech-card">
+      <div class="label">写一次，读很便宜</div>
+      <div id="a115-write" class="price write"><small>首次写入</small><b>1.25x</b><span>5 分钟 TTL 的写入溢价</span></div>
+      <div id="a115-read" class="price read"><small>之后命中</small><b>0.1x</b><span>只付正常输入价的一成</span></div>
+      <div class="formula">写 1.25 + 读 0.1 → 平均 0.675x</div>
+      <div id="a115-prefix" class="note">只缓存前缀 · 一个 token 不同，后面全部未命中</div>
+      <div id="a115-principle" class="principle">稳定放最上面，变化放最下面</div>
+    </div>
+    <div class="fade" id="a115-a1-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 18px; }
+    .bill-card { top: 70px; height: 900px; }
+    .boundary { max-width: 536px; margin-top: 6px; margin-bottom: 18px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .prefix-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .prefix-grid span { padding: 12px 0; border: 2px solid #f47230; border-radius: 10px; background: #fff4df; font-family: "JetBrains Mono", monospace; font-size: 16px; text-align: center; color: #8a3b12; }
+    .grid-caption { margin-top: 12px; text-align: center; font-size: 20px; color: #555555; }
+    .stat { margin-top: 20px; padding: 18px 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; text-align: center; opacity: 0; }
+    .stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 36px; color: #1757ac; }
+    .stat span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .stat.dark { background: #191919; }
+    .stat.dark b { color: #8ce6a6; }
+    .stat.dark span { color: #dddddd; }
+    .mech-card { top: 70px; height: 850px; }
+    .price { margin-top: 20px; padding: 22px; border: 2px solid #191919; border-radius: 14px; text-align: center; opacity: 0; }
+    .price small { display: block; font-size: 19px; color: #666666; }
+    .price b { display: block; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 46px; }
+    .price span { display: block; margin-top: 8px; font-size: 19px; color: #444444; }
+    .price.write { background: #fff4df; border-color: #f47230; }
+    .price.write b { color: #b25213; }
+    .price.read { background: #eaf7ee; border-color: #2E9E4F; }
+    .price.read b { color: #006c10; }
+    .formula { margin-top: 22px; padding: 18px; border-radius: 14px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #1757ac; opacity: 0; }
+    .note { margin-top: 22px; text-align: center; font-size: 22px; line-height: 1.45; color: #555555; opacity: 0; }
+    .principle { max-width: 536px; margin-top: 24px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 24px; font-weight: 800; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a115-hook", { opacity: 0, duration: 0.25 }, 4.123);
+      tl.fromTo("#a115-bill", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 4.073);
+      tl.fromTo("#a115-local", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.073);
+      tl.fromTo("#a115-perconv", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 12.378);
+      tl.fromTo("#a115-daily", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 17.356);
+      tl.to("#a115-bill", { opacity: 0, duration: 0.3 }, 21.230);
+      tl.fromTo("#a115-mech", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 21.530);
+      tl.fromTo("#a115-write", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 26.280);
+      tl.fromTo("#a115-read", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.954);
+      tl.fromTo(".formula", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 30.954);
+      tl.fromTo("#a115-prefix", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 35.530);
+      tl.fromTo("#a115-principle", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 41.226);
+      tl.to("#a115-a1-fade", { opacity: 1, duration: 0.4 }, 45.978);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

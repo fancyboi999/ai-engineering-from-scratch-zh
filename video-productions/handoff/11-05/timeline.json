@@ -1,0 +1,40 @@
+{
+  "episode": "11-05",
+  "title": "Context Engineering",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+15%",
+  "title_offset_seconds": 3.2,
+  "total_duration": 165.488,
+  "acts": [
+    {
+      "id": "act1",
+      "start": 3.2,
+      "duration": 39.489,
+      "cue_range": [1, 10],
+      "topic": "Token budget and signal-to-noise"
+    },
+    {
+      "id": "act2",
+      "start": 42.689,
+      "duration": 29.521,
+      "cue_range": [11, 17],
+      "topic": "Lost-in-the-Middle and reordering"
+    },
+    {
+      "id": "act3",
+      "start": 72.21,
+      "duration": 60.076,
+      "cue_range": [18, 32],
+      "topic": "History compression, tool pruning, retrieval filtering, and memory"
+    },
+    {
+      "id": "act4",
+      "start": 132.286,
+      "duration": 33.202,
+      "cue_range": [33, 40],
+      "topic": "Dynamic context assembly and comment prompt"
+    }
+  ],
+  "measured_from": "Edge TTS VTT cue starts plus a 3.2-second title offset",
+  "audio_note": "The WAV includes the 3.2-second silent prefix; the root audio clip starts at zero."
+}

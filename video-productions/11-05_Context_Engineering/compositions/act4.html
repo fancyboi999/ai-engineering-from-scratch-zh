@@ -1,0 +1,115 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="33.202">
+    <div class="a4-kicker">04 · 动态组装，而不是一股脑全塞</div>
+
+    <div id="a4-pipeline" class="a4-pipeline">
+      <div class="a4-label">Context Engineering</div>
+      <div class="a4-title">每次请求，重新组装上下文</div>
+      <div class="a4-steps">
+        <div id="a4-step1" class="a4-step"><span>01</span><b>分类意图</b></div>
+        <div id="a4-step2" class="a4-step"><span>02</span><b>选工具</b></div>
+        <div id="a4-step3" class="a4-step"><span>03</span><b>检索文档</b></div>
+        <div id="a4-step4" class="a4-step"><span>04</span><b>挑历史</b></div>
+        <div id="a4-step5" class="a4-step"><span>05</span><b>配示例</b></div>
+      </div>
+      <div class="a4-output-budget"><span>最后两步</span><b>按重要性排序</b><i>+</i><b>给输出留预算</b></div>
+    </div>
+
+    <div id="a4-compare" class="a4-compare">
+      <div class="a4-label">真正改变的，可能不是模型</div>
+      <div class="a4-compare-title">模型没变，上下文变了</div>
+      <div class="a4-model-card">
+        <div class="a4-model-icon">AI</div>
+        <div><span>同一个模型</span><b>同一个问题</b></div>
+      </div>
+      <div class="a4-context-change">
+        <div class="a4-before"><span>之前</span><b>全量塞入</b><em>噪声多 · 位置混乱</em></div>
+        <div class="a4-change-arrow">→</div>
+        <div class="a4-after"><span>之后</span><b>按需组装</b><em>更相关 · 留输出预算</em></div>
+      </div>
+      <div class="a4-compare-note">决定答案质量的，可能是你递进去的上下文</div>
+    </div>
+
+    <div id="a4-conclusion" class="a4-conclusion conclusion">别问窗口有多大，先问每一颗 token 值不值得</div>
+
+    <div id="a5-cta" class="cta a4-cta" aria-label="你的上下文最浪费在哪：工具、历史，还是检索文档？">
+      <div class="a4-cta-label">评论区选一个</div>
+      <div class="a4-cta-question">你的上下文最浪费在哪：</div>
+      <div class="a4-cta-options"><span>工具</span><i>还是</i><span>历史</span><i>还是</i><span>检索文档</span></div>
+    </div>
+    <div id="a5-cta-sub" class="cta-sub a4-cta-sub">工具 / 历史 / 检索文档，打一个字就行</div>
+
+    <div id="a4-next" class="a4-next">
+      <div class="a4-next-tag">下一课 · 11-06</div>
+      <div class="a4-next-title">RAG：先检索，再生成</div>
+      <div class="a4-next-flow"><span>问题</span><i>→</i><span>检索</span><i>→</i><span>上下文</span><i>→</i><span>答案</span></div>
+    </div>
+    <div class="a4-fade" id="a4-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: "CJK", sans-serif; color: #171717; }
+    .a4-kicker { position: absolute; left: 656px; top: 58px; width: 608px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .a4-pipeline, .a4-compare { position: absolute; left: 656px; top: 154px; width: 608px; opacity: 0; }
+    .a4-label { text-align: center; font-size: 22px; font-weight: 700; color: #666666; }
+    .a4-title, .a4-compare-title { margin-top: 12px; text-align: center; font-size: 40px; font-weight: 900; }
+    .a4-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 38px; }
+    .a4-step { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 180px; height: 128px; border: 3px solid #1757ac; border-radius: 18px; background: #eff6ff; opacity: 0; }
+    .a4-step span { color: #1757ac; font-size: 20px; font-weight: 900; }
+    .a4-step b { font-size: 26px; }
+    .a4-output-budget { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; padding: 22px; border: 3px solid #171717; border-radius: 16px; opacity: 0; }
+    .a4-output-budget span { font-size: 20px; color: #666666; }
+    .a4-output-budget b { font-size: 25px; }
+    .a4-output-budget i { font-style: normal; color: #737373; }
+    .a4-model-card { display: flex; align-items: center; gap: 20px; margin-top: 36px; padding: 26px; border: 3px solid #171717; border-radius: 20px; }
+    .a4-model-icon { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 18px; background: #171717; color: #ffffff; font-size: 33px; font-weight: 900; }
+    .a4-model-card span { display: block; font-size: 21px; color: #666666; }
+    .a4-model-card b { display: block; margin-top: 8px; font-size: 30px; }
+    .a4-context-change { display: grid; grid-template-columns: 1fr 42px 1fr; align-items: center; gap: 10px; margin-top: 24px; }
+    .a4-before, .a4-after { padding: 24px 16px; border: 2px solid #d4d4d4; border-radius: 16px; text-align: center; }
+    .a4-before span, .a4-after span { display: block; font-size: 20px; color: #666666; }
+    .a4-before b, .a4-after b { display: block; margin-top: 8px; font-size: 28px; }
+    .a4-before em, .a4-after em { display: block; margin-top: 10px; font-size: 18px; font-style: normal; color: #666666; }
+    .a4-after { border-color: #1757ac; background: #eff6ff; }
+    .a4-change-arrow { text-align: center; font-size: 32px; font-weight: 900; color: #737373; }
+    .a4-compare-note { margin-top: 28px; text-align: center; font-size: 25px; font-weight: 800; color: #1757ac; }
+    .conclusion { top: 854px; }
+    .a4-conclusion { position: absolute; left: 656px; top: 854px; width: 608px; text-align: center; font-size: 34px; font-weight: 900; color: #006c10; opacity: 0; }
+    .cta { top: 660px; }
+    .cta-sub { top: 840px; }
+    .a4-cta { position: absolute; left: 656px; top: 660px; width: 608px; text-align: center; opacity: 0; }
+    .a4-cta-label { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 22px; font-weight: 800; }
+    .a4-cta-question { margin-top: 16px; font-size: 31px; font-weight: 900; }
+    .a4-cta-options { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 16px; }
+    .a4-cta-options span { padding: 12px 18px; border: 2px solid #1757ac; border-radius: 12px; background: #eff6ff; color: #1757ac; font-size: 24px; font-weight: 900; }
+    .a4-cta-options i { font-size: 18px; font-style: normal; color: #737373; }
+    .a4-cta-sub { position: absolute; left: 656px; top: 840px; width: 608px; text-align: center; font-size: 23px; color: #525252; opacity: 0; }
+    .a4-next { position: absolute; left: 656px; top: 288px; width: 608px; padding: 36px; border: 3px solid #171717; border-radius: 22px; background: #ffffff; text-align: center; opacity: 0; }
+    .a4-next-tag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: #dbeafe; color: #1757ac; font-size: 21px; font-weight: 800; }
+    .a4-next-title { margin-top: 20px; font-size: 43px; font-weight: 900; }
+    .a4-next-flow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
+    .a4-next-flow span { padding: 10px 12px; border: 2px solid #bfdbfe; border-radius: 10px; background: #eff6ff; font-size: 20px; font-weight: 700; }
+    .a4-next-flow i { font-style: normal; color: #737373; }
+    .a4-fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a4-fade", { opacity: 0, duration: 0.35 }, 0);
+      tl.fromTo("#a4-pipeline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+      tl.fromTo("#a4-step1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 4.185);
+      tl.fromTo("#a4-step2, #a4-step3, #a4-step4, #a4-step5", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.18 }, 5.2);
+      tl.fromTo("#a4-output-budget", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 9.294);
+      tl.to("#a4-pipeline", { opacity: 0, duration: 0.3 }, 12.929);
+      tl.fromTo("#a4-compare", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 13.229);
+      tl.fromTo("#a4-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 18.522);
+      tl.to("#a4-compare", { opacity: 0, duration: 0.35 }, 22.429);
+      tl.fromTo("#a5-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 22.729);
+      tl.fromTo("#a5-cta-sub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 27.261);
+      tl.to("#a4-conclusion", { opacity: 0, duration: 0.3 }, 22.429);
+      tl.fromTo("#a4-next", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 28.848);
+      tl.to("#a4-fade", { opacity: 1, duration: 0.45 }, 32.752);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

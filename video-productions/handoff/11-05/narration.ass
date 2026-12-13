@@ -1,0 +1,54 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:05.96,Default,1,0,0,0,,上下文越长，\NAI 反而越笨？
+Dialogue: 0,0:00:05.91,0:00:09.83,Default,2,0,0,0,,这不是玄学，\N而是一个叫\NLost-in-the-Middle\N的现象。
+Dialogue: 0,0:00:09.83,0:00:14.34,Default,3,0,0,0,,模型不是硬盘，\N窗口里塞得越多，\N信噪比往往越差。
+Dialogue: 0,0:00:14.34,0:00:17.34,Default,4,0,0,0,,先把窗口当成一份必须\N分配的预算。
+Dialogue: 0,0:00:17.34,0:00:23.48,Default,5,0,0,0,,系统提示、工具定义、\N检索文档、对话历史、\N当前问题，都要占位置。
+Dialogue: 0,0:00:23.48,0:00:25.47,Default,6,0,0,0,,还要给生成预留空间。
+Dialogue: 0,0:00:25.47,0:00:31.28,Default,7,0,0,0,,课程里的编码助手例子，\N输入和输出预留加起来\N是两万两千七百 token。
+Dialogue: 0,0:00:31.28,0:00:34.83,Default,8,0,0,0,,听起来只占十二万八千\N窗口的百分之十八。
+Dialogue: 0,0:00:34.83,0:00:38.54,Default,9,0,0,0,,但窗口没用满，\N不代表信息都被好好利用。
+Dialogue: 0,0:00:38.54,0:00:42.69,Default,10,0,0,0,,每个不相关的 token，\N都在挤占更相关信息的\N空间。
+Dialogue: 0,0:00:42.69,0:00:44.62,Default,11,0,0,0,,第二个坑，是位置。
+Dialogue: 0,0:00:44.62,0:00:51.92,Default,12,0,0,0,,在刘等人二零二三的实\N验里，\N相关文档放开头或结尾，\N准确率大约是百分之八\N十五到九十。
+Dialogue: 0,0:00:51.92,0:00:56.56,Default,13,0,0,0,,放到二十篇文档的中间，\N准确率掉到百分之六十\N到七十。
+Dialogue: 0,0:00:56.56,0:01:00.63,Default,14,0,0,0,,这是特定实验的结果，\N不是所有模型共用的硬\N阈值。
+Dialogue: 0,0:01:00.63,0:01:02.73,Default,15,0,0,0,,工程上能做的是重排。
+Dialogue: 0,0:01:02.73,0:01:07.95,Default,16,0,0,0,,把最相关的放前面，\N把当前问题放最后，\N把低优先级内容放中间。
+Dialogue: 0,0:01:07.95,0:01:12.21,Default,17,0,0,0,,如果关键信息只能放中间，\N就在结尾再复述一次。
+Dialogue: 0,0:01:12.21,0:01:15.17,Default,18,0,0,0,,第三，\N历史不能无限原样保存。
+Dialogue: 0,0:01:15.17,0:01:19.46,Default,19,0,0,0,,五十轮对话，\N每轮两百 token，\N就是一万 token 的历史。
+Dialogue: 0,0:01:19.46,0:01:22.75,Default,20,0,0,0,,老轮次可以摘要，\N最近几轮保留原文。
+Dialogue: 0,0:01:22.75,0:01:27.56,Default,21,0,0,0,,课程示例里，\N一百 token 的摘要，\N可以替换两千 token\N的旧对话。
+Dialogue: 0,0:01:27.56,0:01:30.13,Default,22,0,0,0,,第四，\N工具不是越多越好。
+Dialogue: 0,0:01:30.13,0:01:35.48,Default,23,0,0,0,,课程注册表里有十个工具，\N按近似计数是一千五百\N八十 token。
+Dialogue: 0,0:01:35.48,0:01:40.57,Default,24,0,0,0,,一个代码问题只需要读\N文件、写文件、\N搜代码和运行命令。
+Dialogue: 0,0:01:40.57,0:01:43.35,Default,25,0,0,0,,这五个工具合计七百一十\Ntoken。
+Dialogue: 0,0:01:43.35,0:01:48.25,Default,26,0,0,0,,动态工具选择，\N先判断意图，\N再把无关工具挡在窗口外。
+Dialogue: 0,0:01:48.25,0:01:52.75,Default,27,0,0,0,,检索文档也一样，\N十条平庸结果，\N不如三条高度相关。
+Dialogue: 0,0:01:52.75,0:01:55.23,Default,28,0,0,0,,最后，\N还要分清三种记忆。
+Dialogue: 0,0:01:55.23,0:01:59.07,Default,29,0,0,0,,短期记忆，是当前对话，\N直接住在窗口里。
+Dialogue: 0,0:01:59.07,0:02:03.54,Default,30,0,0,0,,长期记忆，\N是跨会话的事实和偏好，\N需要时再取出。
+Dialogue: 0,0:02:03.54,0:02:08.09,Default,31,0,0,0,,情景记忆，\N是过去发生过类似交互，\N按相似度召回。
+Dialogue: 0,0:02:08.09,0:02:12.29,Default,32,0,0,0,,它们不是全部常驻，\N而是按任务需要进入上\N下文。
+Dialogue: 0,0:02:12.29,0:02:16.47,Default,33,0,0,0,,所以，\N动态上下文组装不是一\N个固定大字符串。
+Dialogue: 0,0:02:16.47,0:02:21.58,Default,34,0,0,0,,它先分类意图，\N再选工具、检索文档、\N挑历史、配示例。
+Dialogue: 0,0:02:21.58,0:02:25.51,Default,35,0,0,0,,然后按重要性排序，\N并始终给输出留出预算。
+Dialogue: 0,0:02:25.51,0:02:30.81,Default,36,0,0,0,,模型还是同一个模型，\N决定答案质量的，\N可能是你递进去的上下文。
+Dialogue: 0,0:02:30.81,0:02:35.01,Default,37,0,0,0,,别问窗口有多大，\N先问每一颗 token 值不\N值得进来。
+Dialogue: 0,0:02:35.01,0:02:39.55,Default,38,0,0,0,,你的上下文最浪费在哪：\N工具、历史，\N还是检索文档？
+Dialogue: 0,0:02:39.55,0:02:41.13,Default,39,0,0,0,,评论区选一个。
+Dialogue: 0,0:02:41.13,0:02:45.45,Default,40,0,0,0,,下次我们把这个思路接成\NRAG：先检索，再生成。

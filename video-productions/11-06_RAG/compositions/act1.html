@@ -1,0 +1,101 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="41.606">
+    <div class="kicker">01 · 私有知识与微调边界</div>
+
+    <div id="a61-query" class="card question">
+      <div class="label">客户问题</div>
+      <b>企业版套餐的退款政策是什么？</b>
+      <span class="source-pill">内部 wiki · 200 页</span>
+    </div>
+    <div id="a61-unknown" class="unknown">模型没读过这份文档<br><strong>只能猜一套通用答案</strong></div>
+    <div id="a61-rag" class="rag-badge">RAG = 先检索，再生成</div>
+
+    <div id="a61-generic" class="card neutral">
+      <div class="label">没有检索</div>
+      <b>“通常企业版会有退款窗口……”</b>
+      <p>听起来合理，但不是公司政策</p>
+    </div>
+    <div id="a61-wiki" class="wiki-card">
+      <div class="wiki-title">refund-policy.md</div>
+      <div class="wiki-line strong">Enterprise: 60-day window</div>
+      <div class="wiki-line">Pro-rated refund</div>
+      <div class="wiki-line dim">5–7 business days</div>
+    </div>
+
+    <div id="a61-finetune" class="card finetune">
+      <div class="label">把知识微调进权重</div>
+      <div class="ft-row"><span>01</span><b>每次更新都要重新训练</b></div>
+      <div class="ft-row"><span>02</span><b>文档一变，模型立刻过时</b></div>
+      <div class="ft-row"><span>03</span><b>答案来源难以追溯</b></div>
+    </div>
+
+    <div id="a61-ragflow" class="rag-flow">
+      <div class="flow-title">模型不变，临时换上下文</div>
+      <div class="flow-grid">
+        <div class="flow-step"><small>01</small><b>Query</b><span>用户问题</span></div>
+        <div class="flow-step"><small>02</small><b>Retrieve</b><span>找相关段落</span></div>
+        <div class="flow-step"><small>03</small><b>Context</b><span>放进 prompt</span></div>
+        <div class="flow-step"><small>04</small><b>Generate</b><span>基于原文回答</span></div>
+      </div>
+    </div>
+    <div id="a61-reindex" class="reindex">文档更新 → 重新索引 → 分钟级生效</div>
+    <div id="a61-conclusion" class="conclusion">RAG 不改模型，改的是这次看到的上下文</div>
+    <div class="fade" id="a61-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; padding: 32px 36px; background: #ffffff; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .question { top: 170px; height: 240px; }
+    .question b { display: block; font-size: 36px; line-height: 1.35; }
+    .source-pill { display: inline-block; margin-top: 22px; padding: 8px 14px; border-radius: 999px; background: #f1f1f1; font-size: 21px; color: #555555; }
+    .unknown { position: absolute; left: 656px; top: 470px; width: 608px; text-align: center; font-size: 30px; line-height: 1.55; color: #555555; opacity: 0; }
+    .unknown strong { color: #dc3c3d; font-size: 34px; }
+    .rag-badge { position: absolute; left: 656px; top: 660px; width: 608px; text-align: center; font-size: 38px; font-weight: 800; color: #006c10; opacity: 0; }
+    .neutral { top: 180px; height: 240px; background: #fff7f7; border-color: #dc3c3d; }
+    .neutral b { display: block; font-size: 32px; line-height: 1.4; }
+    .neutral p { margin-top: 22px; font-size: 25px; color: #dc3c3d; }
+    .wiki-card { position: absolute; left: 656px; top: 470px; width: 608px; height: 250px; border: 3px solid #191919; border-radius: 18px; background: #fffaf0; padding: 26px 32px; opacity: 0; font-family: "JetBrains Mono", monospace; }
+    .wiki-title { font-size: 24px; color: #666666; border-bottom: 2px solid #e4ddcf; padding-bottom: 14px; }
+    .wiki-line { margin-top: 16px; font-size: 25px; }
+    .wiki-line.strong { font-size: 31px; font-weight: 700; color: #b45309; }
+    .wiki-line.dim { color: #777777; }
+    .finetune { top: 170px; height: 550px; background: #fff4f4; border-color: #dc3c3d; }
+    .ft-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 18px; padding: 25px 0; border-bottom: 2px solid #f0cccc; }
+    .ft-row:last-child { border-bottom: 0; }
+    .ft-row span { font-family: "JetBrains Mono", monospace; font-size: 24px; color: #dc3c3d; }
+    .ft-row b { font-size: 29px; line-height: 1.35; }
+    .rag-flow { position: absolute; left: 656px; top: 170px; width: 608px; opacity: 0; }
+    .flow-title { text-align: center; font-size: 34px; font-weight: 800; margin-bottom: 30px; }
+    .flow-grid { display: grid; grid-template-columns: repeat(4, 136px); gap: 12px; }
+    .flow-step { height: 270px; border: 3px solid #191919; border-radius: 18px; background: #f7faf8; padding: 22px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .flow-step small { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #006c10; }
+    .flow-step b { margin-top: 44px; font-family: "JetBrains Mono", monospace; font-size: 25px; }
+    .flow-step span { margin-top: 20px; font-size: 22px; line-height: 1.4; color: #555555; }
+    .reindex { position: absolute; left: 656px; top: 540px; width: 608px; text-align: center; font-size: 30px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .conclusion { position: absolute; left: 656px; top: 850px; width: 608px; text-align: center; font-size: 34px; line-height: 1.4; font-weight: 800; color: #006c10; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a61-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a61-query", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.fromTo("#a61-unknown", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
+      tl.fromTo("#a61-rag", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4 }, 8.0);
+      tl.to("#a61-query, #a61-unknown, #a61-rag", { opacity: 0, duration: 0.3 }, 13.306);
+      tl.fromTo("#a61-generic", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 13.606);
+      tl.fromTo("#a61-wiki", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 19.758);
+      tl.to("#a61-generic, #a61-wiki", { opacity: 0, duration: 0.3 }, 25.404);
+      tl.fromTo("#a61-finetune", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 25.704);
+      tl.to("#a61-finetune", { opacity: 0, duration: 0.3 }, 31.447);
+      tl.fromTo("#a61-ragflow", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 31.747);
+      tl.fromTo("#a61-reindex", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 37.4);
+      tl.fromTo("#a61-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 37.4);
+      tl.to("#a61-ragflow, #a61-reindex, #a61-conclusion", { opacity: 0, duration: 0.3 }, 41.15);
+      tl.to("#a61-fade", { opacity: 1, duration: 0.45 }, 41.15);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

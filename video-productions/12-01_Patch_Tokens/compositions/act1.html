@@ -1,0 +1,72 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="60.769">
+    <div class="kicker">01 · 为什么是 197</div>
+    <div id="a1201-hook" class="hook-bridge">一张 224 的图，<br>凭什么是 197 个 token？</div>
+
+    <div id="a1201-pixels" class="card">
+      <div class="label">先把图摊平</div>
+      <div id="a1201-param" class="boundary">参数量来自标准库几何计算器，不是加载过的权重</div>
+      <div id="a1201-flat" class="eq">224 × 224 × 3</div>
+      <div id="a1201-pix" class="hero">150528</div>
+      <div id="a1201-pixnote" class="note">注意力按长度的平方计，这串喂不进去</div>
+      <div id="a1201-patch" class="pill">不重叠的 16×16 patch · 线性投影 · 再加位置</div>
+      <div id="a1201-seq" class="result"><span>14 × 14 = 196</span><span>+ CLS</span><b>197</b></div>
+    </div>
+
+    <div id="a1201-toy" class="card">
+      <div class="label">玩具图只是示意</div>
+      <div id="a1201-toylabel" class="boundary">玩具图是 8×8 灰度，投影是示意，不是训练结果</div>
+      <div id="a1201-tokens" class="grid4">
+        <div><b>token 0</b><span>dim 4</span></div>
+        <div><b>token 1</b><span>dim 4</span></div>
+        <div><b>token 2</b><span>dim 4</span></div>
+        <div><b>token 3</b><span>dim 4</span></div>
+      </div>
+      <div id="a1201-four" class="hero">4 个 token</div>
+      <div id="a1201-wide" class="note">正式 patch 是 16×16×3，共 768 个数，投影到 768</div>
+      <div id="a1201-conv" class="principle">同一个算子：Conv2d 核 16 · 步长 16 · 输出 768</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    [data-composition-id="act1"] * { box-sizing: border-box; }
+    .kicker { position: absolute; left: 100px; top: 48px; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #666666; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; top: 120px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 32px 32px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 28px; line-height: 1.35; font-weight: 700; color: #666666; margin-bottom: 12px; }
+    .boundary { max-width: 540px; margin: 4px auto 16px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .eq { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 700; opacity: 0; }
+    .hero { margin-top: 8px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; opacity: 0; }
+    .note { max-width: 540px; margin: 14px auto 0; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 700; color: #333333; opacity: 0; }
+    .pill { margin-top: 16px; padding: 14px 16px; border: 3px solid #f47230; border-radius: 14px; background: #fff4df; text-align: center; font-size: 28px; line-height: 1.35; font-weight: 800; opacity: 0; }
+    .result { margin-top: 16px; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; opacity: 0; }
+    .result span { display: block; font-size: 28px; line-height: 1.35; font-weight: 700; }
+    .result b { display: block; margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 64px; line-height: 1.05; }
+    .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; opacity: 0; }
+    .grid4 div { padding: 16px 8px; border: 3px solid #191919; border-radius: 14px; background: #f4f7fb; text-align: center; }
+    .grid4 b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; }
+    .grid4 span { display: block; margin-top: 4px; font-size: 28px; color: #1757ac; font-weight: 700; }
+    .principle { max-width: 540px; margin: 16px auto 0; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a1201-hook", { opacity: 0, duration: 0.25 }, 4.171);
+      tl.fromTo("#a1201-pixels", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 4.171);
+      tl.fromTo("#a1201-param", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.171);
+      tl.fromTo("#a1201-flat", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.943);
+      tl.fromTo("#a1201-pix", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.943);
+      tl.fromTo("#a1201-pixnote", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.943);
+      tl.fromTo("#a1201-patch", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 18.726);
+      tl.fromTo("#a1201-seq", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 26.236);
+      tl.to("#a1201-pixels", { opacity: 0, duration: 0.25 }, 35.889);
+      tl.fromTo("#a1201-toy", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 35.889);
+      tl.fromTo("#a1201-toylabel", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 35.889);
+      tl.fromTo("#a1201-tokens", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 40.660);
+      tl.fromTo("#a1201-four", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 40.660);
+      tl.fromTo("#a1201-wide", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 46.813);
+      tl.fromTo("#a1201-conv", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 53.856);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,76 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="60.087">
+    <div class="kicker">02 · 温度与 sigmoid</div>
+
+    <div id="a1202-sharp" class="card">
+      <div class="label">温度控制锐度</div>
+      <div id="a1202-sharp1" class="principle">tau 越低，softmax 越尖</div>
+      <div id="a1202-sharp2" class="row"><b>难负例</b><span>压得越狠</span></div>
+      <div id="a1202-sharp3" class="row"><b>玩具批</b><span>4 对对齐的合成向量，还不是模型分数</span></div>
+    </div>
+
+    <div id="a1202-table" class="card">
+      <div class="label">4 对合成向量</div>
+      <div class="head"><span>tau</span><span>InfoNCE</span><span>SigLIP</span></div>
+      <div id="a1202-r07" class="tau-row low"><span>0.07</span><b class="measure">0.0000</b><b class="measure">0.9268</b></div>
+      <div id="a1202-r10" class="tau-row low"><span>0.10</span><b class="measure">0.0003</b><b class="measure">0.7854</b></div>
+      <div id="a1202-r100" class="tau-row mid"><span>1.00</span><b class="measure">0.7748</b><b class="measure">0.6197</b></div>
+      <div id="a1202-rmis" class="tau-row bad"><span>打乱</span><b class="measure">2.9754</b><b class="measure">1.0846</b></div>
+      <div id="a1202-ralign" class="tau-row low"><span>对齐</span><b class="measure">0.0000</b><b class="measure">0.8152</b></div>
+      <div id="a1202-lower" class="principle">对齐的损失更低</div>
+    </div>
+
+    <div id="a1202-sig" class="card">
+      <div class="label">softmax 要整张矩阵</div>
+      <div id="a1202-gather" class="row"><b>all-gather</b><span>分布式训练要把相似度矩阵收齐</span></div>
+      <div id="a1202-pairs" class="row"><b>SigLIP</b><span>每一对独立二分类。对角线是正例，其余是负例</span></div>
+      <div id="a1202-bigbatch" class="principle">sigmoid 不必 all-gather，批可以开到 32768 甚至更大</div>
+    </div>
+    <div class="fade" id="a1202-a2-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"], [data-composition-id="act2"] * { box-sizing: border-box; }
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 28px; font-weight: 700; letter-spacing: .08em; color: #333333; }
+    .card { position: absolute; left: 656px; top: 96px; width: 608px; height: 760px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 32px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 28px; line-height: 1.35; color: #333333; margin-bottom: 14px; }
+    .row { margin-top: 14px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #191919; }
+    .row span { display: block; margin-top: 6px; font-size: 28px; line-height: 1.35; color: #191919; }
+    .principle { max-width: 536px; margin-top: 18px; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .head { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr; gap: 8px; font-size: 28px; font-weight: 800; color: #333333; }
+    .tau-row { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr; gap: 8px; align-items: center; margin-top: 10px; padding: 10px 12px; border: 2px solid #191919; border-radius: 12px; opacity: 0; }
+    .tau-row span { font-size: 28px; font-weight: 800; color: #191919; }
+    .tau-row.low { background: #eaf7ee; border-color: #2E9E4F; }
+    .tau-row.mid { background: #f4f7fb; border-color: #257de0; }
+    .tau-row.bad { background: #fdecec; border-color: #9f1239; }
+    .measure { font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 800; color: #191919; }
+    .boundary { max-width: 536px; text-align: center; font-size: 28px; line-height: 1.35; font-weight: 800; color: #9f1239; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a1202-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a1202-sharp", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a1202-sharp1", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a1202-sharp2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 1.576);
+      tl.fromTo("#a1202-sharp3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 5.305);
+      tl.to("#a1202-sharp", { opacity: 0, duration: 0.25 }, 8.185);
+      tl.fromTo("#a1202-table", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 8.185);
+      tl.fromTo("#a1202-r07", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 8.185);
+      tl.fromTo("#a1202-r10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 15.000);
+      tl.fromTo("#a1202-r100", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 21.794);
+      tl.fromTo("#a1202-rmis", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 28.674);
+      tl.fromTo("#a1202-ralign", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 35.500);
+      tl.fromTo("#a1202-lower", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 35.500);
+      tl.to("#a1202-table", { opacity: 0, duration: 0.3 }, 42.900);
+      tl.fromTo("#a1202-sig", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 43.218);
+      tl.fromTo("#a1202-gather", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 43.218);
+      tl.fromTo("#a1202-pairs", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 48.120);
+      tl.fromTo("#a1202-bigbatch", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 53.848);
+      tl.to("#a1202-a2-fade", { opacity: 1, duration: 0.4 }, 59.687);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

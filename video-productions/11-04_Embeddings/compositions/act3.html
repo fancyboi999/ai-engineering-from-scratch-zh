@@ -1,0 +1,82 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="33.652">
+    <div class="kicker">03 · 可复现的检索命中</div>
+    <div id="a3-baseline" class="baseline">教学基线 · 归一化 TF-IDF</div>
+    <div id="a3-caveat" class="caveat">不是神经语义模型</div>
+
+    <div id="a3-stat1" class="stat"><b>5</b><span>篇文档</span></div>
+    <div id="a3-arrow1" class="arrow">→</div>
+    <div id="a3-stat2" class="stat"><b>9</b><span>个文本块</span></div>
+    <div id="a3-arrow2" class="arrow">→</div>
+    <div id="a3-stat3" class="stat"><b>153</b><span>维词表向量</span></div>
+
+    <div id="a3-query" class="query"><span>查询</span><b>What are the API rate limits?</b><small>API 的速率限制是多少？</small></div>
+    <div id="a3-rank-title" class="rank-title">余弦相似度 · Top 3</div>
+
+    <div id="a3-row1" class="rank-row top">
+      <div class="rank-num">1</div><div class="rank-name">api-docs.md</div><div class="bar-track"><i style="width:100%"></i></div><div class="score">0.4314</div>
+    </div>
+    <div id="a3-row2" class="rank-row">
+      <div class="rank-num">2</div><div class="rank-name">refund-policy.md</div><div class="bar-track"><i style="width:37.1%"></i></div><div class="score">0.1601</div>
+    </div>
+    <div id="a3-row3" class="rank-row">
+      <div class="rank-num">3</div><div class="rank-name">uptime-sla.md</div><div class="bar-track"><i style="width:25.6%"></i></div><div class="score">0.1106</div>
+    </div>
+    <div id="a3-hit" class="hit-note">✓ API 文档排到第一</div>
+    <div id="a3-boundary" class="boundary">共享词让它命中；同义表达会暴露短板</div>
+    <div class="fade" id="a3-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "CJK", "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .baseline { position: absolute; left: 680px; top: 120px; width: 560px; text-align: center; padding: 10px 18px; border-radius: 10px; background: #cce3fd; color: #1757ac; font-size: 26px; font-weight: 700; opacity: 0; }
+    .caveat { position: absolute; left: 680px; top: 172px; width: 560px; text-align: center; font-size: 28px; color: #dc3c3d; font-weight: 700; opacity: 0; }
+    .stat { position: absolute; top: 230px; width: 360px; height: 210px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+    #a3-stat1 { left: 230px; } #a3-stat2 { left: 780px; } #a3-stat3 { left: 1330px; }
+    .stat b { font-size: 74px; line-height: 1; }
+    .stat span { margin-top: 16px; font-size: 24px; color: #666666; }
+    .arrow { position: absolute; top: 300px; font-size: 44px; color: #666666; opacity: 0; }
+    #a3-arrow1 { left: 650px; } #a3-arrow2 { left: 1200px; }
+    .query { position: absolute; left: 680px; top: 430px; width: 560px; height: 140px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 18px 24px; opacity: 0; }
+    .query span { display: block; font-size: 20px; color: #666666; }
+    .query b { display: block; margin-top: 6px; font-size: 30px; white-space: nowrap; }
+    .query small { display: block; margin-top: 6px; font-size: 22px; color: #666666; }
+    .rank-title { position: absolute; left: 680px; top: 595px; width: 560px; text-align: center; font-size: 28px; font-weight: 700; color: #666666; opacity: 0; }
+    .rank-row { position: absolute; left: 680px; width: 560px; height: 72px; display: grid; grid-template-columns: 48px 1fr 110px; align-items: center; gap: 12px; opacity: 0; }
+    #a3-row1 { top: 640px; } #a3-row2 { top: 720px; } #a3-row3 { top: 800px; }
+    .rank-num { width: 42px; height: 42px; border-radius: 50%; background: #f4f7fb; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+    .rank-name { font-family: "JetBrains Mono", monospace; font-size: 32px; white-space: nowrap; }
+    .bar-track { position: absolute; left: 72px; right: 122px; bottom: 7px; height: 6px; background: #eceff1; border-radius: 4px; overflow: hidden; }
+    .bar-track i { display: block; height: 100%; background: #257de0; border-radius: 4px; transform: scaleX(0); transform-origin: 0 50%; }
+    .score { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; }
+    .top .rank-num { background: #257de0; color: #ffffff; }
+    .top .rank-name, .top .score { color: #1757ac; }
+    .hit-note { position: absolute; left: 680px; top: 300px; width: 560px; text-align: center; font-size: 26px; font-weight: 700; color: #006c10; opacity: 0; }
+    .boundary { position: absolute; left: 680px; top: 900px; width: 560px; text-align: center; font-size: 28px; font-weight: 700; color: #3a3f43; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a3-fade", { opacity: 0, duration: 0.45 }, 0);
+      tl.fromTo("#a3-baseline", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.35 }, 0.2);
+      tl.fromTo("#a3-caveat", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.5);
+      tl.fromTo("#a3-stat1, #a3-stat2, #a3-stat3", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.3, ease: "back.out(1.7)" }, 8.4);
+      tl.fromTo("#a3-arrow1, #a3-arrow2", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.3 }, 9.0);
+      tl.to("#a3-baseline, #a3-caveat, #a3-stat1, #a3-stat2, #a3-stat3, #a3-arrow1, #a3-arrow2", { opacity: 0, duration: 0.3 }, 11.8);
+      tl.fromTo("#a3-query", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 12.3);
+      tl.fromTo("#a3-rank-title", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.0);
+      tl.fromTo("#a3-row1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4 }, 15.5);
+      tl.to("#a3-row1 .bar-track i", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 16.0);
+      tl.fromTo("#a3-row2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35 }, 19.6);
+      tl.to("#a3-row2 .bar-track i", { scaleX: 1, duration: 0.5 }, 20.0);
+      tl.fromTo("#a3-row3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35 }, 22.8);
+      tl.to("#a3-row3 .bar-track i", { scaleX: 1, duration: 0.5 }, 23.2);
+      tl.fromTo("#a3-hit", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, 26.3);
+      tl.fromTo("#a3-boundary", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 30.5);
+      tl.to("#a3-fade", { opacity: 1, duration: 0.5 }, 33.1);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

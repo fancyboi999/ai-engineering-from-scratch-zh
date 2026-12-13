@@ -1,0 +1,101 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="56.356">
+    <div class="kicker">01 · 为什么 top-k 会答错</div>
+
+    <div id="a71-query" class="card query">
+      <div class="label">本地演示 · 检索问题</div>
+      <b>What was revenue last quarter?</b>
+      <span>上季度营收是多少？</span>
+    </div>
+
+    <div id="a71-retrievers" class="retrievers">
+      <div class="retriever vector"><small>向量检索</small><b>TF-IDF · cosine</b><span>0.3773</span></div>
+      <div class="retriever bm25"><small>关键词检索</small><b>BM25</b><span>4.9526</span></div>
+      <p>两路的第一名都指向 earnings</p>
+    </div>
+
+    <div id="a71-ranking" class="ranking">
+      <div class="rank-head"><span>真实演示 · What was revenue last quarter?</span><b>两路的第一名是同一块</b></div>
+      <div class="rank-row top1"><em>#1</em><div><b>earnings · Q3 2025 尾段</b><small>Q3 2024 仅客户数对比，不含 $47.2M</small></div><strong>4.9526</strong></div>
+      <div class="rank-row answer"><em>#2</em><div><b>earnings · Q3 2025</b><small>Total revenue $47.2M</small></div><strong>3.5542</strong></div>
+      <div class="rank-note">向量分数：0.3773 / 0.1609</div>
+    </div>
+
+    <div id="a71-gap" class="gap-card">
+      <div class="label">问题不在“没搜到”</div>
+      <b>来源命中了，<br>答案却没排第一</b>
+      <span>相似的块，不等于完整的答案</span>
+    </div>
+    <div id="a71-hit" class="hit-label">source-level HIT ≠ 答案正确</div>
+
+    <div id="a71-scenario" class="scenario-card">
+      <small>课程场景，不是本地演示输出</small>
+      <b>Error code E-4021</b>
+      <span>语义模型可能漏掉精确词，关键词搜索能补上</span>
+    </div>
+
+    <div id="a71-conclusion" class="conclusion">相似 ≠ 相关，候选 ≠ 答案</div>
+    <div class="fade" id="a71-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; padding: 32px 36px; background: #ffffff; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .query { top: 190px; height: 260px; }
+    .query b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.4; }
+    .query span { display: block; margin-top: 28px; font-size: 27px; color: #555555; }
+    .retrievers { position: absolute; left: 656px; top: 170px; width: 608px; display: grid; grid-template-columns: 292px 292px; gap: 24px; opacity: 0; z-index: 10; }
+    .retriever { height: 300px; border: 3px solid #191919; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .retriever.vector { background: #f4f7fb; border-color: #257de0; }
+    .retriever.bm25 { background: #fff8e8; border-color: #f47230; }
+    .retriever small { font-size: 22px; color: #666666; }
+    .retriever b { display: block; margin-top: 22px; font-family: "JetBrains Mono", monospace; font-size: 24px; }
+    .retriever span { display: block; margin-top: 24px; font-family: "JetBrains Mono", monospace; font-size: 38px; font-weight: 700; color: #191919; }
+    .retrievers p { grid-column: 1 / -1; text-align: center; font-size: 28px; font-weight: 700; color: #1757ac; }
+    .ranking { position: absolute; left: 656px; top: 140px; width: 608px; opacity: 0; z-index: 10; }
+    .rank-head { padding: 22px 26px; border: 3px solid #191919; border-radius: 18px; background: #191919; color: #ffffff; }
+    .rank-head span { display: block; font-size: 19px; color: #cfcfcf; }
+    .rank-head b { display: block; margin-top: 8px; font-size: 26px; }
+    .rank-row { display: grid; grid-template-columns: 56px 1fr 100px; align-items: center; gap: 14px; height: 142px; margin-top: 16px; padding: 18px 20px; border: 3px solid #191919; border-radius: 18px; background: #ffffff; }
+    .rank-row em { font-family: "JetBrains Mono", monospace; font-size: 23px; font-style: normal; color: #666666; }
+    .rank-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 22px; white-space: nowrap; }
+    .rank-row small { display: block; margin-top: 8px; font-size: 20px; color: #666666; }
+    .rank-row strong { font-family: "JetBrains Mono", monospace; font-size: 25px; text-align: right; color: #b45309; }
+    .rank-row.answer { background: #eaf7ee; border-color: #2E9E4F; }
+    .rank-row.answer strong { color: #006c10; }
+    .rank-note { margin-top: 18px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 23px; color: #555555; }
+    .gap-card { position: absolute; left: 656px; top: 200px; width: 608px; height: 330px; border: 3px solid #dc3c3d; border-radius: 22px; background: #fff7f7; padding: 36px; opacity: 0; z-index: 10; }
+    .gap-card b { display: block; font-size: 36px; line-height: 1.4; }
+    .gap-card span { display: block; margin-top: 28px; font-size: 26px; line-height: 1.5; color: #dc3c3d; }
+    .hit-label { position: absolute; left: 656px; top: 590px; width: 608px; text-align: center; font-size: 40px; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 10; }
+    .scenario-card { position: absolute; left: 656px; top: 200px; width: 608px; height: 340px; border: 3px solid #f47230; border-radius: 22px; background: #fff8e8; padding: 36px; opacity: 0; z-index: 10; }
+    .scenario-card small { display: block; font-size: 22px; color: #666666; }
+    .scenario-card b { display: block; margin-top: 30px; font-family: "JetBrains Mono", monospace; font-size: 34px; color: #b45309; }
+    .scenario-card span { display: block; margin-top: 28px; font-size: 26px; line-height: 1.5; color: #555555; }
+    .conclusion { position: absolute; left: 656px; top: 430px; width: 608px; text-align: center; font-size: 44px; line-height: 1.4; font-weight: 800; color: #006c10; opacity: 0; z-index: 10; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a71-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a71-query", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a71-query", { opacity: 0, duration: 0.3 }, 5.5);
+      tl.fromTo("#a71-retrievers", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 5.8);
+      tl.to("#a71-retrievers", { opacity: 0, duration: 0.3 }, 9.0);
+      tl.fromTo("#a71-ranking", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 9.3);
+      tl.to("#a71-ranking", { opacity: 0, duration: 0.3 }, 29.011);
+      tl.fromTo("#a71-gap", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 29.211);
+      tl.to("#a71-gap", { opacity: 0, duration: 0.3 }, 39.011);
+      tl.fromTo("#a71-hit", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4 }, 39.211);
+      tl.to("#a71-hit", { opacity: 0, duration: 0.3 }, 44.211);
+      tl.fromTo("#a71-scenario", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 44.410);
+      tl.to("#a71-scenario", { opacity: 0, duration: 0.3 }, 51.311);
+      tl.fromTo("#a71-conclusion", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45 }, 51.511);
+      tl.to("#a71-conclusion", { opacity: 0, duration: 0.3 }, 55.911);
+      tl.to("#a71-fade", { opacity: 1, duration: 0.45 }, 55.911);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

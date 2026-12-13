@@ -1,0 +1,103 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="56.421">
+    <div class="kicker">01 · while True 的问题与四种超能力</div>
+    <div id="a116-hook" class="hook-bridge">Agent 跑到一半出错，你能回退到上一步吗？</div>
+
+    <div id="a116-loop" class="card loop-card">
+      <div class="label">手写 ReAct · 一个 while True</div>
+      <div id="a116-local" class="boundary">本地 stdlib 状态机模拟，不是 LangGraph 运行时</div>
+      <div class="code"><span class="kw">while</span> True:<br>&nbsp;&nbsp;msg = llm(messages)<br>&nbsp;&nbsp;<span class="kw">if</span> msg.tool_calls: run_tools()<br>&nbsp;&nbsp;<span class="kw">else</span>: <span class="kw">break</span></div>
+      <div id="a116-fail" class="fail-row">
+        <div class="fail"><b>第三轮</b><span>工具返回 500</span></div>
+        <div class="fail"><b>中途</b><span>用户改主意</span></div>
+        <div class="fail"><b>擅自</b><span>决定退款</span></div>
+      </div>
+      <div id="a116-hooks" class="hooks">没有暂停 · 没有回退 · 没有分叉</div>
+      <div id="a116-box" class="principle">要么成功，要么失败的黑箱</div>
+    </div>
+
+    <div id="a116-state" class="card state-card">
+      <div class="label">agent 本来就是状态机</div>
+      <div id="a116-s1" class="state-row"><em>01</em><b>system prompt</b><span>固定的角色与规则</span></div>
+      <div id="a116-s2" class="state-row"><em>02</em><b>消息历史</b><span>每轮追加，不能覆盖</span></div>
+      <div id="a116-s3" class="state-row"><em>03</em><b>待执行 tool_calls</b><span>下一个动作的入口</span></div>
+      <div id="a116-s4" class="state-row"><em>04</em><b>下一个动作</b><span>模型思考 · 工具 · 审批</span></div>
+      <div id="a116-s5" class="state-tag">State(TypedDict)</div>
+      <div id="a116-s6" class="note">把它画成图：模型思考、工具运行、人工审批各是一个节点</div>
+    </div>
+
+    <div id="a116-powers" class="card powers-card">
+      <div class="label">图显式之后，白送四样东西</div>
+      <div class="power-grid">
+        <div id="a116-p1" class="power cp"><b>checkpoint</b><span>步骤之间保存状态</span></div>
+        <div id="a116-p2" class="power interrupt"><b>中断</b><span>为人暂停，等审批</span></div>
+        <div id="a116-p3" class="power stream"><b>流式</b><span>增量吐给 UI</span></div>
+        <div id="a116-p4" class="power travel"><b>时间旅行</b><span>回到任意旧状态</span></div>
+      </div>
+      <div id="a116-pnote" class="principle">checkpoint 存状态 · 中断为人暂停 · 时间旅行回到旧状态</div>
+    </div>
+    <div class="fade" id="a116-a1-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 18px; }
+    .loop-card { top: 70px; height: 820px; }
+    .boundary { max-width: 536px; margin-top: 4px; margin-bottom: 16px; text-align: center; font-size: 28px; line-height: 1.35; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .code { padding: 18px 20px; border-radius: 14px; background: #191919; color: #eaeaea; font-family: "JetBrains Mono", monospace; font-size: 22px; line-height: 1.55; }
+    .code .kw { color: #8ce6a6; }
+    .fail-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; opacity: 0; }
+    .fail { padding: 12px 8px; border: 2px solid #dc3c3d; border-radius: 12px; background: #fff1f1; text-align: center; }
+    .fail b { display: block; font-size: 20px; color: #b52b2c; }
+    .fail span { display: block; margin-top: 4px; font-size: 18px; line-height: 1.35; color: #7a2021; }
+    .hooks { margin-top: 18px; text-align: center; font-size: 22px; font-weight: 800; color: #1757ac; opacity: 0; }
+    .principle { max-width: 536px; margin-top: 20px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 24px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .state-card { top: 70px; height: 800px; }
+    .state-row { display: grid; grid-template-columns: 42px 1fr; gap: 4px 12px; margin-top: 12px; padding: 14px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .state-row em { grid-row: span 2; font-style: normal; align-self: center; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #666666; }
+    .state-row b { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #24292f; }
+    .state-row span { font-size: 18px; line-height: 1.35; color: #444444; }
+    .state-tag { margin-top: 22px; padding: 12px; border-radius: 12px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #1757ac; opacity: 0; }
+    .note { margin-top: 18px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .powers-card { top: 70px; height: 700px; }
+    .power-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .power { padding: 22px 18px; border: 2px solid #191919; border-radius: 14px; text-align: center; opacity: 0; }
+    .power b { display: block; font-family: "JetBrains Mono", monospace; font-size: 25px; color: #24292f; }
+    .power span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .power.cp { background: #eaf7ee; border-color: #2E9E4F; }
+    .power.interrupt { background: #fff4df; border-color: #f47230; }
+    .power.stream { background: #f4f7fb; border-color: #257de0; }
+    .power.travel { background: #f3eefb; border-color: #7a4fd0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a116-hook", { opacity: 0, duration: 0.25 }, 3.558);
+      tl.fromTo("#a116-loop", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 3.508);
+      tl.fromTo("#a116-local", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.508);
+      tl.fromTo("#a116-fail", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 12.269);
+      tl.fromTo("#a116-hooks", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.063);
+      tl.fromTo("#a116-box", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 24.247);
+      tl.to("#a116-loop", { opacity: 0, duration: 0.3 }, 29.186);
+      tl.fromTo("#a116-state", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 29.486);
+      tl.fromTo("#a116-s1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 29.486);
+      tl.fromTo("#a116-s2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 29.486);
+      tl.fromTo("#a116-s3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 29.486);
+      tl.fromTo("#a116-s4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 29.486);
+      tl.fromTo("#a116-s5", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.823);
+      tl.fromTo("#a116-s6", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.823);
+      tl.to("#a116-state", { opacity: 0, duration: 0.3 }, 42.719);
+      tl.fromTo("#a116-powers", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 43.019);
+      tl.fromTo("#a116-p1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 43.019);
+      tl.fromTo("#a116-p2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 43.019);
+      tl.fromTo("#a116-p3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 43.019);
+      tl.fromTo("#a116-p4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 43.019);
+      tl.fromTo("#a116-pnote", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 49.552);
+      tl.to("#a116-a1-fade", { opacity: 1, duration: 0.4 }, 56.021);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

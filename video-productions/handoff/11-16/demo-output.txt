@@ -1,0 +1,77 @@
+11-16 LangGraph state machines -- local stdlib simulation
+Runtime: Python stdlib only; no langgraph, langchain_core, or langchain_anthropic import
+This is a semantic simulation, not the LangGraph runtime.
+State: State(TypedDict) with messages: Annotated[list[dict], add_messages]
+
+RUN A -- approval path (thread demo-42)
+  input      human: "Where is Anthropic headquartered?"
+  <<agent>>
+    ai tool_call: web_lookup({"query": "anthropic headquarters"})
+  INTERRUPT before tools
+    pending: web_lookup({"query": "anthropic headquarters"})
+    checkpoint: cp-02  next=tools
+  approve -> resume from cp-02
+  <<tools>>
+    tool: Anthropic is headquartered in San Francisco, California.
+  <<agent>>
+    ai: Anthropic is headquartered in San Francisco, California.
+  node sequence: agent -> tools -> agent
+  checkpoints: 4 (cp-01 .. cp-04)
+  final checkpoint: cp-04  next=END
+
+RUN B -- rejection path (thread demo-reject)
+  input      human: "Refund order 7781."
+  <<agent>>
+    ai tool_call: issue_refund({"order_id": "7781"})
+  INTERRUPT before tools
+    pending: issue_refund({"order_id": "7781"})
+    checkpoint: cp-06  next=tools
+  reject -> reviewer message appended
+    reviewer: Blocked by human reviewer.
+  <<tools>>
+    skipped: no tool_calls on the last message
+  <<agent>>
+    ai: Understood. The refund was not issued.
+  node sequence: agent -> tools(skipped) -> agent
+  tools executed: 0
+  reviewer messages: 1
+  checkpoints: 4 (cp-05 .. cp-08)
+
+RUN C -- time travel fork (thread demo-42, from cp-01)
+  replay input: "What is 17 * 23?"
+  <<agent>>
+    ai tool_call: calculator({"expression": "17 * 23"})
+  INTERRUPT before tools
+    pending: calculator({"expression": "17 * 23"})
+    checkpoint: cp-10  next=tools
+  approve -> resume from cp-10
+  <<tools>>
+    tool: 391
+  <<agent>>
+    ai: 17 * 23 = 391
+  replayed nodes: 3 (agent -> tools -> agent)
+  replay checkpoints: 4 (cp-09 .. cp-12)
+
+CHECKPOINT LOG (append-only, 12 entries)
+  cp-01  demo-42      input  next=agent
+  cp-02  demo-42      agent  next=tools  INTERRUPT
+  cp-03  demo-42      tools  next=agent
+  cp-04  demo-42      agent  next=END
+  cp-05  demo-reject  input  next=agent
+  cp-06  demo-reject  agent  next=tools  INTERRUPT
+  cp-07  demo-reject  tools  next=agent  REJECTED
+  cp-08  demo-reject  agent  next=END
+  cp-09  demo-42      input  next=agent  FORK <-cp-01
+  cp-10  demo-42      agent  next=tools  INTERRUPT
+  cp-11  demo-42      tools  next=agent
+  cp-12  demo-42      agent  next=END
+
+SUMMARY
+  approval node sequence: agent -> tools -> agent
+  approval checkpoints: 4
+  interrupt pause: before tools
+  approval resume: cp-02 -> cp-03
+  rejection node sequence: agent -> tools(skipped) -> agent
+  rejection: 1 reviewer message, 0 tools executed
+  fork replay: 3 nodes from cp-01
+  total checkpoints: 12

@@ -1,0 +1,48 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.2">
+    <div id="t113-cover" class="cover">
+      <div class="cover-question">一个下午做出来的 AI 功能，为什么上线就崩？</div>
+      <div class="cover-flow">
+        <div class="cover-node input"><small>原型</small><b>一次跑通</b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node model"><small>生产</small><b>持续服务</b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node output"><small>差距</small><b>七个组件</b></div>
+      </div>
+      <div class="cover-note">流式 · 重试 · 降级 · 成本看板</div>
+    </div>
+    <div id="t113-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">生产级 LLM 应用</div>
+      <div class="course-rule" id="t113-rule"></div>
+      <div class="course-chapter">阶段 11 · LLM 工程　第 13 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+    .cover-flow { position: absolute; left: 656px; top: 440px; width: 608px; height: 190px; display: grid; grid-template-columns: 176px 28px 176px 28px 176px; align-items: center; gap: 6px; }
+    .cover-node { height: 150px; border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px; text-align: center; }
+    .cover-node small { font-size: 18px; color: #666666; }
+    .cover-node b { font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.3; }
+    .cover-node.input { background: #f4f7fb; border-color: #257de0; }
+    .cover-node.model { background: #fff4df; border-color: #f47230; }
+    .cover-node.output { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-arrow { text-align: center; font-size: 34px; font-weight: 700; color: #666666; }
+    .cover-note { position: absolute; left: 656px; top: 760px; width: 608px; text-align: center; font-size: 28px; line-height: 1.4; color: #444444; }
+    .course { position: absolute; left: 656px; top: 64px; width: 608px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }
+    .course-name { font-size: 20px; letter-spacing: .12em; color: #5f6469; max-width: 608px; text-align: center; }
+    .course-title { font-size: 26px; line-height: 1.3; max-width: 608px; text-align: center; font-weight: 700; color: #2b2f33; }
+    .course-rule { width: 88px; height: 4px; border-radius: 2px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 18px; letter-spacing: .06em; color: #2E9E4F; max-width: 608px; text-align: center; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t113-course", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 0.400);
+      tl.to("#t113-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.500);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

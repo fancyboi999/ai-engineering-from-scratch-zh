@@ -1,0 +1,44 @@
+{
+  "title_duration": 3.3,
+  "caption_offset": 3.2,
+  "total_duration": 262.08,
+  "cue_count": 37,
+  "acts": [
+    {
+      "id": "act1",
+      "start": 3.3,
+      "duration": 60.769,
+      "first_cue": 1,
+      "last_cue": 9
+    },
+    {
+      "id": "act2",
+      "start": 64.069,
+      "duration": 50.674,
+      "first_cue": 10,
+      "last_cue": 18
+    },
+    {
+      "id": "act3",
+      "start": 114.743,
+      "duration": 79.217,
+      "first_cue": 19,
+      "last_cue": 27
+    },
+    {
+      "id": "act4",
+      "start": 193.96,
+      "duration": 68.12,
+      "first_cue": 28,
+      "last_cue": 37
+    }
+  ],
+  "voice": {
+    "path": "assets/voice.wav",
+    "sha256": "b1cb0e5bb0e05ac781b1a3160b4e8e87c6b148e77c9745b7b858b52eaa95bc89",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "synthesis": "Single-pass Edge TTS with the approved command; 3.2 s silent prefix",
+    "duration": 262.064
+  }
+}

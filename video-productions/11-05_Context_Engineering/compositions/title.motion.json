@@ -1,0 +1,8 @@
+{
+  "duration": 3.2,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#a5-cover", "bySec": 0.1},
+    {"kind": "appearsBy", "selector": "#a5-lesson", "bySec": 2.7},
+    {"kind": "staysInFrame", "selector": "#a5-cover"}
+  ]
+}

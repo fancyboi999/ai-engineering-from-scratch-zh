@@ -1,0 +1,55 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.29,Default,1,0,0,0,,只训这一层的 0.78%，\N模型凭什么学会？
+Dialogue: 0,0:00:07.24,0:00:10.52,Default,2,0,0,0,,因为全量微调的账单，\N先压在显存上。
+Dialogue: 0,0:00:10.52,0:00:17.71,Default,3,0,0,0,,一个 4096 乘 4096\N的线性层，\N就有 16,777,216 个参\N数。
+Dialogue: 0,0:00:17.71,0:00:22.86,Default,4,0,0,0,,换成 7B 模型，\N课程表里全量微调的训\N练显存约 56 GB。
+Dialogue: 0,0:00:22.86,0:00:25.70,Default,5,0,0,0,,课程显存示例，\N不是本机实测。
+Dialogue: 0,0:00:25.70,0:00:28.07,Default,6,0,0,0,,除了贵，\N还有灾难性遗忘。
+Dialogue: 0,0:00:28.07,0:00:32.96,Default,7,0,0,0,,全量微调会改动每一个\N权重，\N通用能力可能一起被改坏。
+Dialogue: 0,0:00:32.96,0:00:37.86,Default,8,0,0,0,,LoRA 换了个思路：\N冻结原来的大矩阵，\N只训练两个小矩阵。
+Dialogue: 0,0:00:37.86,0:00:42.41,Default,9,0,0,0,,这两个小矩阵相乘，\N用来近似这次微调真正\N需要的更新。
+Dialogue: 0,0:00:42.41,0:00:45.94,Default,10,0,0,0,,这一层里，\N到底有多少参数真的需\N要训练？
+Dialogue: 0,0:00:45.94,0:00:51.56,Default,11,0,0,0,,课程代码里，\NA 是 d_in 乘 r，\NB 是 r 乘 d_out。
+Dialogue: 0,0:00:51.56,0:00:57.48,Default,12,0,0,0,,前向写成 y 等于 Wx，\N加上 alpha 除以 r，\N再乘 x 乘 A 乘 B。
+Dialogue: 0,0:00:57.48,0:01:00.99,Default,13,0,0,0,,A 用随机高斯初始化，\NB 初始化为零。
+Dialogue: 0,0:01:00.99,0:01:05.56,Default,14,0,0,0,,所以训练从模型原本的\N行为出发，\N再慢慢学出适配。
+Dialogue: 0,0:01:05.56,0:01:10.33,Default,15,0,0,0,,取 rank 等于 16，\NA 加 B 一共 131,072\N个参数。
+Dialogue: 0,0:01:10.33,0:01:17.28,Default,16,0,0,0,,131,072 除以 16,777,\N216，等于 0.78125%。
+Dialogue: 0,0:01:17.28,0:01:23.57,Default,17,0,0,0,,0.78% 是 4096x4096、\Nr=16 单层示例。
+Dialogue: 0,0:01:23.57,0:01:27.23,Default,18,0,0,0,,当 alpha 等于两倍\Nrank，\N缩放因子就是 2。
+Dialogue: 0,0:01:27.23,0:01:33.33,Default,19,0,0,0,,有些资料把 A、\NB 写成转置形式，\N形状约定不同，\N本质还是低秩分解。
+Dialogue: 0,0:01:33.33,0:01:39.45,Default,20,0,0,0,,课程的小模型 demo\N是另一笔账：\N原始基座 399,370 个参\N数。
+Dialogue: 0,0:01:39.45,0:01:44.80,Default,21,0,0,0,,在层 0 和层 2 注入\Nrank 8，\NLoRA 参数是 14,336。
+Dialogue: 0,0:01:44.80,0:01:53.45,Default,22,0,0,0,,占原始基座约 3.59%，\N合并后总参数 413,706，\N可训练占比 3.465%。
+Dialogue: 0,0:01:53.45,0:01:57.23,Default,23,0,0,0,,小模型 demo 的可训练\N比例约为 3.5%。
+Dialogue: 0,0:01:57.23,0:02:01.68,Default,24,0,0,0,,QLoRA 再往前一步：\N把冻结的基座压到\N4-bit。
+Dialogue: 0,0:02:01.68,0:02:07.19,Default,25,0,0,0,,生产 QLoRA 用 4-bit\NNF4、\N双重量化和分页优化器。
+Dialogue: 0,0:02:07.19,0:02:10.41,Default,26,0,0,0,,适配器仍然保持更高精\N度来训练。
+Dialogue: 0,0:02:10.41,0:02:16.81,Default,27,0,0,0,,同一张 7B 课程表：\N全量约 56 GB，\NLoRA 约 18 GB，\NQLoRA 约 6 GB。
+Dialogue: 0,0:02:16.81,0:02:19.64,Default,28,0,0,0,,课程显存示例，\N不是本机实测。
+Dialogue: 0,0:02:19.64,0:02:24.64,Default,29,0,0,0,,但要看清：\N课程代码里的 4-bit\N分块量化只是教学模拟。
+Dialogue: 0,0:02:24.64,0:02:31.32,Default,30,0,0,0,,它按块做对称 INT4，\N反量化回 fp32，\N不是 NF4，\N也不用 bitsandbytes。
+Dialogue: 0,0:02:31.32,0:02:36.25,Default,31,0,0,0,,4-bit 分块量化教学\N模拟，\N不是\NNF4/bitsandbytes。
+Dialogue: 0,0:02:36.25,0:02:40.32,Default,32,0,0,0,,训练完，\N你有一个冻结的基座，\N和一个很小的适配器。
+Dialogue: 0,0:02:40.32,0:02:45.04,Default,33,0,0,0,,要服务多个任务，\N就保持分开，\N换任务时切换适配器。
+Dialogue: 0,0:02:45.04,0:02:49.11,Default,34,0,0,0,,只部署一个专用模型，\N就把适配器合并回权重。
+Dialogue: 0,0:02:49.11,0:02:55.49,Default,35,0,0,0,,用同一套约定：\NW 撇,等于 W，\N加上 alpha 除以 r，\N再乘 AB 的转置。
+Dialogue: 0,0:02:55.49,0:02:57.31,Default,36,0,0,0,,什么时候不该微调？
+Dialogue: 0,0:02:57.31,0:03:00.49,Default,37,0,0,0,,先 Prompt，再 RAG，\N最后才是微调。
+Dialogue: 0,0:03:00.49,0:03:04.10,Default,38,0,0,0,,知识会变、\N需要外部资料，\N用 RAG 更便宜。
+Dialogue: 0,0:03:04.10,0:03:08.10,Default,39,0,0,0,,只有稳定的风格、\N格式或行为，\N才值得动 LoRA。
+Dialogue: 0,0:03:08.10,0:03:11.50,Default,40,0,0,0,,你更想先试：Prompt、\NRAG，还是 LoRA？
+Dialogue: 0,0:03:11.50,0:03:13.09,Default,41,0,0,0,,评论区选一个。

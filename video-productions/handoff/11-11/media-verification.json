@@ -1,0 +1,327 @@
+{
+  "master": {
+    "path": "video-productions/output/11-11_OpenMotion_v1.mp4",
+    "bytes": 7591724,
+    "sha256": "82513fb5a22377d193b9475530898111a414b2f9d42767e9bc480f98d9e674d6",
+    "duration_seconds": 191.7,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 5751
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.369479,
+      "integrated_lufs": -18.5,
+      "true_peak_dbtp": -3.1,
+      "loudness_range_lu": 2.2,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "subtitle_streams": 0,
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      },
+      {
+        "time": 95.85,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      },
+      {
+        "time": 189.0,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "captioned": {
+    "path": "video-productions/output/11-11_OpenMotion_subtitled.mp4",
+    "bytes": 7275854,
+    "sha256": "5d8eb8dd3702c477269433b5e2aa9d3d5549fc60714e6c6e1a9ed5c341c88505",
+    "duration_seconds": 191.7,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 5751
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.369479,
+      "integrated_lufs": -18.5,
+      "true_peak_dbtp": -3.1,
+      "loudness_range_lu": 2.2,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "subtitle_streams": 0,
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      },
+      {
+        "time": 95.85,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      },
+      {
+        "time": 189.0,
+        "ok": true,
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "audio_correlation": {
+    "master_vs_captioned": 0.9999937145469646,
+    "master_vs_source_wav": 0.9999910201782753,
+    "captioned_vs_source_wav": 0.9999890143517216,
+    "ok": true
+  },
+  "audio_correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio",
+  "first_speech_method": "FFmpeg silencedetect (noise=-45 dB, d=0.25 s) on decoded audio; first silence end is the first speech estimate",
+  "ffmpeg_version": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe_version": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "duration_seconds": 191.7,
+  "master_captioned_duration_delta_seconds": 0.0,
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-11/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-11/narration.vtt",
+    "ass": "video-productions/handoff/11-11/narration.ass",
+    "source_cues": 41,
+    "shifted_cues": 41,
+    "ass_dialogues": 41,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 191.667,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2; narration.vtt is shifted separately with Python stdlib.",
+    "longest_caption_note": "The longest caption is cue 31 (the seven optimization layers) at five lines; cues 4, 18, 19, and 27 wrap to four lines, 21 cues wrap to three lines, and cue 40 (the CTA) is two lines. All stay inside the 608 px column and above the 60 px bottom margin."
+  },
+  "visual_artifacts": {
+    "cover": {
+      "file": "video-productions/handoff/11-11/cover.png",
+      "sha256": "d97ef2cb218c74f74ed5e5276f9309c38613c37080388c804bd529c1592b9c18",
+      "bytes": 80974,
+      "width": 1920,
+      "height": 1080
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-11/xiaohongshu-cover.png",
+      "sha256": "d1a83a83d51a0832460a0f7e6940731cb6db64db59dbd3ade28fcad620324ede",
+      "bytes": 130708,
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg"
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-11/contact-sheet.png",
+      "sha256": "011994d25e09e36133496e9321e3ba79d7751e38de3ba929fb1510108ad04f45",
+      "bytes": 169416,
+      "width": 1920,
+      "height": 1080,
+      "frames": 14,
+      "sample_times_seconds": [
+        0.0,
+        2.2,
+        13.0,
+        25.5,
+        45.0,
+        60.0,
+        76.0,
+        91.0,
+        112.0,
+        128.0,
+        145.0,
+        172.0,
+        177.0,
+        190.5
+      ],
+      "exact_frame_tile_matches": 14
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-11/subtitle-contact.png",
+      "sha256": "b141ab32fe0fe05848dc9d25bbb4b4cd0ade1701608132ba90082fab64dadd6d",
+      "bytes": 170233,
+      "width": 1920,
+      "height": 810,
+      "frames": 12,
+      "sample_times_seconds": [
+        5.0,
+        12.0,
+        28.0,
+        45.0,
+        60.0,
+        76.0,
+        92.0,
+        112.0,
+        128.0,
+        145.0,
+        172.0,
+        190.0
+      ],
+      "exact_frame_tile_matches": 12
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-11/mobile-hook.png",
+        "sha256": "304acfe2b409757d644c88e175acc67eadbaa1169b71bfe03aa474d20bab2778",
+        "bytes": 69634,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero hook and the input/output/cache bill strip"
+      },
+      {
+        "file": "video-productions/handoff/11-11/mobile-bill.png",
+        "sha256": "5b1af8e52c993996a7809dbeb20a3760b04c31c6cdeb3ba7feaf03b554c424af",
+        "bytes": 77752,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 25.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "monthly bill card with 10k DAU, token prices, and $22,500/month"
+      },
+      {
+        "file": "video-productions/handoff/11-11/mobile-cache.png",
+        "sha256": "f3db290436fb398430919ba1272d27e204c2382d8d5596a95d23778a1a687d5b",
+        "bytes": 48653,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 76.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "exact-cache MISS/HIT/temp=0.7 card and 0.3333 hit rate"
+      },
+      {
+        "file": "video-productions/handoff/11-11/mobile-routing.png",
+        "sha256": "dcb17b1f1ea1cea96039bee66227159ebdbb70981c62c91bc60d3678e484c971",
+        "bytes": 67827,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 128.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "routing table and the four 100k-request costs"
+      },
+      {
+        "file": "video-productions/handoff/11-11/mobile-cta.png",
+        "sha256": "dc8996c7a005615f0bf2b26ab7a329ca96ac2ebd4298031ba5de923761740c45",
+        "bytes": 59454,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 190.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "three-line CTA plus comment prompt and next-episode line"
+      }
+    ]
+  },
+  "render": {
+    "render_job_id": "79b9890d-72aa-4bae-8598-45b8d7d8e6e5",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5751,
+    "elapsed_seconds": 35.7,
+    "summary": "drawelement capture; hardware GPU; 3 workers; 5751 frames; compile 5.7 s; capture 25.0 s; encode during capture 25.0 s; assemble 0.4 s; rendered in 35.7 s",
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "audio_gain": 0.8
+  },
+  "hyperframes_check": {
+    "cli": "/Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs",
+    "version": "0.9.106",
+    "report": "video-productions/11-11_CachingCost/.hyperframes/artifacts/checks/9ff20a51-688e-4b87-a0b5-a7758048ccf5.json",
+    "report_sha256": "3860bd0cf452c6423c0f0795b13cdf983f34c029b7286945329a9156c5bf1f2d",
+    "ok": true,
+    "browserSkipped": false,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "runtime_errors": 0,
+    "runtime_warnings": 0,
+    "layout_errors": 0,
+    "layout_warnings": 0,
+    "layout_infos": 0,
+    "motion_enabled": false,
+    "motion_samples": 0,
+    "motion_errors": 0,
+    "motion_warnings": 0,
+    "contrast_errors": 0,
+    "contrast_warnings": 0,
+    "contrast_checked": 37,
+    "contrast_passed": 37,
+    "craft_warnings": 40,
+    "craft_warning_codes": {
+      "dead_stretch": 28,
+      "line_unread": 7,
+      "text_below_floor": 5
+    },
+    "motion_note": "Motion analysis did not run in HyperFrames 0.9.106; the zero counts are not evidence of motion quality.",
+    "cover_question_bbox": {
+      "x": 757.13,
+      "y": 183,
+      "width": 405.73,
+      "height": 118.09
+    },
+    "cover_note_bbox": {
+      "x": 717.92,
+      "y": 762,
+      "width": 484.16,
+      "height": 34
+    },
+    "course_title_bbox": {
+      "x": 831.86,
+      "y": 469.65,
+      "width": 256.27,
+      "height": 115.79
+    }
+  },
+  "boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": false,
+    "mobile_crop_automated_inspection": "Automated image inspection of the hook, bill, cache, routing, and CTA crops found no clipping or overlap; this is not a human review.",
+    "published": false
+  },
+  "timeline_rendered_duration_delta_seconds": 0.033
+}

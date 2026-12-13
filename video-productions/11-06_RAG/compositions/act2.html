@@ -1,0 +1,99 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="33.261">
+    <div class="kicker">02 · 离线索引：文档变成可检索的块</div>
+
+    <div id="a62-docs" class="docs-card">
+      <div class="label">输入</div>
+      <b>5 篇 Acme 文档</b>
+      <div class="doc-stack"><span>refund-policy.md</span><span>product-overview.md</span><span>security.md</span><span>api-docs.md</span><span>uptime-sla.md</span></div>
+    </div>
+
+    <div id="a62-chunk" class="chunk-card">
+      <div class="chunk-numbers"><div><strong>50</strong><small>词 / 块</small></div><div><strong>10</strong><small>词重叠</small></div><div aria-label="15 个块"><strong>15</strong><small>个块</small></div></div>
+      <div class="chunk-bar"><span></span><span></span><span></span><span></span><span></span></div>
+      <p>重叠避免在倒霉的边界切断句子</p>
+    </div>
+
+    <div id="a62-tradeoff" class="tradeoff">
+      <div class="trade-card small"><small>块太小</small><b>缺上下文</b><span>“它上季度增长 15%”<br>不知道“它”是谁</span></div>
+      <div class="trade-card large"><small>块太大</small><b>主题混杂</b><span>搜营收，却拿回<br>90% 人力内容</span></div>
+    </div>
+
+    <div id="a62-tfidf" class="vector-card">
+      <div class="label">教学基线</div>
+      <b>TF-IDF → 270 维向量</b>
+      <div class="vector-row"><span>refund</span><span>policy</span><span>enterprise</span><span>60-day</span><span>…</span></div>
+      <p>词频 × 逆文档频率，把文本变成数字</p>
+    </div>
+    <div id="a62-baseline" class="warning">TF-IDF 不是神经语义嵌入</div>
+
+    <div id="a62-store" class="store-card">
+      <div class="store-row"><span>vector</span><b>[0.12, 0.04, …, 0.31]</b></div>
+      <div class="store-row"><span>text</span><b>Enterprise: 60-day window</b></div>
+      <div class="store-row"><span>source</span><b>refund-policy.md</b></div>
+    </div>
+    <div id="a62-conclusion" class="conclusion">向量负责找，原文负责答，来源负责核对</div>
+    <div class="fade" id="a62-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .docs-card, .chunk-card, .vector-card, .store-card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .docs-card { top: 160px; height: 590px; }
+    .label { font-size: 22px; color: #666666; margin-bottom: 16px; }
+    .docs-card > b { display: block; font-size: 38px; margin-bottom: 28px; }
+    .doc-stack { display: grid; gap: 12px; }
+    .doc-stack span { padding: 15px 18px; border: 2px solid #d7d7d7; border-radius: 12px; background: #fafafa; font-family: "JetBrains Mono", monospace; font-size: 22px; }
+    .chunk-card { top: 170px; height: 530px; }
+    .chunk-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
+    .chunk-numbers strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 58px; color: #1757ac; }
+    .chunk-numbers small { display: block; margin-top: 8px; font-size: 22px; color: #666666; }
+    .chunk-bar { display: flex; gap: 10px; margin-top: 54px; height: 86px; }
+    .chunk-bar span { flex: 1; border: 3px solid #191919; border-radius: 12px; background: #eaf7ee; position: relative; }
+    .chunk-bar span:nth-child(2) { margin-left: -18px; background: #fff4df; border-color: #f47230; }
+    .chunk-bar span:nth-child(3) { margin-left: -18px; background: #eaf7ee; }
+    .chunk-bar span:nth-child(4) { margin-left: -18px; background: #fff4df; border-color: #f47230; }
+    .chunk-bar span:nth-child(5) { margin-left: -18px; background: #eaf7ee; }
+    .chunk-card p { margin-top: 42px; text-align: center; font-size: 25px; line-height: 1.5; color: #555555; }
+    .tradeoff { position: absolute; left: 656px; top: 180px; width: 608px; display: grid; gap: 24px; opacity: 0; }
+    .trade-card { height: 260px; border: 3px solid #191919; border-radius: 20px; padding: 28px 32px; }
+    .trade-card.small { background: #fff4f4; border-color: #dc3c3d; }
+    .trade-card.large { background: #fff8e8; border-color: #f47230; }
+    .trade-card small { display: block; font-size: 22px; color: #666666; }
+    .trade-card b { display: block; margin-top: 16px; font-size: 38px; }
+    .trade-card span { display: block; margin-top: 22px; font-size: 25px; line-height: 1.5; color: #555555; }
+    .vector-card { top: 170px; height: 500px; }
+    .vector-card > b { display: block; font-size: 36px; margin-top: 12px; }
+    .vector-row { display: flex; gap: 10px; margin-top: 44px; }
+    .vector-row span { padding: 12px 14px; border-radius: 10px; background: #eaf2ff; color: #1757ac; font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .vector-card p { margin-top: 42px; font-size: 25px; line-height: 1.5; color: #555555; }
+    .warning { position: absolute; left: 656px; top: 740px; width: 608px; text-align: center; font-size: 32px; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .store-card { top: 190px; height: 470px; }
+    .store-row { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; padding: 28px 0; border-bottom: 2px solid #e5e5e5; }
+    .store-row:last-child { border-bottom: 0; }
+    .store-row span { font-family: "JetBrains Mono", monospace; font-size: 23px; color: #666666; }
+    .store-row b { font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.4; }
+    .conclusion { position: absolute; left: 656px; top: 820px; width: 608px; text-align: center; font-size: 32px; line-height: 1.45; font-weight: 800; color: #006c10; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a62-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a62-docs", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a62-docs", { opacity: 0, duration: 0.3 }, 3.65);
+      tl.fromTo("#a62-chunk", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45 }, 3.95);
+      tl.to("#a62-chunk", { opacity: 0, duration: 0.3 }, 9.602);
+      tl.fromTo("#a62-tradeoff", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 9.902);
+      tl.to("#a62-tradeoff", { opacity: 0, duration: 0.3 }, 15.026);
+      tl.fromTo("#a62-tfidf", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 15.326);
+      tl.fromTo("#a62-baseline", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 22.217);
+      tl.to("#a62-tfidf, #a62-baseline", { opacity: 0, duration: 0.3 }, 27.254);
+      tl.fromTo("#a62-store", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 27.554);
+      tl.fromTo("#a62-conclusion", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 27.554);
+      tl.to("#a62-store, #a62-conclusion", { opacity: 0, duration: 0.3 }, 32.8);
+      tl.to("#a62-fade", { opacity: 1, duration: 0.45 }, 32.8);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

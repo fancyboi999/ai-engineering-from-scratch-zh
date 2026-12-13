@@ -1,0 +1,27 @@
+Scenario: 500 requests, 3 rotating prefixes (15K tok each), 4s apart
+
+
+Anthropic Claude Opus 4.7 (5-min TTL)
+  writes    21  reads   479  misses     0
+  input cost  $19.6838
+  vs no-cache $115.5000  ->  saves  83.0%
+  per 1K req  $39.3675
+
+Anthropic Claude Opus 4.7 (1-hour TTL)
+  writes     3  reads   497  misses     0
+  input cost  $15.5325
+  vs no-cache $115.5000  ->  saves  86.6%
+  per 1K req  $31.0650
+
+OpenAI GPT-5 (automatic)
+  writes     3  reads   497  misses     0
+  input cost  $19.8625
+  vs no-cache $38.5000  ->  saves  48.4%
+  per 1K req  $39.7250
+
+Gemini 3 Pro (explicit, 1-hour)
+  writes     3  reads   497  misses     0
+  input cost  $ 2.6359
+  storage     $ 0.0006
+  vs no-cache $ 9.6250  ->  saves  72.6%
+  per 1K req  $ 5.2730

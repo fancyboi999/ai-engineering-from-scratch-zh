@@ -1,0 +1,50 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.3">
+    <div id="t1203-cover" class="cover">
+      <div class="cover-question">1.88 亿参数的桥，<br>凭什么接上 80 亿的大模型？</div>
+      <div class="cover-flow">
+        <div class="cover-node vit"><b>256 patch</b><span>冻结 ViT</span></div>
+        <div class="cover-node cost"><b>8192 token</b><span>32 图一批</span></div>
+        <div class="cover-node query"><b>32 query</b><span>可学习</span></div>
+        <div class="cover-node bridge"><b>188M 桥</b><span>只训这里</span></div>
+      </div>
+      <div class="cover-tag">标准库交叉注意力 · 示例</div>
+      <div class="cover-note">1.88 亿参数，凭什么带动 80 亿？</div>
+    </div>
+    <div id="t1203-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">Q-Former 模态桥</div>
+      <div class="course-rule" id="t1203-rule"></div>
+      <div class="course-chapter">阶段 12 · 多模态 AI　第 03 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"], [data-composition-id="title"] * { box-sizing: border-box; }
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 170px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+    .cover-flow { position: absolute; left: 656px; top: 400px; width: 608px; height: 300px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px; }
+    .cover-node { border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center; }
+    .cover-node b { font-size: 28px; line-height: 1.25; color: #191919; font-family: "JetBrains Mono", monospace; }
+    .cover-node span { font-size: 28px; line-height: 1.25; color: #191919; }
+    .cover-node.vit { background: #f4f7fb; border-color: #257de0; }
+    .cover-node.cost { background: #fff4df; border-color: #f47230; }
+    .cover-node.query { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-node.bridge { background: #f3eefb; border-color: #7a4fd0; }
+    .cover-tag { position: absolute; left: 656px; top: 736px; width: 608px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #333333; }
+    .cover-note { position: absolute; left: 656px; top: 806px; width: 608px; text-align: center; font-size: 30px; line-height: 1.4; font-weight: 700; color: #191919; }
+    .course { position: absolute; left: 656px; top: 60px; width: 608px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }
+    .course-name { font-size: 20px; letter-spacing: .12em; color: #333333; max-width: 608px; text-align: center; }
+    .course-title { font-size: 26px; line-height: 1.3; max-width: 608px; text-align: center; font-weight: 700; color: #191919; }
+    .course-rule { width: 88px; height: 4px; border-radius: 2px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 18px; letter-spacing: .06em; color: #006c10; max-width: 608px; text-align: center; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t1203-course", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 0.400);
+      tl.to("#t1203-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.500);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

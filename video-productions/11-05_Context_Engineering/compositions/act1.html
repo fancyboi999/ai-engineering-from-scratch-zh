@@ -1,0 +1,118 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="39.489">
+    <div class="a1-kicker">01 · 窗口不是硬盘</div>
+
+    <div id="a1-hook" class="a1-hook">
+      <div class="a1-hook-label">Lost-in-the-Middle</div>
+      <div class="a1-hook-main">塞得更多</div>
+      <div class="a1-hook-arrow">↓</div>
+      <div class="a1-hook-main a1-hook-warn">信噪比更差</div>
+      <div class="a1-hook-note">模型不是硬盘，注意力才是稀缺资源</div>
+    </div>
+
+    <div id="a1-budget" class="a1-budget">
+      <div class="a1-panel-label">上下文预算 · 128K 示例</div>
+      <div class="a1-budget-total">每一颗 token 都要占位置</div>
+      <div class="a1-budget-bar">
+        <div class="a1-seg a1-system">系统</div>
+        <div class="a1-seg a1-tools">工具</div>
+        <div class="a1-seg a1-docs">文档</div>
+        <div class="a1-seg a1-history">历史</div>
+        <div class="a1-seg a1-query">问题</div>
+        <div class="a1-seg a1-reserve">输出预留</div>
+      </div>
+      <div class="a1-budget-items">
+        <div><span class="a1-dot a1-system-dot"></span>系统提示 <b>500</b></div>
+        <div><span class="a1-dot a1-tools-dot"></span>工具定义 <b>8,000</b></div>
+        <div><span class="a1-dot a1-docs-dot"></span>检索文档 <b>4,000</b></div>
+        <div><span class="a1-dot a1-history-dot"></span>对话历史 <b>6,000</b></div>
+        <div><span class="a1-dot a1-query-dot"></span>当前问题 <b>200</b></div>
+        <div><span class="a1-dot a1-reserve-dot"></span>生成预留 <b>4,000</b></div>
+      </div>
+      <div id="a1-reserve-callout" class="a1-reserve-callout">别忘了：模型还要写答案</div>
+    </div>
+
+    <div id="a1-math" class="a1-math">
+      <div class="a1-panel-label">课程编码助手示例</div>
+      <div class="a1-math-total">22,700 <span>token</span></div>
+      <div class="a1-math-percent">≈ 128K 窗口的 18%</div>
+      <div class="a1-math-rule"></div>
+      <div class="a1-math-note">输入 18,700 + 输出预留 4,000</div>
+    </div>
+
+    <div id="a1-quality" class="a1-quality">
+      <div class="a1-quality-title">窗口没用满 ≠ 信息被用好</div>
+      <div class="a1-window-demo">
+        <div class="a1-noise-block">无关 token</div>
+        <div class="a1-signal-block">关键答案</div>
+        <div class="a1-noise-block">无关 token</div>
+      </div>
+      <div class="a1-quality-note">不相关内容也在稀释注意力</div>
+    </div>
+
+    <div id="a1-conclusion" class="a1-conclusion conclusion">先分配预算，再决定什么值得进来</div>
+    <div class="fade" id="a1-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: "CJK", sans-serif; color: #171717; }
+    .a1-kicker { position: absolute; left: 656px; top: 58px; width: 608px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .a1-hook { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; opacity: 0; }
+    .a1-hook-label { display: inline-block; padding: 9px 18px; border-radius: 999px; background: #eff6ff; color: #1757ac; font-size: 25px; font-weight: 800; }
+    .a1-hook-main { margin-top: 28px; font-size: 68px; line-height: 1.1; font-weight: 900; }
+    .a1-hook-warn { color: #c2410c; }
+    .a1-hook-arrow { margin: 8px 0; font-size: 46px; font-weight: 900; color: #666666; }
+    .a1-hook-note { margin-top: 30px; font-size: 28px; color: #525252; }
+    .a1-budget { position: absolute; left: 656px; top: 142px; width: 608px; padding: 32px; border: 3px solid #171717; border-radius: 24px; background: #ffffff; box-shadow: 9px 9px 0 #eef2f7; opacity: 0; }
+    .a1-panel-label { font-size: 22px; font-weight: 700; letter-spacing: .04em; color: #666666; }
+    .a1-budget-total { margin-top: 10px; font-size: 35px; font-weight: 900; }
+    .a1-budget-bar { display: flex; gap: 3px; height: 64px; margin-top: 26px; overflow: hidden; border-radius: 12px; }
+    .a1-seg { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+    .a1-system { width: 6%; background: #dbeafe; color: #1e40af; }
+    .a1-tools { width: 32%; background: #bfdbfe; color: #1e3a8a; }
+    .a1-docs { width: 16%; background: #dbeafe; color: #1e40af; }
+    .a1-history { width: 24%; background: #93c5fd; color: #172554; }
+    .a1-query { width: 4%; background: #fef3c7; color: #78350f; }
+    .a1-reserve { width: 18%; background: #fed7aa; color: #7c2d12; }
+    .a1-budget-items { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 28px; }
+    .a1-budget-items > div { display: flex; align-items: center; gap: 9px; font-size: 21px; }
+    .a1-budget-items b { margin-left: auto; font-size: 22px; }
+    .a1-dot { width: 14px; height: 14px; flex: 0 0 14px; border-radius: 4px; }
+    .a1-system-dot { background: #60a5fa; } .a1-tools-dot { background: #2563eb; }
+    .a1-docs-dot { background: #93c5fd; } .a1-history-dot { background: #3b82f6; }
+    .a1-query-dot { background: #f59e0b; } .a1-reserve-dot { background: #ea580c; }
+    .a1-reserve-callout { margin-top: 28px; padding: 16px; border-radius: 12px; background: #fff7ed; color: #9a3412; text-align: center; font-size: 24px; font-weight: 800; opacity: 0; }
+    .a1-math { position: absolute; left: 656px; top: 180px; width: 608px; padding: 42px; border: 3px solid #171717; border-radius: 24px; text-align: center; background: #ffffff; opacity: 0; }
+    .a1-math-total { margin-top: 18px; color: #1757ac; font-size: 76px; font-weight: 900; letter-spacing: -.04em; }
+    .a1-math-total span { font-size: 30px; letter-spacing: 0; }
+    .a1-math-percent { margin-top: 10px; font-size: 34px; font-weight: 800; }
+    .a1-math-rule { width: 100px; height: 5px; margin: 28px auto; border-radius: 3px; background: #bfdbfe; }
+    .a1-math-note { font-size: 24px; color: #525252; }
+    .a1-quality { position: absolute; left: 656px; top: 196px; width: 608px; text-align: center; opacity: 0; }
+    .a1-quality-title { font-size: 42px; line-height: 1.35; font-weight: 900; }
+    .a1-window-demo { display: flex; gap: 8px; margin-top: 48px; height: 160px; padding: 12px; border: 3px solid #171717; border-radius: 20px; background: #f5f5f5; }
+    .a1-noise-block { display: flex; flex: 1; align-items: center; justify-content: center; border-radius: 12px; background: #e5e5e5; color: #737373; font-size: 23px; font-weight: 700; }
+    .a1-signal-block { display: flex; flex: 1.2; align-items: center; justify-content: center; border: 3px solid #c2410c; border-radius: 12px; background: #ffedd5; color: #9a3412; font-size: 27px; font-weight: 900; }
+    .a1-quality-note { margin-top: 28px; font-size: 28px; color: #525252; }
+    .conclusion { top: 854px; }
+    .a1-conclusion { position: absolute; left: 656px; top: 854px; width: 608px; text-align: center; font-size: 34px; font-weight: 900; color: #006c10; opacity: 0; }
+    .a1-fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a1-fade", { opacity: 0, duration: 0.35 }, 0);
+      tl.fromTo("#a1-hook", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.15);
+      tl.to("#a1-hook", { opacity: 0, duration: 0.3 }, 10.841);
+      tl.fromTo("#a1-budget", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45 }, 11.141);
+      tl.fromTo("#a1-reserve-callout", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 20.282);
+      tl.to("#a1-budget", { opacity: 0, duration: 0.3 }, 21.7);
+      tl.fromTo("#a1-math", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45 }, 22.0);
+      tl.to("#a1-math", { opacity: 0, duration: 0.3 }, 31.5);
+      tl.fromTo("#a1-quality", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 31.82);
+      tl.fromTo("#a1-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 35.1);
+      tl.to("#a1-fade", { opacity: 1, duration: 0.45 }, 39.039);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

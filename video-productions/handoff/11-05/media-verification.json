@@ -1,0 +1,103 @@
+{
+  "master": {
+    "path": "video-productions/output/11-05_OpenMotion_v1.mp4",
+    "bytes": 7776300,
+    "sha256": "9dc1e5ddf38b9fc125298b1b854f067e060d36c519c082bc61f819f9c42677d2",
+    "duration_seconds": 165.5,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 4965
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.4375,
+      "integrated_lufs": -19.66,
+      "true_peak_dbtp": -5.04,
+      "loudness_range_lu": 2.0,
+      "threshold_offset": -29.85,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0.0,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "time": 82.75,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "time": 164.5,
+        "ok": true,
+        "stderr": ""
+      }
+    ]
+  },
+  "captioned": {
+    "path": "video-productions/output/11-05_OpenMotion_subtitled.mp4",
+    "bytes": 7141229,
+    "sha256": "df4c3b4980212d759bd97068706b66692b4ae1ec806328356a9850bfe3589110",
+    "duration_seconds": 165.5,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "decoded_frames": 4965
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate": 48000,
+      "channels": 2,
+      "first_speech_seconds": 3.4375,
+      "integrated_lufs": -19.66,
+      "true_peak_dbtp": -5.04,
+      "loudness_range_lu": 2.0,
+      "threshold_offset": -29.85,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    },
+    "full_decode": {
+      "ok": true,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "seek_checks": [
+      {
+        "time": 0.0,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "time": 82.75,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "time": 164.5,
+        "ok": true,
+        "stderr": ""
+      }
+    ]
+  },
+  "audio_correlation": 0.9999975371556328,
+  "audio_correlation_ok": true,
+  "master_captioned_duration_delta_seconds": 0.0
+}

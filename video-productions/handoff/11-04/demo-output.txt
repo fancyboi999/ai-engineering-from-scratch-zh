@@ -1,0 +1,93 @@
+============================================================
+STEP 1: Chunking
+============================================================
+  Document words: 50
+  Fixed chunks (30 / 10): 3
+  Sentence chunks (max 30): 3
+
+============================================================
+STEP 2: Embedding
+============================================================
+  Vocabulary size: 29
+  Embedding dimensions: 29
+    [0] "The cat sat on the mat" -> 5 non-zero
+    [1] "The dog sat on the rug" -> 5 non-zero
+    [2] "Machine learning is a branch of artifici" -> 8 non-zero
+    [3] "Payment transaction was declined by the " -> 7 non-zero
+    [4] "My credit card charge did not go through" -> 8 non-zero
+
+============================================================
+STEP 3: Similarity Metrics
+============================================================
+
+  cat/mat vs dog/rug
+    Cosine:    0.6075
+    Dot:       0.6075
+    Euclidean: 0.8860
+
+  cat/mat vs ML
+    Cosine:    0.0000
+    Dot:       0.0000
+    Euclidean: 1.4142
+
+  payment declined vs charge didn't go through
+    Cosine:    0.0000
+    Dot:       0.0000
+    Euclidean: 1.4142
+
+  ML vs payment declined
+    Cosine:    0.0000
+    Dot:       0.0000
+    Euclidean: 1.4142
+
+============================================================
+STEP 4: Semantic Search
+============================================================
+  Indexed 5 documents into 9 chunks
+  Vocabulary size: 153
+
+  Query: "What is the refund policy for enterprise customers?"
+    [refund-policy.md] score=0.3559 | Acme Corp Refund Policy. Standard plan customers are eligible for a fu...
+    [uptime-sla.md] score=0.2329 | Acme Corp Uptime and Reliability. 99.9% uptime for Professional plans ...
+    [product-overview.md] score=0.1736 | Acme Corp Product Overview. Three product tiers: Starter, Professional...
+
+  Query: "What are the API rate limits?"
+    [api-docs.md] score=0.4314 | Acme Corp API Documentation. REST API with JSON request and response b...
+    [refund-policy.md] score=0.1601 | Acme Corp Refund Policy. Standard plan customers are eligible for a fu...
+    [uptime-sla.md] score=0.1106 | 30% of the monthly fee....
+
+  Query: "How is customer data encrypted?"
+    [security.md] score=0.3386 | Acme Corp Security Practices. SOC 2 Type II compliance and annual thir...
+    [product-overview.md] score=0.0622 | Acme Corp Product Overview. Three product tiers: Starter, Professional...
+    [refund-policy.md] score=0.0000 | Acme Corp Refund Policy. Standard plan customers are eligible for a fu...
+
+  Query: "What happens if uptime falls below the SLA?"
+    [uptime-sla.md] score=0.5533 | Acme Corp Uptime and Reliability. 99.9% uptime for Professional plans ...
+    [uptime-sla.md] score=0.0927 | 30% of the monthly fee....
+    [refund-policy.md] score=0.0653 | 5-7 business days and returned to the original payment method....
+
+  Query: "How much does the Professional plan cost?"
+    [refund-policy.md] score=0.2488 | Acme Corp Refund Policy. Standard plan customers are eligible for a fu...
+    [uptime-sla.md] score=0.1728 | Acme Corp Uptime and Reliability. 99.9% uptime for Professional plans ...
+    [uptime-sla.md] score=0.1349 | 30% of the monthly fee....
+
+============================================================
+STEP 5: Matryoshka Truncation
+============================================================
+  dims= 153 (100.0%): cosine=0.4904
+  dims=  76 (50.0%): cosine=0.2091
+  dims=  38 (25.0%): cosine=0.0000
+  dims=  15 (10.0%): cosine=0.0000
+
+============================================================
+STEP 6: Binary Quantization
+============================================================
+  Full top-5 indices:   5,0,1,2,3
+  Binary top-5 indices: 8,3,6,1,4
+  Overlap: 2/5
+  Float32: 612 bytes, Binary: 20 bytes (31x)
+
+  In production, replace TfIdfEmbedder with:
+    OpenAI text-embedding-3-small (1536d)
+    BGE-M3 (1024d, open)
+    Voyage-3 (1024d)

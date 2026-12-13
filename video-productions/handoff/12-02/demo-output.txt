@@ -1,0 +1,38 @@
+============================================================
+CLIP / SIGLIP CONTRASTIVE TRAINING (Phase 12, Lesson 02)
+============================================================
+
+DEMO 1: InfoNCE on 4 aligned pairs
+------------------------------------------------------------
+  tau=0.07  InfoNCE=0.0000  SigLIP=0.9268
+  tau=0.10  InfoNCE=0.0003  SigLIP=0.7854
+  tau=1.00  InfoNCE=0.7748  SigLIP=0.6197
+
+DEMO 2: what happens with misaligned pairs
+------------------------------------------------------------
+  misaligned: InfoNCE=2.9754  SigLIP=1.0846
+  aligned   : InfoNCE=0.0000  SigLIP=0.8152
+  aligned loss < misaligned loss confirms the gradient signal.
+
+DEMO 3: zero-shot classification
+------------------------------------------------------------
+  query image (close to 'dog' prototype):
+    dog   : +0.9574
+    cat   : +0.0824
+    bird  : +0.0424
+    car   : +0.0042
+  top-1: dog
+
+DEMO 4: prompt template ensemble
+------------------------------------------------------------
+  ensembled 3 prompts for 'golden retriever'
+  first 6 dims: [-0.215, 0.64, -0.205, 0.072, -0.665, -0.345]
+  single-template: noisier; ensemble: +1-3 points on real benchmarks.
+
+============================================================
+TAKEAWAYS
+------------------------------------------------------------
+  · InfoNCE penalizes rows AND columns (symmetric)
+  · Lower tau -> sharper softmax -> more hard-negative pressure
+  · Sigmoid loss decouples pairs -> no all-gather in distributed runs
+  · Zero-shot = argmax cos(image, prompt) over class prompts

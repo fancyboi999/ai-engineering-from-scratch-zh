@@ -1,0 +1,15 @@
+Discovered demo-server (protocol 2026-07-28)
+
+2 tool(s) discovered:
+  - add: Add two integers and return the sum.
+  - delete_user [destructive]: Delete a user by id. Mutating; requires approval.
+
+Call add(40, 2) -> {"sum": 42}
+
+1 resource(s): config://app
+Read config://app -> {"env": "prod", "region": "us-east-1"}
+
+Render code_review prompt -> You are a senior Python reviewer. Review for correctness and style:
+
+x = 1
+

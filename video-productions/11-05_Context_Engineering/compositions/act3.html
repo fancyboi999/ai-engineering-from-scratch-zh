@@ -1,0 +1,152 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="60.076">
+    <div class="a3-kicker">03 · 少带一点，反而记得更准</div>
+
+    <div id="a3-history" class="a3-scene a3-history">
+      <div class="a3-label">第三 · 对话历史</div>
+      <div class="a3-title">历史不能无限原样保存</div>
+      <div id="a3-history-math" class="a3-history-math">
+        <div class="a3-equation"><b>50</b><span>轮</span><i>×</i><b>200</b><span>token / 轮</span></div>
+        <div class="a3-equals">=</div>
+        <div class="a3-big-number">10,000 <span>token</span></div>
+        <div class="a3-small">全部塞进窗口，很快就会挤占新信息</div>
+      </div>
+      <div id="a3-compress" class="a3-compress">
+        <div class="a3-compress-card a3-old"><span>旧轮次</span><b>保留摘要</b><em>压缩事实与结论</em></div>
+        <div class="a3-compress-plus">+</div>
+        <div class="a3-compress-card a3-recent"><span>最近几轮</span><b>保留原文</b><em>保住当前细节</em></div>
+      </div>
+      <div id="a3-compression-ratio" class="a3-compression-ratio"><b>100</b> token 摘要 <span>替换</span> <b>2,000</b> token 旧对话</div>
+    </div>
+
+    <div id="a3-tools" class="a3-scene a3-tools">
+      <div class="a3-label">第四 · 工具定义</div>
+      <div class="a3-title">工具不是越多越好</div>
+      <div id="a3-tool-registry" class="a3-tool-registry" aria-label="10 个工具">
+        <div class="a3-registry-number"><b>10</b><span> 个工具</span></div>
+        <div class="a3-registry-cost"><b>1,580</b> token</div>
+        <div class="a3-count-note">近似 token 计数</div>
+        <div class="a3-count-note">不是模型官方分词器</div>
+      </div>
+      <div id="a3-selected-tools" class="a3-selected-tools">
+        <div class="a3-selected-label">一个代码问题 · 实际选中 5 个</div>
+        <div class="a3-tool-list">
+          <div>read_file</div><div>write_file</div><div>search_code</div><div>run_command</div><div>query_database</div>
+        </div>
+        <div class="a3-tool-cost"><span>710</span> token</div>
+      </div>
+      <div id="a3-dynamic-tools" class="a3-dynamic-tools">
+        <div class="a3-route-step">判断意图</div><div class="a3-route-arrow">→</div><div class="a3-route-step a3-route-active">只带相关工具</div><div class="a3-route-arrow">→</div><div class="a3-route-step">无关工具留在窗外</div>
+      </div>
+    </div>
+
+    <div id="a3-retrieval" class="a3-scene a3-retrieval">
+      <div class="a3-label">检索文档也要过滤</div>
+      <div class="a3-title">十条平庸，不如三条相关</div>
+      <div class="a3-retrieval-compare">
+        <div class="a3-retrieval-col a3-many"><div class="a3-mini-docs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>10 条平庸结果</b><span>噪声多，挤占空间</span></div>
+        <div class="a3-versus">VS</div>
+        <div class="a3-retrieval-col a3-few"><div class="a3-mini-docs"><i></i><i></i><i></i></div><b>3 条高度相关</b><span>信号强，答案更近</span></div>
+      </div>
+    </div>
+
+    <div id="a3-memory" class="a3-scene a3-memory">
+      <div class="a3-label">最后 · 三种记忆</div>
+      <div class="a3-title">不是全部常驻，而是按需取出</div>
+      <div class="a3-memory-cards">
+        <div id="a3-short" class="a3-memory-card"><div class="a3-memory-icon">↔</div><h3>短期记忆</h3><p>当前对话</p><span>直接住在窗口里</span></div>
+        <div id="a3-long" class="a3-memory-card"><div class="a3-memory-icon">★</div><h3>长期记忆</h3><p>跨会话事实与偏好</p><span>需要时再取出</span></div>
+        <div id="a3-episodic" class="a3-memory-card"><div class="a3-memory-icon">≈</div><h3>情景记忆</h3><p>过去类似的交互</p><span>按相似度召回</span></div>
+      </div>
+      <div class="a3-memory-note">它们按任务需要进入上下文，不默认全部塞满</div>
+    </div>
+
+    <div id="a3-conclusion" class="a3-conclusion conclusion">历史、工具、文档：都先过一遍“值不值得”</div>
+    <div class="a3-fade" id="a3-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: "CJK", sans-serif; color: #171717; }
+    .a3-kicker { position: absolute; left: 656px; top: 58px; width: 608px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .a3-scene { position: absolute; left: 656px; top: 144px; width: 608px; opacity: 0; }
+    .a3-label { text-align: center; font-size: 22px; font-weight: 700; color: #666666; }
+    .a3-title { margin-top: 12px; text-align: center; font-size: 39px; line-height: 1.3; font-weight: 900; }
+    .a3-history-math { margin-top: 34px; padding: 28px; border: 3px solid #171717; border-radius: 22px; text-align: center; opacity: 0; }
+    .a3-equation { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 24px; }
+    .a3-equation b { font-size: 38px; } .a3-equation i { margin: 0 8px; font-style: normal; color: #737373; }
+    .a3-equals { margin-top: 6px; font-size: 30px; color: #737373; }
+    .a3-big-number { margin-top: 4px; color: #1757ac; font-size: 62px; font-weight: 900; }
+    .a3-big-number span { font-size: 25px; }
+    .a3-small { margin-top: 12px; font-size: 21px; color: #525252; }
+    .a3-compress { display: flex; align-items: center; gap: 14px; margin-top: 24px; opacity: 0; }
+    .a3-compress-card { flex: 1; padding: 22px 16px; border: 2px solid #d4d4d4; border-radius: 16px; text-align: center; }
+    .a3-compress-card span { display: block; font-size: 20px; color: #666666; }
+    .a3-compress-card b { display: block; margin-top: 8px; font-size: 29px; }
+    .a3-compress-card em { display: block; margin-top: 8px; font-size: 18px; font-style: normal; color: #666666; }
+    .a3-old { border-color: #1757ac; background: #eff6ff; } .a3-recent { border-color: #b45309; background: #fff7ed; }
+    .a3-compress-plus { font-size: 30px; font-weight: 900; color: #737373; }
+    .a3-compression-ratio { margin-top: 22px; text-align: center; font-size: 25px; opacity: 0; }
+    .a3-compression-ratio b { color: #006c10; font-size: 34px; }
+    .a3-compression-ratio span { margin: 0 10px; color: #737373; }
+    .a3-tool-registry { margin-top: 34px; padding: 32px; border: 3px solid #171717; border-radius: 22px; text-align: center; opacity: 0; }
+    .a3-registry-number { font-size: 29px; font-weight: 800; }
+    .a3-registry-number b { color: #1757ac; font-size: 70px; }
+    .a3-registry-cost { margin-top: 8px; font-size: 34px; font-weight: 800; }
+    .a3-registry-cost b { font-size: 52px; }
+    .a3-count-note { margin-top: 10px; font-size: 20px; color: #737373; }
+    .a3-selected-tools { margin-top: 24px; padding: 24px; border: 3px solid #1757ac; border-radius: 20px; background: #eff6ff; text-align: center; opacity: 0; }
+    .a3-selected-label { font-size: 22px; font-weight: 800; color: #1757ac; }
+    .a3-tool-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+    .a3-tool-list div { padding: 10px 12px; border: 2px solid #bfdbfe; border-radius: 9px; background: #ffffff; font-size: 19px; font-weight: 700; }
+    .a3-tool-cost { margin-top: 18px; font-size: 24px; font-weight: 800; }
+    .a3-tool-cost span { color: #006c10; font-size: 45px; }
+    .a3-dynamic-tools { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; opacity: 0; }
+    .a3-route-step { padding: 12px 14px; border: 2px solid #d4d4d4; border-radius: 10px; font-size: 20px; font-weight: 700; }
+    .a3-route-active { border-color: #1757ac; background: #dbeafe; color: #1757ac; }
+    .a3-route-arrow { color: #737373; font-size: 24px; }
+    .a3-retrieval-compare { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; gap: 14px; margin-top: 42px; }
+    .a3-retrieval-col { padding: 26px 18px; border: 3px solid #d4d4d4; border-radius: 18px; text-align: center; }
+    .a3-retrieval-col b { display: block; margin-top: 20px; font-size: 24px; }
+    .a3-retrieval-col span { display: block; margin-top: 10px; font-size: 19px; color: #666666; }
+    .a3-mini-docs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; min-height: 116px; align-content: center; }
+    .a3-mini-docs i { display: block; height: 48px; border: 2px solid #d4d4d4; border-radius: 8px; background: #f5f5f5; }
+    .a3-few { grid-template-columns: repeat(3, 1fr); border-color: #1757ac; background: #eff6ff; }
+    .a3-few i { height: 100px; border-color: #1757ac; background: #bfdbfe; }
+    .a3-versus { text-align: center; font-size: 24px; font-weight: 900; color: #737373; }
+    .a3-memory-cards { display: flex; gap: 12px; margin-top: 34px; }
+    .a3-memory-card { flex: 1; padding: 24px 12px; border: 3px solid #d4d4d4; border-radius: 18px; background: #ffffff; text-align: center; }
+    .a3-memory-icon { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto; border-radius: 14px; background: #f5f5f5; font-size: 31px; font-weight: 900; }
+    .a3-memory-card h3 { margin-top: 16px; font-size: 25px; }
+    .a3-memory-card p { margin-top: 12px; font-size: 19px; font-weight: 700; line-height: 1.4; }
+    .a3-memory-card span { display: block; margin-top: 10px; font-size: 17px; line-height: 1.4; color: #666666; }
+    .a3-memory-note { margin-top: 30px; text-align: center; font-size: 24px; font-weight: 800; color: #1757ac; }
+    .conclusion { top: 854px; }
+    .a3-conclusion { position: absolute; left: 656px; top: 854px; width: 608px; text-align: center; font-size: 33px; font-weight: 900; color: #006c10; opacity: 0; }
+    .a3-fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a3-fade", { opacity: 0, duration: 0.35 }, 0);
+      tl.fromTo("#a3-history", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+      tl.fromTo("#a3-history-math", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 2.957);
+      tl.fromTo("#a3-compress", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 7.25);
+      tl.fromTo("#a3-compression-ratio", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 10.544);
+      tl.to("#a3-history", { opacity: 0, duration: 0.3 }, 15.048);
+      tl.fromTo("#a3-tools", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 15.348);
+      tl.fromTo("#a3-tool-registry", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.348);
+      tl.fromTo("#a3-selected-tools", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 23.272);
+      tl.fromTo("#a3-dynamic-tools", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 31.142);
+      tl.to("#a3-tools", { opacity: 0, duration: 0.3 }, 35.744);
+      tl.fromTo("#a3-retrieval", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 36.044);
+      tl.to("#a3-retrieval", { opacity: 0, duration: 0.3 }, 40.244);
+      tl.fromTo("#a3-memory", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 40.544);
+      tl.fromTo("#a3-short", { borderColor: "#1757ac", backgroundColor: "#eff6ff" }, { borderColor: "#1757ac", backgroundColor: "#eff6ff", duration: 0.25 }, 43.022);
+      tl.fromTo("#a3-long", { borderColor: "#1757ac", backgroundColor: "#eff6ff" }, { borderColor: "#1757ac", backgroundColor: "#eff6ff", duration: 0.25 }, 46.859);
+      tl.fromTo("#a3-episodic", { borderColor: "#1757ac", backgroundColor: "#eff6ff" }, { borderColor: "#1757ac", backgroundColor: "#eff6ff", duration: 0.25 }, 51.326);
+      tl.fromTo("#a3-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 55.881);
+      tl.to("#a3-fade", { opacity: 1, duration: 0.45 }, 59.626);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

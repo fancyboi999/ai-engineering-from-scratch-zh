@@ -1,0 +1,84 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="54.845">
+    <div class="kicker">01 · 从原型到生产架构</div>
+    <div id="a113-hook" class="hook-bridge">一个下午做出来的 AI 功能，为什么上线就崩？</div>
+
+    <div id="a113-gap" class="card gap-card">
+      <div class="label">原型只回答一次 · 生产要持续服务</div>
+      <div class="gap-grid">
+        <div class="gap"><b>并发</b><span>同时进来的请求</span></div>
+        <div class="gap"><b>失败</b><span>依赖会超时和报错</span></div>
+        <div class="gap"><b>成本</b><span>每个 token 都要记账</span></div>
+        <div class="gap"><b>攻击</b><span>输入输出都要校验</span></div>
+      </div>
+      <div class="principle">能跑通一次，不等于能稳定上线</div>
+    </div>
+
+    <div id="a113-architecture" class="card architecture-card">
+      <div class="label">七个组件 · 接成一条请求线</div>
+      <div class="component"><em>01</em><b>API 网关</b><span>认证 · 限流</span></div>
+      <div class="component"><em>02</em><b>护栏</b><span>输入 + 输出检查</span></div>
+      <div class="component"><em>03</em><b>Prompt 路由器</b><span>选择版本化模板</span></div>
+      <div class="component"><em>04</em><b>语义缓存</b><span>命中直接返回</span></div>
+      <div class="component"><em>05</em><b>LLM 调用</b><span>流式 · 重试 · 兜底</span></div>
+      <div class="component"><em>06</em><b>Eval 日志</b><span>质量 · 延迟</span></div>
+      <div class="component"><em>07</em><b>成本追踪</b><span>按 token 记账</span></div>
+      <div id="a113-wiring" class="boundary">工程功夫在于接线：超时、日志、降级</div>
+    </div>
+
+    <div id="a113-stream" class="card stream-card">
+      <div class="label">第一道差距 · 体验</div>
+      <div class="stream-line"><b>完整等待</b><span>加载圈 → 一次拿到答案</span></div>
+      <div id="a113-tokens" class="stream-line good"><b>流式交付</b><span>逐 token 返回 → 首 token 更早</span></div>
+      <div id="a113-stream-note" class="note">总生成时间不缩短，感知等待缩短</div>
+      <div id="a113-reconnect" class="note">还要处理：断线重连 · 背压 · 结束标记</div>
+      <div id="a113-provider" class="boundary">LLM 响应是本地模拟，不是真实 provider</div>
+    </div>
+
+    <div class="fade" id="a113-a1-fade"></div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 22px; }
+    .gap-card { top: 70px; height: 620px; }
+    .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gap { padding: 22px 18px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .gap b { display: block; font-size: 30px; color: #1757ac; }
+    .gap span { display: block; margin-top: 10px; font-size: 21px; color: #444444; }
+    .principle { max-width: 536px; margin-top: 28px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 24px; font-weight: 800; }
+    .architecture-card { top: 70px; height: 900px; }
+    .component { display: grid; grid-template-columns: 48px 180px 1fr; gap: 12px; align-items: center; margin-top: 12px; padding: 17px 14px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .component em { font-style: normal; font-family: "JetBrains Mono", monospace; color: #666666; font-size: 19px; }
+    .component b { font-size: 22px; color: #1757ac; }
+    .component span { font-size: 19px; line-height: 1.35; color: #444444; }
+    .boundary { max-width: 536px; margin-top: 24px; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .stream-card { top: 70px; height: 760px; }
+    .stream-line { padding: 24px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .stream-line b { display: block; font-size: 30px; }
+    .stream-line span { display: block; margin-top: 12px; font-size: 22px; color: #444444; }
+    .stream-line.good { margin-top: 20px; background: #eaf7ee; border-color: #2E9E4F; }
+    .stream-line.good b { color: #006c10; }
+    .note { margin-top: 24px; text-align: center; font-size: 23px; line-height: 1.45; color: #444444; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a113-hook", { opacity: 0, duration: 0.25 }, 3.623);
+      tl.fromTo("#a113-gap", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 7.552);
+      tl.to("#a113-gap", { opacity: 0, duration: 0.3 }, 13.110);
+      tl.fromTo("#a113-architecture", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 13.410);
+      tl.fromTo("#a113-wiring", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 27.291);
+      tl.to("#a113-architecture", { opacity: 0, duration: 0.3 }, 32.295);
+      tl.fromTo("#a113-stream", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 32.595);
+      tl.fromTo("#a113-tokens", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 37.758);
+      tl.fromTo("#a113-stream-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 37.758);
+      tl.fromTo("#a113-reconnect", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 44.193);
+      tl.fromTo("#a113-provider", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 50.856);
+      tl.to("#a113-a1-fade", { opacity: 1, duration: 0.4 }, 54.445);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

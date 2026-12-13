@@ -1,0 +1,414 @@
+{
+  "verified_at": "2026-11-29",
+  "episode": "11-06",
+  "publication": {
+    "platform": "Xiaohongshu",
+    "published_at": "2026-11-30T08:07:00+08:00",
+    "title": "检索对了，AI为什么还答错？",
+    "title_units": 13.1,
+    "body_characters": 148,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#Transformer",
+      "#深度学习",
+      "#RAG",
+      "#向量检索"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verification": "Published URL contained published=true and the title was verified in the published-notes list"
+  },
+  "title": "Retrieval-Augmented Generation",
+  "project": "video-productions/11-06_RAG",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "source_facts": {
+    "lesson": "phases/11-llm-engineering/06-rag",
+    "demo_command": "python3 phases/11-llm-engineering/06-rag/code/main.py",
+    "demo_output": "video-productions/handoff/11-06/demo-output.txt",
+    "documents": 5,
+    "chunk_size_words": 50,
+    "chunk_overlap_words": 10,
+    "chunks": 15,
+    "vector_dimension": 270,
+    "enterprise_refund_top3": [
+      {
+        "source": "refund-policy.md",
+        "text": "60-day window",
+        "score": 0.3419
+      },
+      {
+        "source": "refund-policy.md",
+        "text": "5–7 business days",
+        "score": 0.2919
+      },
+      {
+        "source": "product-overview.md",
+        "text": "Enterprise plan",
+        "score": 0.1648
+      }
+    ],
+    "simple_generator_output": "Acme Corp Refund Policy",
+    "grounded_prompt_characters": 938,
+    "boundary": "The ranked examples use the course's normalized TF-IDF teaching baseline, not a neural semantic model. Retrieval success does not imply generation correctness."
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-06/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 179.6,
+    "rendered_duration_seconds": 179.6,
+    "duration_drift_seconds": 0.0,
+    "caption_offset_seconds": 3.2,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 41.606
+      },
+      {
+        "id": "act2",
+        "start": 44.906,
+        "duration": 33.261
+      },
+      {
+        "id": "act3",
+        "start": 78.167,
+        "duration": 59.837
+      },
+      {
+        "id": "act4",
+        "start": 138.004,
+        "duration": 41.596
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-06_OpenMotion_v1.mp4",
+    "sha256": "49b1b83037f28585bc6ef95508aaced45f9620fbcbf61879391884329e325438",
+    "size_bytes": 8642234,
+    "duration_seconds": 179.6,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5388,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 89.8,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 178.6,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.38725,
+      "integrated_lufs": -17.0,
+      "true_peak_dbtp": -1.25,
+      "loudness_range_lu": 2.1,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-06_OpenMotion_subtitled.mp4",
+    "sha256": "90316dae8f2d1d325e085553ea63109ad78fbeb3db708c043207ea2bd19d2471",
+    "size_bytes": 7957154,
+    "duration_seconds": 179.6,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 5388,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 89.8,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 178.6,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.387,
+      "integrated_lufs": -19.75,
+      "true_peak_dbtp": -3.48,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-06/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-06/narration.vtt",
+    "ass": "video-productions/handoff/11-06/narration.ass",
+    "parsed_cues": 33,
+    "ass_dialogues": 33,
+    "source_first_cue_start_seconds": 0.1,
+    "source_last_cue_end_seconds": 176.358,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 179.558,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2. Do not offset an already shifted VTT.",
+    "line_wrapping": "Manual token-aware wrapping; closing punctuation stays on the preceding line.",
+    "caption_lead_guard": "First caption must be within 0.35 s of detected first speech; shifted VTT input is rejected when the offset is applied again."
+  },
+  "audio": {
+    "source": "video-productions/11-06_RAG/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "source_duration_seconds": 179.6,
+    "first_speech_seconds": 3.370208,
+    "audio_correlation_with_source": 0.9999942697585377,
+    "audio_length_difference_seconds": 0.0,
+    "integrated_loudness_lufs": -19.75,
+    "true_peak_dbfs": -3.5,
+    "loudness_range_lu": 2.0,
+    "true_peak_dbtp": -3.48
+  },
+  "render": {
+    "render_job_id": "79263ee7-4c52-444a-b2e5-a62f33e13039",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 5388,
+    "elapsed_seconds": 37.2
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_openmotion_1106.py' -v",
+      "passed": 11,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 7,
+      "issues": 0
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "path": "video-productions/11-06_RAG/.hyperframes/"
+    },
+    "hyperframes": {
+      "command": "npx hyperframes check --json --snapshots",
+      "report": "video-productions/11-06_RAG/.hyperframes/artifacts/checks/a013c941-f86f-4af8-90d5-916c72326ab2.json",
+      "report_sha256": "58a5f95b78fb1a24eb0f1ba7a202cd6e59373a23d780b7eccd656cceb9cead80",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 0,
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "motion_warnings": 0,
+      "contrast_warnings": 0,
+      "contrast_checked": 36,
+      "contrast_passed": 36,
+      "craft_warnings": 36,
+      "craft_warning_codes": {
+        "dead_stretch": 26,
+        "line_unread": 5,
+        "text_below_floor": 5
+      }
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "file": "video-productions/handoff/11-06/cover.png",
+      "sha256": "4062d2efe2b62a8d8ae491b7a5141ce21619f26c5a48909934efe4141dd5996e",
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-06/xiaohongshu-cover.png",
+      "sha256": "5433c12c232a896fef567d4d6189880cb3063868f96bc9d00d0952c050a0e0f2",
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440",
+      "reviewed": true
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-06/contact-sheet.png",
+      "sha256": "b7d94ff7517de3f621b553462a9c62ca01dfe73871aa61044d1a1d39feb7ca2a",
+      "frames": 14,
+      "sample_times_seconds": [
+        0,
+        8,
+        20,
+        29.5,
+        45,
+        61,
+        80,
+        95,
+        115,
+        126.9,
+        143.5,
+        155,
+        165,
+        176
+      ],
+      "exact_frame_tile_matches": 14,
+      "reviewed": true
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-06/subtitle-contact.png",
+      "sha256": "69cc58760eaa4c6b4ca1c62d812f2adf388f6f00272ab562301db7199864742b",
+      "frames": 12,
+      "sample_times_seconds": [
+        0,
+        6,
+        18,
+        35,
+        60,
+        75,
+        95,
+        110,
+        126.9,
+        143.5,
+        155,
+        176
+      ],
+      "exact_frame_tile_matches": 12,
+      "reviewed": true
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-06/mobile-cover.png",
+        "sha256": "7e1fa00e98da508871d08406c01e527c9f60b167930a5f68c91bd483901167be",
+        "bytes": 85973,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero question hook and three-node flow",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-06/mobile-ranking.png",
+        "sha256": "f167d48111031f9bfa7cf9464573a67bbaae694dcf80b5318ad6f34a87bc6466",
+        "bytes": 149461,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 110,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "ranking filenames, scores, and noise label",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-06/mobile-cta.png",
+        "sha256": "14f22a7ded7fb3881391f9863b011611665ca7c1e4cd866b3eb798051dc92137",
+        "bytes": 72446,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 178.2,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "comment CTA and burned-caption separation",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-06/mobile-finetune-sync.png",
+        "sha256": "38ab138ef354449b6ab80e96b8d07590c5d8a11a94f352ffc2a623029dc2331f",
+        "bytes": 115674,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 29.5,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "fine-tuning tradeoff and narration alignment",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-06/mobile-tfidf-sync.png",
+        "sha256": "5c7d17d6230d14cc2116a18f2ffeb1599ddb95217bd15f9ba08c12f1cd870f1c",
+        "bytes": 95166,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 61,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "TF-IDF teaching baseline and narration alignment",
+        "reviewed": true
+      }
+    ],
+    "findings": [
+      "The frame-zero question hook is visible before narration and fits the mobile-safe center column.",
+      "The final CTA and burned captions occupy separate regions in the inspected mobile crop.",
+      "Long captions remain inside the 608 px center crop without starting a line with closing punctuation.",
+      "All subtitle contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "preview": {
+    "url": "http://127.0.0.1:3016/#project/11-06_RAG",
+    "http_status_at_verification": 200,
+    "scope": "Available during the production session; process lifetime is not guaranteed."
+  },
+  "warnings": [
+    "36 non-blocking craft warnings remain: 26 dead stretches, 5 line-read-duration findings, and 5 text-below-floor findings.",
+    "CJK rendering uses the local system sans-serif fallback; another machine may produce different metrics unless a CJK font file is bundled.",
+    "The simple generator failure is intentional teaching-baseline behavior, not a production model defect.",
+    "Contact-sheet image viewers may cache large previews; stored PNG pixels were verified directly against exact extracted frames."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-06/media-verification.json"
+}

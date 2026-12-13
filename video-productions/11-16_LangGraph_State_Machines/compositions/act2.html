@@ -1,0 +1,91 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="58.783">
+    <div class="kicker">02 · 状态、节点、边与四构件 ReAct 图</div>
+
+    <div id="a116-schema" class="card schema-card">
+      <div class="label">一张 StateGraph 只有三样东西</div>
+      <div id="a116-tabs" class="tabs">
+        <div class="tab"><b>状态</b><span>一个字典</span></div>
+        <div class="tab"><b>节点</b><span>state → 更新</span></div>
+        <div class="tab"><b>边</b><span>决定下一步</span></div>
+      </div>
+      <div id="a116-code" class="code"><span class="kw">class</span> State(TypedDict):<br>&nbsp;&nbsp;messages: Annotated[<br>&nbsp;&nbsp;&nbsp;&nbsp;list[Msg], add_messages]</div>
+      <div id="a116-reducer" class="note">默认字段覆盖 · messages 必须用 add_messages 追加</div>
+      <div id="a116-bug" class="warn">忘了 reducer → 第二个节点覆盖第一个 · 丢掉半轮对话</div>
+      <div id="a116-node" class="row"><b>节点</b><span>state 进，部分更新出：调用模型、运行工具、做摘要</span></div>
+      <div id="a116-edge" class="row"><b>边</b><span>静态边只去一个地方 · 条件边按模型输出分支</span></div>
+    </div>
+
+    <div id="a116-react" class="card react-card">
+      <div class="label">生产级 ReAct 图 · 四个构件</div>
+      <div id="a116-seq" class="seq">agent <em>→</em> tools <em>→</em> agent</div>
+      <div class="comp-grid">
+        <div id="a116-c1" class="comp agent"><b>agent 节点</b><span>用消息历史调模型，可能返回 tool_calls</span></div>
+        <div id="a116-c2" class="comp tools"><b>tools 节点</b><span>执行每条 tool_call，把结果写成 tool 消息</span></div>
+        <div id="a116-c3" class="comp cond"><b>条件边</b><span>最后一条有 tool_calls 就去 tools，否则 END</span></div>
+        <div id="a116-c4" class="comp static"><b>静态边</b><span>tools 执行完，回到 agent 继续想</span></div>
+      </div>
+      <div id="a116-idea" class="principle">Thought → Action → Observation → Thought</div>
+      <div id="a116-lines" class="note">大约 40 行代码，就是一个完整的 ReAct 循环</div>
+      <div id="a116-compile" class="code small">compile(checkpointer, interrupt_before=["tools"])</div>
+    </div>
+    <div class="fade" id="a116-a2-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 16px; }
+    .schema-card { top: 70px; height: 840px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; opacity: 0; }
+    .tab { padding: 14px 8px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; text-align: center; }
+    .tab b { display: block; font-size: 22px; color: #1757ac; }
+    .tab span { display: block; margin-top: 4px; font-size: 17px; color: #555555; }
+    .code { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: #191919; color: #eaeaea; font-family: "JetBrains Mono", monospace; font-size: 22px; line-height: 1.5; opacity: 0; }
+    .code .kw { color: #8ce6a6; }
+    .note { margin-top: 16px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .warn { margin-top: 16px; padding: 14px; border: 2px solid #dc3c3d; border-radius: 12px; background: #fff1f1; text-align: center; font-size: 20px; line-height: 1.4; font-weight: 700; color: #b52b2c; opacity: 0; }
+    .row { margin-top: 14px; padding: 14px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 21px; color: #24292f; }
+    .row span { display: block; margin-top: 4px; font-size: 18px; line-height: 1.4; color: #444444; }
+    .react-card { top: 70px; height: 820px; }
+    .seq { margin-top: 4px; padding: 14px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 25px; opacity: 0; }
+    .seq em { font-style: normal; color: #8ce6a6; }
+    .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+    .comp { padding: 16px; border: 2px solid #191919; border-radius: 14px; opacity: 0; }
+    .comp b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #24292f; }
+    .comp span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .comp.agent { background: #f4f7fb; border-color: #257de0; }
+    .comp.tools { background: #fff4df; border-color: #f47230; }
+    .comp.cond { background: #eaf7ee; border-color: #2E9E4F; }
+    .comp.static { background: #f3eefb; border-color: #7a4fd0; }
+    .principle { max-width: 536px; margin-top: 18px; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .code.small { margin-top: 16px; font-size: 19px; text-align: center; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a116-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a116-schema", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a116-tabs", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a116-code", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.359);
+      tl.fromTo("#a116-reducer", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.674);
+      tl.fromTo("#a116-bug", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.457);
+      tl.fromTo("#a116-node", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 21.131);
+      tl.fromTo("#a116-edge", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 27.229);
+      tl.to("#a116-schema", { opacity: 0, duration: 0.3 }, 32.526);
+      tl.fromTo("#a116-react", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 32.826);
+      tl.fromTo("#a116-seq", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 32.826);
+      tl.fromTo("#a116-c1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 32.826);
+      tl.fromTo("#a116-c2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 32.826);
+      tl.fromTo("#a116-c3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 32.826);
+      tl.fromTo("#a116-c4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 32.826);
+      tl.fromTo("#a116-idea", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 39.848);
+      tl.fromTo("#a116-lines", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 47.359);
+      tl.fromTo("#a116-compile", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 52.642);
+      tl.to("#a116-a2-fade", { opacity: 1, duration: 0.4 }, 58.383);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

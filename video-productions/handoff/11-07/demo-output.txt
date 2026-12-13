@@ -1,0 +1,162 @@
+=================================================================
+STEP 1: BM25 Keyword Search
+=================================================================
+  Query: What was revenue last quarter?
+  BM25 top-5:
+    #1 [earnings] score=4.9526 | to 14,200 from 11,800 in Q3 2024. Net retention rate was 118%. Operati...
+    #2 [earnings] score=3.5542 | Acme Corp Q3 2025 Earnings Report. Total revenue for Q3 2025 was $47.2...
+    #3 [refund] score=0.0000 | Acme Corp Refund Policy. All standard plan customers are eligible for ...
+    #4 [refund] score=0.0000 | within 5-7 business days and returned to the original payment method. ...
+    #5 [refund] score=0.0000 | cancelled mid-term will receive a pro-rated credit for the remaining m...
+
+=================================================================
+STEP 2: Vector Search vs BM25
+=================================================================
+
+  Query: What is the refund policy for enterprise customers?
+    Vector #1: [refund] score=0.3538
+    BM25   #1: [refund] score=4.7151
+    AGREE
+
+  Query: What was revenue last quarter?
+    Vector #1: [earnings] score=0.3773
+    BM25   #1: [earnings] score=4.9526
+    AGREE
+
+  Query: How is data encrypted?
+    Vector #1: [security] score=0.3858
+    BM25   #1: [security] score=4.0289
+    AGREE
+
+  Query: What are the API rate limits for enterprise?
+    Vector #1: [api] score=0.4401
+    BM25   #1: [api] score=8.1779
+    AGREE
+
+  Query: What happens if uptime falls below SLA?
+    Vector #1: [uptime] score=0.4925
+    BM25   #1: [uptime] score=9.6531
+    AGREE
+
+=================================================================
+STEP 3: Reciprocal Rank Fusion (Hybrid Search)
+=================================================================
+  Query: What was revenue last quarter?
+
+  Vector top-3:
+    #1 [earnings] 0.3773
+    #2 [earnings] 0.1609
+    #3 [refund] 0.0000
+
+  BM25 top-3:
+    #1 [earnings] 4.9526
+    #2 [earnings] 3.5542
+    #3 [refund] 0.0000
+
+  RRF fused top-5:
+    #1 [earnings] rrf=0.0328 | to 14,200 from 11,800 in Q3 2024. Net retention rate was 118...
+    #2 [earnings] rrf=0.0323 | Acme Corp Q3 2025 Earnings Report. Total revenue for Q3 2025...
+    #3 [refund] rrf=0.0317 | Acme Corp Refund Policy. All standard plan customers are eli...
+    #4 [refund] rrf=0.0312 | within 5-7 business days and returned to the original paymen...
+    #5 [refund] rrf=0.0308 | cancelled mid-term will receive a pro-rated credit for the r...
+
+=================================================================
+STEP 4: Reranking
+=================================================================
+  Query: enterprise refund policy
+
+  Before reranking (top-5):
+    #1 [refund] score=0.0328 | Acme Corp Refund Policy. All standard plan customers are eli...
+    #2 [refund] score=0.0323 | within 5-7 business days and returned to the original paymen...
+    #3 [api] score=0.0317 | notifications on Professional and Enterprise plans. API vers...
+    #4 [security] score=0.0310 | AWS us-east-1 and eu-west-1 regions. Data residency can be c...
+    #5 [product] score=0.0310 | per month per user. The Enterprise plan includes everything ...
+
+  After reranking (top-5):
+    #1 [refund] score=5.1639 | Acme Corp Refund Policy. All standard plan customers are eli...
+    #2 [refund] score=1.6613 | within 5-7 business days and returned to the original paymen...
+    #3 [api] score=1.6587 | notifications on Professional and Enterprise plans. API vers...
+    #4 [security] score=1.6550 | AWS us-east-1 and eu-west-1 regions. Data residency can be c...
+    #5 [product] score=1.6550 | per month per user. The Enterprise plan includes everything ...
+
+=================================================================
+STEP 5: HyDE (Hypothetical Document Embeddings)
+=================================================================
+  Query: How much money did the company make?
+  (Note: query uses 'money', docs use 'revenue' and 'earnings')
+
+  Hypothesis: To address 'How much money did the company make?': The process involves several steps. First, you ne...
+
+  Direct search top-3:
+    #1 [refund] 0.3069
+    #2 [api] 0.2203
+    #3 [uptime] 0.2129
+
+  HyDE search top-3:
+    #1 [refund] 0.3052
+    #2 [uptime] 0.2189
+    #3 [api] 0.1936
+
+=================================================================
+STEP 6: Parent-Child Chunking
+=================================================================
+  Total words: 555
+  Parent chunks: 6 (100 words each)
+  Child chunks: 23 (25 words each)
+  Ratio: 3.8 children per parent
+
+  Query: enterprise refund 60 days
+
+  Matched children:
+    Child #0 (score=0.4003):
+      Child text: Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+      Parent #0: Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+    Child #1 (score=0.2277):
+      Child text: 60-day refund window with pro-rated refunds calculated from the date of cancella...
+      Parent #0: Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+    Child #2 (score=0.2216):
+      Child text: method. No refunds are available after the refund window closes. Customers must ...
+      Parent #0: Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+
+=================================================================
+STEP 7: Faithfulness Evaluation
+=================================================================
+  Context: 3 chunks about refund policy
+
+  Good answer: "Enterprise customers receive a 60-day refund window. Refunds are pro-rated from ..."
+  Faithfulness: 1.00
+  All claims grounded in context.
+
+  Bad answer: "Enterprise customers receive a 90-day refund window. Refunds are processed insta..."
+  Faithfulness: 0.67
+  Ungrounded claims:
+    - "There is a $50 processing fee"
+
+=================================================================
+STEP 8: Full Advanced RAG Pipeline Comparison
+=================================================================
+  Query                                           Vector     BM25   Hybrid   Rerank
+  -----------------------------------------------------------------------------
+  What is the refund policy for enterprise?          HIT      HIT      HIT      HIT
+  What was Q3 revenue?                               HIT      HIT      HIT      HIT
+  How is customer data encrypted?                    HIT      HIT      HIT      HIT
+  What are the API rate limits?                      HIT      HIT      HIT      HIT
+  What is the uptime guarantee?                      HIT      HIT      HIT      HIT
+
+=================================================================
+SUMMARY
+=================================================================
+  Advanced RAG techniques:
+    1. BM25 keyword search catches exact term matches
+    2. Hybrid search (vector + BM25 + RRF) combines both signals
+    3. Reranking scores candidates more carefully with cross-attention
+    4. HyDE bridges the query-document vocabulary gap
+    5. Parent-child chunking: precise search, rich context
+    6. Faithfulness evaluation catches hallucinated claims
+
+  In production:
+    - Replace TF-IDF with neural embeddings
+    - Replace the simple reranker with a cross-encoder model
+    - Replace HyDE templates with actual LLM hypothesis generation
+    - Add metadata filtering before search
+    - Evaluate with Recall@k and faithfulness on a test set

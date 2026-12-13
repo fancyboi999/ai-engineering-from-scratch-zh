@@ -1,0 +1,101 @@
+============================================================
+VIT PATCH-TOKEN GEOMETRY CALCULATOR (Phase 12, Lesson 01)
+============================================================
+
+Toy image patch tokenization (8x8 grayscale, patch_size=4)
+------------------------------------------------------------
+pixel grid (row 0..7):
+    0   1   2   3   4   5   6   7
+    8   9  10  11  12  13  14  15
+   16  17  18  19  20  21  22  23
+   24  25  26  27  28  29  30  31
+   32  33  34  35  36  37  38  39
+   40  41  42  43  44  45  46  47
+   48  49  50  51  52  53  54  55
+   56  57  58  59  60  61  62  63
+
+patches (4 total, each length 16):
+  patch 0: [0, 1, 2, 3, 8, 9, 10, 11, 16, 17, 18, 19, 24, 25, 26, 27]
+  patch 1: [4, 5, 6, 7, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31]
+  patch 2: [32, 33, 34, 35, 40, 41, 42, 43, 48, 49, 50, 51, 56, 57, 58, 59]
+  patch 3: [36, 37, 38, 39, 44, 45, 46, 47, 52, 53, 54, 55, 60, 61, 62, 63]
+
+linear projection (P*P=16 -> hidden=4):
+  token 0: [8, -31, -35, -4]
+  token 1: [0, -35, -35, 0]
+  token 2: [-56, -63, -35, 28]
+  token 3: [-64, -67, -35, 32]
+→ 4 tokens of dim 4 ready for the transformer.
+
+ViT-B/16 @ 224
+------------------------------------------------------------
+  image            : 224x224
+  patch size       : 16
+  grid             : 14x14
+  seq length       : 197 (incl CLS, 0 registers)
+  hidden / depth   : 768 / 12
+  patch embed      : 590.6K
+  position embed   : 151.3K
+  blocks total     : 85.1M
+  ** total params **: 85.8M
+  flops / forward  : 28.60B
+
+ViT-L/14 @ 336 (CLIP)
+------------------------------------------------------------
+  image            : 336x336
+  patch size       : 14
+  grid             : 24x24
+  seq length       : 577 (incl CLS, 0 registers)
+  hidden / depth   : 1024 / 24
+  patch embed      : 603.1K
+  position embed   : 590.8K
+  blocks total     : 302.3M
+  ** total params **: 303.5M
+  flops / forward  : 306.78B
+
+DINOv2 ViT-g/14 @ 224
+------------------------------------------------------------
+  image            : 224x224
+  patch size       : 14
+  grid             : 16x16
+  seq length       : 261 (incl CLS, 4 registers)
+  hidden / depth   : 1536 / 40
+  patch embed      : 904.7K
+  position embed   : 400.9K
+  blocks total     : 1.13B
+  ** total params **: 1.13B
+  flops / forward  : 500.99B
+
+SigLIP SO400m/14 @ 378
+------------------------------------------------------------
+  image            : 378x378
+  patch size       : 14
+  grid             : 27x27
+  seq length       : 733 (incl no CLS, 4 registers)
+  hidden / depth   : 1152 / 27
+  patch embed      : 678.5K
+  position embed   : 844.4K
+  blocks total     : 430.4M
+  ** total params **: 431.9M
+  flops / forward  : 558.72B
+
+Qwen2.5-VL ViT @ 896x896
+------------------------------------------------------------
+  image            : 896x896
+  patch size       : 14
+  grid             : 64x64
+  seq length       : 4097 (incl CLS, 0 registers)
+  hidden / depth   : 1280 / 32
+  patch embed      : 753.9K
+  position embed   : 5.2M
+  blocks total     : 629.7M
+  ** total params **: 635.7M
+  flops / forward  : 5671.08B
+
+============================================================
+KEY RATIOS
+------------------------------------------------------------
+  ViT-B/16 @ 224    seq length: 197
+  Qwen2.5-VL @ 896  seq length: 4097
+  ratio: 20.8x more tokens
+  That is why high-resolution VLMs need token-merging or pooling.

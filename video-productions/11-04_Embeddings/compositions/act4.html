@@ -1,0 +1,78 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="35.694">
+    <div class="kicker">04 · 失败案例与验收指标</div>
+    <div id="a4-query" class="query"><span>换一个查询</span><b>How much does the Professional plan cost?</b><small>专业版多少钱？</small></div>
+
+    <div id="a4-wrong" class="wrong-card"><div class="tag">Top 1 · 错误命中</div><b>refund-policy.md</b><span>0.2488</span></div>
+    <div id="a4-expected" class="expected-card"><div class="tag">应该出现</div><b>product-overview.md</b><span>没有进 Top 3</span></div>
+    <div id="a4-synonym" class="synonym-card"><b>付款同义句</b><span>TF-IDF cosine = <strong>0.0000</strong></span></div>
+    <div id="a4-reason" class="reason">TF-IDF 看不到词之间的语义关系</div>
+    <div id="a4-warning" class="warning">分数高 ≠ 答案对</div>
+
+    <div id="a4-eval-title" class="section-title">上线前：用带标准答案的查询集评估</div>
+    <div id="a4-precision" class="metric"><div class="formula">Precision@k</div><b>前 k 条里，有多少相关？</b><div class="example">相关结果数 / k</div></div>
+    <div id="a4-recall" class="metric"><div class="formula">Recall</div><b>所有相关文档，找回多少？</b><div class="example">找回的相关数 / 全部相关数</div></div>
+    <div id="a4-tune" class="tune">模型 · 分块 · 检索 · 重排</div>
+    <div id="a4-conclusion" class="conclusion">相似度是信号，不是正确性证明</div>
+    <div id="a4-cta" class="cta">你的检索系统，现在用什么指标验收？</div>
+    <div id="a4-sub" class="sub">评论区聊聊</div>
+    <div class="fade" id="a4-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "CJK", "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .query { position: absolute; left: 210px; top: 135px; width: 1500px; height: 160px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 24px 34px; opacity: 0; }
+    .query span { display: block; font-size: 20px; color: #666666; }
+    .query b { display: block; margin-top: 8px; font-size: 34px; }
+    .query small { display: block; margin-top: 6px; font-size: 22px; color: #666666; }
+    .wrong-card, .expected-card { position: absolute; top: 360px; width: 690px; height: 250px; border: 3px solid #191919; border-radius: 22px; padding: 30px 36px; opacity: 0; }
+    .wrong-card { left: 150px; background: #fff1f1; border-color: #dc3c3d; }
+    .expected-card { left: 1080px; background: #f9f9f9; border-style: dashed; }
+    .tag { font-size: 22px; color: #666666; }
+    .wrong-card b, .expected-card b { display: block; margin-top: 44px; font-family: "JetBrains Mono", monospace; font-size: 31px; }
+    .wrong-card span, .expected-card span { display: block; margin-top: 18px; font-size: 27px; font-weight: 700; }
+    .wrong-card span { color: #dc3c3d; }
+    .expected-card span { color: #666666; }
+    .synonym-card { position: absolute; left: 510px; top: 670px; width: 900px; height: 120px; border: 2px solid #c2c2c2; border-radius: 16px; background: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; opacity: 0; }
+    .synonym-card b { font-size: 27px; }
+    .synonym-card span { font-family: "JetBrains Mono", monospace; font-size: 25px; color: #3a3f43; }
+    .synonym-card strong { color: #dc3c3d; }
+    .reason { position: absolute; left: 460px; top: 820px; width: 1000px; text-align: center; font-size: 29px; color: #3a3f43; opacity: 0; }
+    .warning { position: absolute; left: 560px; top: 885px; width: 800px; text-align: center; font-size: 42px; font-weight: 700; color: #dc3c3d; opacity: 0; }
+    .section-title { position: absolute; left: 330px; top: 150px; width: 1260px; text-align: center; font-size: 36px; font-weight: 700; opacity: 0; }
+    .metric { position: absolute; top: 290px; width: 720px; height: 370px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 34px 40px; opacity: 0; }
+    #a4-precision { left: 170px; } #a4-recall { left: 1030px; background: #f4f7fb; }
+    .formula { font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 700; color: #1757ac; }
+    .metric b { display: block; margin-top: 62px; font-size: 31px; line-height: 1.45; }
+    .example { margin-top: 30px; font-size: 24px; color: #666666; }
+    .tune { position: absolute; left: 480px; top: 730px; width: 960px; text-align: center; font-size: 30px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .conclusion { position: absolute; left: 410px; top: 815px; width: 1100px; text-align: center; font-size: 32px; font-weight: 700; color: #006c10; opacity: 0; }
+    .cta { position: absolute; left: 310px; top: 740px; width: 1300px; text-align: center; font-size: 35px; font-weight: 700; opacity: 0; }
+    .sub { position: absolute; left: 710px; top: 820px; width: 500px; text-align: center; font-size: 25px; color: #666666; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a4-fade", { opacity: 0, duration: 0.45 }, 0);
+      tl.fromTo("#a4-query", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 0.2);
+      tl.fromTo("#a4-wrong", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.8);
+      tl.fromTo("#a4-expected", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }, 6.7);
+      tl.fromTo("#a4-synonym", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 9.9);
+      tl.fromTo("#a4-reason", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.3);
+      tl.fromTo("#a4-warning", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4 }, 18.3);
+      tl.to("#a4-query, #a4-wrong, #a4-expected, #a4-synonym, #a4-reason, #a4-warning", { opacity: 0, duration: 0.35 }, 20.5);
+      tl.fromTo("#a4-eval-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 21.0);
+      tl.fromTo("#a4-precision", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4 }, 24.7);
+      tl.fromTo("#a4-recall", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.4 }, 28.1);
+      tl.fromTo("#a4-tune", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.4);
+      tl.fromTo("#a4-conclusion", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.4);
+      tl.to("#a4-eval-title, #a4-precision, #a4-recall, #a4-tune, #a4-conclusion", { opacity: 0, duration: 0.3 }, 30.8);
+      tl.fromTo("#a4-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 31.2);
+      tl.fromTo("#a4-sub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.3);
+      tl.to("#a4-fade", { opacity: 1, duration: 0.45 }, 35.2);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

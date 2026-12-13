@@ -1,0 +1,42 @@
+============================================================
+BLIP-2 Q-FORMER CROSS-ATTENTION TOY (Phase 12, Lesson 03)
+============================================================
+
+DEMO: 8 queries attending over 64 patches
+------------------------------------------------------------
+
+attention-weight summary (softmax over 64 patches)
+------------------------------------------------------------
+  query 0: entropy 0.000/4.159, top-5 p46(1.000), p52(0.000), p50(0.000), p38(0.000), p31(0.000)
+  query 1: entropy 0.016/4.159, top-5 p57(0.998), p50(0.002), p41(0.000), p12(0.000), p49(0.000)
+  query 2: entropy 0.063/4.159, top-5 p06(0.990), p30(0.006), p29(0.003), p46(0.000), p58(0.000)
+  query 3: entropy 0.005/4.159, top-5 p13(0.999), p58(0.001), p11(0.000), p16(0.000), p61(0.000)
+  query 4: entropy 0.027/4.159, top-5 p20(0.996), p30(0.004), p45(0.000), p47(0.000), p17(0.000)
+  query 5: entropy 0.733/4.159, top-5 p13(0.536), p33(0.456), p58(0.007), p21(0.001), p18(0.000)
+  query 6: entropy 0.000/4.159, top-5 p57(1.000), p13(0.000), p27(0.000), p41(0.000), p37(0.000)
+  query 7: entropy 0.747/4.159, top-5 p19(0.542), p62(0.447), p08(0.010), p16(0.001), p56(0.000)
+  mean entropy: 0.199  (uniform baseline: 4.159)
+
+output: 8 tokens of dim 24 -> ready for LLM
+first token (trimmed): [-1.81, -35.66, -19.17, -32.65, -1.97, -15.36, -28.89, -29.87]
+
+DEMO: queries initialized from specific patches -> concentration
+------------------------------------------------------------
+  query_i should attend highest to patch[favored[i]]:
+    query 0: top patch 5 (favored 5) weight 0.199 (YES)
+    query 1: top patch 17 (favored 17) weight 0.155 (YES)
+    query 2: top patch 33 (favored 33) weight 0.259 (YES)
+    query 3: top patch 48 (favored 48) weight 0.603 (YES)
+    query 4: top patch 60 (favored 60) weight 0.365 (YES)
+    query 5: top patch 2 (favored 2) weight 0.482 (YES)
+    query 6: top patch 11 (favored 11) weight 0.857 (YES)
+    query 7: top patch 27 (favored 27) weight 0.309 (YES)
+
+============================================================
+TAKEAWAYS
+------------------------------------------------------------
+  · queries are the fixed learnable parameters of the bridge
+  · cross-attention maps (32 queries, 256 patches) -> 32 summaries
+  · project to LLM hidden dim -> prepend to text input
+  · BLIP-2 stage 1 trains bridge with ITC+ITM+ITG; no LLM
+  · BLIP-2 stage 2 trains bridge + projector with LM loss

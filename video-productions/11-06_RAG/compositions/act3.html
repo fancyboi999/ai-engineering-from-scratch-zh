@@ -1,0 +1,123 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="59.837">
+    <div class="kicker">03 · 在线查询：检索、接地与生成边界</div>
+
+    <div id="a63-query" class="query-card"><div class="label">在线输入</div><b>What is the refund policy<br>for enterprise customers?</b><span>企业版退款政策是什么？</span></div>
+    <div id="a63-cosine" class="cosine-card">
+      <div class="formula">cosine(a, b)</div>
+      <svg viewBox="0 0 520 220" aria-label="查询向量与文档向量的余弦相似度">
+        <line class="axis" x1="70" y1="180" x2="450" y2="180"/>
+        <line class="axis" x1="70" y1="180" x2="70" y2="30"/>
+        <line class="vec blue" x1="70" y1="180" x2="410" y2="55"/>
+        <line class="vec orange" x1="70" y1="180" x2="250" y2="45"/>
+        <circle class="origin" cx="70" cy="180" r="7"/>
+      </svg>
+      <p>问题与文档块，在同一个向量空间比较方向</p>
+    </div>
+    <div id="a63-hnsw" class="hnsw-card"><small>生产系统</small><b>HNSW 近似最近邻</b><span>本课先用暴力搜索讲原理</span></div>
+    <div id="a63-topk" class="topk-card"><div class="label">检索 depth</div><b>top_k = 3</b><span>取最相似的前 3 个块</span></div>
+
+    <div id="a63-ranking" class="ranking">
+      <div class="rank-head"><span>真实 TF-IDF 演示</span><b>企业版退款问题</b></div>
+      <div class="rank-row"><em>01</em><div><b>refund-policy.md</b><small>60-day window</small></div><strong>0.3419</strong></div>
+      <div class="rank-row"><em>02</em><div><b>refund-policy.md</b><small>5–7 business days</small></div><strong>0.2919</strong></div>
+      <div class="rank-row noise"><em>03</em><div><b>product-overview.md</b><small>Enterprise plan</small></div><strong>0.1648</strong></div>
+    </div>
+    <div id="a63-noise" class="noise-note">Top 3 里也会有噪声：同一文档占两名，第三名偏题</div>
+
+    <div id="a63-prompt" class="prompt-card">
+      <div class="label">增强 prompt</div>
+      <div class="code-line">Answer based ONLY on this context.</div>
+      <div class="code-line muted">[Source 1] Enterprise: 60-day window…</div>
+      <div class="code-line muted">[Source 2] Refunds: 5–7 business days…</div>
+      <div class="code-line question">Question: enterprise refund policy?</div>
+      <div class="code-line answer">Answer:</div>
+    </div>
+    <div id="a63-abstain" class="abstain-card"><small>上下文没有答案时</small><b>信息不足，就明确说不知道</b><span>I don't have enough information.</span></div>
+    <div id="a63-sources" class="sources-card"><div class="label">可追溯输出</div><b>Source 1 · refund-policy.md</b><span>用户可以点回原文档核对</span></div>
+    <div id="a63-baseline" class="baseline-card"><small>教学基线的简单生成器</small><b>“Acme Corp Refund Policy”</b><span>只抽出标题，没有给出 60 天政策</span></div>
+    <div id="a63-conclusion" class="conclusion">检索命中 ≠ 生成正确</div>
+    <div class="fade" id="a63-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .label { font-size: 22px; color: #666666; margin-bottom: 16px; }
+    .query-card, .cosine-card, .hnsw-card, .topk-card, .prompt-card, .abstain-card, .sources-card, .baseline-card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .query-card { top: 190px; height: 380px; }
+    .query-card b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 1.45; }
+    .query-card span { display: block; margin-top: 28px; font-size: 25px; color: #666666; }
+    .cosine-card { top: 140px; height: 610px; }
+    .formula { font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 700; color: #1757ac; }
+    .cosine-card svg { width: 100%; height: 260px; margin-top: 30px; }
+    .axis { stroke: #b8b8b8; stroke-width: 3; }
+    .vec { stroke-width: 7; stroke-linecap: round; }
+    .blue { stroke: #257de0; } .orange { stroke: #f47230; }
+    .origin { fill: #191919; }
+    .cosine-card p { margin-top: 24px; text-align: center; font-size: 25px; line-height: 1.5; color: #555555; }
+    .hnsw-card, .topk-card { top: 230px; height: 340px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .hnsw-card { background: #f4f7fb; }
+    .topk-card { background: #eaf7ee; border-color: #2E9E4F; }
+    .hnsw-card small, .topk-card .label { font-size: 22px; color: #666666; }
+    .hnsw-card b, .topk-card b { display: block; margin-top: 30px; font-family: "JetBrains Mono", monospace; font-size: 39px; }
+    .hnsw-card span, .topk-card span { display: block; margin-top: 28px; font-size: 25px; color: #555555; }
+    .ranking { position: absolute; left: 656px; top: 150px; width: 608px; opacity: 0; }
+    .rank-head { padding: 24px 28px; border: 3px solid #191919; border-radius: 18px; background: #191919; color: #ffffff; }
+    .rank-head span { display: block; font-size: 20px; color: #cfcfcf; }
+    .rank-head b { display: block; margin-top: 8px; font-size: 27px; }
+    .rank-row { display: grid; grid-template-columns: 58px 1fr 112px; align-items: center; gap: 16px; height: 128px; margin-top: 16px; padding: 18px 22px; border: 3px solid #191919; border-radius: 18px; background: #ffffff; }
+    .rank-row em { font-family: "JetBrains Mono", monospace; font-size: 24px; font-style: normal; color: #666666; }
+    .rank-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; white-space: nowrap; }
+    .rank-row small { display: block; margin-top: 8px; font-size: 20px; color: #666666; }
+    .rank-row strong { font-family: "JetBrains Mono", monospace; font-size: 27px; text-align: right; color: #006c10; }
+    .rank-row.noise { border-style: dashed; background: #fff7f7; }
+    .rank-row.noise strong { color: #dc3c3d; }
+    .noise-note { position: absolute; left: 656px; top: 700px; width: 608px; text-align: center; font-size: 28px; line-height: 1.5; font-weight: 700; color: #dc3c3d; opacity: 0; }
+    .prompt-card { top: 150px; height: 560px; background: #f7f7f7; }
+    .code-line { padding: 13px 16px; margin-top: 10px; border-radius: 8px; background: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.4; }
+    .code-line.muted { color: #555555; }
+    .code-line.question { margin-top: 22px; color: #1757ac; }
+    .code-line.answer { border: 2px solid #2E9E4F; color: #006c10; font-weight: 700; }
+    .abstain-card { top: 230px; height: 390px; background: #fff8e8; border-color: #f47230; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+    .abstain-card small, .sources-card .label, .baseline-card small { font-size: 22px; color: #666666; }
+    .abstain-card b { display: block; margin-top: 28px; font-size: 35px; line-height: 1.4; }
+    .abstain-card span { display: block; margin-top: 30px; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #b45309; }
+    .sources-card { top: 240px; height: 360px; background: #eaf7ee; border-color: #2E9E4F; }
+    .sources-card b { display: block; margin-top: 36px; font-family: "JetBrains Mono", monospace; font-size: 28px; }
+    .sources-card span { display: block; margin-top: 28px; font-size: 25px; color: #555555; }
+    .baseline-card { top: 200px; height: 430px; background: #fff4f4; border-color: #dc3c3d; }
+    .baseline-card b { display: block; margin-top: 36px; font-family: "JetBrains Mono", monospace; font-size: 29px; }
+    .baseline-card span { display: block; margin-top: 34px; font-size: 26px; line-height: 1.5; color: #dc3c3d; }
+    .conclusion { position: absolute; left: 656px; top: 820px; width: 608px; text-align: center; font-size: 46px; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a63-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a63-query", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 0.2);
+      tl.to("#a63-query", { opacity: 0, duration: 0.3 }, 2.55);
+      tl.fromTo("#a63-cosine", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.9);
+      tl.fromTo("#a63-cosine .vec", { strokeDasharray: 500, strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.15 }, 3.2);
+      tl.to("#a63-cosine", { opacity: 0, duration: 0.3 }, 8.05);
+      tl.fromTo("#a63-hnsw", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }, 8.4);
+      tl.to("#a63-hnsw", { opacity: 0, duration: 0.3 }, 15.15);
+      tl.fromTo("#a63-topk", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }, 15.5);
+      tl.to("#a63-topk", { opacity: 0, duration: 0.3 }, 19.7);
+      tl.fromTo("#a63-ranking", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 20.0);
+      tl.fromTo("#a63-noise", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 26.8);
+      tl.to("#a63-ranking, #a63-noise", { opacity: 0, duration: 0.3 }, 33.15);
+      tl.fromTo("#a63-prompt", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 33.5);
+      tl.to("#a63-prompt", { opacity: 0, duration: 0.3 }, 38.65);
+      tl.fromTo("#a63-abstain", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 39.0);
+      tl.to("#a63-abstain", { opacity: 0, duration: 0.3 }, 44.35);
+      tl.fromTo("#a63-sources", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 44.7);
+      tl.to("#a63-sources", { opacity: 0, duration: 0.3 }, 48.35);
+      tl.fromTo("#a63-baseline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 48.7);
+      tl.fromTo("#a63-conclusion", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4 }, 54.7);
+      tl.to("#a63-baseline, #a63-conclusion", { opacity: 0, duration: 0.3 }, 59.35);
+      tl.to("#a63-fade", { opacity: 1, duration: 0.45 }, 59.35);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,50 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.3">
+    <div id="t1201-cover" class="cover">
+      <div class="cover-question">一张 224 的图，<br>凭什么是 197 个 token？</div>
+      <div class="cover-flow">
+        <div class="cover-node pix"><small>摊平</small><b>224×224×3</b></div>
+        <div class="cover-node patch"><small>切 patch</small><b>16×16</b></div>
+        <div class="cover-node grid"><small>网格</small><b>14×14</b></div>
+        <div class="cover-node cls"><small>加 CLS</small><b>197</b></div>
+      </div>
+      <div class="cover-tag">标准库几何计算器 · 示例</div>
+      <div class="cover-note">一张图，凭什么是 197 个 token？</div>
+    </div>
+    <div id="t1201-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">图像怎么变成 token</div>
+      <div class="course-rule" id="t1201-rule"></div>
+      <div class="course-chapter">阶段 12 · 多模态 AI　第 01 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    [data-composition-id="title"] * { box-sizing: border-box; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 188px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+    .cover-flow { position: absolute; left: 656px; top: 400px; width: 608px; height: 280px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px; }
+    .cover-node { border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; text-align: center; }
+    .cover-node small { font-size: 28px; font-weight: 700; color: #444444; }
+    .cover-node b { font-family: "JetBrains Mono", monospace; font-size: 32px; line-height: 1.2; }
+    .cover-node.pix { background: #f7f7f7; }
+    .cover-node.patch { background: #fff4df; border-color: #f47230; }
+    .cover-node.grid { background: #f4f7fb; border-color: #257de0; }
+    .cover-node.cls { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-tag { position: absolute; left: 656px; top: 712px; width: 608px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .04em; color: #555555; }
+    .cover-note { position: absolute; left: 656px; top: 792px; width: 608px; text-align: center; font-size: 30px; line-height: 1.4; font-weight: 700; color: #444444; }
+    .course { position: absolute; left: 656px; top: 48px; width: 608px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }
+    .course-name { font-size: 28px; letter-spacing: .08em; color: #5f6469; max-width: 608px; text-align: center; }
+    .course-title { font-size: 28px; line-height: 1.3; max-width: 608px; text-align: center; font-weight: 700; color: #2b2f33; }
+    .course-rule { width: 88px; height: 4px; border-radius: 2px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 28px; letter-spacing: .04em; color: #2E9E4F; max-width: 608px; text-align: center; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t1201-course", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 0.400);
+      tl.to("#t1201-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.500);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

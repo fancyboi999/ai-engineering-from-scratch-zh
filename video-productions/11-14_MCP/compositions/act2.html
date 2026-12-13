@@ -1,0 +1,81 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="44.109">
+    <div class="kicker">02 · 无状态请求与协议错误</div>
+    <div id="a114-request" class="card request-card">
+      <div class="label">params._meta · 2026-07-28 每个请求自带上下文</div>
+      <div class="code-prefix">键名前缀：io.modelcontextprotocol/</div>
+      <div class="code">
+        <div>{</div>
+        <div class="indent">"jsonrpc": "2.0", "id": 1,</div>
+        <div class="indent">"method": "tools/list",</div>
+        <div class="indent">"params": {</div>
+        <div class="indent2">"_meta": {</div>
+        <div id="a114-version" class="indent3"><span class="key-ns">"io.modelcontextprotocol/</span><br>protocolVersion": "2026-07-28",</div>
+        <div id="a114-capabilities" class="indent3"><span class="key-ns">"io.modelcontextprotocol/</span><br>clientCapabilities": {},</div>
+        <div id="a114-client" class="indent3">"io.modelcontextprotocol/clientInfo": {</div>
+        <div class="indent4">"name": "demo-client",</div>
+        <div class="indent4">"version": "1.0.0"</div>
+        <div class="indent3">}</div>
+        <div class="indent2">}</div>
+        <div class="indent">}</div>
+        <div>}</div>
+      </div>
+      <div id="a114-no-handshake" class="note">没有 initialize 握手 · 没有协议 session</div>
+      <div id="a114-discover" class="note">先 discover，或直接调用并处理版本错误</div>
+      <div id="a114-handle" class="note">应用状态可用普通 handle 参数传递</div>
+      <div id="a114-auth" class="boundary">每次请求仍要独立检查授权</div>
+    </div>
+
+    <div id="a114-errors" class="card errors-card">
+      <div class="label">错误是可执行的协议信号</div>
+      <div id="a114-invalid" class="error"><b>-32602</b><strong>Invalid Params</strong><span>缺少 _meta、必填字段或类型错误</span></div>
+      <div id="a114-unsupported" class="error"><b>-32022</b><strong>UnsupportedProtocolVersionError</strong><span>版本格式正确，但 server 不支持</span></div>
+      <div class="principle">client 根据错误码选择修正、重试或版本回退</div>
+      <div class="source-note">错误码来自课程契约 · 不是网络状态码</div>
+    </div>
+    <div class="fade" id="a114-a2-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .request-card { top: 70px; height: 900px; }
+    .code-prefix { margin-bottom: 10px; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #666666; }
+    .code { padding: 18px 14px; border: 2px solid #191919; border-radius: 14px; background: #f4f7fb; font-family: "JetBrains Mono", monospace; font-size: 18px; line-height: 1.35; color: #24292f; white-space: normal; overflow-wrap: anywhere; }
+    .indent { padding-left: 18px; }
+    .indent2 { padding-left: 36px; }
+    .indent3 { padding-left: 54px; color: #1757ac; opacity: 0; }
+    .indent4 { padding-left: 72px; }
+    .note { margin-top: 20px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .boundary { max-width: 536px; margin-top: 22px; text-align: center; font-size: 24px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .errors-card { top: 70px; height: 820px; }
+    .error { margin-top: 24px; padding: 24px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .error b { display: block; font-family: "JetBrains Mono", monospace; font-size: 40px; color: #dc3c3d; }
+    .error strong { display: block; margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.35; color: #1757ac; overflow-wrap: anywhere; }
+    .error span { display: block; margin-top: 12px; font-size: 21px; line-height: 1.4; color: #444444; }
+    .principle { max-width: 536px; margin-top: 28px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; font-weight: 800; }
+    .source-note { margin-top: 22px; text-align: center; font-size: 19px; color: #666666; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a114-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a114-request", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a114-version", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.598);
+      tl.fromTo("#a114-capabilities", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.598);
+      tl.fromTo("#a114-client", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.598);
+      tl.fromTo("#a114-no-handshake", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 9.957);
+      tl.fromTo("#a114-discover", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.576);
+      tl.fromTo("#a114-handle", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.609);
+      tl.fromTo("#a114-auth", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 25.468);
+      tl.to("#a114-request", { opacity: 0, duration: 0.3 }, 30.407);
+      tl.fromTo("#a114-errors", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 30.707);
+      tl.fromTo("#a114-invalid", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.707);
+      tl.fromTo("#a114-unsupported", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 37.576);
+      tl.to("#a114-a2-fade", { opacity: 1, duration: 0.4 }, 43.709);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

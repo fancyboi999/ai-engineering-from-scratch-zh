@@ -1,0 +1,50 @@
+{
+  "title_duration": 3.2,
+  "total_duration": 193.112,
+  "first_speech": 3.3,
+  "cue_count": 41,
+  "caption_offset": 3.2,
+  "voice": {
+    "path": "assets/voice.wav",
+    "sha256": "c98728b4b447df79262dd46d9089d8429029a726075ea4e90cc9921fedfc147e",
+    "duration_seconds": 193.112,
+    "sample_rate": 48000,
+    "channels": 2,
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Full fine-tuning bill: one 4096x4096 layer, the 7B memory example, and catastrophic forgetting",
+      "start": 3.3,
+      "first_cue": 1,
+      "last_cue": 10,
+      "duration": 42.639
+    },
+    {
+      "id": "act2",
+      "label": "LoRA mechanics: A/B shapes, forward path, rank-16 arithmetic, and the small demo share",
+      "start": 45.939,
+      "first_cue": 11,
+      "last_cue": 23,
+      "duration": 71.293
+    },
+    {
+      "id": "act3",
+      "label": "QLoRA: 4-bit NF4 base, double quantization, paged optimizers, and the lesson INT4 simulation boundary",
+      "start": 117.232,
+      "first_cue": 24,
+      "last_cue": 31,
+      "duration": 39.022
+    },
+    {
+      "id": "act4",
+      "label": "Deployment decision: separate adapters or merged weights, Prompt/RAG/fine-tuning order, and comment CTA",
+      "start": 156.254,
+      "first_cue": 32,
+      "last_cue": 41,
+      "duration": 36.858
+    }
+  ]
+}

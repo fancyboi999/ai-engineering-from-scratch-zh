@@ -1,0 +1,88 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="47.630">
+    <div class="kicker">02 · 缓存的三层</div>
+
+    <div id="a112-provider" class="card provider-card">
+      <div class="label">第 1 层 · provider 缓存</div>
+      <div id="a112-anthropic" class="provider-block anthropic">
+        <div class="provider-head"><b>Anthropic</b><span>显式 cache_control</span></div>
+        <div class="provider-line">写入多付 25%　·　命中打一折</div>
+        <div class="provider-num">$0.013500 → $0.009450</div>
+        <div class="provider-save">单次省 $0.004050 · 30.0%</div>
+      </div>
+      <div id="a112-openai" class="provider-block openai">
+        <div class="provider-head"><b>OpenAI</b><span>自动前缀匹配</span></div>
+        <div class="provider-line">命中打五折 · 不用改代码</div>
+      </div>
+    </div>
+
+    <div id="a112-exact" class="card exact-card">
+      <div class="label">第 2 层 · 精确缓存（哈希）</div>
+      <div id="a112-miss" class="exact-row"><b>第 1 次</b><span class="miss">MISS</span></div>
+      <div id="a112-hit" class="exact-row"><b>第 2 次</b><span class="hit">HIT</span></div>
+      <div id="a112-temp" class="exact-row"><b>temp = 0.7</b><span class="miss">MISS</span></div>
+      <div id="a112-rate" class="exact-rate">hit rate 0.3333</div>
+      <div class="exact-note">温度不为 0，输出不确定，缓存直接跳过</div>
+    </div>
+
+    <div id="a112-semantic" class="card semantic-card">
+      <div class="label">第 3 层 · 语义缓存（embedding）</div>
+      <div id="a112-sem-miss" class="semantic-row"><b>6 次查询</b><span>全部 MISS</span></div>
+      <div id="a112-sem-rate" class="semantic-row"><b>hit_rate 0.0</b><span>cache_size 3</span></div>
+      <div id="a112-boundary" class="boundary">语义缓存需要真实 embedding，演示用字符相似度</div>
+    </div>
+
+    <div class="fade" id="a112-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .provider-card { top: 60px; height: 560px; }
+    .provider-block { margin-top: 16px; padding: 18px 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .provider-block.anthropic { border-color: #f47230; background: #fff4df; }
+    .provider-block.openai { border-color: #2E9E4F; background: #eaf7ee; }
+    .provider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .provider-head b { font-size: 26px; line-height: 1.3; }
+    .provider-head span { font-size: 19px; line-height: 1.35; color: #555555; text-align: right; }
+    .provider-line { margin-top: 10px; font-size: 21px; line-height: 1.4; color: #333333; }
+    .provider-num { margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 800; color: #1757ac; }
+    .provider-save { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 800; color: #006c10; }
+    .exact-card { top: 60px; height: 560px; }
+    .exact-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .exact-row b { font-family: "JetBrains Mono", monospace; font-size: 21px; color: #1757ac; }
+    .miss { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 800; color: #b42318; }
+    .hit { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 800; color: #006c10; }
+    .exact-rate { max-width: 536px; margin: 22px auto 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 800; color: #191919; opacity: 0; }
+    .exact-note { max-width: 536px; margin: 20px auto 0; text-align: center; font-size: 21px; line-height: 1.4; color: #555555; }
+    .semantic-card { top: 60px; height: 520px; }
+    .semantic-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .semantic-row b { font-family: "JetBrains Mono", monospace; font-size: 22px; color: #1757ac; }
+    .semantic-row span { font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 700; color: #b42318; }
+    .boundary { max-width: 536px; margin: 26px auto 0; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a112-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a112-provider", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a112-anthropic", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 3.391);
+      tl.fromTo("#a112-openai", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 9.500);
+      tl.to("#a112-provider", { opacity: 0, duration: 0.3 }, 13.900);
+      tl.fromTo("#a112-exact", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 14.380);
+      tl.fromTo("#a112-miss", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 14.380);
+      tl.fromTo("#a112-hit", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 19.913);
+      tl.fromTo("#a112-temp", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 23.315);
+      tl.fromTo("#a112-rate", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 27.989);
+      tl.to("#a112-exact", { opacity: 0, duration: 0.3 }, 30.900);
+      tl.fromTo("#a112-semantic", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 31.337);
+      tl.fromTo("#a112-sem-miss", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 36.054);
+      tl.fromTo("#a112-sem-rate", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 36.320);
+      tl.fromTo("#a112-boundary", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 43.304);
+      tl.to("#a112-fade", { opacity: 1, duration: 0.4 }, 47.230);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,122 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="50.924">
+    <div class="kicker">03 · 本地模拟器的实测路径</div>
+
+    <div id="a116-measured" class="card measured-card">
+      <div class="label">审批路径 · 线程 demo-42</div>
+      <div id="a116-count" class="count-row">
+        <div class="count"><b>4</b><span>checkpoints</span></div>
+        <div class="count"><b>cp-01 .. cp-04</b><span>追加，不覆盖</span></div>
+      </div>
+      <div id="a116-nodes" class="seq">agent <em>→</em> tools <em>→</em> agent</div>
+      <div id="a116-interrupt" class="box red">
+        <b>INTERRUPT before tools</b>
+        <span class="mono">pending: web_lookup</span>
+        <span class="mono">checkpoint cp-02 · next=tools</span>
+      </div>
+      <div id="a116-resume" class="box green">
+        <b>approve → resume</b>
+        <span class="mono">cp-02 → cp-03</span>
+      </div>
+      <div id="a116-final" class="box dark">
+        <b>final cp-04 · next=END</b>
+        <span>节点序列 agent、tools、agent，一共 4 个 checkpoint</span>
+      </div>
+    </div>
+
+    <div id="a116-reject" class="card reject-card">
+      <div class="label">拒绝路径 · 线程 demo-reject</div>
+      <div id="a116-r0" class="box orange">
+        <b>agent → issue_refund</b>
+        <span class="mono">order 7781</span>
+      </div>
+      <div id="a116-r1" class="box red">
+        <b>INTERRUPT before tools</b>
+        <span class="mono">checkpoint cp-06 · next=tools</span>
+      </div>
+      <div id="a116-r2" class="box red">
+        <b>reviewer 写一条拒绝消息</b>
+        <span class="mono">Blocked by human reviewer.</span>
+      </div>
+      <div id="a116-r3" class="box green">
+        <b>0 tools executed</b>
+        <span class="mono">cp-07 REJECTED · tools 未执行</span>
+      </div>
+      <div id="a116-r4" class="note">cp-05 .. cp-08 · 拒绝也留下完整 checkpoint</div>
+    </div>
+
+    <div id="a116-fork" class="card fork-card">
+      <div class="label">时间旅行 · 从旧 checkpoint 分叉</div>
+      <div id="a116-f0" class="fork-badge">fork cp-01</div>
+      <div id="a116-f1" class="seq green">agent <em>→</em> tools <em>→</em> agent</div>
+      <div id="a116-f2" class="row"><b>3 nodes</b><span>换一个问题重放，agent 重新提出 tool_call</span></div>
+      <div id="a116-f3" class="row"><b>cp-09 .. cp-12</b><span>分叉生成 4 个新 checkpoint，旧分支不动</span></div>
+      <div id="a116-f4" class="principle">三次运行共 12 个 checkpoint ·<br>全部追加</div>
+    </div>
+    <div class="fade" id="a116-a3-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 24px; line-height: 1.4; color: #666666; margin-bottom: 16px; }
+    .measured-card { top: 70px; height: 840px; }
+    .count-row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; opacity: 0; }
+    .count { padding: 14px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; text-align: center; }
+    .count b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #1757ac; }
+    .count span { display: block; margin-top: 4px; font-size: 20px; color: #555555; }
+    .seq { margin-top: 18px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 30px; opacity: 0; }
+    .seq em { font-style: normal; color: #8ce6a6; }
+    .seq.green em { color: #8ce6a6; }
+    .box { margin-top: 16px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .box b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #24292f; }
+    .box span { display: block; margin-top: 8px; font-size: 22px; line-height: 1.4; color: #444444; }
+    .box .mono { font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.35; }
+    .box.red { background: #fff1f1; border-color: #dc3c3d; }
+    .box.red b { color: #b52b2c; }
+    .box.green { background: #eaf7ee; border-color: #2E9E4F; }
+    .box.green b { color: #006c10; }
+    .box.dark { background: #191919; border-color: #191919; }
+    .box.dark b { color: #8ce6a6; }
+    .box.dark span { color: #dddddd; }
+    .box.orange { background: #fff4df; border-color: #f47230; }
+    .box.orange b { color: #b25213; }
+    .reject-card { top: 70px; height: 780px; }
+    .note { margin-top: 16px; text-align: center; font-size: 24px; line-height: 1.45; color: #555555; opacity: 0; }
+    .fork-card { top: 70px; height: 700px; }
+    .fork-badge { margin-top: 4px; padding: 18px; border-radius: 14px; background: #f3eefb; border: 2px solid #7a4fd0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 36px; font-weight: 700; color: #5a2fa8; opacity: 0; }
+    .row { margin-top: 16px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 30px; color: #24292f; }
+    .row span { display: block; margin-top: 6px; font-size: 20px; line-height: 1.4; color: #444444; }
+    .principle { max-width: 536px; margin-top: 18px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a116-a3-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a116-measured", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a116-count", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a116-nodes", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.924);
+      tl.fromTo("#a116-interrupt", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 10.793);
+      tl.fromTo("#a116-resume", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 15.826);
+      tl.fromTo("#a116-final", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 20.902);
+      tl.to("#a116-measured", { opacity: 0, duration: 0.3 }, 25.146);
+      tl.fromTo("#a116-reject", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 25.446);
+      tl.fromTo("#a116-r0", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 25.446);
+      tl.fromTo("#a116-r1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 25.446);
+      tl.fromTo("#a116-r2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.152);
+      tl.fromTo("#a116-r3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 35.619);
+      tl.fromTo("#a116-r4", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 35.619);
+      tl.to("#a116-reject", { opacity: 0, duration: 0.3 }, 40.080);
+      tl.fromTo("#a116-fork", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 40.380);
+      tl.fromTo("#a116-f0", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 40.380);
+      tl.fromTo("#a116-f1", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 40.380);
+      tl.fromTo("#a116-f2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 40.380);
+      tl.fromTo("#a116-f3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 40.380);
+      tl.fromTo("#a116-f4", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 46.456);
+      tl.to("#a116-a3-fade", { opacity: 1, duration: 0.4 }, 50.524);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

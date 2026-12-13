@@ -1,0 +1,80 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="48.380">
+    <div class="kicker">04 · 传输头与信任边界</div>
+    <div id="a114-http" class="card http-card">
+      <div class="label">Streamable HTTP · POST /mcp</div>
+      <div class="http-line"><b>Content-Type</b><span>application/json</span></div>
+      <div class="http-line"><b>Accept</b><span>application/json, text/event-stream</span></div>
+      <div id="a114-version-header" class="http-line"><b>MCP-Protocol-Version</b><span>2026-07-28</span></div>
+      <div id="a114-method-header" class="http-line"><b>Mcp-Method</b><span>tools/call</span></div>
+      <div id="a114-name-header" class="http-line"><b>Mcp-Name</b><span>add</span></div>
+      <div id="a114-match" class="note">版本、method、name 必须与 JSON-RPC body 一致</div>
+      <div id="a114-header-error" class="error"><b>-32020</b><strong>HeaderMismatch</strong><span>缺少必需头或不匹配 · HTTP 400</span></div>
+    </div>
+
+    <div id="a114-trust" class="card trust-card">
+      <div class="label">协议之外 · host 与 server 仍要负责</div>
+      <div id="a114-authz" class="trust-item"><b>授权与受众</b><span>每个 HTTP 请求独立验证</span></div>
+      <div id="a114-origin" class="trust-item"><b>Origin 与范围</b><span>本地绑定 localhost · 明确目录和文件范围</span></div>
+      <div id="a114-output" class="trust-item"><b>不可信数据</b><span>resource 与 tool 输出必须校验</span></div>
+      <div id="a114-info" class="boundary">serverInfo 是自报身份，不能用于安全决策</div>
+      <div id="a114-question" class="principle">发现、调用、授权，分别由谁负责？</div>
+    </div>
+
+    <div id="a114-cta" class="cta">
+      <div class="cta-main"><span>你接工具最痛的是哪步：</span><span>发现、调用，还是授权？</span></div>
+      <div class="comment">评论区选一个。</div>
+    </div>
+    <div class="fade" id="a114-a4-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .http-card { top: 70px; height: 900px; }
+    .http-line { display: grid; grid-template-columns: 236px 1fr; gap: 12px; align-items: center; margin-top: 14px; padding: 18px 14px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .http-line b { font-family: "JetBrains Mono", monospace; font-size: 17px; color: #1757ac; overflow-wrap: anywhere; }
+    .http-line span { font-family: "JetBrains Mono", monospace; font-size: 17px; line-height: 1.35; color: #444444; overflow-wrap: anywhere; }
+    .note { margin-top: 22px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .error { margin-top: 24px; padding: 22px; border: 2px solid #dc3c3d; border-radius: 14px; background: #fff1f1; text-align: center; opacity: 0; }
+    .error b { display: block; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #dc3c3d; }
+    .error strong { display: block; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #b52b2c; }
+    .error span { display: block; margin-top: 10px; font-size: 20px; color: #444444; }
+    .trust-card { top: 70px; height: 850px; }
+    .trust-item { margin-top: 20px; padding: 22px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .trust-item b { display: block; font-size: 27px; color: #1757ac; }
+    .trust-item span { display: block; margin-top: 10px; font-size: 21px; line-height: 1.4; color: #444444; }
+    .boundary { max-width: 536px; margin-top: 24px; text-align: center; font-size: 23px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .principle { max-width: 536px; margin-top: 26px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; font-weight: 800; opacity: 0; }
+    .cta { position: absolute; left: 656px; top: 250px; width: 608px; text-align: center; font-size: 38px; opacity: 0; }
+    .cta-main span { display: block; }
+    .cta-main { font-size: 38px; line-height: 1.5; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin-top: 48px; font-size: 34px; line-height: 1.4; font-weight: 800; color: #1757ac; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a114-a4-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a114-http", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a114-version-header", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.674);
+      tl.fromTo("#a114-method-header", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.674);
+      tl.fromTo("#a114-name-header", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 13.196);
+      tl.fromTo("#a114-match", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 13.196);
+      tl.fromTo("#a114-header-error", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 18.859);
+      tl.to("#a114-http", { opacity: 0, duration: 0.3 }, 23.841);
+      tl.fromTo("#a114-trust", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 24.141);
+      tl.fromTo("#a114-authz", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.141);
+      tl.fromTo("#a114-origin", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.141);
+      tl.fromTo("#a114-output", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.554);
+      tl.fromTo("#a114-info", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 30.554);
+      tl.fromTo("#a114-question", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.837);
+      tl.to("#a114-trust", { opacity: 0, duration: 0.3 }, 42.070);
+      tl.fromTo("#a114-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 42.370);
+      tl.fromTo("#a114-cta .comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 42.370);
+      tl.to("#a114-a4-fade", { opacity: 1, duration: 0.4 }, 47.980);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

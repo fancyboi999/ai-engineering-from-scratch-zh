@@ -1,0 +1,79 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="52.584">
+    <div class="kicker">01 · 配文就是监督</div>
+    <div id="a1202-hook" class="hook-bridge">没有标签，凭什么认出这是一只狗？</div>
+
+    <div id="a1202-supervise" class="card">
+      <div class="label">先划清边界</div>
+      <div id="a1202-boundary" class="boundary">相似度来自合成向量，不是真实图像编码器</div>
+      <div id="a1202-manual" class="row"><b>CLIP 之前</b><span>视觉靠人工类别</span></div>
+      <div id="a1202-costly" class="row"><b>标签很贵</b><span>也覆盖不了网上那些说法</span></div>
+      <div id="a1202-photo" class="photo">我家的狗在公园</div>
+      <div id="a1202-supervise-note" class="principle">这句话本身就是监督</div>
+    </div>
+
+    <div id="a1202-match" class="card">
+      <div class="label">做成匹配题</div>
+      <div id="a1202-npair" class="seq">N 张图 <em>→</em> N 段文字</div>
+      <div id="a1202-own" class="row"><b>每张图</b><span>要找到自己的那一句</span></div>
+      <div id="a1202-neg" class="row"><b>负例</b><span>就是同一批里的其他句子</span></div>
+      <div id="a1202-batch" class="row"><b>32768</b><span>批越大，负例越多。CLIP 用过这么大的批</span></div>
+      <div id="a1202-match-note" class="principle">一批之内，配文就是标签</div>
+    </div>
+
+    <div id="a1202-cosine" class="card">
+      <div class="label">两个塔，一个余弦</div>
+      <div id="a1202-towers" class="seq">图像塔 <em>+</em> 文本塔 <em>→</em> 单位向量</div>
+      <div id="a1202-unit" class="row"><b>归一化</b><span>相似度就是余弦</span></div>
+      <div id="a1202-divtau" class="row"><b>再除以 tau</b><span>余弦 / 温度</span></div>
+      <div id="a1202-tau007" class="row"><b>tau = 0.07</b><span>CLIP 的初始值，在对数空间里学</span></div>
+      <div id="a1202-infonce" class="principle">对称 InfoNCE：按行一次，按列一次，再平均</div>
+    </div>
+    <div class="fade" id="a1202-a1-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"], [data-composition-id="act1"] * { box-sizing: border-box; }
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 28px; font-weight: 700; letter-spacing: .08em; color: #333333; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; top: 96px; width: 608px; height: 760px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 32px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 28px; line-height: 1.35; color: #333333; margin-bottom: 14px; }
+    .boundary { max-width: 536px; margin-bottom: 16px; text-align: center; font-size: 28px; line-height: 1.35; font-weight: 800; color: #9f1239; }
+    .row { margin-top: 12px; padding: 14px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #191919; }
+    .row span { display: block; margin-top: 4px; font-size: 28px; line-height: 1.35; color: #191919; }
+    .photo { margin-top: 14px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-size: 32px; line-height: 1.35; font-weight: 800; opacity: 0; }
+    .seq { margin-top: 4px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 28px; opacity: 0; }
+    .seq em { font-style: normal; color: #8ce6a6; }
+    .principle { max-width: 536px; margin-top: 18px; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a1202-hook", { opacity: 0, duration: 0.25 }, 3.041);
+      tl.fromTo("#a1202-supervise", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 3.041);
+      tl.fromTo("#a1202-boundary", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.041);
+      tl.fromTo("#a1202-manual", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 8.345);
+      tl.fromTo("#a1202-costly", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 11.106);
+      tl.fromTo("#a1202-photo", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.182);
+      tl.fromTo("#a1202-supervise-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.182);
+      tl.to("#a1202-supervise", { opacity: 0, duration: 0.3 }, 19.300);
+      tl.fromTo("#a1202-match", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 19.682);
+      tl.fromTo("#a1202-npair", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.682);
+      tl.fromTo("#a1202-own", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 19.682);
+      tl.fromTo("#a1202-neg", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 25.976);
+      tl.fromTo("#a1202-batch", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 28.628);
+      tl.fromTo("#a1202-match-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.628);
+      tl.to("#a1202-match", { opacity: 0, duration: 0.3 }, 33.000);
+      tl.fromTo("#a1202-cosine", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 33.334);
+      tl.fromTo("#a1202-towers", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 33.334);
+      tl.fromTo("#a1202-unit", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 33.334);
+      tl.fromTo("#a1202-divtau", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 39.378);
+      tl.fromTo("#a1202-tau007", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 41.410);
+      tl.fromTo("#a1202-infonce", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 45.954);
+      tl.to("#a1202-a1-fade", { opacity: 1, duration: 0.4 }, 52.184);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

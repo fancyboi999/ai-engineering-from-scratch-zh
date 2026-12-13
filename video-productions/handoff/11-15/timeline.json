@@ -1,0 +1,44 @@
+{
+  "title_duration": 3.3,
+  "caption_offset": 3.2,
+  "total_duration": 213.591,
+  "cue_count": 39,
+  "acts": [
+    {
+      "id": "act1",
+      "start": 3.3,
+      "duration": 46.378,
+      "first_cue": 1,
+      "last_cue": 10
+    },
+    {
+      "id": "act2",
+      "start": 49.678,
+      "duration": 53.152,
+      "first_cue": 11,
+      "last_cue": 20
+    },
+    {
+      "id": "act3",
+      "start": 102.83,
+      "duration": 62.848,
+      "first_cue": 21,
+      "last_cue": 30
+    },
+    {
+      "id": "act4",
+      "start": 165.678,
+      "duration": 47.913,
+      "first_cue": 31,
+      "last_cue": 39
+    }
+  ],
+  "voice": {
+    "path": "assets/voice.wav",
+    "sha256": "5c82b29480d6daf4953e0078f1466b5df08c1b86333fc913f1e423945dbaf4a7",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "synthesis": "Final selected single-pass Edge TTS output after the fix-round narration change; 3.2 s silent prefix",
+    "duration": 213.608
+  }
+}

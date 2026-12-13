@@ -1,0 +1,38 @@
+Agent 跑到一半出错，你能回退到上一步吗？
+先说清楚：本地 stdlib 状态机模拟，不是 LangGraph 运行时。
+一个手写的 ReAct 循环，本质就是一个 while True。
+它跑到第三轮出了问题：工具返回五百，用户改主意，或者 agent 擅自决定退款。
+while True 没有钩子，你没法暂停它，没法回退它，也没法分叉。
+发出 demo 的那一刻，agent 就变成了要么成功、要么失败的黑箱。
+其实 agent 本来就是状态机：system prompt、消息历史、待执行的工具调用、下一个动作。
+把这个状态机画成图，给模型思考、工具运行、人工审批各设一个节点。
+一旦图显式了，框架就白送你四样东西：checkpoint、中断、流式、时间旅行。
+checkpoint 在步骤之间保存状态，中断为人暂停，时间旅行让你回到任意一个旧状态。
+一张 StateGraph 只有三样东西：状态、节点、边。
+状态是一个流过整张图的有类型字典，每个字段有自己的 reducer。
+大多数 reducer 默认覆盖，但 messages 必须用 add_messages 追加。
+忘了消息 reducer，第二个节点会悄悄覆盖第一个，你就丢了半轮对话。
+节点是 state 进、部分更新出的函数：调用模型、运行工具、做摘要。
+边负责转移，静态边只去一个地方，条件边按模型输出分支。
+生产级 ReAct 图只有四个构件：agent 节点、tools 节点、一条条件边、一条静态边。
+agent 调模型，tools 执行 tool_calls，条件边看有没有工具调用，静态边回到 agent。
+大约四十行代码，你就得到完整的 Thought、Action、Observation 循环。
+编译时绑上 checkpointer 和 interrupt_before，图和持久化就一起就位了。
+光说没用，我把这套语义写成了一个只用标准库的模拟器。
+审批路径先跑：agent 提出 web_lookup，图在 tools 之前停下。
+暂停点是 cp-02，pending 里就是那条待执行的工具调用。
+批准后从 cp-02 恢复，执行 tools，再回到 agent 收尾。
+节点序列是 agent、tools、agent，一共四个 checkpoint。
+拒绝路径换一个线程，agent 提出 issue_refund。
+审查者写一句 Blocked by human reviewer，图恢复时 tools 一步都没执行。
+这就是在副作用之前中断的价值：伤害发生前就能取消。
+时间旅行从 cp-01 分叉，换一个问题重放，三个节点、四个 checkpoint。
+三次运行一共十二个 checkpoint，全部追加，从不覆盖。
+MemorySaver 只适合测试，生产要换成 Postgres、SQLite 或 Redis。
+checkpointer 按 thread_id 和 checkpoint_id 存每一步的完整状态。
+中断要放在进入有副作用节点的那条边上，而不是副作用之后。
+messages 字段没有 add_messages，恢复后你会丢掉半段对话。
+Send 让一个节点派发多个并行子图，子图也能当外层图的一个节点。
+中断与时间旅行展示语义，生产请用真实 checkpointer。
+下一课我们比较 LangGraph、CrewAI、AutoGen 和不用框架的取舍。
+你的 agent 最需要哪种超能力：恢复、审批，还是回放？评论区选一个。

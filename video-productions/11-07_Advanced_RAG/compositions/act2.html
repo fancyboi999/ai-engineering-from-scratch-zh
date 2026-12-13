@@ -1,0 +1,108 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="49.25">
+    <div class="kicker">02 · 混合检索与倒数排名融合</div>
+
+    <div id="a72-lanes" class="lanes">
+      <div class="lane vector">
+        <div class="lane-title">向量检索</div>
+        <div class="lane-row"><em>#1</em><span>earnings</span><strong>0.3773</strong></div>
+        <div class="lane-row"><em>#2</em><span>earnings</span><strong>0.1609</strong></div>
+        <div class="lane-row"><em>#3</em><span>refund</span><strong>0.0000</strong></div>
+      </div>
+      <div class="lane bm25">
+        <div class="lane-title">BM25 关键词</div>
+        <div class="lane-row"><em>#1</em><span>earnings</span><strong>4.9526</strong></div>
+        <div class="lane-row"><em>#2</em><span>earnings</span><strong>3.5542</strong></div>
+        <div class="lane-row"><em>#3</em><span>refund</span><strong>0.0000</strong></div>
+      </div>
+      <div id="a72-pool" class="pool">两路各取前 10 个候选 → 再融合</div>
+    </div>
+
+    <div id="a72-formula" class="formula-card">
+      <div class="label">倒数排名融合</div>
+      <div class="formula">RRF(d) = Σ 1 / (k + rank)</div>
+      <div class="k">k = 60</div>
+      <p>只用名次，不用两套原始分数</p>
+    </div>
+
+    <div id="a72-fusion" class="fusion-card">
+      <small>两路都排第一的块</small>
+      <div class="calc">1/(60+1) + 1/(60+1)</div>
+      <div class="result">= 0.0328</div>
+      <p>名次共识变成融合分数</p>
+    </div>
+
+    <div id="a72-result" class="result-card">
+      <div class="rank-head"><span>RRF 融合 top-5</span><b>What was revenue last quarter?</b></div>
+      <div class="result-row"><em>#1</em><span>earnings · Q3 2025 尾段</span><strong>0.0328</strong></div>
+      <div class="result-row answer"><em>#2</em><span>earnings · Q3 2025 · $47.2M</span><strong>0.0323</strong></div>
+      <div class="result-row"><em>#3</em><span>refund</span><strong>0.0317</strong></div>
+      <div class="result-row"><em>#4</em><span>refund</span><strong>0.0312</strong></div>
+      <div class="result-row"><em>#5</em><span>refund</span><strong>0.0308</strong></div>
+      <p>两路排名一致 → 名次不变</p>
+    </div>
+
+    <div id="a72-baseline" class="warning">TF-IDF 教学基线，不是神经语义嵌入</div>
+    <div id="a72-conclusion" class="conclusion">融合是合并信号，不是自动纠错</div>
+    <div class="fade" id="a72-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .lanes { position: absolute; left: 656px; top: 160px; width: 608px; display: grid; grid-template-columns: 292px 292px; gap: 24px; opacity: 0; z-index: 10; }
+    .lane { border: 3px solid #191919; border-radius: 20px; padding: 26px 18px; background: #ffffff; }
+    .lane.vector { background: #f4f7fb; border-color: #257de0; }
+    .lane.bm25 { background: #fff8e8; border-color: #f47230; }
+    .lane-title { font-size: 27px; font-weight: 800; text-align: center; margin-bottom: 24px; }
+    .lane-row { display: grid; grid-template-columns: 42px 1fr 82px; align-items: center; gap: 8px; padding: 16px 0; border-bottom: 2px solid rgba(25,25,25,.12); }
+    .lane-row:last-child { border-bottom: 0; }
+    .lane-row em { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 20px; color: #666666; }
+    .lane-row span { font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .lane-row strong { font-family: "JetBrains Mono", monospace; font-size: 20px; text-align: right; }
+    .pool { grid-column: 1 / -1; text-align: center; font-size: 27px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .formula-card { position: absolute; left: 656px; top: 170px; width: 608px; height: 460px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 40px 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .formula { margin-top: 46px; font-family: "JetBrains Mono", monospace; font-size: 33px; font-weight: 700; color: #1757ac; line-height: 1.4; }
+    .k { margin-top: 40px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 54px; font-weight: 700; color: #006c10; }
+    .formula-card p { margin-top: 40px; text-align: center; font-size: 26px; color: #555555; }
+    .fusion-card { position: absolute; left: 656px; top: 190px; width: 608px; height: 420px; border: 3px solid #2E9E4F; border-radius: 22px; background: #eaf7ee; padding: 40px 36px; text-align: center; opacity: 0; z-index: 10; }
+    .fusion-card small { font-size: 23px; color: #666666; }
+    .calc { margin-top: 40px; font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 700; }
+    .result { margin-top: 28px; font-family: "JetBrains Mono", monospace; font-size: 60px; font-weight: 700; color: #006c10; }
+    .fusion-card p { margin-top: 34px; font-size: 26px; color: #555555; }
+    .result-card { position: absolute; left: 656px; top: 130px; width: 608px; opacity: 0; z-index: 10; }
+    .rank-head { padding: 20px 26px; border: 3px solid #191919; border-radius: 18px; background: #191919; color: #ffffff; }
+    .rank-head span { display: block; font-size: 19px; color: #cfcfcf; }
+    .rank-head b { display: block; margin-top: 6px; font-size: 23px; }
+    .result-row { display: grid; grid-template-columns: 50px 1fr 92px; align-items: center; gap: 12px; height: 86px; margin-top: 12px; padding: 12px 20px; border: 3px solid #191919; border-radius: 16px; background: #ffffff; }
+    .result-row em { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 21px; color: #666666; }
+    .result-row span { font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .result-row strong { font-family: "JetBrains Mono", monospace; font-size: 22px; text-align: right; }
+    .result-row.answer { background: #eaf7ee; border-color: #2E9E4F; }
+    .result-row.answer strong { color: #006c10; }
+    .result-card p { margin-top: 18px; text-align: center; font-size: 27px; font-weight: 700; color: #dc3c3d; }
+    .warning { position: absolute; left: 656px; top: 660px; width: 608px; text-align: center; font-size: 34px; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .conclusion { position: absolute; left: 656px; top: 780px; width: 608px; text-align: center; font-size: 34px; line-height: 1.4; font-weight: 800; color: #006c10; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a72-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a72-lanes", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.fromTo("#a72-pool", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 11.4);
+      tl.to("#a72-lanes", { opacity: 0, duration: 0.3 }, 15.6);
+      tl.fromTo("#a72-formula", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 15.9);
+      tl.to("#a72-formula", { opacity: 0, duration: 0.3 }, 22.5);
+      tl.fromTo("#a72-fusion", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45 }, 22.8);
+      tl.to("#a72-fusion", { opacity: 0, duration: 0.3 }, 30.2);
+      tl.fromTo("#a72-result", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 30.5);
+      tl.to("#a72-result", { opacity: 0, duration: 0.3 }, 43.4);
+      tl.fromTo("#a72-baseline", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 43.7);
+      tl.fromTo("#a72-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 43.7);
+      tl.to("#a72-baseline, #a72-conclusion", { opacity: 0, duration: 0.3 }, 48.8);
+      tl.to("#a72-fade", { opacity: 1, duration: 0.45 }, 48.8);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

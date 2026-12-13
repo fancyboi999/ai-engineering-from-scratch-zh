@@ -1,0 +1,60 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:06.34,Default,1,0,0,0,,没有标签，\N凭什么认出这是一只狗？
+Dialogue: 0,0:00:06.34,0:00:11.64,Default,2,0,0,0,,先划清边界：\N相似度来自合成向量，\N不是真实图像编码器。
+Dialogue: 0,0:00:11.64,0:00:14.41,Default,3,0,0,0,,CLIP 之前，\N视觉靠人工类别。
+Dialogue: 0,0:00:14.41,0:00:17.48,Default,4,0,0,0,,标签贵，\N也覆盖不了网上那些说法。
+Dialogue: 0,0:00:17.48,0:00:22.98,Default,5,0,0,0,,一张狗的照片，\N配文写着我家的狗在公园，\N这句话本身就是监督。
+Dialogue: 0,0:00:22.98,0:00:29.28,Default,6,0,0,0,,CLIP 把它做成匹配题：\N一批 N 张图对 N 段文\N字，\N每张图要找到自己的那句。
+Dialogue: 0,0:00:29.28,0:00:31.93,Default,7,0,0,0,,负例就是同一批里的其\N他句子。
+Dialogue: 0,0:00:31.93,0:00:36.63,Default,8,0,0,0,,批越大，负例越多，\NCLIP 用过 32768 的批。
+Dialogue: 0,0:00:36.63,0:00:42.68,Default,9,0,0,0,,图像塔和文本塔各出一\N个向量，\N都归一化成单位长度，\N相似度就是余弦。
+Dialogue: 0,0:00:42.68,0:00:44.71,Default,10,0,0,0,,余弦再除以温度 tau。
+Dialogue: 0,0:00:44.71,0:00:49.25,Default,11,0,0,0,,CLIP 把 tau 初始化为\N0.07，\N并且在对数空间里学。
+Dialogue: 0,0:00:49.25,0:00:55.88,Default,12,0,0,0,,损失是对称 InfoNCE：\N按行做一次交叉熵，\N按列再做一次，\N然后取平均。
+Dialogue: 0,0:00:55.88,0:00:57.46,Default,13,0,0,0,,温度控制锐度。
+Dialogue: 0,0:00:57.46,0:01:01.19,Default,14,0,0,0,,tau 越低，\Nsoftmax 越尖，\N难负例压得越狠。
+Dialogue: 0,0:01:01.19,0:01:04.07,Default,15,0,0,0,,玩具批是 4 对对齐的\N合成向量。
+Dialogue: 0,0:01:04.07,0:01:10.88,Default,16,0,0,0,,tau 为 0.07 时，\NInfoNCE 是 0.0000，\NSigLIP 是 0.9268。
+Dialogue: 0,0:01:10.88,0:01:17.68,Default,17,0,0,0,,tau 为 0.10 时，\NInfoNCE 是 0.0003，\NSigLIP 是 0.7854。
+Dialogue: 0,0:01:17.68,0:01:24.56,Default,18,0,0,0,,tau 为 1.00 时，\NInfoNCE 升到 0.7748，\NSigLIP 是 0.6197。
+Dialogue: 0,0:01:24.56,0:01:31.38,Default,19,0,0,0,,配对被打乱后，\NInfoNCE 变成 2.9754，\NSigLIP 变成 1.0846。
+Dialogue: 0,0:01:31.38,0:01:39.10,Default,20,0,0,0,,重新对齐后，\NInfoNCE 回到 0.0000，\NSigLIP 是 0.8152，\N对齐的损失更低。
+Dialogue: 0,0:01:39.10,0:01:44.00,Default,21,0,0,0,,softmax 需要整张相似\N度矩阵，\N分布式训练就要\Nall-gather。
+Dialogue: 0,0:01:44.00,0:01:49.73,Default,22,0,0,0,,SigLIP 把每一对做成\N独立的二分类，\N对角线是正例，\N其余是负例。
+Dialogue: 0,0:01:49.73,0:01:55.97,Default,23,0,0,0,,因此 sigmoid 损失不必\Nall-gather，\N批可以开到 32768 甚至\N更大。
+Dialogue: 0,0:01:55.97,0:01:59.07,Default,24,0,0,0,,零样本分类不做目标类\N别上的训练。
+Dialogue: 0,0:01:59.07,0:02:03.59,Default,25,0,0,0,,每个类写一句 a photo\Nof a class，\N再取余弦的 argmax。
+Dialogue: 0,0:02:03.59,0:02:06.62,Default,26,0,0,0,,零样本 top-1 只在 4\N个类名上成立。
+Dialogue: 0,0:02:06.62,0:02:13.97,Default,27,0,0,0,,查询向量靠近 dog 的原\N型：dog 是 +0.9574，\Ncat 是 +0.0824。
+Dialogue: 0,0:02:13.97,0:02:19.84,Default,28,0,0,0,,bird 是 +0.0424，\Ncar 是 +0.0042，\Ntop-1 是 dog。
+Dialogue: 0,0:02:19.84,0:02:21.88,Default,29,0,0,0,,提示模板会改结果。
+Dialogue: 0,0:02:21.88,0:02:26.18,Default,30,0,0,0,,原论文一个类大约用 80\N个模板，\N再把嵌入取平均。
+Dialogue: 0,0:02:26.18,0:02:30.93,Default,31,0,0,0,,+1 到 3 分是论文里的\N模板集成，\N不是这次玩具跑出来的。
+Dialogue: 0,0:02:30.93,0:02:34.76,Default,32,0,0,0,,这次玩具对 golden\Nretriever 做了 3\N句模板的平均。
+Dialogue: 0,0:02:34.76,0:02:43.17,Default,33,0,0,0,,平均后的前 6 维是 -\N0.215、0.64、\N-0.205、0.072、\N-0.665、-0.345。
+Dialogue: 0,0:02:43.17,0:02:44.68,Default,34,0,0,0,,单模板更噪。
+Dialogue: 0,0:02:44.68,0:02:48.18,Default,35,0,0,0,,集成平均的是措辞，\N不是在看更多的图。
+Dialogue: 0,0:02:48.18,0:02:49.81,Default,36,0,0,0,,零样本是基线。
+Dialogue: 0,0:02:49.81,0:02:53.69,Default,37,0,0,0,,冻住特征再训一个线性层，\N域内通常更好。
+Dialogue: 0,0:02:53.69,0:02:58.05,Default,38,0,0,0,,全量微调在域内还能再好，\N但可能伤掉零样本迁移。
+Dialogue: 0,0:02:58.05,0:03:03.41,Default,39,0,0,0,,三条路里没有免费的全赢：\N零样本、线性探针、\N全量微调。
+Dialogue: 0,0:03:03.41,0:03:08.97,Default,40,0,0,0,,SigLIP 2 用 sigmoid，\N支持可变长宽比，\N并在多种语言上训练。
+Dialogue: 0,0:03:08.97,0:03:16.83,Default,41,0,0,0,,2026 年很多开放视觉语\N言模型的默认视觉塔，\N是 SigLIP 2 SO400m，\Npatch 14。
+Dialogue: 0,0:03:16.83,0:03:24.84,Default,42,0,0,0,,相似度来自合成向量，\N不是真实图像编码器，\N不要把 +0.9574 说成\NImageNet 准确率。
+Dialogue: 0,0:03:24.84,0:03:30.47,Default,43,0,0,0,,批大小、温度、\N提示模板、数据质量，\N是对比预训练的四根杠杆。
+Dialogue: 0,0:03:30.47,0:03:35.61,Default,44,0,0,0,,图文对上的对比损失，\N是后来每个视觉语言模\N型共用的那个赌注。
+Dialogue: 0,0:03:35.61,0:03:40.60,Default,45,0,0,0,,你的检索更该先动哪一根：\N批大小、温度，\N还是提示模板？
+Dialogue: 0,0:03:40.60,0:03:42.19,Default,46,0,0,0,,评论区选一个。

@@ -1,0 +1,38 @@
+四个 Agent 框架，凭什么选这个不选那个？
+先划清边界：7 个用例的推荐来自本地规则脚本。
+每个框架都卖同一个研究 agent demo，也藏着同一个 bug：状态 schema 和编排层打架。
+三天后你才发现抽象在漏：CrewAI 不给你结构化的交接，AutoGen 没有一等状态，LangGraph 逼你提前命名每个转移，Agno 一扇出就尖叫。
+所以问题不是挑最好的框架，而是把核心抽象对上问题形状。
+但在那之前记住：无框架也是合法选项。
+框架能力以 2026 年公开文档为准，取舍看形状，不看排名。
+先看四种抽象：你白板上画的那个东西，就是框架的心智模型。
+LangGraph 让你画一张图：有类型的状态、节点、条件边，还有 checkpointer。
+心智模型是状态机：每一步落到 checkpoint，恢复、中断、回放都免费。
+CrewAI 让你画一张组织架构图：每个角色有目标、背景故事，manager 路由任务。
+它适合简短的线性或层级计划，状态一跨 crew 就只剩字符串和 pydantic。
+AutoGen 让你画一个 Slack 私聊：两个 agent 轮流说话，直到退出条件。
+多 agent 对话里思考从聊天涌现，但没有一等状态，checkpoint 只能 pickle 对话日志。
+Agno 让你画一个挂着工具的单个方框：一个 LLM 加工具加记忆，几个方框并排就是团队。
+它的存储驱动开箱即用，但那是会话存储，不是完整的图 checkpointer。
+四张图对应四种形状：状态机、组织图、聊天、单 agent。
+挑错形状，接下来就是和框架的状态模型较劲。
+状态是大多数框架在生产里崩掉的地方。
+LangGraph 有类型状态、每字段 reducer、一等 checkpointer；CrewAI 的状态靠 context 字符串流动。
+AutoGen 的状态是聊天历史；Agno 的状态是挂在 agent 上的会话存储。
+分支这道题：LangGraph 由你决定，条件边就是一个 Python 函数。
+CrewAI 层级模式下 manager 决定；AutoGen 由聊天涌现谁接下句；Agno 由下一次 tool call 决定。
+可观测性上四家都接 OpenTelemetry，区别是 trace 粒度：节点、角色、消息、还是会话。
+光说没用，我把取舍写成了一个只用标准库的决策脚本。
+两个 LLM 调用、没有状态和角色，脚本推荐 plain python，框架纯属开销。
+长时间运行、需要人工审批推荐 langgraph；并行检索扇出还是 langgraph。
+提议者-批评者编码循环给 autogen；研究员、作者、编辑流水线给 crewai。
+带持久记忆的聊天助手给 agno；崩溃后要恢复的工作流给 langgraph。
+七个用例全部命中，7/7 cases passed，理由由脚本当场打印。
+成本与延迟上，四个框架都加每次调用的开销：框架逻辑、校验、序列化。
+开销大致是 Agno 和 LangGraph 最薄，CrewAI 和 AutoGen 更重。
+差别主要来自 LLM 选择的路由：manager 和 GroupChatManager 每轮都花 token 决定谁先走。
+每天跑成千上万次，就偏好显式路由，把决定权交回 Python 函数。
+最后回到那条底线：无框架也是合法选项。
+任务是两次 LLM 调用加一个工具，就写三十行朴素 Python，没有哪个框架比没有框架更便宜。
+框架能力以 2026 年公开文档为准，这里比的是抽象，不是版本号。
+下一个 agent 你会选：LangGraph、CrewAI、AutoGen，还是不用框架？评论区选一个。

@@ -1,0 +1,93 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="27.997">
+    <div class="kicker">01 · 词表错配</div>
+    <div id="a1-query" class="query">
+      <div class="label">客户工单</div>
+      <div class="english">“my payment didn't go through”</div>
+      <div class="chinese">我的付款没成功</div>
+    </div>
+
+    <div id="a1-keyword" class="panel keyword">
+      <div class="label">关键词搜索</div>
+      <div class="wordrow"><span class="hit">payment</span><span class="hit">didn't</span><span class="hit">go</span><span class="hit">through</span></div>
+      <div class="verdict">只找到字面重合</div>
+    </div>
+
+    <div id="a1-miss1" class="miss"><span class="cross">×</span><div><b>transaction failed</b><small>交易失败</small></div></div>
+    <div id="a1-miss2" class="miss"><span class="cross">×</span><div><b>charge was declined</b><small>扣款被拒绝</small></div></div>
+    <div id="a1-miss3" class="miss"><span class="cross">×</span><div><b>billing error</b><small>账单错误</small></div></div>
+
+    <div id="a1-mismatch" class="banner">词不一样，意思却一样</div>
+
+    <svg id="a1-cluster-lines" class="lines" viewBox="0 0 1920 1080" aria-label="三种不同说法汇聚到付款失败">
+      <path class="cluster-line blue" d="M 420 610 C 520 610, 600 720, 790 770"/>
+      <path class="cluster-line orange" d="M 960 610 L 960 720"/>
+      <path class="cluster-line aqua" d="M 1500 610 C 1400 610, 1320 720, 1130 770"/>
+    </svg>
+    <div id="a1-meaning" class="meaning"><span>同一个问题</span><b>付款失败</b></div>
+    <div id="a1-semantic" class="semantic-note">人类自动把不同说法归到同一概念</div>
+
+    <div id="a1-embed" class="definition">
+      <div class="label">Embedding</div>
+      <div class="definition-main">文本 → 浮点数向量</div>
+      <div class="vector">[ 0.12, −0.08, 0.31, …, 0.07 ]</div>
+    </div>
+    <div id="a1-space" class="space-note">语义相近 → 向量空间里更接近</div>
+    <div id="a1-conclusion" class="conclusion">不再匹配拼写，而是比较意思</div>
+    <div class="fade" id="a1-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "CJK", "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .label { font-size: 22px; color: #666666; margin-bottom: 14px; }
+    .query { position: absolute; left: 170px; top: 130px; width: 1580px; height: 180px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 40px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .english { font-size: 38px; font-weight: 700; line-height: 1.25; }
+    .chinese { margin-top: 8px; font-size: 26px; color: #666666; }
+    .panel { position: absolute; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 26px 30px; opacity: 0; z-index: 10; }
+    .keyword { left: 170px; top: 370px; width: 700px; height: 210px; }
+    .wordrow { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hit { padding: 10px 16px; border-radius: 10px; background: #cce3fd; border: 2px solid #257de0; font-size: 24px; font-weight: 700; }
+    .verdict { margin-top: 20px; font-size: 25px; color: #666666; }
+    .miss { position: absolute; left: 960px; width: 720px; height: 104px; display: flex; align-items: center; gap: 22px; padding: 16px 26px; border: 2px solid #c2c2c2; border-radius: 16px; background: #f9f9f9; opacity: 0; z-index: 10; }
+    #a1-miss1 { top: 360px; } #a1-miss2 { top: 482px; } #a1-miss3 { top: 604px; }
+    .cross { width: 46px; height: 46px; border-radius: 50%; background: #dc3c3d; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; }
+    .miss b { display: block; font-size: 28px; }
+    .miss small { display: block; margin-top: 4px; font-size: 21px; color: #666666; }
+    .banner { position: absolute; left: 510px; top: 300px; width: 900px; text-align: center; font-size: 34px; font-weight: 700; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .lines { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .cluster-line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; opacity: 0; }
+    .blue { stroke: #257de0; } .orange { stroke: #f47230; } .aqua { stroke: #00b894; }
+    .meaning { position: absolute; left: 770px; top: 730px; width: 380px; height: 130px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: 0; z-index: 10; }
+    .meaning span { font-size: 21px; color: #666666; }
+    .meaning b { font-size: 38px; }
+    .semantic-note { position: absolute; left: 590px; top: 882px; width: 740px; text-align: center; font-size: 25px; color: #666666; opacity: 0; }
+    .definition { position: absolute; left: 170px; top: 390px; width: 900px; height: 330px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 32px 38px; opacity: 0; z-index: 12; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .definition-main { font-size: 40px; font-weight: 700; }
+    .vector { margin-top: 28px; padding: 24px; border-radius: 12px; background: #f4f7fb; font-family: "JetBrains Mono", monospace; font-size: 28px; color: #1757ac; }
+    .space-note { position: absolute; left: 1130px; top: 470px; width: 560px; font-size: 30px; line-height: 1.5; font-weight: 700; opacity: 0; }
+    .conclusion { position: absolute; left: 360px; top: 900px; width: 1200px; text-align: center; font-size: 38px; font-weight: 700; color: #006c10; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a1-fade", { opacity: 0, duration: 0.45 }, 0);
+      tl.fromTo("#a1-query", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 }, 0.25);
+      tl.fromTo("#a1-keyword", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45 }, 2.5);
+      tl.fromTo("#a1-miss1, #a1-miss2, #a1-miss3", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.28 }, 6.7);
+      tl.fromTo("#a1-mismatch", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4 }, 10.1);
+      tl.to("#a1-query, #a1-keyword, #a1-miss1, #a1-miss2, #a1-miss3, #a1-mismatch", { opacity: 0, duration: 0.35 }, 13.3);
+      tl.fromTo("#a1-cluster-lines", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.0);
+      tl.to(".cluster-line", { strokeDashoffset: 0, duration: 0.8, stagger: 0.18, ease: "power2.out" }, 14.2);
+      tl.fromTo("#a1-meaning", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 15.0);
+      tl.fromTo("#a1-semantic", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 16.0);
+      tl.to("#a1-cluster-lines, #a1-meaning, #a1-semantic", { opacity: 0, duration: 0.35 }, 18.0);
+      tl.fromTo("#a1-embed", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5 }, 18.5);
+      tl.fromTo("#a1-space", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 21.4);
+      tl.fromTo("#a1-conclusion", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 25.2);
+      tl.to("#a1-fade", { opacity: 1, duration: 0.5 }, 27.45);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

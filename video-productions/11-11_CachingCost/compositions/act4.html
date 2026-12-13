@@ -1,0 +1,106 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="50.881">
+    <div class="kicker">04 · 优化技术栈</div>
+
+    <div id="a114-stack" class="card stack-card">
+      <div class="label">优化技术栈 · 按顺序叠加</div>
+      <div id="a114-layers" class="layer-stack">
+        <div class="layer-row"><b class="n">1</b><span>provider 缓存</span><em>重复前缀打折</em></div>
+        <div class="layer-row"><b class="n">2</b><span>精确缓存</span><em>哈希命中</em></div>
+        <div class="layer-row"><b class="n">3</b><span>语义缓存</span><em>相似问题复用</em></div>
+        <div class="layer-row"><b class="n">4</b><span>模型路由</span><em>简单问题用小模型</em></div>
+        <div class="layer-row"><b class="n">5</b><span>限流</span><em>守住预算</em></div>
+        <div class="layer-row"><b class="n">6</b><span>压缩</span><em>更短的 prompt</em></div>
+        <div class="layer-row"><b class="n">7</b><span>批处理</span><em>离线省一半</em></div>
+      </div>
+    </div>
+
+    <div id="a114-pipeline" class="card pipeline-card">
+      <div class="label">20 次请求实测 · before vs after</div>
+      <div id="a114-before" class="pipe-row"><b>优化前</b><span>$0.029060</span></div>
+      <div id="a114-after" class="pipe-row"><b>优化后</b><span>$0.009516</span></div>
+      <div id="a114-save" class="pipe-save">省 67.3%</div>
+      <div id="a114-latency" class="pipe-row"><b>平均延迟</b><span>520.8 → 520.8 ms</span></div>
+      <div id="a114-hit" class="pipe-row"><b>缓存命中率</b><span>0%</span></div>
+      <div id="a114-boundary1" class="boundary">67.3% 节省来自本地 20 次请求模拟</div>
+      <div id="a114-boundary2" class="boundary-strong">延迟没有下降，优化的是成本</div>
+    </div>
+
+    <div id="a114-breakdown" class="card breakdown-card">
+      <div class="label">100 次调用 · 成本拆解</div>
+      <div id="a114-opus" class="break-row"><b>claude-opus-4</b><span>10 calls</span><em>$1.200000</em></div>
+      <div id="a114-sonnet" class="break-row"><b>claude-sonnet-4</b><span>30 calls</span><em>$0.360000</em></div>
+      <div id="a114-gpt4o" class="break-row"><b>gpt-4o</b><span>10 calls</span><em>$0.130000</em></div>
+      <div id="a114-mini" class="break-row"><b>gpt-4o-mini</b><span>50 calls</span><em>$0.012000</em></div>
+      <div id="a114-total" class="break-total">总计 $1.702000</div>
+    </div>
+
+    <div id="a114-lesson" class="lesson">同样的查询付两次全价，是账单里最容易砍掉的一刀</div>
+    <div id="a114-cta" class="cta">你的账单最该先砍哪刀：<br>缓存、路由，还是限流？<span id="a114-comment">评论区选一个。</span></div>
+    <div id="a114-next" class="sub">下期：护栏 · 输入与输出防线</div>
+
+    <div class="fade" id="a114-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .stack-card { top: 60px; height: 600px; }
+    .layer-stack { opacity: 0; }
+    .layer-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .layer-row .n { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #1757ac; color: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 20px; }
+    .layer-row span { flex: none; width: 150px; font-size: 21px; font-weight: 700; }
+    .layer-row em { flex: 1; font-style: normal; font-size: 19px; color: #555555; text-align: right; }
+    .pipeline-card { top: 60px; height: 620px; }
+    .pipe-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .pipe-row b { font-size: 21px; }
+    .pipe-row span { font-family: "JetBrains Mono", monospace; font-size: 23px; font-weight: 800; }
+    .pipe-save { margin-top: 16px; padding: 14px; border: 3px solid #2E9E4F; border-radius: 12px; background: #eaf7ee; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 800; color: #006c10; opacity: 0; }
+    .boundary { max-width: 536px; margin: 18px auto 0; text-align: center; font-size: 22px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .boundary-strong { max-width: 536px; margin: 12px auto 0; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #b42318; opacity: 0; }
+    .breakdown-card { top: 60px; height: 460px; }
+    .break-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .break-row b { flex: 1; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #1757ac; }
+    .break-row span { flex: none; font-family: "JetBrains Mono", monospace; font-size: 17px; color: #555555; }
+    .break-row em { flex: none; width: 120px; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 800; text-align: right; }
+    .break-total { margin-top: 16px; padding: 12px; border: 3px solid #257de0; border-radius: 12px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 800; color: #1757ac; opacity: 0; }
+    .lesson { position: absolute; left: 656px; width: 608px; top: 560px; text-align: center; font-size: 27px; line-height: 1.45; font-weight: 700; opacity: 0; z-index: 20; }
+    .cta { position: absolute; left: 656px; width: 608px; top: 400px; text-align: center; font-size: 34px; line-height: 1.4; font-weight: 800; opacity: 0; z-index: 20; }
+    .cta span { display: block; margin-top: 16px; font-size: 35px; line-height: 1.35; color: #1757ac; }
+    .sub { position: absolute; left: 656px; width: 608px; top: 760px; text-align: center; font-size: 27px; line-height: 1.5; font-weight: 700; color: #006c10; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a114-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a114-stack", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a114-layers", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.200);
+      tl.to("#a114-stack", { opacity: 0, duration: 0.3 }, 7.500);
+      tl.fromTo("#a114-pipeline", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 7.881);
+      tl.fromTo("#a114-before", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 7.881);
+      tl.fromTo("#a114-after", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 12.892);
+      tl.fromTo("#a114-save", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4 }, 17.859);
+      tl.fromTo("#a114-boundary1", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 17.859);
+      tl.fromTo("#a114-latency", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 21.935);
+      tl.fromTo("#a114-boundary2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 26.424);
+      tl.fromTo("#a114-hit", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 29.196);
+      tl.to("#a114-pipeline", { opacity: 0, duration: 0.3 }, 34.000);
+      tl.fromTo("#a114-breakdown", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 34.457);
+      tl.fromTo("#a114-opus", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.457);
+      tl.fromTo("#a114-sonnet", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.537);
+      tl.fromTo("#a114-gpt4o", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.617);
+      tl.fromTo("#a114-mini", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 34.697);
+      tl.fromTo("#a114-total", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.777);
+      tl.fromTo("#a114-lesson", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 40.261);
+      tl.to("#a114-breakdown, #a114-lesson", { opacity: 0, duration: 0.3 }, 44.200);
+      tl.fromTo("#a114-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 44.772);
+      tl.fromTo("#a114-comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 49.294);
+      tl.fromTo("#a114-next", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 49.294);
+      tl.to("#a114-cta, #a114-next", { opacity: 0, duration: 0.3 }, 50.481);
+      tl.to("#a114-fade", { opacity: 1, duration: 0.25 }, 50.481);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

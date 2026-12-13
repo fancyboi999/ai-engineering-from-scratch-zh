@@ -1,0 +1,125 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="29.521">
+    <div class="a2-kicker">02 · 位置也会偷走注意力</div>
+
+    <div id="a2-hook" class="a2-hook">
+      <div class="a2-hook-number">第二个坑</div>
+      <div class="a2-hook-title"><div>答案在中间</div><div>为什么更容易被漏掉？</div></div>
+      <div class="a2-hook-note">不是没放进去，而是没被好好看见</div>
+    </div>
+
+    <div id="a2-experiment" class="a2-experiment">
+      <div class="a2-experiment-label">刘等人 · 2023 · 特定实验</div>
+      <div class="a2-experiment-title">20 篇文档，答案放哪里？</div>
+      <div class="a2-doc-row">
+        <div class="a2-doc a2-doc-hit"><div>相关</div><div>文档</div></div>
+        <div class="a2-doc">1</div><div class="a2-doc">2</div><div class="a2-doc">3</div><div class="a2-doc">4</div><div class="a2-doc">5</div><div class="a2-doc">6</div><div class="a2-doc">7</div><div class="a2-doc">8</div>
+        <div class="a2-doc a2-doc-hit"><div>相关</div><div>文档</div></div>
+      </div>
+      <div class="a2-position-labels"><span>开头：更容易被看见</span><span>结尾：更容易被看见</span></div>
+      <div class="a2-query">当前问题始终放在最后</div>
+    </div>
+
+    <div id="a2-chart" class="a2-chart">
+      <div class="a2-panel-label">相关文档位置 → 准确率（约）</div>
+      <div class="a2-chart-title">首尾更强，中间偏弱</div>
+      <div class="a2-legend"><span><i class="a2-legend-edge"></i>开头 / 结尾</span><span><i class="a2-legend-mid"></i>20 篇的中间</span></div>
+      <div class="a2-axis"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="a2-grid"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="a2-chart-row">
+        <div class="a2-chart-name">开头 / 结尾</div>
+        <div class="a2-track"><div class="a2-bar a2-bar-edge">85–90%</div></div>
+      </div>
+      <div class="a2-chart-row">
+        <div class="a2-chart-name">中间</div>
+        <div class="a2-track"><div class="a2-bar a2-bar-mid">60–70%</div></div>
+      </div>
+      <div class="a2-chart-foot">来自 Lost-in-the-Middle 研究的实验范围，不是通用保证</div>
+    </div>
+
+    <div id="a2-boundary" class="a2-boundary">
+      <div class="a2-boundary-icon">!</div>
+      <div class="a2-boundary-title">特定实验，不是硬阈值</div>
+      <div class="a2-boundary-text">模型、文档长度与任务都会改变结果</div>
+    </div>
+
+    <div id="a2-reorder" class="a2-reorder">
+      <div class="a2-panel-label">工程解法 · 重排</div>
+      <div class="a2-reorder-title">重要信息，放到首尾</div>
+      <div class="a2-rank-row a2-rank-first"><span>01</span><b>最相关内容</b><em>前面</em></div>
+      <div class="a2-rank-row"><span>02</span><b>低优先级内容</b><em>中间</em></div>
+      <div class="a2-rank-row a2-rank-last"><span>03</span><b>当前问题</b><em>最后</em></div>
+      <div class="a2-repeat-note">关键信息只能在中间？结尾再复述一次</div>
+    </div>
+
+    <div id="a2-conclusion" class="a2-conclusion conclusion">别只检索，还要把证据放在对的位置</div>
+    <div class="a2-fade" id="a2-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: "CJK", sans-serif; color: #171717; }
+    .a2-kicker { position: absolute; left: 656px; top: 58px; width: 608px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .a2-hook { position: absolute; left: 656px; top: 192px; width: 608px; text-align: center; opacity: 0; }
+    .a2-hook-number { display: inline-block; padding: 10px 22px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 24px; font-weight: 800; }
+    .a2-hook-title { margin-top: 34px; font-size: 58px; line-height: 1.3; font-weight: 900; }
+    .a2-hook-note { margin-top: 34px; font-size: 27px; color: #525252; }
+    .a2-experiment, .a2-chart, .a2-boundary, .a2-reorder { position: absolute; left: 656px; top: 152px; width: 608px; opacity: 0; }
+    .a2-experiment-label, .a2-panel-label { font-size: 22px; font-weight: 700; color: #666666; text-align: center; }
+    .a2-experiment-title { margin-top: 14px; text-align: center; font-size: 38px; font-weight: 900; }
+    .a2-doc-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; margin-top: 40px; }
+    .a2-doc { display: flex; align-items: center; justify-content: center; height: 170px; border: 2px solid #d4d4d4; border-radius: 10px; background: #f5f5f5; color: #666666; font-size: 18px; text-align: center; line-height: 1.35; }
+    .a2-doc-hit { border: 3px solid #1757ac; background: #dbeafe; color: #1757ac; font-weight: 900; }
+    .a2-position-labels { display: flex; justify-content: space-between; margin-top: 14px; color: #1757ac; font-size: 20px; font-weight: 700; }
+    .a2-query { margin-top: 36px; padding: 20px; border: 3px solid #171717; border-radius: 14px; background: #fff7ed; text-align: center; font-size: 27px; font-weight: 800; }
+    .a2-chart { padding: 30px; border: 3px solid #171717; border-radius: 22px; background: #ffffff; }
+    .a2-chart .a2-panel-label { text-align: left; }
+    .a2-chart-title { margin-top: 10px; font-size: 38px; font-weight: 900; }
+    .a2-legend { display: flex; gap: 26px; margin-top: 22px; font-size: 20px; color: #525252; }
+    .a2-legend span { display: flex; align-items: center; gap: 8px; }
+    .a2-legend i { display: inline-block; width: 18px; height: 18px; border-radius: 4px; }
+    .a2-legend-edge { background: #1757ac; } .a2-legend-mid { background: #b45309; }
+    .a2-axis { display: flex; justify-content: space-between; margin-top: 30px; color: #737373; font-size: 18px; }
+    .a2-grid { position: absolute; left: 160px; top: 228px; right: 30px; bottom: 132px; display: flex; justify-content: space-between; pointer-events: none; }
+    .a2-grid i { width: 1px; height: 100%; background: #e5e5e5; }
+    .a2-chart-row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 10px; margin-top: 22px; }
+    .a2-chart-name { font-size: 22px; font-weight: 700; }
+    .a2-track { height: 62px; background: #f5f5f5; border-radius: 8px; }
+    .a2-bar { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 12px; border-radius: 4px 8px 8px 4px; color: #ffffff; font-size: 25px; font-weight: 900; }
+    .a2-bar-edge { width: 88%; background: #1757ac; } .a2-bar-mid { width: 66%; background: #b45309; }
+    .a2-chart-foot { margin-top: 30px; font-size: 19px; line-height: 1.5; color: #737373; }
+    .a2-boundary { padding: 44px 36px; border: 3px solid #b45309; border-radius: 22px; background: #fffbeb; text-align: center; }
+    .a2-boundary-icon { display: flex; align-items: center; justify-content: center; width: 82px; height: 82px; margin: 0 auto; border-radius: 50%; background: #b45309; color: #ffffff; font-size: 52px; font-weight: 900; }
+    .a2-boundary-title { margin-top: 28px; font-size: 40px; font-weight: 900; color: #92400e; }
+    .a2-boundary-text { margin-top: 20px; font-size: 25px; line-height: 1.5; color: #78350f; }
+    .a2-reorder { padding: 30px; border: 3px solid #171717; border-radius: 22px; }
+    .a2-reorder .a2-panel-label { text-align: left; }
+    .a2-reorder-title { margin-top: 12px; font-size: 38px; font-weight: 900; }
+    .a2-rank-row { display: flex; align-items: center; gap: 16px; height: 82px; margin-top: 16px; padding: 0 20px; border: 2px solid #d4d4d4; border-radius: 12px; background: #f5f5f5; }
+    .a2-rank-row span { font-size: 22px; font-weight: 900; color: #737373; }
+    .a2-rank-row b { font-size: 26px; }
+    .a2-rank-row em { margin-left: auto; font-size: 21px; font-style: normal; color: #737373; }
+    .a2-rank-first { border-color: #1757ac; background: #eff6ff; } .a2-rank-last { border-color: #b45309; background: #fff7ed; }
+    .a2-repeat-note { margin-top: 24px; text-align: center; font-size: 23px; font-weight: 700; color: #9a3412; }
+    .conclusion { top: 854px; }
+    .a2-conclusion { position: absolute; left: 656px; top: 854px; width: 608px; text-align: center; font-size: 34px; font-weight: 900; color: #006c10; opacity: 0; }
+    .a2-fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a2-fade", { opacity: 0, duration: 0.35 }, 0);
+      tl.fromTo("#a2-hook", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.1);
+      tl.to("#a2-hook", { opacity: 0, duration: 0.3 }, 1.634);
+      tl.fromTo("#a2-experiment", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 1.934);
+      tl.to("#a2-experiment", { opacity: 0, duration: 0.3 }, 8.928);
+      tl.fromTo("#a2-chart", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 9.228);
+      tl.to("#a2-chart", { opacity: 0, duration: 0.3 }, 13.569);
+      tl.fromTo("#a2-boundary", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }, 13.869);
+      tl.to("#a2-boundary", { opacity: 0, duration: 0.3 }, 17.645);
+      tl.fromTo("#a2-reorder", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 17.945);
+      tl.fromTo("#a2-conclusion", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 25.261);
+      tl.to("#a2-fade", { opacity: 1, duration: 0.45 }, 29.071);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

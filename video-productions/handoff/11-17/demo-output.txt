@@ -1,0 +1,9 @@
+[OK ] two-call summarizer, no state                                 -> plain python   // Two or fewer LLM calls with no state, roles, dialogue, fanout, or resume needs; a framework is pure overhead.
+[OK ] long-running workflow with human approval                     -> langgraph      // Typed state, checkpointer, interrupts, and Send fanout are only first-class in LangGraph.
+[OK ] research with parallel fanout to three retrievers             -> langgraph      // Typed state, checkpointer, interrupts, and Send fanout are only first-class in LangGraph.
+[OK ] proposer-critic coding loop                                   -> autogen        // Proposer-critic or teacher-student dialogue is AutoGen's native shape; GroupChat selects speakers without hand-wiring.
+[OK ] marketing pipeline with researcher/writer/editor roles        -> crewai         // Specialist roles with a short sequential or hierarchical plan are cheapest to express in CrewAI.
+[OK ] chat assistant with persistent user memory                    -> agno           // Single agent with tools and persistent session memory; Agno's storage drivers are built in.
+[OK ] workflow that must resume after crash                         -> langgraph      // Typed state, checkpointer, interrupts, and Send fanout are only first-class in LangGraph.
+
+7/7 cases passed.

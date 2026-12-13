@@ -1,0 +1,77 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="68.120">
+    <div class="kicker">04 · 先改哪一项</div>
+
+    <div id="a1201-dense" class="card">
+      <div class="label">patch 和分辨率</div>
+      <div id="a1201-p14" class="row"><b>patch 14 比 patch 16 更密</b><span>OCR 和密集任务更好，速度更差</span></div>
+      <div id="a1201-res" class="stack">
+        <div class="line"><span>224 → 336</span></div>
+        <div class="line"><span>序列</span><b>197</b><em>→</em><b>577</b></div>
+        <div class="line"><span>FLOPs</span><b>28.60B</b><em>→</em><b>306.78B</b></div>
+      </div>
+    </div>
+
+    <div id="a1201-keep" class="card">
+      <div class="label">池化留不留</div>
+      <div id="a1201-clsify" class="row"><b>分类可以池化</b><span>收成一个向量</span></div>
+      <div id="a1201-vqa" class="row"><b>视觉问答不要池化</b><span>每个 patch 都是语言模型的输入 token</span></div>
+      <div id="a1201-dino4" class="row"><b>DINOv2 序列是 261</b><span>4 个 register 在交接前丢掉，内容 token 不是 261 个全留</span></div>
+      <div id="a1201-sig4" class="row"><b>SigLIP 没有 CLS</b><span>序列 733 里仍有 4 个 register，同样在交接前丢掉</span></div>
+    </div>
+
+    <div id="a1201-bounds" class="card">
+      <div class="label">三条边界再说一遍</div>
+      <div id="a1201-b1" class="boundary">玩具图是 8×8 灰度，投影是示意，不是训练结果，不要用那 4 个 token 声称模型看懂了图。</div>
+      <div id="a1201-b2" class="boundary">参数量来自标准库几何计算器，不是加载过的权重，也不是某张论文表的逐字抄录。</div>
+      <div id="a1201-b3" class="boundary">高分辨率的 token 数按网格相乘，不是模型测出来的，896 的 4097 就是 64 乘 64 再加 CLS。</div>
+    </div>
+
+    <div id="a1201-cta" class="cta">
+      <div class="cta-main">你的视觉塔更该先改哪一项：patch、分辨率，还是池化？</div>
+      <div id="a1201-comment" class="comment">评论区选一个。</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    [data-composition-id="act4"] * { box-sizing: border-box; }
+    .kicker { position: absolute; left: 100px; top: 48px; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #666666; }
+    .card { position: absolute; left: 656px; top: 140px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 32px 32px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    #a1201-dense { opacity: 1; }
+    .label { font-size: 28px; line-height: 1.35; font-weight: 700; color: #666666; margin-bottom: 12px; }
+    .row { margin-top: 14px; padding: 14px 16px; border: 3px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    #a1201-p14 { opacity: 1; }
+    .row b { display: block; font-size: 28px; line-height: 1.35; font-weight: 800; color: #191919; }
+    .row span { display: block; margin-top: 6px; font-size: 28px; line-height: 1.4; color: #333333; }
+    .stack { margin-top: 8px; opacity: 0; }
+    .line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 16px; border: 3px solid #257de0; border-radius: 14px; background: #f4f7fb; }
+    .line span { font-size: 28px; font-weight: 700; color: #333333; }
+    .line b { font-family: "JetBrains Mono", monospace; font-size: 40px; font-weight: 800; color: #1757ac; }
+    .line em { font-style: normal; font-size: 28px; font-weight: 800; }
+    .boundary { max-width: 540px; margin: 12px auto 0; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .cta { position: absolute; left: 656px; top: 240px; width: 608px; text-align: center; font-size: 40px; opacity: 0; }
+    .cta-main { font-size: 40px; line-height: 1.45; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin: 36px auto 0; font-size: 36px; line-height: 1.4; font-weight: 800; color: #1757ac; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a1201-res", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 5.337);
+      tl.to("#a1201-dense", { opacity: 0, duration: 0.25 }, 15.446);
+      tl.fromTo("#a1201-keep", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 15.446);
+      tl.fromTo("#a1201-clsify", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 15.446);
+      tl.fromTo("#a1201-vqa", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 15.446);
+      tl.fromTo("#a1201-dino4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 22.196);
+      tl.fromTo("#a1201-sig4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35 }, 30.903);
+      tl.to("#a1201-keep", { opacity: 0, duration: 0.25 }, 38.283);
+      tl.fromTo("#a1201-bounds", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 38.283);
+      tl.fromTo("#a1201-b1", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 38.283);
+      tl.fromTo("#a1201-b2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 45.837);
+      tl.fromTo("#a1201-b3", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 52.544);
+      tl.to("#a1201-bounds", { opacity: 0, duration: 0.25 }, 61.696);
+      tl.fromTo("#a1201-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 61.696);
+      tl.fromTo("#a1201-comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 61.696);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

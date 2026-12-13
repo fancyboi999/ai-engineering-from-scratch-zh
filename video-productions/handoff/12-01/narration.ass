@@ -1,0 +1,51 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.47,Default,1,0,0,0,,一张 224 的图，\N凭什么是 197 个\Ntoken？
+Dialogue: 0,0:00:07.47,0:00:13.24,Default,2,0,0,0,,先划清边界：\N参数量来自标准库几何\N计算器，\N不是加载过的权重。
+Dialogue: 0,0:00:13.24,0:00:22.03,Default,3,0,0,0,,把 224 乘 224 乘 3\N摊平，\N得到 150528 个像素，\N注意力按长度的平方计，\N这串喂不进去。
+Dialogue: 0,0:00:22.03,0:00:29.54,Default,4,0,0,0,,ViT 不走卷积骨干，\N把图切成互不重叠的 16\N乘 16 patch，\N做一次线性投影，\N再加位置。
+Dialogue: 0,0:00:29.54,0:00:39.19,Default,5,0,0,0,,224 除以 16 等于 14，\N14 乘 14 等于 196 个\Npatch，\N前面再拼一个 CLS，\N序列长度就是 197。
+Dialogue: 0,0:00:39.19,0:00:43.96,Default,6,0,0,0,,玩具图是 8×8 灰度，\N投影是示意，\N不是训练结果。
+Dialogue: 0,0:00:43.96,0:00:50.11,Default,7,0,0,0,,这张玩具图被切成 4 个\Npatch，每个长度 16，\N投影到 4 维，\N得到 4 个 token。
+Dialogue: 0,0:00:50.11,0:00:57.16,Default,8,0,0,0,,每个正式 patch 是 16\N乘 16 乘 3，\N共 768 个数，\N再投影到隐藏维 768。
+Dialogue: 0,0:00:57.16,0:01:04.07,Default,9,0,0,0,,这件事和卷积核 16、\N步长 16、\N输出通道 768 的二维卷\N积是同一个算子。
+Dialogue: 0,0:01:04.07,0:01:07.07,Default,10,0,0,0,,位置不能省，\Npatch 本身没有顺序。
+Dialogue: 0,0:01:07.07,0:01:13.04,Default,11,0,0,0,,早期 ViT 用 197 个可\N学习的位置向量，\N一换分辨率就要插值。
+Dialogue: 0,0:01:13.04,0:01:19.66,Default,12,0,0,0,,现在常见的是二维旋转\N位置，\N用行号和列号去转\Nquery 和 key，\N网格变了也能吃。
+Dialogue: 0,0:01:19.66,0:01:25.82,Default,13,0,0,0,,整张图的表示有三条路：\N取 CLS、\N对 patch 取平均，\N或者再加 register。
+Dialogue: 0,0:01:25.82,0:01:33.54,Default,14,0,0,0,,原版 ViT 和 CLIP 用\NCLS；\NSigLIP 和 DINOv2\N用平均，\N并带 4 个 register。
+Dialogue: 0,0:01:33.54,0:01:40.46,Default,15,0,0,0,,register 用来吸收高范\N数伪影，\N交给语言模型之前要丢掉，\N它们是脚手架，\N不是内容。
+Dialogue: 0,0:01:40.46,0:01:44.68,Default,16,0,0,0,,高分辨率的 token 数按\N网格相乘，\N不是模型测出来的。
+Dialogue: 0,0:01:44.68,0:01:50.11,Default,17,0,0,0,,下面五组数字都来自同\N一次标准库运行，\N改配置可以自己重算。
+Dialogue: 0,0:01:50.11,0:01:54.74,Default,18,0,0,0,,骨干有多大，\N下游视觉语言模型的显\N存下限就有多高。
+Dialogue: 0,0:01:54.74,0:02:05.02,Default,19,0,0,0,,ViT-B/16 在 224：\N网格 14 乘 14，\N序列 197，\N参数 85.8M，\N一次前向 28.60B\NFLOPs。
+Dialogue: 0,0:02:05.02,0:02:14.22,Default,20,0,0,0,,ViT-L/14 在 336：\N序列 577，\N参数 303.5M，\N一次前向 306.78B\NFLOPs。
+Dialogue: 0,0:02:14.22,0:02:25.64,Default,21,0,0,0,,DINOv2 ViT-g/14 在\N224：序列 261，\N含 1 个 CLS 和 4 个\Nregister，\N参数 1.13B，\N前向 500.99B FLOPs。
+Dialogue: 0,0:02:25.64,0:02:37.80,Default,22,0,0,0,,SigLIP SO400m/14 在\N378：没有 CLS，\N有 4 个 register，\N序列 733，\N参数 431.9M，\N前向 558.72B FLOPs。
+Dialogue: 0,0:02:37.80,0:02:49.79,Default,23,0,0,0,,Qwen2.5-VL 的视觉塔\N按 896：\N网格 64 乘 64，\N序列 4097，\N参数 635.7M，\N前向 5671.08B FLOPs。
+Dialogue: 0,0:02:49.79,0:02:54.62,Default,24,0,0,0,,197 对上 4097，\Ntoken 数是 20.8 倍。
+Dialogue: 0,0:02:54.62,0:03:01.07,Default,25,0,0,0,,所以高分辨率视觉语言\N模型要做 token 合并，\N或者在进语言模型之前\N池化。
+Dialogue: 0,0:03:01.07,0:03:07.09,Default,26,0,0,0,,patch 投影只占参数\N的开头，\N85.8M 里块的参数是\N85.1M。
+Dialogue: 0,0:03:07.09,0:03:13.96,Default,27,0,0,0,,一次前向的 FLOPs 由注\N意力和 MLP 主导，\N分辨率一升，\N成本按序列长度往上走。
+Dialogue: 0,0:03:13.96,0:03:19.30,Default,28,0,0,0,,patch 14 比 patch 16\N更密，\NOCR 和密集任务更好，\N速度更差。
+Dialogue: 0,0:03:19.30,0:03:29.41,Default,29,0,0,0,,分辨率从 224 升到 336，\N序列从 197 变到 577，\NFLOPs 从 28.60B 变到\N306.78B。
+Dialogue: 0,0:03:29.41,0:03:36.16,Default,30,0,0,0,,分类可以池化成一个向量；\N视觉问答不要池化，\N每个 patch 都是语言\N模型的输入 token。
+Dialogue: 0,0:03:36.16,0:03:44.86,Default,31,0,0,0,,DINOv2 这条的序列是\N261，\N其中 4 个 register\N在交接前丢掉，\N内容 token 不是 261\N个全留。
+Dialogue: 0,0:03:44.86,0:03:52.24,Default,32,0,0,0,,SigLIP 这条没有 CLS，\N序列 733 里仍有 4 个\Nregister，\N同样在交接前丢掉。
+Dialogue: 0,0:03:52.24,0:03:59.80,Default,33,0,0,0,,玩具图是 8×8 灰度，\N投影是示意，\N不是训练结果，\N不要用那 4 个 token\N声称模型看懂了图。
+Dialogue: 0,0:03:59.80,0:04:06.50,Default,34,0,0,0,,参数量来自标准库几何\N计算器，\N不是加载过的权重，\N也不是某张论文表的逐\N字抄录。
+Dialogue: 0,0:04:06.50,0:04:15.66,Default,35,0,0,0,,高分辨率的 token 数按\N网格相乘，\N不是模型测出来的，\N896 的 4097 就是 64\N乘 64 再加 CLS。
+Dialogue: 0,0:04:15.66,0:04:20.49,Default,36,0,0,0,,你的视觉塔更该先改哪\N一项：patch、分辨率，\N还是池化？
+Dialogue: 0,0:04:20.49,0:04:22.08,Default,37,0,0,0,,评论区选一个。

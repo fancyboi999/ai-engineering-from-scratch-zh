@@ -1,0 +1,54 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,100,100,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:05.71,Default,1,0,0,0,,客户说：我的付款没成功。
+Dialogue: 0,0:00:05.66,0:00:09.93,Default,2,0,0,0,,关键词搜索去找 payment，却漏掉了 transaction failed。
+Dialogue: 0,0:00:09.93,0:00:13.22,Default,3,0,0,0,,也漏掉了 charge was declined 和 billing error。
+Dialogue: 0,0:00:13.22,0:00:15.38,Default,4,0,0,0,,词不一样，意思却一样。
+Dialogue: 0,0:00:15.38,0:00:17.18,Default,5,0,0,0,,这就是词表错配。
+Dialogue: 0,0:00:17.18,0:00:21.61,Default,6,0,0,0,,人能把不同说法归到同一个问题，关键词索引做不到。
+Dialogue: 0,0:00:21.61,0:00:24.44,Default,7,0,0,0,,Embedding 把文本变成一组浮点数。
+Dialogue: 0,0:00:24.44,0:00:28.21,Default,8,0,0,0,,语义相近的文本，在向量空间里也会靠近。
+Dialogue: 0,0:00:28.21,0:00:31.30,Default,9,0,0,0,,你不再匹配拼写，而是在比较意思。
+Dialogue: 0,0:00:31.30,0:00:34.83,Default,10,0,0,0,,模型先读取文本，再输出一个稠密向量。
+Dialogue: 0,0:00:34.83,0:00:39.16,Default,11,0,0,0,,常见向量有几百到几千维，每一维都在描述语义。
+Dialogue: 0,0:00:39.16,0:00:43.40,Default,12,0,0,0,,这些维度不能逐个翻译成单词，但几何关系有用。
+Dialogue: 0,0:00:43.40,0:00:47.20,Default,13,0,0,0,,检索时，查询和文档都先过同一个嵌入模型。
+Dialogue: 0,0:00:47.20,0:00:49.94,Default,14,0,0,0,,然后用余弦相似度比较方向。
+Dialogue: 0,0:00:49.94,0:00:55.54,Default,15,0,0,0,,方向越接近，分数越高；相同是一，垂直是零，相反是负一。
+Dialogue: 0,0:00:55.54,0:00:58.87,Default,16,0,0,0,,文档太长，就先切块，再逐块嵌入。
+Dialogue: 0,0:00:58.87,0:01:02.79,Default,17,0,0,0,,查询向量与所有块比较，按分数取前 k 个。
+Dialogue: 0,0:01:02.79,0:01:07.95,Default,18,0,0,0,,小规模可以逐个算，大规模要用 HNSW 近似最近邻。
+Dialogue: 0,0:01:07.95,0:01:12.05,Default,19,0,0,0,,HNSW 牺牲一点召回，换来更低的延迟。
+Dialogue: 0,0:01:12.05,0:01:16.56,Default,20,0,0,0,,所以 embedding 不是魔法，是一条可测量的检索流水线。
+Dialogue: 0,0:01:16.56,0:01:19.93,Default,21,0,0,0,,现在看课程里能复现的 TypeScript 例子。
+Dialogue: 0,0:01:19.93,0:01:24.81,Default,22,0,0,0,,它用归一化 TF-IDF 做教学基线，不是神经语义模型。
+Dialogue: 0,0:01:24.81,0:01:28.80,Default,23,0,0,0,,五篇文档切成九块，词表维度是一百五十三。
+Dialogue: 0,0:01:28.80,0:01:31.90,Default,24,0,0,0,,查询是：API 的速率限制是多少？
+Dialogue: 0,0:01:31.90,0:01:36.08,Default,25,0,0,0,,第一名是 api-docs，余弦分数 0.4314。
+Dialogue: 0,0:01:36.08,0:01:39.25,Default,26,0,0,0,,第二名是退款政策，0.1601。
+Dialogue: 0,0:01:39.25,0:01:42.72,Default,27,0,0,0,,第三名是服务等级协议，0.1106。
+Dialogue: 0,0:01:42.72,0:01:46.95,Default,28,0,0,0,,这个基线靠共享词，也能把 API 文档排到第一。
+Dialogue: 0,0:01:46.95,0:01:50.21,Default,29,0,0,0,,但只要有同义表达，它的短板就会出现。
+Dialogue: 0,0:01:50.21,0:01:52.84,Default,30,0,0,0,,换成查询：专业版多少钱？
+Dialogue: 0,0:01:52.84,0:01:56.78,Default,31,0,0,0,,第一名竟然是退款政策，分数 0.2488。
+Dialogue: 0,0:01:56.78,0:01:59.96,Default,32,0,0,0,,真正该出现的产品介绍，没有进前三。
+Dialogue: 0,0:01:59.96,0:02:04.38,Default,33,0,0,0,,课程里那对付款同义句，余弦相似度甚至是零。
+Dialogue: 0,0:02:04.38,0:02:08.34,Default,34,0,0,0,,原因是 TF-IDF 看不到词之间的语义关系。
+Dialogue: 0,0:02:08.34,0:02:11.17,Default,35,0,0,0,,这也说明，分数高不等于答案对。
+Dialogue: 0,0:02:11.17,0:02:14.81,Default,36,0,0,0,,上线前，用带标准答案的查询集评估。
+Dialogue: 0,0:02:14.81,0:02:18.21,Default,37,0,0,0,,Precision at k 看前 k 个里有多少相关。
+Dialogue: 0,0:02:18.21,0:02:21.25,Default,38,0,0,0,,Recall 看所有相关文档找回了多少。
+Dialogue: 0,0:02:21.25,0:02:24.37,Default,39,0,0,0,,你的检索系统，现在用什么指标验收？
+Dialogue: 0,0:02:24.37,0:02:25.86,Default,40,0,0,0,,评论区聊聊。

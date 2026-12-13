@@ -1,0 +1,142 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="71.293">
+    <div class="kicker">02 · LoRA 的低秩分解</div>
+
+    <div id="a82-shapes" class="card shapes-card">
+      <div class="label">课程代码的矩阵约定</div>
+      <div class="shape-flow">
+        <div class="shape-box a"><small>A</small><b>d_in × r</b><span>先降到秩 r</span></div>
+        <div class="shape-times">×</div>
+        <div class="shape-box b"><small>B</small><b>r × d_out</b><span>再升回输出维</span></div>
+      </div>
+      <div class="shape-formula">A: d_in x r　　B: r x d_out</div>
+      <div class="shape-note">x · A · B：先降维，再升维</div>
+    </div>
+
+    <div id="a82-forward" class="card forward-card">
+      <div class="label">前向：冻结的 W，加上低秩更新</div>
+      <div class="formula">y = Wx + (alpha/r) * xAB</div>
+      <div class="forward-note">xAB = x · A · B；W 保持冻结</div>
+      <div class="forward-chip">只有 A、B 需要梯度</div>
+    </div>
+
+    <div id="a82-init" class="card init-card">
+      <div class="label">初始化</div>
+      <div class="init-row"><b>A</b><span>随机高斯初始化</span></div>
+      <div class="init-row"><b>B</b><span>初始化为零</span></div>
+      <div class="init-note">LoRA 贡献从零开始，模型从原本的行为出发</div>
+    </div>
+
+    <div id="a82-count" class="card count-card">
+      <div class="label">单层算术 · 4096 × 4096 · rank 16</div>
+      <div class="count-calc">2 × 4096 × 16 = 131,072</div>
+      <div class="count-big">131,072</div>
+      <div id="a82-count-result" class="count-result">131,072 / 16,777,216 = 0.78125%</div>
+      <div class="count-note">可训练参数只来自 A 和 B</div>
+    </div>
+
+    <div id="a82-scope" class="card scope-card">
+      <div class="label">这个 0.78% 的适用范围</div>
+      <div class="scope-label">0.78% 是 4096x4096、r=16 单层示例</div>
+      <div id="a82-alpha" class="alpha-block">
+        <small>缩放因子</small>
+        <b>alpha = 2r</b>
+        <span>缩放因子 2</span>
+      </div>
+      <div id="a82-transpose" class="transpose-note">有些资料把 A、B 写成转置形式；形状约定不同，本质仍是低秩分解。</div>
+    </div>
+
+    <div id="a82-demo" class="card demo-card">
+      <div class="label">课程小模型 demo · 另一笔账</div>
+      <div class="demo-base">原始基座 <b>399,370</b></div>
+      <div id="a82-demo-lora" class="demo-row lora"><span>层 0、2 · rank 8</span><b>LoRA 14,336</b></div>
+      <div id="a82-demo-share" class="demo-row total">
+        <span>合并后总参数</span><b>413,706</b>
+      </div>
+      <div class="demo-share">3.5896537045847206%</div>
+      <div class="demo-share-note">占原始基座　·　占合并后总数 3.465%</div>
+      <div class="demo-note">约 3.5% · 这个比例只属于小模型 demo，不是 7B 的比例</div>
+    </div>
+
+    <div id="a82-demo-scope" class="demo-scope-card">小模型 demo 的可训练比例约为 3.5%</div>
+    <div class="fade" id="a82-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 32px 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 18px; }
+    .shapes-card { top: 120px; height: 470px; }
+    .shape-flow { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 30px; }
+    .shape-box { width: 220px; height: 190px; border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+    .shape-box.a { background: #f4f7fb; border-color: #257de0; }
+    .shape-box.b { background: #fff8e8; border-color: #f47230; }
+    .shape-box small { font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 800; }
+    .shape-box b { font-family: "JetBrains Mono", monospace; font-size: 23px; }
+    .shape-box span { font-size: 20px; color: #666666; }
+    .shape-times { font-size: 34px; font-weight: 700; color: #666666; }
+    .shape-formula { margin-top: 28px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; }
+    .shape-note { margin-top: 16px; text-align: center; font-size: 23px; color: #555555; }
+    .forward-card { top: 130px; height: 420px; }
+    .formula { max-width: 536px; margin: 44px auto 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 25px; line-height: 1.5; font-weight: 700; color: #1757ac; }
+    .forward-note { margin-top: 34px; text-align: center; font-size: 24px; color: #555555; }
+    .forward-chip { width: fit-content; margin: 30px auto 0; padding: 12px 20px; border: 2px solid #2E9E4F; border-radius: 12px; background: #eaf7ee; font-size: 22px; font-weight: 700; color: #006c10; }
+    .init-card { top: 150px; height: 420px; }
+    .init-row { display: flex; align-items: center; gap: 24px; margin-top: 26px; padding: 20px 24px; border: 3px solid #191919; border-radius: 16px; background: #f7f7f7; }
+    .init-row b { width: 56px; font-family: "JetBrains Mono", monospace; font-size: 36px; text-align: center; color: #1757ac; }
+    .init-row span { font-size: 27px; font-weight: 700; }
+    .init-note { margin-top: 38px; text-align: center; font-size: 25px; line-height: 1.5; color: #006c10; }
+    .count-card { top: 110px; height: 520px; }
+    .count-calc { margin-top: 10px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 25px; color: #555555; }
+    .count-big { max-width: 536px; margin: 24px auto 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 64px; font-weight: 800; color: #1757ac; }
+    .count-result { margin-top: 22px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 25px; font-weight: 700; color: #006c10; opacity: 0; }
+    .count-note { margin-top: 34px; text-align: center; font-size: 23px; color: #555555; }
+    .scope-card { top: 100px; height: 610px; }
+    .scope-label { max-width: 536px; margin: 25px auto 0; text-align: center; font-size: 27px; line-height: 1.5; font-weight: 800; color: #dc3c3d; }
+    .alpha-block { margin: 36px auto 0; width: 420px; padding: 24px; border: 3px solid #2E9E4F; border-radius: 18px; background: #eaf7ee; text-align: center; opacity: 0; }
+    .alpha-block small { display: block; font-size: 21px; color: #666666; }
+    .alpha-block b { display: block; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 36px; color: #006c10; }
+    .alpha-block span { display: block; margin-top: 12px; font-size: 25px; font-weight: 700; color: #006c10; }
+    .transpose-note { margin: 34px auto 0; max-width: 536px; text-align: center; font-size: 24px; line-height: 1.5; color: #555555; opacity: 0; }
+    .demo-card { top: 80px; height: 690px; }
+    .demo-base { margin-top: 6px; text-align: center; font-size: 27px; }
+    .demo-base b { font-family: "JetBrains Mono", monospace; font-size: 36px; color: #1757ac; }
+    .demo-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px; padding: 18px 24px; border: 3px solid #191919; border-radius: 16px; background: #f7f7f7; opacity: 0; }
+    .demo-row span { font-size: 23px; color: #555555; }
+    .demo-row b { font-family: "JetBrains Mono", monospace; font-size: 26px; }
+    .demo-row.lora { background: #fff8e8; border-color: #f47230; }
+    .demo-row.total { background: #eaf7ee; border-color: #2E9E4F; }
+    .demo-share { max-width: 536px; margin: 24px auto 0; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 31px; font-weight: 800; color: #006c10; opacity: 0; }
+    .demo-share-note { margin-top: 12px; text-align: center; font-size: 23px; color: #555555; }
+    .demo-note { margin-top: 20px; text-align: center; font-size: 22px; color: #b45309; }
+    .demo-scope-card { position: absolute; left: 656px; top: 220px; width: 608px; height: 320px; display: flex; align-items: center; justify-content: center; border: 3px solid #2E9E4F; border-radius: 22px; background: #eaf7ee; padding: 36px; text-align: center; font-size: 34px; line-height: 1.5; font-weight: 800; color: #006c10; opacity: 0; z-index: 10; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a82-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a82-shapes", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a82-shapes", { opacity: 0, duration: 0.3 }, 5.5);
+      tl.fromTo("#a82-forward", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 5.8);
+      tl.to("#a82-forward", { opacity: 0, duration: 0.3 }, 11.4);
+      tl.fromTo("#a82-init", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 11.7);
+      tl.to("#a82-init", { opacity: 0, duration: 0.3 }, 19.5);
+      tl.fromTo("#a82-count", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 19.8);
+      tl.fromTo("#a82-count-result", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 24.6);
+      tl.to("#a82-count", { opacity: 0, duration: 0.3 }, 31.2);
+      tl.fromTo("#a82-scope", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 31.5);
+      tl.fromTo("#a82-alpha", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }, 37.8);
+      tl.fromTo("#a82-transpose", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 41.5);
+      tl.to("#a82-scope", { opacity: 0, duration: 0.3 }, 47.2);
+      tl.fromTo("#a82-demo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 47.6);
+      tl.fromTo("#a82-demo-lora", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4 }, 53.7);
+      tl.fromTo("#a82-demo-share", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.4 }, 59.0);
+      tl.to("#a82-demo", { opacity: 0, duration: 0.3 }, 67.3);
+      tl.fromTo("#a82-demo-scope", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 67.7);
+      tl.to("#a82-demo-scope", { opacity: 0, duration: 0.3 }, 70.9);
+      tl.to("#a82-fade", { opacity: 1, duration: 0.35 }, 70.9);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

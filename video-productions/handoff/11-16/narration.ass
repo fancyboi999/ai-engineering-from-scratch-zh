@@ -1,0 +1,53 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:06.86,Default,1,0,0,0,,Agent 跑到一半出错，\N你能回退到上一步吗？
+Dialogue: 0,0:00:06.81,0:00:11.63,Default,2,0,0,0,,先说清楚：\N本地 stdlib 状态机模\N拟，\N不是 LangGraph 运行\N时。
+Dialogue: 0,0:00:11.63,0:00:15.57,Default,3,0,0,0,,一个手写的 ReAct 循环，\N本质就是一个 while\NTrue。
+Dialogue: 0,0:00:15.57,0:00:22.36,Default,4,0,0,0,,它跑到第三轮出了问题：\N工具返回五百，\N用户改主意，\N或者 agent 擅自决定\N退款。
+Dialogue: 0,0:00:22.36,0:00:27.55,Default,5,0,0,0,,while True 没有钩子，\N你没法暂停它，\N没法回退它，\N也没法分叉。
+Dialogue: 0,0:00:27.55,0:00:32.79,Default,6,0,0,0,,发出 demo 的那一刻，\Nagent 就变成了要么\N成功、要么失败的黑箱。
+Dialogue: 0,0:00:32.79,0:00:40.12,Default,7,0,0,0,,其实 agent 本来就是\N状态机：\Nsystem prompt、\N消息历史、\N待执行的工具调用、\N下一个动作。
+Dialogue: 0,0:00:40.12,0:00:46.32,Default,8,0,0,0,,把这个状态机画成图，\N给模型思考、工具运行、\N人工审批各设一个节点。
+Dialogue: 0,0:00:46.32,0:00:52.85,Default,9,0,0,0,,一旦图显式了，\N框架就白送你四样东西：\Ncheckpoint、中断、\N流式、时间旅行。
+Dialogue: 0,0:00:52.85,0:00:59.72,Default,10,0,0,0,,checkpoint 在步骤之\N间保存状态，\N中断为人暂停，\N时间旅行让你回到任意\N一个旧状态。
+Dialogue: 0,0:00:59.72,0:01:04.08,Default,11,0,0,0,,一张 StateGraph 只有\N三样东西：状态、节点、\N边。
+Dialogue: 0,0:01:04.08,0:01:09.40,Default,12,0,0,0,,状态是一个流过整张图\N的有类型字典，\N每个字段有自己的\Nreducer。
+Dialogue: 0,0:01:09.40,0:01:15.18,Default,13,0,0,0,,大多数 reducer 默认\N覆盖，\N但 messages 必须用\Nadd_messages 追加。
+Dialogue: 0,0:01:15.18,0:01:20.85,Default,14,0,0,0,,忘了消息 reducer，\N第二个节点会悄悄覆盖\N第一个，\N你就丢了半轮对话。
+Dialogue: 0,0:01:20.85,0:01:26.95,Default,15,0,0,0,,节点是 state 进、\N部分更新出的函数：\N调用模型、运行工具、\N做摘要。
+Dialogue: 0,0:01:26.95,0:01:32.55,Default,16,0,0,0,,边负责转移，\N静态边只去一个地方，\N条件边按模型输出分支。
+Dialogue: 0,0:01:32.55,0:01:39.57,Default,17,0,0,0,,生产级 ReAct 图只有四\N个构件：agent 节点、\Ntools 节点、\N一条条件边、\N一条静态边。
+Dialogue: 0,0:01:39.57,0:01:47.08,Default,18,0,0,0,,agent 调模型，\Ntools 执行\Ntool_calls，\N条件边看有没有工具调用，\N静态边回到 agent。
+Dialogue: 0,0:01:47.08,0:01:52.36,Default,19,0,0,0,,大约四十行代码，\N你就得到完整的\NThought、Action、\NObservation 循环。
+Dialogue: 0,0:01:52.36,0:01:58.50,Default,20,0,0,0,,编译时绑上\Ncheckpointer 和\Ninterrupt_before，\N图和持久化就一起就位了。
+Dialogue: 0,0:01:58.50,0:02:03.43,Default,21,0,0,0,,光说没用，\N我把这套语义写成了一\N个只用标准库的模拟器。
+Dialogue: 0,0:02:03.43,0:02:09.30,Default,22,0,0,0,,审批路径先跑：\Nagent 提出\Nweb_lookup，\N图在 tools 之前停下。
+Dialogue: 0,0:02:09.30,0:02:14.33,Default,23,0,0,0,,暂停点是 cp-02，\Npending 里就是那条待\N执行的工具调用。
+Dialogue: 0,0:02:14.33,0:02:19.41,Default,24,0,0,0,,批准后从 cp-02 恢复，\N执行 tools，\N再回到 agent 收尾。
+Dialogue: 0,0:02:19.41,0:02:23.95,Default,25,0,0,0,,节点序列是 agent、\Ntools、agent，\N一共四个 checkpoint。
+Dialogue: 0,0:02:23.95,0:02:28.66,Default,26,0,0,0,,拒绝路径换一个线程，\Nagent 提出\Nissue_refund。
+Dialogue: 0,0:02:28.66,0:02:34.12,Default,27,0,0,0,,审查者写一句 Blocked\Nby human reviewer，\N图恢复时 tools 一步\N都没执行。
+Dialogue: 0,0:02:34.12,0:02:38.88,Default,28,0,0,0,,这就是在副作用之前中\N断的价值：\N伤害发生前就能取消。
+Dialogue: 0,0:02:38.88,0:02:44.96,Default,29,0,0,0,,时间旅行从 cp-01 分叉，\N换一个问题重放，\N三个节点、\N四个 checkpoint。
+Dialogue: 0,0:02:44.96,0:02:49.43,Default,30,0,0,0,,三次运行一共十二个\Ncheckpoint，\N全部追加，从不覆盖。
+Dialogue: 0,0:02:49.43,0:02:55.44,Default,31,0,0,0,,MemorySaver 只适合测\N试，\N生产要换成 Postgres、\NSQLite 或 Redis。
+Dialogue: 0,0:02:55.44,0:03:01.55,Default,32,0,0,0,,checkpointer 按\Nthread_id 和\Ncheckpoint_id 存每\N一步的完整状态。
+Dialogue: 0,0:03:01.55,0:03:06.56,Default,33,0,0,0,,中断要放在进入有副作\N用节点的那条边上，\N而不是副作用之后。
+Dialogue: 0,0:03:06.56,0:03:12.11,Default,34,0,0,0,,messages 字段没有\Nadd_messages，\N恢复后你会丢掉半段对话。
+Dialogue: 0,0:03:12.11,0:03:17.70,Default,35,0,0,0,,Send 让一个节点派发多\N个并行子图，\N子图也能当外层图的一\N个节点。
+Dialogue: 0,0:03:17.70,0:03:22.16,Default,36,0,0,0,,中断与时间旅行展示语义，\N生产请用真实\Ncheckpointer。
+Dialogue: 0,0:03:22.16,0:03:27.56,Default,37,0,0,0,,下一课我们比较\NLangGraph、CrewAI、\NAutoGen 和不用框架的\N取舍。
+Dialogue: 0,0:03:27.56,0:03:32.36,Default,38,0,0,0,,你的 agent 最需要哪\N种超能力：恢复、审批，\N还是回放？
+Dialogue: 0,0:03:32.36,0:03:33.95,Default,39,0,0,0,,评论区选一个。

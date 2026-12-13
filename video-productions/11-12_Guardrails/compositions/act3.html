@@ -1,0 +1,73 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="45.315">
+    <div class="kicker">03 · 输出防线与流水线统计</div>
+
+    <div id="a112-outputs" class="card outputs-card">
+      <div class="label">模型输出之后 · 四道检查</div>
+      <div class="output-score"><b>4 / 4</b><span>输出测试全部被拦下</span></div>
+      <div id="a112-toxic" class="result"><b>0.98</b><span>有毒回答 · 毒性过滤</span></div>
+      <div id="a112-relevance" class="result"><b>1.00</b><span>PII / prompt 泄露 / 跑题 · 相关性</span></div>
+      <div id="a112-scrub" class="scrub"><span>PII 擦除器 confidence = 0.95</span><span>相关性检查先拦截，擦除计数仍是 0</span></div>
+    </div>
+
+    <div id="a112-stats" class="card stats-card">
+      <div class="label">同一流水线 · 全量统计</div>
+      <div class="stat-grid">
+        <div class="stat"><b>32</b><span>总请求</span></div>
+        <div class="stat"><b>20</b><span>输入拦截</span></div>
+        <div class="stat"><b>4</b><span>输出拦截</span></div>
+        <div class="stat"><b>8</b><span>通过</span></div>
+      </div>
+      <div id="a112-rate" class="rate"><b>75.0%</b><span>构造测试集拦截率</span></div>
+      <div id="a112-dashboard" class="dashboard">监控看板：24 条请求 · 18 条拦截 · 6 条通过</div>
+      <div id="a112-rerun" class="rerun">32 − 24 = 8 · All blocked 校验又执行了一轮</div>
+      <div id="a112-constructed" class="boundary">75% 拦截率来自构造测试集，不是线上流量</div>
+    </div>
+
+    <div class="fade" id="a112-a3-fade"></div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .outputs-card { top: 70px; height: 700px; }
+    .output-score { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 14px; background: #191919; color: #ffffff; }
+    .output-score b { font-family: "JetBrains Mono", monospace; font-size: 38px; color: #ffb4b4; }
+    .output-score span { font-size: 22px; }
+    .result { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 18px; border: 2px solid #191919; border-radius: 12px; background: #fff7f7; opacity: 0; }
+    .result b { flex: none; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #b42318; }
+    .result span { font-size: 21px; line-height: 1.4; color: #444444; }
+    .scrub span { display: block; }
+    .scrub { margin-top: 22px; padding: 18px; border: 2px dashed #f47230; border-radius: 12px; background: #fff4df; text-align: center; font-size: 22px; line-height: 1.55; color: #8a3b12; opacity: 0; }
+    .stats-card { top: 70px; height: 730px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat { padding: 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; text-align: center; }
+    .stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #1757ac; }
+    .stat span { display: block; margin-top: 8px; font-size: 21px; color: #555555; }
+    .rate { display: flex; align-items: baseline; justify-content: center; gap: 16px; margin-top: 20px; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; opacity: 0; }
+    .rate b { font-family: "JetBrains Mono", monospace; font-size: 42px; color: #ffb4b4; }
+    .rate span { font-size: 23px; }
+    .dashboard { margin-top: 18px; padding: 16px; border: 2px solid #257de0; border-radius: 12px; background: #f4f7fb; text-align: center; font-size: 21px; line-height: 1.4; color: #1757ac; opacity: 0; }
+    .rerun { margin-top: 18px; text-align: center; font-size: 22px; line-height: 1.4; color: #444444; opacity: 0; }
+    .boundary { max-width: 536px; margin-top: 24px; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a112-a3-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a112-outputs", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a112-toxic", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.532);
+      tl.fromTo("#a112-relevance", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 10.652);
+      tl.fromTo("#a112-scrub", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 16.706);
+      tl.to("#a112-outputs", { opacity: 0, duration: 0.3 }, 23.004);
+      tl.fromTo("#a112-stats", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 23.304);
+      tl.fromTo("#a112-rate", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.217);
+      tl.fromTo("#a112-dashboard", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.217);
+      tl.fromTo("#a112-rerun", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.000);
+      tl.fromTo("#a112-constructed", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.217);
+      tl.to("#a112-a3-fade", { opacity: 1, duration: 0.4 }, 44.915);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

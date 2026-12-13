@@ -1,0 +1,96 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="63.924">
+    <div class="kicker">03 · 发现、调用、读取与模板</div>
+    <div id="a114-discovery" class="card discovery-card">
+      <div class="label">本机 demo · server/discover</div>
+      <div id="a114-server-info" class="boundary">serverInfo 是自报身份，不能用于安全决策</div>
+      <div class="discover-name"><small>self-reported name</small><b>demo-server</b><span>protocol 2026-07-28</span></div>
+      <div class="capabilities"><div><b>tools</b><span>{}</span></div><div><b>resources</b><span>{}</span></div><div><b>prompts</b><span>{}</span></div></div>
+      <div id="a114-cache" class="cache"><b>ttlMs + cacheScope</b><span>列表与读取结果的缓存范围、新鲜度提示</span></div>
+      <div class="source-note">身份用于展示、日志和调试 · 不是安全凭据</div>
+    </div>
+
+    <div id="a114-toolcard" class="card tool-card">
+      <div class="label">tools/list → tools/call</div>
+      <div id="a114-add" class="tool"><em>01</em><div><b>add</b><span>Add two integers and return the sum.</span></div></div>
+      <div id="a114-delete" class="tool danger"><em>02</em><div><b>delete_user [destructive]</b><span>Mutating; requires approval.</span></div></div>
+      <div id="a114-approval" class="note">destructive 是提示，不是审批机制</div>
+      <div id="a114-call" class="call"><span>add(40, 2)</span><b>{"sum": 42}</b></div>
+      <div class="source-note">content[0].text · resultType: complete</div>
+    </div>
+
+    <div id="a114-content" class="card content-card">
+      <div class="label">resources/read → prompts/get</div>
+      <div id="a114-resource" class="resource"><b>config://app</b><span>{"env": "prod", "region": "us-east-1"}</span></div>
+      <div id="a114-prompt" class="prompt"><b>code_review</b><span>You are a senior Python reviewer.</span><span>Review for correctness and style:</span><em>x = 1</em></div>
+      <div id="a114-roundtrip" class="principle">消息往返成功 ≠ 真实能力已接入</div>
+      <div id="a114-memory" class="boundary">demo 使用内存传输 · HTTP 头与错误路径单独验证</div>
+    </div>
+    <div class="fade" id="a114-a3-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .discovery-card { top: 70px; height: 850px; }
+    .boundary { max-width: 536px; margin-top: 18px; text-align: center; font-size: 23px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .discover-name { margin-top: 24px; padding: 24px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; }
+    .discover-name small { display: block; font-size: 17px; color: #bbbbbb; }
+    .discover-name b { display: block; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #8ce6a6; }
+    .discover-name span { display: block; margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+    .capabilities div { padding: 18px 8px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; text-align: center; }
+    .capabilities b { display: block; font-family: "JetBrains Mono", monospace; font-size: 19px; color: #1757ac; }
+    .capabilities span { display: block; margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #666666; }
+    .cache { margin-top: 22px; padding: 20px; border: 2px solid #2E9E4F; border-radius: 14px; background: #eaf7ee; text-align: center; opacity: 0; }
+    .cache b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #006c10; }
+    .cache span { display: block; margin-top: 10px; font-size: 20px; line-height: 1.4; color: #444444; }
+    .source-note { margin-top: 22px; text-align: center; font-size: 19px; line-height: 1.4; color: #666666; }
+    .tool-card { top: 70px; height: 850px; }
+    .tool { display: flex; gap: 18px; align-items: center; padding: 22px 18px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .tool + .tool { margin-top: 18px; }
+    .tool em { flex: none; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #666666; }
+    .tool b { display: block; font-family: "JetBrains Mono", monospace; font-size: 25px; color: #1757ac; overflow-wrap: anywhere; }
+    .tool span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .tool.danger { border-color: #dc3c3d; background: #fff1f1; }
+    .tool.danger b { color: #b52b2c; font-size: 22px; }
+    .note { margin-top: 22px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .call { margin-top: 26px; padding: 24px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; opacity: 0; }
+    .call span { display: block; font-family: "JetBrains Mono", monospace; font-size: 22px; }
+    .call b { display: block; margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #8ce6a6; }
+    .content-card { top: 70px; height: 880px; }
+    .resource { padding: 24px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .resource b { display: block; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #1757ac; }
+    .resource span { display: block; margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 19px; line-height: 1.45; color: #444444; overflow-wrap: anywhere; }
+    .prompt { margin-top: 22px; padding: 24px; border: 2px solid #191919; border-radius: 14px; background: #f4f7fb; opacity: 0; }
+    .prompt b { display: block; font-family: "JetBrains Mono", monospace; font-size: 26px; color: #1757ac; }
+    .prompt span { display: block; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 19px; line-height: 1.45; color: #444444; }
+    .prompt em { display: block; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #006c10; }
+    .principle { max-width: 536px; margin-top: 26px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; font-weight: 800; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a114-a3-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a114-discovery", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a114-server-info", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 5.522);
+      tl.fromTo("#a114-cache", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.674);
+      tl.to("#a114-discovery", { opacity: 0, duration: 0.3 }, 20.787);
+      tl.fromTo("#a114-toolcard", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 21.087);
+      tl.fromTo("#a114-add", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 21.087);
+      tl.fromTo("#a114-delete", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 27.391);
+      tl.fromTo("#a114-approval", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 27.391);
+      tl.fromTo("#a114-call", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 33.163);
+      tl.to("#a114-toolcard", { opacity: 0, duration: 0.3 }, 38.352);
+      tl.fromTo("#a114-content", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 38.652);
+      tl.fromTo("#a114-resource", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 38.652);
+      tl.fromTo("#a114-prompt", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 44.989);
+      tl.fromTo("#a114-roundtrip", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 50.978);
+      tl.fromTo("#a114-memory", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 57.304);
+      tl.to("#a114-a3-fade", { opacity: 1, duration: 0.4 }, 63.524);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,220 @@
+{
+  "episode": "12-01",
+  "title": "图像怎么变成 token",
+  "status": "DELIVERED_NOT_PUBLISHED",
+  "publication_status": "Delivered locally on 2026-12-11. This episode is not published. It is not committed, not pushed, and not included in a pull request.",
+  "prepared_xiaohongshu_title": "一张图，凭什么是 197 个 token？",
+  "review_boundaries": {
+    "published": false,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false,
+    "human_review_performed": false,
+    "automated_checks_are_human_review": false
+  },
+  "source_facts": {
+    "demo_executed": true,
+    "demo_command": "python3 -I phases/12-multimodal-ai/01-vision-transformer-patch-tokens/code/main.py",
+    "demo_output": "video-productions/handoff/12-01/demo-output.txt",
+    "demo_output_sha256": "78bb0fc93e3529794357d13f1349bef613362ba33b0adce53846e490e1f81808",
+    "runtime": "Python standard library only; geometry calculator; no loaded weights, network call, or model measurement",
+    "boundary_labels": [
+      "参数量来自标准库几何计算器，不是加载过的权重",
+      "玩具图是 8×8 灰度，投影是示意，不是训练结果",
+      "高分辨率的 token 数按网格相乘，不是模型测出来的"
+    ],
+    "title_duration_seconds": 3.3,
+    "course_title": "图像怎么变成 token",
+    "hook": "一张 224 的图，凭什么是 197 个 token？",
+    "comment_prompt": "你的视觉塔更该先改哪一项：patch、分辨率，还是池化？评论区选一个。",
+    "notes": [
+      "The lesson demo runs unchanged under python3 -I and its exact stdout is saved in demo-output.txt.",
+      "Parameter counts come from the standard-library geometry calculator, not from loaded weights.",
+      "The toy 8x8 grayscale projection is a diagram, not a trained result.",
+      "High-resolution token counts are grid products, not measurements taken from a model.",
+      "The printed 197-to-4097 ratio is 20.8x. ViT-B block parameters are 85.1M inside the 85.8M total. No extra totals were added."
+    ]
+  },
+  "timeline": {
+    "title_duration": 3.3,
+    "caption_offset": 3.2,
+    "total_duration": 262.08,
+    "cue_count": 37,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 60.769,
+        "first_cue": 1,
+        "last_cue": 9
+      },
+      {
+        "id": "act2",
+        "start": 64.069,
+        "duration": 50.674,
+        "first_cue": 10,
+        "last_cue": 18
+      },
+      {
+        "id": "act3",
+        "start": 114.743,
+        "duration": 79.217,
+        "first_cue": 19,
+        "last_cue": 27
+      },
+      {
+        "id": "act4",
+        "start": 193.96,
+        "duration": 68.12,
+        "first_cue": 28,
+        "last_cue": 37
+      }
+    ],
+    "voice": {
+      "path": "assets/voice.wav",
+      "sha256": "b1cb0e5bb0e05ac781b1a3160b4e8e87c6b148e77c9745b7b858b52eaa95bc89",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+15%",
+      "synthesis": "Second full-file Edge TTS synthesis with the approved command after a truncated first attempt was discarded; 3.2 s silent prefix",
+      "duration": 262.064
+    }
+  },
+  "delivery": {
+    "master": "video-productions/output/12-01_OpenMotion_v1.mp4",
+    "master_sha256": "954f055a0ead32090a02dcfb7fdafc48f49e4f62141830440fd20b5166d4d368",
+    "master_bytes": 10977129,
+    "captioned": "video-productions/output/12-01_OpenMotion_subtitled.mp4",
+    "captioned_sha256": "ec628684c12b73640c8b99c5127513c5409e9c8ebb7d5fda75ba6dd3a0e7d886",
+    "captioned_bytes": 10661754,
+    "voice_sha256": "b1cb0e5bb0e05ac781b1a3160b4e8e87c6b148e77c9745b7b858b52eaa95bc89",
+    "duration_seconds": 262.1,
+    "frames": 7863,
+    "authored_duration_seconds": 262.08,
+    "voice_duration_seconds": 262.064,
+    "duration_drift_seconds": 0.02,
+    "integrated_lufs": -18.76,
+    "true_peak_dbtp": -4.84,
+    "loudness_range_lu": 1.9,
+    "first_speech_seconds": 3.368292,
+    "subtitle_streams": 0,
+    "render_job_id": "727e6586-77c4-4540-9e5d-ff6ea3b8b3cc"
+  },
+  "checks": {
+    "hyperframes": {
+      "report": "video-productions/12-01_Patch_Tokens/.hyperframes/artifacts/checks/56ed3684-18cc-46e8-97a8-b12ba1b62280.json",
+      "sha256": "14b9e9901f89f0d26bb9a1a8f9e1a14bc0b6515b01abf32b8415525ffc5fd88c",
+      "ok": true,
+      "browser_skipped": false,
+      "lint_errors": 0,
+      "lint_warnings": 0,
+      "runtime_errors": 0,
+      "layout_errors": 0,
+      "contrast_checks": 32,
+      "contrast_passed": 32,
+      "craft_warnings": 34,
+      "craft_warning_codes": {
+        "dead_stretch": 34
+      },
+      "motion_enabled": false,
+      "motion_samples": 0,
+      "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked.",
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+      }
+    },
+    "media_verification": "video-productions/handoff/12-01/media-verification.json",
+    "full_decode_master": true,
+    "full_decode_captioned": true,
+    "audio_correlation_ok": true,
+    "contact_sheet_exact_tiles": true,
+    "automated_frame_inspection": "Title, hook bridge across 3.15-3.85 s including 3.25 s, 16-frame master contact sheet, 13-frame subtitle contact sheet, Xiaohongshu cover, and five mobile crops inspected by the agent; not human review",
+    "hook_start_visibility": {
+      "method": "Count pixels with RGB luminance below 128 in the 608x150 hook region at x=656, y=180 on exact master frames",
+      "samples": [
+        {
+          "global_seconds": 3.15,
+          "dark_pixels": 10928
+        },
+        {
+          "global_seconds": 3.25,
+          "dark_pixels": 10928
+        },
+        {
+          "global_seconds": 3.3,
+          "dark_pixels": 10928
+        },
+        {
+          "global_seconds": 3.5,
+          "dark_pixels": 10928
+        },
+        {
+          "global_seconds": 3.85,
+          "dark_pixels": 10928
+        }
+      ],
+      "ok": true,
+      "human_review": false
+    }
+  },
+  "tests": {
+    "episode": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1201.py -v",
+      "result": "21/21 pass"
+    }
+  },
+  "warnings": [
+    "The frame-zero question and the act 1 hook break after the comma. word-break:keep-all would otherwise leave 个 token？ on its own line.",
+    "34 non-blocking HyperFrames dead_stretch craft warnings. Beats are locked to cue starts, and several spoken sentences stay on screen longer than the craft floor. The cited check has zero lint, runtime, and layout errors, and no text_below_floor or line_unread warnings.",
+    "HyperFrames motion analysis is disabled (samples=0); zero motion findings are not evidence that motion was checked.",
+    "The first Edge TTS attempt exited 0 but truncated at 21 cues (889,920 byte MP3) and was discarded. The delivered WAV is a second full-file synthesis (1,553,184 byte MP3, 37 cues) of the approved command.",
+    "Edge TTS overlapped cue 1 and cue 2 by 50 ms. The source cue-1 end was trimmed to 00:00:04,271. A fresh synthesis can emit the overlap again.",
+    "Edge TTS split the final narration line, so act 4 is cues 28-37 rather than 28-36.",
+    "No extra loudness gain was applied. Delivered audio measures -18.76 LUFS and -4.84 dBTP, inside [-20, -14] LUFS and under -1 dBTP. The 0.8 gain is the composition volume.",
+    "Parameter counts come from the standard-library geometry calculator, not loaded weights. The toy 8x8 projection is a diagram, not a trained result. High-resolution token counts are grid products, not model measurements.",
+    "Full playback, listening, and complete mobile-crop human review remain open. Automated checks are not human review.",
+    "libass resolved PingFang SC from local system fonts and logged a directory read failure under /System/Library/Fonts/Supplemental. Another machine may produce different caption metrics unless a CJK font is bundled.",
+    "White caption fill with a dark outline is unchanged; caption contrast follows the series style."
+  ],
+  "versions": {
+    "hyperframes": "0.10.34",
+    "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.6",
+    "tts_voice": "zh-CN-XiaoxiaoNeural",
+    "tts_rate": "+15%"
+  },
+  "human_review": false,
+  "artifacts": {
+    "video-productions/12-01_Patch_Tokens/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+    "video-productions/12-01_Patch_Tokens/compositions/title.html": "283e0ed3408bea51452c7b64312ecc0f822be34c59a0b48efcaa4a0d1783ad53",
+    "video-productions/12-01_Patch_Tokens/compositions/act1.html": "e32970a1b9472efa9f49bc7dc98746902a454d48fcd74769a9f7e74e6b0557fd",
+    "video-productions/12-01_Patch_Tokens/compositions/act2.html": "bcf31a12f18bb1fc68c47df27bd7576848ae7632424f7fcb7061f796da6448a1",
+    "video-productions/12-01_Patch_Tokens/compositions/act3.html": "3431f4b18406aa70c801580abade5d30a42313bdeb777f936573c0b811dd4e85",
+    "video-productions/12-01_Patch_Tokens/compositions/act4.html": "4c5427197c01ecd305dc6059d97f04e4098cc97d438eab3d77f0858b63059279",
+    "video-productions/12-01_Patch_Tokens/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+    "video-productions/12-01_Patch_Tokens/index.html": "5fa2d18cd0ec53b6ab0c44df79139dac3aa2db1800007c5d2ab5026c8ee06312",
+    "video-productions/handoff/12-01/contact-sheet.png": "e8bbea395a3c0a1319895296dae44ea433f43caf4421ea7f7dcb24cbf0ed52c6",
+    "video-productions/handoff/12-01/cover.png": "f90066e77988c196429bb05de6741375fc1214833e3140ebe835fc8953ef6b66",
+    "video-productions/handoff/12-01/demo-output.txt": "78bb0fc93e3529794357d13f1349bef613362ba33b0adce53846e490e1f81808",
+    "video-productions/handoff/12-01/media-verification.json": "0af3eb465e10efb369fd2151820fe9ccd62a4487972f1e92da48c8c58e11fa0b",
+    "video-productions/handoff/12-01/mobile-cta.png": "5b6662b3bf7d701f50560df043d8e1e550a231ea676d7762d488740c28d84cdc",
+    "video-productions/handoff/12-01/mobile-grid.png": "f72f43de71e272b0d5451ade2d30215a42679a80b0f7d81f8b76ffa667981b2b",
+    "video-productions/handoff/12-01/mobile-hook.png": "a4580bacde0f375fbedfb626c4d5bea515d3478cc91bfdda8722f2ab33658d62",
+    "video-productions/handoff/12-01/mobile-ratio.png": "09eb911ed2f6d4477edc051af61952eb2b4712b681430244a71395e7d33092b0",
+    "video-productions/handoff/12-01/mobile-table.png": "2a81d3f20ad4ec908418ae36fae66fb9b8fa54db9ab9975d1397cb8081f5613f",
+    "video-productions/handoff/12-01/narration-source.vtt": "c49ecce75681a993488779b0941f0de90eba1df99dca840725095f2eded264d4",
+    "video-productions/handoff/12-01/narration.ass": "bd7e96813a4ea8883a77e89152d82ac8f964709ffa495eca988c1e57f4f72563",
+    "video-productions/handoff/12-01/narration.txt": "3f03b977d19a2dc36691a85a7bf0f34e57ce35f7f9225bf3315261b3a755d604",
+    "video-productions/handoff/12-01/narration.vtt": "a1fa260371c5b1eaaaabff991020adc196fde7310adfbf02ec4a018a9733a7e6",
+    "video-productions/handoff/12-01/subtitle-contact.png": "38ee82bdafdf5a3e4c60f6ab1f1a3dc47364bceb621bcb57fb1f0b993c24c7e7",
+    "video-productions/handoff/12-01/timeline.json": "789a611954a0e3a3f1190ae06d6921e16e7a33559675f991c0317b49969f2181",
+    "video-productions/handoff/12-01/xiaohongshu-cover.png": "5cd6810979dbfa4186f2217dfdcd0fdac507186314b8fd7e7897c3c3bad6f385",
+    "video-productions/tools/test_openmotion_1201.py": "67818f780437e6ab95434598748760ccf3bf7454ca9d4699b1fcd7d0aab5972e",
+    "video-productions/handoff/12-01-openmotion.md": "698af6fc8998e970be86b8dcf9852aaa0468ceb527b6ab9f74b1e3b785599b07"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "duration": 60.076,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#a3-history-math", "bySec": 4.2},
+    {"kind": "appearsBy", "selector": "#a3-tool-registry", "bySec": 19.0},
+    {"kind": "appearsBy", "selector": "#a3-selected-tools", "bySec": 24.1},
+    {"kind": "appearsBy", "selector": "#a3-retrieval", "bySec": 33.7},
+    {"kind": "appearsBy", "selector": "#a3-memory", "bySec": 38.6},
+    {"kind": "appearsBy", "selector": "#a3-conclusion", "bySec": 53.3},
+    {"kind": "staysInFrame", "selector": "#a3-memory"}
+  ]
+}

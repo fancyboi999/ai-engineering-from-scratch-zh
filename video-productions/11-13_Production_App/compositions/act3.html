@@ -1,0 +1,96 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="72.370">
+    <div class="kicker">03 · 接线后的本地实测</div>
+    <div id="a113-requests" class="card requests-card">
+      <div class="label">普通请求 · 现场实测</div>
+      <div class="request"><b>01</b><span>法国首都是哪里？</span><strong>104.35 ms</strong><em>$0.00088</em></div>
+      <div class="request"><b>02</b><span>光合作用如何工作？</span><strong>178.76 ms</strong><em>$0.0008725</em></div>
+      <div class="request"><b>03</b><span>解释 RAG 架构</span><strong>219.60 ms</strong><em>$0.000725</em></div>
+      <div class="principle">成本与延迟来自本地演示</div>
+      <div class="source-note">LLM 响应是本地模拟，不是真实 provider</div>
+    </div>
+
+    <div id="a113-trust" class="card trust-card">
+      <div class="label">缓存 · 流式 · 护栏 · A/B</div>
+      <div id="a113-cache" class="metric"><b>0.24 ms</b><span>缓存命中 · $0.0</span></div>
+      <div id="a113-stream-count" class="metric"><b>61</b><span>本地流式交付 token</span></div>
+      <div id="a113-cache-note" class="note">命中率还要结合新鲜度、误命中与回源质量看</div>
+      <div id="a113-guard" class="guard"><b>注入 BLOCKED</b><span>PII REDACTED ['ssn']</span><span>正常问题 PASSED</span></div>
+      <div id="a113-ab" class="ab"><b>89.1%</b><span>v1 / control</span><b>10.9%</b><span>v2 / variant</span></div>
+      <div id="a113-hash" class="note">用户 ID 确定性哈希 · 同一用户始终同一版本</div>
+    </div>
+
+    <div id="a113-dashboard" class="card dashboard-card">
+      <div class="label">成本看板 · 健康检查</div>
+      <div class="stat-grid">
+        <div class="stat"><b>7</b><span>本轮请求</span></div>
+        <div class="stat"><b>184</b><span>输入 token</span></div>
+        <div class="stat"><b>466</b><span>输出 token</span></div>
+        <div class="stat"><b>14.29%</b><span>缓存命中</span></div>
+      </div>
+      <div id="a113-cost" class="cost"><b>$0.00512</b><span>本轮总成本</span></div>
+      <div id="a113-window" class="note">7 次成本汇总 ≠ 后续健康检查的 8 次请求</div>
+      <div id="a113-health" class="health"><b>healthy</b><span>累计 8 次请求 · 6 条评估日志</span></div>
+    </div>
+    <div class="fade" id="a113-a3-fade"></div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 22px; }
+    .requests-card { top: 70px; height: 830px; }
+    .request { display: grid; grid-template-columns: 40px 1fr; gap: 6px 12px; margin-top: 18px; padding: 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .request b { grid-row: span 3; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #666666; }
+    .request span { font-size: 20px; color: #444444; }
+    .request strong { font-family: "JetBrains Mono", monospace; font-size: 30px; color: #1757ac; }
+    .request em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 23px; color: #444444; }
+    .principle { margin-top: 24px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-size: 22px; font-weight: 800; }
+    .source-note { margin-top: 18px; text-align: center; font-size: 22px; line-height: 1.4; font-weight: 700; color: #dc3c3d; }
+    .trust-card { top: 70px; height: 900px; }
+    .metric { display: flex; align-items: center; justify-content: space-between; padding: 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .metric + .metric { margin-top: 16px; }
+    .metric b { font-family: "JetBrains Mono", monospace; font-size: 34px; color: #1757ac; }
+    .metric span { font-size: 21px; color: #444444; }
+    .note { margin-top: 20px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .guard { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; padding: 18px; border: 2px solid #2E9E4F; border-radius: 14px; background: #eaf7ee; opacity: 0; }
+    .guard b { font-size: 24px; color: #006c10; }
+    .guard span { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #444444; }
+    .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; opacity: 0; }
+    .ab b { font-family: "JetBrains Mono", monospace; font-size: 34px; color: #8ce6a6; }
+    .ab span { font-size: 19px; }
+    .dashboard-card { top: 70px; height: 900px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat { padding: 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; text-align: center; }
+    .stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #1757ac; }
+    .stat span { display: block; margin-top: 8px; font-size: 20px; color: #555555; }
+    .cost { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; padding: 20px; border-radius: 14px; background: #191919; color: #ffffff; opacity: 0; }
+    .cost b { font-family: "JetBrains Mono", monospace; font-size: 34px; color: #8ce6a6; }
+    .cost span { font-size: 21px; }
+    .health { margin-top: 22px; padding: 20px; border: 2px solid #2E9E4F; border-radius: 14px; background: #eaf7ee; text-align: center; opacity: 0; }
+    .health b { display: block; font-size: 34px; color: #006c10; }
+    .health span { display: block; margin-top: 10px; font-size: 21px; color: #444444; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a113-a3-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a113-requests", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.to("#a113-requests", { opacity: 0, duration: 0.3 }, 15.455);
+      tl.fromTo("#a113-trust", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 15.755);
+      tl.fromTo("#a113-cache", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 15.755);
+      tl.fromTo("#a113-stream-count", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 20.510);
+      tl.fromTo("#a113-cache-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 24.054);
+      tl.fromTo("#a113-guard", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 30.077);
+      tl.fromTo("#a113-ab", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.870);
+      tl.fromTo("#a113-hash", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 44.533);
+      tl.to("#a113-trust", { opacity: 0, duration: 0.3 }, 50.222);
+      tl.fromTo("#a113-dashboard", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 50.522);
+      tl.fromTo("#a113-cost", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 50.522);
+      tl.fromTo("#a113-window", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 61.544);
+      tl.fromTo("#a113-health", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 67.490);
+      tl.to("#a113-a3-fade", { opacity: 1, duration: 0.4 }, 71.970);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

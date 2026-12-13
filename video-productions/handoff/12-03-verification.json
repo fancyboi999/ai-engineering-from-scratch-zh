@@ -1,0 +1,187 @@
+{
+ "episode": "12-03",
+ "title": "Q-Former 模态桥",
+ "status": "DONE_WITH_CONCERNS",
+ "publication_status": "Delivered locally; not published.",
+ "prepared_xiaohongshu_title": "1.88 亿参数，凭什么带动 80 亿？",
+ "review_boundaries": {
+  "published": false,
+  "full_playback_reviewed": false,
+  "listening_reviewed": false,
+  "mobile_crop_reviewed": false,
+  "committed": false,
+  "pushed": false,
+  "pull_request_created": false,
+  "human_review_performed": false,
+  "automated_checks_are_human_review": false
+ },
+ "source_facts": {
+  "demo_executed": true,
+  "demo_command": "python3 -I phases/12-multimodal-ai/03-blip2-qformer-bridge/code/main.py",
+  "demo_output": "video-productions/handoff/12-03/demo-output.txt",
+  "demo_output_sha256": "40ff7342028aa0dc75963e9e0495bda7dc45fe079a0fa8965628b7dc99fe5d5a",
+  "runtime": "Python standard library only; imports are annotations, math, and random; no torch, no numpy, and no network SDK",
+  "boundary_labels": [
+   "交叉注意力是标准库玩具，不是加载过的权重",
+   "标准库玩具，不是 BLIP-2 的权重",
+   "参数量来自论文，不是本地测量"
+  ],
+  "notes": [
+   "The lesson demo runs unchanged under python3 -I and its exact stdout is saved in demo-output.txt.",
+   "The toy uses 64 patches, 8 queries, 16-dimensional tokens, and a 24-dimensional LLM projection; the lesson text describes the 256/32/1408/4096 BLIP-2 shape, not this run.",
+   "BLIP-2 sizes (1.1B ViT-g/14, 6.7B OPT, 188M Q-Former, 2.4% trainable, 50x smaller than Flamingo-80B) are paper facts, not local measurements.",
+   "Measured attention entropies, top-1 weights, and hit weights come from the local toy run."
+  ]
+ },
+ "timeline": {
+  "title_duration": 3.3,
+  "caption_offset": 3.2,
+  "total_duration": 181.395,
+  "cue_count": 37,
+  "acts": [
+   {
+    "id": "act1",
+    "start": 3.3,
+    "duration": 59.954,
+    "first_cue": 1,
+    "last_cue": 12
+   },
+   {
+    "id": "act2",
+    "start": 63.254,
+    "duration": 47.782,
+    "first_cue": 13,
+    "last_cue": 22
+   },
+   {
+    "id": "act3",
+    "start": 111.036,
+    "duration": 37.055,
+    "first_cue": 23,
+    "last_cue": 30
+   },
+   {
+    "id": "act4",
+    "start": 148.091,
+    "duration": 33.304,
+    "first_cue": 31,
+    "last_cue": 37
+   }
+  ],
+  "voice": {
+   "path": "assets/voice.wav",
+   "sha256": "cd2eb4ae9b3ddd11c637b8039b75a79fa327112ff54312e3ad3943aa0f8e1bc5",
+   "voice": "zh-CN-XiaoxiaoNeural",
+   "rate": "+15%",
+   "synthesis": "Single-pass Edge TTS with the approved command; 3.2 s silent prefix; no makeup gain",
+   "duration": 181.424
+  }
+ },
+ "delivery": {
+  "master": "video-productions/output/12-03_OpenMotion_v1.mp4",
+  "master_sha256": "703cf37a46901674936c1213eea90bf8f920a7854f1d26e8121b63d19a4b531a",
+  "master_bytes": 7922587,
+  "captioned": "video-productions/output/12-03_OpenMotion_subtitled.mp4",
+  "captioned_sha256": "4cd80bd5ce46e7543160829ee5bdd0061727c292027dc7c3677252f81651ac09",
+  "captioned_bytes": 7385720,
+  "voice_sha256": "cd2eb4ae9b3ddd11c637b8039b75a79fa327112ff54312e3ad3943aa0f8e1bc5",
+  "duration_seconds": 181.4,
+  "frames": 5442,
+  "authored_duration_seconds": 181.395,
+  "voice_duration_seconds": 181.424,
+  "duration_drift_seconds": 0.005,
+  "integrated_lufs": -18.59,
+  "true_peak_dbtp": -4.42,
+  "loudness_range_lu": 2.2,
+  "first_speech_seconds": 3.369625,
+  "subtitle_streams": 0,
+  "render_job_id": null,
+  "makeup_gain_db": 0
+ },
+ "checks": {
+  "hyperframes": {
+   "report": "video-productions/12-03_QFormer_Bridge/.hyperframes/artifacts/checks/659c0a91-1260-446b-9ab2-d3f46c070615.json",
+   "sha256": "44a67f6d8253ba99865766a127b4ccbbd103d8aa5d23229c01a73f9d2c0dceb8",
+   "ok": true,
+   "browser_skipped": false,
+   "lint_errors": 0,
+   "lint_warnings": 0,
+   "runtime_errors": 0,
+   "layout_errors": 0,
+   "contrast_checks": 37,
+   "contrast_passed": 37,
+   "craft_warnings": 23,
+   "craft_warning_codes": {
+    "text_below_floor": 1,
+    "dead_stretch": 22
+   },
+   "motion_enabled": false,
+   "motion_samples": 0,
+   "motion_note": "Motion analysis is disabled; zero findings are not evidence that motion was checked."
+  },
+  "media_verification": "video-productions/handoff/12-03/media-verification.json",
+  "full_decode_master": true,
+  "full_decode_captioned": true,
+  "audio_correlation_ok": true,
+  "contact_sheet_exact_tiles": true,
+  "automated_frame_inspection": "16-frame master contact sheet, 14-frame subtitle contact sheet, 7 mobile crops, and hook continuity at 3.15-3.85 s were extracted and checked by pixel bounds. This is not a human visual review."
+ },
+ "tests": {
+  "episode": {
+   "command": "python3 -m unittest video-productions/tools/test_openmotion_1203.py",
+   "result": "22/22 pass"
+  }
+ },
+ "warnings": [
+  "23 non-blocking HyperFrames craft warnings: 22 dead_stretch and 1 text_below_floor group.",
+  "The text_below_floor group is the title-card course name (20 px), course title (26 px), and chapter (18 px). These spans are not required measured values or boundary labels.",
+  "HyperFrames motion analysis is disabled (samples=0); zero findings are not evidence that motion was checked.",
+  "Source cue 1 was snapped from 00:00:04,234 to 00:00:04,184 to remove a 50 ms overlap with cue 2. Audio was not changed.",
+  "No makeup gain. Delivered MP4s are -18.59 LUFS and -4.42 dBTP, inside the -20 to -14 LUFS window.",
+  "Edge TTS split internal periods, so 36 narration lines became 37 cues.",
+  "The toy shape (64/8/16/24) is smaller than the BLIP-2 shape (256/32/1408/4096); the narration says so and the boundary label is on screen.",
+  "libass selected PingFangSC-Regular after failing to open PingFangUI.ttc. CJK caption metrics depend on the local system font.",
+  "Full playback, listening, and complete mobile-crop human review remain open."
+ ],
+ "versions": {
+  "hyperframes": "0.10.34",
+  "ffmpeg": "ffmpeg version 9.0.2-https://www.martin-riedl.de Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "python": "3.14.6",
+  "tts_voice": "zh-CN-XiaoxiaoNeural",
+  "tts_rate": "+15%"
+ },
+ "human_review": false,
+ "artifacts": {
+  "video-productions/12-03_QFormer_Bridge/index.html": "7470d0829adf2b92f9d8b5bcf95fd02c17f4880c05af47aa8b6ba3192f7f6cfd",
+  "video-productions/12-03_QFormer_Bridge/hyperframes.json": "e246f6b9fce32c6fcb0cff56198e5fe5105b1c2c4e138254732b6eb21ef37c7e",
+  "video-productions/12-03_QFormer_Bridge/assets/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+  "video-productions/12-03_QFormer_Bridge/compositions/act1.html": "53a8bf0785ddb447ae0e50511fede2745a64d5d9a3fe59e9b747b93ea65ef3ae",
+  "video-productions/12-03_QFormer_Bridge/compositions/act2.html": "3ba8fc011ca865281f4ed92bc886448b2f7431c49e2f01dc2450f434c5c7407a",
+  "video-productions/12-03_QFormer_Bridge/compositions/act3.html": "e6c38b12841d58090f34a511b6c41c4b89d1aa7ef5ced5e3d216cfae9f216f00",
+  "video-productions/12-03_QFormer_Bridge/compositions/act4.html": "50af4d092970856b6a1670e2cacacc879bee0eef8cc99fff94570626824a404d",
+  "video-productions/12-03_QFormer_Bridge/compositions/title.html": "9591d80ae820f77511d9fb2402c6b9378a0b8c20067f036073b4b82db58b7bc9",
+  "video-productions/handoff/12-03/narration.txt": "740c294ecb314d117c9261fd4f6d5064e7d1331bd8e5d4776fbf8270bee19f59",
+  "video-productions/handoff/12-03/narration-source.vtt": "d9188a109530ef74a32e0f28bcc3a62ae5c7b8bca916800ff06b524a6c32239f",
+  "video-productions/handoff/12-03/narration.vtt": "e17ea9cca4c2564cc589223a9dd5bf9907033a84eed899251086f3ba6fe0192b",
+  "video-productions/handoff/12-03/narration.ass": "c7441c92dcae197f9925777b87a4f3e6881ea6ee76fa4c4294f674c2e1a1d1ae",
+  "video-productions/handoff/12-03/timeline.json": "32bab9395182d539ab87fa0c1b39a6c1e2226481cc85595ebe63a11c8fffd102",
+  "video-productions/handoff/12-03/demo-output.txt": "40ff7342028aa0dc75963e9e0495bda7dc45fe079a0fa8965628b7dc99fe5d5a",
+  "video-productions/handoff/12-03/cover.png": "de59ccabe37dfde326630b4134adb595bc86a22204842ee8b65a866266c454f3",
+  "video-productions/handoff/12-03/xiaohongshu-cover.png": "300ad3dba80d55054834b918c2efe8891c46310f8d1776ca32f4bca0b7ee68a4",
+  "video-productions/handoff/12-03/contact-sheet.png": "e182efbb627d7dc894300bb75c656a4e5e939a2b46a050e506378fe011195d31",
+  "video-productions/handoff/12-03/subtitle-contact.png": "ef8320ef780c75cb9ec1d8264bb45f2d66dec15509dc6d0dc40f12dc8b2a1c81",
+  "video-productions/handoff/12-03/mobile-hook.png": "afcf813d0cf7bc988a635abf825b230c483ca154a4ec8deeebb5d7baf624b9de",
+  "video-productions/handoff/12-03/mobile-cost.png": "93373568dfbb824cb4130aaa4bc3fe8fba35e1885a07089b57a09b7b94c9911a",
+  "video-productions/handoff/12-03/mobile-query.png": "241d55d4490234abba3772f6ecef66946780f3b5892f41079fa1e9fb30ca6134",
+  "video-productions/handoff/12-03/mobile-entropy.png": "d60957613cb8c526a47b7631ce5f2eb462e9d35e3f32818974f188d3b52373bd",
+  "video-productions/handoff/12-03/mobile-hits.png": "c4027c033fc09b7530c11c5fbbea4e6c52780454888641d435b179f7ed2c9fe0",
+  "video-productions/handoff/12-03/mobile-ledger.png": "cbc15c3e4cfd730b4e1cf8289bf345bac656e76e47a180d08e001f79a7d1fb46",
+  "video-productions/handoff/12-03/mobile-cta.png": "9e24a3ead3eb14da428a9e535bc4af290f9a2bdb134c893e053e022a234aaaec"
+ },
+ "publication": {
+  "platform": "Xiaohongshu",
+  "status": "not published",
+  "title": "1.88 亿参数，凭什么带动 80 亿？"
+ }
+}

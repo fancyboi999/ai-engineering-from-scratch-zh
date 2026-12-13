@@ -1,0 +1,126 @@
+# 11-08 LoRA / QLoRA arithmetic evidence (Python stdlib only)
+
+Environment: 2026-11-30, macOS arm64, Python 3.14.6.
+
+PyTorch is NOT installed in this environment. The lesson demo import was attempted
+and failed:
+
+    python3 phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py
+
+and failed immediately with:
+
+    Traceback (most recent call last):
+      File "phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py", line 1, in <module>
+        import torch
+    ModuleNotFoundError: No module named 'torch'
+
+No training executed. No loss values, epoch timings, adapter file sizes, or
+quantization error measurements are recorded anywhere in this episode
+because there is no local training output. PyTorch was not installed for
+this task.
+
+All values below are computed with Python standard-library arithmetic from
+the lesson source:
+
+- phases/11-llm-engineering/08-fine-tuning-lora/docs/zh.md
+- phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py
+
+## Single attention-projection example (course prose)
+
+    4096 * 4096 = 16,777,216
+    2 * 4096 * 16 = 131,072
+    131,072 / 16,777,216 * 100 = 0.78125
+
+The screen writes `0.78125%`. This ratio is scoped to one 4096x4096 matrix
+at rank 16; it is not a whole-model trainable share.
+
+## Course demo architecture (code/lora.py create_demo_model)
+
+    Linear(256 -> 512): 256 * 512 + 512 = 131,584
+    Linear(512 -> 512): 512 * 512 + 512 = 262,656
+    Linear(512 -> 10):  512 * 10 + 10   =   5,130
+    base total = 399,370
+
+LoRA is injected into sequential layers "0" and "2" at rank 8, alpha 16:
+
+    layer 0: 256 * 8 + 8 * 512 = 2,048 + 4,096 = 6,144
+    layer 2: 512 * 8 + 8 * 512 = 4,096 + 4,096 = 8,192
+    LoRA total = 14,336
+
+    original-base share = 14,336 / 399,370 * 100
+                        = 3.5896537045847206   (float64, %)
+    post-injection total = 399,370 + 14,336 = 413,706
+    post-injection share = 14,336 / 413,706 * 100
+                         = 3.46526277114666    (float64, %)
+                        -> 3.465% (rounded to three decimals)
+
+The screen writes `3.5896537045847206%`, `413,706`, and `3.465%`; the small
+demo label uses `约 3.5%`. The 0.78% single-layer example and this demo ratio
+are shown separately and are not interchangeable.
+
+    alpha / rank = 16 / 8 = 2
+    (the demo uses alpha = 2r, so the LoRA scaling factor is 2)
+
+## Course memory table (docs/zh.md)
+
+Labeled on screen as `课程显存示例，不是本机实测`:
+
+    7B full fine-tuning: about 56 GB training memory
+    7B LoRA:             about 18 GB training memory
+    7B QLoRA:            about  6 GB training memory
+
+The 7B table row provides only weight 14 GB and training memory about
+56 GB. It does not provide a numeric gradient or optimizer-state split.
+
+The lesson prose also contains an 8B full fine-tuning example with a
+"roughly 56GB" estimate and the component breakdown 16 GB weight,
+16 GB gradients, and 32 GB optimizer states. That 8B prose component
+breakdown is not used anywhere in this episode: no 8B value and no
+16 GB / 32 GB component chip appears on screen or in the narration. The
+video uses only the 7B table row above, with the two values 14 GB and
+about 56 GB.
+
+## Code convention used on screen
+
+    A: d_in x r
+    B: r x d_out
+    y      = Wx + (alpha/r) * xAB
+    merge  = W' = W + (alpha/r) * (AB)^T
+
+`code/lora.py` stores `A` as (in_features, rank) and `B` as
+(rank, out_features), multiplies `x @ A @ B`, and merges with
+`(A @ B).T`, matching the formulas above. B is zero-initialized and A uses
+a scaled random normal initialization.
+
+## Lesson quantization boundary
+
+`quantize_to_nf4` in `code/lora.py` scales each block of 64 values by
+`absmax / 7.0`, rounds to a symmetric int4 range clamped to [-8, 7], and
+`quantize_model` immediately dequantizes the base weights back to fp32.
+It is a symmetric blockwise INT4 teaching simulation. It is not NF4, it does
+not use bitsandbytes, and it does not keep a 4-bit base for inference.
+
+Production QLoRA is described separately with 4-bit NF4 base weights,
+higher-precision adapters, double quantization, and paged optimizers.
+
+## Reproduction commands
+
+    python3 --version
+
+    python3 - <<'PY'
+    print(4096 * 4096)
+    print(2 * 4096 * 16)
+    print(131072 / 16777216 * 100)
+    base = (256 * 512 + 512) + (512 * 512 + 512) + (512 * 10 + 10)
+    lora = (256 * 8 + 8 * 512) + (512 * 8 + 8 * 512)
+    print(base, lora, 14336 / 399370 * 100, base + lora, 14336 / 413706 * 100)
+    PY
+
+    > 16777216
+    > 131072
+    > 0.78125
+    > 399370 14336 3.5896537045847206 413706 3.46526277114666
+
+    python3 phases/11-llm-engineering/08-fine-tuning-lora/code/lora.py
+    > ModuleNotFoundError: No module named 'torch'
+      (import attempted; training did not execute)

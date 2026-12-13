@@ -1,0 +1,10 @@
+{
+  "duration": 39.489,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#a1-hook", "bySec": 0.7},
+    {"kind": "appearsBy", "selector": "#a1-budget", "bySec": 7.2},
+    {"kind": "appearsBy", "selector": "#a1-math", "bySec": 22.6},
+    {"kind": "appearsBy", "selector": "#a1-conclusion", "bySec": 35.7},
+    {"kind": "staysInFrame", "selector": "#a1-budget"}
+  ]
+}

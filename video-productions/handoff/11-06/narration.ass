@@ -1,0 +1,47 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:09.27,Default,1,0,0,0,,公司文档里写着企业版\N退款六十天，\N模型没读过这份文档，\N它怎么会知道？
+Dialogue: 0,0:00:09.27,0:00:14.30,Default,2,0,0,0,,答案不在模型权重里，\N而在回答之前检索到的\N那段上下文里。
+Dialogue: 0,0:00:14.30,0:00:16.91,Default,3,0,0,0,,这就是检索增强生成，\NRAG。
+Dialogue: 0,0:00:16.91,0:00:23.06,Default,4,0,0,0,,客户问企业版套餐的退\N款政策，\N普通模型只能给一套听\N起来合理的通用答案。
+Dialogue: 0,0:00:23.06,0:00:29.00,Default,5,0,0,0,,真正的政策可能埋在两\N百页内部 wiki 里，\N而模型训练时根本没见\N过它。
+Dialogue: 0,0:00:29.00,0:00:35.05,Default,6,0,0,0,,微调当然能改模型，\N但文档一更新，\N你就得重新训练，\N还很难追溯答案来源。
+Dialogue: 0,0:00:35.05,0:00:40.70,Default,7,0,0,0,,RAG 不改模型，\N只在查询时把相关文档\N找出来，\N临时放进上下文。
+Dialogue: 0,0:00:40.70,0:00:44.91,Default,8,0,0,0,,文档几分钟就能重新索引，\N模型本身保持不变。
+Dialogue: 0,0:00:44.91,0:00:48.79,Default,9,0,0,0,,先看离线索引：\N文档加载进来，\N切成小块。
+Dialogue: 0,0:00:48.79,0:00:54.81,Default,10,0,0,0,,本课演示用五十个词一块、\N重叠十个词，\N五篇 Acme 文档变成\N十五个块。
+Dialogue: 0,0:00:54.81,0:01:00.23,Default,11,0,0,0,,块太小会丢上下文，\N块太大会把多个主题混\N在一起，稀释相关性。
+Dialogue: 0,0:01:00.23,0:01:07.12,Default,12,0,0,0,,每个块再用 TF-IDF\N转成向量，\N本课五篇文档最终得到\N二百七十维词表向量。
+Dialogue: 0,0:01:07.12,0:01:12.46,Default,13,0,0,0,,注意，\NTF-IDF 只是教学基线，\N不是生产里的神经语义\N嵌入。
+Dialogue: 0,0:01:12.46,0:01:18.17,Default,14,0,0,0,,向量旁边还要保存原文\N和来源文件名，\N不然检索到了也说不清\N出处。
+Dialogue: 0,0:01:18.17,0:01:20.90,Default,15,0,0,0,,索引完成后，\N进入在线查询。
+Dialogue: 0,0:01:20.90,0:01:26.36,Default,16,0,0,0,,用户的问题也用同一个\N向量空间表示，\N再和所有块计算余弦相\N似度。
+Dialogue: 0,0:01:26.36,0:01:33.45,Default,17,0,0,0,,生产系统常用 HNSW\N之类的近似最近邻，\N本课先用暴力搜索把原\N理讲清楚。
+Dialogue: 0,0:01:33.45,0:01:38.02,Default,18,0,0,0,,取最相似的前三条，\N就是 top k 检索里的 k\N等于三。
+Dialogue: 0,0:01:38.02,0:01:44.73,Default,19,0,0,0,,看这条真实演示：\N企业版退款问题的第一\N名来自 refund policy，\N分数零点三四一九。
+Dialogue: 0,0:01:44.73,0:01:51.47,Default,20,0,0,0,,第二名还是同一篇文档，\N第三名却出现了产品介绍，\N所以 top k 里也会有\N噪声。
+Dialogue: 0,0:01:51.47,0:01:56.97,Default,21,0,0,0,,下一步不是把分数直接\N当答案，\N而是把检索到的原文格\N式化进 prompt。
+Dialogue: 0,0:01:56.97,0:02:02.62,Default,22,0,0,0,,prompt 只允许模型依\N据这些上下文作答，\N信息不足就明确说不知道。
+Dialogue: 0,0:02:02.62,0:02:06.61,Default,23,0,0,0,,回答还要附上来源，\N让用户能点回原文档核对。
+Dialogue: 0,0:02:06.61,0:02:12.61,Default,24,0,0,0,,但这套教学基线的简单\N生成器，\N只抽出了文档标题，\N没有给出六十天政策。
+Dialogue: 0,0:02:12.61,0:02:18.00,Default,25,0,0,0,,这恰好说明，\N检索命中不等于生成正确，\N两层要分别评估。
+Dialogue: 0,0:02:18.00,0:02:23.03,Default,26,0,0,0,,检索层看精确率和召回率，\N生成层看忠实度和相关性。
+Dialogue: 0,0:02:23.03,0:02:27.75,Default,27,0,0,0,,如果上下文错了，\N再强的生成也只会把错\N误说得更完整。
+Dialogue: 0,0:02:27.75,0:02:33.26,Default,28,0,0,0,,如果上下文够了，\N生成却编造细节，\N那也不是合格的知识接\N地应用。
+Dialogue: 0,0:02:33.26,0:02:39.86,Default,29,0,0,0,,和微调相比，\NRAG 通常更便宜、\N更新鲜、可审计，\N文档也不用离开你的存储。
+Dialogue: 0,0:02:39.86,0:02:45.69,Default,30,0,0,0,,微调更适合风格、\N语气或推理模式，\N而不是频繁变化的事实\N知识。
+Dialogue: 0,0:02:45.69,0:02:50.62,Default,31,0,0,0,,最后记住这条流水线：\N查询、检索、增强、\N生成。
+Dialogue: 0,0:02:50.62,0:02:55.87,Default,32,0,0,0,,你的 AI 最容易在哪一\N步答错：检索、上下文，\N还是生成？
+Dialogue: 0,0:02:55.87,0:02:59.56,Default,33,0,0,0,,评论区选一个，\N下期可以按票数拆开讲。

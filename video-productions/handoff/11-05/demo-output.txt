@@ -1,0 +1,186 @@
+============================================================
+  STEP 1: Context Budget Manager
+============================================================
+
+  Context Budget Report (128,000 token window)
+  -------------------------------------------------------
+    system_prompt                130 tokens (  0.1%) 
+    tools                         13 tokens (  0.0%) 
+    retrieved_docs               260 tokens (  0.2%) 
+    history                      118 tokens (  0.1%) 
+    query                         11 tokens (  0.0%) 
+  -------------------------------------------------------
+    Used                         532 tokens (0.4%)
+    Generation reserve          4000 tokens
+    Remaining                 123468 tokens
+
+============================================================
+  STEP 2: Lost-in-the-Middle Reordering
+============================================================
+
+  Original order (by insertion):
+    0.95  Doc A: PostgreSQL connection pooling (most relevant)
+    0.60  Doc B: Redis caching layer (somewhat relevant)
+    0.05  Doc C: CSS styling guide (not relevant)
+    0.80  Doc D: Database migration scripts (relevant)
+    0.30  Doc E: CI/CD pipeline config (slightly relevant)
+    0.75  Doc F: API authentication flow (relevant)
+    0.10  Doc G: Frontend routing (not relevant)
+
+  Reordered (high relevance at start + end, low in middle):
+    [ START]  Doc A: PostgreSQL connection pooling (most relevant)
+    [ START]  Doc F: API authentication flow (relevant)
+    [middle]  Doc E: CI/CD pipeline config (slightly relevant)
+    [middle]  Doc C: CSS styling guide (not relevant)
+    [middle]  Doc G: Frontend routing (not relevant)
+    [   END]  Doc B: Redis caching layer (somewhat relevant)
+    [   END]  Doc D: Database migration scripts (relevant)
+
+============================================================
+  STEP 3: Conversation History Compression
+============================================================
+
+  After turn 1:
+    Live turns: 2, Summaries: 0, Tokens: 32
+
+  After turn 2:
+    Live turns: 4, Summaries: 0, Tokens: 54
+
+  After turn 3:
+    Live turns: 6, Summaries: 0, Tokens: 83
+
+  After turn 4:
+    Live turns: 8, Summaries: 0, Tokens: 111
+
+  After turn 5:
+    Live turns: 10, Summaries: 0, Tokens: 139
+
+  Final context:
+    [Recent Conversation]
+    user: How do I set up the database?
+    assistant: Run docker-compose up to start PostgreSQL. Then run the migrations with npm run migrate.
+    user: What about the environment variables?
+    assistant: Copy .env.example to .env and fill in DATABASE_URL and JWT_SECRET.
+    user: The migrations are failing with a connection error.
+    assistant: Check that PostgreSQL is running on port 5432 and the DATABASE_URL matches.
+    user: Fixed it. Now how do I seed test data?
+    assistant: Run npm run seed which loads fixtures from the test/fixtures directory.
+    user: Can I run the tests now?
+    assistant: Yes, run npm test. Make sure the test database is separate from development.
+
+============================================================
+  STEP 4: Dynamic Tool Selection
+============================================================
+
+  All tools: ['read_file', 'write_file', 'search_code', 'run_command', 'create_calendar_event', 'list_emails', 'send_email', 'web_search', 'query_database', 'generate_chart'] (1580 total tokens)
+
+  Query: Fix the bug in auth.py where JWT tokens expire too early...
+    Intents: ['code']
+    Selected: ['read_file', 'write_file', 'search_code', 'run_command', 'query_database']
+    Tokens: 710 (saved 870 by pruning)
+
+  Query: Schedule a meeting with the design team for next Tuesday at ...
+    Intents: ['calendar']
+    Selected: ['create_calendar_event']
+    Tokens: 180 (saved 1400 by pruning)
+
+  Query: Show me the database query performance stats and generate a ...
+    Intents: ['data']
+    Selected: ['query_database', 'generate_chart']
+    Tokens: 360 (saved 1220 by pruning)
+
+  Query: Search for best practices on error handling in Python...
+    Intents: ['code', 'research']
+    Selected: ['read_file', 'write_file', 'search_code', 'run_command', 'web_search', 'query_database']
+    Tokens: 850 (saved 730 by pruning)
+
+  Query: Send an email to the team about the deployment schedule...
+    Intents: ['email']
+    Selected: ['list_emails', 'send_email']
+    Tokens: 360 (saved 1220 by pruning)
+
+  Query: Read the config file and check for database connection setti...
+    Intents: ['code', 'data']
+    Selected: ['read_file', 'write_file', 'search_code', 'run_command', 'query_database', 'generate_chart']
+    Tokens: 900 (saved 680 by pruning)
+
+============================================================
+  STEP 5: Full Context Assembly Pipeline
+============================================================
+
+  Query: Fix the bug in the authentication module where JWT tokens expire too early
+
+  Context Budget Report (128,000 token window)
+  -------------------------------------------------------
+    system_prompt                 41 tokens (  0.0%) 
+    tools                          6 tokens (  0.0%) 
+    retrieved_context             79 tokens (  0.1%) 
+    conversation_history          20 tokens (  0.0%) 
+    user_query                    16 tokens (  0.0%) 
+  -------------------------------------------------------
+    Used                         162 tokens (0.1%)
+    Generation reserve          4000 tokens
+    Remaining                 123838 tokens
+
+  Query: What is the best approach for implementing vector search with PostgreSQL?
+
+  Context Budget Report (128,000 token window)
+  -------------------------------------------------------
+    system_prompt                 41 tokens (  0.0%) 
+    tools                          9 tokens (  0.0%) 
+    retrieved_context            119 tokens (  0.1%) 
+    conversation_history          53 tokens (  0.0%) 
+    user_query                    14 tokens (  0.0%) 
+  -------------------------------------------------------
+    Used                         236 tokens (0.2%)
+    Generation reserve          4000 tokens
+    Remaining                 123764 tokens
+
+  Query: Schedule a team standup meeting for tomorrow morning
+
+  Context Budget Report (128,000 token window)
+  -------------------------------------------------------
+    system_prompt                 41 tokens (  0.0%) 
+    tools                          1 tokens (  0.0%) 
+    retrieved_context             53 tokens (  0.0%) 
+    conversation_history          81 tokens (  0.1%) 
+    user_query                    10 tokens (  0.0%) 
+  -------------------------------------------------------
+    Used                         186 tokens (0.1%)
+    Generation reserve          4000 tokens
+    Remaining                 123814 tokens
+
+  --- After building up conversation history ---
+
+  Context Budget Report (128,000 token window)
+  -------------------------------------------------------
+    system_prompt                 41 tokens (  0.0%) 
+    tools                          6 tokens (  0.0%) 
+    retrieved_context             80 tokens (  0.1%) 
+    conversation_history         284 tokens (  0.2%) 
+    user_query                    14 tokens (  0.0%) 
+  -------------------------------------------------------
+    Used                         425 tokens (0.3%)
+    Generation reserve          4000 tokens
+    Remaining                 123575 tokens
+
+  Conversation state: 20 live turns, 0 summaries, 302 tokens
+
+============================================================
+  STEP 6: Relevance Scoring + Filtering
+============================================================
+
+  Query: How do I fix the JWT authentication token expiry bug?
+
+  Relevance scores:
+    * 0.200  Authentication is handled by Supabase Auth with JWT tokens....
+    * 0.100  The project uses PostgreSQL 16 with pgvector for embedding storage....
+    * 0.100  The frontend is built with Next.js 15 using the App Router....
+    * 0.100  The deployment pipeline uses GitHub Actions with Docker builds....
+      0.000  Python 3.12 introduced type parameter syntax for generic classes....
+      0.000  API rate limits are set to 100 requests per minute per user....
+      0.000  Test coverage must be above 80% for all new modules....
+      0.000  Error logging uses structured JSON format with correlation IDs....
+
+  Threshold 0.05: 4 included, 4 excluded
+  Token savings: ~80 tokens from excluded docs

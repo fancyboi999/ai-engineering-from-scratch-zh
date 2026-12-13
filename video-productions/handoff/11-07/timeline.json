@@ -1,0 +1,50 @@
+{
+  "title_duration": 3.2,
+  "total_duration": 223.52,
+  "first_speech": 3.3,
+  "cue_count": 40,
+  "caption_offset": 3.2,
+  "voice": {
+    "path": "assets/voice.wav",
+    "sha256": "9bad7cedce74461507406405e43f91a880efaee65be7b4b7c688f41ad53ee865",
+    "duration_seconds": 223.52,
+    "sample_rate": 48000,
+    "channels": 2,
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "label": "Why top-k retrieval ranks a similar chunk above the answer-bearing chunk",
+      "start": 3.3,
+      "first_cue": 1,
+      "last_cue": 11,
+      "duration": 56.356
+    },
+    {
+      "id": "act2",
+      "label": "Hybrid retrieval and reciprocal rank fusion",
+      "start": 59.656,
+      "first_cue": 12,
+      "last_cue": 20,
+      "duration": 49.25
+    },
+    {
+      "id": "act3",
+      "label": "Reranking score separation and template HyDE",
+      "start": 108.906,
+      "first_cue": 21,
+      "last_cue": 31,
+      "duration": 56.739
+    },
+    {
+      "id": "act4",
+      "label": "Parent-child context, evaluation definitions, and comment prompt",
+      "start": 165.645,
+      "first_cue": 32,
+      "last_cue": 40,
+      "duration": 57.875
+    }
+  ]
+}

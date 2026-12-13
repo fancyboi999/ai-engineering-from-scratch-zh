@@ -1,0 +1,420 @@
+{
+  "verified_at": "2026-11-29",
+  "episode": "11-05",
+  "publication": {
+    "platform": "Xiaohongshu",
+    "published_at": "2026-11-30T07:56:00+08:00",
+    "title": "上下文越长，AI反而越笨？",
+    "title_units": 12.1,
+    "body_characters": 143,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#Transformer",
+      "#深度学习",
+      "#上下文工程",
+      "#长上下文"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verification": "Published URL contained published=true and the title was verified in the published-notes list"
+  },
+  "title": "Context Engineering",
+  "project": "video-productions/11-05_Context_Engineering",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "source_facts": {
+    "lesson": "phases/11-llm-engineering/05-context-engineering",
+    "demo_command": ".venv-handdraw/bin/python phases/11-llm-engineering/05-context-engineering/code/main.py",
+    "demo_output": "video-productions/handoff/11-05/demo-output.txt",
+    "tool_registry_count": 10,
+    "tool_registry_approximate_tokens": 1580,
+    "code_query_selected_tools": [
+      "read_file",
+      "write_file",
+      "search_code",
+      "run_command",
+      "query_database"
+    ],
+    "code_query_selected_tool_tokens": 710,
+    "boundary": "Token totals are approximate course counters, not a model-official tokenizer. Lost-in-the-Middle percentages are labeled as results from a specific experiment."
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-05/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 165.488,
+    "rendered_duration_seconds": 165.5,
+    "duration_drift_seconds": 0.012000000000000455,
+    "duration_tolerance_seconds": 0.08,
+    "caption_offset_seconds": 3.2,
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.2,
+        "duration": 39.489
+      },
+      {
+        "id": "act2",
+        "start": 42.689,
+        "duration": 29.521
+      },
+      {
+        "id": "act3",
+        "start": 72.21,
+        "duration": 60.076
+      },
+      {
+        "id": "act4",
+        "start": 132.286,
+        "duration": 33.202
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-05_OpenMotion_v1.mp4",
+    "sha256": "9dc1e5ddf38b9fc125298b1b854f067e060d36c519c082bc61f819f9c42677d2",
+    "size_bytes": 7776300,
+    "duration_seconds": 165.5,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 4965,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 82.75,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 164.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.4375,
+      "integrated_lufs": -19.66,
+      "true_peak_dbtp": -5.04,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-05_OpenMotion_subtitled.mp4",
+    "sha256": "df4c3b4980212d759bd97068706b66692b4ae1ec806328356a9850bfe3589110",
+    "size_bytes": 7141229,
+    "duration_seconds": 165.5,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 4965,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 82.75,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 164.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.4375,
+      "integrated_lufs": -19.66,
+      "true_peak_dbtp": -5.04,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "subtitles": "video-productions/handoff/11-05/narration.vtt",
+    "ass": "video-productions/handoff/11-05/narration.ass",
+    "parsed_cues": 40,
+    "ass_dialogues": 40,
+    "first_caption_start_seconds": 3.3000000000000003,
+    "last_caption_end_seconds": 165.45,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "line_wrapping": "Manual token-aware wrapping; closing punctuation stays on the preceding line.",
+    "caption_lead_guard": "First caption must be within 0.35 s of detected first speech; shifted VTT input is rejected when the offset is applied again.",
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2. Do not offset an already shifted VTT."
+  },
+  "audio": {
+    "source": "video-productions/11-05_Context_Engineering/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "source_duration_seconds": 165.488,
+    "first_speech_seconds": 3.374812,
+    "audio_correlation_with_source": 0.9999940367653473,
+    "audio_length_difference_seconds": 0.012000000000000455,
+    "integrated_loudness_lufs": -19.66,
+    "true_peak_dbfs": -5.0,
+    "loudness_range_lu": 2.0,
+    "true_peak_dbtp": -5.04
+  },
+  "render": {
+    "render_job_id": "d0f76792-68ba-463e-a3d7-063cab1a84fb",
+    "capture_mode": "screenshot",
+    "gpu_mode": "hardware",
+    "worker_count": 4,
+    "total_frames": 4965,
+    "quality": "delivery",
+    "note": "The second and final render used --quiet; stage timings were not emitted. The first render completed in 26.2 seconds."
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_openmotion_1105.py' -v",
+      "passed": 10,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_source_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 20,
+      "issues": 0,
+      "note": "The raw course demo output is excluded because it preserves the program's original spacing."
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "path": "video-productions/11-05_Context_Engineering/.hyperframes/"
+    },
+    "hyperframes": {
+      "command": "npx hyperframes check --json --snapshots",
+      "report": "video-productions/11-05_Context_Engineering/.hyperframes/artifacts/checks/c625e2e1-f2bc-46ba-8b2a-9047cca1675f.json",
+      "report_sha256": "43c955ac2f8ed778b0b84e540bf1d94f07a7d46b48804c4e7bb60edaf9d8ff99",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 5,
+      "runtime_warnings": 9,
+      "layout_warnings": 0,
+      "motion_warnings": 0,
+      "contrast_warnings": 0,
+      "contrast_checked": 66,
+      "contrast_passed": 66,
+      "craft_warnings": 31,
+      "craft_warning_codes": {
+        "dead_stretch": 22,
+        "line_unread": 5,
+        "text_below_floor": 4
+      }
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    },
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 12,
+      "issues": 0
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "scope": "Frame-zero hook reviewed through mobile-cover.png and subtitle-contact.png",
+      "reviewed": true
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-05/xiaohongshu-cover.png",
+      "sha256": "0a0ba440cb9a2882427e04af71039d626c9fe39bbcab8dd595a2dd27132fc775",
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440",
+      "reviewed": true
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-05/contact-sheet.png",
+      "sha256": "d26cd70ea51a0d83a4663932d82bf10c2e8f72e11227d6190861bde0e31746e3",
+      "frames": 12,
+      "sample_times_seconds": [
+        0,
+        8,
+        23,
+        45,
+        58,
+        80,
+        100,
+        115.5,
+        119.5,
+        124,
+        150,
+        164
+      ],
+      "exact_frame_tile_matches": 12,
+      "reviewed": true
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-05/subtitle-contact.png",
+      "sha256": "12b349822dfcdf641ea9a5baca3852e3d8a89d508758a32cf5bd685b9ea1f68e",
+      "frames": 11,
+      "sample_times_seconds": [
+        0,
+        6,
+        18,
+        21,
+        35,
+        60,
+        90,
+        116,
+        124,
+        145,
+        163
+      ],
+      "exact_frame_tile_matches": 11,
+      "reviewed": true
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-05/mobile-cover.png",
+        "sha256": "92b746a854b0d52d2ffb0c4da6250161ad249d12763529714f8c57cc41ad46f4",
+        "bytes": 96360,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero question hook and cover geometry",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-title.png",
+        "sha256": "16f133f24a488b5d2b2aaed2a366f895ebc392768e9277a6f602839abfb2438f",
+        "bytes": 60343,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 2.7,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "title card",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-cta.png",
+        "sha256": "dbb336b7037fa09020c4949a35a61d213e820e90b4375a1c11da18f2638d7117",
+        "bytes": 120998,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 164,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "comment CTA and caption separation",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-subtitle-safe.png",
+        "sha256": "7597658cede295215a904edf9c762d6696057e8181999a72d0f48c721a831b1b",
+        "bytes": 119227,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 21,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "long subtitle wrapping inside safe width",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-memory-short.png",
+        "sha256": "6977a5cb5fe1101a4e77831694711401b91886dd9c6dfc87bdcae1718c71bd96",
+        "bytes": 132946,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 116,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "short-term memory highlight and narration alignment",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-memory-long.png",
+        "sha256": "02ab452cf6e715cbf3ae0952194478da04818a4885fb4af20ea451001905067b",
+        "bytes": 139439,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 120,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "long-term memory highlight and narration alignment",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-05/mobile-memory-episodic.png",
+        "sha256": "cd537063aee6356191d3f3976bb613f545340696a352c229ede853b169fec6a1",
+        "bytes": 137891,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 124,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "episodic memory highlight and narration alignment",
+        "reviewed": true
+      }
+    ],
+    "findings": [
+      "The frame-zero question hook is visible before narration and fits the mobile-safe center column.",
+      "The final CTA and burned captions occupy separate regions in the inspected mobile crop.",
+      "Long captions remain inside the 608 px center crop without starting a line with closing punctuation.",
+      "All subtitle contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "warnings": [
+    "Five font_face_local_only lint warnings: CJK rendering depends on locally installed fonts.",
+    "Nine runtime warnings report transient GSAP targets during sub-composition mounting; there are zero runtime errors.",
+    "31 non-blocking craft warnings remain: 22 dead stretches, 5 line-read-duration findings, and 4 text-below-floor findings.",
+    "Generated .hyperframes artifacts and rendered media are ignored by git."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-05/media-verification.json",
+  "deferred_minors": [
+    "The narration lists four tools before saying “these five tools”.",
+    "The 100-token summary replacing 2,000 tokens of history is a design illustration without an on-screen label; the course implementation truncates at 100 characters."
+  ]
+}

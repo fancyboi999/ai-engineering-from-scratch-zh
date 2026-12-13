@@ -1,0 +1,133 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="45.261">
+    <div class="kicker">02 · 从文本到检索</div>
+
+    <div id="a2-text" class="text-card"><span>文本</span><b>API rate limits?</b></div>
+    <div id="a2-embedder" class="model-card"><span>Embedder</span><b>同一个模型</b><small>query + documents</small></div>
+    <div id="a2-vector" class="vector-card"><span>稠密向量</span><b>[ 0.12, −0.08, … ]</b><small>768 / 1024 / 1536 维</small></div>
+    <svg class="conn" viewBox="0 0 1920 1080" aria-label="文本经过嵌入模型变成向量">
+      <path id="a2-l1" class="flow-line" d="M 480 250 L 690 250"/>
+      <path id="a2-l2" class="flow-line" d="M 1230 250 L 1440 250"/>
+    </svg>
+    <div id="a2-dims" class="dim-strip">
+      <div class="dim-title">每一维都在描述语义</div>
+      <div class="dim-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dim-note">不逐维翻译，只比较几何关系</div>
+    </div>
+
+    <div id="a2-cos-title" class="section-title">余弦相似度 = 比较方向</div>
+    <div id="a2-same" class="angle-card">
+      <svg viewBox="0 0 300 170"><line class="axis" x1="40" y1="140" x2="260" y2="140"/><line class="axis" x1="40" y1="140" x2="40" y2="20"/><line class="vec blue" x1="40" y1="140" x2="230" y2="35"/><line class="vec orange" x1="40" y1="140" x2="205" y2="48.82"/></svg>
+      <b>方向相同</b><span>cosine = 1</span>
+    </div>
+    <div id="a2-orth" class="angle-card">
+      <svg viewBox="0 0 300 170"><line class="axis" x1="40" y1="140" x2="260" y2="140"/><line class="axis" x1="40" y1="140" x2="40" y2="20"/><line class="vec blue" x1="40" y1="140" x2="230" y2="140"/><line class="vec orange" x1="40" y1="140" x2="40" y2="25"/></svg>
+      <b>互相垂直</b><span>cosine = 0</span>
+    </div>
+    <div id="a2-opp" class="angle-card">
+      <svg viewBox="0 0 300 170"><line class="axis" x1="40" y1="140" x2="260" y2="140"/><line class="axis" x1="40" y1="140" x2="40" y2="20"/><line class="vec blue" x1="40" y1="140" x2="100" y2="106.95"/><line class="vec orange" x1="40" y1="140" x2="9.44" y2="156.83"/></svg>
+      <b>方向相反</b><span>cosine = −1</span>
+    </div>
+    <div id="a2-cos-note" class="section-note">方向越接近，检索分数越高</div>
+
+    <div id="a2-doc" class="doc-card"><span>长文档</span><b>50 页 PDF</b></div>
+    <div id="a2-chunks" class="chunk-row"><div>chunk 1</div><div>chunk 2</div><div>chunk 3</div><div>…</div></div>
+    <div id="a2-index" class="index-card"><b>逐块嵌入</b><span>存入向量索引</span></div>
+    <svg class="conn chunk-conn" viewBox="0 0 1920 1080" aria-label="长文档切块后逐块嵌入">
+      <path id="a2-l3" class="flow-line" d="M 480 610 L 710 610"/>
+      <path id="a2-l4" class="flow-line" d="M 1210 610 L 1440 610"/>
+    </svg>
+
+    <div id="a2-brute" class="search-card"><span>小规模</span><b>暴力搜索</b><small>查询 × 每个向量</small></div>
+    <div id="a2-hnsw" class="search-card featured"><span>大规模</span><b>HNSW</b><small>多层图 · 近似最近邻</small></div>
+    <div id="a2-tradeoff" class="tradeoff"><b>少量召回损失</b><span>→</span><b>更低延迟</b></div>
+    <div id="a2-pipeline" class="pipeline">文本 → 向量 → 相似度 → Top-k</div>
+    <div id="a2-conclusion" class="conclusion">Embedding 不是魔法，是可测量的检索流水线</div>
+    <div class="fade" id="a2-fade"></div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "CJK", "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .text-card, .model-card, .vector-card { position: absolute; top: 150px; height: 210px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 28px 30px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .text-card { left: 90px; width: 390px; }
+    .model-card { left: 690px; width: 540px; background: #cce3fd; }
+    .vector-card { left: 1440px; width: 390px; }
+    .text-card span, .model-card span, .vector-card span { display: block; font-size: 21px; color: #5f5f5f; margin-bottom: 18px; }
+    .text-card b, .model-card b, .vector-card b { display: block; font-size: 30px; line-height: 1.3; }
+    .model-card small, .vector-card small { display: block; margin-top: 16px; font-size: 21px; color: #3a3f43; }
+    .conn { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .flow-line { fill: none; stroke: #191919; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; opacity: 0; }
+    .dim-strip { position: absolute; left: 300px; top: 430px; width: 1320px; opacity: 0; }
+    .dim-title { text-align: center; font-size: 28px; font-weight: 700; }
+    .dim-bars { display: flex; align-items: end; gap: 12px; height: 110px; margin: 24px 0 14px; }
+    .dim-bars i { flex: 1; background: #257de0; border-radius: 4px 4px 0 0; height: 40%; }
+    .dim-bars i:nth-child(2n) { height: 68%; background: #338ced; }
+    .dim-bars i:nth-child(3n) { height: 52%; background: #1757ac; }
+    .dim-bars i:nth-child(5n) { height: 84%; background: #0f4a96; }
+    .dim-note { text-align: center; font-size: 23px; color: #666666; }
+    .section-title { position: absolute; left: 560px; top: 130px; width: 800px; text-align: center; font-size: 38px; font-weight: 700; opacity: 0; }
+    .angle-card { position: absolute; top: 240px; width: 500px; height: 390px; border: 2px solid #c2c2c2; border-radius: 20px; background: #ffffff; padding: 20px; text-align: center; opacity: 0; }
+    #a2-same { left: 130px; } #a2-orth { left: 710px; } #a2-opp { left: 1290px; }
+    .angle-card svg { width: 100%; height: 230px; }
+    .axis { stroke: #c2c2c2; stroke-width: 2; }
+    .vec { stroke-width: 6; stroke-linecap: round; }
+    .blue { stroke: #257de0; }
+    .orange { stroke: #f47230; }
+    .angle-card b { display: block; font-size: 30px; }
+    .angle-card span { display: block; margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 27px; color: #3a3f43; }
+    .section-note { position: absolute; left: 560px; top: 700px; width: 800px; text-align: center; font-size: 28px; color: #666666; opacity: 0; }
+    .doc-card { position: absolute; left: 90px; top: 480px; width: 390px; height: 250px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 30px; opacity: 0; }
+    .doc-card span { display: block; font-size: 21px; color: #666666; }
+    .doc-card b { display: block; margin-top: 70px; font-size: 38px; }
+    .chunk-row { position: absolute; left: 710px; top: 520px; width: 500px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; opacity: 0; }
+    .chunk-row div { height: 82px; border: 2px solid #257de0; border-radius: 12px; background: #cce3fd; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+    .index-card { position: absolute; left: 1440px; top: 480px; width: 390px; height: 250px; border: 3px solid #191919; border-radius: 20px; background: #ffffff; padding: 30px; opacity: 0; }
+    .index-card b { display: block; font-size: 36px; }
+    .index-card span { display: block; margin-top: 26px; font-size: 24px; color: #666666; }
+    .chunk-conn .flow-line { stroke-dasharray: 240; }
+    .search-card { position: absolute; top: 250px; width: 650px; height: 310px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 32px 38px; opacity: 0; }
+    #a2-brute { left: 170px; } #a2-hnsw { left: 1100px; background: #e8f7f2; }
+    .search-card span { display: block; font-size: 22px; color: #666666; }
+    .search-card b { display: block; margin-top: 50px; font-size: 52px; }
+    .search-card small { display: block; margin-top: 24px; font-size: 25px; color: #3a3f43; }
+    .tradeoff { position: absolute; left: 520px; top: 640px; width: 880px; display: flex; justify-content: center; align-items: center; gap: 34px; font-size: 34px; opacity: 0; }
+    .tradeoff span { color: #666666; }
+    .pipeline { position: absolute; left: 350px; top: 790px; width: 1220px; text-align: center; font-size: 32px; font-weight: 700; color: #1757ac; opacity: 0; }
+    .conclusion { position: absolute; left: 260px; top: 900px; width: 1400px; text-align: center; font-size: 36px; font-weight: 700; color: #006c10; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a2-fade", { opacity: 0, duration: 0.45 }, 0);
+      tl.fromTo("#a2-text", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4 }, 0.25);
+      tl.fromTo("#a2-embedder", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.6);
+      tl.fromTo("#a2-l1", { opacity: 0, strokeDashoffset: 260 }, { opacity: 1, strokeDashoffset: 0, duration: 0.35 }, 1.0);
+      tl.fromTo("#a2-vector", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.4 }, 3.7);
+      tl.fromTo("#a2-l2", { opacity: 0, strokeDashoffset: 260 }, { opacity: 1, strokeDashoffset: 0, duration: 0.35 }, 4.1);
+      tl.fromTo("#a2-dims", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 4.4);
+      tl.fromTo(".dim-bars i", { scaleY: 0 }, { scaleY: 1, duration: 0.35, stagger: 0.05, transformOrigin: "50% 100%" }, 4.9);
+      tl.to("#a2-text, #a2-embedder, #a2-vector, #a2-l1, #a2-l2, #a2-dims", { opacity: 0, duration: 0.35 }, 15.3);
+      tl.fromTo("#a2-cos-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 15.8);
+      tl.fromTo("#a2-same, #a2-orth, #a2-opp", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.25 }, 16.0);
+      tl.fromTo(".vec", { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.55, stagger: 0.08 }, 18.8);
+      tl.fromTo("#a2-cos-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 22.8);
+      tl.to("#a2-cos-title, #a2-same, #a2-orth, #a2-opp, #a2-cos-note", { opacity: 0, duration: 0.35 }, 23.8);
+      tl.fromTo("#a2-doc", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4 }, 24.3);
+      tl.fromTo("#a2-chunks", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 }, 25.5);
+      tl.fromTo("#a2-l3", { opacity: 0, strokeDashoffset: 260 }, { opacity: 1, strokeDashoffset: 0, duration: 0.3 }, 26.0);
+      tl.fromTo("#a2-index", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.4 }, 27.7);
+      tl.fromTo("#a2-l4", { opacity: 0, strokeDashoffset: 260 }, { opacity: 1, strokeDashoffset: 0, duration: 0.3 }, 28.0);
+      tl.to("#a2-doc, #a2-chunks, #a2-index, #a2-l3, #a2-l4", { opacity: 0, duration: 0.35 }, 30.9);
+      tl.fromTo("#a2-brute", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 32.0);
+      tl.fromTo("#a2-hnsw", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 32.6);
+      tl.fromTo("#a2-tradeoff", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45 }, 37.0);
+      tl.to("#a2-brute, #a2-hnsw, #a2-tradeoff", { opacity: 0, duration: 0.35 }, 40.2);
+      tl.fromTo("#a2-pipeline", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 40.8);
+      tl.fromTo("#a2-conclusion", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 41.2);
+      tl.to("#a2-fade", { opacity: 1, duration: 0.5 }, 44.7);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

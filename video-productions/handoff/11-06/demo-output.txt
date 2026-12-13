@@ -1,0 +1,131 @@
+============================================================
+STEP 1: Document Chunking
+============================================================
+  Document length: 91 words
+  Chunk size: 30 words, overlap: 10 words
+  Number of chunks: 5
+
+  Chunk 0: (30 words)
+    Acme Corp Refund Policy. All standard plan customers are eligible for a full refund within 30 days o...
+
+  Chunk 1: (30 words)
+    plan customers receive an extended 60-day refund window with pro-rated refunds calculated from the d...
+
+  Chunk 2: (30 words)
+    within 5-7 business days and returned to the original payment method. No refunds are available after...
+
+  Chunk 3: (30 words)
+    Customers must submit refund requests through the support portal or by contacting their account mana...
+
+  Chunk 4: (11 words)
+    cancelled mid-term will receive a pro-rated credit for the remaining months....
+
+============================================================
+STEP 2: TF-IDF Embedding
+============================================================
+  Vocabulary size: 15
+  Sample words and IDF scores:
+    a                    IDF=1.693
+    artificial           IDF=1.693
+    branch               IDF=1.693
+    cat                  IDF=1.693
+    dog                  IDF=1.693
+    intelligence         IDF=1.693
+    is                   IDF=1.693
+    learning             IDF=1.693
+
+  Embedding dimensions: 15
+  Non-zero entries in 'cat sat on mat': 5
+  Non-zero entries in 'dog sat on rug': 5
+  Non-zero entries in 'machine learning': 8
+
+============================================================
+STEP 3: Cosine Similarity
+============================================================
+  'cat on mat' vs 'dog on rug':     0.6344  (similar structure)
+  'cat on mat' vs 'machine learning': 0.0000  (unrelated)
+  'dog on rug' vs 'machine learning': 0.0000  (unrelated)
+
+  As expected: similar sentences score higher.
+
+============================================================
+STEP 4: Full RAG Pipeline
+============================================================
+  Indexed 5 documents into 15 chunks
+  Vocabulary size: 270 terms
+
+  Query: What is the refund policy for enterprise customers?
+  Answer: Acme Corp Refund Policy
+  Retrieved 3 chunks:
+    [refund-policy.md] score=0.3419 | Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+    [refund-policy.md] score=0.2919 | within 5-7 business days and returned to the original payment method. No refunds...
+    [product-overview.md] score=0.1648 | per month per user. The Enterprise plan includes everything in Professional plus...
+
+  Query: What are the API rate limits?
+  Answer: Rate limit headers are included in every response: X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset
+  Retrieved 3 chunks:
+    [api-docs.md] score=0.4373 | Rate limit headers are included in every response: X-RateLimit-Limit, X-RateLimi...
+    [api-docs.md] score=0.4082 | Acme Corp API Documentation. The Acme API uses REST with JSON request and respon...
+    [api-docs.md] score=0.1953 | notifications on Professional and Enterprise plans. API versioning uses date-bas...
+
+  Query: How is customer data encrypted?
+  Answer: Customer data is stored in isolated tenants within AWS us-east-1 and eu-west-1 regions
+  Retrieved 3 chunks:
+    [security.md] score=0.3778 | Acme Corp Security Practices. Acme Corp maintains SOC 2 Type II compliance and u...
+    [security.md] score=0.2947 | AWS us-east-1 and eu-west-1 regions. Data residency can be configured per organi...
+    [security.md] score=0.1622 | data deletion within 24 hours. Bug bounty program available through HackerOne....
+
+  Query: What happens if uptime falls below the SLA?
+  Answer: If uptime falls below the guaranteed level, customers receive service credits: 10% credit for each 0
+  Retrieved 3 chunks:
+    [uptime-sla.md] score=0.4912 | Acme Corp Uptime and Reliability. Acme Corp guarantees 99.9% uptime for Professi...
+    [uptime-sla.md] score=0.1038 | level, customers receive service credits: 10% credit for each 0.1% below the SLA...
+    [product-overview.md] score=0.0769 | per month per user. The Enterprise plan includes everything in Professional plus...
+
+  Query: How much does the Professional plan cost?
+  Answer: The Professional plan adds team collaboration, advanced analytics, and priority support for $99 per month per user
+  Retrieved 3 chunks:
+    [product-overview.md] score=0.2738 | Acme Corp Product Overview. Acme Corp offers three product tiers: Starter, Profe...
+    [refund-policy.md] score=0.1625 | Acme Corp Refund Policy. All standard plan customers are eligible for a full ref...
+    [api-docs.md] score=0.1356 | notifications on Professional and Enterprise plans. API versioning uses date-bas...
+
+============================================================
+STEP 5: Chunk Size Comparison
+============================================================
+  chunk_size= 20:  35 chunks, top_score=0.3535, answer_len=23
+  chunk_size= 50:  15 chunks, top_score=0.3419, answer_len=23
+  chunk_size=100:  10 chunks, top_score=0.4473, answer_len=23
+  chunk_size=200:   5 chunks, top_score=0.4654, answer_len=23
+
+============================================================
+STEP 6: Prompt Inspection
+============================================================
+  Prompt length: 938 chars
+  Prompt lines: 15
+
+  First 5 lines of generated prompt:
+    Answer the question based ONLY on the following context.
+    If the context doesn't contain enough information, say "I don't have enough information to answer that."
+
+    Context:
+    [Source 1]
+  ...
+  Last 3 lines of generated prompt:
+    Question: What encryption does Acme use?
+
+    Answer:
+
+============================================================
+SUMMARY
+============================================================
+  RAG pipeline: Query -> Embed -> Search -> Augment -> Generate
+  Documents indexed: 5
+  Total chunks: 15
+  Vocabulary size: 270
+  Embedding dimensions: 270
+  Similarity metric: cosine similarity
+  Embedding method: TF-IDF
+
+  In production, replace TF-IDF with neural embeddings
+  (text-embedding-3-small) and the simple generator with
+  an actual LLM API call. The pipeline stays the same.

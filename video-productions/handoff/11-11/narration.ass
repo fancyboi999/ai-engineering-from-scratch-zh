@@ -1,0 +1,55 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.14,Default,1,0,0,0,,月账单 $22,500，\N钱到底烧在哪一步？
+Dialogue: 0,0:00:07.09,0:00:11.71,Default,2,0,0,0,,一个 RAG 聊天机器人，\N一万个日活，\N每人每天十个问题。
+Dialogue: 0,0:00:11.71,0:00:15.25,Default,3,0,0,0,,每次查询一千输入\Ntoken，\N五百输出 token。
+Dialogue: 0,0:00:15.25,0:00:20.84,Default,4,0,0,0,,输入按 $2.50 每百万\Ntoken，\N输出按 $10 每百万\Ntoken 计价。
+Dialogue: 0,0:00:20.84,0:00:24.68,Default,5,0,0,0,,一天就是二百五十美元\N输入，加五百美元输出。
+Dialogue: 0,0:00:24.68,0:00:28.38,Default,6,0,0,0,,一个月三十天，\N账单是 $22,500。
+Dialogue: 0,0:00:28.38,0:00:33.93,Default,7,0,0,0,,更要命的是，\N40–60% 的查询是近重\N复，却在付全价。
+Dialogue: 0,0:00:33.93,0:00:38.75,Default,8,0,0,0,,同一段 system prompt，\N每个请求都原样重发，\N每次都被计费。
+Dialogue: 0,0:00:38.75,0:00:43.83,Default,9,0,0,0,,一次 LLM 调用，\N成本拆成输入、\N输出和缓存三部分。
+Dialogue: 0,0:00:43.83,0:00:47.41,Default,10,0,0,0,,定价与流量是本地模拟，\N不是真实账单。
+Dialogue: 0,0:00:47.41,0:00:50.80,Default,11,0,0,0,,先看 provider 自带\N的缓存，这是第一层。
+Dialogue: 0,0:00:50.80,0:00:56.91,Default,12,0,0,0,,Anthropic 要显式标记，\N第一次写入多付 25%，\N之后命中打一折。
+Dialogue: 0,0:00:56.91,0:01:01.79,Default,13,0,0,0,,OpenAI 自动匹配前缀，\N命中直接打五折，\N不用改代码。
+Dialogue: 0,0:01:01.79,0:01:07.32,Default,14,0,0,0,,精确缓存是最简单的一层：\N把整个请求哈希，\N命中就直接返回。
+Dialogue: 0,0:01:07.32,0:01:10.72,Default,15,0,0,0,,演示第一次 MISS，\N写入之后再查是 HIT。
+Dialogue: 0,0:01:10.72,0:01:15.40,Default,16,0,0,0,,但温度设成 0.7，\N就查不到缓存，\N因为输出不再确定。
+Dialogue: 0,0:01:15.40,0:01:18.74,Default,17,0,0,0,,精确缓存的命中率只有\N0.3333。
+Dialogue: 0,0:01:18.74,0:01:23.46,Default,18,0,0,0,,语义缓存处理换个说法\N的同一问题，\N用 embedding 算相\N似度。
+Dialogue: 0,0:01:23.46,0:01:30.71,Default,19,0,0,0,,演示用字符相似度代替\Nembedding，\N所以六次查询全部 MISS，\Nhit_rate 是 0.0。
+Dialogue: 0,0:01:30.71,0:01:35.04,Default,20,0,0,0,,语义缓存需要真实\Nembedding，\N演示用字符相似度。
+Dialogue: 0,0:01:35.04,0:01:39.08,Default,21,0,0,0,,缓存之外，\N还要守住预算，\N这就是令牌桶限流。
+Dialogue: 0,0:01:39.08,0:01:42.97,Default,22,0,0,0,,免费档容量五万 token，\N每分钟最多十个请求。
+Dialogue: 0,0:01:42.97,0:01:45.99,Default,23,0,0,0,,演示连发十二个请求，\N前五个通过。
+Dialogue: 0,0:01:45.99,0:01:50.98,Default,24,0,0,0,,第十一和第十二个请求\N被拦下，\N原因是 rate_limit。
+Dialogue: 0,0:01:50.98,0:01:53.83,Default,25,0,0,0,,剩余 40000 token，\N使用率 0.2。
+Dialogue: 0,0:01:53.83,0:01:58.10,Default,26,0,0,0,,路由是另一层：\N不是每个问题都值得用\N最贵的模型。
+Dialogue: 0,0:01:58.10,0:02:04.40,Default,27,0,0,0,,演示里除了写代码那条，\N其余查询都被判成\Nsimple，\N发给 gpt-4o-mini。
+Dialogue: 0,0:02:04.40,0:02:09.41,Default,28,0,0,0,,只有写二分查找代码这\N种复杂请求，\N才路由到 gpt-4o。
+Dialogue: 0,0:02:09.41,0:02:15.85,Default,29,0,0,0,,预算告警分三档：\N70% 警告，85% 限流，\N95% 停止。
+Dialogue: 0,0:02:15.85,0:02:20.79,Default,30,0,0,0,,演示的预算只有一美分，\N所以三档告警依次全部\N触发。
+Dialogue: 0,0:02:20.79,0:02:28.67,Default,31,0,0,0,,把这些层按顺序叠起来：\Nprovider 缓存、\N精确缓存、语义缓存、\N路由、限流、压缩、\N批处理。
+Dialogue: 0,0:02:28.67,0:02:33.68,Default,32,0,0,0,,演示的二十次请求，\N优化前总成本 $\N0.029060。
+Dialogue: 0,0:02:33.68,0:02:38.64,Default,33,0,0,0,,优化后是 $0.009516，\N省下 67.3%。
+Dialogue: 0,0:02:38.64,0:02:42.72,Default,34,0,0,0,,67.3% 节省来自本地 20\N次请求模拟。
+Dialogue: 0,0:02:42.72,0:02:47.21,Default,35,0,0,0,,但平均延迟是 520.8\N毫秒，\N优化前后一模一样。
+Dialogue: 0,0:02:47.21,0:02:49.98,Default,36,0,0,0,,延迟没有下降，\N优化的是成本。
+Dialogue: 0,0:02:49.98,0:02:55.24,Default,37,0,0,0,,缓存命中率在这轮演示\N里是 0%，\N因为查询几乎不重复。
+Dialogue: 0,0:02:55.24,0:03:01.05,Default,38,0,0,0,,一百次调用的成本拆解\N总计 $1.702000，\N贵模型占大头。
+Dialogue: 0,0:03:01.05,0:03:05.56,Default,39,0,0,0,,同样的查询付两次全价，\N是账单里最容易砍掉的\N一刀。
+Dialogue: 0,0:03:05.56,0:03:10.08,Default,40,0,0,0,,你的账单最该先砍哪刀：\N缓存、路由，还是限流？
+Dialogue: 0,0:03:10.08,0:03:11.67,Default,41,0,0,0,,评论区选一个。

@@ -1,0 +1,64 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.2">
+    <div id="a5-cover" class="cover a5-cover" aria-label="上下文越长，AI 反而越笨？">
+      <div class="a5-cover-tag">第 05 课 · 一个反直觉的答案</div>
+      <div class="a5-cover-question">
+        <div class="a5-question-line">上下文越长</div>
+        <div class="a5-question-line a5-question-accent">AI 反而越笨？</div>
+      </div>
+      <div class="a5-cover-sub">128K 窗口，答案却消失在中间</div>
+      <div class="a5-cover-window">
+        <div class="a5-cover-token a5-token-left"></div>
+        <div class="a5-cover-token a5-token-mid a5-token-noise">无关信息</div>
+        <div class="a5-cover-token a5-token-answer">答案</div>
+        <div class="a5-cover-token a5-token-right"></div>
+        <div class="a5-needle"></div>
+      </div>
+      <div class="a5-cover-caption">窗口更大 ≠ 注意力更好</div>
+    </div>
+    <div id="a5-lesson" class="a5-lesson">
+      <div class="a5-course">AI 工程从零开始</div>
+      <div class="a5-lesson-title">Context Engineering</div>
+      <div class="a5-lesson-zh">上下文工程</div>
+      <div class="a5-lesson-rule" id="a5-title-rule"></div>
+      <div class="a5-chapter">阶段 11 · LLM 工程　第 05 课</div>
+    </div>
+  </div>
+  <style>
+    @font-face { font-family: "CJK"; src: local("Hiragino Sans GB"), local("PingFang SC"), local("Noto Sans CJK SC"); }
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: "CJK", sans-serif; color: #171717; }
+    .cover { left: 656px; width: 608px; }
+    .a5-cover { position: absolute; left: 656px; top: 160px; width: 608px; text-align: center; }
+    .a5-cover-tag { display: inline-block; padding: 10px 20px; border-radius: 999px; background: #171717; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: .04em; }
+    .a5-cover-question { margin-top: 42px; }
+    .a5-question-line { font-size: 74px; line-height: 1.15; font-weight: 900; letter-spacing: -.04em; }
+    .a5-question-accent { margin-top: 8px; color: #c2410c; }
+    .a5-cover-sub { margin-top: 30px; font-size: 31px; font-weight: 700; color: #404040; }
+    .a5-cover-window { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 42px; height: 82px; padding: 12px; border: 4px solid #171717; border-radius: 18px; background: #f5f5f5; }
+    .a5-cover-token { display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 10px; font-size: 28px; font-weight: 800; }
+    .a5-token-left { width: 90px; background: #bfdbfe; }
+    .a5-token-mid { width: 190px; background: #e5e5e5; color: #737373; }
+    .a5-token-answer { width: 120px; background: #fed7aa; color: #9a3412; }
+    .a5-token-right { width: 90px; background: #bfdbfe; }
+    .a5-needle { position: absolute; left: 296px; top: -25px; width: 5px; height: 116px; border-radius: 3px; background: #c2410c; }
+    .a5-needle::before { content: ""; position: absolute; left: -10px; top: -10px; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 16px solid #c2410c; }
+    .a5-cover-caption { margin-top: 18px; font-size: 28px; color: #666666; }
+    .a5-lesson { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; opacity: 0; }
+    .a5-course { font-size: 30px; letter-spacing: .12em; color: #5f6469; }
+    .a5-lesson-title { font-size: 52px; font-weight: 800; color: #171717; letter-spacing: -.03em; }
+    .a5-lesson-zh { font-size: 34px; font-weight: 700; color: #525252; }
+    .a5-lesson-rule { width: 88px; height: 6px; border-radius: 3px; background: #1757ac; }
+    .a5-chapter { font-size: 28px; letter-spacing: .06em; color: #1757ac; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a5-needle", { y: -8 }, { y: 0, duration: 0.35, ease: "power2.out" }, 0.15);
+      tl.fromTo("#a5-cover-caption", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 0.5);
+      tl.to("#a5-cover", { opacity: 0, duration: 0.42, ease: "power2.in" }, 1.55);
+      tl.fromTo("#a5-lesson", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.48, ease: "power2.out" }, 1.65);
+      tl.fromTo("#a5-title-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 1.95);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,79 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="44.522">
+    <div class="kicker">04 · 生产 checkpointer 与边界</div>
+
+    <div id="a116-prod" class="card prod-card">
+      <div class="label">生产 checkpointer · 别拿 MemorySaver 上线</div>
+      <div id="a116-p0" class="split">
+        <div class="half test"><b>MemorySaver</b><span>只用于测试</span></div>
+        <div class="half prod"><b>Postgres · SQLite · Redis</b><span>跨重启持久化</span></div>
+      </div>
+      <div id="a116-key" class="row mono-row"><b>key = thread_id + checkpoint_id</b><span>每一步的完整状态都落盘</span></div>
+      <div id="a116-before" class="row"><b>中断放在副作用之前</b><span>进入有副作用的节点前停，伤害发生前取消</span></div>
+      <div id="a116-addmessages" class="row warn"><b>messages 没有 add_messages</b><span>恢复后你会丢掉半段对话</span></div>
+      <div id="a116-send" class="row"><b>Send · 并行子图</b><span>一个节点派发多个子图，子图也能当外层节点</span></div>
+    </div>
+
+    <div id="a116-boundary" class="card boundary-card">
+      <div class="label">边界</div>
+      <div id="a116-bound" class="boundary">中断与时间旅行展示语义，生产请用真实 checkpointer</div>
+      <div id="a116-next" class="note">下一课：LangGraph、CrewAI、AutoGen 与不用框架的取舍</div>
+    </div>
+
+    <div id="a116-cta" class="cta">
+      <div class="cta-main"><span>你的 agent 最需要哪种超能力：</span><span>恢复、审批，还是回放？</span></div>
+      <div class="comment">评论区选一个。</div>
+    </div>
+    <div class="fade" id="a116-a4-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 16px; }
+    .prod-card { top: 70px; height: 800px; }
+    .split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; opacity: 0; }
+    .half { padding: 16px; border: 2px solid #191919; border-radius: 12px; text-align: center; }
+    .half b { display: block; font-family: "JetBrains Mono", monospace; font-size: 22px; line-height: 1.3; }
+    .half span { display: block; margin-top: 6px; font-size: 18px; color: #444444; }
+    .half.test { background: #fff1f1; border-color: #dc3c3d; }
+    .half.test b { color: #b52b2c; }
+    .half.prod { background: #eaf7ee; border-color: #2E9E4F; }
+    .half.prod b { color: #006c10; }
+    .row { margin-top: 14px; padding: 15px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #24292f; }
+    .row span { display: block; margin-top: 6px; font-size: 21px; line-height: 1.4; color: #444444; }
+    .row.warn { background: #fff1f1; border-color: #dc3c3d; }
+    .row.warn b { color: #b52b2c; font-size: 26px; }
+    .mono-row b { font-size: 28px; }
+    .boundary-card { top: 300px; height: 380px; }
+    .boundary { max-width: 536px; margin-top: 10px; text-align: center; font-size: 28px; line-height: 1.45; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .note { margin-top: 26px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .cta { position: absolute; left: 656px; top: 250px; width: 608px; text-align: center; font-size: 38px; opacity: 0; }
+    .cta-main span { display: block; }
+    .cta-main { font-size: 38px; line-height: 1.5; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin-top: 48px; font-size: 34px; line-height: 1.4; font-weight: 800; color: #1757ac; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a116-a4-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a116-prod", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a116-p0", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a116-key", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 6.011);
+      tl.fromTo("#a116-before", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 12.120);
+      tl.fromTo("#a116-addmessages", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 17.130);
+      tl.fromTo("#a116-send", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 22.685);
+      tl.to("#a116-prod", { opacity: 0, duration: 0.3 }, 27.972);
+      tl.fromTo("#a116-boundary", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 28.272);
+      tl.fromTo("#a116-bound", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.272);
+      tl.fromTo("#a116-next", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 32.728);
+      tl.to("#a116-boundary", { opacity: 0, duration: 0.3 }, 37.830);
+      tl.fromTo("#a116-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 38.130);
+      tl.fromTo("#a116-cta .comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 38.130);
+      tl.to("#a116-a4-fade", { opacity: 1, duration: 0.4 }, 44.122);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

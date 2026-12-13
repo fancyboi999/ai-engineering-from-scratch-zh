@@ -1,0 +1,44 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="37.391">
+    <div class="kicker">02 · 流式之后，还要扛住失败</div>
+    <div id="a113-failures" class="card failures-card">
+      <div class="label">三种失败 · 三种恢复策略</div>
+      <div id="a113-api" class="layer"><em>01</em><div><b>API 失败</b><span>指数退避 + 随机抖动</span></div></div>
+      <div id="a113-chain" class="detail">最多 3 次重试 → 切换兜底模型链 → 可理解的兜底响应</div>
+      <div id="a113-model" class="layer"><em>02</em><div><b>模型失败</b><span>校验错误带回 prompt 重试</span></div></div>
+      <div id="a113-correction" class="detail">畸形 JSON、未知函数名、过不了校验的输出</div>
+      <div id="a113-app" class="layer"><em>03</em><div><b>应用失败</b><span>优雅降级，主流程继续</span></div></div>
+      <div id="a113-degrade" class="detail">缓存坏了就绕过 · 检索慢了就不带上下文</div>
+      <div id="a113-timeout" class="boundary">重试不是越多越好 · 外部调用必须有超时</div>
+      <div id="a113-local" class="boundary">成本与延迟来自本地演示</div>
+    </div>
+    <div class="fade" id="a113-a2-fade"></div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .failures-card { top: 70px; height: 900px; }
+    .layer { display: flex; gap: 20px; align-items: center; margin-top: 18px; padding: 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .layer em { flex: none; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #666666; }
+    .layer b { display: block; font-size: 28px; color: #1757ac; }
+    .layer span { display: block; margin-top: 8px; font-size: 21px; color: #444444; }
+    .detail { margin: 12px 8px 0 72px; font-size: 20px; line-height: 1.45; color: #555555; opacity: 0; }
+    .boundary { max-width: 536px; margin-top: 24px; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a113-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a113-failures", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a113-chain", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 5.652);
+      tl.fromTo("#a113-correction", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 17.261);
+      tl.fromTo("#a113-degrade", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 21.957);
+      tl.fromTo("#a113-timeout", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 28.859);
+      tl.fromTo("#a113-local", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 34.815);
+      tl.to("#a113-a2-fade", { opacity: 1, duration: 0.4 }, 36.991);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

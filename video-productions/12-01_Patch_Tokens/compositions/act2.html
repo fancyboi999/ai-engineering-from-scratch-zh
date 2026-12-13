@@ -1,0 +1,69 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="50.674">
+    <div class="kicker">02 · 位置和池化</div>
+
+    <div id="a1201-pos" class="card">
+      <div class="label">位置不能省</div>
+      <div id="a1201-pose" class="hero">patch 本身没有顺序</div>
+      <div id="a1201-learned" class="row"><b>可学习 1D · 197</b><span>一换分辨率就要插值</span></div>
+      <div id="a1201-rope" class="row"><b>二维旋转位置</b><span>用行号和列号转 query 和 key，网格变了也能吃</span></div>
+    </div>
+
+    <div id="a1201-pool" class="card">
+      <div class="label">整张图的表示</div>
+      <div id="a1201-three" class="choices">
+        <div>取 CLS</div>
+        <div>对 patch 取平均</div>
+        <div>再加 register</div>
+      </div>
+      <div id="a1201-who" class="row"><b>CLS</b><span>原版 ViT 和 CLIP</span></div>
+      <div id="a1201-who2" class="row"><b>平均 + 4 个 register</b><span>SigLIP 和 DINOv2</span></div>
+      <div id="a1201-drop" class="principle">register 是脚手架，交给语言模型之前要丢掉</div>
+    </div>
+
+    <div id="a1201-limit" class="card">
+      <div id="a1201-hires" class="boundary">高分辨率的 token 数按网格相乘，不是模型测出来的</div>
+      <div id="a1201-rerun" class="note">下面五组数字都来自同一次标准库运行，改配置可以自己重算</div>
+      <div id="a1201-memory" class="principle">骨干有多大，下游视觉语言模型的显存下限就有多高</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    [data-composition-id="act2"] * { box-sizing: border-box; }
+    .kicker { position: absolute; left: 100px; top: 48px; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #666666; }
+    .card { position: absolute; left: 656px; top: 140px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 28px 32px 32px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    #a1201-pos { opacity: 1; }
+    .label { font-size: 28px; line-height: 1.35; font-weight: 700; color: #666666; margin-bottom: 12px; }
+    .hero { text-align: center; font-size: 40px; line-height: 1.3; font-weight: 800; }
+    .row { margin-top: 16px; padding: 16px 18px; border: 3px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #24292f; }
+    .row span { display: block; margin-top: 6px; font-size: 28px; line-height: 1.35; color: #333333; }
+    .choices { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; opacity: 0; }
+    .choices div { padding: 14px; border: 3px solid #191919; border-radius: 14px; text-align: center; font-size: 28px; font-weight: 800; }
+    .choices div:nth-child(1) { background: #f4f7fb; border-color: #257de0; }
+    .choices div:nth-child(2) { background: #eaf7ee; border-color: #2E9E4F; }
+    .choices div:nth-child(3) { background: #fff4df; border-color: #f47230; }
+    .boundary { max-width: 540px; margin: 8px auto 18px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .note { max-width: 540px; margin: 8px auto 0; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 700; color: #333333; opacity: 0; }
+    .principle { max-width: 540px; margin: 18px auto 0; padding: 16px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a1201-learned", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 3.000);
+      tl.fromTo("#a1201-rope", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 8.967);
+      tl.to("#a1201-pos", { opacity: 0, duration: 0.25 }, 15.587);
+      tl.fromTo("#a1201-pool", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 15.587);
+      tl.fromTo("#a1201-three", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.587);
+      tl.fromTo("#a1201-who", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 21.750);
+      tl.fromTo("#a1201-who2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 21.750);
+      tl.fromTo("#a1201-drop", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 29.467);
+      tl.to("#a1201-pool", { opacity: 0, duration: 0.25 }, 36.391);
+      tl.fromTo("#a1201-limit", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 36.391);
+      tl.fromTo("#a1201-hires", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 36.391);
+      tl.fromTo("#a1201-rerun", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 40.609);
+      tl.fromTo("#a1201-memory", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 46.044);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

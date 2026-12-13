@@ -1,0 +1,87 @@
+============================================================
+  Caching, Rate Limiting & Cost Optimization Demo
+============================================================
+
+--- Model Pricing ---
+  gpt-4o: $0.007500 per 1K in + 500 out
+  gpt-4o-mini: $0.000450 per 1K in + 500 out
+  gpt-4.1: $0.006000 per 1K in + 500 out
+  gpt-4.1-mini: $0.001200 per 1K in + 500 out
+  gpt-4.1-nano: $0.000300 per 1K in + 500 out
+  o3: $0.006000 per 1K in + 500 out
+
+--- Cost Comparison: 100K Requests ---
+  gpt-4o: $750.00
+  gpt-4o-mini: $45.00
+  claude-sonnet-4: $1050.00
+  claude-haiku-3.5: $280.00
+
+--- Anthropic Cache Savings ---
+  Without cache: $0.013500
+  With 1500 cached tokens: $0.009450
+  Savings per call: $0.004050 (30.0%)
+
+--- Exact Cache ---
+  First lookup: MISS
+  Second lookup: HIT -> You can return items within 30 days.
+  With temp=0.7: MISS (non-deterministic, skip cache)
+  Stats: {'hits': 1, 'misses': 2, 'hit_rate': 0.3333, 'cache_size': 1}
+
+--- Semantic Cache ---
+  'What is the return policy?' -> MISS (stored)
+  'How do I return an item?' -> MISS (no match)
+  'What are your store hours?' -> MISS (stored)
+  'When does the store open?' -> MISS (no match)
+  'Tell me about quantum computing' -> MISS (stored)
+  'Explain quantum mechanics' -> MISS (no match)
+  Stats: {'hits': 0, 'misses': 6, 'hit_rate': 0.0, 'cache_size': 3}
+
+--- Rate Limiting ---
+  Request 1: OK
+  Request 2: OK
+  Request 3: OK
+  Request 4: OK
+  Request 5: OK
+  Request 11: BLOCKED (rate_limit)
+  Request 12: BLOCKED (rate_limit)
+  Usage: {'user_id': 'user_1', 'tier': 'free', 'tokens_remaining': 40000, 'capacity': 50000, 'total_tokens_used': 10000, 'utilization': 0.2}
+
+--- Model Routing ---
+  'What time do you close?' -> gpt-4o-mini (simple)
+  'Summarize this quarterly earnings report' -> gpt-4o-mini (simple)
+  'Analyze the trade-offs between microservices and m' -> gpt-4o-mini (simple)
+  'Hello' -> gpt-4o-mini (simple)
+  'Write code for a binary search tree with deletion' -> gpt-4o (complex)
+
+--- Full Pipeline: Before vs After Optimization ---
+
+  [Before: no caching, single model (gpt-4o)]
+  Total cost: $0.029060
+  Avg cost/call: $0.002906
+  Avg latency: 520.8ms
+
+  [After: caching + routing + rate limiting]
+  Total cost: $0.009516
+  Avg cost/call: $0.000952
+  Avg latency: 520.8ms
+  Cache hit rate: 0%
+
+  SAVINGS: 67.3% cost reduction
+  Latency improvement: 0.0% faster
+
+--- Budget Alerts Demo ---
+  Total spent: $0.162500 / $0.01
+  ALERT [STOP]: Budget 95% consumed: $0.03/$0.01
+  ALERT [THROTTLE]: Budget 85% consumed: $0.07/$0.01
+  ALERT [WARNING]: Budget 70% consumed: $0.10/$0.01
+
+--- Cost Breakdown by Model ---
+  claude-opus-4: 10 calls, $1.200000, 30,000 in / 10,000 out
+  claude-sonnet-4: 30 calls, $0.360000, 45,000 in / 15,000 out
+  gpt-4o: 10 calls, $0.130000, 20,000 in / 8,000 out
+  gpt-4o-mini: 50 calls, $0.012000, 40,000 in / 10,000 out
+  Total: $1.702000
+
+============================================================
+  Demo complete.
+============================================================

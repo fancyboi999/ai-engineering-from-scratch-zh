@@ -1,0 +1,112 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="51.671">
+    <div class="kicker">01 · 同一个 demo，同一个 bug</div>
+    <div id="a117-hook" class="hook-bridge">四个 Agent 框架，凭什么选这个不选那个？</div>
+
+    <div id="a117-demo" class="card demo-card">
+      <div class="label">每个框架都卖同一个研究 agent demo</div>
+      <div id="a117-local" class="boundary">7 个用例的推荐来自本地规则脚本</div>
+      <div id="a117-pipe" class="pipeline"><span>plan</span><em>→</em><span>search</span><em>→</em><span>summarize</span><em>→</em><span>cite</span></div>
+      <div id="a117-leaks" class="leaks">
+        <div class="leak crew"><b>CrewAI</b><span>结构化交接时跟你较劲</span></div>
+        <div class="leak ag"><b>AutoGen</b><span>没有一等状态</span></div>
+        <div class="leak lg"><b>LangGraph</b><span>逼你提前命名每个转移</span></div>
+        <div class="leak agno"><b>Agno</b><span>一扇出就尖叫</span></div>
+      </div>
+      <div id="a117-principle" class="principle">抽象漏不漏，看问题形状</div>
+    </div>
+
+    <div id="a117-rules" class="card rules-card">
+      <div class="label">先定两条底线</div>
+      <div id="a117-noframework" class="ruling green">无框架也是合法选项</div>
+      <div id="a117-docs" class="ruling blue">框架能力以 2026 年公开文档为准</div>
+      <div class="sub">四种抽象 · 白板上画什么</div>
+      <div id="a117-shapes" class="shape-grid">
+        <div class="shape lg"><b>图</b><span>状态机</span></div>
+        <div class="shape crew"><b>组织图</b><span>角色</span></div>
+        <div class="shape ag"><b>聊天</b><span>对话</span></div>
+        <div class="shape agno"><b>单方框</b><span>一个 agent</span></div>
+      </div>
+      <div id="a117-shapes-note" class="note">同一个取舍地图 · 四张不同的白板图</div>
+    </div>
+
+    <div id="a117-graph" class="card graph-card">
+      <div class="label">LangGraph · 画一张图</div>
+      <div id="a117-seq" class="seq">state <em>→</em> node <em>→</em> node <em>→</em> END</div>
+      <div id="a117-g1" class="row"><b>有类型状态</b><span>TypedDict 或 Pydantic，每个字段有自己的 reducer</span></div>
+      <div id="a117-g2" class="row"><b>节点</b><span>state 进，部分更新出</span></div>
+      <div id="a117-g3" class="row"><b>条件边</b><span>用 Python 函数决定下一步</span></div>
+      <div id="a117-g4" class="row"><b>checkpointer</b><span>每一步落盘，恢复、中断、回放都免费</span></div>
+      <div id="a117-gnote" class="principle">心智模型是状态机</div>
+    </div>
+    <div class="fade" id="a117-a1-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .hook-bridge { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; opacity: 1; z-index: 20; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 16px; }
+    .demo-card { top: 70px; height: 840px; }
+    .boundary { max-width: 536px; margin-top: 2px; margin-bottom: 18px; text-align: center; font-size: 28px; line-height: 1.35; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .pipeline { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 10px; border-radius: 12px; background: #191919; color: #ffffff; font-family: "JetBrains Mono", monospace; font-size: 22px; opacity: 0; }
+    .pipeline em { font-style: normal; color: #8ce6a6; }
+    .leaks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; opacity: 0; }
+    .leak { padding: 14px 12px; border: 2px solid #191919; border-radius: 12px; }
+    .leak b { display: block; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #24292f; }
+    .leak span { display: block; margin-top: 6px; font-size: 19px; line-height: 1.35; color: #444444; }
+    .leak.crew { background: #fff4df; border-color: #f47230; }
+    .leak.ag { background: #eaf7ee; border-color: #2E9E4F; }
+    .leak.lg { background: #f4f7fb; border-color: #257de0; }
+    .leak.agno { background: #f3eefb; border-color: #7a4fd0; }
+    .principle { max-width: 536px; margin-top: 22px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .rules-card { top: 70px; height: 760px; }
+    .ruling { padding: 20px; border: 2px solid #191919; border-radius: 14px; text-align: center; font-size: 30px; line-height: 1.35; font-weight: 800; opacity: 0; }
+    .ruling.green { background: #eaf7ee; border-color: #2E9E4F; color: #006c10; }
+    .ruling.blue { margin-top: 12px; background: #f4f7fb; border-color: #257de0; color: #1757ac; }
+    .sub { margin-top: 26px; text-align: center; font-size: 21px; color: #666666; opacity: 0; }
+    .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; opacity: 0; }
+    .shape { padding: 18px; border: 2px solid #191919; border-radius: 14px; text-align: center; }
+    .shape b { display: block; font-size: 26px; color: #24292f; }
+    .shape span { display: block; margin-top: 6px; font-size: 19px; color: #444444; }
+    .shape.lg { background: #f4f7fb; border-color: #257de0; }
+    .shape.crew { background: #fff4df; border-color: #f47230; }
+    .shape.ag { background: #eaf7ee; border-color: #2E9E4F; }
+    .shape.agno { background: #f3eefb; border-color: #7a4fd0; }
+    .note { margin-top: 18px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .graph-card { top: 70px; height: 700px; }
+    .seq { margin-top: 4px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; opacity: 0; }
+    .seq em { font-style: normal; color: #8ce6a6; }
+    .row { margin-top: 14px; padding: 14px 16px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #24292f; }
+    .row span { display: block; margin-top: 4px; font-size: 20px; line-height: 1.4; color: #444444; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a117-hook", { opacity: 0, duration: 0.25 }, 3.580);
+      tl.fromTo("#a117-demo", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 3.530);
+      tl.fromTo("#a117-local", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 3.530);
+      tl.fromTo("#a117-pipe", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.921);
+      tl.fromTo("#a117-leaks", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 14.802);
+      tl.fromTo("#a117-principle", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 25.965);
+      tl.to("#a117-demo", { opacity: 0, duration: 0.3 }, 31.000);
+      tl.fromTo("#a117-rules", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 31.291);
+      tl.fromTo("#a117-noframework", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 31.291);
+      tl.fromTo("#a117-docs", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 35.008);
+      tl.fromTo("#a117-shapes", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 40.530);
+      tl.fromTo("#a117-shapes-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 40.530);
+      tl.to("#a117-rules", { opacity: 0, duration: 0.3 }, 45.500);
+      tl.fromTo("#a117-graph", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 45.736);
+      tl.fromTo("#a117-seq", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 45.736);
+      tl.fromTo("#a117-g1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 45.736);
+      tl.fromTo("#a117-g2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 45.736);
+      tl.fromTo("#a117-g3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 45.736);
+      tl.fromTo("#a117-g4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 45.736);
+      tl.fromTo("#a117-gnote", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 45.736);
+      tl.to("#a117-a1-fade", { opacity: 1, duration: 0.4 }, 51.271);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

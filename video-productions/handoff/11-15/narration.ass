@@ -1,0 +1,53 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,656,656,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.42,Default,1,0,0,0,,同样的 15,000 token\N前缀，\N为什么每轮都付全价？
+Dialogue: 0,0:00:07.37,0:00:10.61,Default,2,0,0,0,,记账按公开定价模拟，\N不是真实账单。
+Dialogue: 0,0:00:10.61,0:00:15.68,Default,3,0,0,0,,一个编码 agent 每轮\N都重发同一段一万五千\Ntoken 的 system\Nprompt。
+Dialogue: 0,0:00:15.68,0:00:20.66,Default,4,0,0,0,,二十轮对话，\N光输入就烧掉近一美元，\N用户还没开始提问。
+Dialogue: 0,0:00:20.66,0:00:24.83,Default,5,0,0,0,,扩到每天一万段对话，\N账单就冲到每天九千美元。
+Dialogue: 0,0:00:24.83,0:00:29.58,Default,6,0,0,0,,这段前缀每个请求都一样，\N模型却每次都从头重新\N编码。
+Dialogue: 0,0:00:29.58,0:00:34.25,Default,7,0,0,0,,prompt caching 让\Nprovider 在服务端保温\N这段前缀的 KV-cache。
+Dialogue: 0,0:00:34.25,0:00:38.83,Default,8,0,0,0,,第一次付一点写入溢价，\N之后的命中只付很低的\N读取价。
+Dialogue: 0,0:00:38.83,0:00:44.53,Default,9,0,0,0,,三家 provider 都只\N缓存前缀，\N任何一个 token 不同，\N后面的全部未命中。
+Dialogue: 0,0:00:44.53,0:00:49.68,Default,10,0,0,0,,所以把稳定的部分放最\N上面，\N把每次变化的部分放最\N下面。
+Dialogue: 0,0:00:49.68,0:00:54.76,Default,11,0,0,0,,对缓存友好的顺序是：\Nsystem prompt、\N工具定义、\Nfew-shot 示例。
+Dialogue: 0,0:00:54.76,0:00:59.37,Default,12,0,0,0,,接着是检索文档和对话\N历史，\N最后才是当前用户消息。
+Dialogue: 0,0:00:59.37,0:01:05.67,Default,13,0,0,0,,把用户消息放最上面，\N或者在示例之间插入动\N态检索，\N缓存就永远不命中。
+Dialogue: 0,0:01:05.67,0:01:08.40,Default,14,0,0,0,,命中要求前缀逐字节一致。
+Dialogue: 0,0:01:08.40,0:01:14.93,Default,15,0,0,0,,自由文本差一个字节，\N比如 Helpful 和\Nhelpful，\N只有大小写不同，\N就是完全未命中。
+Dialogue: 0,0:01:14.93,0:01:20.40,Default,16,0,0,0,,顶部的动态时间戳，\N或者重排工具顺序，\N也会让每次请求都落空。
+Dialogue: 0,0:01:20.40,0:01:26.23,Default,17,0,0,0,,Anthropic 的 5 分钟\NTTL 写入加收百分之二\N十五，\N读取只要原价的一成。
+Dialogue: 0,0:01:26.23,0:01:31.08,Default,18,0,0,0,,所以一次写加一次读，\N平均成本是原价的零点\N六七五倍。
+Dialogue: 0,0:01:31.08,0:01:36.26,Default,19,0,0,0,,一次写加十次读，\N平均成本降到零点二零\N五倍，省下八成。
+Dialogue: 0,0:01:36.26,0:01:42.83,Default,20,0,0,0,,1 小时 TTL 写入要两倍，\N需要两次读取才回本；\NTTL 内复用不足会亏本。
+Dialogue: 0,0:01:42.83,0:01:49.03,Default,21,0,0,0,,课程 demo 模拟五百\N个请求，三个轮换前缀，\N每个一万五千 token，\N间隔四秒。
+Dialogue: 0,0:01:49.03,0:01:54.71,Default,22,0,0,0,,Anthropic 五分钟缓存：\N二十一次写、\N四百七十九次读、\N零未命中。
+Dialogue: 0,0:01:54.71,0:02:01.09,Default,23,0,0,0,,它花十九点六八三八美元，\N不缓存要一百一十五点\N五美元，\N省下百分之八十三。
+Dialogue: 0,0:02:01.09,0:02:04.93,Default,24,0,0,0,,折算每一千个请求是三\N十九点三六七五美元。
+Dialogue: 0,0:02:04.93,0:02:11.47,Default,25,0,0,0,,Anthropic 一小时缓存：\N三次写、\N四百九十七次读，\N只花十五点五三二五美元。
+Dialogue: 0,0:02:11.47,0:02:16.86,Default,26,0,0,0,,它省下百分之八十六点六，\N每一千个请求是三十一\N点零六五美元。
+Dialogue: 0,0:02:16.86,0:02:23.97,Default,27,0,0,0,,OpenAI GPT-5 自动\N缓存：三次写、\N四百九十七次读，\N花十九点八六二五美元。
+Dialogue: 0,0:02:23.97,0:02:30.95,Default,28,0,0,0,,对照不缓存三十八点五\N美元，\N省百分之四十八点四，\N每一千个请求三十九点\N七二五美元。
+Dialogue: 0,0:02:30.95,0:02:37.33,Default,29,0,0,0,,Gemini 3 Pro 显式\N缓存：三次写、\N四百九十七次读，\N输入二点六三五九美元。
+Dialogue: 0,0:02:37.33,0:02:45.68,Default,30,0,0,0,,加上零点零零零六美元\N存储费，\N对照九点六二五美元省\N百分之七十二点六，\N每一千个请求五点二七\N三美元。
+Dialogue: 0,0:02:45.68,0:02:52.35,Default,31,0,0,0,,最大的坑还是这几个：\N顶部时间戳、\N工具重排序、\N自由文本近重复、\N块太小。
+Dialogue: 0,0:02:52.35,0:02:57.85,Default,32,0,0,0,,Anthropic 强制一千\N零二十四 token 下限，\N更小的块会悄悄不缓存。
+Dialogue: 0,0:02:57.85,0:03:03.14,Default,33,0,0,0,,上线后要把输入 token\N拆成缓存的和未缓存的，\N分开看看板。
+Dialogue: 0,0:03:03.14,0:03:10.26,Default,34,0,0,0,,在 CI 里断言第二个\N相同请求的\Ncache_read_input_tokens\N大于零。
+Dialogue: 0,0:03:10.26,0:03:15.42,Default,35,0,0,0,,大多数生产 Anthropic\N配置预热后，\N读取占比应该超过八成。
+Dialogue: 0,0:03:15.42,0:03:21.20,Default,36,0,0,0,,用语义缓存处理语义相\N同的复用，\Nprompt caching 只管\N逐字节相同的前缀。
+Dialogue: 0,0:03:21.20,0:03:27.22,Default,37,0,0,0,,所以设计前缀之前，\N先算清 TTL 内的复用\N次数和真实省下的钱。
+Dialogue: 0,0:03:27.22,0:03:32.00,Default,38,0,0,0,,你的缓存最常死在哪：\N时间戳、顺序，\N还是差一个字节？
+Dialogue: 0,0:03:32.00,0:03:33.59,Default,39,0,0,0,,评论区选一个。

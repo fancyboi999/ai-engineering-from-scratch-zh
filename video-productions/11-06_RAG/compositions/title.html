@@ -1,0 +1,50 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.2">
+    <div id="t6-cover" class="cover">
+      <div class="cover-question">公司文档里的 60 天，AI 怎么知道？</div>
+      <div class="cover-flow">
+        <div class="cover-node query"><small>用户问题</small><b>退款政策？</b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node doc"><small>检索到</small><b>企业版 60 天</b></div>
+        <div class="cover-arrow">→</div>
+        <div class="cover-node answer"><small>基于原文</small><b>再回答</b></div>
+      </div>
+      <div class="cover-note">答案不在模型权重里，在检索到的上下文里</div>
+    </div>
+    <div id="t6-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">RAG · 检索增强生成</div>
+      <div class="course-rule" id="t6-rule"></div>
+      <div class="course-chapter">阶段 11 · LLM 工程　第 06 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 190px; width: 608px; text-align: center; font-size: 54px; line-height: 1.28; font-weight: 800; letter-spacing: -.02em; }
+    .cover-flow { position: absolute; left: 656px; top: 500px; width: 608px; height: 220px; display: grid; grid-template-columns: 160px 36px 160px 36px 160px; align-items: center; gap: 6px; }
+    .cover-node { height: 156px; border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; text-align: center; }
+    .cover-node small { font-size: 20px; color: #666666; }
+    .cover-node b { font-size: 27px; line-height: 1.25; }
+    .cover-node.query { background: #f4f7fb; }
+    .cover-node.doc { background: #fff4df; border-color: #f47230; }
+    .cover-node.answer { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-arrow { text-align: center; font-size: 38px; font-weight: 700; color: #666666; }
+    .cover-note { position: absolute; left: 656px; top: 820px; width: 608px; text-align: center; font-size: 28px; line-height: 1.4; color: #444444; }
+    .course { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; opacity: 0; }
+    .course-name { font-size: 30px; letter-spacing: .12em; color: #5f6469; }
+    .course-title { font-size: 60px; font-weight: 700; color: #2b2f33; }
+    .course-rule { width: 88px; height: 6px; border-radius: 3px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 28px; letter-spacing: .06em; color: #2E9E4F; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#t6-cover", { opacity: 0, duration: 0.32, ease: "power2.in" }, 1.38);
+      tl.fromTo("#t6-course", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 1.62);
+      tl.to("#t6-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.72);
+      tl.to("#t6-course", { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.72);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

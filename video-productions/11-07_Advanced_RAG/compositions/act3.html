@@ -1,0 +1,125 @@
+<template id="act3-template">
+  <div data-composition-id="act3" data-width="1920" data-height="1080" data-duration="56.739">
+    <div class="kicker">03 · 重排与查询改写</div>
+
+    <div id="a73-pattern" class="pattern-card">
+      <div class="label">生产模式</div>
+      <div class="pattern-flow"><span>Top 50 候选</span><i>→</i><span>cross-encoder</span><i>→</i><span>Top 5</span></div>
+      <b>生产模式，不是本演示的候选数</b>
+    </div>
+
+    <div id="a73-local" class="local-card">
+      <small>本地演示</small>
+      <b>10 个候选</b>
+      <span>重排之后，仍然取前 5</span>
+    </div>
+
+    <div id="a73-reranker" class="reranker-card">
+      <small>本地重排器</small>
+      <b>词重叠 + 二元组匹配</b>
+      <span>词重叠重排器，不是 cross-encoder</span>
+    </div>
+
+    <div id="a73-compare" class="compare">
+      <div class="compare-head"><span>enterprise refund policy</span><b>重排前后</b></div>
+      <div class="compare-row"><em>#1</em><div><b>refund</b><small>Acme Corp Refund Policy</small></div><span class="before">0.0328</span><i>→</i><span class="after">5.1639</span></div>
+      <div class="compare-row"><em>#2</em><div><b>refund</b><small>5–7 business days</small></div><span class="before">0.0323</span><i>→</i><span class="after">1.6613</span></div>
+      <div class="compare-row"><em>#3</em><div><b>api</b><small>rate limits</small></div><span class="before">0.0317</span><i>→</i><span class="after">1.6587</span></div>
+      <div class="compare-note">第 4、5 名约 1.655 · 第一名拉开明显差距</div>
+    </div>
+
+    <div id="a73-separation" class="separation-card">
+      <b>分数区分度，不是修复 top-1</b>
+      <span>第一名还是 refund；变化的是分差</span>
+    </div>
+
+    <div id="a73-hyde" class="hyde-card">
+      <div class="label">HyDE · 先写假设答案，再找真实文档</div>
+      <div class="hyde-step"><small>问题</small><b>How much money did the company make?</b></div>
+      <div class="hyde-arrow">↓</div>
+      <div class="hyde-step hypothesis"><small>模板假设答案</small><b>The process involves several steps...</b></div>
+      <div class="hyde-arrow">↓</div>
+      <div class="hyde-step docs"><small>真实文档</small><b>embeddings → search</b></div>
+    </div>
+
+    <div id="a73-hyde-scores" class="hyde-scores">
+      <div class="hyde-row"><em>直搜 #1</em><b>refund</b><strong>0.3069</strong></div>
+      <div class="hyde-row"><em>HyDE #1</em><b>refund</b><strong>0.3052</strong></div>
+      <p>这个演示里 HyDE 没有提升</p>
+    </div>
+
+    <div id="a73-baseline" class="warning">模板 HyDE，不是真实 LLM 假设答案</div>
+    <div class="fade" id="a73-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act3"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .label { font-size: 22px; color: #666666; }
+    .pattern-card { position: absolute; left: 656px; top: 170px; width: 608px; height: 400px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .pattern-flow { display: flex; align-items: center; justify-content: space-between; margin-top: 56px; }
+    .pattern-flow span { padding: 20px 14px; border: 3px solid #257de0; border-radius: 14px; background: #f4f7fb; font-family: "JetBrains Mono", monospace; font-size: 21px; text-align: center; }
+    .pattern-flow i { font-style: normal; font-size: 30px; color: #666666; }
+    .pattern-card b { display: block; margin-top: 58px; text-align: center; font-size: 27px; line-height: 1.4; color: #dc3c3d; }
+    .local-card, .reranker-card { position: absolute; left: 656px; top: 200px; width: 608px; height: 360px; border-radius: 22px; padding: 38px; opacity: 0; z-index: 10; }
+    .local-card { border: 3px solid #2E9E4F; background: #eaf7ee; }
+    .reranker-card { border: 3px solid #f47230; background: #fff8e8; }
+    .local-card small, .reranker-card small { font-size: 23px; color: #666666; }
+    .local-card b, .reranker-card b { display: block; margin-top: 36px; font-size: 44px; line-height: 1.3; }
+    .local-card span, .reranker-card span { display: block; margin-top: 36px; font-size: 26px; line-height: 1.5; color: #555555; }
+    .reranker-card span { color: #b45309; font-weight: 700; }
+    .compare { position: absolute; left: 656px; top: 120px; width: 608px; opacity: 0; z-index: 10; }
+    .compare-head { padding: 18px 24px; border: 3px solid #191919; border-radius: 16px; background: #191919; color: #ffffff; }
+    .compare-head span { display: block; font-family: "JetBrains Mono", monospace; font-size: 20px; color: #cfcfcf; }
+    .compare-head b { display: block; margin-top: 6px; font-size: 24px; }
+    .compare-row { display: grid; grid-template-columns: 40px 1fr 76px 22px 76px; align-items: center; gap: 8px; height: 116px; margin-top: 14px; padding: 14px 18px; border: 3px solid #191919; border-radius: 16px; background: #ffffff; }
+    .compare-row em { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 20px; color: #666666; }
+    .compare-row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 21px; }
+    .compare-row small { display: block; margin-top: 6px; font-size: 18px; color: #666666; }
+    .compare-row .before { font-family: "JetBrains Mono", monospace; font-size: 19px; color: #666666; text-align: right; }
+    .compare-row i { font-style: normal; text-align: center; color: #666666; }
+    .compare-row .after { font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 700; color: #006c10; text-align: right; }
+    .compare-note { margin-top: 16px; text-align: center; font-size: 23px; color: #b45309; }
+    .separation-card { position: absolute; left: 656px; top: 300px; width: 608px; height: 300px; border: 3px solid #2E9E4F; border-radius: 22px; background: #eaf7ee; padding: 38px; text-align: center; opacity: 0; z-index: 10; }
+    .separation-card b { display: block; font-size: 34px; line-height: 1.4; color: #006c10; }
+    .separation-card span { display: block; margin-top: 30px; font-size: 26px; line-height: 1.5; color: #555555; }
+    .hyde-card { position: absolute; left: 656px; top: 130px; width: 608px; height: 620px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 32px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .hyde-step { border: 3px solid #191919; border-radius: 16px; padding: 20px 22px; background: #f7f7f7; }
+    .hyde-step small { display: block; font-size: 20px; color: #666666; }
+    .hyde-step b { display: block; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.4; }
+    .hyde-step.hypothesis { background: #fff8e8; border-color: #f47230; }
+    .hyde-step.docs { background: #eaf7ee; border-color: #2E9E4F; }
+    .hyde-arrow { text-align: center; font-size: 34px; color: #666666; margin: 12px 0; }
+    .hyde-scores { position: absolute; left: 656px; top: 170px; width: 608px; opacity: 0; z-index: 10; }
+    .hyde-row { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; gap: 14px; height: 130px; margin-bottom: 20px; padding: 22px 26px; border: 3px solid #191919; border-radius: 18px; background: #ffffff; }
+    .hyde-row em { font-family: "JetBrains Mono", monospace; font-style: normal; font-size: 22px; color: #666666; }
+    .hyde-row b { font-family: "JetBrains Mono", monospace; font-size: 28px; }
+    .hyde-row strong { font-family: "JetBrains Mono", monospace; font-size: 28px; text-align: right; }
+    .hyde-scores p { margin-top: 30px; text-align: center; font-size: 34px; font-weight: 800; color: #dc3c3d; }
+    .warning { position: absolute; left: 656px; top: 640px; width: 608px; text-align: center; font-size: 31px; line-height: 1.5; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a73-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a73-pattern", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.to("#a73-pattern", { opacity: 0, duration: 0.3 }, 9.3);
+      tl.fromTo("#a73-local", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45 }, 9.5);
+      tl.to("#a73-local", { opacity: 0, duration: 0.3 }, 15.0);
+      tl.fromTo("#a73-reranker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 15.0);
+      tl.to("#a73-reranker", { opacity: 0, duration: 0.3 }, 19.8);
+      tl.fromTo("#a73-compare", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 19.9);
+      tl.to("#a73-compare", { opacity: 0, duration: 0.3 }, 23.4);
+      tl.fromTo("#a73-separation", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45 }, 23.5);
+      tl.to("#a73-separation", { opacity: 0, duration: 0.3 }, 34.4);
+      tl.fromTo("#a73-hyde", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 34.5);
+      tl.to("#a73-hyde", { opacity: 0, duration: 0.3 }, 40.0);
+      tl.fromTo("#a73-hyde-scores", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 40.1);
+      tl.to("#a73-hyde-scores", { opacity: 0, duration: 0.3 }, 51.7);
+      tl.fromTo("#a73-baseline", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 51.8);
+      tl.to("#a73-baseline", { opacity: 0, duration: 0.3 }, 56.3);
+      tl.to("#a73-fade", { opacity: 1, duration: 0.45 }, 56.3);
+      window.__timelines["act3"] = tl;
+    })();
+  </script>
+</template>

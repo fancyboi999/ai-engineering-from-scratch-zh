@@ -1,0 +1,119 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="66.174">
+    <div class="kicker">04 · 可观测性与上线清单</div>
+    <div id="a113-eval" class="card eval-card">
+      <div class="label">评估日志 · 质量与延迟</div>
+      <div class="eval-score"><b>6</b><span>本轮评估条目</span></div>
+      <div class="principle">6 条样本不能证明模型效果已经达标</div>
+      <div class="note">继续积累：准确率 · 格式通过率 · P50 / P99</div>
+    </div>
+    <div id="a113-load" class="card load-card">
+      <div class="label">20 并发 · 本机负载测试</div>
+      <div class="load-score"><b>1600.55 ms</b><span>20 个请求总耗时</span></div>
+      <div class="load-grid">
+        <div class="stat"><b>20</b><span>并发请求</span></div>
+        <div class="stat"><b>389.08 ms</b><span>平均延迟</span></div>
+        <div class="stat"><b>0</b><span>错误</span></div>
+        <div class="stat"><b>27</b><span>最终请求</span></div>
+      </div>
+      <div id="a113-load-label" class="boundary">20 并发负载测试是本机结果</div>
+      <div id="a113-final" class="final"><b>$0.02279</b><span>最终总成本 · 缓存命中 3.7%</span></div>
+      <div id="a113-caveat" class="note">零错误 ≠ 线上容量、尾延迟与故障恢复已验证</div>
+    </div>
+
+    <div id="a113-observability" class="card observability-card">
+      <div class="label">看不见，就无法改进</div>
+      <div class="pillar"><b>结构化日志</b><span>请求 ID · 模型 · token · 延迟 · 成本</span></div>
+      <div class="pillar"><b>Tracing</b><span>缓存、LLM、护栏各花多久</span></div>
+      <div class="pillar"><b>指标看板</b><span>P50 · P99 · 命中率 · 拦截率 · 单次成本</span></div>
+      <div id="a113-audit" class="principle">每个请求可追踪，每个问题可定位</div>
+    </div>
+
+    <div id="a113-checklist" class="card checklist-card">
+      <div class="label">部署清单 · 15 项逐项验收</div>
+      <div class="checklist-grid">
+        <div class="check"><em>01</em><span>API key 存在环境变量里，不在代码里</span></div>
+        <div class="check"><em>02</em><span>按用户限流（默认 10-50 次/分钟）</span></div>
+        <div class="check"><em>03</em><span>输入护栏开启（prompt 注入、PII）</span></div>
+        <div class="check"><em>04</em><span>输出护栏开启（内容过滤、格式校验）</span></div>
+        <div class="check"><em>05</em><span>语义缓存已配置并测试</span></div>
+        <div class="check"><em>06</em><span>所有对话端点开启流式</span></div>
+        <div class="check"><em>07</em><span>所有 LLM API 调用带指数退避</span></div>
+        <div class="check"><em>08</em><span>兜底模型链已配置</span></div>
+        <div class="check"><em>09</em><span>带请求 ID 的结构化日志</span></div>
+        <div class="check"><em>10</em><span>按请求和按用户的成本追踪</span></div>
+        <div class="check"><em>11</em><span>返回依赖状态的健康检查端点</span></div>
+        <div class="check"><em>12</em><span>输入和输出的最大 token 限制</span></div>
+        <div class="check"><em>13</em><span>所有外部调用都有超时（默认 30s）</span></div>
+        <div class="check"><em>14</em><span>CORS 只对生产域名配置</span></div>
+        <div class="check"><em>15</em><span>100 并发用户的负载测试通过</span></div>
+      </div>
+      <div id="a113-retest" class="principle">15 项全部通过，再上线</div>
+    </div>
+
+    <div id="a113-cta" class="cta">
+      <div class="cta-main"><span>你的生产栈最缺哪一块：</span><span>流式、重试，还是成本看板？</span></div>
+      <div class="comment">评论区选一个。</div>
+    </div>
+    <div class="fade" id="a113-a4-fade"></div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 22px; }
+    .eval-card { top: 300px; height: 420px; }
+    .eval-score { padding: 26px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; }
+    .eval-score b { display: block; font-family: "JetBrains Mono", monospace; font-size: 54px; color: #8ce6a6; }
+    .eval-score span { display: block; margin-top: 10px; font-size: 22px; }
+    .load-card { top: 70px; height: 900px; }
+    .load-score { padding: 22px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; }
+    .load-score b { display: block; font-family: "JetBrains Mono", monospace; font-size: 38px; color: #8ce6a6; }
+    .load-score span { display: block; margin-top: 10px; font-size: 21px; }
+    .load-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .stat { padding: 18px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; text-align: center; }
+    .stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 32px; color: #1757ac; }
+    .stat span { display: block; margin-top: 8px; font-size: 20px; color: #555555; }
+    .boundary { max-width: 536px; margin-top: 22px; text-align: center; font-size: 25px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .final { margin-top: 22px; padding: 18px; border: 2px solid #2E9E4F; border-radius: 14px; background: #eaf7ee; text-align: center; opacity: 0; }
+    .final b { display: block; font-family: "JetBrains Mono", monospace; font-size: 34px; color: #006c10; }
+    .final span { display: block; margin-top: 8px; font-size: 21px; color: #444444; }
+    .note { margin-top: 20px; text-align: center; font-size: 21px; line-height: 1.45; color: #555555; opacity: 0; }
+    .observability-card { top: 70px; height: 800px; }
+    .pillar { margin-top: 22px; padding: 24px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .pillar b { display: block; font-size: 28px; color: #1757ac; }
+    .pillar span { display: block; margin-top: 10px; font-size: 21px; line-height: 1.4; color: #444444; }
+    .principle { margin-top: 28px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; font-weight: 800; }
+    .checklist-card { top: 70px; height: 900px; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .check { display: flex; flex-direction: column; gap: 8px; min-height: 132px; padding: 12px 10px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .check em { flex: none; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #666666; }
+    .check span { font-size: 17px; line-height: 1.35; color: #444444; }
+    .cta { position: absolute; left: 656px; top: 250px; width: 608px; text-align: center; font-size: 38px; opacity: 0; }
+    .cta-main span { display: block; }
+    .cta-main { font-size: 38px; line-height: 1.5; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin-top: 48px; font-size: 34px; line-height: 1.4; font-weight: 800; color: #1757ac; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a113-a4-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a113-eval", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.to("#a113-eval", { opacity: 0, duration: 0.3 }, 5.461);
+      tl.fromTo("#a113-load", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 5.761);
+      tl.fromTo("#a113-load-label", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.435);
+      tl.fromTo("#a113-final", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 17.446);
+      tl.fromTo("#a113-caveat", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 24.326);
+      tl.to("#a113-load", { opacity: 0, duration: 0.3 }, 31.244);
+      tl.fromTo("#a113-observability", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 31.544);
+      tl.fromTo("#a113-audit", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 31.544);
+      tl.to("#a113-observability", { opacity: 0, duration: 0.3 }, 39.483);
+      tl.fromTo("#a113-checklist", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 39.783);
+      tl.fromTo("#a113-retest", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 39.783);
+      tl.to("#a113-checklist", { opacity: 0, duration: 0.3 }, 59.428);
+      tl.fromTo("#a113-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 59.728);
+      tl.to("#a113-a4-fade", { opacity: 1, duration: 0.4 }, 65.774);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

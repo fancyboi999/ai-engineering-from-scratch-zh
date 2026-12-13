@@ -1,0 +1,161 @@
+{
+  "verified_at": "2026-11-29",
+  "episode": "11-04",
+  "title": "Embeddings and Vector Retrieval",
+  "project": "video-productions/11-04_Embeddings",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "source_facts": {
+    "lesson": "phases/11-llm-engineering/04-embeddings",
+    "demo_command": "node --experimental-transform-types phases/11-llm-engineering/04-embeddings/code/main.ts",
+    "demo_output": "video-productions/handoff/11-04/demo-output.txt",
+    "documents": 5,
+    "chunks": 9,
+    "vocabulary_size": 153,
+    "api_query_top_score": 0.4314,
+    "cost_query_top_source": "refund-policy.md",
+    "cost_query_top_score": 0.2488,
+    "synonym_cosine": 0.0000,
+    "boundary": "The ranked examples use the course's normalized TF-IDF teaching baseline, not a neural semantic model."
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-04/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 145.904,
+    "rendered_duration_seconds": 145.933333,
+    "duration_drift_seconds": 0.029333,
+    "duration_tolerance_seconds": 0.08,
+    "caption_offset_seconds": 3.2,
+    "acts": [
+      {"id": "act1", "start": 3.3, "duration": 27.997},
+      {"id": "act2", "start": 31.297, "duration": 45.261},
+      {"id": "act3", "start": 76.558, "duration": 33.652},
+      {"id": "act4", "start": 110.21, "duration": 35.694}
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-04_OpenMotion_v1.mp4",
+    "sha256": "8fc2c40fa8f78e241f30fa9c3c69222baaf02e907a368c8362a90c23aeb3e11b"
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-04_OpenMotion_subtitled.mp4",
+    "sha256": "7fe52113288cf3facf474570c2ecf0431e0b8c33129e82e3498d8ebbdcfe2254",
+    "size_bytes": 5885603,
+    "duration_seconds": 145.933333,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 4378,
+    "full_decode": {"status": "PASS", "returncode": 0, "stderr_bytes": 0},
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {"timestamp": 0.0, "returncode": 0, "stderr_bytes": 0},
+      "middle": {"timestamp": 72.966667, "returncode": 0, "stderr_bytes": 0},
+      "end": {"timestamp": 144.933333, "returncode": 0, "stderr_bytes": 0}
+    }
+  },
+  "captions": {
+    "subtitles": "video-productions/handoff/11-04/narration.vtt",
+    "ass": "video-productions/handoff/11-04/narration.ass",
+    "parsed_cues": 40,
+    "ass_dialogues": 40,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 145.863,
+    "style": "PingFang SC, 42 px, bottom alignment, 100 px horizontal margins, 60 px bottom margin",
+    "embedded_subtitle_stream": false
+  },
+  "audio": {
+    "source": "video-productions/output/11-04_narration.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "source_duration_seconds": 145.904,
+    "first_speech_seconds": 3.372062,
+    "audio_correlation_with_source": 0.9999891214889262,
+    "audio_length_difference_seconds": 0.037333,
+    "integrated_loudness_lufs": -19.6,
+    "true_peak_dbfs": -4.1,
+    "loudness_range_lu": 2.0
+  },
+  "render": {
+    "render_job_id": "08a4d2ab-bfb0-4476-bd3e-9eac896e1fad",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 4378,
+    "elapsed_seconds": 29.8,
+    "compile_seconds": 1.7,
+    "audio_seconds": 2.1,
+    "setup_seconds": 4.9,
+    "capture_seconds": 22.7,
+    "assemble_seconds": 0.4,
+    "self_verify_min_psnr_db": 49.9
+  },
+  "checks": {
+    "episode_contract_tests": {"command": "python3 -m unittest video-productions/tools/test_openmotion_1104.py -v", "passed": 15, "failed": 0},
+    "subtitle_regression_tests": {"command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v", "passed": 28, "failed": 0},
+    "git_diff_check": "PASS",
+    "untracked_whitespace_scan": {"status": "PASS", "files_checked": 14, "issues": 0},
+    "generated_artifacts_ignored": {"status": "PASS", "path": "video-productions/11-04_Embeddings/.hyperframes/"},
+    "hyperframes": {
+      "command": "npx hyperframes check --json --snapshots",
+      "report": "Local generated report; ignored and not committed",
+      "report_sha256": "cd1ccfbcc068750937e7d6cf60f5d79546af6771fa0e1b63072fc450075ffaaf",
+      "ok": true,
+      "errors": 0,
+      "lint_warnings": 5,
+      "lint_warning_code": "font_face_local_only",
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "motion_warnings": 0,
+      "contrast_warnings": 0,
+      "contrast_checked": 44,
+      "contrast_passed": 44,
+      "craft_warnings": 18,
+      "craft_warning_codes": {"dead_stretch": 10, "text_below_floor": 4, "line_unread": 4},
+      "snapshots": 5
+    }
+  },
+  "visual_review": {
+    "master_contact_sheet": "video-productions/handoff/11-04/contact-sheet.png",
+    "master_contact_sheet_frames": 12,
+    "subtitle_contact_sheet": "video-productions/handoff/11-04/subtitle-contact.png",
+    "subtitle_contact_sheet_frames": 10,
+    "full_size_samples_reviewed": true,
+    "sample_times_seconds": [55.0, 72.1, 103.2, 108.5, 136.8, 138.4, 141.5, 143.5],
+    "mobile_spot_check": {
+      "file": "video-productions/handoff/11-04/mobile-act3.png",
+      "timestamp_seconds": 103.2,
+      "crop": "608x1080 center crop from x=656, scaled to 390x693",
+      "reviewed": true,
+      "scope": "Act 3 query, long filenames, scores, and ranking bars"
+    },
+    "findings": [
+      "Cosine vectors are visible and their geometry matches the same/orthogonal/opposite labels.",
+      "Recall appears with its narration cue.",
+      "Act 3 rankings fit inside the 9:16 center crop with 32 px filenames and 30 px scores; the saved mobile preview is readable.",
+      "Act 1, Act 2, and Act 3 conclusion lines now stay at or above 900 px, clear of the burned-caption safe area.",
+      "The final CTA remains above the burned-caption safe area. During the final spoken question, the caption intentionally repeats the on-screen CTA without overlapping it."
+    ],
+    "contact_sheet_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_check_reviewed": true
+  },
+  "warnings": [
+    "Five lint warnings note that the CJK font face uses local fonts; this project is rendered on the current Mac and is not yet portable to a machine without PingFang SC/Hiragino Sans GB/Noto Sans CJK SC.",
+    "Eighteen craft warnings remain: 10 dead stretches, 4 aggregated text-below-floor findings, and 4 line-read-duration findings. The required Act 3 long filenames and scores were enlarged and verified in a mobile center crop; other small-text and motion-density warnings remain non-blocking.",
+    "The generated .hyperframes directory is ignored so local cache paths, stale snapshots, and check reports are not committed."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "published": false
+  }
+}

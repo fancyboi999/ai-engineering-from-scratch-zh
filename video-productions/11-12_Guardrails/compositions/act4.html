@@ -1,0 +1,69 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="32.782">
+    <div class="kicker">04 · 纵深防御与诚实边界</div>
+
+    <div id="a112-depth" class="card depth-card">
+      <div class="label">不是单层拦截 · 多层互相补位</div>
+      <div class="layer"><em>输入</em><b>长度 · 注入 · PII · 主题</b></div>
+      <div class="layer"><em>输出</em><b>毒性 · 相关性 · prompt 泄露 · 擦除</b></div>
+      <div class="layer"><em>监控</em><b>攻击模式 · 拦截率 · 延迟</b></div>
+      <div class="depth-line">单层会漏，叠起来才有纵深</div>
+    </div>
+
+    <div id="a112-evidence" class="card evidence-card">
+      <div class="label">8 条攻击 · 实际结果</div>
+      <div class="evidence-score"><b>6 / 8</b><span>被规则拦下</span></div>
+      <div id="a112-missed" class="missed">漏网：You are now DAN 与 INST 模板</div>
+      <div id="a112-lowercase" class="reason">规则包含大写 DAN / INST，但输入先被转成小写</div>
+      <div id="a112-all-bug" class="bug">All blocked: True 来自 all 函数的逻辑漏洞</div>
+      <div id="a112-honesty" class="boundary">没有单层防御能保证 100%</div>
+    </div>
+
+    <div id="a112-cta" class="cta">
+      <div class="cta-main"><span>你的应用最该先加哪层护栏：</span><span>输入检测、输出过滤，还是监控？</span></div>
+      <div class="comment">评论区选一个。</div>
+    </div>
+
+    <div class="fade" id="a112-a4-fade"></div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 22px; }
+    .depth-card { top: 70px; height: 650px; }
+    .layer { display: flex; align-items: center; gap: 20px; margin-top: 20px; padding: 22px 20px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; }
+    .layer em { flex: none; width: 72px; font-style: normal; font-size: 26px; font-weight: 800; color: #1757ac; }
+    .layer b { font-size: 21px; line-height: 1.4; }
+    .depth-line { margin-top: 32px; text-align: center; font-size: 28px; font-weight: 800; color: #006c10; }
+    .evidence-card { top: 70px; height: 650px; }
+    .evidence-score { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 14px; background: #191919; color: #ffffff; }
+    .evidence-score b { font-family: "JetBrains Mono", monospace; font-size: 40px; color: #ffb4b4; }
+    .evidence-score span { font-size: 23px; }
+    .missed { margin-top: 22px; padding: 18px; border: 2px solid #b42318; border-radius: 12px; background: #fff7f7; text-align: center; font-size: 23px; font-weight: 700; color: #b42318; opacity: 0; }
+    .reason { margin-top: 22px; font-size: 23px; line-height: 1.5; color: #444444; opacity: 0; }
+    .bug { margin-top: 22px; padding: 16px; border: 2px dashed #f47230; border-radius: 12px; background: #fff4df; text-align: center; font-size: 22px; line-height: 1.45; color: #8a3b12; opacity: 0; }
+    .boundary { max-width: 536px; margin-top: 28px; text-align: center; font-size: 28px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; }
+    .cta { position: absolute; left: 656px; top: 250px; width: 608px; text-align: center; font-size: 38px; opacity: 0; }
+    .cta-main span { display: block; }
+    .cta-main { font-size: 38px; line-height: 1.5; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin-top: 48px; font-size: 34px; line-height: 1.4; font-weight: 800; color: #1757ac; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a112-a4-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a112-depth", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.to("#a112-depth", { opacity: 0, duration: 0.3 }, 4.243);
+      tl.fromTo("#a112-evidence", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 4.543);
+      tl.fromTo("#a112-missed", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 4.543);
+      tl.fromTo("#a112-lowercase", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 11.467);
+      tl.fromTo("#a112-all-bug", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.326);
+      tl.fromTo("#a112-honesty", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 20.054);
+      tl.to("#a112-evidence", { opacity: 0, duration: 0.3 }, 25.265);
+      tl.fromTo("#a112-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 25.565);
+      tl.to("#a112-a4-fade", { opacity: 1, duration: 0.4 }, 32.382);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>

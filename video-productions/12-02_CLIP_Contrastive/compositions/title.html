@@ -1,0 +1,50 @@
+<template id="title-template">
+  <div data-composition-id="title" data-width="1920" data-height="1080" data-duration="3.3">
+    <div id="t1202-cover" class="cover">
+      <div class="cover-question">没有标签，凭什么认出这是一只狗？</div>
+      <div class="cover-flow">
+        <div class="cover-node img"><b>图文对</b><span>配文即监督</span></div>
+        <div class="cover-node match"><b>匹配题</b><span>一批 N 对 N</span></div>
+        <div class="cover-node cos"><b>余弦 / tau</b><span>初始 0.07</span></div>
+        <div class="cover-node loss"><b>InfoNCE</b><span>行和列对称</span></div>
+      </div>
+      <div class="cover-tag">合成向量 · 示例</div>
+      <div class="cover-note">没有标签，怎么认出这是狗？</div>
+    </div>
+    <div id="t1202-course" class="course">
+      <div class="course-name">AI 工程从零开始</div>
+      <div class="course-title">对比学习对齐图和文</div>
+      <div class="course-rule" id="t1202-rule"></div>
+      <div class="course-chapter">阶段 12 · 多模态 AI　第 02 课</div>
+    </div>
+  </div>
+  <style>
+    [data-composition-id="title"], [data-composition-id="title"] * { box-sizing: border-box; }
+    [data-composition-id="title"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .cover { position: absolute; inset: 0; }
+    .cover-question { position: absolute; left: 656px; top: 180px; width: 608px; text-align: center; font-size: 46px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+    .cover-flow { position: absolute; left: 656px; top: 408px; width: 608px; height: 300px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px; }
+    .cover-node { border: 3px solid #191919; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center; }
+    .cover-node b { font-size: 28px; line-height: 1.25; color: #191919; }
+    .cover-node span { font-size: 28px; line-height: 1.25; color: #191919; }
+    .cover-node.img { background: #f4f7fb; border-color: #257de0; }
+    .cover-node.match { background: #fff4df; border-color: #f47230; }
+    .cover-node.cos { background: #eaf7ee; border-color: #2E9E4F; }
+    .cover-node.loss { background: #f3eefb; border-color: #7a4fd0; }
+    .cover-tag { position: absolute; left: 656px; top: 742px; width: 608px; text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .06em; color: #333333; }
+    .cover-note { position: absolute; left: 656px; top: 812px; width: 608px; text-align: center; font-size: 30px; line-height: 1.4; font-weight: 700; color: #191919; }
+    .course { position: absolute; left: 656px; top: 64px; width: 608px; display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: 0; }
+    .course-name { font-size: 20px; letter-spacing: .12em; color: #333333; max-width: 608px; text-align: center; }
+    .course-title { font-size: 26px; line-height: 1.3; max-width: 608px; text-align: center; font-weight: 700; color: #191919; }
+    .course-rule { width: 88px; height: 4px; border-radius: 2px; background: #2E9E4F; transform: scaleX(0); }
+    .course-chapter { font-size: 18px; letter-spacing: .06em; color: #006c10; max-width: 608px; text-align: center; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#t1202-course", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, 0.400);
+      tl.to("#t1202-rule", { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0.500);
+      window.__timelines["title"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,53 @@
+[Script Info]
+Title: AI Engineering from Scratch
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,42,&H00FFFFFF,&H00FFFFFF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,3,0,2,100,100,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.30,0:00:07.66,Default,1,0,0,0,,你问模型：这段文本里的商品、价格、库存是什么？
+Dialogue: 0,0:00:07.61,0:00:13.29,Default,2,0,0,0,,它回答：索尼 WH-1000XM5，三百四十八美元，有货。
+Dialogue: 0,0:00:13.29,0:00:16.60,Default,3,0,0,0,,答案完全正确，但对你的系统完全没用。
+Dialogue: 0,0:00:16.60,0:00:21.50,Default,4,0,0,0,,你的库存系统要的是 JSON：商品、价格、布尔值。
+Dialogue: 0,0:00:21.50,0:00:26.11,Default,5,0,0,0,,在提示词里加一句“用 JSON 回答”，九成的时候管用。
+Dialogue: 0,0:00:26.11,0:00:31.57,Default,6,0,0,0,,剩下一成，它把 JSON 裹进代码围栏，或者加一句“这是结果”。
+Dialogue: 0,0:00:31.57,0:00:34.26,Default,7,0,0,0,,你的解析器崩了，流水线断了。
+Dialogue: 0,0:00:34.26,0:00:38.50,Default,8,0,0,0,,加 try except 和重试，有时又产出不一样的数据。
+Dialogue: 0,0:00:38.50,0:00:41.42,Default,9,0,0,0,,这不是提示词问题，是解码问题。
+Dialogue: 0,0:00:41.42,0:00:47.53,Default,10,0,0,0,,第一步是 JSON 模式：response format 直接要求返回 JSON 对象。
+Dialogue: 0,0:00:47.53,0:00:51.69,Default,11,0,0,0,,结构对了，但类型、必填、枚举还可能错。
+Dialogue: 0,0:00:51.69,0:00:55.94,Default,12,0,0,0,,价格写成字符串 ten，负数，或者缺了必填字段。
+Dialogue: 0,0:00:55.94,0:00:59.07,Default,13,0,0,0,,库存写成字符串 yes，不是布尔值。
+Dialogue: 0,0:00:59.07,0:01:01.99,Default,14,0,0,0,,优先级写成 urgent，不在枚举里。
+Dialogue: 0,0:01:01.99,0:01:06.12,Default,15,0,0,0,,这些都能解析成 JSON，但都不是你要的数据。
+Dialogue: 0,0:01:06.12,0:01:10.35,Default,16,0,0,0,,所以要有 schema 校验层：Pydantic 或 JSON Schema。
+Dialogue: 0,0:01:10.35,0:01:14.76,Default,17,0,0,0,,八个畸形样本，校验器逐个拒绝，并指出具体路径。
+Dialogue: 0,0:01:14.76,0:01:18.04,Default,18,0,0,0,,拒绝不是失败，是带错误信息的反馈。
+Dialogue: 0,0:01:18.04,0:01:22.18,Default,19,0,0,0,,更彻底的办法，是在解码时就不给它犯错的机会。
+Dialogue: 0,0:01:22.18,0:01:26.52,Default,20,0,0,0,,模型从左到右生成 token，每个位置有十万个候选。
+Dialogue: 0,0:01:26.52,0:01:29.73,Default,21,0,0,0,,大部分候选会产出非法 JSON。
+Dialogue: 0,0:01:29.73,0:01:34.37,Default,22,0,0,0,,约束解码维护一个状态机，只允许合法的下一个 token。
+Dialogue: 0,0:01:34.37,0:01:38.17,Default,23,0,0,0,,刚输出左括号，下一个只能是引号或右括号。
+Dialogue: 0,0:01:38.17,0:01:44.59,Default,24,0,0,0,,刚输出冒号，只能是空格、引号、数字、true、false、null、数组或对象。
+Dialogue: 0,0:01:44.59,0:01:50.20,Default,25,0,0,0,,数字后面，只能是数字、小数点、逗号、右括号或右方括号。
+Dialogue: 0,0:01:50.20,0:01:53.83,Default,26,0,0,0,,路径一步步收窄，语法错误从根上消失。
+Dialogue: 0,0:01:53.83,0:01:56.60,Default,27,0,0,0,,这不需要后处理，也不需要祈祷。
+Dialogue: 0,0:01:56.60,0:02:01.02,Default,28,0,0,0,,剩下的问题是语义：JSON 合法，不代表内容对。
+Dialogue: 0,0:02:01.02,0:02:06.03,Default,29,0,0,0,,抽取流水线是四步：提示、生成、校验、失败重试。
+Dialogue: 0,0:02:06.03,0:02:10.05,Default,30,0,0,0,,校验器把错误路径带回去，让模型只修那一处。
+Dialogue: 0,0:02:10.05,0:02:14.23,Default,31,0,0,0,,最多重试三次，成功率从六成多拉到九成九。
+Dialogue: 0,0:02:14.23,0:02:19.12,Default,32,0,0,0,,嵌套结构也要校验：客户邮箱、条目数量、总价下限。
+Dialogue: 0,0:02:19.12,0:02:23.03,Default,33,0,0,0,,一条没有商品信息的句子，会产出 Unknown 和零。
+Dialogue: 0,0:02:23.03,0:02:26.13,Default,34,0,0,0,,语法通过，但业务上必须再判一次。
+Dialogue: 0,0:02:26.13,0:02:31.03,Default,35,0,0,0,,结构化输出不是格式化，是让模型变成可调用的 API。
+Dialogue: 0,0:02:31.03,0:02:34.58,Default,36,0,0,0,,你的系统里，有多少解析异常是它造成的？
+Dialogue: 0,0:02:34.58,0:02:36.07,Default,37,0,0,0,,评论区聊聊。
+Dialogue: 0,0:02:36.07,0:02:39.88,Default,38,0,0,0,,关注这个系列，下一集讲嵌入与向量检索。
+Dialogue: 0,0:02:39.88,0:02:42.87,Default,39,0,0,0,,先把 schema 写下来，再写提示词。

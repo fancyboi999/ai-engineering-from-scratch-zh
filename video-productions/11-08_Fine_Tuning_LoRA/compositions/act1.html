@@ -1,0 +1,107 @@
+<template id="act1-template">
+  <div data-composition-id="act1" data-width="1920" data-height="1080" data-duration="42.639">
+    <div class="kicker">01 · 全量微调的账单</div>
+
+    <div id="a81-matrix" class="card matrix-card">
+      <div class="label">一个线性层 · 权重矩阵 W（示意网格）</div>
+      <div class="matrix-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="matrix-shape">4096 × 4096</div>
+      <div id="a81-matrix-name" class="matrix-name">= 16,777,216 个参数</div>
+    </div>
+
+    <div id="a81-bill" class="card bill-card">
+      <div class="label">7B 全量微调 · 课程表</div>
+      <div class="bill-value">约 56 GB</div>
+      <div class="bill-sub">课程表只给出总训练显存，不拆分梯度与优化器状态</div>
+      <div class="bill-row"><b>权重 14 GB</b><b>训练内存约 56 GB</b></div>
+    </div>
+    <div id="a81-bill-label" class="label-chip">课程显存示例，不是本机实测</div>
+
+    <div id="a81-forget" class="card forget-card">
+      <div class="label">第二笔账：灾难性遗忘</div>
+      <div class="forget-flow">
+        <div class="forget-node bad">改每一个权重</div>
+        <div class="forget-arrow">→</div>
+        <div class="forget-node worse">通用能力<br>可能一起被改坏</div>
+      </div>
+      <div class="forget-note">全量微调不做取舍，所有参数一起动</div>
+    </div>
+
+    <div id="a81-idea" class="card idea-card">
+      <div class="label">LoRA 的思路</div>
+      <div class="idea-row">
+        <div class="idea-node frozen">W 冻结</div>
+        <div class="idea-plus">+</div>
+        <div class="idea-node trained">训练 A、B</div>
+      </div>
+      <div class="idea-note">用小矩阵的乘积，近似这次微调真正需要的更新</div>
+    </div>
+
+    <div id="a81-question" class="question-card">这一层里，<br>到底多少参数<br>需要训练？</div>
+    <div class="fade" id="a81-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act1"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 34px 36px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; color: #666666; margin-bottom: 20px; }
+    .matrix-card { top: 120px; height: 560px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(8, 34px); grid-auto-rows: 34px; gap: 3px; justify-content: center; }
+    .matrix-grid span { border-radius: 5px; background: #dfe8f5; }
+    .matrix-grid span:nth-child(3n) { background: #b9cbe6; }
+    .matrix-grid span:nth-child(5n) { background: #8faed6; }
+    .matrix-shape { margin-top: 26px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 34px; font-weight: 700; color: #1757ac; }
+    .matrix-name { margin-top: 18px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 27px; font-weight: 700; color: #191919; opacity: 0; }
+    .bill-card { top: 150px; height: 470px; }
+    .bill-value { margin-top: 10px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 76px; font-weight: 800; color: #b45309; }
+    .bill-sub { margin-top: 24px; text-align: center; font-size: 23px; line-height: 1.5; color: #555555; }
+    .bill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .bill-row b { padding: 10px 14px; border: 2px solid #f47230; border-radius: 12px; background: #fff8e8; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: #b45309; }
+    .label-chip { position: absolute; left: 656px; top: 690px; width: 608px; text-align: center; font-size: 27px; line-height: 1.4; font-weight: 800; color: #dc3c3d; opacity: 0; z-index: 20; }
+    .forget-card { top: 160px; height: 470px; }
+    .forget-flow { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 40px; }
+    .forget-node { display: flex; align-items: center; justify-content: center; text-align: center; border: 3px solid #191919; border-radius: 18px; padding: 22px 16px; font-size: 24px; line-height: 1.4; font-weight: 700; }
+    .forget-node.bad { width: 224px; height: 160px; background: #f4f7fb; border-color: #257de0; }
+    .forget-node.worse { width: 224px; height: 200px; background: #fff4f4; border-color: #dc3c3d; color: #dc3c3d; }
+    .forget-arrow { font-size: 36px; color: #666666; }
+    .forget-note { margin-top: 44px; text-align: center; font-size: 25px; color: #555555; }
+    .idea-card { top: 170px; height: 440px; }
+    .idea-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 44px; }
+    .idea-node { display: flex; align-items: center; justify-content: center; width: 220px; height: 150px; border-radius: 18px; border: 3px solid #191919; font-size: 28px; font-weight: 800; text-align: center; }
+    .idea-node.frozen { background: #f4f7fb; border-color: #257de0; }
+    .idea-node.trained { background: #eaf7ee; border-color: #2E9E4F; color: #006c10; }
+    .idea-plus { font-size: 42px; color: #666666; }
+    .idea-note { margin-top: 46px; text-align: center; font-size: 25px; line-height: 1.5; color: #555555; }
+    .question-card { position: absolute; left: 656px; top: 280px; width: 608px; height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 46px; line-height: 1.5; font-weight: 800; color: #1757ac; opacity: 0; z-index: 10; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a81-fade", { opacity: 0, duration: 0.4 }, 0);
+      tl.fromTo("#a81-matrix", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+      tl.fromTo("#a81-matrix-name", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 7.4);
+      tl.to("#a81-matrix", { opacity: 0, duration: 0.3 }, 14.2);
+      tl.fromTo("#a81-bill", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 14.6);
+      tl.fromTo("#a81-bill-label", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 19.8);
+      tl.to("#a81-bill, #a81-bill-label", { opacity: 0, duration: 0.3 }, 22.2);
+      tl.fromTo("#a81-forget", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 22.6);
+      tl.to("#a81-forget", { opacity: 0, duration: 0.3 }, 29.5);
+      tl.fromTo("#a81-idea", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45 }, 29.8);
+      tl.to("#a81-idea", { opacity: 0, duration: 0.3 }, 39.0);
+      tl.fromTo("#a81-question", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45 }, 39.3);
+      tl.to("#a81-question", { opacity: 0, duration: 0.3 }, 42.2);
+      tl.to("#a81-fade", { opacity: 1, duration: 0.4 }, 42.2);
+      window.__timelines["act1"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,500 @@
+{
+  "verified_at": "2026-11-30",
+  "episode": "11-07",
+  "title": "Advanced RAG",
+  "project": "video-productions/11-07_Advanced_RAG",
+  "project_type": "standalone HyperFrames project using the established OpenMotion visual language",
+  "publication_status": null,
+  "publication": {
+    "platform": "Xiaohongshu",
+    "published_at": "2026-12-01T06:37:00+08:00",
+    "title": "搜得准，为什么还答错？",
+    "title_units": 11.0,
+    "body_characters": 409,
+    "tags": [
+      "#AI",
+      "#大模型",
+      "#RAG",
+      "#深度学习",
+      "#检索增强",
+      "#向量检索"
+    ],
+    "cover": "Platform default first-frame cover derived from the authored frame-zero hook",
+    "verification": "The publish flow reached its success page and the title was verified in the note-manager list; the new flow did not expose a published=true URL"
+  },
+  "lesson_source": "phases/11-llm-engineering/07-advanced-rag/docs/zh.md",
+  "demo_source": "phases/11-llm-engineering/07-advanced-rag/code/main.py",
+  "source_facts": {
+    "demo_command": "python3 phases/11-llm-engineering/07-advanced-rag/code/main.py",
+    "demo_output": "video-productions/handoff/11-07/demo-output.txt",
+    "query": "What was revenue last quarter?",
+    "bm25_top1": {
+      "source": "earnings",
+      "score": 4.9526,
+      "text": "Tail of the Acme Corp Q3 2025 Earnings Report; customer count 14,200 versus 11,800 in Q3 2024; guidance for Q4 2025 is $51-53 million; no $47.2M"
+    },
+    "vector_top1": {
+      "source": "earnings",
+      "score": 0.3773,
+      "text": "same Q3 2025 earnings-report tail chunk"
+    },
+    "answer_bearing_chunk": {
+      "rank": 2,
+      "source": "earnings",
+      "bm25_score": 3.5542,
+      "vector_score": 0.1609,
+      "text": "Beginning of the same Q3 2025 earnings report: Total revenue for Q3 2025 was $47.2M"
+    },
+    "both_retrievers_agree_on_top1": true,
+    "source_level_hit_but_not_answer_correct": true,
+    "rrf_top1": 0.0328,
+    "rrf_top5": [
+      0.0328,
+      0.0323,
+      0.0317,
+      0.0312,
+      0.0308
+    ],
+    "rrf_candidate_pool_per_list": 10,
+    "rrf_k": 60,
+    "rerank_query": "enterprise refund policy",
+    "rerank_candidate_count": 10,
+    "rerank_before_top1": 0.0328,
+    "rerank_after_top1": 5.1639,
+    "rerank_after_second": 1.6613,
+    "rerank_after_third": 1.6587,
+    "rerank_kept_same_top1": true,
+    "hyde_query": "How much money did the company make?",
+    "hyde_direct_top1": {
+      "source": "refund",
+      "score": 0.3069
+    },
+    "hyde_top1": {
+      "source": "refund",
+      "score": 0.3052
+    },
+    "hyde_improved_this_demo": false,
+    "parent_child": {
+      "total_words": 555,
+      "parents": 6,
+      "parent_size_words_max": 100,
+      "children": 23,
+      "child_size_words_max": 25,
+      "children_per_parent": 3.8,
+      "final_chunks_shorter": true
+    },
+    "faithfulness": {
+      "grounded_answer": 1.0,
+      "bad_answer": 0.67,
+      "unsupported_claim": "$50 processing fee"
+    },
+    "five_query_comparison": "source-level HIT for vector, BM25, hybrid, and rerank on a five-query teaching set",
+    "boundary": "Both retrievers rank the tail of the Acme Corp Q3 2025 Earnings Report first; the $47.2M answer opens the same report and ranks second. Q3 2024 is only a customer-count comparison. The course demo uses a normalized TF-IDF teaching baseline, a word-overlap reranker, and template HyDE. Reranking demonstrates score separation, not a top-1 repair. HyDE does not improve this demo. Recall@k and answer correctness are definitions, not local measurements. Source-level HIT does not prove the top chunk contains the complete answer.",
+    "q3_2024_role": "Q3 2024 appears only as a year-over-year customer-count comparison (14,200 vs 11,800); the chunk is not a Q3 2024 recap"
+  },
+  "timeline": {
+    "source": "video-productions/handoff/11-07/timeline.json",
+    "title_prefix_seconds": 3.2,
+    "authored_duration_seconds": 223.52,
+    "rendered_duration_seconds": 223.533333,
+    "duration_drift_seconds": 0.013333,
+    "caption_offset_seconds": 3.2,
+    "cue_count": 40,
+    "voice_wav_sha256": "9bad7cedce74461507406405e43f91a880efaee65be7b4b7c688f41ad53ee865",
+    "acts": [
+      {
+        "id": "act1",
+        "start": 3.3,
+        "duration": 56.356
+      },
+      {
+        "id": "act2",
+        "start": 59.656,
+        "duration": 49.25
+      },
+      {
+        "id": "act3",
+        "start": 108.906,
+        "duration": 56.739
+      },
+      {
+        "id": "act4",
+        "start": 165.645,
+        "duration": 57.875
+      }
+    ]
+  },
+  "master": {
+    "output": "video-productions/output/11-07_OpenMotion_v1.mp4",
+    "sha256": "8e977152aef5f29b74803049c9d2e507c04981bf974f4f96581c8b36719acbd9",
+    "size_bytes": 9599061,
+    "duration_seconds": 223.533333,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 6706,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 111.7,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 222.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.36,
+      "integrated_lufs": -18.6,
+      "true_peak_dbtp": -2.4,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captioned_delivery": {
+    "output": "video-productions/output/11-07_OpenMotion_subtitled.mp4",
+    "sha256": "23d5bfb4fe3406919037e2ca4dc495bcaad3ffab2c4eed99a58e8b876feb0493",
+    "size_bytes": 9153788,
+    "duration_seconds": 223.533333,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "subtitle_streams": 0,
+    "decoded_video_frames": 6706,
+    "full_decode": {
+      "status": "PASS",
+      "returncode": 0,
+      "stderr_bytes": 0
+    },
+    "start_middle_end_seek": {
+      "status": "PASS",
+      "start": {
+        "timestamp": 0.0,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "middle": {
+        "timestamp": 111.7,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "end": {
+        "timestamp": 222.5,
+        "returncode": 0,
+        "stderr_bytes": 0
+      }
+    },
+    "audio_measurements": {
+      "first_speech_seconds": 3.36,
+      "integrated_lufs": -18.6,
+      "true_peak_dbtp": -2.4,
+      "loudness_range_lu": 2.0,
+      "loudness_ok": true,
+      "true_peak_ok": true
+    }
+  },
+  "captions": {
+    "source_subtitles": "video-productions/handoff/11-07/narration-source.vtt",
+    "shifted_subtitles": "video-productions/handoff/11-07/narration.vtt",
+    "ass": "video-productions/handoff/11-07/narration.ass",
+    "parsed_cues": 40,
+    "ass_dialogues": 40,
+    "source_first_cue_start_seconds": 0.1,
+    "source_last_cue_end_seconds": 220.304,
+    "first_caption_start_seconds": 3.3,
+    "last_caption_end_seconds": 223.5,
+    "style": "PingFang SC, 42 px, bottom alignment, 656 px horizontal margins (608 px safe width), 60 px bottom margin",
+    "embedded_subtitle_stream": false,
+    "offset_rule": "Use an unshifted subtitle source with --offset 3.2. narration.vtt is shifted independently with a Python stdlib +3.2 s timestamp shift.",
+    "long_caption_note": "The cue at approximately 190 s wraps to seven lines. It stays inside the 608 px column and begins below the evaluation card, but it is the tallest caption in the episode."
+  },
+  "audio": {
+    "source": "video-productions/11-07_Advanced_RAG/assets/voice.wav",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+15%",
+    "tts_version": "7.3.1",
+    "source_duration_seconds": 223.52,
+    "first_speech_seconds": 3.36,
+    "audio_correlation_with_source": 0.9999875864729584,
+    "master_captioned_audio_correlation": 0.9999891558597532,
+    "audio_length_difference_seconds": 0.0,
+    "composition_gain": 0.8,
+    "gain_note": "The composition applies data-volume 0.8 and the caption burn re-uses a derived 0.8-gain copy of voice.wav so the captioned delivery matches the master. The measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "integrated_loudness_lufs": -18.6,
+    "true_peak_dbtp": -2.4,
+    "loudness_range_lu": 2.0,
+    "first_speech_method": "first 10 ms RMS window above 0.002 full scale on decoded 48 kHz mono audio",
+    "correlation_method": "full-sample Pearson correlation on decoded 48 kHz mono audio"
+  },
+  "render": {
+    "render_job_id": "0418e859-3cc9-42bb-8466-127a5532954b",
+    "capture_mode": "drawelement",
+    "gpu_mode": "hardware",
+    "worker_count": 3,
+    "total_frames": 6706,
+    "elapsed_seconds": 41.1,
+    "quality": "delivery",
+    "resolution": "1920x1080",
+    "fps": 30
+  },
+  "checks": {
+    "episode_contract_tests": {
+      "command": "python3 -m unittest video-productions/tools/test_openmotion_1107.py -v",
+      "passed": 16,
+      "failed": 0
+    },
+    "subtitle_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_burn_openmotion_subtitles.py' -v",
+      "passed": 32,
+      "failed": 0
+    },
+    "contact_sheet_regression_tests": {
+      "command": "python3 -m unittest discover -s video-productions/tools -p 'test_contact_sheet.py' -v",
+      "passed": 4,
+      "failed": 0
+    },
+    "git_diff_check": "PASS",
+    "authored_whitespace_scan": {
+      "status": "PASS",
+      "files_checked": 17,
+      "issues": 0
+    },
+    "generated_artifacts_ignored": {
+      "status": "PASS",
+      "paths": [
+        "video-productions/11-07_Advanced_RAG/.hyperframes/",
+        "video-productions/11-07_Advanced_RAG/.thumbnails/",
+        "video-productions/11-07_Advanced_RAG/.waveform-cache/",
+        "video-productions/11-07_Advanced_RAG/assets/voice.wav"
+      ]
+    },
+    "hyperframes": {
+      "command": "node /Users/lirichen/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/bin/hyperframes.mjs check video-productions/11-07_Advanced_RAG --json --snapshots",
+      "version": "0.9.106",
+      "report": "video-productions/11-07_Advanced_RAG/.hyperframes/artifacts/checks/b07e3f8e-65aa-463b-ac2d-5149726293bb.json",
+      "report_sha256": "40378ce0da3322572ecf67b805833d93927b5c9e786459edc995220d1256d779",
+      "ok": true,
+      "browser_skipped": false,
+      "errors": 0,
+      "lint_warnings": 0,
+      "runtime_warnings": 0,
+      "layout_warnings": 0,
+      "layout_infos": 0,
+      "motion": {
+        "enabled": false,
+        "samples": 0,
+        "errors": 0,
+        "warnings": 0,
+        "note": "Motion analysis did not run in HyperFrames 0.9.106. The zero counts are not evidence of motion quality."
+      },
+      "contrast_warnings": 0,
+      "contrast_checked": 43,
+      "contrast_passed": 43,
+      "craft_warnings": 34,
+      "craft_warning_codes": {
+        "dead_stretch": 24,
+        "line_unread": 5,
+        "text_below_floor": 5
+      },
+      "course_title_bbox": {
+        "x": 668.25,
+        "y": 499.23,
+        "width": 583.5,
+        "height": 59
+      }
+    }
+  },
+  "visual_review": {
+    "frame_zero_cover": {
+      "file": "video-productions/handoff/11-07/cover.png",
+      "sha256": "70b7faa81bdd7b7153d8eb81eae03405a3769de04b5814a3613f3ce068d64a09",
+      "width": 1920,
+      "height": 1080,
+      "reviewed": true,
+      "bytes": 73586
+    },
+    "xiaohongshu_cover": {
+      "file": "video-productions/handoff/11-07/xiaohongshu-cover.png",
+      "sha256": "fe0d5d7d09ddd8533a72f9f151195eb4f0e2448361a718e454be1f68c24f8ac4",
+      "width": 1080,
+      "height": 1440,
+      "crop": "810x1080 center crop from x=555, scaled to 1080x1440 with FFmpeg",
+      "reviewed": true,
+      "bytes": 121790
+    },
+    "master_contact_sheet": {
+      "file": "video-productions/handoff/11-07/contact-sheet.png",
+      "sha256": "804c766aaabcf276f6c8ea205a6425724407a55c4440a8a8c5a614b836772d15",
+      "frames": 14,
+      "sample_times_seconds": [
+        0,
+        12,
+        30,
+        50,
+        70,
+        85,
+        112,
+        125,
+        140,
+        158,
+        175,
+        195,
+        212,
+        220
+      ],
+      "exact_frame_tile_matches": 14,
+      "reviewed": true,
+      "bytes": 149677
+    },
+    "subtitle_contact_sheet": {
+      "file": "video-productions/handoff/11-07/subtitle-contact.png",
+      "sha256": "568e34041e9c6e43f91a42ab00bd595d8537d9f743e5662294c148aa18a52047",
+      "frames": 12,
+      "sample_times_seconds": [
+        0,
+        10,
+        25,
+        45,
+        62,
+        85,
+        110,
+        130,
+        150,
+        175,
+        200,
+        218
+      ],
+      "exact_frame_tile_matches": 12,
+      "reviewed": true,
+      "bytes": 176870
+    },
+    "mobile_spot_checks": [
+      {
+        "file": "video-productions/handoff/11-07/mobile-hook.png",
+        "sha256": "d0a68c4be9132a1a22bfc033eaa4b292924d317e2bd73d431f7b6a5c4eb612a0",
+        "bytes": 63425,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 0.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "frame-zero hook and three-node flow",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-07/mobile-title.png",
+        "sha256": "9b34347eb5490d6952b5658b27bd4e50c22a234252de78ab153cd004e18fdb34",
+        "bytes": 59109,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 2.1,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "title card course title inside the 608 px column",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-07/mobile-ranking.png",
+        "sha256": "e715f79de08c8d7f0f06fb7d3933b6af688257a58251b2951bea787cb0422d55",
+        "bytes": 69117,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 30.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "top-1/top-2 ranking, Q3 2025 tail label, and scores",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-07/mobile-formula.png",
+        "sha256": "566b3f48a237bd1b92cc66ac0ef5e33a0759dad87e546cacca70fa1e9e8a83ad",
+        "bytes": 51528,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 85.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "RRF fusion formula and result",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-07/mobile-long-caption.png",
+        "sha256": "6af07795b96e2727a5bc358623e99b5bd9a8daac3dbb3d4137921c062ee4dd4b",
+        "bytes": 149299,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 190.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "seven-line caption below the evaluation card",
+        "reviewed": true
+      },
+      {
+        "file": "video-productions/handoff/11-07/mobile-cta.png",
+        "sha256": "362cea17837bc24263eae9fa44728845f51b5b36053ab03b6bdc86e81af625be",
+        "bytes": 64369,
+        "width": 608,
+        "height": 1080,
+        "timestamp_seconds": 220.0,
+        "crop": "608x1080 center crop from x=656",
+        "scope": "three-line comment CTA and burned-caption separation",
+        "reviewed": true
+      }
+    ],
+    "findings": [
+      "The frame-zero question hook is visible before narration and fits the 608 px mobile-safe center column.",
+      "The title-card course title now fits the 608 px column: the HyperFrames bbox is x=668.25, width=583.5, right=1251.75 after reducing it to 48 px with max-width 608 px.",
+      "The act 1 ranking keeps filenames, scores, and the corrected Q3 2025 earnings-tail label readable in the mobile crop; Q3 2024 appears only as a customer-count comparison.",
+      "The three-line comment CTA and the burned caption occupy separate regions.",
+      "The seven-line caption at about 190 s stays inside the 608 px crop and begins below the evaluation card.",
+      "All 14 master contact-sheet tiles and all 12 captioned contact-sheet tiles match their exact extracted source frames pixel-for-pixel."
+    ],
+    "full_size_samples_reviewed": true,
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true
+  },
+  "warnings": [
+    "34 non-blocking craft warnings remain: 24 dead stretches, 5 line-read-duration findings, and 5 text-below-floor findings.",
+    "Motion analysis is disabled in the HyperFrames 0.9.106 check report (motion.enabled=false, samples=0). The zero motion counts are not evidence that motion was checked.",
+    "One caption at approximately 190 s wraps to seven lines. It remains inside the 608 px column and is separated from the evaluation card, but it is unusually tall.",
+    "CJK rendering uses the local system sans-serif fallback; another machine may produce different metrics unless a CJK font file is bundled.",
+    "The composition uses data-volume 0.8 for true-peak headroom. The caption burn uses a derived 0.8-gain copy of voice.wav; the measured timeline SHA remains the unmodified TTS-derived WAV.",
+    "HyperFrames 0.9.106 reports that 0.10.2 is available and that installed HyperFrames skills are out of date. This task did not upgrade the toolchain.",
+    "The five-query comparison is a small teaching set. Source-level HIT does not prove the top chunk contains the complete answer.",
+    "Contact-sheet image viewers may cache large previews; stored PNG pixels were verified directly against exact extracted frames.",
+    "The render job ID and elapsed time come from CLI output; HyperFrames does not persist them in the project artifacts."
+  ],
+  "review_boundaries": {
+    "full_playback_reviewed": false,
+    "listening_reviewed": false,
+    "mobile_crop_reviewed": false,
+    "mobile_crop_spot_checks_reviewed": true,
+    "published": true,
+    "committed": false,
+    "pushed": false,
+    "pull_request_created": false
+  },
+  "media_verification": "video-productions/handoff/11-07/media-verification.json"
+}

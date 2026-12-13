@@ -1,0 +1,127 @@
+<template id="act2-template">
+  <div data-composition-id="act2" data-width="1920" data-height="1080" data-duration="53.642">
+    <div class="kicker">02 · 四种抽象，四张白板图</div>
+
+    <div id="a117-lg" class="card lg-card">
+      <div class="label">LangGraph · 图 → 状态机</div>
+      <div id="a117-lg-seq" class="seq">agent <em>→</em> tools <em>→</em> END</div>
+      <div class="chip-row">
+        <span>TypedDict</span><span>reducer</span><span>checkpointer</span>
+      </div>
+      <div id="a117-lg-note" class="big-note">每一步落到 checkpoint：恢复、中断、回放都免费</div>
+    </div>
+
+    <div id="a117-crew" class="card crew-card">
+      <div class="label">CrewAI · 组织图 → 角色</div>
+      <div id="a117-org" class="org">
+        <div class="boss">manager</div>
+        <div class="reports"><span>researcher</span><span>writer</span><span>editor</span></div>
+      </div>
+      <div id="a117-crew-r1" class="row"><b>角色</b><span>目标 + 背景故事，任务按顺序或层级分配</span></div>
+      <div id="a117-crew-r2" class="row"><b>状态</b><span>跨 crew 只剩 context 字符串和 pydantic</span></div>
+    </div>
+
+    <div id="a117-autogen" class="card ag-card">
+      <div class="label">AutoGen · 聊天 → 对话</div>
+      <div id="a117-chat" class="chat">
+        <div class="bubble left">proposer：先写测试</div>
+        <div class="bubble right">critic：边界没覆盖</div>
+      </div>
+      <div id="a117-ag-r1" class="row"><b>GroupChatManager</b><span>选下一个说话者，思考从聊天里涌现</span></div>
+      <div id="a117-ag-r2" class="row"><b>没有一等状态</b><span>checkpoint 只能 pickle 对话日志</span></div>
+    </div>
+
+    <div id="a117-agno" class="card agno-card">
+      <div class="label">Agno · 单方框 → 一个 agent</div>
+      <div id="a117-box" class="single-box">
+        <div class="agent-box">Agent</div>
+        <div class="tags"><span>tools</span><span>memory</span><span>storage=</span></div>
+      </div>
+      <div id="a117-agno-r1" class="row"><b>开箱即用</b><span>SQLite、Postgres、Redis 会话存储挂在 agent 上</span></div>
+      <div id="a117-agno-r2" class="row"><b>会话存储</b><span>不是完整的图 checkpointer</span></div>
+    </div>
+
+    <div id="a117-summary" class="card summary-card">
+      <div class="label">四张图，四种形状</div>
+      <div id="a117-four" class="four">
+        <div class="four-item lg"><b>图</b><span>状态机</span></div>
+        <div class="four-item crew"><b>组织图</b><span>角色</span></div>
+        <div class="four-item ag"><b>聊天</b><span>对话</span></div>
+        <div class="four-item agno"><b>单 agent</b><span>方框</span></div>
+      </div>
+      <div id="a117-sum-note" class="big-note">挑错形状，接下来就是和框架的状态模型较劲</div>
+    </div>
+    <div class="fade" id="a117-a2-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act2"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 24px; line-height: 1.4; color: #666666; margin-bottom: 18px; }
+    .lg-card { top: 120px; height: 600px; }
+    .seq { margin-top: 4px; padding: 16px; border-radius: 12px; background: #191919; color: #ffffff; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 27px; opacity: 0; }
+    .seq em { font-style: normal; color: #8ce6a6; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; opacity: 0; }
+    .chip-row span { padding: 8px 12px; border-radius: 999px; background: #f4f7fb; border: 2px solid #257de0; font-family: "JetBrains Mono", monospace; font-size: 19px; color: #1757ac; }
+    .big-note { margin-top: 24px; text-align: center; font-size: 26px; line-height: 1.45; font-weight: 800; color: #191919; opacity: 0; }
+    .crew-card { top: 70px; height: 720px; }
+    .org { margin-top: 6px; text-align: center; opacity: 0; }
+    .boss { display: inline-block; padding: 12px 28px; border: 2px solid #b25213; border-radius: 12px; background: #fff4df; font-family: "JetBrains Mono", monospace; font-size: 23px; color: #b25213; }
+    .reports { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .reports span { padding: 12px 6px; border: 2px solid #f47230; border-radius: 10px; background: #fff8ec; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #7a3a0c; }
+    .row { margin-top: 16px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; opacity: 0; }
+    .row b { display: block; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #24292f; }
+    .row span { display: block; margin-top: 5px; font-size: 20px; line-height: 1.4; color: #444444; }
+    .ag-card { top: 70px; height: 720px; }
+    .chat { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; opacity: 0; }
+    .bubble { max-width: 430px; padding: 13px 16px; border: 2px solid #191919; border-radius: 14px; font-size: 20px; line-height: 1.35; }
+    .bubble.left { align-self: flex-start; background: #eaf7ee; border-color: #2E9E4F; }
+    .bubble.right { align-self: flex-end; background: #f4f7fb; border-color: #257de0; }
+    .agno-card { top: 70px; height: 720px; }
+    .single-box { margin-top: 6px; text-align: center; opacity: 0; }
+    .agent-box { display: inline-block; padding: 22px 56px; border: 3px solid #7a4fd0; border-radius: 16px; background: #f3eefb; font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: #5a2fa8; }
+    .tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tags span { padding: 7px 12px; border-radius: 999px; background: #ffffff; border: 2px solid #7a4fd0; font-family: "JetBrains Mono", monospace; font-size: 18px; color: #5a2fa8; }
+    .summary-card { top: 150px; height: 560px; }
+    .four { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; opacity: 0; }
+    .four-item { padding: 20px; border: 2px solid #191919; border-radius: 14px; text-align: center; }
+    .four-item b { display: block; font-size: 27px; color: #24292f; }
+    .four-item span { display: block; margin-top: 6px; font-size: 19px; color: #444444; }
+    .four-item.lg { background: #f4f7fb; border-color: #257de0; }
+    .four-item.crew { background: #fff4df; border-color: #f47230; }
+    .four-item.ag { background: #eaf7ee; border-color: #2E9E4F; }
+    .four-item.agno { background: #f3eefb; border-color: #7a4fd0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a117-a2-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a117-lg", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a117-lg-seq", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a117-lg .chip-row", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.fromTo("#a117-lg-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.200);
+      tl.to("#a117-lg", { opacity: 0, duration: 0.3 }, 5.700);
+      tl.fromTo("#a117-crew", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 5.881);
+      tl.fromTo("#a117-org", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 5.881);
+      tl.fromTo("#a117-crew-r1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 5.881);
+      tl.fromTo("#a117-crew-r2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 12.413);
+      tl.to("#a117-crew", { opacity: 0, duration: 0.3 }, 18.400);
+      tl.fromTo("#a117-autogen", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 18.587);
+      tl.fromTo("#a117-chat", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 18.587);
+      tl.fromTo("#a117-ag-r1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 18.587);
+      tl.fromTo("#a117-ag-r2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 24.229);
+      tl.to("#a117-autogen", { opacity: 0, duration: 0.3 }, 30.750);
+      tl.fromTo("#a117-agno", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 30.935);
+      tl.fromTo("#a117-box", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 30.935);
+      tl.fromTo("#a117-agno-r1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 30.935);
+      tl.fromTo("#a117-agno-r2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 38.468);
+      tl.to("#a117-agno", { opacity: 0, duration: 0.3 }, 43.700);
+      tl.fromTo("#a117-summary", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 43.913);
+      tl.fromTo("#a117-four", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 43.913);
+      tl.fromTo("#a117-sum-note", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 49.359);
+      tl.to("#a117-a2-fade", { opacity: 1, duration: 0.4 }, 53.242);
+      window.__timelines["act2"] = tl;
+    })();
+  </script>
+</template>

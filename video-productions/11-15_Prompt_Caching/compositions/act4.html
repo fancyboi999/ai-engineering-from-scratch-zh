@@ -1,0 +1,76 @@
+<template id="act4-template">
+  <div data-composition-id="act4" data-width="1920" data-height="1080" data-duration="47.913">
+    <div class="kicker">04 · 常见坑、验证与边界</div>
+    <div id="a115-pitfalls" class="card pitfalls-card">
+      <div class="label">到 2026 仍在出现的坑</div>
+      <div id="a115-pit1" class="pit"><b>顶部动态时间戳</b><span>每个请求都未命中</span></div>
+      <div id="a115-pit2" class="pit"><b>工具重排序</b><span>字典重排会破坏每次命中</span></div>
+      <div id="a115-pit3" class="pit"><b>自由文本近重复</b><span>差一个字节 = 完全未命中</span></div>
+      <div id="a115-pit4" class="pit"><b>块太小</b><span>低于下限会悄悄不缓存</span></div>
+      <div id="a115-floor" class="note">Anthropic 1,024 token 下限 · Haiku 2,048</div>
+      <div id="a115-dashboard" class="note">看板把输入 token 拆成缓存 / 未缓存</div>
+      <div id="a115-ci" class="ci">CI 断言 cache_read_input_tokens &gt; 0</div>
+      <div id="a115-share" class="principle">预热后读取占比应超过 80%</div>
+    </div>
+
+    <div id="a115-verify" class="card verify-card">
+      <div class="label">验证与边界</div>
+      <div id="a115-semantic" class="verify-item"><b>prompt caching</b><span>只处理逐字节相同的前缀</span></div>
+      <div id="a115-semantic2" class="verify-item"><b>语义缓存</b><span>处理语义相同的复用</span></div>
+      <div id="a115-math" class="principle">先算 TTL 内的复用次数与真实省下的钱</div>
+    </div>
+
+    <div id="a115-cta" class="cta">
+      <div class="cta-main"><span>你的缓存最常死在哪：</span><span>时间戳、顺序，还是差一个字节？</span></div>
+      <div class="comment">评论区选一个。</div>
+    </div>
+    <div class="fade" id="a115-a4-fade"></div>
+  </div>
+  <style>
+    [data-composition-id="act4"] { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; font-family: "Inter", sans-serif; color: #191919; }
+    .kicker { position: absolute; left: 100px; top: 64px; font-size: 24px; font-weight: 700; letter-spacing: .08em; color: #666666; }
+    .card { position: absolute; left: 656px; width: 608px; border: 3px solid #191919; border-radius: 22px; background: #ffffff; padding: 30px 34px; opacity: 0; z-index: 10; box-shadow: 8px 8px 0 rgba(11,11,11,.06); }
+    .label { font-size: 22px; line-height: 1.4; color: #666666; margin-bottom: 18px; }
+    .pitfalls-card { top: 70px; height: 900px; }
+    .pit { margin-top: 12px; padding: 16px 18px; border: 2px solid #191919; border-radius: 12px; background: #f7f7f7; }
+    .pit b { display: block; font-size: 24px; color: #1757ac; }
+    .pit span { display: block; margin-top: 6px; font-size: 19px; line-height: 1.4; color: #444444; }
+    .note { margin-top: 16px; text-align: center; font-size: 20px; line-height: 1.45; color: #555555; opacity: 0; }
+    .ci { margin-top: 18px; padding: 16px; border: 2px solid #257de0; border-radius: 12px; background: #f4f7fb; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.4; color: #1757ac; opacity: 0; }
+    .principle { max-width: 536px; margin-top: 20px; padding: 18px; border-radius: 14px; background: #191919; color: #ffffff; text-align: center; font-size: 23px; line-height: 1.4; font-weight: 800; opacity: 0; }
+    .verify-card { top: 70px; height: 620px; }
+    .verify-item { margin-top: 18px; padding: 22px; border: 2px solid #191919; border-radius: 14px; background: #f7f7f7; opacity: 0; }
+    .verify-item b { display: block; font-family: "JetBrains Mono", monospace; font-size: 27px; color: #1757ac; }
+    .verify-item span { display: block; margin-top: 8px; font-size: 21px; line-height: 1.4; color: #444444; }
+    .cta { position: absolute; left: 656px; top: 250px; width: 608px; text-align: center; font-size: 38px; opacity: 0; }
+    .cta-main span { display: block; }
+    .cta-main { font-size: 38px; line-height: 1.5; font-weight: 800; color: #191919; }
+    .comment { max-width: 608px; margin-top: 48px; font-size: 34px; line-height: 1.4; font-weight: 800; color: #1757ac; opacity: 0; }
+    .fade { position: absolute; inset: 0; background: #ffffff; z-index: 100; opacity: 1; }
+  </style>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#a115-a4-fade", { opacity: 0, duration: 0.4 }, 0.000);
+      tl.fromTo("#a115-pitfalls", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 0.200);
+      tl.fromTo("#a115-pit1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.200);
+      tl.fromTo("#a115-pit2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.200);
+      tl.fromTo("#a115-pit3", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.200);
+      tl.fromTo("#a115-pit4", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.200);
+      tl.fromTo("#a115-floor", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 6.674);
+      tl.fromTo("#a115-dashboard", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 12.174);
+      tl.fromTo("#a115-ci", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 17.468);
+      tl.fromTo("#a115-share", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 24.587);
+      tl.to("#a115-pitfalls", { opacity: 0, duration: 0.3 }, 29.439);
+      tl.fromTo("#a115-verify", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45 }, 29.739);
+      tl.fromTo("#a115-semantic", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 29.739);
+      tl.fromTo("#a115-semantic2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.35 }, 29.739);
+      tl.fromTo("#a115-math", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 35.522);
+      tl.to("#a115-verify", { opacity: 0, duration: 0.3 }, 41.244);
+      tl.fromTo("#a115-cta", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 41.544);
+      tl.fromTo("#a115-cta .comment", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 41.544);
+      tl.to("#a115-a4-fade", { opacity: 1, duration: 0.4 }, 47.513);
+      window.__timelines["act4"] = tl;
+    })();
+  </script>
+</template>
