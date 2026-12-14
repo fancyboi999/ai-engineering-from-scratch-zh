@@ -2373,6 +2373,12 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   writeHubSitemaps(hubs, __dirname, pathDates());
   writeSitemap(phases, glossaryTerms.length, certifications, learningPaths, { projects, manuals, hubs }, seoManifests.lessonManifest);
   writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, learningPaths, { projects, manuals, hubs }, facts);
+  const feedBuilder = require('./build-feed');
+  feedBuilder.writeFeed({
+    phases, hubs, lessonManifest: seoManifests.lessonManifest,
+    origin: SITE_ORIGIN, lessonPath, lessonHref: lessonStaticHref,
+  });
+  feedBuilder.writeIndexNowKey();
   writeLessonPages(phases, seoManifests.lessonManifest);
   writeProjectPages(projects, ogCards.cards);
   require('./build-agents').build({ phases, glossaryTerms, roadmapPrereqs });
@@ -2577,6 +2583,7 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
   out += `- [AI 工程工具全景](${SITE_ORIGIN}/landscape.html) — 按用途分类的开源与闭源 AI 工程工具图谱，数据位于 landscape/entries\n`;
   if (additions.hubs && additions.hubs.credits) out += `- [免费额度](${SITE_ORIGIN}${additions.hubs.credits.href}) — ${additions.hubs.credits.count} 个面向创业团队、开源维护者与研究者的免费额度与权益项目，逐项对照服务商页面核对，数据位于 credits/programs.json\n`;
   out += `- [开发者资源](${SITE_ORIGIN}/developer.html) — 机器可读入口和内容协商说明\n`;
+  out += `- [站点更新 feed](${SITE_ORIGIN}/feed.xml) — Atom 订阅：最近更新的课程、对比与实操指南、免费额度目录\n`;
   out += `- [OpenAPI 描述](${SITE_ORIGIN}/openapi.json) — 公开只读资源接口\n`;
   if (certifications && certifications.programs && certifications.programs.length) {
     out += `\n## 认证备考\n`;
