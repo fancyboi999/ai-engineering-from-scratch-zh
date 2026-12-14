@@ -6,6 +6,8 @@
 
 读完本节，你能根据实测命中率选择淘汰策略，判断分层缓存何时值得付出成本，以及先改哪些设置。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** 多轮淘汰轨迹、小池崩溃和 GB10 对照来自 SGLang 0.5.22，L4 HiCache 扫描来自 SGLang 1.0.0。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 淘汰移除什么 {#s-eviction-policies-and-hicache-what-eviction-removes}
 
 淘汰只移除没有运行请求锁定的缓存 token，即[基数树](#s-radixcache)叶子。绝不移除运行请求的 KV；后者叫回撤，见[第 2.3 节](#s-admission-and-retraction)。淘汰从最低得分叶子开始，向根推进。
@@ -19,6 +21,8 @@
 | `slru` | 命中少于 2 次的前缀，其次最老者 | 稳定热门集合混有一次性 prompt 流 |
 | `priority` | 低优先级请求的前缀 | 带请求优先级的混合流量 |
 | `tlru` | 不影响下一轮 prefill 时间的历史 | 有尾延迟目标的多轮 agent |
+| `joint_lru` | 全注意力 KV 与 SWA KV 共用一个顺序，需配合 `--enable-unified-memory` | 全注意力与 SWA 混合模型，1.0 新增 |
+| `state_cost` | 节省 prefill 最少的循环状态检查点 | Mamba 混合模型，1.0 新增 |
 
 **尾延迟优化 LRU（tlru）：** 只保留满足下一轮延迟目标所需的会话部分，优先淘汰其余部分。来自代码引用的论文 arXiv 2510.15152。SGLang 团队报告在并发 32 的 DeepSeek-V4-Pro 上 P99 token 间延迟下降 43.9% {{team 2026-10}}。数字来自 v0.5.21 发布说明，手册未找到独立测试。
 
@@ -34,7 +38,7 @@ SGLang 文档也建议从 `lru` 开始，仅依据实测命中率修改 {{docs}}
 
 ## 使用多轮对话轨迹的实测 {#s-eviction-policies-and-hicache-what-we-measured-with-a-multi-turn-trace}
 
-2026-10-23，我们在 L4 上用 `Qwen/Qwen3-0.6B` 运行了 24 个聊天会话。每个会话有独立的 system prompt 和 6 轮 ShareGPT 问题，每轮回答 64 token。会话以并发 8 轮流发送，每一轮都带上完整历史。命中率等于缓存的 prompt token 数除以 prompt token 总数。实验使用 L4 节点的第二张 GPU，由其所有者共享，未锁定时钟。时钟不会改变命中率，所以重点看命中率，不看时长。
+2026-10-23，我们在 SGLang 0.5.22 的 L4 上用 `Qwen/Qwen3-0.6B` 运行了 24 个聊天会话。每个会话有独立的 system prompt 和 6 轮 ShareGPT 问题，每轮回答 64 token。会话以并发 8 轮流发送，每一轮都带上完整历史。命中率等于缓存的 prompt token 数除以 prompt token 总数。实验使用 L4 节点的第二张 GPU，由其所有者共享，未锁定时钟。时钟不会改变命中率，所以重点看命中率，不看时长。
 
 ```listing
 title: 整段轨迹和每轮命中率，按池大小与策略划分
@@ -73,14 +77,14 @@ id: fig-3-5
 kind: flow
 title: 一个前缀经过 HiCache 三层
 claim: write_through 在首次命中时生成主机副本，GPU 淘汰后无需完整 prefill。
-caption: 写入从左向右，回载从右向左。阈值与默认值来自 v0.5.22 UnifiedRadixCache。
+caption: 写入从左向右，回载从右向左。阈值与默认值来自 v1.0.0 UnifiedRadixCache。
 ```
 
 ## 决定收益的设置 {#s-eviction-policies-and-hicache-the-settings-that-decide-whether-it-helps}
 
 L3 预取有自己的规则。存储命中少于 256 token 时跳过预取 {{code}}。默认预取策略 `timeout`，等待存储的时长随 prompt 增长。
 
-文档与代码对超时有冲突。文档给出基础 2 秒、每 1,024 token 加 0.1 秒、最多 30 秒 {{docs}}；v0.5.22 代码为基础 1.0 秒、每 1,024 token 加 0.25 秒 {{code}}。手册未在缓存代码找到最大值。以代码为准：100,000-token prompt 可能等存储约 25 秒，才回退重算。
+文档与代码对超时有冲突。文档给出基础 2 秒、每 1,024 token 加 0.1 秒、最多 30 秒 {{docs}}；1.0.0 代码为基础 1.0 秒、每 1,024 token 加 0.25 秒 {{code}}。手册未在缓存代码找到最大值。以代码为准：100,000-token prompt 可能等存储约 25 秒，才回退重算。
 
 主机池大小由 `--hicache-ratio` 或 `--hicache-size` 确定。两者都不设时，最多使用 `--hicache-host-memory-fraction`，默认为可用主机内存的 0.8 {{code}}。
 
@@ -95,7 +99,7 @@ L3 预取有自己的规则。存储命中少于 256 token 时跳过预取 {{cod
 
 ## L4 实测 {#s-eviction-policies-and-hicache-what-we-measured-on-an-l4}
 
-上游在 24 GB L4 上用 `Qwen/Qwen3-8B` 测试 L2。每组八请求共享 2,048-token system prompt，各加 64-token 问题。组数从 4 增至 64，并发上限 8，每点三个种子。第二个服务添加 `--enable-hierarchical-cache --hicache-ratio 4`。
+上游在 24 GB L4 上用 `Qwen/Qwen3-8B` 测试 L2。每组八请求共享 2,048-token system prompt，各加 64-token 问题。组数从 4 增至 64，并发上限 8，每点三个种子。两个服务都运行 SGLang 1.0.0。第二个服务添加 `--enable-hierarchical-cache --hicache-ratio 4`。
 
 GPU 池容纳 24,094 token，约 11 份 system prompt。16 组及以上时，默认服务器必然淘汰之后仍需使用的 prompt。
 
@@ -105,9 +109,9 @@ source: capture/gpu/out-l4/server-working-set-hicache.log
 lang: text
 note: 启动主机池，以及 64 组运行中的两行 prefill。
 ---
-[2026-10-17 17:35:15] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 4, #new-token: 4096, #cached-token: 2196, token usage: 0.65, #running-req: 2, #queue-req: 0, #pending-token: 5234, cuda graph: True, input throughput (token/s): 1431.87
-[2026-10-17 18:19:03] Prefill batch, #new-seq: 3, #new-token: 953, #cached-token: 4281, token usage: 0.65, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1251.76
+[2026-12-05 22:29:06 PID2754908] Allocating kv hierarchical KV host pool: 96377 tokens, 14.21 GB host memory.
+[2026-12-05 23:07:40 PID2754908] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 2148, token usage: 0.74, #running-req: 1, #queue-req: 0, #pending-token: 9290, cuda graph: True, input throughput (token/s): 3043.86
+[2026-12-05 23:07:41 PID2754908] Prefill batch, #new-seq: 5, #new-token: 2804, #cached-token: 6486, token usage: 0.65, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3017.12
 ```
 
 ```listing
@@ -116,30 +120,30 @@ source: capture/gpu/out-l4/server-working-set-default.log
 lang: text
 note: 默认服务 64 组运行中的两行 prefill。
 ---
-[2026-10-17 17:34:02] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.65, #running-req: 5, #queue-req: 0, #pending-token: 1138, cuda graph: True, input throughput (token/s): 1573.58
-[2026-10-17 17:34:03] Prefill batch, #new-seq: 1, #new-token: 1138, #cached-token: 0, token usage: 0.65, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1347.58
+[2026-12-05 22:17:55 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.60, #running-req: 2, #queue-req: 1, #pending-token: 7368, cuda graph: True, input throughput (token/s): 3391.07
+[2026-12-05 22:17:57 PID2727549] Prefill batch, #new-seq: 3, #new-token: 4096, #cached-token: 0, token usage: 0.74, #running-req: 4, #queue-req: 0, #pending-token: 3272, cuda graph: True, input throughput (token/s): 3376.02
 ```
 
 ```figure
 id: fig-3-5c
 kind: chart
 title: HiCache 保存 GPU 池淘汰的 prompt
-claim: L4 上 32 份不同 system prompt 时，HiCache 将 TTFT 中位数从 5,449 降至 817 ms。
+claim: L4 上 32 份不同 system prompt 时，HiCache 将 TTFT 中位数从 3,458 降至 336 ms。
 caption: TTFT 中位数对不同 system prompt 数，每点三个种子，对数刻度。玫红仅 GPU，绿色增加主机层。来源：capture/gpu/summary/l4.json。
 ```
 
 | 组数 | 需保留 prompt token | TTFT 中位数，仅 GPU / HiCache | 输出 tok/s，仅 GPU / HiCache | SM 时钟中位数，仅 GPU / HiCache |
 |---|---|---|---|---|
-| 4 | 8,192 | 360 / 361 ms | 82.39 / 81.64 | 1,455 / 1,440 MHz |
-| 16 | 32,768 | 3,259 / 553 ms | 37.95 / 74.75 | 788 / 1,223 MHz |
-| 32 | 65,536 | 5,449 / 817 ms | 25.72 / 69.29 | 465 / 765 MHz |
-| 64 | 131,072 | 6,821 / 3,610 ms | 21.37 / 35.93 | 450 / 450 MHz |
+| 4 | 8,192 | 355 / 357 ms | 82.77 / 81.76 | 1,470 / 1,485 MHz |
+| 16 | 32,768 | 2,147 / 362 ms | 50.51 / 81.96 | 1,283 / 1,410 MHz |
+| 32 | 65,536 | 3,458 / 336 ms | 34.13 / 85.55 | 923 / 1,380 MHz |
+| 64 | 131,072 | 5,047 / 2,609 ms | 26.88 / 44.20 | 615 / 945 MHz |
 
-**我们测得**四组、prompt 全部能放入 GPU 时，主机层没有额外成本。32 组时，主机层将等待中位数缩短到约 1/6.7，吞吐量提高到 2.7 倍。但两台服务器的时钟都远低于 1,000 MHz 时钟下限，HiCache 服务器时钟是默认服务器的 1.65 倍。因此 6.7 倍的等待时间差同时包含了缓存效果和时钟差异。
+**我们测得**四组、prompt 全部能放入 GPU 时，主机层没有额外成本。32 组时，主机层将等待中位数缩短到约 1/10.3，吞吐量提高到 2.5 倍。但默认服务器的时钟低于 1,000 MHz 时钟下限，HiCache 服务器时钟是它的 1.5 倍。因此 10.3 倍的等待时间差同时包含了缓存效果和时钟差异。我们在 0.5.22 上的同一扫描卡温更高，32 组时为 5,449 和 817 ms。
 
 64 组的 prompt 需要的容量，超过 GPU 与主机池合计约 120,000 token 的容量。HiCache 将等待缩短了 1.9 倍，但仍远慢于四组时的结果。
 
-这些运行卡温较高。从 16 组起，两种服务的 52% 至 95% 样本都有热降频标志。默认服务重算更多、运行更热，因此部分损失来自时钟。缓存命中日志不受时钟影响，是更可靠的证据。
+这些运行卡温较高。从 32 组起，默认服务 47% 至 67% 的样本带热降频标志，HiCache 服务在 64 组时达到 57%。默认服务重算更多、运行更热，因此部分损失来自时钟。缓存命中日志不受时钟影响，是更可靠的证据。
 
 GB10 作为对照运行相同负载，使用不同模型 `Qwen/Qwen3-30B-A3B-Instruct-2507`，且没有开启 HiCache。GB10 的 CPU/GPU 共用内存，主机副本会与原池占用同一来源。
 
@@ -174,8 +178,8 @@ note: 先是启动池，再是连续两行 prefill；长行已裁剪。
 - 多轮命中率下降时先扩大池，再考虑更换策略。
 - 长多轮会话用 HiCache，一次性 prompt 不用。
 - 先仅用主机内存，测量后再加存储。
-- v0.5.22 的预取超时以代码为准。
+- 预取超时以代码为准，不以文档为准。
 - 部署 HiCache 前关注 issue 中的淘汰风暴与 rank 挂起。
 ```
 
-来源： python/sglang/srt/mem_cache/evict_policy.py, python/sglang/srt/mem_cache/unified_radix_cache.py (write_through_threshold, prefetch_timeout_base), python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py (prefetch_threshold), python/sglang/srt/arg_groups/fields/memory.py，v0.5.22, docs/docs/advanced_features/hicache_design.mdx 和 radix_eviction_policy.mdx，v0.5.22, v0.5.21 发布说明, Liu, Yu, 和 Yang, When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse, arXiv 2609.28870 (2026-09), SGLang HiCache 文章， 2025-09-10, Alibaba Cloud 博客的 RBG 和 Mooncake 文章， 2026-03-10, issue #35129, #30760, 和 #42465, arXiv 2510.15152. capture/gpu/out-l4/server-working-set-hicache.log, capture/gpu/out-l4/server-working-set-default.log, capture/gpu/summary/l4.json. capture/gpu/summary/gb10.json. capture/gpu/out-gb10/server-working-set-default.log. capture/gpu/out-l4/eviction-multiturn.txt, capture/gpu/out-l4/small-pool-crash.txt.
+来源： python/sglang/srt/mem_cache/evict_policy.py, python/sglang/srt/mem_cache/unified_radix_cache.py (write_through_threshold, prefetch_timeout_base), python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py (prefetch_threshold), python/sglang/srt/arg_groups/fields/memory.py，v1.0.0, docs/docs/advanced_features/hicache_design.mdx 和 radix_eviction_policy.mdx，v1.0.0, v0.5.21 发布说明, Liu, Yu, 和 Yang, When Fancy Eviction Fails: Rethinking Cache Replacement For LLM Prefix Reuse, arXiv 2609.28870 (2026-09), SGLang HiCache 文章， 2025-09-10, Alibaba Cloud 博客的 RBG 和 Mooncake 文章， 2026-03-10, issue #35129, #30760, 和 #42465, arXiv 2510.15152. capture/gpu/out-l4/server-working-set-hicache.log, capture/gpu/out-l4/server-working-set-default.log, capture/gpu/summary/l4.json. capture/gpu/summary/gb10.json. capture/gpu/out-gb10/server-working-set-default.log. capture/gpu/out-l4/eviction-multiturn.txt, capture/gpu/out-l4/small-pool-crash.txt; GB10 与 Mac 捕获文件记录于 SGLang 0.5.22，L4 捕获文件记录于 SGLang 1.0.0，正文标为 0.5.22 的 L4 文件除外; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

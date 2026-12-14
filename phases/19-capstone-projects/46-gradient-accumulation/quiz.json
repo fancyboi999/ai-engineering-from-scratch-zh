@@ -18,22 +18,22 @@
       "stage": "pre",
       "question": "为什么每个 micro batch backward 之前要把 loss 除以 accum_steps？",
       "options": [
-        "为了避免 NaN。",
-        "只在混合精度下才需要。",
-        "PyTorch 默认把梯度累加到 param.grad 里，不除的话累积梯度会大 N 倍，optimizer step 也会激进 N 倍。",
-        "让 loss 曲线更好看。"
+        "梯度会累加进 param.grad，不除的话 step 会激进 N 倍",
+        "缩小每个 micro batch 的贡献，让 BatchNorm 的运行统计保持稳定",
+        "只在混合精度下需要，因为 GradScaler 会放大每个梯度",
+        "防止大 batch 时 softmax 内的 loss 溢出 float16 范围"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "累积 buffer 是求和的。每个 micro batch 乘以 1/N，就把求和结果拉回到单次全 batch backward 产生的相同尺度。"
     },
     {
       "stage": "check",
       "question": "在累积循环里，optimizer step 什么时候执行？",
       "options": [
-        "永远不执行；optimizer 被替换了。",
-        "每个窗口执行两次以确保安全。",
-        "只在累积窗口的最后一个 micro batch 之后。",
-        "每个 micro batch 之后。"
+        "每个窗口执行两次，中点一次、末尾一次",
+        "每个 micro batch 之后都执行，学习率除以 N",
+        "只在累积窗口的最后一个 micro batch 之后",
+        "循环中永不执行；每个 epoch 结束时才运行一次"
       ],
       "correct": 2,
       "explanation": "在累积中途 step 会污染后续依赖的所有参数。Optimizer step 每个 effective batch 只触发一次。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在真正的多 GPU run 上，no_sync context 包裹的是什么？",
       "options": [
-        "Optimizer step。",
-        "前向传播。",
-        "非最后一个 micro batch，这样 gradient all-reduce 只在最后一次 backward 之后触发，而不是触发 N 次。",
-        "Data loader。"
+        "optimizer step，这样所有 rank 完成之前参数更新不会广播",
+        "前向传播，这样每个 micro batch 的激活值不会跨 rank 收集",
+        "非最后的 micro batch，让 all-reduce 只在最后一次 backward 后触发",
+        "data loader，让每个 rank 读取自己的分片而无需等待其他 rank 完成"
       ],
       "correct": 2,
       "explanation": "DDP 的 no_sync 跳过梯度 collective。把除最后一个之外的 micro batch 都包起来，就把每个 effective step 的 N 次 collective 变成了一次。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "main.py 中的 equivalence_check 函数断言了什么？",
       "options": [
-        "梯度为零。",
-        "吞吐量是常量。",
-        "单次全 batch backward 和 accum_steps 次分块 backward（loss 除以 N）产生相同的梯度 buffer 和相同的 step 后参数，在一个小容差内。",
-        "Loss 收敛了。"
+        "相同步数下，分块 loss 曲线比单次全 batch 收敛得更快",
+        "每个累积窗口开头 zero_grad 之后，所有梯度 buffer 和 optimizer state 都严格为零",
+        "单次全 batch backward 与 loss / N 的分块 backward 给出相同梯度和 step 后参数",
+        "accum_steps 增大时每秒样本吞吐量保持恒定，在一个小容差内"
       ],
       "correct": 2,
       "explanation": "断言界限是 max-abs-diff 低于 1e-4。不做 loss 缩放时差值会爆炸；做了缩放后差值停留在浮点噪声水平。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "从吞吐量随 effective batch 的变化曲线上看，什么基本不变、什么在缩放？",
       "options": [
-        "Samples per second 随更大的 effective batch 下降。",
-        "吞吐量会上升因为模型变快了。",
-        "Samples per second 在硬件上限附近饱和，而每次 optimizer step 的 wall time 随 accum_steps 线性增长；真正下降的是 optimizer steps per second。",
-        "两个指标都随 accum 线性增长。"
+        "Samples per second 接近硬件上限而饱和，每次 optimizer step 的 wall time 随 accum_steps 增长",
+        "Samples per second 随更大的 effective batch 急剧下降，因为每个 micro batch 都重复前向传播",
+        "Samples per second 和每次 optimizer step 的 wall time 都随 accum_steps 线性增长",
+        "Samples per second 随 accum 持续上升，因为每个 optimizer step 对每个样本做的工作更少"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "每个 micro batch 的 forward + backward 开销不变。累积买到的是每次 optimizer step 的统计平滑，而非原始吞吐量；这条曲线是对流行说法的有效现实检验。"
     }
   ]

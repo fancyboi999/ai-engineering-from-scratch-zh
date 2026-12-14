@@ -6,7 +6,7 @@ const path = require('node:path');
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 // 场景证据逐字节摘自这一版英文上游的手册。中文仓库已翻译这些手册，正文和行号都不同，
 // 所以比对只读 AIFS_EVIDENCE_ROOT 指向的上游快照，快照根目录的 .aifs-upstream-revision 必须等于此版本。
-const EVIDENCE_REVISION = '8fec9cc19ee7c73b92582899b5455333d30d718e';
+const EVIDENCE_REVISION = '31b15de75b93b3f679e68a6c970d9b6f01ea5f86';
 const BANK = 'interviews';
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LESSON = /^phases\/\d\d-[a-z0-9-]+\/\d\d-[a-z0-9-]+$/;

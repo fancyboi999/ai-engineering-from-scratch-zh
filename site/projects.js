@@ -413,7 +413,9 @@
   function updateProjectSeo(project, stage) {
     var title = (stage ? stage.title + ' - ' : '') + project.title + ' - 项目 - 从零开始学 AI 工程';
     var description = stage ? stage.summary : project.summary || project.tagline;
-    var canonical = 'https://aieng-zh.cn/project/' + project.id + '/' + (stage ? stage.id + '/' : '');
+    // 第 1 阶段与总览页渲染相同，canonical 归总览页；与 build.js writeProjectPages 保持一致。
+    var canonical = 'https://aieng-zh.cn/project/' + project.id + '/' +
+      (stage && stage !== project.stages[0] ? stage.id + '/' : '');
     document.title = title;
     var link = document.querySelector('link[rel="canonical"]');
     if (link) link.href = canonical;
@@ -438,7 +440,7 @@
       var crumbs = [{ '@type': 'ListItem', position: 1, name: '首页', item: 'https://aieng-zh.cn' },
         { '@type': 'ListItem', position: 2, name: '项目', item: 'https://aieng-zh.cn/projects.html' },
         { '@type': 'ListItem', position: 3, name: project.title, item: 'https://aieng-zh.cn/project/' + project.id + '/' }];
-      if (stage) crumbs.push({ '@type': 'ListItem', position: 4, name: stage.title, item: canonical });
+      if (stage) crumbs.push({ '@type': 'ListItem', position: 4, name: stage.title, item: 'https://aieng-zh.cn/project/' + project.id + '/' + stage.id + '/' });
       data['@graph'][1].itemListElement = crumbs;
       structured.textContent = JSON.stringify(data);
     }

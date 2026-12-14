@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const EVIDENCE_DIR = 'cheatsheets/evidence';
-const UPSTREAM_REVISIONS = new Set(['45fa4084de6ba2f88fa96a41e69efa2166f868b3', '3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a']);
+const UPSTREAM_REVISIONS = new Set(['45fa4084de6ba2f88fa96a41e69efa2166f868b3', '3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a', '31b15de75b93b3f679e68a6c970d9b6f01ea5f86']);
 const SHARED_FILES = new Set(['cheatsheets/topics.yaml']);
 const PAIR = /(?:^|[\s,;:(])([A-Za-z0-9][A-Za-z0-9_]*(?:\/[A-Za-z0-9_]+)?)\s*=\s*((?:\.\.\.\/)?[A-Za-z0-9_][A-Za-z0-9_.\-/]*)/g;
 const END = '(?![\\d:/A-Za-z_-]|\\.[\\dA-Za-z])';

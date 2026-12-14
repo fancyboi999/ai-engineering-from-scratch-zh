@@ -7,9 +7,9 @@
       "question": "ModelAdapter 接口最小可行的暴露面是什么？",
       "options": [
         "load_weights、generate、save_weights",
-        "complete、embed、classify、summarise",
+        "complete(prompt)、embed(text)、classify(text, labels)、summarise(document, length)",
         "generate(prompt, task)，返回文本外加可选的置信度和逐 token nll",
-        "init、login、generate、close"
+        "init(config)、login(token)、generate(prompt, task)，外加会话句柄上的 close()"
       ],
       "correct": 2,
       "explanation": "一个方法就能覆盖任何适配器。其余都是可选的装饰。runner 并不需要更丰富的接口面。"
@@ -19,8 +19,8 @@
       "question": "为什么 runner 接受一个 parallel 标志，而不是一律并行运行？",
       "options": [
         "并行执行需要 GPU",
-        "测试需要确定性的执行顺序；这个标志让它们能切回顺序执行",
-        "ThreadPoolExecutor 不在标准库里",
+        "测试需要确定性的执行顺序；这个标志让它们切回顺序执行",
+        "ThreadPoolExecutor 不在标准库里，所以这个标志保护一个可选的第三方 import",
         "在 CPython 里并行执行不安全"
       ],
       "correct": 1,
@@ -30,48 +30,48 @@
       "stage": "check",
       "question": "runner 是怎么为校准缓冲区确定「正确」标志的？",
       "options": [
-        "默认对 exact_match 风格的 metric 用阈值 1.0，对分级（graded）metric 用阈值 0.5",
-        "它用平均 bin 置信度",
-        "它调用适配器两次并比较输出",
-        "它用 Brier 分解"
+        "用任务的平均 bin 置信度，与固定截断值 0.9 比较来判断是否正确",
+        "用 Brier 分解成可靠性项和分辨率项，来区分对错",
+        "用不同种子调用适配器两次，比较两次输出是否字符串完全相等，相等即为正确，不等即为错误",
+        "exact_match 类 metric 阈值取 1.0，分级 metric 取 0.5"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "阈值是 metric 感知的：exact_match 风格的 metric 用接近 1.0 的截断，分级 metric 默认用 0.5。"
     },
     {
       "stage": "check",
       "question": "为什么 runner 要构建 EvalRun 记录再交给聚合器，而不是内联算出 leaderboard？",
       "options": [
-        "聚合器在 numpy 数组上比在 dataclass 上更快",
-        "JSON Schema 要求用 EvalRun",
-        "EvalRun 更省内存",
-        "这能让 runner 对聚合器无感知，并让 leaderboard 层独立演进而不用动 runner"
+        "它让 runner 对聚合器无感知，leaderboard 层可以独立演进而不用动 runner",
+        "JSON Schema 要求用 EvalRun，它校验 runner 退出时写到磁盘的信封",
+        "EvalRun 比 leaderboard 字典更省内存，因为每个任务行只存一个 float",
+        "计算 bootstrap 重采样时，聚合器在 numpy 数组上比在 dataclass 上更快"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "组合优于内联。runner 产出记录，聚合器掌管 leaderboard 的数学。每节课只负责一件事。"
     },
     {
       "stage": "check",
       "question": "最终 JSON 信封里那块 perplexity 的作用是什么？",
       "options": [
-        "它是校准报告的输入",
-        "它是从 bootstrap CI 算出来的",
-        "它承载每个模型在留出集上的语言建模数字，独立于任务打分",
-        "它是 leaderboard 排名所必需的"
+        "它由任务分数的 bootstrap CI 算出，并附在每个模型条目上",
+        "它是校准报告的输入，校准报告对每条预测的 perplexity 分 bin",
+        "leaderboard 排名需要它，榜单按 perplexity 升序给模型排序",
+        "它承载每个模型在留出集上的语言建模数字，独立于任务打分"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "perplexity 是放在 leaderboard 旁边，而不是嵌在里面。它用的是适配器逐次调用返回的 token NLL 和 token 数。"
     },
     {
       "stage": "post",
       "question": "这个自终止 demo 的「干净跑完」退出标准是什么？",
       "options": [
-        "每一对的 bootstrap CI 都不含零",
-        "每个模型的 ECE 都低于 0.05",
-        "每个任务都打分高于 0.9",
-        "每个任务都校验、都打分，校准已聚合，并且基于规则的适配器在 leaderboard 上严格高于随机适配器"
+        "在 leaderboard 运行中，每对模型、每个任务类别的 bootstrap CI 都不含零",
+        "每次运行中，基于规则的适配器每个任务都高于 0.9，随机适配器都高于 0.5",
+        "每个任务都校验、都打分，校准已聚合，基于规则的适配器在 leaderboard 上严格高于随机适配器",
+        "每个模型的 ECE 都低于 0.05，基于规则的适配器在留出文本上的 perplexity 低于 10"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "这个 demo 端到端地强制契约：每一层都跑过了，而最准的适配器也据此排在前面。"
     }
   ]

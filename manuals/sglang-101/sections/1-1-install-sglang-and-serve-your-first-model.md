@@ -8,12 +8,12 @@
 
 ## 准备环境 {#s-install-sglang-and-serve-your-first-model-what-you-need}
 
-- Linux，以及支持 CUDA 13 的 NVIDIA GPU 驱动。SGLang 0.5.22 只发布了 CUDA 13 的 wheel 和镜像 {{docs}}。
+- Linux，以及支持 CUDA 13 的 NVIDIA GPU 驱动。SGLang 1.0.0 只发布了 CUDA 13 的 wheel 和镜像 {{docs}}。
 - 至少 24 GB GPU 显存，用于运行本节的 `Qwen/Qwen3-8B`。显存更少时可改用 `Qwen/Qwen3-0.6B`。步骤相同，输出中的数值会变化。
 - 约 16 GB 可用磁盘空间，用于下载 `Qwen/Qwen3-8B` 权重。
 - 已安装 NVIDIA Container Toolkit 的 Docker，或 Python 3.11 及以上版本和 `uv`。
 
-本节的输出记录于一张 24 GB NVIDIA L4。每段输出都标明了对应的捕获文件，可逐行对照。
+**实测版本：SGLang 1.0.0 与 0.5.22。** 本节的 L4 输出都记录于一张 24 GB NVIDIA L4，SGLang 版本为 1.0.0。结尾的 Mac 结果来自 SGLang 0.5.22。将你的运行结果与记录逐行对照，计时行会有细微差别。
 
 ## 检查 GPU {#s-install-sglang-and-serve-your-first-model-check-the-gpu}
 
@@ -29,17 +29,17 @@ nvidia-smi
 
 选择一种安装方式。只有 GPU 驱动的机器适合用 Docker；如果机器已安装完整 CUDA 工具包（包括 `nvcc`），可以使用 uv。
 
-在只有驱动的 L4 主机上，`pip install sglang==0.5.22` 虽然没有报错，但随后启动服务时连续遇到四种不同的工具包缺失错误。[第 7.1 节](#s-operating-sglang)列出这四个错误和对应的修复方法。
+在只有驱动的 L4 主机上，`pip install sglang==0.5.22` 虽然没有报错，但随后启动服务时连续遇到四种不同的工具包缺失错误。同一主机安装 `sglang==1.0.0` 时也需要相同的修复。[第 7.1 节](#s-operating-sglang)列出这四个错误和对应的修复方法。1.0.0 的发布说明与此一致：PyPI 包需要系统中有 CUDA 工具包 13.0 或更新版本，镜像只需要驱动。
 
 ### 使用 Docker {#s-install-sglang-and-serve-your-first-model-with-docker}
 
 拉取本手册验证的版本：
 
 ```bash
-docker pull lmsysorg/sglang:v0.5.22
+docker pull lmsysorg/sglang:v1.0.0
 ```
 
-这里固定了版本标签。`latest` 会随新版本移动，而每个新版本都可能改变默认值。
+这里固定了版本标签。`latest` 会随新版本移动，而每个新版本都可能改变默认值。2026-12-05 时，`latest` 与 `v1.0.0` 是同一个镜像。
 
 ### 使用 uv {#s-install-sglang-and-serve-your-first-model-with-uv}
 
@@ -48,10 +48,10 @@ docker pull lmsysorg/sglang:v0.5.22
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install --prerelease=allow "sglang==0.5.22"
+uv pip install --prerelease=allow "sglang==1.0.0"
 ```
 
-保留 `--prerelease=allow`。SGLang 的某些依赖只发布预发行版；较旧的 uv 如果没有这个选项，可能悄悄安装 SGLang 0.5.9 {{docs}}。
+保留 `--prerelease=allow`，也保留精确的版本固定 `sglang==1.0.0`。SGLang 的某些依赖需要预发行版。0.12.0 之前的 uv 不会选择依赖所要求的预发行版，因此缺少这个选项时，固定版本的安装无法完成依赖解析。如果同时去掉版本固定，这样的 uv 会在没有任何警告的情况下安装 SGLang 0.5.9 {{docs}}。从 0.12.0 起，没有合适的稳定版时 uv 会选择预发行版。
 
 检查版本：
 
@@ -61,11 +61,11 @@ sglang version
 
 ```listing
 title: 已安装的版本
-source: capture/gpu/out-gb10/sglang-version.txt
+source: capture/gpu/out-l4/sglang-version.txt
 lang: text
 ---
 $ sglang version
-sglang version: 0.5.22
+sglang version: 1.0.0
 git revision: N/A
 ```
 
@@ -85,12 +85,12 @@ sglang serve --model-path Qwen/Qwen3-8B --host 127.0.0.1 --port 30000 \
 ```bash
 docker run --rm --gpus all --ipc=host --shm-size 32g -p 127.0.0.1:30000:30000 \
   -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
-  lmsysorg/sglang:v0.5.22 \
+  lmsysorg/sglang:v1.0.0 \
   sglang serve --model-path Qwen/Qwen3-8B --host 0.0.0.0 --port 30000 \
   --enable-cache-report --enable-metrics --mem-fraction-static 0.85
 ```
 
-记录中的运行使用 uv。Docker 命令参考了 SGLang 安装文档 {{docs}}。容器内的服务使用 `--host 0.0.0.0` 才能从容器外访问；`-p` 中的 `127.0.0.1:` 则将端口限制在本机。服务没有配置 API key，因此不要将它发布到网络接口。
+记录中的运行使用 uv，SGLang 版本为 1.0.0。Docker 命令参考了 SGLang 安装文档 {{docs}}。容器内的服务使用 `--host 0.0.0.0` 才能从容器外访问；`-p` 中的 `127.0.0.1:` 则将端口限制在本机。服务没有配置 API key，因此不要将它发布到网络接口。
 
 命令中的三个选项是我们的选择：
 
@@ -106,17 +106,17 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: 从启动日志截取五行；其间的导入、下载和警告信息略去。
 ---
-[2026-10-17 14:42:45] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
+[2026-12-05 15:30:40 PID2560356] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
 …
-[2026-10-17 14:43:36] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.31 GB
+[2026-12-05 15:31:12 PID2560356] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.39 GB
 …
-[2026-10-17 14:43:36] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
-[2026-10-17 14:43:37] Engine startup timings (s): load_weight=3.73, kv_cache_allocation=0.40, scheduler_e2e=59.11, cuda_graph={prefill=48.33, decode=2.61, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=69.10
+[2026-12-05 15:31:12 PID2560356] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
+[2026-12-05 15:31:12] Engine startup timings (s): load_weight=3.64, kv_cache_allocation=0.45, scheduler_e2e=40.48, cuda_graph={prefill=29.33, decode=2.13, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=51.63
 …
-[2026-10-17 14:43:38] The server is fired up and ready to roll!
+[2026-12-05 15:31:14] The server is fired up and ready to roll!
 ```
 
-权重已在磁盘上，所以加载只花了 3.73 秒；但启动仍约需一分钟，其中 48.33 秒用于捕获 prefill 的 CUDA graph。同一台机器再次启动时，可以复用 `~/.cache/sglang` 中编译好的内核。
+权重已在磁盘上，所以加载只花了 3.64 秒。启动仍用了约 52 秒，其中一半以上（29.33 秒）用于捕获 prefill 的 CUDA graph。在 0.5.22 上，同一张卡的同样启动用了 69 秒，其中 prefill graph 捕获占 48.33 秒。同一台机器再次启动时，可以复用 `~/.cache/sglang` 中编译好的内核。
 
 ### 服务启动失败时 {#s-install-sglang-and-serve-your-first-model-if-the-server-does-not-start}
 
@@ -158,7 +158,7 @@ note: 从 /generate 响应截取；省略 token ID、请求 ID，以及 e2e_late
     "completion_tokens": 12,
     "cached_tokens": 2,
 …
-    "e2e_latency": 0.7252887019421905,
+    "e2e_latency": 0.7250392073765397,
 ```
 
 温度设为 0 时，`Qwen/Qwen3-8B` 可能会生成与记录完全相同的文本。回答在 12 个 token 后停止，因为请求就要求生成 12 个；`finish_reason` 显示停止原因为 `length`。
@@ -196,10 +196,14 @@ note: 从 /v1/chat/completions 响应截取；省略 ID、时间戳和元数据�
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "reasoning_tokens": 0
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
 ```
 
-问题包含七个英文单词，转换后是 21 个 prompt token。聊天模板在消息前后加入角色标记，规划上下文长度时也要计入它们。`"enable_thinking": false` 关闭 Qwen3 的思考模式，因此答案只有一个词，`reasoning_tokens` 为 0。
+问题包含七个英文单词，转换后是 21 个 prompt token。聊天模板在消息前后加入角色标记，规划上下文长度时也要计入它们。`"enable_thinking": false` 关闭 Qwen3 的思考模式，因此答案只有一个词，`reasoning_tokens` 为 0。1.0.0 的 usage 块还总会包含 `completion_tokens_details`，在 OpenAI 使用的位置重复给出 `reasoning_tokens` {{code}}。
 
 现在用 Python 的 OpenAI 客户端发送相同请求：
 
@@ -225,24 +229,27 @@ print(response.choices[0].message.content)
 
 ## 在 Apple silicon Mac 上运行 {#s-install-sglang-and-serve-your-first-model-on-an-apple-silicon-mac}
 
-SGLang 也能通过 MLX 后端在 Apple silicon 上运行。你需要 macOS 14 或更新版本，以及约 8 GB 可用磁盘空间。从固定标签安装带 MLX extra 的 SGLang：
+SGLang 也能通过 MLX 后端在 Apple silicon 上运行。你需要 macOS 14 或更新版本，以及约 8 GB 可用磁盘空间。从固定标签安装带 MLX extra 的 SGLang 1.0.0：
 
 ```bash
-git clone --branch v0.5.22 --depth 1 https://github.com/sgl-project/sglang.git
+git clone --branch v1.0.0 --depth 1 https://github.com/sgl-project/sglang.git
 cd sglang
 uv venv -p 3.12 .venv && source .venv/bin/activate
 cp python/pyproject_other.toml python/pyproject.toml
 uv pip install -e "python[srt_mps]"
 ```
 
-在记录所用的 Mac 上，安装耗时 3 分 15 秒。使用小型 4-bit 模型启动服务：
+在记录所用的 Mac 上，安装 0.5.22 耗时 3 分 15 秒。使用小型 4-bit 模型启动服务：
 
 ```bash
 SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit \
-  --disable-cuda-graph --enable-cache-report --mem-fraction-static 0.4
+  --disable-decode-cuda-graph --disable-prefill-cuda-graph \
+  --enable-cache-report --mem-fraction-static 0.4
 ```
 
-随后发送上面的同一个 `/generate` 请求。记录中的 Mac 回答为 " Paris, and the capital of Germany is Berlin. The capital"。小模型生成的文本不同，token 数相同。如果这台 Mac 还用于其他工作，应设置 `--mem-fraction-static`。[第 3.2 节](#s-mem-fraction-static-and-startup-sizing)展示未设置时遇到的崩溃。
+两个 graph 选项依据 1.0.0 文档中的 Apple 页面 {{docs}}。我们的 Mac 运行使用的是 `--disable-cuda-graph`：0.5.22 接受它，1.0.0 会在启动时拒绝它。我们的 Mac 结果来自那次 0.5.22 运行。
+
+随后发送上面的同一个 `/generate` 请求。在 0.5.22 上，记录中的 Mac 回答为 " Paris, and the capital of Germany is Berlin. The capital"。小模型生成的文本不同，token 数相同。如果这台 Mac 还用于其他工作，应设置 `--mem-fraction-static`。[第 3.2 节](#s-mem-fraction-static-and-startup-sizing)展示未设置时遇到的崩溃。
 
 ```takeaways
 - 在安装命令和镜像标签中固定 SGLang 版本。
@@ -252,4 +259,4 @@ SGLANG_USE_MLX=1 sglang serve --model-path mlx-community/Qwen3-0.6B-4bit \
 - 修改设置前，先将第一次回答与记录中的结果对照。
 ```
 
-来源： capture/gpu/out-gb10/sglang-version.txt, capture/gpu/out-l4/server-default.command.txt, capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/generate.txt, capture/gpu/out-l4/environment.json, capture/one_request.py, capture/gpu/incidents/l4-toolchain-failures.txt, capture/out/generate.txt; docs/docs/get-started/install.mdx 和 docs/docs/get-started/quickstart.mdx，v0.5.22; docs/docs/hardware-platforms/apple_metal.mdx 和 python/pyproject_other.toml，v0.5.22.
+来源： capture/gpu/out-l4/sglang-version.txt, capture/gpu/out-l4/server-default.command.txt, capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/generate.txt, capture/gpu/out-l4/environment.json, capture/one_request.py, capture/gpu/incidents/l4-toolchain-failures.txt, capture/out/generate.txt; docs/docs/get-started/install.mdx 和 docs/docs/get-started/quickstart.mdx，v1.0.0; docs/docs/hardware-platforms/apple_metal.mdx 和 python/pyproject_other.toml，v1.0.0; python/sglang/srt/entrypoints/openai/protocol.py（UsageInfo），v1.0.0; SGLang v1.0.0 发布说明（安装）; Docker Hub 标签 latest 和 v1.0.0，2026-12-05 读取; L4 捕获文件记录于 SGLang 1.0.0，Mac 捕获文件记录于 SGLang 0.5.22; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

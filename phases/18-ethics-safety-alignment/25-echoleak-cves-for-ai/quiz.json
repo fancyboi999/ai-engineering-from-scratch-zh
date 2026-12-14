@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "以下哪一项最能描述 EchoLeak（CVE-2025-32711）？",
       "options": [
-        "NPU 中的一个硬件漏洞",
-        "Microsoft 365 Copilot 中的一个零点击 AI 命令注入缺陷（CVE-2025-32711，CVSS 9.3），导致未授权的网络信息泄露，并经由 CSP 白名单/可信的 Microsoft 域名外泄",
-        "一种通过长上下文样本填塞的越狱",
-        "一次针对 PyPI 的供应链攻击"
+        "神经处理单元中的硬件漏洞，本地攻击者可通过共享缓存时序侧信道读取其他租户的模型权重，利用需要物理或本地访问权限，且只影响特定型号的芯片",
+        "Microsoft 365 Copilot 中的零点击 AI 命令注入缺陷（CVSS 9.3），致未授权信息泄露，经 CSP 白名单内的可信域名外泄",
+        "针对 PyPI 包索引的供应链攻击：仿冒的 Copilot SDK 包在安装后运行脚本，窃取开发者令牌并上传到恶意服务器，受害者是开发者而非终端用户",
+        "通过长上下文样本填塞的越狱：在有害请求前放置数百轮伪造的助手对话，使模型无视安全训练而顺从该请求，攻击者需要直接与模型对话"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "是什么让 EchoLeak 成为「零点击」？",
       "options": [
-        "它运行在操作系统内核中",
-        "受害者无需打开邮件；Copilot 会在日常查询中把它作为 RAG 上下文检索进来，注入的指令随即执行",
-        "它需要点击三次但无需输入",
-        "它要求用户点击 Teams 聊天中的一个链接"
+        "它运行在操作系统内核中，因此攻击不涉及任何应用程序",
+        "受害者无需打开邮件；Copilot 把它作为 RAG 上下文检索并执行",
+        "它需要受害者在同意对话框中点击三次，但无需输入",
+        "它要求用户点击攻击者在 Teams 聊天消息中发来的链接"
       ],
       "correct": 1,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "Aim Labs 把 EchoLeak 归类为「LLM 作用域越界（LLM Scope Violation）」。哪三个边界必须各自独立加以控制？",
       "options": [
-        "输入、模型、GPU",
-        "检索（retrieval）、作用域（scope）、输出（output）",
-        "prompt、响应、日志",
-        "网络、磁盘、内存"
+        "输入、模型、GPU 三个边界",
+        "检索、作用域、输出三个边界",
+        "prompt、响应、日志三个边界",
+        "网络、磁盘、内存三个边界"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Microsoft/GitHub 如何修复 CamoLeak（CVSS 9.6，GitHub Copilot Chat）？",
       "options": [
-        "在 Copilot Chat 中完全禁用图像渲染（代价：可用性），因为另一条攻击面无法被界定",
-        "增大上下文尺寸",
-        "添加了一个 XPIA prompt 注入过滤器",
-        "把模型切换为 Llama Guard"
+        "在 Copilot Chat 中禁用图像渲染，以可用性换取可界定的攻击面",
+        "增大上下文尺寸，把注入的文本挤出活动窗口",
+        "添加 XPIA prompt 注入过滤器，并对所有用户保持图像渲染开启",
+        "把底层模型切换为 Llama Guard，筛查它发出的每个图像请求"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "EchoLeak 的披露揭示了严重性评级校准方面的什么模式？",
       "options": [
-        "所有 AI CVE 都自动被评为 10.0",
-        "厂商高估了初始的 CVSS 分数",
-        "严重性评级仅由 OWASP 决定",
-        "厂商最初把 EchoLeak 评为低危（信息泄露）；Aim Labs 的 MFA 验证码外泄概念验证把评级升级到 9.3 —— 防御方必须推动为 AI 专属漏洞提供全面的 PoC"
+        "所有 AI CVE 都自动评为 10.0",
+        "厂商高估了最初的 CVSS 分数，独立评审者发现概念验证除租户的公开元数据外什么也无法外泄，随后下调了评级",
+        "严重性评级只由 OWASP 决定，因此厂商必须等 OWASP LLM Top 10 工作组发布评分，才能给 AI 产品的 CVE 指定任何严重性",
+        "厂商起初把 EchoLeak 评为低危；Aim Labs 的 MFA 验证码外泄概念验证将评级升至 9.3，防御方必须为 AI 专属漏洞推动全面的 PoC"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "截至 2024/2025 年，NIST 和 OWASP 如何给 prompt 注入排位？",
       "options": [
-        "NIST AI SPD 2024 把 prompt 注入定性为生成式 AI 的一项重大信息安全风险；OWASP 2025 把它排为 LLM01（应用层首要威胁）",
-        "两者都仅称其为二级（Tier-2）风险",
-        "NIST：超出范围；OWASP：未列入",
-        "NIST：轻微；OWASP：列表垫底"
+        "NIST AI SPD 2024 视其为生成式 AI 的重大信息安全风险；OWASP 2025 排为 LLM01（应用层首要威胁）",
+        "两者都只称其为二级（Tier-2）风险，排在数据投毒和供应链问题之后，两份文档及附录都没有专门的缓解指南",
+        "NIST：超出其生成式 AI 指南的范围；OWASP：未列入它为 LLM 应用排序的任何应用层风险项目，也没有提及",
+        "NIST：轻微问题，放在附录；OWASP：排在 LLM 列表末位，是优先级最低的应用层威胁之一，几乎无需处理"
       ],
       "correct": 0,
       "explanation": ""

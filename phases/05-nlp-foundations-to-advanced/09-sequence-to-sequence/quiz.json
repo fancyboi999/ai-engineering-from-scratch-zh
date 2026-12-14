@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在 2014 年风格的 seq2seq 模型中，编码器的作用是什么？",
       "options": [
-        "读取源序列并产生一个固定大小的、概括它的上下文向量",
-        "计算注意力权重",
-        "生成目标 token",
-        "执行 beam search"
+        "读取源序列，产生一个固定大小的上下文向量",
+        "对解码器过去的输出计算注意力权重",
+        "对候选目标译文做束搜索",
+        "从源序列一步一步生成目标 token"
       ],
       "correct": 0,
       "explanation": "编码器 RNN 把源序列压缩成一个最终隐藏状态，供解码器使用。"
@@ -18,22 +18,22 @@
       "stage": "pre",
       "question": "seq2seq 训练中的 teacher forcing 是什么？",
       "options": [
-        "手动标注每个解码步",
-        "把真实的上一个 token（而非模型的预测）作为解码器输入喂入",
-        "在推理时增加一个 teacher 网络",
-        "把 batch size 翻倍"
+        "把真实的上一个 token 作为解码器输入喂入",
+        "随着损失下降，每个 epoch 把批大小翻倍",
+        "在推理时加一个教师网络来指导解码器",
+        "让人工审核员手动给每个解码步骤打标签"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "teacher forcing 通过使用真实的上一个 token 来稳定训练；没有它，早期错误会级联放大。"
     },
     {
       "stage": "check",
       "question": "为什么固定上下文向量的 seq2seq 准确率会随输入长度增长而下降？",
       "options": [
-        "词汇表变得太大",
-        "padding token 累积",
-        "关于源序列的全部信息都必须塞进单个固定大小的编码器隐藏状态，在长输入上会丢失细节",
-        "交叉熵发散"
+        "词汇表变得太大，输出 softmax 层放不下",
+        "一旦目标序列超过五十个 token，交叉熵就会发散",
+        "整个源序列都必须塞进一个固定大小的状态，丢失细节",
+        "填充 token 在编码器状态里累积，淹没了内容"
       ],
       "correct": 2,
       "explanation": "固定上下文向量的瓶颈意味着长输入无法被无损概括。"
@@ -42,34 +42,34 @@
       "stage": "check",
       "question": "什么是曝光偏差（exposure bias）？",
       "options": [
-        "编码器嵌入中的偏差",
-        "标注员意见分歧",
-        "来自类别不平衡的偏差",
-        "训练时用真实 token，推理时却从模型自身预测生成，由此产生的训练/推理差距"
+        "目标词汇表不平衡导致的对高频类别的偏差",
+        "标注员对该保留哪个参考译文的意见分歧",
+        "一种差距：训练用真实 token，推理用模型自己的",
+        "编码器 embedding 里从预训练文本来源继承来的偏差"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "模型在训练时从未练习过从自己的错误中恢复，所以推理时错误会级联放大。"
     },
     {
       "stage": "check",
       "question": "为什么对于生成任务，beam search 常常优于贪心解码？",
       "options": [
-        "beam search 降低了损失",
-        "beam search 避免了曝光偏差",
-        "beam search 更快",
-        "beam search 在每一步保留 top-k 个部分序列存活，而不是不可逆地认定某一个 token"
+        "它保留 top-k 个部分序列，而不是过早认定",
+        "beam search 通过平滑标签目标来降低训练损失",
+        "beam search 通过从真实标签采样来避免曝光偏差",
+        "beam search 更快，因为每步展开的候选更少"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "贪心每步即认定；beam search 探索多个假设，再挑出最优的完整序列。"
     },
     {
       "stage": "post",
       "question": "哪个架构家族取代了 RNN seq2seq 用于通用生成任务？",
       "options": [
-        "朴素贝叶斯",
-        "一维 CNN",
-        "Transformer 编码器-解码器模型（BART、T5、mBART、NLLB）",
-        "图神经网络"
+        "基于 n-gram 计数特征、用朴素贝叶斯做分类的整句生成模型",
+        "一维 CNN，在字符序列上逐层卷积",
+        "Transformer 编码器-解码器（BART、T5、mBART、NLLB）",
+        "在依存树和解析图上运行、逐节点传递信息的图神经网络"
       ],
       "correct": 2,
       "explanation": "Transformer 编码器-解码器抛弃了循环结构，如今主导着生成任务。"
@@ -78,24 +78,24 @@
       "stage": "post",
       "question": "scheduled sampling 做什么？",
       "options": [
-        "给嵌入加入随机噪声",
-        "对训练集重新排序",
-        "调度学习率衰减",
-        "在训练过程中逐步退火降低 teacher-forcing 比例，让模型学会从自己的预测中恢复"
+        "随 epoch 把训练集按由易到难重排",
+        "训练过程中逐步降低 teacher-forcing 比例",
+        "随着采样损失趋平，调度学习率衰减",
+        "按递减的调度给 embedding 加随机噪声"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "scheduled sampling 逐渐混入模型预测，以弥合训练/推理的差距。"
     },
     {
       "stage": "post",
       "question": "为什么仅用贪心解码对面向用户的生成往往会失败？",
       "options": [
-        "贪心可能重复或陷入循环，且无法从一个局部好但全局差的 token 选择回溯",
-        "它无法使用嵌入",
-        "它总是先选 <EOS>",
-        "它需要更多内存"
+        "序列太长无法完成时，它总是先选 <EOS>",
+        "它无法使用已生成 token 的 embedding",
+        "它会重复，且无法从局部最优但糟糕的 token 回溯",
+        "它比 beam search 需要更多内存来存储候选"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "贪心解码每步不可逆的选择会导致循环和重复，除非配合 beam search 或采样。"
     }
   ]

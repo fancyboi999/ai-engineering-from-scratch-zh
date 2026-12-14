@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "哪个 MCP 字段可安全地用作经过认证的 client 身份？",
       "options": [
-        "clientCapabilities",
         "clientInfo.name",
         "clientInfo.version",
-        "没有任何对端自行声明的 clientInfo 字段"
+        "没有任何对端自行声明的 clientInfo 字段",
+        "随每个请求发送的 clientCapabilities"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "Client 信息和 capability 是协议元数据，不是认证证据。"
     },
     {
       "stage": "check",
       "question": "批准一个工具后，gateway 应该对什么做哈希？",
       "options": [
-        "当前 session 标识符",
-        "仅 server 展示名称",
-        "仅工具名称",
-        "规范化后的完整 descriptor，包括描述、schema 和相关 annotation"
+        "当前 session 标识符，以及批准请求发出的具体时间点",
+        "server 展示名称，以及批准该工具的具体日期和时间点",
+        "工具名称，以及目录中显示的 server 展示名称和描述文字",
+        "规范化的完整 descriptor（描述、schema、annotation）"
       ],
       "correct": 3,
       "explanation": "完整 descriptor 钉定可以检测只对描述做哈希会漏掉的 schema 和 annotation 变更。"
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "gateway 应如何暴露两个都叫 search 的 backend 工具？",
       "options": [
-        "让模型推断 server",
-        "使用稳定的限定名称，例如 notes.search 和 issues.search",
-        "随机选择一个 backend",
-        "保留最后发现的工具"
+        "用稳定的限定名称，如 notes.search 和 issues.search",
+        "保留最后发现的那个工具，并丢弃先前已发现的重名工具",
+        "让模型根据工具描述去推断出这个调用对应的正确 server",
+        "每次调用随机选一个 backend，并把这个选择一直缓存下来"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "限定名称让路由、批准、审计和 header 验证都指向同一个稳定工具。"
     },
     {
       "stage": "check",
       "question": "哪些 client capability 声明支持 MCP form elicitation？",
       "options": [
-        "只有启用了 form 的协议 session",
-        "隐式的 elicitation: {} 或显式的 elicitation: {form: {}} 都可以",
-        "任何非空的 extensions 对象",
-        "只有 elicitation.url"
+        "只有显式声明 elicitation: {url: {}} 才算数，其他都不行",
+        "隐式 elicitation: {} 或显式 elicitation: {form: {}} 均可",
+        "任何非空的 extensions 对象，无论其中含有什么 extensions 键",
+        "只有 client 以启用 form 模式打开的协议 session 才可以"
       ],
       "correct": 1,
       "explanation": "空的 elicitation 对象隐式支持 form，而 form: {} 明确声明了它。仅 URL 支持不足以请求 form。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "为什么 requestState 必须受到完整性保护并绑定到精确参数？",
       "options": [
-        "用于替代 OAuth",
-        "让 JSON 更小",
-        "用于选择缓存范围",
-        "阻止 client 将确认复用或篡改到另一项操作"
+        "在之后的请求中证明用户是谁，以替代 OAuth",
+        "让 JSON 更小，使重试请求发送起来更省",
+        "用于选择发回给 client 的响应的缓存范围",
+        "阻止 client 篡改或把确认复用到另一项操作"
       ],
       "correct": 3,
       "explanation": "requestState 要经过不可信对端往返，因此 server 必须检测篡改和上下文变更。共享的原子 nonce claim 可防止它在 handler 实例之间被复用。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "现代 gateway 的正确顺序是什么？",
       "options": [
-        "认证、验证连线和 header、检查 capability 兼容性、授权，然后执行",
-        "创建 session，按发现顺序路由，然后授权",
-        "将已声明 capability 视为权限",
-        "信任 clientInfo，执行，然后审计"
+        "认证、验证请求、检查 capability、授权，然后执行",
+        "创建 session，按发现顺序路由，授权，然后审计并执行",
+        "将已声明 capability 视为权限，认证，然后执行调用",
+        "信任 clientInfo，执行调用，事后审计，失败时再撤销"
       ],
       "correct": 0,
       "explanation": "必须在授权和执行之前解决连线歧义和身份问题。"

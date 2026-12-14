@@ -18,12 +18,12 @@
       "stage": "check",
       "question": "本课推荐用 AWS 侧的哪个特性来预置容器镜像，从而消除「第 2 步：拉取镜像」？",
       "options": [
-        "仅 EBS 卷快照",
-        "ECS 任务定义",
-        "从 EC2NodeClass 引用的 Bottlerocket 双卷架构",
-        "Spot 队列调度（fleet placement）"
+        "启动后手动挂到每个节点上的 EBS 卷快照集合",
+        "EC2NodeClass 引用的 Bottlerocket 双卷架构",
+        "带镜像拉取穿透缓存设置的 ECS 任务定义条目",
+        "Spot 队列放置组，在每个节点上预先拉取并常驻镜像"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
@@ -42,22 +42,22 @@
       "stage": "check",
       "question": "为什么在线迁移在节点之间传输输入 token，而不是 KV 缓存？",
       "options": [
-        "输入 token 的熵更大",
-        "在线迁移是 GDPR 的强制要求",
-        "在目标节点上重算 KV 比通过网络传输数 GB 的 KV 缓存更便宜",
-        "KV 缓存是加密的，无法移动"
+        "输入 token 的熵更大，所以传输时比 KV 张量压缩得更好",
+        "在目标节点上重算 KV，比通过网络搬运数 GB 的 KV 缓存更便宜",
+        "KV 缓存按节点加密，密钥无法与目标节点共享",
+        "GDPR 要求在线迁移，因为它禁止移动缓存的 attention 状态"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "哪一层 serverless 方案通过保持至少一个副本存活，用直接的 GPU 成本换取可预测的就绪状态？",
       "options": [
-        "在线迁移",
-        "Bottlerocket 预置",
+        "在线迁移，把运行中的请求迁到别的节点",
+        "Bottlerocket 预置，提前准备好节点镜像",
         "min_workers >= 1 的暖池（warm pool）",
-        "分层加载"
+        "分层加载，按层逐步把权重读入显存"
       ],
       "correct": 2,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课说冷启动缓解必须跨多层叠加，而不是只挑选单一工具？",
       "options": [
-        "没有任何单一层能消除每一个步骤（节点配置、镜像拉取、权重加载、引擎初始化）；叠加多层才能压缩每一步",
-        "全部五层都打包在 vLLM 里",
-        "这是监管要求",
-        "Modal 拥有整个技术栈"
+        "没有单一层能消除每个步骤，叠加多层才能压缩每一步",
+        "五层全部打包在 vLLM 里，每层只需一个开关就能启用",
+        "这是 SOC 2 对任何自动扩缩 GPU 负载的监管要求",
+        "Modal 拥有整个技术栈，所以任何其他层都会与它的调度器冲突"
       ],
       "correct": 0,
       "explanation": ""

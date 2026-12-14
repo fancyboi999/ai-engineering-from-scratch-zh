@@ -6,24 +6,24 @@
       "stage": "pre",
       "question": "什么是间接 prompt 注入（indirect prompt injection）？",
       "options": [
-        "模型误点击",
-        "用户直接输入「忽略所有规则」",
-        "嵌入在 agent 检索到的数据（页面、PDF、邮件、记忆笔记）中的指令，在摄入时覆盖开发者 prompt",
-        "system prompt 里的一个笔误"
+        "用户直接在聊天框输入「忽略所有规则」来覆盖开发者 prompt",
+        "藏在检索到的数据（页面、PDF、邮件、记忆笔记）中、覆盖开发者 prompt 的指令",
+        "模型在渲染页面上误点击，因坐标错误触发错误动作",
+        "system prompt 里的笔误，改变模型摄入时对开发者指令的理解"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Greshake 等人提出了间接 prompt 注入：攻击者可控的被检索内容携带指令。"
     },
     {
       "stage": "pre",
       "question": "本课说处理被检索来的 prompt 等同于什么？",
       "options": [
-        "一次纯函数调用",
-        "一次静态分析",
-        "言论自由",
-        "在 agent 的工具使用面上执行任意代码"
+        "关乎模型在网页中读到内容的言论自由问题",
+        "在 agent 的工具使用面上执行任意代码",
+        "对主机没有副作用的纯函数调用",
+        "对 agent 工具定义做的一次静态分析"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Greshake 的框架：被检索来的指令能触达 agent 有权访问的任何工具。"
     },
     {
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "PVE 代表什么？",
       "options": [
-        "Provider-Verifier-Encoder",
-        "Prompt-Validator-Executor：在昂贵的主模型提交之前，对每次工具调用运行一个廉价快速的校验器",
-        "Pre-Vectorize-Embed",
-        "Plan-Verify-Execute，一种 HTN 方言"
+        "Provider-Verifier-Encoder：对每次调用的模型输出做验证和编码的厂商管线",
+        "Prompt-Validator-Executor：在主模型提交前，廉价的校验器检查每次工具调用",
+        "Pre-Vectorize-Embed：每次 embedding 调用前先向量化内容的预处理步骤",
+        "Plan-Verify-Execute，HTN 方言，符号规划器在运行每步前先验证"
       ],
       "correct": 1,
       "explanation": "PVE 在主模型提交之前，用一个廉价校验器包裹每次工具调用。"
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "为什么「system prompt 说要忽略不可信指令」是不够的？",
       "options": [
-        "它被加密了",
-        "它太短",
-        "提供商会剥离它",
-        "那是指令遵循，不是强制执行；模型仍可能被足够有说服力的注入内容覆盖"
+        "它在请求中被加密，模型运行时无法读取该指令",
+        "它依赖指令遵循而非强制执行；有说服力的注入文本仍可覆盖它",
+        "它太短；模型会忽略短于固定 token 数的任何 system 指令",
+        "模型读 system prompt 之前，提供商就把它从请求中剥离了"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "真正的防御需要来源标记、允许列表、每步安全和 PVE 式校验，而不只是 prompt。"
     },
     {
       "stage": "post",
       "question": "什么是对被检索记忆的过度信任（overtrust of retrieved memory）？",
       "options": [
-        "昨天的 agent 写了一条被投毒的记忆笔记；今天的 agent 读到它并重新执行了那个注入",
-        "缓存太激进",
-        "加载了错误的模型",
-        "忘了清理索引"
+        "昨天的 agent 写了被投毒的笔记；今天的 agent 读到后重新执行注入",
+        "缓存过于激进，源已过期后 agent 仍复用旧答案",
+        "agent 崩溃重启后，把错误版本的模型检查点加载进了内存，导致行为异常",
+        "忘了清理索引，过时的记忆条目堆积并拖慢检索"
       ],
       "correct": 0,
       "explanation": "持久记忆投毒意味着：如果记忆被当作可信，注入就会跨会话存活。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "本课建议给每一段内容附加什么元数据？",
       "options": [
-        "一个加密密钥",
-        "一个来源标记：user_message vs tool_output vs retrieved；校验器拒绝被检索内容中的指令",
-        "一个 token 计数",
-        "只一个时间戳"
+        "只有一个时间戳，记录内容是何时被获取的，据此丢弃已经过期的内容块",
+        "来源标记（user_message、tool_output、retrieved），拒绝检索内容里的指令",
+        "一个加密密钥，使每个内容块都被签名，摄入时即可发现篡改，并拒绝被篡改的内容块及其来源",
+        "每个内容块的 token 数，超出预算时先裁掉最旧的内容块，再裁掉体积最大的几个块"
       ],
       "correct": 1,
       "explanation": "来源标记（provenance tagging）让校验器按内容的信任级别来对待它。"

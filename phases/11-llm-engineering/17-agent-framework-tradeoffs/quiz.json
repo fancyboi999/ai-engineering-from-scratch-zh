@@ -17,10 +17,10 @@
       "stage": "post",
       "question": "为什么由 LLM 选择的路由比显式路由每轮花费更多 token？",
       "options": [
-        "每一轮都有一次 planner LLM 调用来挑选下一步，为每个决策增加 prompt 和 completion token。",
-        "它把整个对话历史发给一个验证模型。",
-        "它并行预取下一个节点以对冲延迟。",
-        "它为 crew 中的每个 agent 复制工具列表。"
+        "每轮一次 planner LLM 调用挑选下一步，增加 token。",
+        "它每一轮都把整个对话历史发给一个单独的验证模型，再取回结果。",
+        "它并行预取下一个节点以对冲延迟，并丢弃用不上的结果，浪费算力。",
+        "它在每个任务 prompt 之外，还为 crew 中的每个 agent 复制工具列表。"
       ],
       "correct": 0,
       "explanation": ""
@@ -29,12 +29,12 @@
       "stage": "post",
       "question": "代码审查中的提议者-批评者（proposer-critic）对话，天然地映射到哪个框架的核心抽象？",
       "options": [
+        "带 manager agent 的 CrewAI 顺序式 Crew",
         "AutoGen 的 GroupChat / ConversableAgent 配对",
-        "Agno 的带工具的单个 Agent",
-        "CrewAI 的顺序式 Crew",
-        "LangGraph 的 StateGraph"
+        "带条件边的 LangGraph StateGraph",
+        "附带工具列表的 Agno 单个 Agent"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
@@ -53,10 +53,10 @@
       "stage": "post",
       "question": "你有一个两次调用的摘要器：取文本、做摘要。哪个选项是正确的框架选择？",
       "options": [
-        "带 researcher + summarizer 角色的 CrewAI —— 角色让它更清晰。",
-        "纯 Python 加提供商 SDK —— 对于微型流水线，不用框架就是最快的框架。",
-        "AutoGen GroupChat —— 两个 agent 可以争论哪个摘要最好。",
-        "LangGraph StateGraph —— 为了可靠性总是用框架。"
+        "带 researcher 和 summarizer 角色的 CrewAI：角色让流水线更清晰。",
+        "纯 Python 加提供商 SDK；微型流水线不需要框架。",
+        "AutoGen GroupChat：两个 agent 可以争论到对最佳摘要达成一致。",
+        "LangGraph StateGraph：为了可靠性总是用框架，哪怕只有两次调用。"
       ],
       "correct": 1,
       "explanation": ""

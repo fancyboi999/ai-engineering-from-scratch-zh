@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 提问或分享想法
+    url: https://github.com/fancyboi999/ai-engineering-from-scratch-zh/discussions
+    about: 学习问题、学习方法，以及需要先听取社区意见的想法。
+  - name: 私下报告安全漏洞
+    url: https://github.com/fancyboi999/ai-engineering-from-scratch-zh/security/advisories/new
+    about: 漏洞、泄露的密钥或学习者私人数据，不要发公开 issue。
+  - name: 用网站表单把工具提交到工具全景
+    url: https://aieng-zh.cn/landscape#add
+    about: 收录工具最快的方式，表单会自动为你生成 Pull Request。
+  - name: 贡献者指南
+    url: https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/AGENTS.md
+    about: 仓库结构、规则，以及开 Pull Request 前要运行的检查命令。

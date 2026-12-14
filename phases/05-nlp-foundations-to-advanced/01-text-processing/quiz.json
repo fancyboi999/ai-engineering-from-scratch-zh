@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "为什么词形还原通常需要一个词性标签？",
       "options": [
-        "为了减少内存占用",
-        "提速",
-        "处理 Unicode",
-        "语法上下文能消歧像 'better'（形容词）与 'better'（动词）这样的形式"
+        "Unicode 规范化对名词和动词不同",
+        "标签让词形还原器缓存结果，运行更快",
+        "标签能把 'better' 消歧为形容词还是动词",
+        "速度，因为带标签的词会跳过词典查找"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "词元（lemma）取决于语法角色；没有词性标签，查找就会有歧义。"
     },
     {
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "NLP 预处理中的“训练/推理不匹配”是指什么？",
       "options": [
-        "一个 GPU 内存问题",
-        "训练与服务（serving）施加了不同的预处理，导致模型在推理时看到陌生的分布",
-        "在一个 notebook 中混用多个 tokenizer 库",
-        "训练和测试之间 batch size 不同"
+        "在同一个 notebook 里混用 tokenizer 库会损坏保存的检查点",
+        "训练和测试使用不同的批大小会改变所学权重",
+        "训练和服务对文本的预处理不同，所以推理时输入发生偏移",
+        "训练序列比服务序列长时，GPU 会内存不足"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "训练与推理使用不同的预处理是生产环境 NLP 最常见的故障。"
     },
     {
       "stage": "post",
       "question": "在 transformer 流水线中，你应该选用哪种工具来替代经典预处理？",
       "options": [
-        "spaCy 的 en_core_web_sm",
-        "一个正则表达式 tokenizer",
-        "模型自带的 tokenizer（例如通过 tokenizers / transformers）",
-        "NLTK 的 word_tokenize"
+        "spaCy en_core_web_sm",
+        "手写的正则 tokenizer",
+        "模型自带的 tokenizer",
+        "NLTK word_tokenize"
       ],
       "correct": 2,
       "explanation": "transformer 模型会配套发布一个 tokenizer；经典预处理被绕过。"
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "为什么要在 requirements 中固定（pin）NLTK 和 spaCy 的版本？",
       "options": [
-        "新版本更慢",
-        "tokenizer 和 lemmatizer 的行为会在小版本之间发生变化，悄悄改变训练分布",
-        "许可证兼容性",
-        "旧版本支持更多语言"
+        "新版本增加了额外的流水线阶段，明显拖慢推理",
+        "tokenizer 输出在小版本之间会变化，悄悄改变特征",
+        "旧版本自带的语言模型，新版本已完全弃用",
+        "新版本改用了禁止商业再分发的许可证"
       ],
       "correct": 1,
       "explanation": "库升级可能改变分词输出，从而偏离训练分布。"

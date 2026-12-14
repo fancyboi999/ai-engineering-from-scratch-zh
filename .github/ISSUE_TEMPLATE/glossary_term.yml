@@ -1,0 +1,78 @@
+name: 术语表词条
+description: 向术语表添加词条，或修正已有定义。
+title: "[glossary] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        当不止一节课用到某个术语时，它才进入 `glossary/terms.md`。每个词条包含通用的工程含义、它为什么重要、在实践中如何出现、常见混淆、相关术语和来源。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 请求类型
+      options:
+        - 新增词条
+        - 修正已有定义
+    validations:
+      required: true
+  - type: input
+    id: term
+    attributes:
+      label: 术语
+      description: 确切的术语，常见别名写在括号里。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 数学与训练
+        - 模型与推理
+        - 数据与表示
+        - 检索与生成
+        - Prompt 与上下文
+        - Agent 与工具
+        - 评估与安全
+        - AI-native 开发
+        - 基础设施与服务
+        - 可靠性与运维
+        - 安全与治理
+        - 多模态系统
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: 建议定义
+      description: 两三句平实的句子。修正时请先引用现有文本。
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: 使用该术语的课程
+      description: 新增词条至少给出两条课程路径。
+      placeholder: |
+        phases/07-transformers-deep-dive/02-self-attention-from-scratch
+        phases/11-llm-engineering/15-prompt-caching
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 来源
+      description: 论文、规范或官方文档，并注明各自的核查日期。
+      placeholder: "https://arxiv.org/abs/...（核查于 YYYY-MM-DD）"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过 [glossary/terms.md](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/glossary/terms.md) 和未关闭的 issue，确认没有该词条。
+          required: true
+        - label: 我已阅读 `glossary/terms.md` 开头的词条格式。定义是我用自己的话写的。
+          required: true

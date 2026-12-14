@@ -19,22 +19,22 @@
     {
       "stage": "check",
       "question": "tools/list 的成功结果需要哪些字段？",
-      "options": ["protocolVersion 和 tools", "resultType、ttlMs、cacheScope、tools", "sessionId 和 tools", "initialized 和 tools"],
+      "options": ["protocolVersion、serverInfo 和 tools", "resultType、ttlMs、cacheScope、tools", "sessionId、capabilities 和 tools", "initialized、sessionId 和 tools"],
       "correct": 1,
       "explanation": "现代列表结果带有类型，且可缓存。"
     },
     {
       "stage": "check",
       "question": "为什么 server 应以确定性方式排序 tools？",
-      "options": ["替代授权", "创建 session", "协商协议", "稳定 caches 和模型上下文"],
+      "options": ["替代授权检查", "为后续调用创建 session", "协商协议版本", "稳定 caches 和模型上下文"],
       "correct": 3,
       "explanation": "稳定排序让等价 registry 产生等价响应。"
     },
     {
       "stage": "post",
       "question": "一次有效 tool call 已运行，但领域操作失败。哪种结果形状合适？",
-      "options": ["带 isError true 的完整 tool 结果", "notifications/initialized", "HTTP DELETE", "一条新的 server 请求"],
-      "correct": 0,
+      "options": ["用 HTTP DELETE 结束 session", "一条新的 server 到 client 的请求", "notifications/initialized", "带 isError true 的完整结果"],
+      "correct": 3,
       "explanation": "通过 content 和 isError，让模型能够看到 tool 层失败。"
     },
     {

@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "为什么视觉编码器产出的 token，文本 decoder 没法直接消费？",
       "options": [
-        "图像 token 活在编码器视觉预训练时学到的一组基里，跟 decoder 的词向量没有任何对应关系",
-        "图像 token 太短",
-        "它们是不同的文件格式",
-        "图像 token 被加密了"
+        "图像 token 的序列长度太短",
+        "图像 token 在视觉预训练学到的基里，与 decoder 词向量无对应",
+        "它们文件格式不同，因为编码器把它们存成磁盘上的 JPEG 块",
+        "图像 token 被视觉编码器加密了"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "两个编码器各自学出独立的基，需要一个桥接模块把它们对齐到共享空间。"
     },
     {
       "stage": "pre",
       "question": "为什么实践中两层 MLP 就足以做 modality 对齐？",
       "options": [
-        "单层 projection 是被禁止的",
-        "更深的 projection 是不允许的",
-        "PyTorch 要求必须两层",
-        "在两个线性 projection 之间夹一个非线性拐点（GELU），经验上就足以把 CLIP 风格的特征和文本 embedding 对齐"
+        "单层 projection 是被禁止的，因为一个线性映射无法改变向量维度",
+        "更深的 projection 违反冻结视觉编码器权重的许可",
+        "两个线性 projection 之间夹一个 GELU，经验上就足以对齐 CLIP 风格特征和文本",
+        "在任何两种 embedding 维度之间映射的模块里，PyTorch 都要求两层"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "LLaVA 及其后续工作都用这个两层 MLP，因为非线性能修正单个线性层搞不定的曲率失配。"
     },
     {
       "stage": "check",
       "question": "为什么在这个对齐阶段要冻结视觉编码器？",
       "options": [
-        "PyTorch 不支持训练编码器",
-        "冻结意味着挂钟时间更短",
-        "编码器是空的",
-        "8600 万参数的编码器没法在一个小型 mock 语料上重训；单独 130 万参数的 projection 才轻到能在几分钟内对齐"
+        "冻结意味着挂钟时间更短，因为 backward 跳过编码器，每步耗时减半",
+        "本课里编码器是个空 stub，没有可更新的权重",
+        "权重从 checkpoint 加载之后，PyTorch 就不再支持训练这个编码器，需要重新初始化",
+        "8600 万参数的编码器没法在小 mock 语料上重训，130 万参数的 projection 却能对齐"
       ],
       "correct": 3,
       "explanation": "冻结编码器和文本词表，让 projection 成为唯一在学的东西，这正是所有基于 adapter 的 VLM 的运作形态。"
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "为什么要用 CLS pooling，从 197 个 token 里产出单个图像级向量？",
       "options": [
-        "patch token 没用上",
-        "每个样本的 caption 是一个向量，所以图像侧也需要一个向量；CLS token 正是编码器内置的图像摘要",
-        "PyTorch 会自动把 token 求和",
-        "它能省磁盘空间"
+        "caption 每个样本是一个向量，图像侧也需要一个；CLS 是编码器内置的摘要",
+        "节省磁盘空间，因为其余 196 个 token 不必再写入特征缓存",
+        "PyTorch 在编码器输出处自动对 token 求和，CLS 只是其中一项",
+        "编码器之后 patch token 就没用了，所以任何一个 token 都带有整张图的信号"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "对齐是一个图像向量对一个 caption 向量；CLS pooling 不加任何额外参数就能产出那个图像向量。"
     },
     {
       "stage": "post",
       "question": "哪个生产系统跟第 60 课的模式最直接对应？",
       "options": [
-        "PaLM",
-        "AlphaFold",
+        "PaLM：纯文本 decoder 语言模型，完全没有视觉编码器或 projection 层",
+        "AlphaFold：从氨基酸序列预测 3D 坐标的蛋白质结构模型",
         "LLaVA 1.5：冻结视觉编码器、冻结 LLM，只训一个两层 MLP projection",
-        "Stable Diffusion"
+        "Stable Diffusion：根据文本 prompt 对图像去噪的 latent diffusion 模型"
       ],
       "correct": 2,
       "explanation": "LLaVA 第一阶段训练就是这样：冻结的编码器和 LM，加一个两层 MLP 桥接作为唯一可训练的部分。"

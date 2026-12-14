@@ -68,6 +68,6 @@
 
   <rect x="40" y="420" width="880" height="70" class="box"/>
   <text x="60" y="445" class="small">安全论证（三支柱）：监测（能否检测？）、不可理解性（U 能否执行计划？）、能力不足（U 是否具备能力？）。</text>
-  <text x="60" y="465" class="small">外部机构：英国 AISI（二月 2025 更名）、美国 CAISI（六月 2025 更名）、欧盟 AI 办公室 + 通用 AI 实践准则（八月 2025）。</text>
+  <text x="60" y="465" class="small">外部机构：英国 AISI（二月 2025 更名）、美国 CAISSI（2026 更名）、欧盟 AI 办公室 + 通用 AI 实践准则（八月 2025）。</text>
   <text x="60" y="483" class="small">各实验室术语不同（“ASL”“高”“CCL”）；结构相通：三层能力门槛。</text>
 </svg>

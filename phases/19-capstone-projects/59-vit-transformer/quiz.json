@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么标准 ViT block 用 pre-LayerNorm 的摆法，而不是 post-LayerNorm？",
       "options": [
-        "post-LN 被专利保护了",
-        "pre-LN 在深层时不用 learning-rate warm-up 也能稳定训练，而 post-LN 超过大约 6 层就会发散",
-        "post-LN 占更多内存",
-        "pre-LN 跑得更快"
+        "Post-LN 有专利，所以开源实现都转向了 pre-LN",
+        "Pre-LN 在深层时无需 warm-up 也能稳定训练，post-LN 超过约 6 层就发散",
+        "Post-LN 占更多内存，因为每个 residual 激活值都存两份",
+        "Pre-LN 跑得更快，因为每个 block 少了两个 LayerNorm 之一"
       ],
       "correct": 1,
       "explanation": "pre-LN 对每个子层的输入做归一化，让梯度范数随深度增长仍然有界。"
@@ -19,9 +19,9 @@
       "question": "在 hidden=768、heads=12 时，每个头的维度是多少，为什么重要？",
       "options": [
         "96，由 ResNet-50 决定",
-        "64，它决定了每张 attention 图的分辨率，让 12 个头能并行地各自独立 attend",
-        "768，因为所有头共享 projection",
-        "12，这样每个头都能跑在小 GPU 上"
+        "64，它决定每个头 attend 的宽度，让十二个头并行工作",
+        "768，因为十二个头共享一个全宽 projection，之后再拆分",
+        "12，由头数决定，这样每个头都能放进小 GPU 的共享内存"
       ],
       "correct": 1,
       "explanation": "head_dim = hidden / heads = 64。每个头把 token 投影到自己的 64 维 q/k/v，算自己的 attention 图。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "ViT 编码器需要 causal attention mask 吗？",
       "options": [
-        "只有 CLS 那一行需要",
-        "只在训练时需要",
-        "不需要：编码器是双向的，每个 token 都可以 attend 到同一序列里的任意其他 token",
-        "需要，跟 GPT decoder 一样"
+        "训练时需要，防止每个 patch 读到它后面的 patch",
+        "只有 CLS 那一行需要，这样它读不到放在它后面的 patch",
+        "不需要：编码器是双向的，每个 token 都 attend 到所有其他 token",
+        "需要，像 GPT decoder 一样，这样 patch 就读不到光栅顺序里更后面的 patch"
       ],
       "correct": 2,
       "explanation": "视觉编码器是双向的。causal masking 要等到后面文本 decoder 消费 cross-attention 输出时才出现。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "过完全部 12 个 block 之后，CLS token 的最终隐状态代表什么？",
       "options": [
-        "输入 embedding 的一份拷贝",
-        "随机噪声",
-        "整张图的一个学出来的向量摘要，下游 head 把它投影成类别 logits 或对比 embedding",
-        "只代表最后一个 patch"
+        "输入 embedding 的拷贝，因为 residual 连接原样传递它",
+        "随机噪声：CLS token 没有梯度，保持初始值",
+        "整张图的一个学出来的摘要向量，head 把它投影成 logits 或 embedding",
+        "只有最后一个 patch；attention 把图像摘要搬进那个位置"
       ],
       "correct": 2,
       "explanation": "CLS token 一开始是空的，在 12 个 block 的 self-attention 里逐步从每个 patch 累积信息。"
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "为什么 feed-forward 层要扩展到 hidden 维度的 4 倍？",
       "options": [
-        "它能省去 attention",
-        "从最初的 Transformer 至今的经验最优点；更小会欠拟合，更大在固定数据预算下会过拟合",
+        "自最初的 Transformer 以来的经验最优点；更小欠拟合，更大过拟合",
+        "它省去了 attention，因为更宽的层就能跨 token 混合信息",
         "PyTorch 要求必须 4 倍",
-        "它能把 FLOPs 减半"
+        "它让 FLOPs 减半，因为更宽的层让 block 能用更少的 attention head"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "4 倍这个系数从 2017 年起在语言和视觉 transformer 里一直成立，每参数的容量在这里达到峰值。"
     },
     {
       "stage": "post",
       "question": "哪种家族扩展保持 block 数学不变，只是在前面加上学出来的 token？",
       "options": [
-        "RoPE 旋转",
-        "Mixture-of-experts",
-        "causal masking",
-        "register token（DINOv2）：在 CLS 之后预置几个学出来的向量，用来捕捉全局统计、平滑 attention 图"
+        "causal masking，不让靠前的 patch 看到靠后的 patch",
+        "Mixture-of-experts，把每个 feed-forward 层换成一组被路由的 expert 层",
+        "register token（DINOv2）：CLS 之后的几个学出来的向量，用来捕捉全局统计",
+        "对每个 head 里的 query 和 key 向量做 RoPE 旋转"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "register token 在不改 block 数学的前提下稳定 attention，它们只是序列里多出来的几个槽位。"
     }
   ]

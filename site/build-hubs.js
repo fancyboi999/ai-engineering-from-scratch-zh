@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { plainMarkdown, truncateText, normalizeWhitespace, explanationUnits } = require('../lib/lesson-document');
 const { phaseSlug, phasePath, phaseLabel, termPath, glossaryLookupKey } = require('../lib/hub-routes');
+const { longDate } = require('./course-facts');
+const { escapeText } = require('../lib/html-markdown');
 
 const ORIGIN = 'https://aieng-zh.cn';
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -12,6 +14,12 @@ const GLOSSARY_SOURCE = 'https://github.com/fancyboi999/ai-engineering-from-scra
 const MIN_TERM_UNITS = 70;
 const MAX_COVERED_LESSONS = 8;
 const CORE_TERMS = 20;
+const MAX_LESSON_LINKS = 6;
+const TERM_PAGE_DATA = path.join('glossary', 'pages.json');
+const TERM_SOURCES = ['glossary/terms.md', 'glossary/pages.json'];
+const FORMULA_SPAN = /=|\^|\b(?:log2?|exp|sum|max|cos|sin|sqrt)\b|\s[*\/+-]\s|^\[\[/;
+const FORMULA_FUNCTIONS = /\b(?:log2?|ln|exp|sum|max|min|cos|sin|sqrt|abs)\b/g;
+const COMMAND_SPAN = /^(?:[a-z][\w.-]*\s+\S|\{)/;
 const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const SITE_HEADER = renderHeader({ base: '/' });
@@ -20,7 +28,7 @@ const BODY_ASSETS = `<script src="/header.js?v=${HEADER_ASSET_VERSION}" defer></
 const EXPLORE_LINKS = [
   ['/catalog', '课程表'], ['/prereqs.html', '路线图'], ['/learning-paths', '学习路径'],
   ['/projects', '实战项目'], ['/manuals', '技术手册'], ['/cheatsheets', '速查表'], ['/practice', '编程练习'],
-  ['/interviews', '面试题库'],
+  ['/interviews', '面试题库'], ['/compare', '对比'], ['/how-to', '实操指南'],
   ['/certifications', '认证备考'], ['/glossary', '术语表'], ['/about', '关于'], ['/developer', '开发者文档'],
 ];
 
@@ -286,7 +294,7 @@ function buildTermModels(glossary, phaseModels) {
       page: !skipReason,
       skipReason,
       href: skipReason ? `/glossary#${term.slug}` : termPath(term.slug),
-      blurb: clipSentences(term.means, 140),
+      blurb: clipSentences(plainInline(term.means), 140),
       learn: [],
       titled: [],
       mentioned: [],
@@ -331,29 +339,76 @@ function buildTermModels(glossary, phaseModels) {
 }
 
 function lessonTermMap(termModels) {
-  const map = {};
+  // 先列明确教学的课，再列标题提到、章节提到的课；每节课最多 MAX_LESSON_LINKS 个术语。
+  const ranked = {};
   for (const model of termModels) {
-    for (const lesson of model.learn.concat(model.titled)) {
-      (map[lesson.path] = map[lesson.path] || []).push({ term: model.term.term, href: model.href });
-    }
+    [model.learn, model.titled, model.mentioned].forEach((lessons, rank) => {
+      for (const lesson of lessons) {
+        const list = ranked[lesson.path] = ranked[lesson.path] || [];
+        if (!list.some(item => item.href === model.href)) list.push({ term: model.term.term, href: model.href, rank });
+      }
+    });
   }
-  for (const list of Object.values(map)) list.sort((a, b) => a.term.localeCompare(b.term, 'zh-CN'));
+  const map = {};
+  for (const [lessonPath, list] of Object.entries(ranked)) {
+    map[lessonPath] = list
+      .sort((a, b) => a.rank - b.rank || a.term.localeCompare(b.term, 'zh-CN'))
+      .slice(0, MAX_LESSON_LINKS)
+      .map(({ term, href }) => ({ term, href }));
+  }
   return map;
 }
 
-function termTitle(term) {
+function fitTitle(candidates, limit = 60) {
+  return candidates.find(title => title.length <= limit) || candidates[candidates.length - 1];
+}
+
+function inlineHtml(text) {
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function plainInline(text) {
+  return String(text || '').replace(/`([^`]+)`/g, '$1');
+}
+
+function termTitle(term, override) {
+  if (override) return override;
   const suffixes = [];
   if (term.example && term.confusion) suffixes.push('定义、示例与常见混淆');
   if (term.example) suffixes.push('定义与示例');
   if (term.confusion) suffixes.push('定义与常见混淆');
   suffixes.push('定义');
-  for (const name of [term.term, shortName(term.term)]) {
-    for (const suffix of suffixes) {
-      const title = `${name}：${suffix}`;
-      if (title.length <= 60) return title;
-    }
-  }
-  return truncateText(`${shortName(term.term)}：定义`, 60);
+  const candidates = [term.term, shortName(term.term)].flatMap(name => suffixes.map(suffix => `${name}：${suffix}`));
+  return fitTitle(candidates.concat(truncateText(`${shortName(term.term)}：定义`, 60)));
+}
+
+// 定义和示例里的公式与命令（反引号内）单独排成代码块，方便搜索结果和 AI 回答直接引用。
+function isFormula(span) {
+  return span.includes('=') || span.startsWith('[[') || /\p{L}/u.test(span.replace(FORMULA_FUNCTIONS, ''));
+}
+
+function codeSpans(text) {
+  return (String(text || '').match(/`[^`]+`/g) || []).map(span => span.slice(1, -1))
+    .filter(span => (span.length >= 6 && FORMULA_SPAN.test(span) && isFormula(span)) || (span.length >= 8 && COMMAND_SPAN.test(span)));
+}
+
+function termBlocks(term) {
+  const unique = spans => spans.filter((span, index) => spans.indexOf(span) === index);
+  const example = unique(codeSpans(term.example));
+  return {
+    lede: unique(codeSpans(term.means)).filter(span => !example.some(other => other.startsWith(span))),
+    example: example.filter(span => !example.some(other => other !== span && other.startsWith(span))),
+  };
+}
+
+function blockLabel(spans) {
+  const commands = spans.filter(span => !FORMULA_SPAN.test(span)).length;
+  if (!commands) return '公式';
+  return commands === spans.length ? '代码' : '公式与代码';
+}
+
+function blockHtml(spans) {
+  return spans.length ? `<p class="hub-label">${blockLabel(spans)}</p><pre class="hub-code"><code>${spans.map(escapeHtml).join('\n')}</code></pre>` : '';
 }
 
 function termQuestions(term) {
@@ -363,6 +418,19 @@ function termQuestions(term) {
   return questions;
 }
 
+// glossary/pages.json 为少数高频术语补充搜索标题与常见问题；不写进 terms.md，保持 GitHub 上的术语表易读。
+function termView(model, context) {
+  const { term } = model;
+  const data = context.termData[model.slug] || {};
+  const updated = [context.termDates.get(model.slug) || '', context.termData[model.slug] ? context.termDataUpdated : ''].sort().pop() || context.termUpdated;
+  return { title: termTitle(term, data.title), answer: term.means, questions: termQuestions(term), faq: data.faq || [], blocks: termBlocks(term), updated };
+}
+
+function comparedWith(model, context) {
+  const list = context.comparisons && Object.prototype.hasOwnProperty.call(context.comparisons, model.slug) ? context.comparisons[model.slug] : [];
+  return (Array.isArray(list) ? list : []).filter(item => item && typeof item.title === 'string' && /^\/compare\/[a-z0-9-]+$/.test(item.href || ''));
+}
+
 function faqJsonLd(questions) {
   return {
     '@type': 'FAQPage',
@@ -370,7 +438,7 @@ function faqJsonLd(questions) {
     mainEntity: questions.map(item => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      acceptedAnswer: { '@type': 'Answer', text: plainInline(item.answer) },
     })),
   };
 }
@@ -425,7 +493,7 @@ function lessonItemHtml(lesson, withPhase) {
 }
 
 function termItemHtml(model) {
-  return `<li><a href="${escapeHtml(model.href)}">${escapeHtml(model.term.term)}</a><span>${escapeHtml(model.blurb)}</span></li>`;
+  return `<li><a href="${escapeHtml(model.href)}">${escapeHtml(model.term.term)}</a> <span>${escapeHtml(model.blurb)}</span></li>`;
 }
 
 function pageShell({ title, description, href, card, ogType, jsonLd, main }, context) {
@@ -476,18 +544,20 @@ function termPage(model, context) {
   const href = termPath(model.slug);
   const canonical = ORIGIN + href;
   const crumbs = [{ name: '首页', href: '/' }, { name: '术语表', href: '/glossary' }, { name: term.term, href }];
-  const questions = termQuestions(term);
+  const view = termView(model, context);
+  const { questions } = view;
   const answer = id => questions.find(item => item.id === id);
   const neighbor = offset => {
     const other = context.alphabetical[context.alphabetical.indexOf(model) + offset];
     return other && { href: other.href, text: other.term.term };
   };
   const sections = [];
-  const section = (id, heading, body) => sections.push(`<section class="hub-section" aria-labelledby="${id}"><h2 id="${id}">${escapeHtml(heading)}</h2>${body}</section>`);
-  if (answer('why-it-matters')) section('why-it-matters', answer('why-it-matters').question, `<p>${escapeHtml(term.whyItMatters)}</p>`);
-  if (term.example) section('in-practice', `${term.term} 的实际使用`, `<p>${escapeHtml(term.example)}</p>`);
-  if (answer('common-confusion')) section('common-confusion', answer('common-confusion').question, `<p>${escapeHtml(term.confusion)}</p>`);
-  if (term.whyCalled) section('name', `为什么叫 ${term.term}？`, `<p>${escapeHtml(term.whyCalled)}</p>`);
+  const section = (id, heading, body, extra = '') => sections.push(`<section class="hub-section${extra}" aria-labelledby="${id}"><h2 id="${id}">${escapeHtml(heading)}</h2>${body}</section>`);
+  if (answer('why-it-matters')) section('why-it-matters', answer('why-it-matters').question, `<p>${inlineHtml(term.whyItMatters)}</p>`);
+  if (term.example) section('in-practice', `示例：${term.term} 的实际使用`, `<p>${inlineHtml(term.example)}</p>${blockHtml(view.blocks.example)}`);
+  if (answer('common-confusion')) section('common-confusion', answer('common-confusion').question, `<p>${inlineHtml(term.confusion)}</p>`);
+  if (term.whyCalled) section('name', `为什么叫 ${term.term}？`, `<p>${inlineHtml(term.whyCalled)}</p>`);
+  if (view.faq.length) section('faq', '常见问题', view.faq.map(item => `<h3>${escapeHtml(item.question)}</h3><p>${inlineHtml(item.answer)}</p>`).join(''), ' hub-faq');
 
   const learn = [];
   if (model.learn.length) learn.push(`<p class="hub-label">从这些课开始</p><ul class="hub-lessons">${model.learn.map(lesson => lessonItemHtml(lesson, true)).join('')}</ul>`);
@@ -502,6 +572,8 @@ function termPage(model, context) {
   }
   section('learn', `学习 ${term.term} 的课程`, learn.join(''));
   if (model.related.length) section('related', '相关术语', `<ul class="hub-terms">${model.related.map(termItemHtml).join('')}</ul>`);
+  const compared = comparedWith(model, context);
+  if (compared.length) section('compared-with', '相关对比', `<ul class="hub-columns">${compared.map(item => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`);
   if (term.sources.length) {
     section('sources', '来源', `<ul class="hub-sources">${term.sources.map(source => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.label)}</a></li>`).join('')}</ul>`);
   }
@@ -512,8 +584,9 @@ function termPage(model, context) {
 
   const main = `<main id="main" class="hub-page"><div class="container hub-wrap">${breadcrumbHtml(crumbs)}`
     + `<header class="hub-hero"><p class="hub-kicker"><a href="${categoryHref(term.category)}">${escapeHtml(term.category)}</a> · 术语</p>`
-    + `<h1>${escapeHtml(questions[0].question)}</h1><p class="hub-lede">${escapeHtml(term.means)}</p>`
+    + `<h1>${escapeHtml(questions[0].question)}</h1><p class="hub-lede">${inlineHtml(view.answer)}</p>${blockHtml(view.blocks.lede)}`
     + `${term.aliases.length ? `<p class="hub-aliases">别名：${escapeHtml(listText(term.aliases))}。</p>` : ''}`
+    + `${view.updated ? `<p class="hub-updated">最后更新：<time datetime="${view.updated}">${longDate(view.updated)}</time></p>` : ''}`
     + `${term.says ? `<figure class="hub-says"><figcaption>常见说法</figcaption><blockquote><p>“${escapeHtml(term.says)}”</p></blockquote></figure>` : ''}</header>`
     + sections.join('')
     + pagerHtml('上一个和下一个术语', neighbor(-1), neighbor(1))
@@ -521,8 +594,8 @@ function termPage(model, context) {
     + '</div></main>';
 
   return pageShell({
-    title: termTitle(term),
-    description: clipSentences(term.means, 160),
+    title: view.title,
+    description: clipSentences(plainInline(view.answer), 160),
     href,
     card: `term/${model.slug}`,
     ogType: 'article',
@@ -533,13 +606,13 @@ function termPage(model, context) {
         '@id': `${canonical}#term`,
         name: term.term,
         ...(term.aliases.length ? { alternateName: term.aliases } : {}),
-        description: term.means,
+        description: plainInline(view.answer),
         url: canonical,
         inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': `${ORIGIN}/glossary#terms`, name: 'AI 工程术语表', url: `${ORIGIN}/glossary` },
       },
       breadcrumbJsonLd(crumbs),
-      faqJsonLd(questions),
-    ],
+      faqJsonLd(view.faq.length ? view.faq : questions),
+    ].concat(view.updated ? [{ '@type': 'WebPage', '@id': canonical, url: canonical, name: view.title, dateModified: view.updated, mainEntity: { '@id': `${canonical}#term` } }] : []),
     main,
   }, context);
 }
@@ -651,45 +724,72 @@ function phasePage(phase, context) {
   }, context);
 }
 
-function termMarkdown(model) {
+function termMarkdown(model, context) {
   const { term } = model;
-  const questions = termQuestions(term);
-  const lines = [`# ${questions[0].question}`, '', `规范页面： ${ORIGIN}${termPath(model.slug)}`, `分类： ${term.category}`];
+  const view = termView(model, context);
+  const questions = view.questions;
+  const fence = spans => (spans.length ? ['', `${blockLabel(spans)}：`, '', '```text', ...spans, '```'] : []);
+  const lines = [`# ${questions[0].question}`, '', `规范页面：${ORIGIN}${termPath(model.slug)}`, `分类：${term.category}`];
   if (term.aliases.length) lines.push(`别名： ${term.aliases.join(', ')}`);
-  lines.push('', term.means);
+  if (view.updated) lines.push(`最后更新： ${view.updated}`);
+  lines.push('', view.answer, ...fence(view.blocks.lede));
   if (term.says) lines.push('', `常见说法： "${term.says}"`);
-  for (const item of questions.slice(1)) lines.push('', `## ${item.question}`, '', item.answer);
-  if (term.example) lines.push('', `## ${term.term} 的实际使用`, '', term.example);
+  for (const item of questions.filter(question => question.id === 'why-it-matters')) lines.push('', `## ${item.question}`, '', item.answer);
+  if (term.example) lines.push('', `## 示例：${term.term} 的实际使用`, '', term.example, ...fence(view.blocks.example));
+  for (const item of questions.filter(question => question.id === 'common-confusion')) lines.push('', `## ${item.question}`, '', item.answer);
   if (term.whyCalled) lines.push('', `## 为什么叫 ${term.term}？`, '', term.whyCalled);
-  const lessons = model.learn.concat(model.titled.concat(model.mentioned).slice(0, MAX_COVERED_LESSONS));
-  if (lessons.length) {
-    lines.push('', '## 课程', '');
-    for (const lesson of lessons) lines.push(`- [${lesson.title}](${lesson.url}) (${lesson.phaseLabel})`);
+  if (view.faq.length) {
+    lines.push('', '## 常见问题');
+    for (const item of view.faq) lines.push('', `### ${item.question}`, '', item.answer);
   }
+  const lessonLine = lesson => `- [${lesson.title}](${lesson.url})${lesson.summary ? `: ${lesson.summary}` : ''} (${lesson.phaseLabel})`;
+  const phaseList = phases => listText(phases.map(phase => `[${phase.label}](${ORIGIN}${phase.href})`));
+  lines.push('', `## 学习 ${term.term} 的课程`);
+  if (model.learn.length) lines.push('', '从这些课开始：', '', ...model.learn.map(lessonLine));
+  const covered = model.titled.concat(model.mentioned).slice(0, MAX_COVERED_LESSONS);
+  if (covered.length) lines.push('', `标题或章节中提到 ${term.term} 的课程：`, '', ...covered.map(lessonLine));
+  if (model.taughtIn.length) lines.push('', `对应教学阶段：${phaseList(model.taughtIn)}。`);
+  if (model.coveredIn.length) lines.push('', `${model.taughtIn.length ? '也涉及' : '涉及'}的阶段：${phaseList(model.coveredIn)}。`);
+  if (!model.phases.length) lines.push('', `目前没有课程直接链接到这个术语。可以到[课程表](${ORIGIN}/catalog?q=${encodeURIComponent(shortName(term.term))})搜索。`);
   if (model.related.length) {
     lines.push('', '## 相关术语', '');
-    for (const related of model.related) lines.push(`- [${related.term.term}](${ORIGIN}${related.href})`);
+    for (const related of model.related) lines.push(`- [${related.term.term}](${ORIGIN}${related.href})\n  ${escapeText(related.blurb)}`);
+  }
+  const compared = comparedWith(model, context);
+  if (compared.length) {
+    lines.push('', '## 相关对比', '');
+    for (const item of compared) lines.push(`- [${item.title}](${ORIGIN}${item.href})`);
   }
   if (term.sources.length) {
     lines.push('', '## 来源', '');
     for (const source of term.sources) lines.push(`- [${source.label}](${source.url})`);
   }
+  const peers = context.termModels.filter(other => other !== model && other.term.category === term.category);
+  if (peers.length) {
+    lines.push('', `## ${term.category}的更多术语`, '', ...peers.map(peer => `- [${peer.term.term}](${ORIGIN}${peer.href})`), '', `[在术语表中浏览${term.category}分类](${ORIGIN}${categoryHref(term.category)})`);
+  }
+  lines.push('', `本词条来自 GitHub 上的 [glossary/terms.md](${GLOSSARY_SOURCE})。[浏览全部 ${context.termModels.length} 个术语](${ORIGIN}/glossary)。`);
   lines.push('', `[术语表](${ORIGIN}/glossary) | [课程索引](${ORIGIN}/llms.txt)`, '');
   return lines.join('\n');
 }
 
 function phaseMarkdown(phase) {
-  const lines = [`# ${phase.headline}`, '', `规范页面： ${ORIGIN}${phase.href}`, '', phase.lede];
+  const lines = [`# ${phase.headline}`, '', `规范页面：${ORIGIN}${phase.href}`, '', phase.lede];
   for (const paragraph of phase.guide.intro) lines.push('', paragraph);
-  lines.push('', `## ${phase.label}的课程`, '');
+  const { start, command, record } = phase.guide;
+  if (start) {
+    lines.push('', `## 开始${phase.number}`, '', `${start.label} [${start.lesson.title}](${start.lesson.url})`);
+    if (command) lines.push('', '从仓库根目录运行：', '', '```bash', command, '```');
+    if (record) lines.push('', record);
+  }
+  lines.push('', `## ${phase.number}的全部 ${count(phase.lessons.length, '节课')}`, '');
   for (const lesson of phase.lessons) {
-    const meta = [typeLabel(lesson.type), lesson.languages.join(', '), lesson.minutes ? `约 ${lesson.minutes} 分钟` : ''].filter(Boolean).join(', ');
+    const meta = [typeLabel(lesson.type), lesson.languages.join(', '), lesson.minutes ? `约 ${lesson.minutes} 分钟` : ''].filter(Boolean).join(' · ');
     lines.push(`${lesson.number}. [${lesson.title}](${lesson.url})${lesson.summary ? `: ${lesson.summary}` : ''}${meta ? ` (${meta})` : ''}`);
   }
-  if (phase.guide.command) lines.push('', '## 开始学习', '', '从仓库根目录运行：', '', '```bash', phase.guide.command, '```');
   if (phase.terms.length) {
     lines.push('', '## 本阶段的术语', '');
-    for (const model of phase.terms) lines.push(`- [${model.term.term}](${ORIGIN}${model.href})`);
+    for (const model of phase.terms) lines.push(`- [${model.term.term}](${ORIGIN}${model.href})\n  ${escapeText(model.blurb)}`);
   }
   lines.push('', '## 常见问题');
   for (const item of phaseQuestions(phase, phaseFacts(phase))) lines.push('', `### ${item.question}`, '', item.answer);
@@ -736,7 +836,12 @@ function writeFiles(directory, files, extension) {
   for (const file of files) fs.writeFileSync(path.join(directory, file.name + extension), file.body, 'utf8');
 }
 
-function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, versionHtml = html => html, cheatsheets = {} }) {
+function readTermData(root) {
+  const file = path.join(root, TERM_PAGE_DATA);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+}
+
+function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, versionHtml = html => html, cheatsheets = {}, termData = readTermData(root), comparisons = {}, dates = () => '', termDates = new Map() }) {
   const phaseModels = buildPhaseModels(phases, prerequisites, lessonManifest, minutes, root);
   for (const phase of phaseModels) phase.sheets = cheatsheets[phase.slug] || [];
   const termModels = buildTermModels(glossary, phaseModels);
@@ -744,15 +849,33 @@ function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest
     phaseModels,
     termModels,
     alphabetical: termModels.slice().sort((a, b) => a.term.term.localeCompare(b.term.term, 'zh-CN')),
+    termData,
+    comparisons,
+    termUpdated: dates(TERM_SOURCES),
+    termDates,
+    termDataUpdated: dates(TERM_SOURCES[1]),
     footer: siteFooter(phaseModels, termModels, categories),
     headAssets: versionHtml(HEAD_ASSETS, siteDir),
     bodyAssets: versionHtml(BODY_ASSETS, siteDir),
   };
   const pages = termModels.filter(model => model.page);
+  // 拼错或已删除的 slug 直接报错；术语存在但中文词条还太短、暂时没有独立页时只提示，
+  // 等 glossary/terms.md 补全后自动生效。
+  const unknown = Object.keys(termData).filter(slug => !termModels.some(model => model.slug === slug));
+  if (unknown.length) throw new Error(`${TERM_PAGE_DATA} 中的术语不在 glossary/terms.md：${unknown.join(', ')}`);
+  const waiting = Object.keys(termData).filter(slug => !pages.some(model => model.slug === slug));
+  if (waiting.length) console.warn(`   ${TERM_PAGE_DATA} 中的术语暂无独立页（词条说明不足），先不使用：${waiting.join(', ')}`);
+  const titles = new Map();
+  for (const model of pages) {
+    const title = termView(model, context).title;
+    if (title.length > 60) throw new Error(`术语“${model.slug}”的页面标题超过 60 个字符：${title}`);
+    if (titles.has(title)) throw new Error(`术语“${titles.get(title)}”和“${model.slug}”的页面标题相同：${title}`);
+    titles.set(title, model.slug);
+  }
   return {
     phaseModels,
     termModels,
-    termPages: pages.map(model => ({ name: model.slug, href: model.href, html: termPage(model, context), markdown: termMarkdown(model) })),
+    termPages: pages.map(model => ({ name: model.slug, href: model.href, updated: termView(model, context).updated, html: termPage(model, context), markdown: termMarkdown(model, context) })),
     phasePages: phaseModels.map(phase => ({ name: phase.slug, href: phase.href, html: phasePage(phase, context), markdown: phaseMarkdown(phase) })),
     lessonTerms: lessonTermMap(termModels),
     glossaryJsonLd: `  <script type="application/ld+json">${jsonForHtml(glossaryJsonLd(termModels))}</script>`,
@@ -772,4 +895,4 @@ function writeHubs(options, siteDir = __dirname) {
   return hubs;
 }
 
-module.exports = { buildHubs, writeHubs, SITE_HEADER };
+module.exports = { buildHubs, writeHubs, SITE_HEADER, breadcrumbJsonLd, fitTitle, lessonTermMap, termBlocks, longDate, MAX_LESSON_LINKS };

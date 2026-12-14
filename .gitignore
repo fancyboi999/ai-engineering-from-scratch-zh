@@ -40,6 +40,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+# 手册录制原始日志是正文 listing 的证据来源，必须随手册跟踪。
+!manuals/*/capture/out/*.log
+!manuals/*/capture/gpu/out-*/*.log
+!manuals/*/capture/lab/**/*.log
+manuals/*/capture/demos/**/*.db
 
 data/
 models/
@@ -77,6 +82,10 @@ mlruns/
 site/sitemap.xml
 site/sitemap-*.xml
 site/llms.txt
+site/llms-full.txt
+# Atom 更新 feed 与 IndexNow key 验证文件同样构建时生成（site/build-feed.js）。
+site/feed.xml
+site/49a6364fc480b87b36dc4f2b76058626.txt
 # 由 build.js 每次部署写入，记录本次部署的 git 分支（供 lesson.html 按分支拉取 docs）
 site/build-meta.js
 # 认证课程数据也由 build.js 在部署时生成，不提交。
@@ -178,9 +187,19 @@ site/cheatsheet-map.json
 # 编程练习与手册章节由中文源构建。
 site/practice/
 site/practice-map.json
+# build-compare.js 生成的对比与实操指南交叉链接映射
+site/compare-map.json
 site/manual/
 site/pagefind/
+site/ard.json
 site/lesson-code/
 site/interviews/
 site/interviews.json
 site/sitemap-interviews.xml
+site/landscape-data.js
+site/landscape-logos-*.bin
+
+# 代码演练场（Playground）的打包产物与清单由 site/build.js 在部署时生成。
+site/playground/dist/
+site/playground-map.json
+site/playground-licenses.txt

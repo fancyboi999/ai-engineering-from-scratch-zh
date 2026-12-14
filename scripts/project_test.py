@@ -5,6 +5,7 @@
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -291,6 +292,36 @@ def list_stages(meta):
         print(f"  {number}. [{stage.get('difficulty', 'core'):<7}] {stage['title']}  ~{stage['hours']}h")
 
 
+def grade_project(project_id, args, emit):
+    root, meta = load_project(project_id)
+    total = len(meta["stages"])
+    last = args.stage if args.stage is not None else total
+    if not 1 <= last <= total:
+        raise ValueError(f"{project_id}: --stage must be between 1 and {total}")
+    selected = [last] if args.only else list(range(1, last + 1))
+    workspace = contained(root, root / "solution") if args.solution else (Path(args.path) / (project_id if not args.project else "")).resolve()
+    reference = contained(root, root / "solution")
+    reference_mode = args.solution or workspace == reference or reference in workspace.parents
+    entry = {"id": project_id, "title": meta["title"], "mode": "solution" if reference_mode else "learner",
+             "optionalIncluded": args.optional,
+             "manifestHash": hashlib.sha256((root / "project.json").read_bytes()).hexdigest(),
+             "selectedStages": [meta["stages"][n - 1]["id"] for n in selected], "stages": [],
+             "allStagesPassed": False, "certificateEligible": False}
+    failed = False
+    emit(f"{meta['title']}：评分模式 {entry['mode']}")
+    for number in selected:
+        info = meta["stages"][number - 1]
+        result = run_stage(root, info, number, workspace, meta, args.verbose, args.optional)
+        entry["stages"].append(result)
+        emit(f"  {result['status'].upper():4} 阶段 {number}： {info['title']} ({result['tests']} 个测试)")
+        if result["reason"]:
+            emit(f"       {result['reason']}")
+        failed |= result["status"] == "fail" or (args.strict and result["status"] == "skip")
+    entry["allStagesPassed"] = len(selected) == total and all(stage["status"] == "pass" and stage["tests"] > 0 and stage["skippedTests"] == 0 for stage in entry["stages"])
+    entry["certificateEligible"] = entry["allStagesPassed"] and entry["mode"] == "learner"
+    return entry, failed
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="用离线标准库运行器评分项目。")
     parser.add_argument("project", nargs="?", help="项目 ID")
@@ -305,7 +336,9 @@ def main(argv=None):
     parser.add_argument("--init", metavar="DIR", help="非破坏性复制全部阶段初始文件")
     parser.add_argument("--force", action="store_true", help="配合 --init 覆盖已有文件")
     parser.add_argument("--list", action="store_true", help="列出阶段")
-    parser.add_argument("--verbose", action="store_true", help="显示运行器输出")
+    parser.add_argument("--verbose", action="store_true", help="显示运行器输出（强制串行）")
+    parser.add_argument("--jobs", default="1", metavar="N",
+                        help="并行评分的项目数；0 或 auto 表示 CPU 核数。同一项目的阶段始终串行，输出与报告保持原顺序")
     args = parser.parse_args(argv)
     if not args.project and not args.all:
         parser.error("provide a project id or --all")
@@ -317,45 +350,50 @@ def main(argv=None):
         parser.error("--force requires --init")
     if args.init and not args.project:
         parser.error("--init requires a project id")
+    if args.jobs == "auto":
+        args.jobs = "0"
+    if not args.jobs.isdigit():
+        parser.error("--jobs must be a non-negative integer or auto")
+    jobs = 1 if args.verbose else int(args.jobs) or os.cpu_count() or 1
     try:
         ids = [args.project] if args.project else sorted(p.name for p in PROJECTS.iterdir() if p.is_dir() and not p.name.startswith(("_", ".")) and (p / "project.json").is_file() and json.loads((p / "project.json").read_text()).get("status") == "ready")
         if not ids:
             raise ValueError("no ready projects found")
         report = {"schemaVersion": 1, "generatedAt": datetime.now(timezone.utc).isoformat(), "projects": [], "certificateEligible": False}
         failed = False
-        for project_id in ids:
-            root, meta = load_project(project_id)
-            if args.list:
-                list_stages(meta)
-                continue
-            if args.init:
-                init_workspace(root, meta, args.init, args.force)
-                continue
-            total = len(meta["stages"])
-            last = args.stage if args.stage is not None else total
-            if not 1 <= last <= total:
-                raise ValueError(f"{project_id}: --stage must be between 1 and {total}")
-            selected = [last] if args.only else list(range(1, last + 1))
-            workspace = contained(root, root / "solution") if args.solution else (Path(args.path) / (project_id if not args.project else "")).resolve()
-            reference = contained(root, root / "solution")
-            reference_mode = args.solution or workspace == reference or reference in workspace.parents
-            entry = {"id": project_id, "title": meta["title"], "mode": "solution" if reference_mode else "learner",
-                     "optionalIncluded": args.optional,
-                     "manifestHash": hashlib.sha256((root / "project.json").read_bytes()).hexdigest(),
-                     "selectedStages": [meta["stages"][n - 1]["id"] for n in selected], "stages": [],
-                     "allStagesPassed": False, "certificateEligible": False}
-            print(f"{meta['title']}：评分模式 {entry['mode']}")
-            for number in selected:
-                info = meta["stages"][number - 1]
-                result = run_stage(root, info, number, workspace, meta, args.verbose, args.optional)
-                entry["stages"].append(result)
-                print(f"  {result['status'].upper():4} 阶段 {number}： {info['title']} ({result['tests']} 个测试)")
-                if result["reason"]:
-                    print(f"       {result['reason']}")
-                failed |= result["status"] == "fail" or (args.strict and result["status"] == "skip")
-            entry["allStagesPassed"] = len(selected) == total and all(stage["status"] == "pass" and stage["tests"] > 0 and stage["skippedTests"] == 0 for stage in entry["stages"])
-            entry["certificateEligible"] = entry["allStagesPassed"] and entry["mode"] == "learner"
-            report["projects"].append(entry)
+        if args.list or args.init:
+            for project_id in ids:
+                root, meta = load_project(project_id)
+                if args.list:
+                    list_stages(meta)
+                else:
+                    init_workspace(root, meta, args.init, args.force)
+        elif jobs == 1:
+            for project_id in ids:
+                entry, project_failed = grade_project(project_id, args, print)
+                report["projects"].append(entry)
+                failed |= project_failed
+        else:
+            def buffered(project_id):
+                lines = []
+                try:
+                    return lines, grade_project(project_id, args, lines.append), None
+                except Exception as error:
+                    return lines, None, error
+
+            executor = ThreadPoolExecutor(max_workers=jobs)
+            try:
+                for future in [executor.submit(buffered, project_id) for project_id in ids]:
+                    lines, graded, error = future.result()
+                    for line in lines:
+                        print(line)
+                    if error is not None:
+                        raise error
+                    entry, project_failed = graded
+                    report["projects"].append(entry)
+                    failed |= project_failed
+            finally:
+                executor.shutdown(wait=True, cancel_futures=True)
         report["certificateEligible"] = bool(report["projects"]) and all(entry["certificateEligible"] for entry in report["projects"])
         if args.report:
             output = Path(args.report).resolve()

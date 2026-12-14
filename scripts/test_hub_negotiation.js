@@ -26,7 +26,7 @@ for (const route of ['/phase/setup-and-tooling', '/glossary/attention']) {
       ['text/html, text/markdown', 200, 'text/markdown'],
       ['text/markdown;q=0, */*;q=1', 200, 'text/html'],
       ['text/html;q=0, text/markdown;q=0', 406, 'application/problem+json'],
-      ['application/json', 406, 'application/problem+json'],
+      ['image/png', 406, 'application/problem+json'],
     ];
     for (const [accept, status, type] of cases) {
       const get = await fetch(base + route, { headers: { Accept: accept } });
@@ -49,9 +49,9 @@ for (const route of ['/phase/setup-and-tooling', '/glossary/attention']) {
   });
 }
 
-test('all 245 source-generated Hub routes and unknown paths remain a finite allowlist', async t => {
+test('all 300 source-generated Hub routes and unknown paths remain a finite allowlist', async t => {
   const base = await listen(t);
-  assert.equal(Object.keys(manifest.pages).length, 245);
+  assert.equal(Object.keys(manifest.pages).length, 300);
   for (const [route, page] of Object.entries(manifest.pages)) {
     const response = await fetch(base + route, { headers: { Accept: 'text/markdown' } });
     assert.equal(response.status, 200, route);

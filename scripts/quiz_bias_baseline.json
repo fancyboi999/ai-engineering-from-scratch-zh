@@ -1,0 +1,5 @@
+{
+  "rule": "flag when the correct option is strictly the longest by visible length and beats the next-longest option by at least max(10 characters, 20%); questions whose options are all code, numbers, or formulas are exempt",
+  "note": "Length-biased questions that predate the per-question gate. Entries are only removed, never added: fix a question, then run python3 scripts/check_quiz_bias.py --update-baseline.",
+  "questions": []
+}

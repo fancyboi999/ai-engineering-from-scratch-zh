@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "ai-engineering-from-scratch-zh",
+      "type": "skill-md",
+      "description": "检索和阅读 AI Engineering from Scratch 中文版（aieng-zh.cn），一套免费开源的 AI 工程课程，包含中文课程、术语、编程练习、面试题、对比文章、实战项目和技术手册。当用户想了解某个 AI 或机器学习技术的原理，需要一节中文课程、一个术语定义、一道练习或面试题，或询问这套课程时使用。",
+      "url": "/.well-known/agent-skills/ai-engineering-from-scratch-zh/SKILL.md",
+      "digest": "sha256:507b8d1468de9962fe029f125e651033d3f929b3455e30a8d78a20cb7fdc943d"
+    }
+  ]
+}

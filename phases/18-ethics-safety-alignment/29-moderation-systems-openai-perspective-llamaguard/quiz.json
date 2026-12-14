@@ -7,9 +7,9 @@
       "question": "OpenAI 的 omni-moderation-latest（2024）是什么？",
       "options": [
         "一个 C2PA 水印端点",
-        "一个专注推理的前沿模型",
-        "一个 RLHF 奖励模型",
-        "一个基于 GPT-4o 的审核分类器，可在一次调用中同时处理文本和图像，返回 13 类响应 schema（骚扰、仇恨、自残、性、暴力、违法，及其子类别），对大多数开发者免费"
+        "一个基于人类偏好对训练的 RLHF 奖励模型，在策略优化中给候选回复打分，并为每个响应向开发者返回一个标量值",
+        "一个专注推理的前沿模型，回答前多花 token 思考，定价高于标准聊天模型，面向长的多步数学和编程问题",
+        "基于 GPT-4o 的审核分类器，一次调用处理文本和图像，返回 13 类 schema（骚扰、仇恨、自残等），多数开发者免费"
       ],
       "correct": 3,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "以下哪一项不是 OpenAI Moderation 的主要顶层类别之一？",
       "options": [
-        "violence（暴力）",
-        "harassment（骚扰）",
+        "violence/graphic（血腥暴力）",
+        "harassment/threatening（威胁性骚扰）",
         "election-interference（干预选举）",
-        "self-harm（自残）"
+        "self-harm/intent（自残意图）"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "2026 年标准审核模式的三层是什么？",
       "options": [
-        "Tokenizer / 模型 / detokenizer",
-        "Probe / detector / harness",
-        "输入审核（生成前）、输出审核（生成后）、自定义审核（领域规则）",
-        "望远镜式 / 潜望镜式 / 显微镜式"
+        "文档的望远镜式 / 潜望镜式 / 显微镜式缩放层级",
+        "推理流水线自身的 Tokenizer / 模型 / detokenizer 阶段",
+        "输入审核、输出审核和自定义领域规则审核",
+        "自动化红队扫描器运行中的 Probe / detector / harness 阶段"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Perspective API（Google Jigsaw）主要被设计用来对什么打分？",
       "options": [
-        "用户满意度奖励",
-        "推理质量",
-        "毒性（toxicity，带有严重毒性、侮辱、脏话、威胁、身份攻击等子维度），作为 LLM 时代之前的内容审核基线",
-        "水印强度"
+        "用户满意度奖励，从聊天用户的点赞日志中学习",
+        "推理质量，通过多跳问题的步骤逻辑来评判",
+        "毒性，附带侮辱、威胁、身份攻击等子分数",
+        "水印强度，用一段文字的绿 token z 分数来度量"
       ],
       "correct": 2,
       "explanation": ""
@@ -55,9 +55,9 @@
       "question": "仅做输入审核的一种失败模式是什么？",
       "options": [
         "它消除了对输出分类器的需求",
-        "它无法在 GPU 上运行",
-        "它总是拦截合法内容",
-        "它无法捕捉模型输出的失败或幻觉；编码攻击（第 12-14 课）可以完全绕过输入分类器"
+        "它无法在 GPU 上运行，所有输入都要在 CPU 节点上筛查，每个请求增加数秒延迟",
+        "它总是拦截提及敏感话题的合法内容",
+        "它无法捕捉模型输出的失败或幻觉；编码攻击（第 12-14 课）可完全绕过输入分类器"
       ],
       "correct": 3,
       "explanation": ""
@@ -67,9 +67,9 @@
       "question": "Azure Content Moderator 的弃用情况和迁移目标是什么？",
       "options": [
         "并入 Llama Guard 4",
-        "于 2024 年 2 月弃用，2027 年 3 月 15 日停服；迁移目标是 Azure AI Content Safety（基于 LLM，与 Azure OpenAI 集成）",
-        "立即弃用且无替代品",
-        "被 Perspective API 取代"
+        "2024 年 2 月弃用，2027 年 3 月 15 日停服；迁移到 Azure AI Content Safety（基于 LLM，集成 Azure OpenAI）",
+        "立即弃用且无替代品，Azure 客户只能从零自建审核分类器",
+        "被 Google Jigsaw 的 Perspective API 取代，微软如今把它作为自有审核服务转售给所有的 Azure 客户使用，不再单独提供"
       ],
       "correct": 1,
       "explanation": ""

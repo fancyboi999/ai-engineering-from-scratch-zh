@@ -8,6 +8,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 const { HEADER_ASSET_VERSION } = require('../lib/site-navigation');
+const { lessonFacts } = require('../lib/lesson-document');
 
 const {
   FIGURE_PROVIDER_ORDER,
@@ -16,6 +17,7 @@ const {
   discoverFigureProviderOrder,
   discoverUsedFigureIds,
   discoverArtifacts,
+  lessonDirectoryEntries,
   lessonDocumentSeo,
   parseLearningPaths,
   parseCertifications,
@@ -24,6 +26,8 @@ const {
   renderCatalogDiscovery,
   renderCertificationDiscovery,
   serializeFigureProviderManifest,
+  sharedScriptVersion,
+  versionBuiltPages,
 } = require('./build.js');
 const {
   learningPathDestination,
@@ -460,10 +464,81 @@ function writeMarkdown(file, { name, description, version }) {
   ].join('\n'));
 }
 
+test('shared script cache keys follow file content and ignore the build timestamp', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aieng-script-version-'));
+  const file = path.join(dir, 'data.js');
+  const body = 'const PHASES = [];\n';
+  fs.writeFileSync(file, '// Auto-generated\n// Last built: 2026-01-01T00:00:00.000Z\n' + body);
+  const first = sharedScriptVersion('data.js', dir);
+  assert.match(first, /^[0-9a-f]{12}$/);
+  fs.writeFileSync(file, '// Auto-generated\n// Last built: 2026-02-02T00:00:00.000Z\n' + body);
+  fs.utimesSync(file, new Date(), new Date(Date.now() + 5000));
+  assert.equal(sharedScriptVersion('data.js', dir), first, 'a rebuild with the same content keeps the key');
+  fs.writeFileSync(file, '// Auto-generated\n// Last built: 2026-02-02T00:00:00.000Z\nconst PHASES = [1];\n');
+  fs.utimesSync(file, new Date(), new Date(Date.now() + 10000));
+  assert.notEqual(sharedScriptVersion('data.js', dir), first, 'changed content must change the key');
+  for (const page of ['index.html', 'catalog.html', 'lesson.html']) {
+    const source = fs.readFileSync(path.join(__dirname, page), 'utf8');
+    assert.ok(source.includes('src="data.js?v=' + sharedScriptVersion('data.js') + '"'), `${page} must load the current data.js`);
+  }
+
+  const projectsFile = path.join(dir, 'projects-data.js');
+  const projectsBody = '  "projects": []\n};\n';
+  fs.writeFileSync(projectsFile, 'window.AIFS_PROJECTS = {\n  "generated": "2026-01-01",\n' + projectsBody);
+  const projectsFirst = sharedScriptVersion('projects-data.js', dir);
+  assert.match(projectsFirst, /^[0-9a-f]{12}$/);
+  fs.writeFileSync(projectsFile, 'window.AIFS_PROJECTS = {\n  "generated": "2026-02-02",\n' + projectsBody);
+  fs.utimesSync(projectsFile, new Date(), new Date(Date.now() + 5000));
+  assert.equal(sharedScriptVersion('projects-data.js', dir), projectsFirst, 'a rebuild on another date keeps the projects-data.js key');
+  fs.writeFileSync(projectsFile, 'window.AIFS_PROJECTS = {\n  "generated": "2026-02-02",\n  "projects": [{"id": "demo"}]\n};\n');
+  fs.utimesSync(projectsFile, new Date(), new Date(Date.now() + 10000));
+  assert.notEqual(sharedScriptVersion('projects-data.js', dir), projectsFirst, 'changed projects content must change the key');
+  for (const page of ['project.html', 'projects.html']) {
+    const source = fs.readFileSync(path.join(__dirname, page), 'utf8');
+    assert.ok(source.includes('src="projects-data.js?v=' + sharedScriptVersion('projects-data.js') + '"'), `${page} must load the current projects-data.js`);
+  }
+});
+
+test('built pages, nested manual sections and the lesson loader carry content cache keys', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aieng-built-pages-'));
+  const lesson = path.join(dir, 'lesson.html');
+  const section = path.join(dir, 'manual', 'manual-demo', 'intro.html');
+  fs.writeFileSync(path.join(dir, 'data.js'), '// Last built: 2026-01-01T00:00:00.000Z\nconst PHASES = [];\n');
+  fs.writeFileSync(path.join(dir, 'certification-data.js'), 'window.CERTS = [];\n');
+  fs.writeFileSync(lesson, "<script>script.src = 'certification-data.js?v=20260831a';</script>\n<script src=\"data.js\"></script>\n");
+  fs.mkdirSync(path.dirname(section), { recursive: true });
+  fs.writeFileSync(section, '<script src="/data.js"></script>\n');
+
+  versionBuiltPages(dir);
+  const certKey = sharedScriptVersion('certification-data.js', dir);
+  const dataKey = sharedScriptVersion('data.js', dir);
+  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`script.src = 'certification-data.js?v=${certKey}'`), 'the on-demand loader must use the content key');
+  assert.ok(fs.readFileSync(section, 'utf8').includes(`<script src="/data.js?v=${dataKey}">`), 'nested manual sections must use the content key');
+
+  const snapshot = [lesson, section].map(file => fs.readFileSync(file, 'utf8'));
+  versionBuiltPages(dir);
+  assert.deepEqual([lesson, section].map(file => fs.readFileSync(file, 'utf8')), snapshot, 'a second pass must not change the pages');
+
+  fs.writeFileSync(path.join(dir, 'certification-data.js'), 'window.CERTS = [1];\n');
+  fs.utimesSync(path.join(dir, 'certification-data.js'), new Date(), new Date(Date.now() + 5000));
+  versionBuiltPages(dir);
+  assert.notEqual(sharedScriptVersion('certification-data.js', dir), certKey);
+  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`certification-data.js?v=${sharedScriptVersion('certification-data.js', dir)}'`), 'changed content must change the loader key');
+});
+
+test('generated manual sections and the lesson reader load the current data bundles', () => {
+  const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  assert.ok(lessonHtml.includes(`script.src = 'certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
+  const sectionRoot = path.join(__dirname, 'manual');
+  if (!fs.existsSync(sectionRoot)) return;
+  const pages = fs.readdirSync(sectionRoot, { recursive: true }).filter(name => name.endsWith('.html'));
+  assert.ok(pages.length > 0);
+  const expected = `src="/data.js?v=${sharedScriptVersion('data.js')}"`;
+  for (const page of pages) assert.ok(fs.readFileSync(path.join(sectionRoot, page), 'utf8').includes(expected), `manual/${page} must load the current data.js`);
+});
+
 test('shared site asset families use the expected cache keys on every page', () => {
   const release = '20261106a';
-  const scriptRelease = '20261112a';
-  const appRelease = scriptRelease;
   const styleRelease = HEADER_ASSET_VERSION;
   const navigationRelease = HEADER_ASSET_VERSION;
   assert.match(navigationRelease, /^\d{8}[a-z]$/);
@@ -494,13 +569,13 @@ test('shared site asset families use the expected cache keys on every page', () 
     for (const asset of ['learning-paths.css', 'roadmap.css', 'intelligence-check.css', 'certifications.css']) {
       if (source.includes(asset + '?v=')) assert.equal(versionFor(source, asset), release, `${page} has stale ${asset}`);
     }
-    assert.equal(versionFor(source, 'progress.js'), scriptRelease, `${page} has stale progress.js`);
+    assert.equal(versionFor(source, 'progress.js'), sharedScriptVersion('progress.js'), `${page} has stale progress.js`);
     assert.equal(versionFor(source, 'header.js'), navigationRelease, `${page} has stale header.js`);
-    assert.equal(versionFor(source, 'cmdpalette.js'), scriptRelease, `${page} has stale cmdpalette.js`);
-    if (source.includes('src="certifications.js')) assert.equal(versionFor(source, 'certifications.js'), scriptRelease, `${page} has stale certifications.js`);
+    assert.equal(versionFor(source, 'cmdpalette.js'), sharedScriptVersion('cmdpalette.js'), `${page} has stale cmdpalette.js`);
+    if (source.includes('src="certifications.js')) assert.equal(versionFor(source, 'certifications.js'), sharedScriptVersion('certifications.js'), `${page} has stale certifications.js`);
   }
 
-  assert.equal(versionFor(sourceFor('index.html'), 'app.js'), appRelease);
+  assert.equal(versionFor(sourceFor('index.html'), 'app.js'), sharedScriptVersion('app.js'));
   assert.equal(versionFor(sourceFor('prereqs.html'), 'roadmap.css'), release);
   assert.equal(versionFor(sourceFor('prereqs.html'), 'roadmap.js'), roadmapRelease);
   assert.equal(versionFor(sourceFor('developer.html'), 'header.js'), navigationRelease);
@@ -513,7 +588,7 @@ test('shared site asset families use the expected cache keys on every page', () 
 test('every public HTML page shares the real favicon assets', () => {
   const faviconRelease = '20260831a';
   const pages = fs.readdirSync(__dirname)
-    .filter(name => name.endsWith('.html') && !/^google[a-z0-9]+\.html$/i.test(name))
+    .filter(name => name.endsWith('.html') && !/^(?:google[a-z0-9]+|baidu_verify_[A-Za-z0-9_-]+)\.html$/i.test(name))
     .sort();
   const svg = fs.readFileSync(path.join(__dirname, 'favicon.svg'), 'utf8');
   const ico = fs.readFileSync(path.join(__dirname, 'favicon.ico'));
@@ -610,11 +685,22 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
 
   for (const [lessonPath, entry] of Object.entries(lessonManifest.lessons)) {
     assert.equal(entry.path, lessonPath);
-    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt', 'context', 'previous', 'next'];
+    const expectedKeys = ['path', 'title', 'seoTitle', 'description', 'excerpt'];
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) if (optional in entry) expectedKeys.push(optional);
+    if ('timeRequired' in entry) assert.match(entry.timeRequired, /^PT(?=\d)(?:\d{1,3}H)?(?:\d{1,4}M)?$/);
+    if ('teaches' in entry) assert.ok(entry.teaches.length >= 1 && entry.teaches.length <= 8 && entry.teaches.every(item => item && item.length <= 200));
+    expectedKeys.push('context', 'previous', 'next');
+    // 清单里的课程事实必须与课程文件逐项一致（含「不该有」的情形）。
+    const facts = lessonFacts(fs.readFileSync(path.join(__dirname, '..', lessonPath, 'docs', 'zh.md'), 'utf8'));
+    for (const optional of ['learningResourceType', 'timeRequired', 'teaches']) assert.deepEqual(entry[optional], facts[optional], `${lessonPath} ${optional}`);
     if (entry.context.kind === 'certification') expectedKeys.push('navigationByTrack');
     expectedKeys.push('learningPathIds');
     expectedKeys.push('fromTrackIds');
     expectedKeys.push('sourceUrl', 'canonicalUrl');
+    if ('dateModified' in entry) {
+      assert.match(entry.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+      expectedKeys.push('dateModified');
+    }
     assert.deepEqual(
       Object.keys(entry),
       expectedKeys
@@ -1313,7 +1399,7 @@ test('the vectors and matrices quiz has parallel choices and varied answer posit
   const questions = JSON.parse(fs.readFileSync(file, 'utf8')).questions;
   const expectedAnswers = [
     '第一个矩阵的列数等于第二个矩阵的行数',
-    '与兼容矩阵相乘后保持该矩阵不变的方阵',
+    '对角线为 1、其余位置为 0 的方阵',
     '逐元素乘法按对应位置相乘；矩阵乘法计算行与列的点积',
     '在相加前把 b 扩展到兼容的 batch 维度',
     '矩阵奇异，不能有逆矩阵',
@@ -1413,8 +1499,6 @@ test('repository exposes the four core AI engineering learning paths', () => {
     assert.equal(learningPath.title, title);
     assert.equal(learningPath.lessons.length, lessonCount);
     assert.match(homepage, new RegExp(`>${title}<`, 'i'));
-    assert.match(homepage, new RegExp(`learningPath=${id}`));
-    assert.match(homepage, new RegExp(`learning-paths/${id}\\.json`));
   }
 
   const shaping = learningPaths.find(entry => entry.id === 'shaping-the-build');
@@ -1489,8 +1573,7 @@ test('reverse engineering is a focused route with all fourteen canonical lessons
 test('homepage preserves live GitHub CTAs and the motion-aware learner marquee', () => {
   const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const headerSource = fs.readFileSync(path.join(__dirname, 'header.js'), 'utf8');
-  const mastheadCta = homepage.match(/<div class="masthead-cta[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<div class="masthead-install/);
-  const mastheadFigure = homepage.match(/\.masthead-figure\s*\{([\s\S]*?)\n    \}/);
+  const mastheadCta = homepage.match(/<div class="masthead-cta[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<nav class="masthead-start[\s\S]*?<\/nav>\s*<div class="masthead-install/);
   const wideMasthead = homepage.match(/@media \(min-width: 1280px\) \{([\s\S]*?)\n    \}\n\n    @media \(min-width: 1440px\)/);
 
   assert.ok(mastheadCta, 'prominent masthead CTA row is missing');
@@ -1499,36 +1582,120 @@ test('homepage preserves live GitHub CTAs and the motion-aware learner marquee',
   assert.doesNotMatch(mastheadCta[0], /Start (?:MCP Engineering|Agent Skills)/i);
   assert.match(
     mastheadCta[0],
-    /<a class="masthead-btn masthead-btn--primary" href="lesson\.html\?path=phases\/00-setup-and-tooling\/01-dev-environment">[\s\S]*?<span>开始学习第一课<\/span>/
+    /<a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="\/lessons\/00-setup-and-tooling\/01-dev-environment\/">[\s\S]*?<span id="mastheadStartLabel">开始学习第一课<\/span>/
   );
   assert.match(mastheadCta[0], /<a class="masthead-btn" href="learning-paths\.html">[\s\S]*?<span>探索学习路径<\/span>/);
   assert.match(
     mastheadCta[0],
-    /<a class="masthead-btn" href="https:\/\/github\.com\/fancyboi999\/ai-engineering-from-scratch-zh"[^>]*>[\s\S]*?<span>在 GitHub 上 Star<\/span>[\s\S]*?<span class="masthead-btn-count" data-gh-stars="fancyboi999\/ai-engineering-from-scratch-zh" data-loading="true">/
+    /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/fancyboi999\/ai-engineering-from-scratch-zh"[^>]*>[\s\S]*?<span>在 GitHub 上 Star<\/span>[\s\S]*?<span class="masthead-btn-count" data-gh-stars="fancyboi999\/ai-engineering-from-scratch-zh" data-loading="true">/
   );
   assert.doesNotMatch(homepage, /class="manual-attribution/, 'the homepage attribution line stays removed');
   assert.match(
     mastheadCta[0],
-    /<a class="masthead-btn" href="https:\/\/github\.com\/fancyboi999"[^>]*>[\s\S]*?<span>关注 @fancyboi999<\/span>/
+    /<a class="masthead-btn masthead-btn--quiet" href="https:\/\/github\.com\/fancyboi999"[^>]*>[\s\S]*?<span>关注 @fancyboi999<\/span>/
   );
   assert.match(homepage, /<script src="header\.js\?v=[^"]+" defer><\/script>/);
   assert.match(headerSource, /\[data-gh-stars="' \+ REPO \+ '"\]/);
   assert.match(headerSource, /fetch\('https:\/\/api\.github\.com\/repos\/' \+ REPO/);
   assert.match(headerSource, /var n = data\.stargazers_count;[\s\S]*?paint\(n\)/);
 
-  assert.ok(mastheadFigure, 'contained masthead figure rule is missing');
-  assert.match(mastheadFigure[0], /width: 100%/);
-  assert.match(mastheadFigure[0], /max-width: 430px/);
-  assert.doesNotMatch(mastheadFigure[0], /position:\s*absolute|right:\s*-/);
+  assert.doesNotMatch(homepage, /data-masthead-figure/);
+  assert.doesNotMatch(homepage, /data-intelligence-check/);
   assert.match(homepage, /@media \(min-width: 601px\) and \(max-width: 1279px\) \{[\s\S]*?\.manual-masthead\.container\s*\{[\s\S]*?padding-left: clamp\(24px, 2\.5vw, 32px\);[\s\S]*?padding-right: clamp\(24px, 2\.5vw, 32px\);/);
   assert.ok(wideMasthead, 'wide-screen masthead layout is missing');
   assert.match(wideMasthead[0], /grid-template-columns: minmax\(0, 1fr\) minmax\(360px, 400px\)/);
   assert.match(wideMasthead[0], /"title curiosity"/);
-  assert.match(wideMasthead[0], /"install figure"/);
-  assert.match(wideMasthead[0], /\.masthead-figure\s*\{[\s\S]*?position: static;[\s\S]*?grid-area: figure/);
+  assert.match(wideMasthead[0], /"install curiosity"/);
+  assert.match(wideMasthead[0], /\.masthead-start\s*\{[^}]*align-self: center/);
   assert.match(homepage, /\.masthead-cta\s*\{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\) minmax\(0, 1\.28fr\) minmax\(0, 1\.12fr\)/);
 
   assert.doesNotMatch(mastheadCta[0], /github\.com\/rohitg00/);
+});
+
+test('homepage hero starts the learner on one of four real lessons through static /lessons/ routes', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const card = homepage.match(/<nav class="masthead-start[\s\S]*?<\/nav>/);
+  assert.ok(card, 'the "start where you are" card is missing');
+  const rows = [...card[0].matchAll(/<a class="masthead-start-row" href="([^"]+)">/g)].map(match => match[1]);
+  assert.deepEqual(rows, [
+    '/lessons/00-setup-and-tooling/01-dev-environment/',
+    '/lessons/01-math-foundations/01-linear-algebra-intuition/',
+    '/lessons/10-llms-from-scratch/01-tokenizers/',
+    '/lessons/14-agent-engineering/31-agent-workbench-why-models-fail/',
+  ]);
+  for (const href of rows) {
+    const lesson = path.join(__dirname, '..', 'phases', href.replace(/^\/lessons\//, '').replace(/\/$/, ''), 'docs', 'zh.md');
+    assert.ok(fs.existsSync(lesson), `${href} has no Chinese lesson`);
+  }
+  assert.match(card[0], /href="#contents"/);
+  assert.doesNotMatch(card[0], /lesson\.html\?path=/);
+});
+
+test('homepage explains the agent tutor with commands the Chinese repository really ships', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const section = homepage.match(/<section class="agent-tutor container"[\s\S]*?<\/section>/);
+  assert.ok(section, 'the agent tutor section is missing');
+  const commands = [...section[0].matchAll(/<code class="tutor-step-cmd">([^<]+)<\/code>/g)].map(match => match[1]);
+  assert.deepEqual(commands, ['npx skills add fancyboi999/ai-engineering-from-scratch-zh', '/find-your-level', '/start-learning', '/learn']);
+  for (const skill of ['find-your-level', 'start-learning', 'course-guide']) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'skills', skill, 'SKILL.md')), `${skill} skill is missing`);
+  }
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'skills', 'learn', 'SKILL.md')), 'learn skill is missing');
+  assert.doesNotMatch(section[0], /rohitg00/);
+  assert.match(section[0], /href="skills\.html"/);
+  assert.ok(homepage.indexOf('class="agent-tutor ') < homepage.indexOf('id="contents"'), 'the tutor comes before the curriculum');
+});
+
+test('homepage drops the carousel, thought experiment, duplicate preface, route rows and progress bars', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  for (const gone of ['masthead-figure', 'fig-plate', 'intelligence-check', 'course-route', 'class="preface container"', 'stat-row', 'manual-meta-row']) {
+    assert.ok(!homepage.includes(gone), `${gone} must be gone from the homepage`);
+  }
+  assert.doesNotMatch(app, /initMastheadFigure|populateStats|setBarScale/);
+  assert.match(homepage, /<section class="stat-block lesson-loop container"/);
+  assert.match(homepage, /333 节中文配音动画/);
+  assert.doesNotMatch(homepage, /whats-new|What.s New/i);
+  assert.ok(!fs.existsSync(path.join(__dirname, 'whats-new.html')));
+});
+
+test('lesson pages hide the desktop sidebar on demand and remember the choice', () => {
+  const lesson = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  assert.match(lesson, /<button class="lesson-sidebar-toggle" id="sidebarToggle"[^>]*>[\s\S]*?sidebar-toggle-hide[\s\S]*?<\/button>/);
+  assert.match(lesson, /@media \(min-width: 901px\) \{[\s\S]*?\.sidebar-collapsed \.lesson-sidebar \{ transform: translateX\(-100%\); \}[\s\S]*?\.sidebar-collapsed \.lesson-main \{ margin-left: 0; \}/);
+  assert.match(lesson, /@media \(min-width: 901px\) \{[\s\S]*?\.lesson-sidebar-toggle \.sidebar-toggle-menu \{ display: none; \}[\s\S]*?\.sidebar-collapsed \.lesson-sidebar-toggle \.sidebar-toggle-menu,\s*\.sidebar-collapsed \.lesson-sidebar-toggle \.sidebar-toggle-label \{ display: inline; \}/, 'desktop shows only the hide arrow while open, and the menu icon with its label once collapsed');
+  assert.match(lesson, /<script>try\{if\(localStorage\.getItem\('aifs:lesson-sidebar-collapsed'\)==='1'&&matchMedia\('\(min-width: 901px\)'\)\.matches\)document\.documentElement\.classList\.add\('sidebar-collapsed'\);\}catch\(e\)\{\}<\/script>/, 'the saved choice applies before first paint');
+  const script = lesson.match(/      function initSidebarToggle\(\) \{[\s\S]*?\n      \}/)[0];
+  const stored = new Map();
+  const classes = new Set();
+  const attrs = {};
+  const listeners = {};
+  const sidebar = { inert: false, classList: { toggle(name, on) { on ? classes.add('sidebar:' + name) : classes.delete('sidebar:' + name); }, contains: name => classes.has('sidebar:' + name), remove: name => classes.delete('sidebar:' + name) }, contains: () => false };
+  const toggle = { setAttribute: (key, value) => { attrs[key] = value; }, addEventListener: (type, fn) => { listeners[type] = fn; }, contains: () => false };
+  const media = { matches: true, addEventListener: (type, fn) => { listeners['media:' + type] = fn; } };
+  const root = { classList: { toggle(name, on) { on ? classes.add(name) : classes.delete(name); } } };
+  const make = () => vm.runInNewContext(script + '\ninitSidebarToggle;', {
+    document: { getElementById: id => (id === 'sidebarToggle' ? toggle : sidebar), documentElement: root, addEventListener() {} },
+    window: { matchMedia: () => media, innerWidth: 1440 },
+    localStorage: { getItem: key => (stored.has(key) ? stored.get(key) : null), setItem: (key, value) => stored.set(key, value) },
+  });
+  make()();
+  assert.equal(classes.has('sidebar-collapsed'), false);
+  assert.equal(attrs['aria-expanded'], 'true');
+  listeners.click();
+  assert.equal(classes.has('sidebar-collapsed'), true);
+  assert.equal(sidebar.inert, true);
+  assert.equal(attrs['aria-expanded'], 'false');
+  assert.equal(stored.get('aifs:lesson-sidebar-collapsed'), '1');
+  classes.clear();
+  make()();
+  assert.equal(classes.has('sidebar-collapsed'), true, 'a reload restores the hidden sidebar');
+  media.matches = false;
+  listeners['media:change']();
+  assert.equal(classes.has('sidebar-collapsed'), false, 'narrow screens keep the drawer behaviour');
+  listeners.click();
+  assert.equal(classes.has('sidebar:open'), true);
+  assert.equal(stored.get('aifs:lesson-sidebar-collapsed'), '1', 'the drawer does not change the desktop choice');
 });
 
 test('homepage uses consistent responsive grids for controls, routes, and curriculum rows', () => {
@@ -1543,14 +1710,6 @@ test('homepage uses consistent responsive grids for controls, routes, and curric
   assert.match(
     homepage,
     /@media \(min-width: 601px\) and \(max-width: 1279px\) \{[\s\S]*?\.masthead-install,[\s\S]*?\.masthead-install-caption\s*\{[\s\S]*?max-width: none;/
-  );
-  assert.match(
-    homepage,
-    /\.course-route-actions\s*\{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[\s\S]*?width: 248px;[\s\S]*?justify-self: end;/
-  );
-  assert.match(
-    homepage,
-    /@media \(max-width: 600px\) \{[\s\S]*?\.course-route-actions\s*\{[\s\S]*?width: 100%;[\s\S]*?justify-self: stretch;/
   );
   assert.match(
     homepage,
@@ -1579,10 +1738,15 @@ test('shared header keeps priority links, GitHub stars and search beside the men
   const movableTools = headerSource.match(/function isMovableTool\(child\) \{([\s\S]*?)\n    \}/);
 
   assert.match(headerSource, /var NARROW_HEADER_QUERY = '\(max-width: 820px\)'/);
+  assert.match(headerSource, /var COMPACT_HEADER_QUERY = '\(max-width: 1180px\)'/);
+  assert.match(headerSource, /var COMPACT_PRIORITY_COUNT = 3/);
+  assert.match(headerSource, /function setupTabBar\(\) \{[\s\S]*?document\.querySelector\('\.lesson-layout'\)\) return;/);
   assert.match(headerSource, /priorityNav\.className = 'header-priority-nav'/);
   assert.match(headerSource, /link\.hasAttribute\('data-header-priority'\)/);
-  assert.doesNotMatch(headerSource, /ensureNavigationLink|addNavigationLinks/);
+  assert.doesNotMatch(headerSource, /ensureNavigationLink|addNavigationLinks|restoreDesktopTools/);
   assert.match(headerSource, /if \(isNarrow\) restorePriorityLinks\(\);[\s\S]*?else movePriorityLinksOut\(\)/);
+  assert.match(styles, /\.search-toggle\s*\{[\s\S]*?width:\s*44px;[\s\S]*?height:\s*44px;[\s\S]*?flex:\s*0 0 44px;/);
+  assert.match(styles, /\.search-toggle svg\s*\{[\s\S]*?width:\s*20px;[\s\S]*?height:\s*20px;[\s\S]*?stroke-width:\s*2;/);
 
   assert.match(
     headerSource,
@@ -1616,11 +1780,7 @@ test('website motion contracts keep interaction state stable and compositor-frie
   const ttsSource = fs.readFileSync(path.join(__dirname, 'tts.js'), 'utf8');
   const roadmapSource = fs.readFileSync(path.join(__dirname, 'roadmap.js'), 'utf8');
 
-  const homepageStatBar = homepage.match(/\.stat-row-bar::before\s*\{[\s\S]*?\n\s*\}/);
-  assert.ok(homepageStatBar, 'homepage stat bar rule is missing');
-  assert.match(homepageStatBar[0], /transform: scaleX\(var\(--bar-scale, 0\)\)/);
-  assert.match(homepageStatBar[0], /transition: transform/);
-  assert.doesNotMatch(homepageStatBar[0], /transition:\s*width/);
+  assert.doesNotMatch(homepage, /stat-row|statRows|statExport/, 'the homepage keeps no progress-bar block');
   assert.match(appSource, /barFill\.style\.transform = 'scaleX\('/);
   assert.doesNotMatch(appSource, /barFill\.style\.width\s*=/);
   assert.doesNotMatch(appSource, /initScrollExplode\s*\(/);
@@ -1825,7 +1985,7 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
   const localeLoaderVersion = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'figures-manifest.js'))).digest('hex').slice(0, 12);
   assert.ok(lessonHtml.includes('<script src="figures-manifest.js?v=' + localeLoaderVersion + '"'),
     'the lesson must load the current content-addressed locale loader');
-  assert.match(lessonHtml, /<script src="progress\.js\?v=20261112a/);
+  assert.ok(lessonHtml.includes('<script src="progress.js?v=' + sharedScriptVersion('progress.js') + '"'));
   assert.match(fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8'), /providerBaseUrl \+ provider/);
   assert.match(lessonHtml, /import\('https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@11/);
 });
@@ -2625,11 +2785,11 @@ test('lesson page includes completion panel and button contract', () => {
 
 test('all shared headers render one complete menu before JavaScript runs', () => {
   const expected = [
-    ['index.html#contents', '课程目录'], ['catalog.html', '课程表'], ['prereqs.html', '路线图'],
-    ['learning-paths.html', '学习路径'], ['certifications.html', '认证'], ['projects.html', '实战项目'],
-    ['manuals.html', '技术手册'], ['glossary.html', '术语表'], ['cheatsheets', '速查表'], ['practice', '编程练习'], ['interviews', '面试题库'],
-    ['how-to-learn.html', '学习方法'], ['skills.html', 'Agent 技能'],
-    ['inside-an-ai-agent.html', 'Agent 内部机制'], ['highlights.html', '我的高亮'], ['about.html', '关于'],
+    ['how-to-learn.html', '学习方法'], ['skills.html', 'Agent 技能'], ['catalog.html', '课程表'], ['learning-paths.html', '学习路径'],
+    ['index.html#contents', '课程目录'], ['prereqs.html', '路线图'],
+    ['projects.html', '实战项目'], ['practice', '编程练习'], ['interviews', '面试题库'], ['manuals.html', '技术手册'],
+    ['cheatsheets', '速查表'], ['inside-an-ai-agent.html', 'Agent 内部机制'], ['highlights.html', '我的高亮'], ['glossary.html', '术语表'],
+    ['landscape.html', '工具全景'], ['free-credits', '免费额度'], ['certifications.html', '认证'], ['about.html', '关于'],
   ];
   const files = fs.readdirSync(__dirname).filter(name => name.endsWith('.html') && !name.endsWith('-print.html')).concat([
     'hubs/phase/tools-and-protocols.html', 'hubs/glossary/activation-checkpointing.html',
@@ -2658,4 +2818,61 @@ test('all shared headers render one complete menu before JavaScript runs', () =>
     checked++;
   }
   assert.ok(checked >= 25, `only ${checked} shared headers checked`);
+});
+
+test('manual progress export always lets the reader choose where to save', () => {
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  // 首页进度区块随上游删除后，弹窗导出是唯一手动入口；自动备份（reminder.js）仍静默复用已记住的文件。
+  assert.match(app, /exportJSON\(false, true\)/);
+  const reminder = fs.readFileSync(path.join(__dirname, 'reminder.js'), 'utf8');
+  assert.match(reminder, /exportJSON\(true\)/);
+});
+
+test('lesson drop cap is driven only by the renderer-marked paragraph, never by the first paragraph', () => {
+  const css = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  assert.doesNotMatch(css, /p:first-of-type::first-letter/);
+  assert.match(css, /\.lesson-article \.drop-cap::first-letter \{/);
+});
+
+function loadRepoRootCommand() {
+  const html = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const match = html.match(/function repoRootCommand\(filename, path\) \{[\s\S]*?\n      \}\n/);
+  assert.ok(match, 'repoRootCommand must stay extractable');
+  const context = {};
+  vm.runInNewContext(match[0] + 'this.repoRootCommand = repoRootCommand;', context);
+  return context.repoRootCommand;
+}
+
+test('lesson run commands compile Rust as edition 2021 and run Go with go run', () => {
+  const repoRootCommand = loadRepoRootCommand();
+  const rs = 'phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch/code/main.rs';
+  assert.equal(
+    repoRootCommand('main.rs', rs),
+    'rustc --edition 2021 ' + rs + ' -o /tmp/aieng-zh-lesson-main && /tmp/aieng-zh-lesson-main'
+  );
+  const go = 'phases/13-tools-and-protocols/07-building-an-mcp-server/code/main.go';
+  assert.equal(repoRootCommand('main.go', go), 'go run ' + go);
+  assert.equal(repoRootCommand('main.py', 'phases/x/y/code/main.py'), 'python3 phases/x/y/code/main.py');
+});
+
+test('prerendered lessons carry their code and outputs listings so file panels skip the GitHub API', () => {
+  const lesson = 'phases/13-tools-and-protocols/07-building-an-mcp-server';
+  const code = lessonDirectoryEntries(lesson, 'code');
+  assert.deepEqual(code.map(entry => [entry.name, entry.type]), [
+    ['main.go', 'file'], ['main.py', 'file'], ['main.ts', 'file'], ['tests', 'dir'],
+  ]);
+  for (const entry of code) {
+    assert.equal(entry.path, lesson + '/code/' + entry.name);
+    if (entry.type === 'file') assert.ok(entry.size > 0);
+  }
+  assert.deepEqual(lessonDirectoryEntries(lesson, 'outputs').map(entry => entry.name), ['skill-mcp-server-scaffolder.md']);
+  assert.deepEqual(lessonDirectoryEntries(lesson, 'missing-folder'), []);
+  assert.deepEqual(lessonDirectoryEntries('phases/../..', 'code'), []);
+
+  const build = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
+  assert.match(build, /files: \{\s*code: lessonDirectoryEntries\(f\.rel, 'code'\),\s*outputs: lessonDirectoryEntries\(f\.rel, 'outputs'\),/);
+  const html = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  const fetcher = html.match(/function repositoryDirectoryFetch\(apiPath, cb\) \{[\s\S]*?\n      \}\n/)[0];
+  assert.ok(fetcher.indexOf('prerendered.files') < fetcher.indexOf('githubDirectoryFetch'), 'build-time listing must win over the GitHub API');
+  assert.match(html, /if \(file\.type === 'dir'\) \{[\s\S]*?打开目录[\s\S]*?return;/);
 });

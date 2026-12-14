@@ -6,33 +6,33 @@
       "stage": "pre",
       "question": "Langfuse、Phoenix 和 OpenLLMetry 趋同到哪种摄入 schema？",
       "options": [
-        "基于 OTLP HTTP 的 OpenTelemetry GenAI 语义约定",
-        "纯 CSV 日志文件",
-        "各厂商专有的 JSON",
-        "Prometheus 暴露格式"
+        "由各厂商分别定义的专有 JSON schema",
+        "通过 /metrics 抓取端点暴露的 Prometheus 暴露格式",
+        "每小时发送到对象存储的纯 CSV 日志文件",
+        "基于 OTLP 的 OpenTelemetry GenAI 语义约定"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "pre",
       "question": "为什么在存储层中分开使用 ClickHouse 和 Postgres？",
       "options": [
-        "ClickHouse 无法存储字符串",
-        "它们可以互换，随机选一个",
-        "ClickHouse 处理对 span 的列式分析，而 Postgres 保存用户、会话和应用元数据",
+        "ClickHouse 负责列式 span 分析；Postgres 保存用户和应用元数据",
+        "它们可以互换，OTel Collector 每批随机选一个",
+        "ClickHouse 无法存储字符串，所以用户和会话文本放在 Postgres 里",
         "Postgres 在 span 摄入上更快"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "OpenTelemetry Collector 中的尾采样（tail-sampling）处理器做什么？",
       "options": [
-        "把旧 trace 回放进 Postgres",
-        "无条件流式传输每一个字节",
-        "在一条 trace 完成后再决定是否保留它，使用「保留错误加采样成功」这类规则",
+        "把旧 trace 重放进 Postgres，以重建仪表盘",
+        "无条件地把每个字节流式传给 ClickHouse 导出器",
+        "在一条 trace 完成后，按规则保留或丢弃整条 trace",
         "截断低于 100ms 的 span"
       ],
       "correct": 2,
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "仪表盘如何检测跨周的漂移？",
       "options": [
-        "读取最近的部署时间戳",
-        "在汇集的 prompt 嵌入上计算 PSI 或 KL 散度，并观察评测分数趋势",
-        "靠肉眼盯仪表盘",
-        "统计唯一 trace ID 的数量"
+        "统计每周唯一 trace ID 数量，标记 span 量的大幅波动",
+        "值班工程师每周凭肉眼查看仪表盘",
+        "读取最近的部署时间戳，与上次发布比较",
+        "对 prompt 嵌入计算 PSI 或 KL 散度，并跟踪评测分数"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
@@ -55,8 +55,8 @@
       "question": "交付物在一次注入的 PII 泄露回归上的平均检测时间（MTTD）目标是多少？",
       "options": [
         "1 小时以内",
-        "从 bug 部署到 Slack 告警 5 分钟以内",
-        "在下一个值班班次之内",
+        "从部署到 Slack 告警 5 分钟以内",
+        "在部署后的下一个值班班次内",
         "24 小时以内"
       ],
       "correct": 1,
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "要满足 trace 覆盖率细则，哪些 SDK 系列必须产生规范的 GenAI span？",
       "options": [
-        "仅 vLLM",
-        "任意一个 SDK 就够了",
-        "至少六个：OpenAI、Anthropic、Google GenAI、LangChain、LlamaIndex 和 vLLM",
-        "仅 OpenAI 和 Anthropic"
+        "仅 vLLM，因为自托管服务器会产生所有 span",
+        "任意一个 SDK 就够了，因为这些 span 共用一个 schema",
+        "至少六个，从 OpenAI、Anthropic 到 LangChain 和 vLLM",
+        "OpenAI 和 Anthropic 这两个托管供应商"
       ],
       "correct": 2,
       "explanation": ""
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "评测结果如何与原始的 LLM 调用关联起来？",
       "options": [
-        "以每晚邮件发送的 CSV 形式",
-        "仅以 Slack 消息形式",
-        "以评测 span 的形式，作为父 trace 的子节点写入 ClickHouse",
-        "作为一张没有 trace ID 的独立 Postgres 表"
+        "作为一张以输出哈希为键的独立 Postgres 表",
+        "仅作为评测 worker 每次运行发出的 Slack 消息",
+        "作为每晚邮件发送给评测负责人名单的 CSV",
+        "作为评测 span，是父 trace 的子节点"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     }
   ]

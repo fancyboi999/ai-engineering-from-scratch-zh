@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "为什么本课建议在 Blackwell 上把 KV 缓存保持为 FP8 而非 NVFP4？",
       "options": [
-        "目前还没有任何引擎支持 NVFP4 的 KV 缓存",
-        "FP8 比 FP4 占用更少的显存",
-        "KV 缓存跨越很宽的动态范围；FP4 量化会导致 attention 分数出现灾难性的精度损失",
-        "FP8 是 NVLink 5 唯一支持的精度"
+        "任何生产推理引擎都还没有实现 NVFP4 KV 缓存内核",
+        "FP8 比 FP4 省显存，因为 Blackwell 每个寄存器能放八个值",
+        "KV 缓存的值跨度很大，FP4 量化会损害 attention 精度",
+        "FP8 是 NVLink 5 在 all-reduce 中唯一能在 GPU 间传输的精度"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "TRT-LLM 利用了 Blackwell 的哪个特性，使模型加载时无需经过训练后转换步骤？",
       "options": [
-        "通过 bitsandbytes 实现的 INT2 权重",
-        "FP64 attention",
         "模型提供方随发布即提供的 Day-0 FP4 权重",
+        "FP64 attention",
+        "加载时通过 bitsandbytes 量化的 INT2 权重",
         "BF16 KV 缓存"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "按本课所述，选择 TRT-LLM 技术栈的主要权衡是什么？",
       "options": [
-        "它无法服务 MoE 模型",
-        "它只能在小规模下工作",
-        "它要求完全自主的修复",
-        "它把你锁定在 NVIDIA 硬件上 —— 不支持 AMD、不支持 Intel、不支持 ARM"
+        "它无法服务 MoE 混合专家模型，只能用稠密模型，限制很大",
+        "它只能在小规模下工作，一旦超过单个八卡节点就会彻底失败",
+        "它要求每晚在专用的构建集群上重建每个引擎，运维成本极高",
+        "它把你锁定在 NVIDIA 硬件上，没有 AMD 或 Intel 路径"
       ],
       "correct": 3,
       "explanation": ""
@@ -55,9 +55,9 @@
       "question": "本课把哪种精度组合描述为典型的 Blackwell 配置？",
       "options": [
         "权重 NVFP4，激活 NVFP4，KV 缓存 FP8，attention 累加器 FP32",
-        "权重 FP4，KV 缓存 FP4，attention 用 INT8",
+        "权重 FP4，激活 FP4，KV 缓存 FP4，attention 累加器 INT8",
         "全部使用 BF16",
-        "权重 INT8，激活 FP32，KV 缓存 INT4"
+        "权重 INT8，激活 FP32，KV 缓存 INT4，attention 累加器 FP16"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "对于推理密集型工作负载，若 NVFP4 权重转换会使 MATH 准确率下降几个点，本课建议怎么做？",
       "options": [
-        "禁用推测解码",
-        "针对每个模型在你自己的评测集上验证任务质量；团队通常使用 FP8 权重 + FP4 激活，或继续在 H200 上全程使用 FP8",
+        "禁用推测解码，因为 draft 被拒才是推理精度下降的原因",
+        "针对每个模型在评测集上验证；有的团队用 FP8 权重，或留在 H200 上用 FP8",
         "切换到 AMD MI300X",
-        "无论如何都上 NVFP4，因为成本优势压倒一切"
+        "无论如何都上 NVFP4，因为省下的成本压过 MATH 上几个点的精度"
       ],
       "correct": 1,
       "explanation": ""

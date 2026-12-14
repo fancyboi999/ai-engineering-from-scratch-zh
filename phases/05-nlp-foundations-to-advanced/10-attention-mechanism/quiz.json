@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "Bahdanau 注意力解决了 seq2seq 中的什么问题？",
       "options": [
-        "beam search 延迟",
-        "固定大小上下文向量的瓶颈，即解码器只能看到编码器的最终状态",
-        "编码器中的梯度消失",
-        "分词不匹配"
+        "单个固定大小上下文向量的瓶颈",
+        "编码器循环层中的梯度消失",
+        "解码长目标序列时 beam search 的延迟",
+        "源文本与目标文本之间的分词不匹配"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "注意力让解码器能查询每一个编码器状态，而不只是最后一个。"
     },
     {
       "stage": "pre",
       "question": "解码器第 t 步的注意力上下文向量是什么？",
       "options": [
-        "一个随机投影",
-        "编码器的最终隐藏状态",
-        "编码器隐藏状态的加权平均，权重来自 query-key 评分",
-        "解码器的输入嵌入"
+        "用 query-key 分数对编码器状态做加权平均",
+        "编码器状态的随机投影，在初始化时冻结",
+        "编码器的最终隐藏状态，复制到每个解码步",
+        "解码器的输入 embedding，与上一个输出取平均"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "上下文 = sum of alpha_i * h_i，是编码器状态的、随步骤变化的加权平均。"
     },
     {
       "stage": "check",
       "question": "在 Bahdanau（加性）注意力中，向量 v_a 起什么作用？",
       "options": [
-        "它是把注意力维度的隐藏组合转换为每个编码器位置一个标量分数的那个投影",
-        "它给 softmax 加偏置",
-        "它编码位置",
-        "它控制 dropout"
+        "它把组合后的隐藏状态投影为每个位置一个标量分数",
+        "它控制施加在每个注意力层输出上的 dropout 比率",
+        "它给编码器位置上的 softmax 加一个可学习的偏置项",
+        "它把源 token 的位置编码进注意力向量"
       ],
       "correct": 0,
       "explanation": "v_a 与 tanh(W_a s + U_a h) 做点积，把一个 d_attn 向量坍缩成一个标量分数。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在 Luong 的 'dot' 注意力变体中，必须满足什么约束？",
       "options": [
-        "解码器状态和编码器状态必须共享相同的维度（d_s == d_h）",
-        "需要 beam search",
-        "softmax 必须在对数空间",
-        "编码器必须是双向的"
+        "解码器和编码器的状态维度必须相等",
+        "计算点积分数需要 beam search",
+        "点积分数的 softmax 必须在对数空间里计算",
+        "编码器必须是双向的，才能与解码器匹配"
       ],
       "correct": 0,
       "explanation": "dot 使用 s^T h 而无投影，所以维度必须完全匹配。"
@@ -55,9 +55,9 @@
       "question": "哪种 Q/K/V 映射描述了经典（Bahdanau/Luong）注意力？",
       "options": [
         "Q、K、V 是源序列的三个独立学习投影",
-        "Q 是随机的，K 和 V 是学习的",
-        "Q = 解码器状态；K 和 V = 编码器状态（同一个张量）",
-        "Q 来自编码器，K 和 V 来自解码器"
+        "Q 是随机初始化的，K 和 V 是学习得到的",
+        "Q 是解码器状态；K 和 V 是编码器状态",
+        "Q 来自编码器，K 和 V 来自解码器状态"
       ],
       "correct": 2,
       "explanation": "在经典注意力中，键和值都是编码器状态；transformer 通过学习投影把 K 和 V 分开。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "为什么把原始注意力权重当作“解释”来报告被认为是脆弱的？",
       "options": [
-        "它们太小无法绘图",
-        "研究（例如 Jain and Wallace, 2019）表明，在某些任务上注意力分布可以被打乱而不改变预测",
-        "注意力权重会泄露标签",
-        "注意力权重不可微"
+        "在某些任务上，注意力可被打乱而不改变预测",
+        "注意力权重对 query key 不可微",
+        "注意力权重会把训练集的标签泄露给测试输入",
+        "它们太小，画不出来，因为 softmax 把大多数压成了零"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "注意力权重与预测相关，但若不做消融/反事实检验，它们并非忠实的解释。"
     },
     {
       "stage": "post",
       "question": "哪一步把 Bahdanau 注意力衔接到 transformer 自注意力？",
       "options": [
-        "去掉 beam search",
-        "增加更多 RNN 层",
-        "用 sigmoid 替换 softmax",
-        "用各自学习的 Q、K、V 投影让序列对自身做查询，并在多个并行的 head 中运行"
+        "堆叠更多 RNN 层来加深编码器隐藏状态",
+        "把 softmax 换成 sigmoid，使分数不再和为一",
+        "推理时放弃 beam search，改用贪心解码",
+        "用各自独立的 Q、K、V 投影，在并行 head 中自查询"
       ],
       "correct": 3,
       "explanation": "自注意力对同一序列做查询，使用拆分的 K 和 V 投影，并跨多个 head 并行化。"
@@ -90,12 +90,12 @@
       "stage": "post",
       "question": "注意力中的 masking 有什么实际用例？",
       "options": [
-        "缩小模型规模",
-        "把 padding token 的注意力权重设为零，使它们不贡献到上下文向量",
-        "替代 dropout",
-        "编码位置"
+        "通过剪枝没用到的注意力头来缩小模型",
+        "在注意力层中取代 dropout 作为正则化",
+        "把 padding token 上的注意力清零，使它们不起作用",
+        "把 token 的位置编码进 query 向量"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "对 padding（或解码器中的未来 token）做 masking，防止 softmax 把权重分散到无效位置上。"
     }
   ]

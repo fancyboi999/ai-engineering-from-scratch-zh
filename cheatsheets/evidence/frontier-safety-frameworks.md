@@ -1,5 +1,5 @@
 # Evidence: cheatsheets/frontier-safety-frameworks.md
-upstream_revision: 45fa4084de6ba2f88fa96a41e69efa2166f868b3
+upstream_revision: 31b15de75b93b3f679e68a6c970d9b6f01ea5f86
 
 # 证据对照：前沿安全框架与外部评估
 
@@ -40,7 +40,7 @@ Abbreviations: A19 = phases/15-autonomous-systems/19-anthropic-rsp, A20 = .../20
 - FSF CCLs per domain and deceptive alignment monitoring: A20/d:33, 35
 - METR external number, upper bound: A21/d:3, 64
 - WMDP measures capability without eliciting harmful behaviour: E17/d:32
-- CAISI unclassified evaluations on cyber, bio, chemical-weapons risks: A22/d:53
+- CAISSI unclassified evaluations on cyber, bio, chemical-weapons risks: A22/d:53
 - CAIS four-risk tags for a deployment: A22/d:86
 
 ## 关键数字 (concepts)
@@ -64,7 +64,7 @@ Abbreviations: A19 = phases/15-autonomous-systems/19-anthropic-rsp, A20 = .../20
 - four risks: A22/d:31-34, 110
 - organizational levers: A22/d:44-47
 - yellow zone: E17/d:25, 99
-- CAIS non-profit, CAISI within NIST, check nist.gov: A22/d:14, 51, 54
+- CAIS non-profit, CAISSI within NIST, check nist.gov: A22/d:14, 51, 54
 
 ## 各领域双重用途概况 (comparison)
 

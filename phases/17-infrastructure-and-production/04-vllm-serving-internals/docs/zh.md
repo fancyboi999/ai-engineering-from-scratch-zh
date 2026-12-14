@@ -28,9 +28,9 @@ vLLM 一次解决三个问题。PagedAttention 阻止 KV cache 碎片像经典�
 
 每个序列的 KV cache 是 `num_layers × 2 × num_heads × head_dim × seq_len × bytes_per_element`。对 8192 token 的 Llama 3.3 70B，BF16 下每个序列大约 1.25 GB。如果你给每个请求都预留 8192 个槽位，但平均请求只用 1500 token，你就浪费了约 82% 预留的 HBM。经典批处理在为这份浪费买单。
 
-PagedAttention 借了操作系统虚拟内存的思路。KV cache 不再按序列连续。它按固定大小的 block 分配（默认 16 token）。每个序列有一张 block table，把它的逻辑 token 位置映射到物理 block ID。当一个序列长到超出已分配的 block 时，再加一个 block。它完成时，block 归还到池子里。
+PagedAttention 借了操作系统虚拟内存的思路。KV cache 不再按序列连续。它按固定大小的 block 分配（vLLM v0.34.0 默认 64 token；使用 ROCm 的 `ROCM_ATTN` 后端时为 16）。每个序列有一张 block table，把它的逻辑 token 位置映射到物理 block ID。当一个序列长到超出已分配的 block 时，再加一个 block。它完成时，block 归还到池子里。
 
-碎片率从 60-80%（经典）降到 4% 以下（PagedAttention）。你不用某个 flag 来启用 PagedAttention —— 它是 vLLM 唯一发布的分配器。旋钮是 `--gpu-memory-utilization`（默认 0.9），它告诉 vLLM 在加载权重和激活之后，留多少 HBM 给 KV block。
+碎片率从 60-80%（经典）降到 4% 以下（PagedAttention）。你不用某个 flag 来启用 PagedAttention —— 它是 vLLM 唯一发布的分配器。旋钮是 `--gpu-memory-utilization`，即单个 vLLM 实例总共可使用的 GPU HBM 比例：KV block 拿到的是这份额度里扣掉权重和激活后剩下的部分，所以设 0.5 就是把整个实例限制在半张卡内。在 vLLM v0.34.0 中，启用可扩展 KV cache（CUDA 和 ROCm 上默认开启，按实测空闲内存确定 cache 大小）时默认值为 1.0，使用旧的估算式定容时为 0.92。常规的可扩展 cache 场景下不必设置它。有一个例外：设置了 `--kv-cache-memory-bytes` 时，vLLM 直接按该字节数确定 KV cache 大小，并忽略 `--gpu-memory-utilization`，此时设 0.5 不再把实例限制在半张卡内。
 
 ### 迭代层面的 continuous batching
 
@@ -132,7 +132,7 @@ tensor-parallel
 | ITL | "token 间延迟" | 相邻 decode token 之间的时间；由批大小主导 |
 | Goodput | "满足 SLO 的吞吐" | 满足 TTFT 和 ITL 目标的请求数/秒（第 17·08 课报告为请求占比） |
 | V1 scheduler | "新调度器" | vLLM 的 2026 调度器；以 chunked prefill 运行 continuous batching |
-| `--gpu-memory-utilization` | "内存旋钮" | 加载权重和激活后留给 KV block 的 HBM 比例 |
+| `--gpu-memory-utilization` | "内存旋钮" | 单个实例总共可使用的 HBM 比例；KV block 拿到扣掉权重和激活后剩下的部分。设置 `--kv-cache-memory-bytes` 时被忽略 |
 
 ## 延伸阅读
 

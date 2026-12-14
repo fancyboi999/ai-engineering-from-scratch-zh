@@ -1,5 +1,5 @@
 # Evidence: cheatsheets/security-compliance.md
-upstream_revision: 45fa4084de6ba2f88fa96a41e69efa2166f868b3
+upstream_revision: 31b15de75b93b3f679e68a6c970d9b6f01ea5f86
 
 # 证据对照：密钥、审计日志与合规
 
@@ -114,8 +114,8 @@ Abbreviations: L25 = phases/17-infrastructure-and-production/25-security-secrets
 
 原始区块：Four jurisdictions (comparison)
 - Posture EU strict, US innovation-favouring, UK narrow security, Korea MSIT-led: R24/docs/en.md:75-78
-- Bodies AI Office, CAISI under NIST, AI Security Institute, AISI under MSIT: R24/docs/en.md:48, 60, 54-56, 66
-- Dates in force Aug 2024, Jun 2025, Feb 2025, Jan 2026: R24/docs/en.md:114, 118, 117, 119
+- Bodies AI Office, CAISSI under NIST, AI Security Institute, AISI under MSIT: R24/docs/en.md:48, 60, 54-56, 66
+- Dates in force Aug 2024, Jun 2025 and 2026, Feb 2025, Jan 2026: R24/docs/en.md:114, 118, 117, 119
 - Core duties risk tiers + logging, standards support, frontier security, local representative: R24/docs/en.md:28, 60, 56, 67
 
 ## 故障排查 (troubleshooting)

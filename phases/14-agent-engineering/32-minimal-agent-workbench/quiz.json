@@ -6,7 +6,7 @@
       "stage": "pre",
       "question": "哪三个文件构成了最小可用的工作台？",
       "options": [
-        "Dockerfile、Makefile、.gitignore",
+        "Dockerfile（构建镜像）、Makefile（构建）、.gitignore（排除路径）",
         "README.md、CHANGELOG.md、LICENSE",
         "model.py、prompts.py、tools.py",
         "AGENTS.md（路由）、agent_state.json（状态）、task_board.json（队列）"
@@ -18,33 +18,33 @@
       "stage": "pre",
       "question": "本课对 AGENTS.md 的定位是什么？",
       "options": [
-        "一个纯粹的 prompt 缓存键",
-        "一个不放进 repo 的秘密",
+        "一份简短的路由，指向更深的文档、状态和任务板",
         "一份 3000 行的入职手册",
-        "一份简短的路由，指向更深的文档以及状态和任务板"
+        "不放进 repo、从 CI 保险库加载的秘密",
+        "提供商读取并复用 prompt 的纯 prompt 缓存键"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "AGENTS.md 是路由，不是手册；长手册会被忽略。"
     },
     {
       "stage": "check",
       "question": "Augment Code 的数据关于一份好的 AGENTS.md 说了什么？",
       "options": [
-        "只有 Claude 会读它",
-        "一份好的 AGENTS.md 带来的质量跃升等同于从 Haiku 升级到 Opus；一份糟糕的则比没有这个文件还差",
-        "它没有可衡量的效果",
-        "长度总是有帮助"
+        "在他们研究的数据里，它对解决率没有可衡量的影响",
+        "只有 Claude 会读它，其他编码 agent 完全忽略该文件",
+        "好的 AGENTS.md 如同把 Haiku 升级到 Opus；糟糕的比没有还差",
+        "越长越有用，因为每多一条指令都会提高 agent 得分"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Augment Code 的测量：最好的文件是模型升级形态的，最差的比什么都没有还糟。"
     },
     {
       "stage": "check",
       "question": "为什么本课建议用文件支撑的状态而非聊天历史状态？",
       "options": [
-        "聊天历史是易失的；文件能在会话死亡、对话裁剪和工具重置中存活",
-        "文件更小",
-        "磁盘更便宜",
+        "聊天历史是易失的；文件能在会话死亡、裁剪和工具重置中存活",
+        "文件比聊天历史小，所以每个检查点加载的 token 更少",
+        "磁盘比模型上下文便宜，所以把状态存入文件能降低月账单",
         "这是 SOC 2 要求的"
       ],
       "correct": 0,
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "本课说当互相冲突的指令出现在 AGENTS.md 中时会发生什么？",
       "options": [
-        "冲突指令会悄悄把 agent 从交互模式降到贪心模式（AMBIG-SWE：解决率从 48.8% 降到 28%）",
-        "什么都不会",
-        "成本略升",
-        "延迟下降"
+        "冲突使 agent 从交互降为贪心模式（AMBIG-SWE：解决率 48.8% 到 28%）",
+        "什么都不会；模型选第一条规则，忽略其余规则，质量没有任何损失",
+        "成本略微上升，因为 agent 每一轮都要重新读取两条互相冲突的规则，多花 token",
+        "延迟下降，因为两条规则互相冲突时，agent 会直接跳过规划这一步骤"
       ],
       "correct": 0,
       "explanation": "AMBIG-SWE 测得出现矛盾时解决率大幅下降；改为给优先级编号。"
@@ -67,9 +67,9 @@
       "question": "为什么本课建议用像 CLAUDE.md -> AGENTS.md 这样的跨工具符号链接？",
       "options": [
         "这样单一的真相来源能扇出到每个编码 agent 而无需分叉",
-        "为了通过审计",
-        "为了省字节",
-        "为了满足 MIT"
+        "为通过审计，因为审查者会检查每个 repo 里的符号链接",
+        "为省字节，因为符号链接比磁盘上重复的文件小",
+        "为满足 MIT 许可证要求各工具共用同一个文件名"
       ],
       "correct": 0,
       "explanation": "符号链接（或 Nx 风格的生成器）让 Claude Code、Codex、Cursor、Copilot 等共用一个规范来源。"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "嵌套的 AGENTS.md 文件遵循什么模式？",
       "options": [
-        "只读取根文件",
-        "从工作文件向 repo 根走，把沿途找到的每个 AGENTS.md 拼接起来（最近的优先；子目录扩展根）",
-        "按字母顺序合并",
-        "随机选择"
+        "从工作文件向 repo 根走，拼接沿途每个 AGENTS.md（最近的优先）",
+        "从 repo 中随机选一个 AGENTS.md，每次会话开始时重新选",
+        "只读取根文件，所有编码 agent 工具都会忽略嵌套的 AGENTS.md",
+        "按字母顺序合并 repo 里所有 AGENTS.md，文件名靠后的覆盖冲突"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "OpenAI 在其主仓库里放了 88 个 AGENTS.md 文件；工具按从最近到上层的顺序拼接。"
     }
   ]

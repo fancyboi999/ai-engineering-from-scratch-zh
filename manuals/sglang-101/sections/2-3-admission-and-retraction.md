@@ -6,6 +6,8 @@
 
 读完本节，你能解释决定准入的 token 预算，计算池能装下多少请求，并从日志区分正常排队与回撤问题。
 
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自我们在 SGLang 0.5.22 上的运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 成本：未来才需要的内存 {#s-admission-and-retraction-the-cost-memory-you-will-need-later}
 
 请求现在需要为 prompt 分配 KV 缓存，之后还要为每个生成 token 分配。调度器不知道最终会生成多少，只知道上限 `max_new_tokens`。
@@ -79,7 +81,7 @@ Mean TPOT (ms):                          24.26
 
 **回撤：** 从 decode 批次移除运行请求，释放其 KV 槽位，并放回等待队列。它们之后重新 prefill。
 
-检查失败时，SGLang 输出 `KV cache pool is full. Retract requests.`。它优先回撤输出 token 最少的请求；输出数量相同时，优先回撤 prompt 最长的请求，因为这样损失的工作最少 {{code}}。随后重置比例为新估计值：已解码 token 加每请求 20 token，再除以 `max_new_tokens` 总量。v0.5.22 中，若回撤所有其他请求后最后一个请求仍放不下，调度器会以 `Out of memory even after retracting all other requests` 中止该请求，而不再循环。
+检查失败时，SGLang 输出 `KV cache pool is full. Retract requests.`。它优先回撤输出 token 最少的请求；输出数量相同时，优先回撤 prompt 最长的请求，因为这样损失的工作最少 {{code}}。随后重置比例为新估计值：已解码 token 加每请求 20 token，再除以 `max_new_tokens` 总量。1.0.0 中，若回撤所有其他请求后最后一个请求仍放不下，调度器会以 `Out of memory even after retracting all other requests` 中止该请求，而不再循环。
 
 我们的小池运行没有发生回撤。服务器日志没有 `Retract requests` 记录，指标端点也显示为零，但这个指标有一个限制：`num_retracted_reqs` 是 gauge，调度器每个日志间隔都会重置它。因此读数为 0 只覆盖最近一个间隔。`num_retracted_requests_total` 才是整次运行的累计计数。
 
@@ -98,12 +100,12 @@ id: fig-2-3b
 kind: timeline
 title: 600 个 decode 步中的新 token 比例
 claim: 比例从 0.7 降至 600 步后的 0.098，回撤后跳升，因此准入逐渐大胆直到失败。
-caption: 从左向右按 decode 步读。琥珀色线为未设置 ignore_eos 的默认比例，玫红标记为回撤。常量来自 v0.5.22 的 new_token_ratio_tracker.py。
+caption: 从左向右按 decode 步读。琥珀色线为未设置 ignore_eos 的默认比例，玫红标记为回撤。常量来自 v1.0.0 的 new_token_ratio_tracker.py，与 v0.5.22 相同。
 ```
 
 ## 事故：回撤成为问题 {#s-admission-and-retraction-incidents-when-retraction-is-the-problem}
 
-一台八张 H20 运行 DeepSeek-R1 的服务器，各 rank 反复输出 `KV cache pool is full. Retract requests.`，随后连健康检查也不响应 {{issue #8463}}。评论者认为，回撤未能释放足够内存，导致循环重复。Issue 未修复便关闭。v0.5.22 会在回撤所有其他请求后仍然缺少内存时中止最后一个请求。这个改动用于结束循环，但我们没有复现该事故。
+一台八张 H20 运行 DeepSeek-R1 的服务器，各 rank 反复输出 `KV cache pool is full. Retract requests.`，随后连健康检查也不响应 {{issue #8463}}。评论者认为，回撤未能释放足够内存，导致循环重复。Issue 未修复便关闭。1.0.0 会在回撤所有其他请求后仍然缺少内存时中止最后一个请求。这个改动用于结束循环，但我们没有复现该事故。
 
 另一用户发现回撤后 decode 吞吐量从约 429 token/s 降到 20至38，并一直维持低位 {{issue #26248}}。该 issue 因不活跃而关闭，未记录原因。教训仍成立：日志中的回撤是性能警报。
 
@@ -123,4 +125,4 @@ SGLang 调优文档认为偶尔回撤（约每分钟一次）可以接受。超�
 - 客户端发送合理 max_new_tokens，使准入正确估算请求。
 ```
 
-来源： python/sglang/srt/managers/schedule_policy.py (PrefillAdder.add_one_req, _get_running_request_total_token_offset, CLIP_MAX_NEW_TOKENS), python/sglang/srt/managers/scheduler_components/new_token_ratio_tracker.py, python/sglang/srt/managers/schedule_batch.py (check_decode_mem, retract_decode, _get_decode_retraction_order), python/sglang/srt/managers/scheduler.py (update_running_batch), python/sglang/srt/environ.py, python/sglang/benchmark/serving.py (ignore_eos default)，v0.5.22; docs/docs/advanced_features/hyperparameter_tuning.mdx，v0.5.22; capture/out/server-small-pool.command.txt, server-small-pool.log, small-pool-bench-long-output-c16.txt, small-pool-metrics.txt; issue https://github.com/sgl-project/sglang/issues/8463 和 https://github.com/sgl-project/sglang/issues/26248.
+来源： python/sglang/srt/managers/schedule_policy.py (PrefillAdder.add_one_req, _get_running_request_total_token_offset, CLIP_MAX_NEW_TOKENS), python/sglang/srt/managers/scheduler_components/new_token_ratio_tracker.py, python/sglang/srt/managers/schedule_batch.py (check_decode_mem, retract_decode, _get_decode_retraction_order), python/sglang/srt/managers/scheduler.py (update_running_batch), python/sglang/srt/environ.py, python/sglang/benchmark/serving.py (ignore_eos default)，v1.0.0; docs/docs/advanced_features/hyperparameter_tuning.mdx，v1.0.0; capture/out/server-small-pool.command.txt, server-small-pool.log, small-pool-bench-long-output-c16.txt, small-pool-metrics.txt; issue https://github.com/sgl-project/sglang/issues/8463 和 https://github.com/sgl-project/sglang/issues/26248; 捕获文件记录于 SGLang 0.5.22; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

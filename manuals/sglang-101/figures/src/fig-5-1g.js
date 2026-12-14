@@ -14,7 +14,7 @@ const series = [
 module.exports = figure('fig-5-1g', {
   height: 350,
   title: "24 GB L4 上的相同开环负载",
-  desc: "NVIDIA L4 上 Qwen3-8B，每秒 0.5 至 16 请求泊松到达。虚线为每秒完成请求，实线为同时满足首 token 小于 1 秒、平均每 token 小于 100 ms 的请求。FP8 在提供 4 请求/秒时达标 3.18；BF16 在提供 1 时达标峰值 0.96，提供速率超过 4 后完成请求反而减少。",
+  desc: "NVIDIA L4 上 Qwen3-8B，每秒 0.5 至 16 请求泊松到达。虚线为每秒完成请求，实线为同时满足首 token 小于 1 秒、平均每 token 小于 100 ms 的请求。FP8 在提供 4 请求/秒时达标 3.22；BF16 在提供 1 时达标峰值 0.96，提供速率超过 4 后完成请求反而减少。",
 }, f => {
   const c = chart(f, { x: 66, y: 56, w: 540, h: 230, xScale: 'log2', yScale: 'linear', xDomain: [0.5, 16], yDomain: [0, 6], xTicks: [0.5, 1, 2, 4, 8, 16], yTicks: [0, 2, 4, 6], xLabel: "提供的请求速率，请求/秒（泊松）", yLabel: "每秒请求数" });
   for (const s of series) {

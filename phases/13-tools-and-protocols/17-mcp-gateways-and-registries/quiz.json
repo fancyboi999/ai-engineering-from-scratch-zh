@@ -5,8 +5,8 @@
     {
       "stage": "pre",
       "question": "当前 MCP 网关必须在普通 client 请求之间保留什么？",
-      "options": ["不保留协议会话；每个请求携带校验和路由所需的信息", "最后一个 HTTP 连接", "每个后端一个 Mcp-Session-Id", "一个独立的 GET 事件流"],
-      "correct": 0,
+      "options": ["与每个 client 的最后一个 HTTP 连接，供该 client 所有请求复用", "每个 client 一个独立的 GET 事件流，在调用之间传递请求上下文", "每个后端一个 Mcp-Session-Id，由网关映射到 client 自己的 session", "不保留协议会话；每个请求携带校验和路由所需的信息"],
+      "correct": 3,
       "explanation": "MCP 2026-07-28 的普通请求是自包含的，可以抵达任意健康的网关实例。"
     },
     {
@@ -19,28 +19,28 @@
     {
       "stage": "check",
       "question": "网关应如何将工具调用转发给当前协议后端？",
-      "options": ["将外层 JSON-RPC id 复用为持久状态", "复制外层 bearer token 和 session id", "先打开一个 GET 流", "创建全新的自包含请求，携带网关 client 元数据和经调解的能力"],
+      "options": ["把外层 bearer token 和 session id 原样复制进后端请求", "将外层 JSON-RPC id 复用为后端之后查询任务的持久状态", "先打开一个独立的 GET 流，再通过它转发原始请求体", "创建全新的自包含请求，携带网关元数据和经调解的能力"],
       "correct": 3,
       "explanation": "网关是后端的 client，会创建独立有效的新请求。"
     },
     {
       "stage": "check",
       "question": "网关在准入时应如何使用官方 Registry 的 server.json 记录？",
-      "options": ["从任意记录字段复制验证声明", "相信任何名称看起来熟悉的记录", "将发布行为视为已经完成的安全审查", "校验其发布形状，再关联独立的已验证发布者、溯源、策略和批准状态"],
-      "correct": 3,
+      "options": ["从任意记录字段把验证声明复制进网关的批准状态", "校验其形状，再关联独立的发布者、溯源、策略和批准状态", "信任任何名称让团队觉得眼熟的记录，并标记为可路由", "将发布到 Registry 视为已完成的安全审查，跳过批准检查"],
+      "correct": 1,
       "explanation": "server.json 携带发布元数据。已验证的溯源和网关的批准决定仍是外部准入证据。"
     },
     {
       "stage": "post",
       "question": "在现代 Streamable HTTP 中，如何打开长生命周期的列表变更通知？",
-      "options": ["通过 resources/subscribe", "通过携带 Last-Event-ID 的独立 GET", "通过 notifications/initialized", "通过 POST 发送 subscriptions/listen 请求，其响应为 SSE"],
+      "options": ["通过 resources/subscribe", "通过携带 Last-Event-ID 来恢复的独立 GET", "通过 notifications/initialized", "通过 POST subscriptions/listen，由 SSE 应答"],
       "correct": 3,
       "explanation": "subscriptions/listen 取代了旧的非请求式 GET 和资源订阅模型。"
     },
     {
       "stage": "post",
       "question": "哪个 Tasks 扩展路由规则是当前规则？",
-      "options": ["使用 taskId 作为 Mcp-Name 来路由 tasks/get、tasks/update 和 tasks/cancel", "将任务存入 Mcp-Session-Id", "使用 tasks/list 恢复一个会话中的所有任务", "使用 tasks/result 获取最终输出"],
+      "options": ["taskId 作 Mcp-Name，路由 tasks 的 get、update、cancel", "重连后用 tasks/list 恢复一个会话中的所有任务，再逐个路由", "tasks/result 取最终输出，tasks/status 轮询 job", "将任务存入 Mcp-Session-Id，并按该 header 路由每次调用"],
       "correct": 0,
       "explanation": "官方扩展使用 get、update 和 cancel；任务 id 在无需协议会话的情况下提供路由句柄。"
     }

@@ -6,7 +6,7 @@ const key = [
   ["主进程收到 SIGTERM：/health 返回 503，开始排空", 'state'],
   ["等待请求归零，排空时每 5 s 记日志", 'state'],
   ["向 scheduler 发 ShutdownReq，给 15 s 退出", 'state'],
-  ["UnHealthy 或设置 SGL_FORCE_SHUTDOWN 时强制退出", 'fail'],
+  ["UnHealthy 或设置 SGLANG_FORCE_SHUTDOWN 时强制退出", 'fail'],
   ["整组收到 SIGTERM：scheduler_0 先以 -15 退出", 'fail'],
   ["父进程判断子进程崩溃，未排空便终止进程树", 'fail'],
 ];

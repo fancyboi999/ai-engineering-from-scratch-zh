@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "异步云端编码 agent 在生产中如何被触发？",
       "options": [
-        "定时 cron 任务命中仓库",
-        "手动上传文件",
-        "由 issue 标签或 PR 评论触发的 GitHub webhook，分派给一个沙箱 worker",
-        "进入虚拟机的长连接 SSH 会话"
+        "issue 标签或 PR 评论触发的 GitHub webhook",
+        "手动把仓库压缩包上传到 Web 控制台，再点击运行按钮",
+        "按固定时间间隔访问仓库的定时 cron 任务，每次全量检查",
+        "进入虚拟机、轮询仓库的长连接 SSH 会话，一直保持在线"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "pre",
       "question": "为什么 agent 必须使用短期的 GitHub App 安装令牌，而非个人访问令牌（PAT）？",
       "options": [
-        "App 能完全规避 GitHub 限流",
-        "App 比 PAT 需要更少的代码",
-        "App 令牌授予细粒度、有作用域、短期的凭证，适合按任务的 worker",
-        "个人访问令牌无法开 PR"
+        "App 认证和克隆所需的代码比 PAT 更少",
+        "App 在其已安装的仓库上完全规避 GitHub 限流",
+        "App 令牌为按任务的 worker 提供有作用域的短期凭证",
+        "个人访问令牌无法在沙箱 worker 内开 PR"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "哪两项保护防止 agent 搞坏 main？",
       "options": [
-        "每次推送都要求验证码",
-        "分支保护强制禁止直接推送或强制推送到 main，且该 App 不在绕过名单中",
-        "在 worker 上禁用 git",
-        "克隆前加密仓库"
+        "每次推送都要求验证码，由分派器在每次提交前解答",
+        "分支保护阻止直接推送，且 App 不在绕过名单上",
+        "在 worker 上禁用 git，改用 REST contents API 提交",
+        "克隆前加密仓库，密钥由分派器持有"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么对 .github/workflows 的路径作用域保护要在 worker 上强制执行，而非作为 GitHub App 权限？",
       "options": [
-        "任何形式的路径作用域都不可能实现",
-        "GitHub App 权限不支持按路径设作用域，因此 worker 对所提议 diff 的允许列表检查才是恰当的执行点",
-        "工作流存储在仓库之外",
-        ".github/workflows 是一个虚拟路径"
+        "对颁发给 App 的令牌，任何形式的路径作用域都不可能",
+        "App 权限无路径作用域，所以由 worker 白名单检查 diff 路径",
+        "工作流存储在仓库之外，位于组织设置之中",
+        ".github/workflows 是一个虚拟路径，并不在仓库里"
       ],
       "correct": 1,
       "explanation": ""
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "在 agent 循环结束后、开 PR 之前发生什么门禁？",
       "options": [
-        "仓库被强制推送到 main",
-        "在沙箱中跑完整 CI；计算覆盖率增量；回归超过阈值的 PR 被打上 needs-review 标签",
-        "PR 不经任何检查立即开启",
-        "评审者模型重写 diff"
+        "本地单元测试一通过，就把仓库强制推送到 main",
+        "评审者模型在开 PR 前重写 diff 以修正风格",
+        "PR 立即打开且不做检查，之后才在 GitHub 上跑 CI",
+        "跑完整 CI 并算覆盖率；回归的 PR 打上 needs-review"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "分派器对每个仓库每天强制哪些预算旋钮？",
       "options": [
-        "仅一个轮次上限",
-        "仅一个挂钟时间上限",
-        "无限 PR 和无限成本",
-        "每个 PR 的美元上限，加上每个仓库每天的最大 PR 数"
+        "仅有分派器配置中为每个任务设的挂钟时间上限",
+        "PR 数和成本都不设限，仅受 GitHub 限流约束",
+        "分派器在配置中为每个 agent 循环设的轮次上限",
+        "每个 PR 的美元上限，加上每个仓库每天 PR 数的上限"
       ],
       "correct": 3,
       "explanation": ""
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "agent 发布的 PR 正文里包含什么？",
       "options": [
-        "理由、diff 摘要、trace URL、成本和轮次数，以便评审者审计和跟进",
-        "仅 diff",
-        "什么都没有；PR 正文为空",
-        "仅一份生成的变更日志"
+        "理由、diff 摘要、trace URL、成本和轮次数",
+        "仅 diff，因为评审者在工单里阅读理由",
+        "什么都没有；PR 正文为空，只带一个 bot 标签",
+        "仅一份从提交信息复制而来的生成变更日志"
       ],
       "correct": 0,
       "explanation": ""

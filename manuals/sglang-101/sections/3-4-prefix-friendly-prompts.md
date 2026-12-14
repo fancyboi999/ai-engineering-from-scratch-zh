@@ -6,6 +6,8 @@
 
 读完本节，你能在发送前预测哪些 prompt 能命中，用 `cached_tokens`、调度日志与 `/metrics` 证明命中率。
 
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自我们在 SGLang 0.5.22 上的运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 实验：一个标识符，三个位置 {#s-prefix-friendly-prompts-the-experiment-one-identifier-three-places}
 
 工具以三种形式各发送五次同一份 2,999-token system prompt 和短问题。服务器开启 `--enable-cache-report`，每次响应向客户端报告缓存 token。工具先发两个预热请求。
@@ -101,4 +103,4 @@ note: 每种形式各一行，顺序与工具发送一致，省略其余十二�
 - Prompt 稳定但命中率低时检查路由。
 ```
 
-来源： python/sglang/srt/mem_cache/radix_cache.py (RadixKey, match_prefix), python/sglang/srt/managers/schedule_batch.py (_compute_max_prefix_len), python/sglang/srt/arg_groups/fields/serving.py (enable_cache_report), python/sglang/srt/entrypoints/openai/serving_chat.py，v0.5.22, capture/out/cache-experiment.txt, capture/out/server-default.log, capture/out/generate.txt, capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, issue #35129, Jarvislabs 报告， 2026-08-26.
+来源： python/sglang/srt/mem_cache/radix_cache.py (RadixKey, match_prefix), python/sglang/srt/managers/schedule_batch.py (_compute_max_prefix_len), python/sglang/srt/arg_groups/fields/serving.py (enable_cache_report), python/sglang/srt/entrypoints/openai/serving_chat.py，v1.0.0, capture/out/cache-experiment.txt, capture/out/server-default.log, capture/out/generate.txt, capture/out/metrics.txt, capture/out/no-radix-cache-metrics.txt, issue #35129, Jarvislabs 报告， 2026-08-26; 捕获文件记录于 SGLang 0.5.22; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

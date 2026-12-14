@@ -6,6 +6,8 @@
 
 读完本节，你能为脚本或探针选择合适的健康检查端点，也能看懂用于规划显存的三行启动日志、预热服务并读取首批指标。
 
+**实测版本：SGLang 1.0.0。** 本节的日志和数字来自我们在 SGLang 1.0.0 上的 L4 运行。
+
 ## 等待 `/health` 返回 200 {#s-check-that-the-server-is-healthy-wait-until-health-returns-200}
 
 在脚本中，可以持续请求 `/health`，直到收到 200：
@@ -20,15 +22,15 @@ until curl -sf -o /dev/null http://127.0.0.1:30000/health; do sleep 2; done
 title: 我们的 L4 服务启动时的 /health 日志
 source: capture/gpu/out-l4/server-default.log
 lang: text
-note: 取自日志第 36 至 43 行；省略 /model_info 请求和前两行 prefill 日志。
+note: 取自日志第 30 至 37 行；省略 /model_info 请求和前两行 prefill 日志。
 ---
-[2026-10-17 14:43:37] INFO:     127.0.0.1:58250 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-12-05 15:31:13] INFO:     127.0.0.1:53410 - "GET /health HTTP/1.1" 503 Service Unavailable
 …
-[2026-10-17 14:43:38] INFO:     127.0.0.1:58272 - "POST /generate HTTP/1.1" 200 OK
-[2026-10-17 14:43:38] INFO:     127.0.0.1:58288 - "POST /freeze_gc HTTP/1.1" 200 OK
-[2026-10-17 14:43:38] The server is fired up and ready to roll!
-[2026-10-17 14:43:40] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.58
-[2026-10-17 14:43:40] INFO:     127.0.0.1:58298 - "GET /health HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] INFO:     127.0.0.1:53432 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] INFO:     127.0.0.1:53436 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-05 15:31:14] The server is fired up and ready to roll!
+[2026-12-05 15:31:15 PID2560356] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 0.55
+[2026-12-05 15:31:16] INFO:     127.0.0.1:38546 - "GET /health HTTP/1.1" 200 OK
 ```
 
 注意 200 行前的日志。调度器为健康检查运行了一次只含一个 token 的 prefill。默认的 `/health` 会把请求交给模型并等待结果，并非只报告进程状态。
@@ -53,11 +55,11 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: 摘录启动日志中的三行；省略其间内容。
 ---
-[2026-10-17 14:42:45] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
+[2026-12-05 15:30:40 PID2560356] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 22939, K size: 1.58 GB, V size: 1.58 GB
 …
-[2026-10-17 14:43:36] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.31 GB
+[2026-12-05 15:31:12 PID2560356] max_total_num_tokens=22939, chunked_prefill_size=4096, max_prefill_tokens=16384, max_running_requests=2048, context_len=40960, available_gpu_mem=1.39 GB
 …
-[2026-10-17 14:43:36] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
+[2026-12-05 15:31:12 PID2560356] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=False hicache_attached=False
 ```
 
 **KV 池：** 用于保存服务器保留的所有请求 token 的 key 和 value 的 GPU 显存。我们的池能容纳 22,939 个 token。
@@ -94,7 +96,7 @@ note: 默认服务的基准运行结束后，从 /metrics 截取四行。
 ---
 sglang:num_running_reqs{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
 sglang:num_queue_reqs{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
-sglang:cache_hit_rate{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.956268221574344
+sglang:cache_hit_rate{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.9560117302052786
 sglang:token_usage{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank="0",pp_rank="0",tp_rank="0"} 0.0
 ```
 
@@ -113,4 +115,4 @@ sglang:token_usage{engine_type="unified",model_name="Qwen/Qwen3-8B",moe_ep_rank=
 - 查看 num_queue_reqs 和 token_usage，再判断回答变慢的原因。
 ```
 
-来源： capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/metrics.txt, capture/gpu/out-l4/generate.txt, capture/gpu/run.py, capture/out/generate.txt; python/sglang/srt/entrypoints/http_server.py (health, health_generate, ready, _execute_server_warmup, _freeze_gc_after_server_warmup)，v0.5.22; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn" (https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin, 2026-02-20); PR 9241 (https://github.com/sgl-project/sglang/pull/9241).
+来源： capture/gpu/out-l4/server-default.log, capture/gpu/out-l4/metrics.txt, capture/gpu/out-l4/generate.txt, capture/gpu/run.py, capture/out/generate.txt; python/sglang/srt/entrypoints/http_server.py (health, health_generate, ready, _execute_server_warmup, _freeze_gc_after_server_warmup)，v1.0.0; LinkedIn Engineering, "Scaling LLM-based ranking systems with SGLang at LinkedIn" (https://www.linkedin.com/blog/engineering/ai/scaling-llm-based-ranking-systems-with-sglang-at-linkedin, 2026-02-20); PR 9241 (https://github.com/sgl-project/sglang/pull/9241); 捕获文件记录于 SGLang 1.0.0; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

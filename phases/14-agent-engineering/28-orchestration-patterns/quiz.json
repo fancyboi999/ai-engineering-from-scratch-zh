@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "本课列出哪四种编排模式？",
       "options": [
-        "Push、pull、batch、stream",
+        "Push、pull、batch、stream，各有自己的队列代理",
         "Supervisor-worker、swarm/点对点、hierarchical、debate",
-        "Plan、act、reflect、refine",
-        "Sequential、parallel、distributed、federated"
+        "Plan、act、reflect、refine，每个 agent 一个内层循环",
+        "Sequential、parallel、distributed、federated，外加调度器"
       ],
       "correct": 1,
       "explanation": "Supervisor-worker、swarm、hierarchical 和 debate 在 2026 年的各框架中反复出现。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "关于监督，2026 年 LangChain 的建议是什么？",
       "options": [
-        "为了更精细的上下文工程控制，优先使用直接工具调用而非 create_supervisor",
-        "在 GPU 上运行监督者",
-        "完全避免监督",
-        "总是用 create_supervisor"
+        "为更精细地控制上下文，优先直接调用工具而非 create_supervisor",
+        "在专用 GPU 上运行监督者，使每次路由决策都能保持在一秒之内",
+        "总是使用 create_supervisor",
+        "避免监督，让每个 agent 不经任何路由自行行动"
       ],
       "correct": 0,
       "explanation": "基于工具调用的监督让你精确控制每个专家看到什么。"
@@ -30,22 +30,22 @@
       "stage": "check",
       "question": "swarm 与 supervisor-worker 拓扑的区别在哪里？",
       "options": [
-        "swarm 是单 agent",
-        "swarm 使用 GPU",
-        "swarm 没有中央路由器；agent 通过一个共享工具面直接转交",
-        "swarm 只在 cron 上运行"
+        "swarm 没有中央路由器；agent 通过共享工具直接转交",
+        "swarm 只在 cron 上运行，agent 由夜间调度器唤醒",
+        "swarm 用 GPU 做路由，supervisor 在 CPU 上路由",
+        "swarm 是单 agent，由一个模型轮流扮演每个角色"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "swarm 是点对点的；supervisor 通过一个 LLM 集中路由。"
     },
     {
       "stage": "check",
       "question": "层级式编排什么时候有正当理由？",
       "options": [
-        "总是；它免费扩展",
-        "永不；它是反模式",
+        "有 GPU 时，因为管理者 agent 需要加速器来路由消息",
+        "永不；多余的层只会增加延迟并掩盖错误",
         "当单个 supervisor 的上下文预算装不下所有专家的描述时",
-        "只在有 GPU 时"
+        "只要 agent 数量增长就合理；每加一层容量增加而无任何代价"
       ],
       "correct": 2,
       "explanation": "嵌套 supervisor 适用于超过单个 supervisor 预算的大型专家群体。"
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "Anthropic 支持的推荐决策顺序是什么？",
       "options": [
-        "从 debate 开始",
-        "总是从层级式多 agent 开始",
-        "从 swarm 开始向单 agent 收缩",
-        "从单 agent 加工作流模式开始；只在需要时增加拓扑；supervisor 先于 swarm 先于 hierarchical；当准确率胜过成本时再用 debate"
+        "先单 agent 加工作流；按需加 supervisor、swarm、层级；准确率胜过成本才用 debate",
+        "总是从层级式多 agent 团队开始，延迟成问题后再去掉 supervisor 层",
+        "先用对等 agent 的 swarm，随着设计逐渐稳定、成本不断下降，再逐步向单个 agent 收缩",
+        "先让多个前沿模型 debate，成本升得太高后再退回单 agent"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "Anthropic 的指引是构建满足你需求的系统，而非最复杂的系统。"
     },
     {
       "stage": "post",
       "question": "本课中的假层级（fake hierarchy）是什么？",
       "options": [
-        "一个测试夹具",
-        "因为「企业级」而设三层 supervisor，实际只有两个真实团队；把它压扁",
-        "用 TypeScript 写的编排器",
-        "标错的 YAML"
+        "伪造 supervisor 的测试夹具，使评估无需模型也能运行",
+        "因为要显得「企业级」而设三层 supervisor，实际只有两个真实团队；把它压扁",
+        "用 TypeScript 写的编排器，模仿 supervisor 却不路由任何东西",
+        "标错的 YAML，让 agent 看起来属于错误的团队"
       ],
       "correct": 1,
       "explanation": "不对应真实团队的层级只会增加运维复杂度而无回报。"
@@ -78,9 +78,9 @@
       "stage": "post",
       "question": "如何缓解 swarm 中的反复转交（A -> B -> A -> B）？",
       "options": [
-        "禁用 tracing",
-        "把温度固定到 0",
-        "降低限流",
+        "禁用 tracing，使循环不再被记录",
+        "把每个 swarm agent 的温度固定到 0",
+        "降低 handoff 工具调用的限流",
         "加一个跳数计数器，在 N 次转交后拒绝"
       ],
       "correct": 3,

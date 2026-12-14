@@ -1,0 +1,75 @@
+name: 课程或内容错误
+description: 课程、手册、速查表或其他页面中的事实错误、过时说法、错别字或失效链接。
+title: "[content] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请指出确切位置、引用原文，并链接能证明正确答案的官方来源。当规范或官方文档与课程内容不一致时，以官方来源为准。
+        代码运行失败请走[缺陷报告](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new?template=bug_report.yml)。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 是哪类内容？
+      options:
+        - 课程（phases/）
+        - 课程测验
+        - 认证课程或测评
+        - 101 手册
+        - 速查表
+        - 术语表词条
+        - 对比或指南页面
+        - 面试问题或场景题
+        - 编程练习题
+        - 项目
+        - 导师技能（skills/）
+        - 网站上的其他页面
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 路径或页面 URL
+      placeholder: "phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/docs/zh.md 或 https://aieng-zh.cn/lessons/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 现在的说法
+      description: 引用原句、代码行或测验选项。
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: 应该改成什么
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方来源
+      description: 规范、论文、官方文档页面或源文件。不要用博客文章或其他课程。
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: 核查该来源的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过未关闭和已关闭的 issue，这不是重复报告。
+          required: true
+        - label: 我已阅读 [AGENTS.md](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/AGENTS.md)，其中说明了课程如何引用来源。
+          required: true
+        - label: 我可以开一个 Pull Request 来修复。
+          required: false

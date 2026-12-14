@@ -13,7 +13,7 @@ manuals: [sglang-101#s-eviction-policies-and-hicache, sglang-101#s-operating-sgl
 practice: []
 cheatsheet: []
 related: [scenarios/request-id-at-prompt-start]
-updated: 2026-11-03
+updated: 2026-12-05
 system:
   version: SGLang 0.5.22
   model: Qwen/Qwen3-0.6B
@@ -64,7 +64,7 @@ source:
 
 先扩大池子。16,384 个 token 时，同一个 trace 在默认策略下命中率达到 0.685，后面的轮次首 token 保持在 56 到 160 ms。如果池子是由 `--max-total-tokens` 这类上限决定的，就提高上限。如果是由内存决定的，在共用的卡上就意味着更大的 `--mem-fraction-static` 或 FP8 KV cache，而不是换策略。然后读启动日志里的 `max_total_num_tokens`，确认新的大小。之后再重新测量策略。在这个 trace 上，换策略只在那个太小的池子上有回报。
 
-至于崩溃，在池子还小的时候，上线 `--disable-cuda-graph` 作为临时规避方案。在我们的 L4 和一个 8B 模型上，graph 每个 decode 步大约省 1%，所以要在你的模型上测量代价。更大的池子止住了抖动，但我们没有统计更大池子上的崩溃次数，所以对于这个故障，把它当作未测试。`CUDA_LAUNCH_BLOCKING=1` 只留给调试。
+至于崩溃，在池子还小的时候，用 `--cuda-graph-backend-decode disabled --cuda-graph-backend-prefill disabled` 关闭 CUDA graph。证据里在 SGLang 0.5.22 上跑的是 `--disable-cuda-graph`，0.5.22 两种写法都接受，而 SGLang 1.0 启动时会拒绝旧参数。在我们的 L4 和一个 8B 模型上，graph 每个 decode 步大约省 1%，所以要在你的模型上测量代价。更大的池子止住了抖动，但我们没有统计更大池子上的崩溃次数，所以对于这个故障，把它当作未测试。`CUDA_LAUNCH_BLOCKING=1` 只留给调试。
 
 ## Wrong turns
 

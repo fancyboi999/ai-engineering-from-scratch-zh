@@ -61,7 +61,7 @@
 
 ### 这条流
 
-MATS 培养研究者。毕业生去 Anthropic、DeepMind、OpenAI（实验室安全团队），或去 Redwood、Apollo、METR、Eleos（外部评估）。外部评估方与实验室、以及 UK AISI / CAISI 合作。出版物把生态反哺给 MATS 的下一队列。
+MATS 培养研究者。毕业生去 Anthropic、DeepMind、OpenAI（实验室安全团队），或去 Redwood、Apollo、METR、Eleos（外部评估）。外部评估方与实验室、以及 UK AISI / CAISSI（原 CAISI）合作。出版物把生态反哺给 MATS 的下一队列。
 
 ### 为什么这一层重要
 

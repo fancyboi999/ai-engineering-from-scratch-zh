@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么 Vision Transformer 用 patch，而不是每个像素喂一个 token？",
       "options": [
-        "patch 能提升图像质量",
-        "patch 是 PyTorch 强制要求的",
-        "每像素一个 token 会让 attention 计算量按平方爆炸，在常见分辨率下根本算不动",
-        "这样可以不用 tokenizer"
+        "patch 把相邻像素平均成一个更平滑的值，从而提升图像质量",
+        "PyTorch 要求用 patch，因为 Conv2d 不能接受单个像素作为输入",
+        "每像素一个 token 的序列会让 attention 计算量随 token 数平方增长",
+        "这样可以避免用 tokenizer，因为文本词表没法索引像素值"
       ],
       "correct": 2,
       "explanation": "一张 224x224 的图有 150528 个像素 token。attention 的计算量随序列长度呈平方增长，所以用 16x16 的 patch 把序列压到 196 个 token，模型才算得动。"
@@ -18,24 +18,24 @@
       "stage": "pre",
       "question": "kernel = stride = patch_size 的 Conv2d，跟先 flatten 再线性投影，二者是什么关系？",
       "options": [
-        "Conv2d 只是对每个 patch 做同一个线性 projection 的一种更快的写法",
-        "它们产生不同的输出",
         "Conv2d 引入了非线性",
-        "先 flatten 再线性投影根本做不到"
+        "它们输出不同，因为 kernel 会与相邻 patch 重叠",
+        "Conv2d 是对每个 patch 做同一线性 projection 的更快写法",
+        "先 flatten 再线性投影做不到，因为 patch 无法 reshape 成向量"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Conv2d 每个输出位置都是 patch 像素和一个 filter 做点积，这跟先 flatten 再线性投影完全等价。"
     },
     {
       "stage": "check",
       "question": "为什么 2D 正弦位置 embedding 是确定性的，而不是学出来的？",
       "options": [
-        "学出来的位置是不允许的",
-        "固定的 sin/cos 信号能干净地插值到模型从没见过的网格上，分辨率变化时很有用",
-        "这样能省磁盘空间",
-        "必须用随机初始化"
+        "固定的 sin/cos 信号在分辨率变化时能干净地扩展到模型没见过的网格",
+        "ViT 论文规定必须用固定正弦表，学出来的位置是非法的",
+        "随机初始化会让同一个训练好的模型每次运行的网格位置都不同",
+        "它保证训练分辨率下精度更高，因为 sin/cos 胜过学出来的表"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "固定的正弦位置在不同分辨率下都是确定的，让同一个编码器能跑在没训练过的输入上。"
     },
     {
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "为什么重建（先 unfold 再 unflatten）是检验 patch 前端的好办法？",
       "options": [
-        "它能提升准确率",
-        "ONNX 强制要求这么做",
-        "不带 projection 时，像素经过 patch-flatten 再还原必须等于输入；对不上就说明 unfold 的数学写错了",
-        "它能加快推理"
+        "无 projection 时，像素经 patch-flatten 再还原必须等于输入",
+        "ONNX 导出要求如此，没有检查就拒绝追踪 unfold",
+        "它把 patch embedding 正则化到恒等映射，从而提升精度",
+        "它缓存 unfold 后的 patch 供后续前向使用，从而加速推理"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "不带 projection 时 patch 这一步是可逆的。如果来回一趟对不上，说明 unfold 逻辑有 bug，后面整个编码器都不靠谱。"
     },
     {
       "stage": "post",
       "question": "本课里把学出来的位置 embedding 换成 2D 正弦版本，会有什么变化？",
       "options": [
-        "什么都不变",
-        "正弦位置参数量更大",
-        "学出来的位置能在固定分辨率上拟合得稍好一点；正弦位置则能直接迁移到新分辨率，不用重训",
-        "正弦位置每一步都是随机的"
+        "学出来的位置在固定分辨率上拟合稍好；正弦位置能迁移到新分辨率",
+        "正弦位置的参数量更大",
+        "正弦位置在每一步都会被随机重新采样",
+        "输出不变，因为两种位置 embedding 给每个 patch 加的信息相同"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "学出来的位置在某一个分辨率上更灵活。正弦位置零参数，还能扛得住分辨率变化。"
     }
   ]

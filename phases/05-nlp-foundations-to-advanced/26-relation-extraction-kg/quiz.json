@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "知识图谱的原子单元是什么？",
       "options": [
-        "一个词性标签",
-        "一个句子",
-        "一个 token",
-        "一个（主语，关系，宾语）三元组"
+        "带类型标签的 token",
+        "带情感标签的句子",
+        "一个（主语，关系，宾语）三元组",
+        "附加在每个 token 上的词性标签"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "知识图谱以（s, r, o）三元组存储信息；聚合的三元组构成图谱。"
     },
     {
       "stage": "pre",
       "question": "在 2026 年的关系抽取中，AEVS 代表什么？",
       "options": [
-        "Anchor-Extraction-Verification-Supplement（锚定-抽取-验证-补充）：锚定跨度，抽取三元组，对照源文验证，补充覆盖",
-        "Async Entity Validation Service",
-        "Auto-Encoder Vector Search",
-        "Aggregated Entity-Value Schema"
+        "Anchor-Extraction-Verification-Supplement，一条四步流水线",
+        "Async Entity Validation Service，一个检查三元组的队列",
+        "Auto-Encoder Vector Search，一个查找三元组的检索步骤",
+        "Aggregated Entity-Value Schema，一种存放三元组的表布局"
       ],
       "correct": 0,
       "explanation": "AEVS 是 2026 年用于基于来源的关系抽取的幻觉缓解框架。"
@@ -30,34 +30,34 @@
       "stage": "check",
       "question": "为什么每个三元组都必须携带来源出处（doc id + 跨度）？",
       "options": [
-        "出处让你能审计三元组，并拒绝那些跨度与源文不匹配的幻觉",
-        "出处改变本体",
-        "SPARQL 要求出处",
-        "它加速抽取"
+        "它加速抽取，因为模型可以跳过重读文档",
+        "出处会改变本体，因为每个来源要新增一个属性",
+        "SPARQL 要求有出处，才会对三元组运行查询",
+        "它让你能审计三元组，并拒绝与源文不匹配的跨度"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "出处使审计成为可能，是 AEVS 式幻觉检测的核心。"
     },
     {
       "stage": "check",
       "question": "关系的规范化（canonicalization）做什么？",
       "options": [
-        "添加嵌入",
-        "移除三元组",
-        "翻译文档",
-        "把表面动词短语（例如 'was born in'、'is a native of'）映射到一个固定的属性 id，使图谱可查询"
+        "把 'was born in' 等表面短语映射到固定属性 id",
+        "移除关系短语在语料中只出现一次的三元组",
+        "给每个关系短语添加嵌入，使三元组可以相互比较",
+        "在关系抽取运行前，先把整个文档翻译成英文"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "规范化把各种同义改写归并为规范的知识图谱属性 id。"
     },
     {
       "stage": "check",
       "question": "为什么关系抽取通常需要先做共指消解？",
       "options": [
-        "共指提供位置",
-        "像 'he founded Apple' 中的代词，必须在三元组抽取前消解为一个命名实体",
-        "共指规范化大小写",
-        "共指添加嵌入"
+        "共指为每个三元组的源文跨度提供字符位置信息",
+        "'he founded Apple' 的代词须先消解为命名实体",
+        "共指规范化大小写，使实体名称在各个句子间匹配",
+        "共指给每个提及添加嵌入，使关系能被快速打分"
       ],
       "correct": 1,
       "explanation": "没有共指，关系抽取会把关系挂到代词上，而非其背后的命名实体。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "哪个选择以牺牲开放式信息抽取（open IE）召回率为代价换取图谱可查询性？",
       "options": [
-        "跳过 NER",
-        "随机采样三元组",
-        "在并入知识图谱前，把 open-IE 关系映射到一个封闭本体（例如 Wikidata 属性）",
-        "仅嵌入的图谱"
+        "在并入前，把 open-IE 关系映射到封闭本体",
+        "跳过 NER，直接从原始句子抽取关系",
+        "在三元组并入图谱之前对其随机采样",
+        "仅嵌入的图谱，关系只以向量形式存储"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "封闭本体使图谱可查询；规范化步骤在下游能回本。"
     },
     {
       "stage": "post",
       "question": "为什么许多生产知识图谱使用时间限定符（起始/结束时间）？",
       "options": [
-        "许多关系是有时间界限的（雇主、配偶、职位）；限定符防止那些会过期的“永远为真”的论断",
-        "更快的 SPARQL",
-        "RDF 所要求",
-        "为了移除 NIL 实体"
+        "许多关系会过期，限定符防止过时的论断一直留存",
+        "更快的 SPARQL 查询，因为时间范围给每个三元组提供了直接索引",
+        "RDF 所要求，它会拒绝任何没有时间区间的三元组",
+        "为了移除 NIL 实体，丢掉每个有结束日期的三元组"
       ],
       "correct": 0,
       "explanation": "有时间界限的关系需要限定符（例如 Wikidata 的 P580/P582），否则事实会悄悄过期。"
@@ -90,10 +90,10 @@
       "stage": "post",
       "question": "REBEL 是什么？",
       "options": [
-        "一个向量数据库",
-        "一个共指模型",
-        "一个 seq2seq 关系抽取器，输出的三元组已经采用 Wikidata 属性 id",
-        "一个 tokenizer"
+        "一个向量数据库，把三元组存成稠密嵌入以供相似度查找",
+        "一个分词器，把文本切成带关系标签的跨度片段，再逐段输出",
+        "seq2seq 抽取器，直接输出 Wikidata 属性 id 三元组",
+        "一个共指模型，把代词链接到相关的实体提及上，再输出聚类"
       ],
       "correct": 2,
       "explanation": "REBEL（Babelscape）是一个在远程监督的 Wikidata 三元组上训练的 seq2seq 关系抽取模型。"

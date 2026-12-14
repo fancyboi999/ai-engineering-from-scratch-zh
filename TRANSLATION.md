@@ -93,6 +93,12 @@
 
 翻译阶段保持选项顺序、`stage` 与 `correct` 不变。集成阶段使用中文仓现有 `scripts/debias_quizzes.py` 做确定性去偏；选项重排时必须同步 `correct`，并用 `scripts/audit_quiz_debias.py` 或其 `compare_quiz` 核对题干、解析、选项集合及正确答案内容没有变化。上游原题的题数与阶段分布保持原样，不为套用六题模板删题。
 
+### 选项长度
+
+干扰项与正确选项的长度要相当，否则读者不懂内容也能猜中。`python3 scripts/check_quiz_bias.py --check` 按可见字数判定：正确选项严格最长，且比第二长的选项多出 max(10 字, 20%) 时报错。反引号和 Markdown 强调不计，空白合并，汉字按一个字计。并列最长不报错；选项全是代码、数字或公式的题豁免；含连续汉字的选项按散文计。
+
+接入长度闸门前已存在的偏置题登记在 `scripts/quiz_bias_baseline.json`，按测验路径和题干 hash 记录，只能减少。新增或改写的题必须通过。修好登记题后运行 `python3 scripts/check_quiz_bias.py --update-baseline`。改写时先缩短正确选项，再让干扰项写得具体、长度相近且仍然错误；先改选项文字，再运行 `python3 scripts/debias_quizzes.py`。上游改写选项时，按上游新选项顺序翻译，`correct` 取上游新值，再统一去偏。
+
 ## humanizer 要点（翻译时套用）
 
 - 删填充词，直接陈述。别写"值得注意的是""在这个时间点"。

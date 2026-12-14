@@ -51,8 +51,17 @@ export function glassSvg(x0, y0, z0, x1, y1, z1, P) {
   return panel + `<path class="streak" d="${streak(0.2, 0.08)}${streak(0.32, 0.05)}"/>`;
 }
 
+// Pill text is bold monospace with .04em tracking: Latin glyphs advance ~.64em,
+// CJK and full-width glyphs fall back to a ~1em face, so count them separately.
+const WIDE = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/;
+export function pillWidth(text, size = 10.5) {
+  let em = 0;
+  for (const ch of String(text)) em += WIDE.test(ch) ? 1.04 : 0.64;
+  return em * size + size * 1.6;
+}
+
 export function pillSvg([ax, ay], dx, dy, text, on, size = 10.5) {
-  const w = text.length * size * 0.62 + size * 1.6;
+  const w = pillWidth(text, size);
   const h = size * 1.85;
   const cx = ax + dx;
   const cy = ay + dy;

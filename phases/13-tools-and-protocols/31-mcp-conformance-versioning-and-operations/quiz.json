@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么一次成功的 SDK tools/list 调用不足以证明一致性？",
       "options": [
-        "SDK 无法调用 MCP tools",
-        "归一化后的值可能隐藏线上字段、版本行为、代理变更和无效响应",
-        "一次成功调用总会选择遗留时代",
-        "一致性只适用于 Registry publishers"
+        "SDK 无法直接调用 MCP tools，所以其结果不能算证据",
+        "归一化后的值可能隐藏线上字段、版本行为和无效响应",
+        "一次成功调用会选择遗留时代，所以现代行为未被测试",
+        "一致性只适用于 Registry publishers，不适用于这里的 gateway 或 client"
       ],
       "correct": 1,
       "explanation": "一致性必须检查原始请求和响应、选定的版本时代、中间层以及 SDK 转换。"
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "现代探测返回 JSON-RPC error -32021。支持回退的 client 应怎么做？",
       "options": [
-        "忽略 error 并在没有 capabilities 的情况下重试",
-        "立即为遗留时代发送 initialize",
-        "将 peer 视为离线",
+        "忽略 error，并在请求 metadata 中不带 capabilities 重试",
+        "立即为遗留时代发送 initialize，再重试请求",
+        "将 peer 视为离线，并从已配置的 server 列表中移除",
         "保持在现代时代，并修正或报告缺失的 capability 声明"
       ],
       "correct": 3,
@@ -31,9 +31,9 @@
       "question": "现代 client 应如何处理 resultType 为 complete 且带有陌生可加字段的结果？",
       "options": [
         "将 resultType 改为 input_required",
-        "接受已知 result type，并按字段角色保留或有意忽略该可加字段",
-        "将陌生字段视为遗留握手",
-        "拒绝包含未知 key 的每个结果"
+        "接受已知 result type，并按字段角色保留或有意忽略该额外字段",
+        "将陌生字段视为遗留握手，并切换到遗留时代",
+        "拒绝包含未知 key 的每个结果，因为要求严格解析"
       ],
       "correct": 1,
       "explanation": "可加字段支持前向兼容性。它们不同于未知的 lifecycle discriminator。"
@@ -54,12 +54,12 @@
       "stage": "post",
       "question": "哪种证据最能证明 proxy 保留了 origin protocol error？",
       "options": [
-        "gateway dashboard 的截图",
-        "仅 SDK exception class",
-        "proxy process uptime",
-        "带稳定 digests 的、经脱敏的 ingress、origin 和 egress status 及 body 证据"
+        "proxy process uptime，显示它在请求期间持续运行",
+        "带摘要的、经脱敏的 ingress、origin 和 egress status 及 body 证据",
+        "仅 SDK exception class，即 client 应用代码所捕获的那个",
+        "返回错误时截取的 gateway dashboard 截图"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "三边界证据能揭示 status 折叠、body 重写，以及行为改变的精确 hop。"
     },
     {
@@ -67,9 +67,9 @@
       "question": "一个 candidate 未通过负向转录记录，且先前版本没有准入或健康度证据。release gate 应怎么做？",
       "options": [
         "暂停发布，直至证明合格的 rollback target 或已修正的 candidate",
-        "选择最新的 Registry version",
-        "回滚到标记为 latest 的 package",
-        "因为 golden 转录记录通过而提升"
+        "选择最新的 Registry version 作为 rollback target 并发布",
+        "回滚到标记为 latest 的 package，因为它是最新发布的",
+        "因为 golden 转录记录通过而提升，推迟处理负向失败"
       ],
       "correct": 0,
       "explanation": "没有精确准入和健康度证据的 rollback 是另一次未经验证的发布，因此安全动作是暂停。"

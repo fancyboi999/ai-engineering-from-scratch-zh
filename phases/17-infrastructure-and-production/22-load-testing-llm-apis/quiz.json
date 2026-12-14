@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "基于 Locust 的 LLM 负载测试中的 GIL 陷阱是什么？",
       "options": [
-        "Locust 不支持 HTTP",
-        "Locust 需要 CUDA",
-        "客户端侧的分词在 Python GIL 下运行，并排在请求生成之后排队，从而虚高了上报的 token 间延迟",
-        "Locust 只能在 Windows 上工作"
+        "Locust 不支持 HTTP，所以完全无法测量流式 token 响应",
+        "Locust 要求负载生成主机上有 CUDA",
+        "tokenization 在 Python GIL 下排在请求生成之后，虚高了上报的 token 间延迟",
+        "Locust 只能在 Windows 主机上工作，因为其 worker 进程依赖 Win32 套接字"
       ],
       "correct": 2,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "prompt 同质化陷阱是什么？",
       "options": [
-        "同质化的 prompt 总会拖慢服务器",
-        "同质化的 prompt 需要流式传输",
-        "循环使用同一个 prompt 会让前缀缓存看起来像是满并发 decode，从而虚高了上报的吞吐量",
-        "从真实分布采样会低估长 prompt 的占比"
+        "同质 prompt 总会拖慢服务器，因为相同请求争用同一个 KV 块",
+        "同质 prompt 需要流式响应，否则服务器会拒绝重复的相同请求",
+        "循环使用同一个 prompt 会让前缀缓存看起来像满并发 decode，虚高吞吐",
+        "从真实分布采样会低估长 prompt，掩盖尾延迟"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "本课推荐哪四种负载模式？",
       "options": [
-        "仅突发（burst）",
-        "连续 10 天恒定 1 RPS",
-        "稳态（steady-state）、爬坡（ramp）、尖峰（spike）、浸泡（soak）",
-        "手动点击测试"
+        "仅突发（burst），一种形态就足够",
+        "连续 10 天都保持恒定 1 RPS 的负载",
+        "稳态、爬坡、尖峰和浸泡四种模式",
+        "手动点击测试，由人工在界面上试用"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "本课建议如何构建一个真实的 prompt 分布？",
       "options": [
-        "用均值和标准差从真实分布中采样（例如 LLMPerf 的 --mean-input-tokens / --stddev-input-tokens），或回放真实流量",
-        "每个请求用随机字符",
-        "手写 5 个 prompt 然后打乱",
-        "始终使用同一个 prompt 以最大化缓存命中"
+        "用均值和标准差从真实分布采样（如 LLMPerf 的参数），或回放真实流量",
+        "每个请求用随机字符，按目标输入长度、用固定种子生成",
+        "手写 5 个 prompt 再打乱",
+        "始终用同一个 prompt，让缓存预热、吞吐数字保持可比"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,24 +54,24 @@
       "stage": "post",
       "question": "哪种 2026 年的工具组合被定位为最适合 CI/CD 的 SLA 门禁和 Kubernetes 原生的分布式运行？",
       "options": [
-        "仅 Vegeta",
-        "仅 guidellm",
-        "原版 Locust 2.43.3",
-        "k6 v2026.1.0 搭配 k6 Operator 1.0 GA（TestRun / PrivateLoadZone CRD）"
+        "k6 v2026.1.0 搭配 k6 Operator 1.0 GA（TestRun CRD）",
+        "原版 Locust 2.43.3，在单个 worker 上运行，不做分布式",
+        "只用 Vegeta，靠 shell 脚本对一份静态 HTTP 目标列表发压，没有任何 CRD",
+        "guidellm，从 Kubernetes 之外的一台工作站作为单进程运行，不做分布式"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "浸泡（soak）负载模式能捕捉哪种失败模式？",
       "options": [
-        "冷启动长尾",
-        "缓存驱逐风暴",
-        "Tokenizer 的 GIL 争用",
-        "数小时内的内存泄漏、连接池漂移以及可观测性溢出"
+        "突发流量下前缀缓存被填满时的缓存驱逐风暴",
+        "高并发下负载生成器里的 tokenizer GIL 争用",
+        "数小时内的内存泄漏、连接池漂移和可观测性溢出",
+        "自动扩缩器在最初几分钟新增副本时的冷启动尾延迟"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     }
   ]

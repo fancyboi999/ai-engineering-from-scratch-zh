@@ -9,6 +9,7 @@ const { localPath, within } = require('./build-projects.js');
 const figkit = require('../manuals/_shared/figkit.js');
 const { validateSvg } = require('../manuals/_shared/svg.js');
 const code = require('./lib/code.js');
+const { documentMarkdown } = require('../lib/html-markdown');
 
 const ROOT = path.resolve(__dirname, '..');
 const MANUALS = path.join(ROOT, 'manuals');
@@ -65,18 +66,38 @@ function sectionHref(manual, anchorOrDoc) {
   return `/manual-${manual.id}/${doc.anchor.replace(/^s-/, '')}`;
 }
 
-function fileLastModified(files, fallback, shallow) {
+// 一次 git log 建出「文件 → 最近一次改动它的提交」索引，替代每个章节各起一个 git 进程（数百次）。
+// 多个文件取 log 中最靠前的提交，与 `git log -1 -- <files>` 的结果一致。
+let lastCommitIndex = null;
+function lastCommitByFile() {
+  if (lastCommitIndex) return lastCommitIndex;
+  lastCommitIndex = new Map();
   try {
-    const out = require('child_process').execFileSync('git', ['log', '-1', '--format=%H %cs', '--', ...files], {
+    const log = require('child_process').execFileSync('git', ['log', '--no-renames', '--format=%x00%H %cs', '--name-only', '--', 'manuals'], {
       cwd: ROOT,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-    const [hash, date] = out.split(' ');
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date || '') && !shallow.has(hash)) return date;
+      maxBuffer: 256 * 1024 * 1024,
+    });
+    log.split('\0').slice(1).forEach((block, order) => {
+      const [head, ...files] = block.split('\n');
+      const [hash, date] = head.split(' ');
+      for (const file of files) if (file && !lastCommitIndex.has(file)) lastCommitIndex.set(file, { order, hash, date });
+    });
   } catch (error) {
-    return fallback;
+    // 没有 git 时索引为空，章节日期回退到手册核验日期。
   }
+  return lastCommitIndex;
+}
+
+function fileLastModified(files, fallback, shallow) {
+  const index = lastCommitByFile();
+  let newest = null;
+  for (const file of files) {
+    const commit = index.get(file);
+    if (commit && (!newest || commit.order < newest.order)) newest = commit;
+  }
+  if (newest && /^\d{4}-\d{2}-\d{2}$/.test(newest.date || '') && !shallow.has(newest.hash)) return newest.date;
   return fallback;
 }
 
@@ -121,18 +142,56 @@ function evidenceLink(url, label = '完整记录') {
 
 function readerCaption(caption) {
   const text = String(caption || '').trim();
-  const matches = [...text.matchAll(/(?:\s+|。)(?:From (?!step\b)|来源[：:])[^。]*$/g)];
+  const matches = [...text.matchAll(/(?:(?<=。)\s*|\s+)(?:From (?!step\b)|来源[：:])[^。]*[。.]?$/g)];
   if (!matches.length) return text;
   const match = matches[matches.length - 1];
   const tail = text.slice(match.index).trim();
-  if (!/(?:\/|\.(?:txt|json|jsonl|log|md|py|ts|proto|http|yaml)\b|\bcapture\b|\bsource\b|\b来源[：:]|\b代码\b|\b文档\b|\b报告\b|\bv\d)/i.test(tail)) return text;
+  if (!/(?:\/|\.(?:txt|tsv|csv|json|jsonl|log|md|py|ts|js|go|rs|proto|http|yaml|yml|toml|sh)\b|\bcapture\b|\bsource\b|来源[：:]|代码|文档|报告|\bv\d)/i.test(tail)) return text;
   return text.slice(0, match.index).trim();
+}
+
+const MEASURED = /^\*\*(?:我们测得|我们实测|实测|We measured)\*\*/i;
+
+// capture/lab 手册的每个实测段落各自指向最相关的录制汇总：段内引用的图、同一小节图注里
+// 唯一的汇总、Apple 芯片的录制，最后退回到来源行里的汇总目录。
+function labMeasuredEvidence(doc, manual, sourcesText) {
+  const paths = new Set(sourcesText.match(/capture\/[A-Za-z0-9_./-]*[A-Za-z0-9_-]/g) || []);
+  if (![...paths].some(rel => rel.startsWith('capture/lab/'))) return false;
+  const has = rel => paths.has(rel);
+  const labSummaries = text => String(text || '').match(/capture\/lab\/summary\/[A-Za-z0-9_.-]*[A-Za-z0-9_-]/g) || [];
+  const figureCaptions = new Map(doc.blocks.filter(block => block.type === 'figure').map(block => [block.id, block.caption]));
+  const underHeading = new Map();
+  let section = '';
+  for (const block of doc.blocks) {
+    if (block.type === 'heading') section = block.text;
+    if (block.type !== 'figure') continue;
+    if (!underHeading.has(section)) underHeading.set(section, new Set());
+    for (const rel of labSummaries(block.caption).filter(has)) underHeading.get(section).add(rel);
+  }
+  const summaries = [...paths].filter(rel => rel.startsWith('capture/lab/summary/'));
+  let heading = '';
+  for (const block of doc.blocks) {
+    if (block.type === 'heading') heading = block.text;
+    if (block.type !== 'paragraph' || !MEASURED.test(block.text)) continue;
+    const mac = /\bMac\b|Apple silicon|Apple 芯片|苹果芯片/.test(`${heading} ${block.text}`);
+    const cited = new Set((block.text.match(/\(#fig-[a-z0-9-]+\)/g) || []).flatMap(link => labSummaries(figureCaptions.get(link.slice(2, -1)))).filter(has));
+    const nearby = underHeading.get(heading) || new Set();
+    let rel = null;
+    if (cited.size === 1) rel = [...cited][0];
+    else if (!cited.size && !mac && nearby.size === 1) rel = [...nearby][0];
+    else if (mac) rel = [...paths].find(item => item.startsWith('capture/lab/') && /mac/i.test(item)) || null;
+    else if (summaries.length === 1) rel = summaries[0];
+    if (!rel) rel = summaries.length ? 'capture/lab/summary' : 'capture/lab';
+    block.evidence = evidenceLink(evidenceUrl(path.join(manual.dir, rel), docLine(doc, block.line)), '原始运行');
+  }
+  return true;
 }
 
 function measuredEvidence(doc, manual) {
   const has = rel => fs.existsSync(path.join(manual.dir, rel));
   const sources = doc.blocks.find(block => block.type === 'paragraph' && SOURCE_LINE.test(block.text));
   if (!sources) return;
+  if (labMeasuredEvidence(doc, manual, sources.text)) return;
   const context = `${doc.title} ${doc.thesis} ${sources.text}`;
   const picked = [];
   const add = rel => { if (has(rel) && !picked.includes(rel)) picked.push(rel); };
@@ -587,8 +646,8 @@ function blockHtml(block, doc, manual, acc) {
     case 'heading': return `<h${block.level} id="${block.id}">${inline(block.text)}</h${block.level}>`;
     case 'paragraph': {
       if (SOURCE_LINE.test(block.text)) return '';
-      const measured = /^\*\*(?:我们测得|我们实测|实测|We measured)\*\*/i.test(block.text);
-      return `<p${/^\*\*[^*]+[：:]\*\*\s/.test(block.text) ? ' class="m-def"' : ''}>${inline(block.text)}${measured && doc.evidence ? ` ${doc.evidence}` : ''}</p>`;
+      const evidence = MEASURED.test(block.text) ? block.evidence || doc.evidence : '';
+      return `<p${/^\*\*[^*]+[：:]\*\*\s/.test(block.text) ? ' class="m-def"' : ''}>${inline(block.text)}${evidence ? ` ${evidence}` : ''}</p>`;
     }
     case 'list': {
       const tag = block.ordered ? 'ol' : 'ul';
@@ -605,7 +664,7 @@ function blockHtml(block, doc, manual, acc) {
     }
     case 'figure-index': return tableHtml(['图', '图中说明的结论'], [...manual.figures.values()].map(figure => ({ accent: figure.accent, cells: [`<a class="m-xref" href="#${figure.id}">${figure.number}</a>`, figure.claimHtml] })));
     case 'contents': return tocHtml(manual, 'web');
-    case 'listing': return `<figure class="m-listing" data-source="${escapeHtml(block.source)}">${code.render(block.code, block.lang, { extra: `<span class="m-listing-title">${inline(block.title)}</span>${evidenceLink(evidenceUrl(block.sourceFile, where))}` })}${block.note ? `<figcaption class="m-listing-note">${inline(block.note)}</figcaption>` : ''}</figure>`;
+    case 'listing': return `<figure class="m-listing" data-source="${escapeHtml(block.source)}">${code.render(block.code, block.lang, { extra: ` <span class="m-listing-title">${inline(block.title)}</span> ${evidenceLink(evidenceUrl(block.sourceFile, where))}` })}${block.note ? `<figcaption class="m-listing-note">${inline(block.note)}</figcaption>` : ''}</figure>`;
     case 'takeaways': return `<aside class="m-takeaways"><div class="m-box-label">${TAKEAWAYS_LABEL}</div><ul>${block.items.map(item => `<li>${inline(item)}</li>`).join('')}</ul></aside>`;
     case 'rule': return `<aside class="m-rule"><div class="m-box-label">${escapeHtml(block.label)}</div><p>${inline(block.quote)}</p></aside>`;
     case 'lab-runs': return labRunsHtml(manual, where);
@@ -916,14 +975,38 @@ function sectionPage(manual, order, index, targets, modified) {
 
 function writeSections(manual, siteDir = SITE) {
   const dir = path.join(siteDir, 'manual', `manual-${manual.id}`);
+  const markdownDir = path.join(siteDir, 'agent-pages', 'manual', `manual-${manual.id}`);
   fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(markdownDir, { recursive: true, force: true });
+  fs.rmSync(path.join(siteDir, 'agent-pages', `manual-${manual.id}.md`), { force: true });
   if (manual.status !== 'ready') return 0;
   const order = readingOrder(manual);
   const targets = sectionTargets(manual);
   const pages = new Map(manualSectionPages(manual).map(page => [page.href, page.lastmod]));
   fs.mkdirSync(dir, { recursive: true });
-  order.forEach(({ doc }, index) => fs.writeFileSync(path.join(dir, `${doc.anchor.replace(/^s-/, '')}.html`), sectionPage(manual, order, index, targets, pages.get(sectionHref(manual, doc))), 'utf8'));
+  fs.mkdirSync(markdownDir, { recursive: true });
+  order.forEach(({ doc }, index) => {
+    const name = doc.anchor.replace(/^s-/, '');
+    const html = sectionPage(manual, order, index, targets, pages.get(sectionHref(manual, doc)));
+    fs.writeFileSync(path.join(dir, `${name}.html`), html, 'utf8');
+    fs.writeFileSync(path.join(markdownDir, `${name}.md`), documentMarkdown(html, `${SITE_ORIGIN}${sectionHref(manual, doc)}`), 'utf8');
+  });
+  fs.writeFileSync(path.join(siteDir, 'agent-pages', `manual-${manual.id}.md`), manualMarkdown(manual), 'utf8');
   return order.length;
+}
+
+// llms.txt 逐条列出手册小节，与手册 Markdown 页面的小节列表同一来源。
+function manualSectionLinks(manual) {
+  return readingOrder(manual).map(({ doc }) => `- [${doc.kind === 'front' ? '' : `${doc.id} `}${doc.title}](${SITE_ORIGIN}${sectionHref(manual, doc)})：${sectionDescription(doc)}`);
+}
+
+// 整本手册的 HTML 超过 50 万字符，Markdown 版本只列出各小节；每个小节在自己的 URL 上另有 Markdown。
+function manualMarkdown(manual) {
+  const lines = [`# ${manual.title}：${manual.subtitle}`, '', `规范页面：${SITE_ORIGIN}/${pageName(manual.id)}`, '', `${manual.summary} 固定版本：${manual.pin.subject} ${manual.pin.version}。`, '',
+    '本 Markdown 页面列出手册的各个小节。HTML 页面在一页内包含全文。下面每个小节都在自己的 URL 上提供 Markdown。', '', '## 小节', ''];
+  lines.push(...manualSectionLinks(manual));
+  lines.push('', `[全部手册](${SITE_ORIGIN}/manuals.html) | [课程索引](${SITE_ORIGIN}/llms.txt)`, '');
+  return lines.join('\n');
 }
 
 function indexPage(listed) {
@@ -1018,6 +1101,9 @@ function writeWeb(manuals, siteDir = SITE, options = {}) {
     if (fs.existsSync(sectionRoot)) {
       for (const name of fs.readdirSync(sectionRoot).filter(file => /^manual-[a-z0-9-]+$/.test(file))) fs.rmSync(path.join(sectionRoot, name), { recursive: true, force: true });
     }
+    fs.rmSync(path.join(siteDir, 'agent-pages', 'manual'), { recursive: true, force: true });
+    const agentPages = path.join(siteDir, 'agent-pages');
+    for (const name of fs.existsSync(agentPages) ? fs.readdirSync(agentPages).filter(file => /^manual-[a-z0-9-]+\.md$/.test(file)) : []) fs.rmSync(path.join(agentPages, name));
   }
   for (const manual of manuals) {
     fs.writeFileSync(path.join(siteDir, pageName(manual.id)), webPage(manual), 'utf8');
@@ -1027,7 +1113,10 @@ function writeWeb(manuals, siteDir = SITE, options = {}) {
   if (options.only) return null;
   const listed = manuals.filter(manual => options.drafts || manual.status === 'ready');
   fs.writeFileSync(path.join(siteDir, 'manuals-data.js'), `window.AIFS_MANUALS = ${JSON.stringify(listed.map(manualSummary), null, 2)};\n`, 'utf8');
-  fs.writeFileSync(path.join(siteDir, 'manuals.html'), indexPage(listed), 'utf8');
+  const index = indexPage(listed);
+  fs.writeFileSync(path.join(siteDir, 'manuals.html'), index, 'utf8');
+  fs.mkdirSync(path.join(siteDir, 'agent-pages'), { recursive: true });
+  fs.writeFileSync(path.join(siteDir, 'agent-pages', 'manuals.md'), documentMarkdown(index, `${SITE_ORIGIN}/manuals.html`), 'utf8');
   return listed.length;
 }
 
@@ -1073,6 +1162,7 @@ module.exports = {
   inlineHtml,
   loadAll,
   loadManual,
+  manualSectionLinks,
   manualSectionPages,
   sectionHref,
   newInline,

@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "为什么本课把 WhitelistGate 放在 BudgetGate 前面？",
       "options": [
-        "BudgetGate 要等至少调用过一次工具之后才能运行。",
-        "白名单拒绝更便宜，短路后可以避免代价更高的 ledger 求和。",
+        "BudgetGate 要等至少调用过一次工具后才能运行。",
+        "白名单拒绝很便宜，可跳过代价高的 ledger 求和。",
         "顺序无所谓，因为 GateChain 会随机化评估顺序。",
-        "按照惯例白名单必须是最后一个 gate。"
+        "按惯例，白名单在 agent 中必须是最后一个 gate。"
       ],
       "correct": 1,
       "explanation": "便宜的拒绝先跑。WhitelistGate 是 O(1) 哈希查找，BudgetGate 需要对 ledger 求和。在白名单上短路可以在调用结构性非法时省掉那部分计算。"

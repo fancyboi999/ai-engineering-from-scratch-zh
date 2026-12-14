@@ -6,6 +6,8 @@ DeepSeek-V3 这样的混合专家（MoE）模型，每个 token 只激活众多�
 
 读完本节，你能跟踪一个 token 如何经过 SGLang 的 MoE 层。你也能选择 all-to-all 后端和专家并行规模，决定何时开启负载均衡和 batch 重叠。
 
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自我们在 SGLang 0.5.22 上的运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 一个 MoE 层，五个阶段 {#s-moe-serving-deepep-and-eplb-one-moe-layer-five-stages}
 
 **专家并行（EP）：** 将每个 MoE 层的专家分散到各张 GPU，token 移到专家所在处。`--ep-size` 设置共享专家的 GPU 数，默认 1 {{code}}。
@@ -17,14 +19,14 @@ id: fig-6-2
 kind: flow
 title: 一个 token 经过 MoE 层
 claim: 每个 MoE 层的 dispatch 和 combine 让每个 token 跨 GPU 移动两次，中间的分组矩阵乘法是唯一的专家计算。
-caption: 从左向右读。靛蓝色箭头表示 GPU 间的 token 流量。标签列出 SGLang 阶段及选择其实现的参数。依据 v0.5.22 的 MoE 层代码和专家并行文档。
+caption: 从左向右读。靛蓝色箭头表示 GPU 间的 token 流量。标签列出 SGLang 阶段及选择其实现的参数。依据 v1.0.0 的 MoE 层代码和专家并行文档。
 ```
 
 三个参数选择实现 {{code}}：
 
 | 参数 | 默认值 | 选择内容 |
 |---|---|---|
-| `--moe-a2a-backend` | `none` | token 如何跨 GPU 移动：`deepep`、`mooncake`、`nixl`、`mori`、`pplx`、`flashinfer` 等 |
+| `--moe-a2a-backend` | `none` | token 如何跨 GPU 移动：`deepep`、`mooncake`、`nixl`、`mori`、`pplx`、`flashinfer_nvlink_one_sided` 等。在 1.0.0 上，旧值 `flashinfer` 会让启动停止，并提示改用 `flashinfer_nvlink_one_sided` |
 | `--moe-runner-backend` | `auto` | 执行专家计算的分组矩阵乘法内核 |
 | `--deepep-mode` | `auto` | prefill batch 使用 `normal` 分派，decode batch 使用 `low_latency` 分派 |
 
@@ -126,4 +128,4 @@ caption: 每列从上往下读。数字为 H20 上 DeepSeek-R1 的每秒 decode 
 - 按完整 batch 读取的专家字节数规划单机 MoE 服务器。
 ```
 
-来源：python/sglang/srt/arg_groups/fields/exec_.py、python/sglang/srt/arg_groups/overrides.py (_a2a_ep_size)、python/sglang/srt/arg_groups/moe_hook.py、python/sglang/srt/eplb/eplb_manager.py、python/sglang/srt/batch_overlap/two_batch_overlap.py、python/sglang/srt/observability/metrics_collector.py 和 docs/docs/advanced_features/expert_parallelism.mdx，均为 v0.5.22；LMSYS，Deploying DeepSeek with PD Disaggregation and Large-Scale Expert Parallelism on 96 H100 GPUs，2025-05-05；Ant Group 发表于 LMSYS 博客的文章，2025-09-26；Crusoe，MLPerf Inference v6.1 结果，2026-09-16；issue #9787；capture/gpu/summary/gb10.json、capture/gpu/sweep.py 和 Qwen/Qwen3-30B-A3B-Instruct-2507 的 config.json；v0.5.22 的 python/sglang/benchmark/datasets/random.py (sample_random_requests)；Abramovich 等，SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding，arXiv 2604.09557（2026-02，2026-05 修订）。
+来源：python/sglang/srt/arg_groups/fields/exec_.py、python/sglang/srt/arg_groups/overrides.py (_a2a_ep_size)、python/sglang/srt/arg_groups/moe_hook.py、python/sglang/srt/eplb/eplb_manager.py、python/sglang/srt/batch_overlap/two_batch_overlap.py、python/sglang/srt/observability/metrics_collector.py 和 docs/docs/advanced_features/expert_parallelism.mdx，均为 v1.0.0；LMSYS，Deploying DeepSeek with PD Disaggregation and Large-Scale Expert Parallelism on 96 H100 GPUs，2025-05-05；Ant Group 发表于 LMSYS 博客的文章，2025-09-26；Crusoe，MLPerf Inference v6.1 结果，2026-09-16；issue #9787；capture/gpu/summary/gb10.json、capture/gpu/sweep.py 和 Qwen/Qwen3-30B-A3B-Instruct-2507 的 config.json；v1.0.0 的 python/sglang/benchmark/datasets/random.py (sample_random_requests)；Abramovich 等，SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding，arXiv 2604.09557（2026-02，2026-05 修订）；录制于 SGLang 0.5.22 的捕获文件；正文提到 0.5.22 行为之处，对应 v0.5.22 的同名文件；SGLang v1.0.0 发布说明。

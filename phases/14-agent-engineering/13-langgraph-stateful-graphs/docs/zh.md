@@ -87,7 +87,7 @@ python3 code/main.py
 
 ## 实际使用
 
-- **LangGraph** —— 参考，生产就绪。用 `create_react_agent`、`create_supervisor`，或自己造图。
+- **LangGraph** —— 参考，生产就绪。用 `create_react_agent`（自 LangGraph 1.0 起已弃用，改用 `langchain.agents.create_agent`）、`create_supervisor`，或自己造图。
 - **AutoGen v0.4**（第 14 课）—— 高并发场景的 actor 模型替代品。
 - **Claude Agent SDK**（第 17 课）—— 带内置会话存储的托管 harness。
 - **自定义** —— 当你需要对状态形态或检查点器后端做精确控制时。

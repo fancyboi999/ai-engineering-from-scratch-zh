@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "在 shell 命令中，管道操作符 '|' 的作用是什么？",
       "options": [
-        "把一个命令的输出保存到文件",
-        "把两个文件合并成一个",
-        "并行运行两个命令",
-        "把一个命令的标准输出作为下一个命令的标准输入"
+        "把两个文件拼成一个，并把结果打印出来",
+        "把命令的输出写入文件，并覆盖文件原有内容",
+        "并行运行两个命令，并合并它们各自的输出",
+        "把一个命令的 stdout 接到下一个命令的 stdin"
       ],
       "correct": 3,
       "explanation": "管道操作符把命令连成一条流水线。例如，'cat log.txt | grep error' 会把 log.txt 的内容作为输入传给 grep，由 grep 过滤出包含 'error' 的行。"
@@ -16,12 +16,12 @@
       "stage": "pre",
       "question": "当你关闭启动某个运行中进程的终端时，这个进程会怎样？",
       "options": [
-        "进程会暂停，直到你打开一个新终端",
-        "进程会自动迁移为一个系统服务",
-        "进程会收到挂断信号（SIGHUP）并通常随之终止",
-        "进程会继续在后台运行"
+        "进程会收到 SIGHUP，默认被终止",
+        "进程会自动迁移为系统服务",
+        "进程会像之前一样继续在后台运行",
+        "进程会暂停，直到你打开新的终端会话"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "关闭终端会向子进程发送 SIGHUP，默认情况下这会导致它们终止。tmux、nohup 或 screen 等工具可以防止这种情况。"
     },
     {
@@ -29,23 +29,23 @@
       "question": "对于长时间运行的训练任务，tmux 相比 'nohup command &' 的关键优势是什么？",
       "options": [
         "tmux 会压缩进程输出以节省磁盘空间",
-        "tmux 会自动重启失败的进程",
-        "tmux 让你能够分离、重新接入会话，并通过多个窗格查看实时输出",
-        "tmux 比 nohup 占用更少的 CPU"
+        "tmux 会在训练任务崩溃时自动重启它",
+        "tmux 运行时比 nohup 占用更少的 CPU 和内存",
+        "tmux 让你能分离、重新接入会话并查看实时输出"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "tmux 会创建持久会话，你可以随时分离并在之后重新接入，并在多个窗格中查看实时输出。nohup 只会把输出记录到文件，无法交互或重新接入。"
     },
     {
       "stage": "post",
       "question": "'python train.py > output.log 2>&1' 能做什么？",
       "options": [
-        "运行 train.py 并把标准输出和标准错误都重定向到 output.log",
         "运行 train.py 并只把错误保存到 output.log",
-        "以双倍内存分配运行 train.py",
-        "运行 train.py 两次并记录第二次运行"
+        "运行 train.py 两次，并把第二次运行记录到 output.log",
+        "以默认两倍的内存分配运行 train.py",
+        "把 train.py 的 stdout 和 stderr 都送入 output.log"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "'> output.log' 把标准输出重定向到文件。'2>&1' 把标准错误发送到与标准输出相同的地方。结果是正常输出和错误都被捕获到同一个文件中。"
     },
     {

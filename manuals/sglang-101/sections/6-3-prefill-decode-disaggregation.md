@@ -6,15 +6,34 @@
 
 读完本节，你能解释 SGLang 如何把请求的 KV 缓存从 prefill 服务器移到 decode 服务器。你也能启动最小分离配置，并根据测量判断是否需要它。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** 失败的拆分及其事故来自 SGLang 0.5.22，经旧网关运行。末尾的拆分来自 SGLang 1.0.0，使用 `sgl-router`。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 两台服务器，一个请求 {#s-prefill-decode-disaggregation-two-servers-one-request}
 
 **Prefill-decode 分离（PD）：** 用 `--disaggregation-mode prefill` 和 `--disaggregation-mode decode` 启动两种 SGLang 服务器。默认值为 `null`，表示一台服务器执行两种工作 {{code}}。prefill 服务器计算 prompt 的 KV 缓存和首个 token。decode 服务器接收 KV 缓存，生成其余 token。
 
 SGLang 文档给出两个拆分理由 {{docs}}。prefill batch 会打断 decode batch。采用注意力数据并行时，一组可能执行 prefill，另一组执行 decode，后者每步都要等待最慢的组。独立服务器消除这两类等待。两个资源池还可以采用各自的并行布局，例如 prefill 使用大 TP，decode 使用注意力数据并行。
 
+KV 传输需要 Mooncake，而 `pip install sglang==1.0.0` 不会安装它。在同一环境中安装 CUDA 13 版本 `mooncake-transfer-engine-cuda13`，我们用的是 0.3.14。在没有 CUDA toolkit 的主机上，还要把包含 `libcudart.so.13` 的目录加入 `LD_LIBRARY_PATH`。
+
+在 1.0 上，最小拆分是两台服务器加 router，共用两张 GPU。三条命令都会一直运行到你停止它，所以每条在各自的终端中启动。GPU 编号假定 GPU 0 和 1 存在：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 sglang serve --model-path Qwen/Qwen3-8B --port 31000 \
+  --disaggregation-mode prefill --disaggregation-bootstrap-port 8998
+CUDA_VISIBLE_DEVICES=1 sglang serve --model-path Qwen/Qwen3-8B --port 32000 \
+  --disaggregation-mode decode
+sgl-router --model-id Qwen/Qwen3-8B --port 30000 --chat-routing reorg \
+  --worker-urls http://127.0.0.1:31000 http://127.0.0.1:32000
+```
+
+router 不需要角色参数。它从每台服务器的 `/server_info` 读取角色和 bootstrap 端口 {{code}}。0.5 的网关需要 `--pd-disaggregation --prefill <url> <port> --decode <url>`，`sgl-router` 会拒绝这些参数。
+
+我们在两张 L4 上用 SGLang 1.0.0 和 `sgl-router` 0.1.0 运行了这套拆分。显卡没有 RDMA，所以使用 `mooncake_tcp`。每个请求都返回了文本，本节最后一部分给出数字。我们更早的拆分是在 0.5.22 上经旧网关运行的。
+
 ## KV 缓存如何移动 {#s-prefill-decode-disaggregation-how-the-kv-cache-moves}
 
-每次交互都由[第 6.4 节](#s-sgl-model-gateway)的网关发起。它选择一台 prefill 和一台 decode 服务器，并向请求添加三个字段：prefill 服务器的 bootstrap 主机、bootstrap 端口，以及名为 bootstrap room 的随机 63 位数字。随后同时向两台服务器发送相同请求 {{code}}。
+每次交互都由[第 6.4 节](#s-sgl-model-gateway)的 router `sgl-router` 发起。它先从每台服务器的 `/server_info` 读取角色，再选择一台 prefill 和一台 decode 服务器，并向请求添加三个字段：prefill 服务器的 bootstrap 主机、bootstrap 端口，以及名为 bootstrap room 的随机 63 位数字。随后同时向两台服务器发送相同请求 {{code}}。
 
 **Bootstrap room：** 两台服务器用来找到同一请求另一半的编号。可以把它看作预订号：decode 服务器预订 KV 槽位，prefill 服务器写入这些槽位。
 
@@ -23,7 +42,7 @@ id: fig-6-3
 kind: sequence
 title: 一个分离请求
 claim: decode 服务器预留 KV 槽位并发布地址，随后 prefill 服务器将 KV 页直接写入 decode 内存。
-caption: 从上往下读。实线箭头表示请求，青色箭头表示内存写入，点线箭头表示返回客户端的 token 流。依据 v0.5.22 的网关 PD 路由器、prefill 和 decode 调度器及 Mooncake 连接代码。
+caption: 从上往下读。实线箭头表示请求，青色箭头表示内存写入，点线箭头表示返回客户端的 token 流。依据 v1.0.0 的 sgl-router、prefill 和 decode 调度器及 Mooncake 连接代码。
 ```
 
 1. decode 服务器创建接收器，通过 bootstrap 服务器找到 prefill rank，并为 prompt 预留 KV 槽位。
@@ -40,7 +59,7 @@ id: fig-6-3b
 kind: state
 title: 一次传输的 KVPoll 状态
 claim: 每次传输经过引导、等待和传输，最终成功，任意阶段都可能失败。
-caption: 从左向右读。数字是 KVPoll 类的取值。琥珀色箭头表示状态变化，玫红色箭头表示失败。依据 v0.5.22 的基础连接代码。
+caption: 从左向右读。数字是 KVPoll 类的取值。琥珀色箭头表示状态变化，玫红色箭头表示失败。依据 v1.0.0 的基础连接代码。
 ```
 
 ## 关键设置 {#s-prefill-decode-disaggregation-settings-that-matter}
@@ -55,13 +74,13 @@ caption: 从左向右读。数字是 KVPoll 类的取值。琥珀色箭头表示
 | `SGLANG_DISAGGREGATION_WAITING_TIMEOUT` | 300 | decode 等待 KV 页的秒数 |
 | `SGLANG_DISAGGREGATION_QUEUE_SIZE` | 4 | 并行传输队列数 |
 
-所有默认值均来自 v0.5.22 代码 {{code}}。`mooncake_tcp` 面向没有 RDMA 网卡的集群。我们没有测量它的速度。
+所有默认值均来自 1.0.0 代码，与 0.5.22 相同 {{code}}。`mooncake_tcp` 面向没有 RDMA 网卡的集群。在 1.0.0 上，服务器日志会说明它被映射为带 `MC_FORCE_TCP=1` 的 `mooncake`。
 
 不要直接向 prefill 或 decode 服务器发送请求。调度器断言必须存在 bootstrap room，错误信息也会要求改为向路由器发送请求 {{code}}。
 
 ## 我们的建议 {#s-prefill-decode-disaggregation-our-position}
 
-不要从分离开始。先用单服务器，再在网关后增加数据并行副本。只有测量确认，在实际服务并发下 prefill 干扰损害 token 间延迟，才分离 prefill 与 decode。分离会新增一组故障点：bootstrap、RDMA 传输、两个超时，以及必须正确配对服务器的路由器。
+不要从分离开始。先用单服务器，再在 router 后增加数据并行副本。只有测量确认，在实际服务并发下 prefill 干扰损害 token 间延迟，才分离 prefill 与 decode。分离会新增一组故障点：bootstrap、RDMA 传输、两个超时，以及必须正确配对服务器的路由器。
 
 即使关注尾延迟，收益也有条件。2025 年的一项研究比较了分离服务器与同时运行两阶段的服务器。结果表明收益没有保证，它依赖请求负载和移动 KV 缓存的路径。我们没有亲自测量。保留分离配置前，应在真实负载下，将它与相同 GPU 作为普通服务器运行的配置比较。
 
@@ -73,7 +92,7 @@ GLM-4.5 配置在 64 个并发请求下，prefill 端记录大量 `Prefill boots
 
 维护者在相关讨论（[issue #9926](https://github.com/sgl-project/sglang/issues/9926)）给出一般规则：`Aborted by AbortReq` 表示客户端或路由器发起了中止。先检查超时，再怀疑传输。
 
-Novita AI 在 H200 上运行 GLM-4.7 时发现另一种延迟 {{field Novita 2026-01}}。分离配合重叠调度器，吞吐量上升约 10%，但首 token 时间大幅恶化。在 prefill 端，KV 传输要等待下个 batch 的内核启动。不使用 CUDA graphs 时，他们的 92 层模型启动内核需要数百毫秒。他们通过新增 `--disaggregation-async-transfer` 参数修复。我们未在 v0.5.22 代码中找到该参数，复制命令前请核对版本。
+Novita AI 在 H200 上运行 GLM-4.7 时发现另一种延迟 {{field Novita 2026-01}}。分离配合重叠调度器，吞吐量上升约 10%，但首 token 时间大幅恶化。在 prefill 端，KV 传输要等待下个 batch 的内核启动。不使用 CUDA graphs 时，他们的 92 层模型启动内核需要数百毫秒。他们通过新增 `--disaggregation-async-transfer` 参数修复。我们未在 0.5.22 和 1.0.0 的代码中找到该参数，复制命令前请核对版本。
 
 ## 每台 decode 应配多少 prefill 服务器 {#s-prefill-decode-disaggregation-how-many-prefill-servers-for-each-decode-server}
 
@@ -83,7 +102,7 @@ Novita AI 在 H200 上运行 GLM-4.7 时发现另一种延迟 {{field Novita 202
 
 ## 两张 L4 上发生了什么 {#s-prefill-decode-disaggregation-what-happened-on-two-l4s}
 
-我们把 Qwen3-8B 分到第一张 L4 的 prefill 服务器和第二张 L4 的 decode 服务器。两张卡没有 RDMA，因此使用 `--disaggregation-transfer-backend mooncake_tcp`。第二张卡还运行另一团队的 pod，所以 decode 池只有 2,925 token，prefill 为 24,094。随后通过路由器运行[第 5.1 节](#s-sglang-benchmark-serving)的开环扫描。
+我们把 Qwen3-8B 分到第一张 L4 的 prefill 服务器和第二张 L4 的 decode 服务器。两张卡没有 RDMA，因此使用 `--disaggregation-transfer-backend mooncake_tcp`。第二张卡还运行另一团队的 pod，所以 decode 池只有 2,925 token，prefill 为 24,094。随后通过路由器运行[第 5.1 节](#s-sglang-benchmark-serving)的开环扫描，0.5.22 时路由器就是网关。
 
 ```listing
 title: KV 传输队列填满，会话终止
@@ -102,7 +121,7 @@ Mean TTFT (ms):                          0.00
 
 decode 一次只能运行两个请求，另有 19 个等待 decode 内存。prefill 继续为它们生成 KV 缓存，发往 decode 的 TCP 传输队列随之填满。扫描开始三分钟后，传输会话失败，且未能恢复。之后每个请求都传输失败。
 
-危险的是接下来的结果。每个失败请求经路由器后仍算成功，却没有文本。每秒 8 请求时，基准把 240 个请求全部记为成功。它打印每秒 751.85 个输出 token，高于相同速率下 FP8 服务器的 728.61。只有两个数字暴露问题：重新分词后的输出 token 为零，平均 TTFT 为 0.00 ms。
+危险的是接下来的结果。每个失败请求经 0.5.22 的网关后仍算成功，却没有文本。每秒 8 请求时，基准把 240 个请求全部记为成功。它打印每秒 751.85 个输出 token，高于相同速率下 FP8 服务器的 728.61。只有两个数字暴露问题：重新分词后的输出 token 为零，平均 TTFT 为 0.00 ms。
 
 我们没有发布这些吞吐量数字。工具现在会拒绝所有请求 TTFT 都为 0 的运行。
 
@@ -125,7 +144,46 @@ c32: Total generated tokens: 16384
 c32: Total generated tokens (retokenized): 0 
 ```
 
-原始方向在两种扫描中都很早失败。2 用户时，2,048 个生成 token 中仅 512 个作为文本返回，4 用户时全部丢失。固定速率扫描从每秒 0.5 请求起就丢失多数文本。我们没有这对卡在负载下分离运行的有效实测结果，也不作此声称。读取分离基准的吞吐量前，先检查 `Total generated tokens (retokenized)`。
+原始方向在两种扫描中都很早失败。2 用户时，2,048 个生成 token 中仅 512 个作为文本返回，4 用户时全部丢失。固定速率扫描从每秒 0.5 请求起就丢失多数文本。我们在 0.5.22 上没有得到这对卡在负载下分离运行的结果。读取分离基准的吞吐量前，先检查 `Total generated tokens (retokenized)`。
+
+## SGLang 1.0.0 上的同一拆分 {#s-prefill-decode-disaggregation-the-same-split-on-sglang-1-0-0}
+
+2026-12-06，我们在 SGLang 1.0.0 和 `sgl-router` 0.1.0 上再次运行这套拆分。这次两张卡都空闲，prefill 和 decode 各有 24,094 token 的池。我们运行[第 4.3 节](#s-quantization)的闭环扫描，每个点三个 seed。
+
+```listing
+title: router、两个池和传输后端
+source: capture/gpu/out-l4/server-pd.log
+lang: text
+note: router 命令、每台服务器的池大小行，以及 prefill 服务器的传输行。
+---
+sgl-router --model-id Qwen/Qwen3-8B --worker-urls http://127.0.0.1:30010 http://127.0.0.1:30020 --host 127.0.0.1 --port 30000
+[2026-12-06 15:59:31 PID3117065] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 15:59:32 PID3117201] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 24094, K size: 1.65 GB, V size: 1.65 GB
+[2026-12-06 15:59:10] disaggregation transfer backend 'mooncake_tcp' -> mooncake with MC_FORCE_TCP=1 (TCP transport, no RDMA)
+```
+
+```listing
+title: 每个请求都返回了文本
+source: capture/gpu/out-l4/bench-pd.txt
+lang: text
+note: seed 1 在 8、32 和 64 用户时的基准汇总行。
+---
+c8-s1: Successful requests: 32 
+c8-s1: Total generated tokens: 4096 
+c8-s1: Total generated tokens (retokenized): 4096 
+c32-s1: Successful requests: 128 
+c32-s1: Total generated tokens: 16384 
+c32-s1: Total generated tokens (retokenized): 16384 
+c64-s1: Successful requests: 256 
+c64-s1: Total generated tokens: 32768 
+c64-s1: Total generated tokens (retokenized): 32766 
+```
+
+**我们测得** SGLang 1.0.0 上的拆分工作正常。每个点上，重新分词后的 token 与生成 token 相差不超过 0.03%，没有传输失败。64 用户时，拆分为 246.4 tok/s，单卡为 255.4；32 用户时为 241.7 对 271.2。decode 流更平稳：64 用户时每 token 时间中位数为 76.8 ms，单卡为 107.0 ms，P99 ITL 为 80 对 114 ms。首 token 在各负载下都变慢，8 用户时为 835 对 167 ms，64 用户时为 21.6 对 18.3 秒。
+
+我们还对调了两张卡的角色，在 1.0 上每个点只跑一次。每个请求同样返回了文本，输出与第一种方向相差不超过 8%，64 用户时为 228.2 对 246.4 tok/s。
+
+在这对卡上，经 TCP 传输，拆分用首 token 时间换来了更平稳的流。高负载下它的服务能力低于单卡，也不到[第 6.1 节](#s-tp-size-dp-size-and-attn-dp-size)数据并行双卡 541.9 tok/s 的一半。
 
 ## 要测量什么 {#s-prefill-decode-disaggregation-what-to-measure}
 
@@ -138,11 +196,11 @@ c32: Total generated tokens (retokenized): 0
 ```takeaways
 - 拆分前先测单服务器 TTFT 和 token 间延迟。
 - 从一台 prefill 配一台 decode 开始，与单服务器比较。
-- 所有请求通过网关发送，不直接发往角色服务器。
+- 所有请求通过 router 发送，不直接发往角色服务器。
 - prefill 记录 Aborted by AbortReq 时，先查路由器和客户端超时。
 - 调整队列大小前，先升级传输库。
 - 相信分离基准前，先检查重新分词后的输出 token。
 - 根据自己的并发选择 prefill 与 decode 比例，再观察传输失败。
 ```
 
-来源：python/sglang/srt/arg_groups/fields/disagg.py、python/sglang/srt/arg_groups/choices.py、python/sglang/srt/environ.py、python/sglang/srt/disaggregation/prefill.py、python/sglang/srt/disaggregation/decode.py、python/sglang/srt/disaggregation/base/conn.py (KVPoll)、python/sglang/srt/disaggregation/common/conn.py、python/sglang/srt/disaggregation/mooncake/conn.py、python/sglang/srt/managers/data_parallel_controller.py、python/sglang/srt/observability/metrics_collector.py、sgl-model-gateway/src/routers/http/pd_router.rs 和 pd_types.rs，以及 docs/docs/advanced_features/pd_disaggregation.mdx，均为 v0.5.22；capture/gpu/incidents/l4-pd-mooncake-tcp-queue.txt、capture/gpu/out-l4/bench-pd-swap.txt；issue #12591、#9266、#9926，PR #9803；Novita AI 发表于 Hugging Face 的文章，2026-01-22；dstack，Benchmarking Prefill-Decode ratios，2025-09-25；LMSYS，96 H100 部署，2025-05-05；Mooncake 团队发表于 LMSYS 博客的文章，2025-07-20；capture/gpu/incidents/l4-pd-summary-lines.txt；Li 等，Revisiting Disaggregated Large Language Model Serving for Performance and Energy Implications，arXiv 2601.08833（2025-11）。
+来源：capture/gpu/out-l4/server-pd.log、capture/gpu/out-l4/bench-pd.txt 和 capture/gpu/summary/l4.json（SGLang 1.0.0）、python/sglang/srt/arg_groups/fields/disagg.py、python/sglang/srt/arg_groups/choices.py、python/sglang/srt/environ.py、python/sglang/srt/disaggregation/prefill.py、python/sglang/srt/disaggregation/decode.py、python/sglang/srt/disaggregation/base/conn.py (KVPoll)、python/sglang/srt/disaggregation/common/conn.py、python/sglang/srt/disaggregation/mooncake/conn.py、python/sglang/srt/managers/data_parallel_controller.py、python/sglang/srt/observability/metrics_collector.py、v1.0.0 的 sgl-router/src/discovery/types.rs、sgl-router/src/discovery/static_urls.rs 和 sgl-router/src/server/routes/chat/preparation.rs；v0.5.22 的 sgl-model-gateway/src/routers/http/pd_router.rs 和 pd_types.rs，即我们运行时的路由器；以及 docs/docs/advanced_features/pd_disaggregation.mdx，其余均为 v1.0.0；capture/gpu/incidents/l4-pd-mooncake-tcp-queue.txt、capture/gpu/out-l4/bench-pd-swap.txt；issue #12591、#9266、#9926，PR #9803；Novita AI 发表于 Hugging Face 的文章，2026-01-22；dstack，Benchmarking Prefill-Decode ratios，2025-09-25；LMSYS，96 H100 部署，2025-05-05；Mooncake 团队发表于 LMSYS 博客的文章，2025-07-20；capture/gpu/incidents/l4-pd-summary-lines.txt；Li 等，Revisiting Disaggregated Large Language Model Serving for Performance and Energy Implications，arXiv 2601.08833（2025-11）；录制于 SGLang 0.5.22 的捕获文件；正文提到 0.5.22 行为之处，对应 v0.5.22 的同名文件；SGLang v1.0.0 发布说明。

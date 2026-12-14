@@ -257,7 +257,12 @@ test('real local HTTP lesson route negotiates Chinese source and preserves legac
     assert.equal(get.status, 200);
     assert.equal(get.headers.get('vary'), 'Accept, Accept-Encoding');
     const text = await get.text();
-    if (accept === 'text/markdown') assert.equal(text, markdown);
+    if (accept === 'text/markdown') {
+      // Markdown 版在一级标题下加 agent 提示、阶段与规范页面页头，其余逐行保持中文源。
+      assert.equal(text, require('../api/lesson').servedMarkdown(markdown, entry, lessonPath));
+      assert.match(text, /^# 向量\n\n> 给 AI agent：/);
+      assert.ok(text.endsWith('> 方向与长度。\n\n## 核心概念\n\n中文完整正文。\n'));
+    }
     else assert.match(text, /中文完整正文。/);
     const head = await fetch(route, { method: 'HEAD', headers: { Accept: accept } });
     assert.equal(head.status, get.status);
@@ -298,4 +303,22 @@ test('Mermaid reader preserves natural label scale in a keyboard-scrollable regi
   assert.match(source, /\.mermaid-modal-center\s*\{[^}]*min-width:\s*100%;[^}]*width:\s*max-content;/);
   assert.match(source, /\.lesson-figure \.lf-readable-viewport\s*\{[^}]*overflow-x:\s*auto;/);
   assert.match(source, /\.lesson-figure \.lf-readable-viewport svg\s*\{[^}]*max-width:\s*none;/);
+});
+
+test('lesson drop cap skips the Chinese metadata lines and lands on the first prose paragraph', () => {
+  const html = MDRender.parseMd([
+    '# 开发环境',
+    '',
+    '> 你的工具塑造你的思维。',
+    '',
+    '**类型：** Build',
+    '**语言：** Python',
+    '**预计时间：** ~45 分钟',
+    '',
+    '## 问题',
+    '',
+    '你的第一个模型训练了三个小时。',
+  ].join('\n'));
+  const dropCaps = html.match(/<p class="drop-cap">[^<]*/g) || [];
+  assert.deepEqual(dropCaps, ['<p class="drop-cap">你的第一个模型训练了三个小时。']);
 });

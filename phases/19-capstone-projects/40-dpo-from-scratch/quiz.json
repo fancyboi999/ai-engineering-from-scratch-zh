@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "阅读前思考：在 Bradley-Terry 偏好模型下，人类偏好补全 y_w 优于 y_l（给定 prompt x）的概率为 sigmoid(r(x, y_w) - r(x, y_l))。这意味着什么？",
       "options": [
-        "Bradley-Terry 需要一个不可消去的归一化常数 Z(x)。",
-        "只有 reward 的差值有意义；任何同时加到 r(x, y_w) 和 r(x, y_l) 上的函数都会被消掉。",
-        "Sigmoid 与最大似然不兼容。",
-        "你必须在训练 policy 之前先拟合 r。"
+        "Bradley-Terry 需要一个不会消去的归一化常数 Z(x)。",
+        "只有 reward 的差值有意义；同时加到两个 reward 上的东西都会抵消。",
+        "Sigmoid 与 reward 的最大似然估计不兼容。",
+        "你必须在训练 policy 之前先拟合 r，作为单独的前置阶段。"
       ],
       "correct": 1,
       "explanation": "Bradley-Terry 偏好只取决于 reward 差值，两个补全共有的部分会互相抵消。这就是 DPO 能绕过显式 reward model 的结构性原因：最优策略公式中那个只跟 prompt 有关的项被消掉了。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "DPO 训练过程中，chosen 在 reference model 下的 log-probability 会随 epoch 变化，因为 policy 逐渐偏离 reference。对还是错？",
       "options": [
-        "错：reference 是冻结的；reference log-probs 只计算一次并复用。",
-        "只在 beta 不为零时才对。",
+        "错：reference 是冻结的，log-probs 只算一次。",
+        "只有 beta 不为零且 policy 偏离得足够远时才对。",
         "错，除非用 no_grad 显式禁用梯度。",
-        "对：reference 会随 policy 更新而漂移。"
+        "对：reference 会随 policy 更新而漂移，所以要刷新。"
       ],
       "correct": 0,
       "explanation": "Reference 在整个 DPO 训练期间是冻结的，它的参数从不更新。实现上要么一次性快照 reference log-probs，要么在 no_grad 下跑 reference 的 forward pass 并把参数设为 requires_grad=False。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "在你的测试数据上 DPO loss 下降了，但 policy 开始全面偏好更短的补全，即使短的更差。最可能的原因？",
       "options": [
-        "beta 太低。",
-        "优化器用了错误的学习率。",
-        "Reference 没有被正确冻结。",
-        "长度偏差：更长的序列会累积更多的 log-probability 项（每项都是负数），因此 log-prob 求和在结构上惩罚长度。"
+        "beta 太低，所以 policy 偏离 reference model 太远。",
+        "优化器给 policy head 用了错误的学习率，导致它漂移。",
+        "Reference 没有被正确冻结，所以它的 log-probs 随 policy 漂移。",
+        "长度偏差：更长的序列累加更多负的 log-prob，所以长度受到惩罚。"
       ],
       "correct": 3,
       "explanation": "log-probability 求和对短序列有结构性偏差，因为每多一个 token 就多一个负的 log-probability 项。标准修复方式是在训练和评估时按补全长度归一化 log-probs。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "你想用 IPO 变体 (z - 1)^2 替换 sigmoid + log loss。这对训练动态有什么实际影响？",
       "options": [
-        "它完全不需要 reference model。",
-        "它不需要 beta 参数。",
-        "它在所有点上都与 sigmoid loss 数学等价。",
-        "它不会像 sigmoid loss 那样饱和，在偏好标签有噪声时表现更稳。"
+        "它完全不需要 reference model，内存减半。",
+        "它不需要 beta 参数，因为目标 margin 固定为 1。",
+        "它在所有点上数学等价，只是名字不同。",
+        "它不会像 sigmoid loss 那样饱和，所以在噪声标签下表现更稳。"
       ],
       "correct": 3,
       "explanation": "IPO 的平方 loss 不会像 sigmoid 那样饱和，在偏好标签有噪声或部分三元组标注错误时很有帮助。实验上它能减少在小型偏好数据集上的过度优化。"

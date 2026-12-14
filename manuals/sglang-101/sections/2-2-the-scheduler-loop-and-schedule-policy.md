@@ -1,14 +1,16 @@
 # 调度循环与 --schedule-policy
 
-> 调度器每隔几毫秒回答一次“GPU 下一步计算哪些 token”；v0.5.22 默认先到先服务。
+> 调度器每隔几毫秒回答一次“GPU 下一步计算哪些 token”；1.0.0 的默认答案仍是先到先服务。
 
 八个用户同一秒发送 prompt。一个粘贴 4,000-token 文档，其余各输入一句。先处理长的还是短的？与昨天流量共享 system prompt 的请求能否插队？每一步都得有人决定，在 SGLang 中就是调度循环。
 
 读完本节，你能解读 `Prefill batch` 和 `Decode batch` 日志，说出排序等待队列的策略，并判断是否需要修改。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** Mac 与 GB10 运行以及分块大小事故来自 SGLang 0.5.22，L4 扫描来自 SGLang 1.0.0。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 排错顺序的代价 {#s-the-scheduler-loop-and-schedule-policy-the-cost-of-a-bad-order}
 
-对受内存带宽限制的 dense model 而言，GPU 为一个或八个请求 decode 的单步成本接近。我们的 L4 上，Qwen3-8B 一个用户时一步耗时 60 ms，八个用户时为 66 ms。MoE 模型不同：GB10 上单步从 33 ms 增至 102 ms，因为更大的 batch 会读取更多专家权重。
+对受内存带宽限制的 dense model 而言，GPU 为一个或八个请求 decode 的单步成本接近。我们的 L4 上，Qwen3-8B 在 SGLang 1.0.0 下一个用户时一步耗时 60 ms，八个用户时为 66 ms。MoE 模型不同：在 SGLang 0.5.22 的 GB10 上，单步从 33 ms 增至 102 ms，因为更大的 batch 会读取更多专家权重。
 
 因此调度器希望批次大。排队用户什么也看不到，因此调度器又希望队列短。每种策略都在权衡这两类成本。
 
@@ -32,7 +34,7 @@ id: fig-2-2
 kind: flow
 title: 调度循环的一轮
 claim: 每轮接收请求，按策略排序，准入预算能容纳的请求，再运行一个 prefill 批次或一步 decode。
-caption: 自上而下读。琥珀色框为调度阶段，绿框为 KV 预算检查，梅紫色框为 GPU 工作。函数名来自 v0.5.22 scheduler。
+caption: 自上而下读。琥珀色框为调度阶段，绿框为 KV 预算检查，梅紫色框为 GPU 工作。函数名来自 v1.0.0 scheduler。
 ```
 
 ## 两种日志 {#s-the-scheduler-loop-and-schedule-policy-the-two-log-lines}
@@ -63,7 +65,7 @@ note: 并发 8 基准中的连续三行。
 
 **调度策略：** 准入前排序等待队列的规则，通过 `--schedule-policy` 设置。
 
-v0.5.22 默认为 `fcfs` {{code}}，选项分两组。
+1.0.0 默认为 `fcfs`，与 0.5.22 相同 {{code}}。选项分两组。
 
 | 分组 | 策略 | 使用的信息 |
 |---|---|---|
@@ -89,36 +91,40 @@ v0.5.22 默认为 `fcfs` {{code}}，选项分两组。
 
 | GPU、模型 | 分块 | 每秒请求数 | 输出 tok/s | TTFT 中位数 | P99 ITL | SM 时钟中位数 |
 |---|---|---|---|---|---|---|
-| GB10, Qwen3-30B-A3B | 8,192，默认 | 0.5 | 70.1 | 892 ms | 929 ms | 2,411 MHz |
-| GB10, Qwen3-30B-A3B | 1,024 | 0.5 | 68.1 | 1,253 ms | 1,977 ms | 2,398 MHz |
-| GB10, Qwen3-30B-A3B | 8,192，默认 | 2 | 129.3 | 269 ms | 312 ms | 2,411 MHz |
-| GB10, Qwen3-30B-A3B | 1,024 | 2 | 130.1 | 256 ms | 260 ms | 2,411 MHz |
-| L4, Qwen3-8B | 4,096，默认 | 0.5 | 44.1 | 36.0 s | 2,579 ms | 773 MHz |
-| L4, Qwen3-8B | 1,024 | 0.5 | 43.3 | 37.4 s | 2,922 ms | 690 MHz |
-| L4, Qwen3-8B | 4,096，默认 | 2 | 46.2 | 59.8 s | 2,512 ms | 915 MHz |
-| L4, Qwen3-8B | 1,024 | 2 | 44.0 | 62.5 s | 2,930 ms | 825 MHz |
+| GB10, Qwen3-30B-A3B, SGLang 0.5.22 | 8,192，默认 | 0.5 | 70.1 | 892 ms | 929 ms | 2,411 MHz |
+| GB10, Qwen3-30B-A3B, SGLang 0.5.22 | 1,024 | 0.5 | 68.1 | 1,253 ms | 1,977 ms | 2,398 MHz |
+| GB10, Qwen3-30B-A3B, SGLang 0.5.22 | 8,192，默认 | 2 | 129.3 | 269 ms | 312 ms | 2,411 MHz |
+| GB10, Qwen3-30B-A3B, SGLang 0.5.22 | 1,024 | 2 | 130.1 | 256 ms | 260 ms | 2,411 MHz |
+| L4, Qwen3-8B, SGLang 1.0.0 | 4,096，默认 | 0.5 | 48.8 | 20.9 s | 2,227 ms | 1,020 MHz |
+| L4, Qwen3-8B, SGLang 1.0.0 | 1,024 | 0.5 | 56.5 | 19.9 s | 1,419 ms | 1,335 MHz |
+| L4, Qwen3-8B, SGLang 1.0.0 | 4,096，默认 | 2 | 50.9 | 46.7 s | 2,193 ms | 1,005 MHz |
+| L4, Qwen3-8B, SGLang 1.0.0 | 1,024 | 2 | 58.7 | 47.3 s | 1,357 ms | 1,335 MHz |
 
-**上游实测**在两台机器都没发现小块的收益。GB10 比较了默认值、显式 8,192 与 1,024。每秒 1、2 请求时三者都落在彼此种子波动范围内。每秒 0.5 请求时，1,024 更差：P99 ITL 为 1,977 ms，对照为 929 ms，种子范围没有重叠。
+**上游实测**在 GB10 上没有发现小块的收益。GB10 比较了默认值、显式 8,192 与 1,024。每秒 1、2 请求时三者都落在彼此种子波动范围内。每秒 0.5 请求时，1,024 更差：P99 ITL 为 1,977 ms，对照为 929 ms，种子范围没有重叠。
 
 一项 2025 年的 MoE chunked-prefill 研究可能解释这种损失。每个 prompt chunk 都会重新读取专家权重；该研究中，额外内存流量最多增加 39%。Qwen3-30B-A3B 是 MoE。1,024-token chunk 会将最长 4,096-token prompt 拆成最多四块，每块都要再次读取专家。我们没有测量专家流量，所以这只是解释，不是本次测量结果。
 
 每秒 1、2 个请求的 GB10 结果还要谨慎看待。每个 seed 都将相同的 48 个 prompt 发往同一服务器，且没有刷新缓存。每秒 0.5 个请求的运行总是最先进行。GB10 池能装下所有这些 prompt，因此后续运行会从缓存中命中很多 prompt。这可能解释它们的首 token 时间反而更短。[第 5.1 节](#s-sglang-benchmark-serving)说明如何避免此问题。
 
-L4 在所有速率下都无法承受该负载。输出维持约 44 token/s，首 token 中位数耗时 36 至 62 秒。这张卡发生了降频，时钟中位数为 690 至 915 MHz；本次扫描没有重跑发生降频的运行。不论哪种分块，最差 token 间隔都为 2.5 至 2.9 秒。1,024 chunk 在每秒 0.5 和 2 个请求时，还比默认配置低 80 至 90 MHz，因此两种分块之间的微小差距不能归因于 chunk 大小。
+L4 在所有速率下都无法承受该负载。输出维持在 49 至 59 token/s，首 token 中位数耗时 20 至 47 秒。默认配置的运行使用我们的第一张 L4，时钟中位数约 1,020 MHz，57% 的采样带有过热标志。1,024 的运行使用第二张 L4，时钟为 1,335 MHz，过热标志占 18%。
+
+分块变小后，最差 token 间隔从 2.2 秒降至 1.4 秒，输出提高 15%。但两张卡有 31% 的时钟差，足以解释大部分差异，所以这组对比不能把分块与卡分开。在 SGLang 0.5.22 上，两种分块都在同一张降频的卡上运行，最差 token 间隔不论哪种分块都在 2.5 至 2.9 秒之间。
 
 本节开头的调度规则能解释 L4 结果：只要能准入就优先 prefill。队列满时，小块会在 decode 之前增加更多 prefill 轮次，流仍在等待。
 
-`--enable-mixed-chunk` 将 decode token 放进 prefill 批次，使 decode 不必等一个 prefill 轮次。上游在同一会话中用 L4 与新的默认配置记录比较，中位时钟为 953至1,095 MHz。
+`--enable-mixed-chunk` 将 decode token 放进 prefill 批次，使 decode 不必等一个 prefill 轮次。上游在同一会话中，用第二张 L4 运行它，并与第一张 L4 上的第二次默认运行比较。
 
 | 每秒请求数 | 输出 tok/s，默认 / mixed chunk | P99 ITL，默认 / mixed chunk |
 |---|---|---|
-| 0.5 | 46.5 / 46.5 | 2,521 / 2,406 ms |
-| 1 | 46.6 / 47.5 | 2,491 / 2,289 ms |
-| 2 | 47.3 / 47.6 | 2,572 / 2,418 ms |
+| 0.5 | 49.2 / 58.6 | 2,257 / 1,232 ms |
+| 1 | 51.2 / 60.0 | 2,018 / 1,210 ms |
+| 2 | 51.1 / 60.2 | 2,210 / 1,231 ms |
 
-Mixed chunk 将 P99 ITL 中位数降低 5% 至 8%，但各速率的 seed 范围均重叠。最差 token 间隔仍超过 2.2 秒。L4 跟不上 prompt 时，两种参数都无法让输出平滑。我们预计增加 prefill 容量或减少长 prompt 流量会有帮助，但没有实际测试这个修复。
+Mixed chunk 将 P99 ITL 中位数降低 40% 至 45%，输出提高 17% 至 19%，seed 范围没有重叠。但 mixed chunk 服务的时钟为 1,320 至 1,380 MHz，默认配置为 1,020 至 1,050 MHz，这个时钟差足以解释大部分结果。
 
-GB10 能跟上这类负载，因此 mixed chunk 在那里有所帮助。我们于 2026-10-21 用同一套扫描测了 mixed chunk，并在同一天重新运行默认配置作对照。默认池为 251,910 token，mixed chunk 池为 236,751 token。每次运行时钟中位数都不低于 2,405 MHz。
+在 SGLang 0.5.22 上，两个服务共用一张卡，时钟为 953 至 1,095 MHz。那时 mixed chunk 只将 P99 ITL 降低 5% 至 8%。最差 token 间隔仍超过 1.2 秒。我们的 L4 运行 Qwen3-8B 时跟不上这些 prompt，两种参数都无法让输出平滑。
+
+GB10 能跟上这类负载，因此 mixed chunk 在那里有所帮助。我们于 2026-10-21 在 SGLang 0.5.22 上用同一套扫描测了 mixed chunk，并在同一天重新运行默认配置作对照。默认池为 251,910 token，mixed chunk 池为 236,751 token。每次运行时钟中位数都不低于 2,405 MHz。
 
 ```listing
 title: 开启 mixed chunk 后的 GB10 KV 池
@@ -139,7 +145,7 @@ note: 启动日志中的池容量行。
 
 2026-10-17 的默认运行也显示相同方向：P99 ITL 降低 16% 至 29%，每秒 1 和 2 个请求时 TTFT 中位数分别增加 35% 和 54%。前述缓存注意事项适用于两台服务器每秒 1 和 2 个请求的运行。
 
-在这两张卡和这类负载上，mixed chunk 是一种取舍，效果取决于卡能否跟上 prefill。Prefill 能跟上时，decode token 可随 prefill batch 执行，不再等待；但新 prompt 的首 token 会更晚到。Prefill 跟不上时（例如 L4），队列决定时延，mixed chunk 改变很小。
+在这两张卡和这类负载上，mixed chunk 是一种取舍，效果取决于卡能否跟上 prefill。Prefill 能跟上时，decode token 可随 prefill batch 执行，不再等待；但新 prompt 的首 token 会更晚到。Prefill 跟不上时（例如 L4），队列决定时延。我们的 L4 对比无法说明 mixed chunk 本身在那里改变了多少。
 
 ```listing
 title: 未能启动的更大分块
@@ -167,7 +173,7 @@ torch.AcceleratorError: CUDA error: out of memory
 
 一位用户部署混合 Mamba 模型并设置 `--max-running-requests 8` {{issue #36889}}。服务器接受并报告 8，但吞吐量仍在 2 个流时封顶。只有一条 info 日志说明，Mamba 状态缓存把 `max_running_requests` 限到 2。
 
-调度循环同时检查所有限制，最小者决定结果。报告者增加 Mamba 缓存，用 bf16 状态、`--max-mamba-cache-size 40` 和 `--mem-fraction-static 0.90`，在并发 12 时提升 75% 吞吐量。v0.5.22 会对这种限制发出 warning。应从日志读取循环实际使用的上限，而不是只看输入值。
+调度循环同时检查所有限制，最小者决定结果。报告者增加 Mamba 缓存，用 bf16 状态、`--max-mamba-cache-size 40` 和 `--mem-fraction-static 0.90`，在并发 12 时提升 75% 吞吐量。1.0.0 对这种限制仍只发出 warning，而不是报错。应从日志读取循环实际使用的上限，而不是只看输入值。
 
 ```takeaways
 - 通过 Prefill batch 和 Decode batch 行观察准入、缓存与排队。
@@ -180,4 +186,4 @@ torch.AcceleratorError: CUDA error: out of memory
 - 块大于 GPU 默认值时，启动需要更多空闲内存。
 ```
 
-来源： python/sglang/srt/managers/scheduler.py (run_event_loop, event_loop_normal, get_next_batch_to_run, run_batch, process_batch_result), python/sglang/srt/managers/schedule_policy.py (CacheAwarePolicy, CacheAgnosticPolicy, WAITING_QUEUE_PREFIX_MATCH_MAX, _determine_active_policy, _validate_and_adjust_policy), python/sglang/srt/arg_groups/fields/schedule.py，v0.5.22; SGLang paper, arXiv 2312.07104; capture/out/server-default.log; issue https://github.com/sgl-project/sglang/issues/36889; capture/gpu/summary/gb10.json 和 capture/gpu/summary/l4.json (mixed); capture/gpu/sweep.py (mixed sweep); capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt; capture/gpu/out-gb10/server-mixed-chunk.log, capture/gpu/summary/gb10.json (mixed.mixed-chunk, mixed.graphs-on-b), capture/gpu/out-gb10/server-pools.log, Lee 和 others, From Tokens to Layers: Redefining Stall-Free Scheduling for MoE Serving with Layered Prefill, arXiv 2510.08055 (2025-10); capture/gpu/sweep.py (the mixed sweep plan).
+来源： python/sglang/srt/managers/scheduler.py (run_event_loop, event_loop_normal, get_next_batch_to_run, run_batch, process_batch_result), python/sglang/srt/managers/schedule_policy.py (CacheAwarePolicy, CacheAgnosticPolicy, WAITING_QUEUE_PREFIX_MATCH_MAX, _determine_active_policy, _validate_and_adjust_policy), python/sglang/srt/arg_groups/fields/schedule.py，v1.0.0; SGLang paper, arXiv 2312.07104; capture/out/server-default.log; issue https://github.com/sgl-project/sglang/issues/36889; capture/gpu/summary/gb10.json 和 capture/gpu/summary/l4.json (mixed); capture/gpu/sweep.py (mixed sweep); capture/gpu/incidents/l4-chunk-8192-prefill-graph-oom.txt; capture/gpu/out-gb10/server-mixed-chunk.log, capture/gpu/summary/gb10.json (mixed.mixed-chunk, mixed.graphs-on-b), capture/gpu/out-gb10/server-pools.log, Lee 和 others, From Tokens to Layers: Redefining Stall-Free Scheduling for MoE Serving with Layered Prefill, arXiv 2510.08055 (2025-10); capture/gpu/sweep.py (the mixed sweep plan); 捕获文件记录于 SGLang 0.5.22，L4 扫描除外，后者记录于 SGLang 1.0.0; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

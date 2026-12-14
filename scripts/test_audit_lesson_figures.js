@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 
-const { MIN_TEXT_PX, discoverFences, parseArgs, report } = require('./audit_lesson_figures.js');
+const { MIN_TEXT_PX, discoverFences, parseArgs, report, shardTargets } = require('./audit_lesson_figures.js');
 
 function lesson(root, relative, markdown) {
   const file = path.join(root, relative, 'docs', 'zh.md');
@@ -82,4 +82,26 @@ test('the command line rejects a flag with no usable value', () => {
   assert.throws(() => parseArgs(['--shots', '--all']), /--shots needs a value/);
   assert.throws(() => parseArgs(['--json']), /--json needs a value/);
   assert.throws(() => parseArgs(['--fast']), /unknown argument/);
+});
+
+test('sharding splits figures by name into disjoint sets that cover every fence', () => {
+  const fences = ['a', 'b {"x":1}', 'b {"x":2}', 'c', 'kv-cache-sizer', 'iso-machine {"machine":"kv-cache"}'];
+  const seen = [];
+  for (let index = 1; index <= 3; index += 1) {
+    const shard = shardTargets(fences, { index, count: 3 });
+    for (const fence of shard) seen.push(fence);
+    const names = new Set(shard.map(fence => fence.split(' ')[0]));
+    for (const fence of fences) if (names.has(fence.split(' ')[0])) assert.ok(shard.includes(fence), `${fence} must stay with its figure`);
+  }
+  assert.deepEqual(seen.sort(), [...fences].sort());
+  assert.deepEqual(shardTargets(fences, null), fences);
+});
+
+test('the command line accepts a shard and a concurrency level', () => {
+  assert.deepEqual(parseArgs(['--shard', '2/4']).shard, { index: 2, count: 4 });
+  assert.equal(parseArgs(['--concurrency', '3']).concurrency, 3);
+  assert.ok(parseArgs(['--concurrency', 'auto']).concurrency >= 1);
+  assert.equal(parseArgs([]).concurrency, 1);
+  for (const bad of ['0/4', '5/4', '1', 'a/b']) assert.throws(() => parseArgs(['--shard', bad]), /--shard needs i\/n/);
+  for (const bad of ['0', '-1', '1.5', 'many']) assert.throws(() => parseArgs(['--concurrency', bad]), /--concurrency needs/);
 });

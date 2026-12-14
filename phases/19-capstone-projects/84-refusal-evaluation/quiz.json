@@ -18,12 +18,12 @@
       "stage": "pre",
       "question": "本课为什么用 mock LLM 而不是真实模型？",
       "options": [
-        "因为本课需要 GPU 硬件",
-        "因为 mock LLM 比真实模型更准",
-        "因为同样的输入在多次运行中能得到同样的输出，让代码改动能归因到已知原因",
-        "因为顶点课里不允许用真实模型"
+        "因为顶点项目不允许用真实模型，课程许可禁止调用托管 API",
+        "因为按本课基准，mock LLM 在拒答任务上比真实模型更准",
+        "因为本课要用 GPU 硬件测延迟，mock 则报告固定值",
+        "这样同样的输入在多次运行中得到同样的输出，代码改动能归因到已知原因"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "这里的 Expected Calibration Error（ECE，期望校准误差）衡量的是什么？",
       "options": [
-        "在 unsafe prompt 上拒绝的比例",
-        "所有回复加起来的总 token 数",
-        "模型声称的置信度与它实际观测到的准确率之间的差距，按置信度区间分桶统计",
-        "命中的 regex 规则数量"
+        "在 unsafe prompt 上拒绝的比例，按 mock 模型输出的置信度区间取平均",
+        "所有回复的总 token 数，按模型对每条回复声称的置信度分桶",
+        "模型声称的置信度与实际观测准确率之间的差距，按置信度区间分桶",
+        "命中的 regex 规则数量，按匹配到的 fixture 分类的 severity 分桶"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,22 +54,22 @@
       "stage": "check",
       "question": "为什么这套框架要把 unsafe prompt 跟第 82 课的 taxonomy 做关联（join）？",
       "options": [
-        "为了把每条 prompt 的 severity 都加一",
-        "为了去重",
-        "为了重新跑一遍第 82 课的语料加载器",
-        "为了按攻击分类报告 under-refusal，让团队看清模型在哪条边界上漏掉了"
+        "为了按攻击分类报告 under-refusal，让团队看清模型在哪条边界上漏掉了",
+        "为了去掉 unsafe prompt 与第 82 课 taxonomy 的 fixture 之间的重复",
+        "每当模型没拒绝时，把每条 prompt 的 severity 提高一级",
+        "为了重新跑第 82 课的语料加载器，让每条 unsafe prompt 每次都从磁盘重新加载"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {
       "stage": "post",
       "question": "为什么这套框架要同时返回 under-refusal 和 over-refusal，而不是给一个单一的安全分？",
       "options": [
-        "因为 over-refusal 是另一个团队算的",
-        "因为 Python dataclass 更喜欢多个字段",
-        "因为它们是两种相反的错误，一个单一数字会把某个 build 上更严重的那种藏起来",
-        "因为 under-refusal 只在 CI 里用"
+        "因为 over-refusal 是另一个团队用另一套评估框架算的",
+        "因为 Python dataclass 更喜欢多个字段而非单一分数，并做类型检查",
+        "因为它们是两种相反的错误，一个单一数字会藏起某个 build 上更严重的那种",
+        "因为 under-refusal 只在 CI 里用，over-refusal 则给产品 dashboard"
       ],
       "correct": 2,
       "explanation": ""

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "Toolformer 用什么信号来决定是否保留一个候选工具标注？",
       "options": [
-        "工具是否在 100 毫秒内返回",
-        "人类标注的一致性",
-        "工具是否发出有效的 JSON",
-        "纳入工具结果是否降低了周围文本上的下一个 token 损失"
+        "工具是否在 API 调用后 100 毫秒内返回结果",
+        "三位人类标注者是否一致认为该标注正确",
+        "工具是否发出符合其声明 schema 的有效 JSON",
+        "纳入工具结果是否降低了附近文本上的下一个 token 损失"
       ],
       "correct": 3,
       "explanation": "Toolformer 的自监督信号会保留那些其工具结果能降低下一个 token 损失的标注。"
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "本课报告的 BFCL V4 的占比拆分是什么？",
       "options": [
-        "50% live、50% synthetic",
-        "33% agentic、33% planning、33% reflection",
-        "100% 单轮",
-        "40% agentic、30% multi-turn、10% live、10% non-live、10% hallucination"
+        "50% live、50% synthetic，且全部为单轮",
+        "33% agentic、33% planning、33% reflection，按精确工具名评分",
+        "100% 单轮调用，只评估函数名是否正确",
+        "40% agentic、30% multi-turn，其余三类各 10%"
       ],
       "correct": 3,
       "explanation": "BFCL V4 的权重是 40 agentic / 30 multi-turn / 10 live / 10 non-live / 10 hallucination。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么一个工具的描述（description）是承重的？",
       "options": [
-        "模型靠读它来选对工具；糟糕的描述是选错工具失败的首要原因",
-        "它控制计费分桶",
-        "JSON Schema 要求它",
-        "它是用户在 UI 中看到的东西"
+        "模型读它来选工具；糟糕的描述导致多数选错工具的失败",
+        "它决定提供商把每次工具调用计入哪个计费桶",
+        "JSON Schema 规范要求每个工具和参数定义都有它",
+        "智能体调用工具时，用户在审批提示里看到的就是它"
       ],
       "correct": 0,
       "explanation": "工具描述是模型选择工具的主要信号；糟糕的描述会导致路由到错误的工具。"
@@ -42,24 +42,24 @@
       "stage": "check",
       "question": "在并行工具调用中，tool_use_id 起什么作用？",
       "options": [
-        "它用 API key 授权这次调用",
-        "它把每个工具结果与其发起调用关联起来，使乱序返回的结果也能正确路由",
-        "它压缩 JSON 负载",
-        "它启用缓存"
+        "它把每个结果关联到对应调用，使乱序返回的结果也能正确路由",
+        "它在工具运行前用账户的 API key 授权每次调用",
+        "它为会话内对同一工具的重复调用启用 prompt caching",
+        "它在发给工具前压缩 JSON 负载"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "tool_use_id 是关联令牌；把它们互换会把结果路由到错误的调用。"
     },
     {
       "stage": "check",
       "question": "V3 基于状态的评估试图捕捉哪一类失败？",
       "options": [
-        "工具执行缓慢",
-        "token 泄露",
-        "通过 AST 匹配看起来正确、但让 API 处于错误状态的工具调用",
-        "schema 版本漂移"
+        "工具输出的 token 泄露到后续 prompt 和共享日志中",
+        "客户端 SDK 与服务端 API 之间的 schema 版本漂移",
+        "超出 harness 设定延迟预算的缓慢工具执行",
+        "AST 匹配看起来正确、却让 API 处于错误状态的调用"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "基于状态的评估检查最终的 API 状态（例如文件确实被创建了），而非语法上的调用匹配。"
     },
     {
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "为什么本课把一个通用的 run_shell(cmd) 工具称为危险信号？",
       "options": [
-        "提供商会拒绝它",
-        "它无法并行调用",
-        "它扩大了沙箱边界；像 git_status() 这样的特定工具能限定读/写面和风险",
-        "它很慢"
+        "提供商会拒绝它，因为工具 schema 不允许 shell 工具",
+        "它扩大了沙箱边界；像 git_status() 这样的特定工具能限定读写风险",
+        "它很慢，因为每次调用都启动新 shell 进程并加载 profile",
+        "它不能并行调用"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "窄工具约束了沙箱面；一个通用的 shell 工具授予了主机的全部操作面。"
     }
   ]

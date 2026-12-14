@@ -34,6 +34,9 @@ export const COST = {
   exit: 5,
 };
 
+// 结束状态的界面文案；导入解析在 Worker 里运行，import.mjs 保留同一份映射。
+export const STATUS_LABEL = { verified: "已校验", declined: "拒答", unchecked: "未校验", failed: "失败" };
+
 export const DEFAULTS = { retrieval: true, tools: true, verification: true, fault: "none" };
 
 export const FAULTS = ["none", "timeout-once", "timeout-always", "malformed"];
@@ -285,7 +288,7 @@ export function simulate(input = {}) {
   }
 
   const correct = outcome.proposal ? isCorrect(outcome.proposal) : false;
-  push("exit", "exit", COST.exit, { outcome: { ...outcome, correct }, trace: "结束：" + outcome.status });
+  push("exit", "exit", COST.exit, { outcome: { ...outcome, correct }, trace: "结束：" + STATUS_LABEL[outcome.status] });
   return { config, events, outcome: { ...outcome, correct }, totals: { steps: events.length, turns: turn, calls, attempts, laps, clock } };
 }
 

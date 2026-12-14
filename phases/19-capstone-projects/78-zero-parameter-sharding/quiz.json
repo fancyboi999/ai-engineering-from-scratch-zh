@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "为什么 ZeRO 先分片 optimizer state，而不是先分片参数？",
       "options": [
-        "DeepSpeed 强制要求",
-        "optimizer 更重要",
-        "参数更好处理",
-        "optimizer state 是最大的那块内存项，而且只在 step 时才被触碰，forward 和 backward 都用不到"
+        "DeepSpeed 强制要求，因为它的引擎在走完一步之前无法拆分参数",
+        "optimizer state 是最大的内存项，且只在 step 时才被触碰",
+        "参数更好分片",
+        "optimizer state 对模型质量比参数更重要"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "在混合精度的 Adam 下，fp32 master 加两个动量，每个 rank 是 12P 字节，而 fp16 参数+梯度只有 4P。先分片最大的那一项，单位复杂度换来的内存收益最大。"
     },
     {
       "stage": "pre",
       "question": "ZeRO stage 1 每一步的线缆模式是什么？",
       "options": [
-        "一次 broadcast",
-        "对梯度做一次 reduce-scatter，外加对更新后的参数做一次 all-gather",
-        "一次 all-reduce",
-        "什么都没有"
+        "对梯度做一次 all-reduce，再对更新后的参数做一次 broadcast",
+        "没有额外通信；每个 rank 无需通信就更新自己的完整副本",
+        "从 rank 0 broadcast 一次梯度，再 gather 一次更新后的参数",
+        "对梯度做一次 reduce_scatter，再对更新后的参数做一次 all-gather"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "reduce-scatter 只把各自的梯度 shard 交给对应 rank；all-gather 再把更新后的参数 shard 分发回去。总字节数与 all-reduce 相同，内存被除以 N。"
     },
     {
       "stage": "check",
       "question": "为什么每一步的带宽和 DDP 一样？",
       "options": [
-        "ZeRO 用了压缩",
-        "在带宽上 all-reduce 等于 reduce-scatter 加 all-gather；ZeRO 只是把它拆成两半、作用在不同数据上",
-        "其实并不一样",
-        "魔法"
+        "NCCL ring 调度的巧合，碰巧在这里发送了相同的字节数",
+        "带宽上 all-reduce 等于 reduce-scatter 加 all-gather，ZeRO 拆成两半",
+        "ZeRO 用压缩把每条消息缩回 DDP 会发送的大小",
+        "并不相同，因为 ZeRO 在对每个 tensor 分片时传输的字节是 DDP 的两倍，还要额外同步"
       ],
       "correct": 1,
       "explanation": "ring all-reduce 本就是 reduce-scatter 再 all-gather 实现的。ZeRO 做的是同样两个操作，只是 all-gather 轮转的是更新后的参数，而不是求和后的梯度。"
@@ -42,34 +42,34 @@
       "stage": "check",
       "question": "对一个 7B 模型、混合精度 Adam、8 个 rank，相比原版 DDP 内存下降多少？",
       "options": [
-        "10%",
-        "0%",
-        "99%",
-        "约 65%（原版 16P 对比 ZeRO-1 的 4P + 12P/N = 5.5P）"
+        "约 10%，几乎只有激活内存下降",
+        "0%，因为 ZeRO-1 不改变显存占用",
+        "约 65%（16P 降至 5.5P）",
+        "约 99%，几乎不再占用显存"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "原版：2P + 2P + 4P + 4P + 4P = 16P。ZeRO-1：2P + 2P + (4P+4P+4P)/8 = 5.5P。下降为 (16-5.5)/16 = 65.6%。"
     },
     {
       "stage": "check",
       "question": "相比 ZeRO-1，ZeRO-2 多做了什么？",
       "options": [
-        "把后端切到 NCCL",
-        "还会在 reduce-scatter 之后丢掉非本 shard 的梯度，释放每个 rank 的梯度内存；带宽保持不变",
-        "什么都没多做",
-        "去掉了 optimizer"
+        "把后端切到 NCCL，ZeRO-1 没有 reduce_scatter，用不了它",
+        "没多做什么；stage 编号只是 shard 写入磁盘的顺序",
+        "reduce_scatter 后还丢掉非本 shard 的梯度，释放梯度内存；带宽不变",
+        "去掉每个 rank 上的 optimizer state，每一步从梯度重新算出"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "ZeRO-2 在 reduce-scatter 之后把非本 shard 的那部分梯度清零；带宽与 ZeRO-1 相同，但梯度内存更低。"
     },
     {
       "stage": "post",
       "question": "为什么 ZeRO 要求 optimizer state 的 checkpoint 记录哪个 rank 拥有哪个 shard？",
       "options": [
-        "它并不需要",
-        "没有逐 rank 的归属信息，保存的状态在重启时无法读取；在相同 world size 上恢复需要把对的 shard 放回对的 rank",
-        "为了压缩",
-        "纯装饰"
+        "压缩，因为归属映射让每个 shard 能相对邻近 rank 做 delta 编码",
+        "没有归属信息，保存的状态在重启时无法读取；每个 shard 必须回到对的 rank",
+        "不需要，因为每个 rank 都保存完整的 optimizer state，归属是隐含的",
+        "纯装饰；归属字段只打印在训练日志里，加载状态时会被忽略"
       ],
       "correct": 1,
       "explanation": "第 80 课构建分片 checkpoint 清单（manifest），正是为了让 ZeRO 运行能在相同拓扑上恢复。"

@@ -1,8 +1,10 @@
 # 技能 · 从零开始学 AI 工程
 
-规范页面： https://aieng-zh.cn/skills.html
+> 给 AI agent：本站索引是 [/llms.txt](https://aieng-zh.cn/llms.txt)。其中列出的每个页面都有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：https://aieng-zh.cn/.well-known/search?q=<问题>。
 
-安装全部技能： `npx skills add fancyboi999/ai-engineering-from-scratch-zh`. 安装单个技能时加 `--skill <name>`. 支持 Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent。
+规范页面：https://aieng-zh.cn/skills.html
+
+安装全部技能：`npx skills add fancyboi999/ai-engineering-from-scratch-zh`。安装单个技能时加 `--skill <name>`。支持 Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent。
 
 ## 01 开始学习
 
@@ -181,7 +183,7 @@
 - 安装： `npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill isometric-explainer`
 - 源文件： https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/isometric-explainer/SKILL.md
 
-### write-manual (v1.0.0)
+### write-manual (v1.1.0)
 
 围绕一个工具的固定版本编写长篇手册，包含来源、目录、每个示例的离线运行记录、图表与审计。
 
@@ -201,4 +203,4 @@
 
 ## 07 课程产物
 
-409 个技能与 100 个 prompt 位于 `phases/**/outputs/`。安装命令为 `python3 scripts/install_skills.py <target> --phase <n>` 或 `--tag <tag>`。
+409 个技能与 101 个 prompt 位于 `phases/**/outputs/`。安装命令为 `python3 scripts/install_skills.py <target> --phase <n>` 或 `--tag <tag>`。

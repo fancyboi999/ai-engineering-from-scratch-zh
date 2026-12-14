@@ -180,7 +180,7 @@ test('the page carries every control, readout and social tag', () => {
 test('every lesson the inspector links to exists', async () => {
   const { INFO } = await import(path.join(root, 'scripts', 'agent-machine', 'content.mjs'));
   for (const [part, info] of Object.entries(INFO)) {
-    const lesson = decodeURIComponent(info.lesson.href.split('path=')[1]);
+    const lesson = 'phases/' + /^\/lessons\/([^/]+\/[^/]+)\/$/.exec(info.lesson.href)[1];
     assert.ok(fs.existsSync(path.join(root, lesson, 'docs', 'zh.md')), `${part}: ${lesson}`);
   }
 });

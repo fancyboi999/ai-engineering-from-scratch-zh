@@ -38,7 +38,11 @@ test('all 542 static lessons preserve Chinese source rendering, canonical, quiz 
     assert.match(html, /id="lessonContent"><article class="lesson-article">/, file);
     assert.ok(html.includes(`href="${entry.context.hub}"`), file);
     assert.match(html, /\/og\/lesson\/phases\/.+\.png\?v=[a-f0-9]+/, file);
-    assert.doesNotMatch(html, /(?:>,+<meta|aiengineeringfromscratch\.com)/, file);
+    // 原站域名只允许出现在署名英文原文的那一行；canonical、OG 等其它位置不得指向原站。
+    const source = html.match(/<p class="lesson-hub-terms lesson-source">.*?<\/p>/g) || [];
+    assert.equal(source.length, 1, file);
+    assert.ok(source[0].includes('href="https://aiengineeringfromscratch.com/learn/'), file);
+    assert.doesNotMatch(html.replace(source[0], ''), /(?:>,+<meta|aiengineeringfromscratch\.com)/, file);
     const payload = JSON.parse(html.match(/window\.__PRERENDERED__ = ([^\n]+);<\/script>/)[1]);
     assert.equal(payload.path, entry.path);
     const quizPath = path.join(root, entry.path, 'quiz.json');
@@ -60,7 +64,8 @@ test('project, stage, manual and Hub sources are fully generated', () => {
     for (const stage of project.stages) {
       const source = fs.readFileSync(path.join(root, project.path, 'stages', stage.id, 'docs/zh.md'), 'utf8');
       assert.equal(read(`project-content/${project.id}/stages/${stage.id}/docs/zh.md`), source);
-      assert.ok(sitemap.includes('/project/' + project.id + '/' + stage.id + '/'));
+      // sitemap 只列 canonical：第 1 阶段页的 canonical 是项目总览页。
+      assert.equal(sitemap.includes('/project/' + project.id + '/' + stage.id + '/'), stage !== project.stages[0], stage.id);
       stages++;
     }
   }
@@ -77,12 +82,12 @@ test('project, stage, manual and Hub sources are fully generated', () => {
     assert.equal(read('manuals.html').includes('href="manual-' + id + '.html"'), status === 'ready', id + ' listing status');
   }
   assert.equal(fs.readdirSync(path.join(site, 'hubs/phase')).length, 20);
-  assert.equal(fs.readdirSync(path.join(site, 'hubs/glossary')).length, 225);
+  assert.equal(fs.readdirSync(path.join(site, 'hubs/glossary')).length, 280);
   const cards = JSON.parse(read('og-cards.json')).cards;
   assert.equal(Object.keys(cards).filter(key => key.startsWith('project/')).length, 79);
   assert.deepEqual(Object.keys(cards).filter(key => key.startsWith('manual/')).sort(), publishedManualIds.map(id => 'manual/' + id));
   assert.equal(Object.keys(cards).filter(key => key.startsWith('phase/')).length, 20);
-  assert.equal(Object.keys(cards).filter(key => key.startsWith('term/')).length, 225);
+  assert.equal(Object.keys(cards).filter(key => key.startsWith('term/')).length, 280);
   const manualFiles = manualManifests.flatMap(manual => [`manual-${manual.id}.html`, `manual-${manual.id}-print.html`]);
   for (const file of ['index.html', 'catalog.html', 'glossary.html', 'project.html', 'projects.html', 'manuals.html', ...manualFiles]) {
     const head = read(file).split('</head>')[0];
@@ -106,7 +111,7 @@ test('real HTTP negotiates Hub and static lesson Markdown, serves dynamic PNG, a
   const base = `http://127.0.0.1:${server.address().port}`;
   const entry = Object.values(lessons).find(entry => entry.path.startsWith('phases/'));
   for (const [route, markdown] of [
-    [entry.canonicalUrl.replace('https://aieng-zh.cn', ''), fs.readFileSync(path.join(root, entry.path, 'docs/zh.md'), 'utf8')],
+    [entry.canonicalUrl.replace('https://aieng-zh.cn', ''), require('../api/lesson').servedMarkdown(fs.readFileSync(path.join(root, entry.path, 'docs/zh.md'), 'utf8'), entry, entry.path)],
     ['/phase/setup-and-tooling', read('agent-pages/phase/setup-and-tooling.md')],
     ['/glossary/attention', read('agent-pages/glossary/attention.md')],
   ]) {
@@ -185,5 +190,5 @@ test('app.js modal Hub wire switches phases, rejects undeclared targets and pres
   phases[0].hub = valid; context.openModal(0, true);
   assert.equal(link.hidden, false); assert.equal(link.getAttribute('href'), valid); context.closeModal(true);
   assert.match(read('index.html'), /<a class="modal-phase-link" id="modalPhaseLink" hidden>/);
-  assert.match(read('index.html'), /app\.js\?v=20261112a/);
+  assert.match(read('index.html'), /app\.js\?v=[0-9a-f]{12}"/);
 });

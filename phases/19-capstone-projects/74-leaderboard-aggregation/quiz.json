@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么聚合器要求每个输入分数都落在 [0, 1] 区间？",
       "options": [
-        "Numpy 要求如此",
-        "Markdown 渲染期望两位小数",
-        "这是 ECE 的 bin 范围",
-        "没有统一的尺度，某个范围在 0-100 的 metric 就会主导每个模型的均值"
+        "Numpy 要求如此，因为 mean 函数拒绝单位区间外的值",
+        "Markdown 渲染期望每个单元格两位小数",
+        "这是 ECE 的 bin 范围，聚合器复用它按十分位给分数分组",
+        "没有统一尺度，范围 0-100 的单个 metric 就会主导每个模型的均值"
       ],
       "correct": 3,
       "explanation": "如果通过率在 [0,1]、BLEU 在 [0,100]，后者会把均值压垮。归一化应当在 metric 层完成，并在这里做检查。"
@@ -19,9 +19,9 @@
       "question": "均值分数隐藏了哪些信息，而 win-rate 能暴露出来？",
       "options": [
         "模型是否校准良好",
-        "bootstrap 区间",
-        "完成的任务数量",
-        "逐任务的胜场能抗住离群点和尺度漂移；均值对两者都敏感"
+        "bootstrap 区间，win-rate 会报告，均值分数没有",
+        "完成的任务数量，win-rate 会计入，均值分数没有",
+        "逐任务的胜场能抗离群点和尺度漂移；均值对两者都敏感"
       ],
       "correct": 3,
       "explanation": "win-rate 一项项数任务的胜场。一个模型可能靠一道简单任务拿到高均值，却在大多数两两比较里都输。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "bootstrap_mean_ci 是如何估计置信区间的？",
       "options": [
-        "用解析方式算标准差",
-        "假定均值服从正态分布",
-        "对任务分数有放回地重采样，对每个采样算均值，再取 alpha/2 和 1 - alpha/2 的百分位",
-        "调用 scipy.stats.bootstrap"
+        "用解析方式算标准差，再乘以任务数的平方根来缩放，得到区间",
+        "假定均值服从正态分布，再用它加减 1.96 个标准误，得到近似区间",
+        "有放回地重采样任务分数，算每个样本均值，再取 alpha/2 与 1 - alpha/2 百分位",
+        "直接调用 scipy.stats.bootstrap，由库根据任务分数给出区间"
       ],
       "correct": 2,
       "explanation": "对逐任务分数做非参数百分位 bootstrap；不做分布假设，不用 scipy。"
@@ -56,8 +56,8 @@
       "options": [
         "独立 bootstrap 在 Python 里非法",
         "配对 bootstrap 是 numpy 唯一支持的",
-        "配对 bootstrap 尊重「同一个任务同时喂给两个模型」这一点；差值是在重采样之前逐任务算出来的",
-        "配对 bootstrap 跑得更快"
+        "配对 bootstrap 尊重同一个任务同时喂给两个模型；差值先逐任务算出",
+        "配对 bootstrap 更快，因为达到同样的区间宽度只需一半的重采样"
       ],
       "correct": 2,
       "explanation": "配对 bootstrap 能降噪：我们是在任务上采样，而不是在模型上采样，所以每一轮迭代比较的都是同一套任务集。"
@@ -67,9 +67,9 @@
       "question": "为什么聚合器在给出头条数字的同时，还要返回各 category 的均值？",
       "options": [
         "分 category 的均值比整体均值跑得更快",
-        "头条均值可能掩盖某个 category 上的弱点（整体好、代码差）；分 category 能把这暴露出来",
-        "Markdown 渲染需要它",
-        "JSON Schema 要求如此"
+        "头条均值可能掩盖某个 category 的弱点（整体好、代码差）；分 category 能暴露这一点",
+        "Markdown 渲染需要它，榜单表每个 category 标签至少要一列",
+        "JSON Schema 要求如此，缺少 categories 对象的榜单封装会被拒绝"
       ],
       "correct": 1,
       "explanation": "一个模型在总分上胜出，可能是因为处处都还行，也可能是因为在某个 category 上碾压。分 category 拆解能让消费者看清是哪一种。"

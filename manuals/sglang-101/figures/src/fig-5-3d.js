@@ -4,7 +4,7 @@ const path = require('path');
 const { figure } = require('../../../_shared/figkit.js');
 const { chart, legend, load } = require('../../../_shared/chart.js');
 
-const runs = load(path.join(__dirname, '../../capture/gpu/summary/l4.json')).prefix;
+const runs = load(path.join(__dirname, '../../capture/gpu/summary/v0.5.22/l4.json')).prefix;
 const series = [
   { key: 'sglang-h2h', name: "SGLang，基数缓存", hue: 'blue' },
   { key: 'vllm', name: "vLLM，前缀缓存", hue: 'amber' },

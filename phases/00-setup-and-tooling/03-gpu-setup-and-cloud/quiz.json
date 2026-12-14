@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "为什么训练神经网络时 GPU 比 CPU 快？",
       "options": [
-        "GPU 的时钟频率比 CPU 高",
-        "GPU 的内存比 CPU 多",
-        "GPU 能同时执行数千个并行的矩阵运算",
-        "GPU 使用一种更高效的编程语言"
+        "GPU 的时钟频率比 CPU 高得多",
+        "GPU 执行的编程语言更高效",
+        "GPU 能并行运行数千个矩阵运算",
+        "GPU 内存比 CPU 多，所以整批数据能一次放下"
       ],
       "correct": 2,
       "explanation": "GPU 拥有数千个为并行计算优化的核心，非常适合在神经网络训练中占主导地位的矩阵乘法。"
@@ -40,12 +40,12 @@
       "stage": "post",
       "question": "在对 GPU 与 CPU 的矩阵乘法做基准测试时，为什么必须在测量 GPU 时间前调用 torch.cuda.synchronize()？",
       "options": [
-        "为了确保在停止计时之前所有 GPU 操作都已完成",
-        "为了释放未使用的 GPU 显存",
-        "为了把 GPU 时钟频率重置为基础频率",
-        "为了把数据从 CPU 内存传到 GPU 显存"
+        "把输入张量从 CPU 内存复制到 GPU 显存",
+        "释放之前运行遗留的缓存显存",
+        "在计时前等待已排队的 GPU 任务完成",
+        "把 GPU 时钟频率重置为基础频率"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "GPU 操作是异步的——当 GPU 仍在计算时，Python 会立即返回。synchronize() 会阻塞直到所有 GPU 操作完成，从而给出准确的计时。"
     },
     {

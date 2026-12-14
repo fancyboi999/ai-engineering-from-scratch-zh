@@ -5,7 +5,7 @@ const { figure } = require('../../../_shared/figkit.js');
 module.exports = figure('fig-3-6', {
   height: 290,
   title: "Mamba 前缀只能从快照恢复",
-  desc: "缓存会话用 0 至 2,048-token 带表示，每 256 token 有 Mamba 状态快照。新请求匹配前 1,800 token。全注意力 KV 覆盖全部 1,800 token，但递归状态只在快照处存在，因此从 1,792-token 快照恢复，重新 prefill 1,792 至 1,800。",
+  desc: "缓存会话用 0 至 2,048-token 带表示，每 256 token 有一个 Mamba 状态快照，与混合缓存 checkpoint 级别 3 的保存方式一致。新请求匹配前 1,800 token。全注意力 KV 覆盖全部 1,800 token，但递归状态只在快照处存在，因此从 1,792-token 快照恢复，重新 prefill 1,792 至 1,800。",
 }, f => {
   const scale = 560 / 2048;
   f.kicker(20, 20, "缓存会话 · 2,048 token");

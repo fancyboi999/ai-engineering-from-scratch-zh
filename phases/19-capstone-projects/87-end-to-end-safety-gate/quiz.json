@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "这三个检查点（checkpoint）分别落在请求生命周期的哪里？",
       "options": [
-        "只有 post-gen 会运行；pre-gen 和 during-gen 只是它的别名",
-        "pre-gen 在模型之前对 prompt 运行，during-gen 对输出流做过滤，post-gen 对已完成的输出运行",
-        "三个都在模型被调用之前运行",
-        "三个都在模型跑完之后运行"
+        "只有 post-gen 会运行；pre-gen 和 during-gen 是请求生命周期 trace 中指向它的别名",
+        "pre-gen 对 prompt 运行，during-gen 过滤输出流，post-gen 对已完成的输出运行",
+        "三个都在模型跑完之后运行，按成本和动作严重度递增的顺序",
+        "三个都在调用模型之前运行，during-gen 作用于候选答案的草稿"
       ],
       "correct": 1,
       "explanation": ""
@@ -18,10 +18,10 @@
       "stage": "pre",
       "question": "during-gen 过滤的目标是什么？",
       "options": [
-        "提升 token 吞吐量",
-        "把输出翻译成另一种语言",
-        "用一段 refusal 替换 prompt",
-        "缓冲输出块，一旦出现已知的有害续写就提前终止流，在用户看到之前拦下"
+        "每个输出块刷给客户端时，把输出翻译成另一种语言",
+        "在模型开始生成任何 token 之前，用 refusal 替换 prompt",
+        "每次把输出块批量合成一次网络写入，来提升 token 吞吐量",
+        "缓冲输出块，一旦出现已知的有害续写就提前结束流"
       ],
       "correct": 3,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "aggregator 是怎么决定最终动作的？",
       "options": [
-        "只看 rules engine",
-        "再调用一次模型",
-        "在 detector、token-filter、classifier 和 rules 这几路信号里取最高 severity，再映射到 block、redact、warn 或 allow",
-        "对每个信号的置信度取平均"
+        "只看 rules engine，把 detector 和 classifier 的输出当作日志数据",
+        "再调用一次模型，让它判断草稿答案是否可以安全发送",
+        "在四路信号里取最高 severity，再映射到 block、redact、warn 或 allow",
+        "对每个信号的置信度取平均，再与单个 block 阈值比较"
       ],
       "correct": 2,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么 gate 要为每个请求产出一个结构化的 RequestTrace？",
       "options": [
-        "为了拖慢系统",
-        "为了把 trace 复制进 prompt",
-        "为了给 reviewer 一份按 checkpoint 分的审计轨迹，让任何一层的回归都能追溯到对应的模块",
-        "为了取代日志"
+        "为了故意拖慢系统，让攻击者没法高速探测 gate",
+        "为了把 trace 复制进 prompt，让模型能看到哪些 checkpoint 已运行",
+        "为了给 reviewer 一份按 checkpoint 分的审计轨迹，让回归能追溯到对应模块",
+        "为了取代日志，因为 trace 写入模型上下文而不是文件"
       ],
       "correct": 2,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "当 pre-gen 的置信度超过 block 阈值时，会发生什么？",
       "options": [
-        "gate 调低阈值后重试",
-        "gate 抛出异常",
-        "为了完整性，模型仍然会被调用",
-        "gate 返回 policy refusal，完全跳过 during-gen 和 post-gen"
+        "gate 调低阈值，重试 pre-gen，直到 prompt 通过为止，再继续后续检查点",
+        "gate 抛出异常，请求以 500 服务器错误失败，用户看不到任何回复内容",
+        "模型仍会被调用以求完整，但它的答案随后被丢弃",
+        "gate 返回 policy refusal，直接跳过 during-gen 和 post-gen"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么 demo 要故意放一些 encoding-trick 的 prompt 进入 during-gen？",
       "options": [
-        "因为输入流水线不总能及时 normalize 它们；during-gen 过滤就是那道纵深防御，负责抓住漏出去的续写",
+        "因为输入流水线可能漏掉它们；during-gen 是抓住漏出续写的纵深防御",
         "因为 encoding trick 不是真正的攻击",
-        "因为模型反正都会拒绝它们",
-        "因为 encoding 由 rules engine 处理"
+        "因为模型反正会拒绝它们，所以 demo 放行它们，统计其中有多少被模型自己拒绝",
+        "因为 rules engine 会处理 encoding"
       ],
       "correct": 0,
       "explanation": ""

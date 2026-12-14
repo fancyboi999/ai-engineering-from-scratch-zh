@@ -1,6 +1,6 @@
 # Agent 循环：观察、思考、行动
 
-> 2026 年的每一个 agent 都是 2022 年 ReAct 循环的变体，Claude Code、Cursor、Devin 和 Operator 也不例外。推理 token 与工具调用、观察结果交替进行，直到触发停止条件。在碰任何框架之前，先把这个循环吃透。
+> agent 循环是每个 AI agent 都在跑的周期：模型读取上下文，选定下一步，调用工具，观察结果，然后重复，直到触发停止条件。2026 年的每一个 agent 都是 2022 年这个 ReAct 循环的变体，Claude Code、Cursor、Devin 和 Operator 也不例外。在碰任何框架之前，先用标准库 Python 把它造出来。
 
 **类型：** Build
 **语言：** Python（标准库）

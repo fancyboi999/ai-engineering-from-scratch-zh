@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "为什么 ReAct 的 prompt 随深度二次方增长？",
       "options": [
-        "模型在每一步都对自身重新分词",
-        "提供商按字节而非按 token 计费",
-        "工具 schema 在每次调用时被复制",
-        "每一步都携带完整的先前上下文，包括之前的每个 thought 和 observation"
+        "模型每一步都把自己先前的输出从头重新分词",
+        "提供商按字节而非 token 计费，长 prompt 每步更贵",
+        "工具 schema 每次调用都完整复制，使 prompt 成倍增大",
+        "每一步都携带完整的先前上下文，含此前每个 thought 和 observation"
       ],
       "correct": 3,
       "explanation": "ReAct 在每一步重新纳入先前的 thought 和 observation，使总 prompt 长度随深度的平方增长。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "ReWOO 计划节点中像 #E1 这样的占位符意味着什么？",
       "options": [
-        "证据获取的重试计数器",
-        "一个在派发时被替换为某个更早 worker 节点输出的引用",
-        "worker 1 返回的错误码",
-        "planner 版本标识符"
+        "限制第一个节点证据获取次数的重试计数器",
+        "在派发时被替换为某个更早 worker 节点输出的引用",
+        "worker 1 的工具调用未完成时返回的错误码",
+        "planner 版本标识符，告诉 worker 运行哪一版计划"
       ],
       "correct": 1,
       "explanation": "计划节点使用像 #E1、#E2 这样的证据引用，执行器会用上游 worker 的输出来替换它们。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "为什么 ReWOO 比 ReAct 更能定位失败？",
       "options": [
-        "ReWOO 对每次失败的调用最多重试十次",
-        "worker 中的错误变成 Solver 与原始计划一起看到的字符串，因此降级是按节点而非按步骤的",
-        "worker 在任何错误时都会让整个运行崩溃",
-        "Planner 在每次错误后重新发出一份全新的 DAG"
+        "ReWOO 对每个失败调用用更强模型最多重试十次，再运行 Solver",
+        "worker 的错误变成 Solver 在计划旁看到的字符串，所以降级是按节点而非按步骤的",
+        "worker 遇任何错误都让整个运行崩溃，从堆栈跟踪就能看出失败节点",
+        "Planner 在每次 worker 出错后重新发出新的 DAG，并丢弃所有早先证据"
       ],
       "correct": 1,
       "explanation": "按节点的失败、加上上下文中的原始计划，让 Solver 能优雅降级，而不是在流式过程中从错误里推理出去。"
@@ -66,24 +66,24 @@
       "stage": "post",
       "question": "哪种任务形态比起朴素的 ReWOO 更适合 Plan-and-Act？",
       "options": [
-        "一条 40 步的 web 或移动端导航轨迹",
-        "一个纯算术问题",
-        "单轮分类",
-        "一个两步的事实查找"
+        "对一条短消息的单轮分类",
+        "基于一个搜索页的两步事实查找",
+        "有单个数值答案的纯算术问题",
+        "一条 40 步的 web 或移动端导航轨迹"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "Plan-and-Act 是为长程（超过 30 步）的 web 和移动端 agent 而建的，单条 ReAct 轨迹在这种情况下会失去连贯性。"
     },
     {
       "stage": "post",
       "question": "ReWOO 的 planner 蒸馏结果对生产级 agent 意味着什么？",
       "options": [
-        "一个小 planner（约 7B）可以匹敌大教师模型，因为 planner 从不看 observation",
-        "蒸馏需要基于梯度的 RL 数据",
-        "规划质量在 7B 参数以下会下降",
-        "每一步都必须使用前沿模型"
+        "planner 一旦低于 7B 参数，规划质量就会急剧下降，无法再用",
+        "每一步都必须用前沿模型，包括最终答案合成",
+        "蒸馏必须使用从实时工具调用中收集、基于梯度的 RL 数据",
+        "小 planner（约 7B）能匹敌大教师模型，因为它不看 observation"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "由于 planner 不看 observation，来自大教师模型的计划轨迹能干净地迁移到一个小的微调 planner 上。"
     }
   ]

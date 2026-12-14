@@ -1,3 +1,4 @@
+<!-- 专项模板：在 compare URL 后加 ?template=lesson.md、data-submission.md、site.md 或 translation.md。 -->
 <!-- 感谢你的贡献。填写适用的部分，删掉用不上的。 -->
 
 ## 这个 PR 做了什么

@@ -459,7 +459,7 @@
 | 19 | Anthropic 负责任扩展政策 v3.0 | ✅ | ~45 min |
 | 20 | OpenAI 准备框架与 DeepMind FSF | ✅ | ~45 min |
 | 21 | METR 时间跨度与外部评估 | ✅ | ~60 min |
-| 22 | CAIS、CAISI 与社会尺度风险 | ✅ | ~45 min |
+| 22 | CAIS、CAISSI（原 CAISI）与社会尺度风险 | ✅ | ~45 min |
 
 ## Phase 16: 多智能体与蜂群 — ✅ (~31 hours)
 

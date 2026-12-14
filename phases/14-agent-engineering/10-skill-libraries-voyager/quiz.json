@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "Voyager 把什么当作动作空间（action space）？",
       "options": [
-        "仅文本 prompt",
-        "强化学习的 Q 值",
-        "原始的 Minecraft 命令",
-        "可执行代码（JavaScript 函数），被存储、检索和组合"
+        "move、mine、place 等原始 Minecraft 命令",
+        "被存储、检索和组合的可执行 JavaScript 函数",
+        "仅文本 prompt，每次失败尝试后由模型重写",
+        "每个回合后更新的强化学习 Q 值"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "Voyager 的贡献在于让代码成为动作：技能是程序，而非原始命令。"
     },
     {
       "stage": "pre",
       "question": "哪三个组件定义了一个 Voyager agent？",
       "options": [
-        "Encoder、decoder、value head",
-        "Planner、executor、judge",
-        "Retriever、generator、ranker",
-        "自动课程（automatic curriculum）、技能库（skill library）、迭代式 prompting"
+        "Encoder、decoder，以及用 PPO 训练的 value head",
+        "Planner、executor、judge，外加共享消息总线",
+        "Retriever、generator、ranker，外加共享向量索引",
+        "自动课程、技能库、迭代式 prompting"
       ],
       "correct": 3,
       "explanation": "Voyager 围绕课程、技能库和迭代式 prompting 来构建 agent。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "一次技能执行尝试可以返回哪三种信号？",
       "options": [
-        "绿、黄、红",
-        "Heartbeat、ack、nack",
-        "成功、错误（带堆栈跟踪）、自核实失败",
-        "Pass、fail、retry"
+        "绿、黄、红，如状态面板所示",
+        "Heartbeat、ack、nack，如消息队列协议",
+        "成功、带堆栈跟踪的错误、自核实失败",
+        "Pass、fail 或 retry，由测试运行器报告"
       ],
       "correct": 2,
       "explanation": "Voyager 的迭代式 prompting 机制由这三种信号驱动，它们被折叠回下一个版本。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "自动课程如何挑选下一个任务？",
       "options": [
-        "总是当前可用的最难任务",
-        "略高于当前能力，基于环境状态和技能清单（探索的甜区）",
-        "在动作空间上随机均匀采样",
-        "仅用户提供的列表"
+        "用户提供的列表，按由易到难排序",
+        "略高于当前能力，基于环境状态和技能清单",
+        "总是当前可用的最难任务，使技能库增长最快",
+        "忽略 agent 目前进度，在动作空间上随机均匀采样"
       ],
       "correct": 1,
       "explanation": "提议者瞄准略高于当前能力的任务，使进步保持稳定。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "哪个 2026 年的产品是本课对 Voyager 技能最清晰的对应？",
       "options": [
-        "AWS Lambda 层",
-        "Pinecone 索引",
-        "Claude Agent SDK skills：具名、可检索的代码加指令，按需加载",
-        "OpenAI 微调"
+        "AWS Lambda 层，为许多函数打包共享库",
+        "Pinecone 索引，存储用于相似度搜索的向量 embedding",
+        "Claude Agent SDK skills：具名代码加指令，按需加载",
+        "OpenAI 微调任务，用示例数据调整模型权重"
       ],
       "correct": 2,
       "explanation": "Agent SDK skills 对应 Voyager 的具名-可检索-可组合的代码模式。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课建议对技能库在写入时去重？",
       "options": [
-        "提供商拒绝重复项",
-        "不去重的话，同一个技能会被反复添加多次、描述略有不同；检索应返回一个规范版本",
-        "磁盘很贵",
-        "Git 阻止重复项"
+        "提供商拒绝重复的工具定义，所以重复技能会让 API 调用失败",
+        "不去重，同一技能会被反复添加；检索应返回一个规范版本",
+        "磁盘很贵，重复的技能文件很快耗尽主机存储预算",
+        "Git 阻止重复文件，所以重复技能无法提交进技能仓库"
       ],
       "correct": 1,
       "explanation": "近似重复的描述会坍缩成单一的规范技能，使检索保持干净。"
@@ -78,12 +78,12 @@
       "stage": "post",
       "question": "组合技能漂移（composed-skill drift）描述的是什么问题？",
       "options": [
-        "技能在存储中被加密",
-        "一个父技能悄悄用上了它从未测试过的、被改进的子版本；用固定技能版本来修复",
-        "检索返回空",
-        "Python 升级后某个技能不再编译"
+        "父技能悄悄用上了从未测试过的、被改进的子版本；固定技能版本",
+        "技能在存储中被加密而无法在运行时加载；轮换密钥并重启",
+        "组合查询的检索返回空；把相似度阈值降到 0.2",
+        "Python 升级后某个技能不再编译；在镜像中冻结解释器版本"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "没有版本固定，对子技能的一次改进会悄悄改变父技能的行为。"
     }
   ]

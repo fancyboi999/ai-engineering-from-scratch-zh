@@ -11,7 +11,12 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { lessonDates, pathDates, headingDates } = require('./build-dates.js');
+const { courseFacts, syncFacts } = require('./course-facts.js');
+const { writeCompare } = require('./build-compare.js');
+const { writeCredits, syncMenuTotal } = require('./build-credits.js');
 const { normalizeHeaderNavigation, HEADER_ASSET_VERSION } = require('../lib/site-navigation');
+const { writeLandscape } = require('./build-landscape.js');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const README_PATH = path.join(REPO_ROOT, 'README.md');
@@ -999,6 +1004,31 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       canonicalUrl: canonicalCertificationUrl(track.id),
       sourceUrl: githubSourceUrl(track.sourcePath, 'blob'),
       lessons: trackLessons,
+      // 领域权重、评估与学习计划由浏览器渲染；写进清单后，认证路线的 Markdown 版本才完整。
+      domains: (track.domains || []).map(domain => ({
+        id: domain.id,
+        name: normalizeWhitespace(domain.name || domain.title || domain.id),
+        weight: domain.weight == null ? null : domain.weight,
+        objectives: (domain.objectives || []).map(normalizeWhitespace),
+      })),
+      assessments: (track.assessments || []).map(meta => {
+        const assessment = (certifications.assessmentsById || {})[meta.id] || meta;
+        return {
+          id: meta.id,
+          kind: meta.kind || assessment.kind || 'practice',
+          title: normalizeWhitespace(meta.title || assessment.title || '练习测试'),
+          summary: normalizeWhitespace(assessment.summary || assessment.description || ''),
+          questionCount: meta.questionCount || 0,
+          timeLimitMinutes: meta.timeLimitMinutes || 0,
+        };
+      }),
+      studyPlans: (Array.isArray(track.studyPlans) ? track.studyPlans : []).map(plan => ({
+        id: plan.id,
+        label: normalizeWhitespace(plan.label || plan.title || plan.name || plan.id || '学习计划'),
+        durationDays: plan.durationDays || 0,
+        hoursPerWeek: plan.hoursPerWeek || 0,
+        milestones: (plan.milestones || plan.steps || []).filter(step => typeof step === 'string').map(normalizeWhitespace),
+      })),
     };
   }
   const certificationManifest = { version: SEO_MANIFEST_VERSION, tracks };
@@ -1131,8 +1161,16 @@ function replaceGeneratedDiscovery(filePath, startMarker, endMarker, content) {
   fs.writeFileSync(filePath, updated, 'utf8');
 }
 
+function annotateDates(lessonManifest, dates = lessonDates()) {
+  for (const entry of Object.values(lessonManifest.lessons)) {
+    if (dates.has(entry.path)) entry.dateModified = dates.get(entry.path);
+  }
+  return lessonManifest;
+}
+
 function writeSeoArtifacts(phases, certifications, learningPaths) {
   const manifests = buildSeoManifests(phases, certifications, learningPaths);
+  annotateDates(manifests.lessonManifest);
   const { phaseHubPath } = require('../lib/hub-routes');
   for (const entry of Object.values(manifests.lessonManifest.lessons)) {
     const hub = phaseHubPath(entry.path);
@@ -1196,6 +1234,27 @@ function safeRepoDirectory(relPath, baseDir) {
   if (!candidate || !fs.existsSync(candidate)) return null;
   const stat = fs.lstatSync(candidate);
   return stat.isDirectory() && !stat.isSymbolicLink() ? candidate : null;
+}
+
+// 课程 code/ 与 outputs/ 的顶层清单，形状与 GitHub contents API 一致
+// （name/path/size/type），预渲染页据此渲染文件面板，不再逐课请求 GitHub API。
+// 本地运行代码留下的缓存与隐藏文件不进清单，保证构建结果只取决于仓库内容。
+function lessonDirectoryEntries(lessonRelPath, folderName) {
+  const folderPath = safeRepoDirectory(path.join(lessonRelPath, folderName), REPO_ROOT);
+  if (!folderPath) return [];
+  return fs.readdirSync(folderPath, { withFileTypes: true })
+    .filter(entry => !entry.name.startsWith('.') && entry.name !== '__pycache__' && !entry.name.endsWith('.pyc'))
+    .filter(entry => entry.isFile() || entry.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(entry => {
+      const isDir = entry.isDirectory();
+      return {
+        name: entry.name,
+        path: `${lessonRelPath}/${folderName}/${entry.name}`,
+        size: isDir ? 0 : fs.statSync(path.join(folderPath, entry.name)).size,
+        type: isDir ? 'dir' : 'file',
+      };
+    });
 }
 
 function certificationDocMeta(markdown, fallbackName) {
@@ -2061,17 +2120,51 @@ function withCard(html, type, id, spec) {
   return cleaned.replace('</head>', cardTags(cardUrl(type, id, spec), spec).join('\n') + '\n</head>');
 }
 
-// 共享脚本一族的缓存键。脚本在浏览器缓存一天、HTML 只缓存五分钟，族内任一脚本内容变化都要升级此键。
-const SHARED_SCRIPT_VERSION = '20261112a';
-// 页面样式表一族的缓存键，规则同上：族内任一样式表内容变化都要升级此键。
+// 页面样式表一族的缓存键。样式表在浏览器缓存一天、HTML 只缓存五分钟，族内任一样式表内容变化都要升级此键。
 const SHARED_STYLE_VERSION = '20261106a';
 
-function versionSharedAssets(html) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc=["']\/?(?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor)\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_SCRIPT_VERSION + '$2')
+// 共享脚本按各自内容取缓存键：data.js 随每次课程内容变动重建，手工升级的键会漏掉。
+// 构建时间戳与 projects-data.js 顶层生成日期不参与计算，内容不变时键保持稳定，HTML 不会因跨日重建而产生差异。
+const sharedScriptVersionCache = new Map();
+function sharedScriptVersion(name, siteDir = __dirname) {
+  const filename = path.join(siteDir, name);
+  const stat = fs.statSync(filename);
+  const key = `${filename}:${stat.mtimeMs}:${stat.size}`;
+  if (!sharedScriptVersionCache.has(key)) {
+    const source = fs.readFileSync(filename, 'utf8')
+      .replace(/^\/\/ Last built: .*$/m, '')
+      .replace(/^(window\.AIFS_PROJECTS = \{\n  )"generated": "\d{4}-\d{2}-\d{2}",\n/, '$1');
+    sharedScriptVersionCache.set(key, assetVersion(source));
+  }
+  return sharedScriptVersionCache.get(key);
+}
+
+// src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
+function versionSharedAssets(html, siteDir = __dirname) {
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
+    (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
-    .replace(/((?<![\w-])href=["']\/?(?:learning-paths|roadmap|intelligence-check|certifications|projects|hubs|skills)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
+    // 起步路径的三张样式表按内容取缓存键，改动后无需手工升级 SHARED_STYLE_VERSION。
+    .replace(/((?<![\w-])href=["']\/?((?:learning-paths|next-step|placement)\.css))(?:\?[^"']*)?(["'])/g,
+      (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
+    .replace(/((?<![\w-])href=["']\/?(?:roadmap|intelligence-check|certifications|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
     .replace(/(\bsrc=["']\/?roadmap\.js)(?:\?[^"']*)?(["'])/g, '$1?v=20261026a$2');
+}
+
+// 在 data.js 与 certification-data.js 写出之后运行：站点根页面与 manual/ 下的手册小节页都按最终内容取缓存键。
+function versionBuiltPages(siteDir = __dirname) {
+  const sectionRoot = path.join(siteDir, 'manual');
+  const sections = fs.existsSync(sectionRoot)
+    ? fs.readdirSync(sectionRoot, { recursive: true }).filter(name => name.endsWith('.html')).map(name => path.join('manual', name))
+    : [];
+  const pages = fs.readdirSync(siteDir).filter(name => name.endsWith('.html')).concat(sections);
+  for (const page of pages) {
+    const target = path.join(siteDir, page);
+    const source = fs.readFileSync(target, 'utf8');
+    const output = versionSharedAssets(source, siteDir);
+    if (output !== source) fs.writeFileSync(target, output);
+  }
 }
 
 function stampSiteCards(cards) {
@@ -2090,6 +2183,7 @@ function stampSiteCards(cards) {
 }
 
 function build() {
+  syncMenuTotal();
   console.log('📖 Reading source files...');
   writeBuildMeta();
   writeLangs();
@@ -2151,6 +2245,9 @@ function build() {
   const sheetBuilder = require('./build-cheatsheets');
   const sheets = sheetBuilder.writeCheatsheets({ siteDir: __dirname, versionHtml: versionSharedAssets });
   const sheetCoverage = sheetBuilder.coverage(sheets.topics);
+  console.log('Writing comparison and how-to pages...');
+  const comparisons = writeCompare({ siteDir: __dirname, terms: glossaryTerms });
+  console.log(`   wrote ${comparisons.pages.filter(page => page.type === 'comparison').length} comparisons and ${comparisons.pages.filter(page => page.type === 'guide').length} how-to guides`);
   const hubs = require('./build-hubs').writeHubs({
     cheatsheets: sheetCoverage.phases,
     phases, prerequisites: roadmapPrereqs, glossary: glossaryTerms,
@@ -2160,12 +2257,18 @@ function build() {
       const rel = lessonPath(lesson.url);
       return [rel, Number(lesson.time) || lessonMinutes(rel)];
     }))),
+    comparisons: comparisons.map.terms,
+    dates: pathDates(),
+    termDates: headingDates('glossary/terms.md', glossarySlug),
   });
   hubs.cheatsheetPages = sheets.pages;
-  const practice = require('./build-practice').writePractice({ siteDir: __dirname, versionHtml: versionSharedAssets });
+  hubs.cheatsheetTopics = sheets.topics;
+  const practice = require('./build-practice').writePractice({ siteDir: __dirname, versionHtml: versionSharedAssets, dates: pathDates() });
   hubs.practicePages = practice.pages;
   hubs.practice = practice;
   console.log(`   wrote ${practice.problems.length} practice problems in ${practice.tracks.length} tracks`);
+  console.log('Writing the playground map and bundle...');
+  hubs.playground = require('./build-playground').writePlayground({ siteDir: __dirname, practice: practice.map.lessons, optional: true, log: line => console.log(`   ${line}`) });
   console.log('Writing pre-rendered lesson code...');
   const lessonCode = require('./build-lessons').writeLessonCode({ siteDir: __dirname });
   console.log(lessonCode.skipped ? '   skipped: Shiki is not installed' : `   wrote ${lessonCode.blocks} code blocks for ${lessonCode.files.size} lessons`);
@@ -2173,6 +2276,12 @@ function build() {
   const interviews = require('./build-interviews').writeInterviews({ siteDir: __dirname });
   hubs.interviewPages = interviews.pages;
   hubs.interviews = interviews;
+  hubs.comparePages = comparisons.pages;
+  const credits = writeCredits({ siteDir: __dirname });
+  hubs.credits = credits.page;
+  console.log(`   wrote the free credits page with ${hubs.credits.count} programs`);
+  // 课程页的“相关术语 / 面试题 / 对比”链接都从这一份映射读取。
+  fs.writeFileSync(path.join(__dirname, 'lesson-terms.json'), JSON.stringify({ lessons: hubs.lessonTerms, interviews: interviews.map.lessons, comparisons: comparisons.map.lessons }) + '\n', 'utf8');
   console.log(`   wrote ${interviews.questions.length} interview questions and ${interviews.scenarios.length} scenarios`);
   fs.writeFileSync(path.join(__dirname, 'hub-pages.json'), JSON.stringify({ pages: Object.fromEntries(
     [...hubs.phasePages, ...hubs.termPages].map(page => [page.href, {
@@ -2251,34 +2360,71 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
       lessons: phase.lessons.length, description: phase.lede })),
   });
   fs.writeFileSync(path.join(__dirname, 'og-cards.json'), JSON.stringify(ogCards, null, 2) + '\n');
+  writeLandscape();
   stampSiteCards(ogCards.cards);
-  for (const file of fs.readdirSync(__dirname).filter(name => name.endsWith('.html'))) {
-    const target = path.join(__dirname, file);
-    fs.writeFileSync(target, versionSharedAssets(fs.readFileSync(target, 'utf8')));
-  }
+  versionBuiltPages();
   syncCounts(totalLessons, artifacts.length);
-  writeHubSitemaps(hubs);
-  writeSitemap(phases, glossaryTerms.length, certifications, learningPaths, { projects, manuals, hubs });
-  writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, learningPaths, { projects, manuals, hubs });
+  const facts = courseFacts({
+    lessons: totalLessons,
+    phases: phases.length,
+    updated: Object.values(seoManifests.lessonManifest.lessons).map(entry => entry.dateModified || '').sort().pop() || '',
+  });
+  syncCourseFacts(facts);
+  writeHubSitemaps(hubs, __dirname, pathDates());
+  writeSitemap(phases, glossaryTerms.length, certifications, learningPaths, { projects, manuals, hubs }, seoManifests.lessonManifest);
+  writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, learningPaths, { projects, manuals, hubs }, facts);
+  const feedBuilder = require('./build-feed');
+  feedBuilder.writeFeed({
+    phases, hubs, lessonManifest: seoManifests.lessonManifest,
+    origin: SITE_ORIGIN, lessonPath, lessonHref: lessonStaticHref,
+  });
+  feedBuilder.writeIndexNowKey();
   writeLessonPages(phases, seoManifests.lessonManifest);
   writeProjectPages(projects, ogCards.cards);
   require('./build-agents').build({ phases, glossaryTerms, roadmapPrereqs });
 }
 
 function urlsetXml(urls) {
-  const today = new Date().toISOString().slice(0, 10);
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls.map(url => `  <url>\n    <loc>${SITE_ORIGIN}${url.loc.replace(/&/g, '&amp;')}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${url.freq}</changefreq>\n    <priority>${url.priority}</priority>\n  </url>`).join('\n') +
+    urls.map(url => `  <url>\n    <loc>${SITE_ORIGIN}${url.loc.replace(/&/g, '&amp;')}</loc>\n${url.lastmod ? `    <lastmod>${url.lastmod}</lastmod>\n` : ''}    <changefreq>${url.freq}</changefreq>\n    <priority>${url.priority}</priority>\n  </url>`).join('\n') +
     '\n</urlset>\n';
 }
 
-function writeHubSitemaps(hubs, siteDir = __dirname) {
+// 每个专题页由哪些源文件生成；站点地图的 lastmod 取这些文件在 git 里最近一次提交的日期。
+function hubPageSources(kind, page, hubs) {
+  const file = String(page.file || '');
+  const id = file.replace(/\.html$/, '');
+  if (kind === 'phase') {
+    const model = (hubs.phaseModels || []).find(phase => phase.href === page.href);
+    return model && model.lessons.length ? [model.lessons[0].path.split('/').slice(0, 2).join('/')] : [];
+  }
+  if (kind === 'glossary') return ['glossary/terms.md'];
+  if (kind === 'cheatsheets') return id === 'index' ? ['cheatsheets'] : [`cheatsheets/${id}.md`, `cheatsheets/evidence/${id}.md`];
+  if (kind === 'practice') {
+    if (id === 'index') return ['practice'];
+    if (!id.startsWith('tracks/')) return [`practice/${id}`];
+    const track = ((hubs.practice && hubs.practice.tracks) || []).find(item => `tracks/${item.id}` === id);
+    return Array.from(new Set(['practice/collections.json'].concat(track ? track.problems.flatMap(problem => problem.sources) : [])));
+  }
+  if (kind === 'interviews') {
+    if (id === 'index') return ['interviews'];
+    const source = item => (item.kind === 'scenario' ? path.posix.dirname(item.file) : item.file);
+    const items = (hubs.interviews && hubs.interviews.items) || [];
+    return id.includes('/') ? items.filter(item => `${item.card}/${item.id}` === id).map(source) : items.filter(item => item.card === id).map(source);
+  }
+  return [];
+}
+
+function writeHubSitemaps(hubs, siteDir = __dirname, latest = () => '') {
+  const entries = (kind, pages, priority) => (pages || []).map(page => ({ loc: page.href, priority, freq: 'monthly', lastmod: page.updated || latest(hubPageSources(kind, page, hubs)) }));
   return [
-    ['sitemap-phases.xml', (hubs.phasePages || []).map(page => ({ loc: page.href, priority: '0.8', freq: 'monthly' }))],
-    ['sitemap-glossary.xml', (hubs.termPages || []).map(page => ({ loc: page.href, priority: '0.5', freq: 'monthly' }))],
-    ['sitemap-cheatsheets.xml', (hubs.cheatsheetPages || []).map(page => ({ loc: page.href, priority: '0.5', freq: 'monthly' }))],
-    ['sitemap-practice.xml', (hubs.practicePages || []).map(page => ({ loc: page.href, priority: '0.6', freq: 'monthly' }))],
-    ['sitemap-interviews.xml', (hubs.interviewPages || []).map(page => ({ loc: page.href, priority: '0.6', freq: 'monthly' }))],
+    ['sitemap-phases.xml', entries('phase', hubs.phasePages, '0.8')],
+    ['sitemap-glossary.xml', entries('glossary', hubs.termPages, '0.5')],
+    ['sitemap-cheatsheets.xml', entries('cheatsheets', hubs.cheatsheetPages, '0.5')],
+    ['sitemap-practice.xml', entries('practice', hubs.practicePages, '0.6')],
+    ['sitemap-interviews.xml', entries('interviews', hubs.interviewPages, '0.6')],
+    ['sitemap-compare.xml', (hubs.comparePages || []).map(page => ({ loc: page.href, priority: '0.7', freq: 'monthly', lastmod: page.lastmod }))],
+    ['sitemap-credits.xml', hubs.credits ? [{ loc: hubs.credits.href, priority: '0.6', freq: 'weekly', lastmod: hubs.credits.lastmod }] : []],
   ].filter(([, urls]) => urls.length).map(([name, urls]) => {
     fs.writeFileSync(path.join(siteDir, name), urlsetXml(urls), 'utf8');
     return name;
@@ -2299,7 +2445,7 @@ function hubLlms(hubs) {
       const list = hubs.practice.problems.filter(problem => problem.meta.kind === kind);
       if (!list.length) continue;
       out += `### ${labels[kind]}\n\n`;
-      for (const problem of list) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary} From [${problem.lessonTitle}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(problem.meta.lesson)})\n`;
+      for (const problem of list) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) (${problem.meta.difficulty}): ${problem.meta.summary} From [${problem.lessonTitle}](${canonicalLessonUrl(problem.meta.lesson)})\n`;
       out += `\n`;
     }
   }
@@ -2319,8 +2465,11 @@ function hubLlms(hubs) {
 }
 
 // ─── sitemap.xml from the same PHASES the site renders ───────────────────
-function writeSitemap(phases, glossaryCount, certifications, learningPaths, additions) {
-  const today = new Date().toISOString().slice(0, 10);
+// 只列各页面的 canonical 网址；lastmod 取生成该页的源文件在 git 历史里的最后提交日期
+// （见 build-lastmod.js）。拿不到历史时不写 lastmod——写构建日只会让搜索引擎学会忽略这个字段。
+function writeSitemap(phases, glossaryCount, certifications, learningPaths, additions, lessonManifest) {
+  const dateOf = lessonPath => ((lessonManifest && lessonManifest.lessons[lessonPath]) || {}).dateModified;
+  const canonicalOf = lessonPath => ((lessonManifest && lessonManifest.lessons[lessonPath]) || {}).canonicalUrl;
   const urls = [
     { loc: '/', priority: '1.0', freq: 'weekly' },
     { loc: '/catalog.html', priority: '0.8', freq: 'weekly' },
@@ -2335,6 +2484,7 @@ function writeSitemap(phases, glossaryCount, certifications, learningPaths, addi
     { loc: '/developer.html', priority: '0.5', freq: 'monthly' },
     { loc: '/contact.html', priority: '0.4', freq: 'monthly' },
     { loc: '/privacy.html', priority: '0.3', freq: 'yearly' },
+    { loc: '/landscape.html', priority: '0.7', freq: 'weekly' },
     { loc: '/openapi.json', priority: '0.3', freq: 'monthly' },
   ];
   if (glossaryCount > 0) urls.push({ loc: '/glossary.html', priority: '0.6', freq: 'monthly' });
@@ -2344,51 +2494,73 @@ function writeSitemap(phases, glossaryCount, certifications, learningPaths, addi
       urls.push({ loc: '/certification?id=' + encodeURIComponent(track.id), priority: '0.8', freq: 'monthly' });
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      const track = lesson.trackIds && lesson.trackIds[0];
-      let loc = '/lesson?path=' + encodeURIComponent(lesson.path);
-      if (track) loc += '&track=' + encodeURIComponent(track);
-      urls.push({ loc, priority: '0.7', freq: 'monthly' });
+      // 与课程页 rel=canonical 一致：不带 track 参数。
+      const canonical = canonicalOf(lesson.path);
+      const loc = canonical ? new URL(canonical).pathname + new URL(canonical).search : '/lesson?path=' + encodeURIComponent(lesson.path);
+      urls.push({ loc, priority: '0.7', freq: 'monthly', lastmod: dateOf(lesson.path) });
     }
   }
   for (const phase of phases) {
     for (const l of phase.lessons) {
       const p = lessonPath(l.url);
-      if (p) urls.push({ loc: lessonStaticHref(p), priority: '0.6', freq: 'monthly' });
+      if (p) urls.push({ loc: lessonStaticHref(p), priority: '0.6', freq: 'monthly', lastmod: dateOf(p) });
     }
   }
   if (additions) {
     urls.push({ loc: '/projects.html', priority: '0.8', freq: 'weekly' }, { loc: '/manuals.html', priority: '0.8', freq: 'monthly' });
     for (const project of additions.projects.projects) {
       urls.push({ loc: '/project/' + project.id + '/', priority: '0.7', freq: 'monthly' });
-      for (const stage of project.stages) urls.push({ loc: '/project/' + project.id + '/' + stage.id + '/', priority: '0.6', freq: 'monthly' });
+      // 第 1 阶段页的 canonical 是项目总览页（见 writeProjectPages），sitemap 只列 canonical。
+      for (const stage of project.stages.slice(1)) urls.push({ loc: '/project/' + project.id + '/' + stage.id + '/', priority: '0.6', freq: 'monthly' });
     }
     for (const manual of additions.manuals) {
       urls.push({ loc: '/manual-' + manual.id + '.html', priority: '0.7', freq: 'monthly' });
       for (const section of require('./build-manuals').manualSectionPages(manual)) urls.push({ loc: section.href, priority: '0.6', freq: 'monthly', lastmod: section.lastmod });
     }
-    for (const page of [...additions.hubs.phasePages, ...additions.hubs.termPages, ...additions.hubs.cheatsheetPages, ...(additions.hubs.practicePages || [])]) urls.push({ loc: page.href, priority: '0.6', freq: 'monthly' });
+    const hubs = additions.hubs;
+    for (const [kind, pages] of [['phase', hubs.phasePages], ['glossary', hubs.termPages], ['cheatsheets', hubs.cheatsheetPages], ['practice', hubs.practicePages || []]]) {
+      for (const page of pages) urls.push({ loc: page.href, priority: '0.6', freq: 'monthly', lastmod: page.updated || undefined });
+    }
+    for (const page of hubs.comparePages || []) urls.push({ loc: page.href, priority: '0.7', freq: 'monthly', lastmod: page.lastmod });
   }
-  const body = urls.map(u =>
+  const { repoDates, latest, pageSources } = require('./build-lastmod');
+  const dates = repoDates();
+  const seen = new Set();
+  const unique = [];
+  for (const u of urls) {
+    if (seen.has(u.loc)) continue;
+    seen.add(u.loc);
+    unique.push({ ...u, lastmod: u.lastmod || latest(dates, pageSources(u.loc)) });
+  }
+  const undated = unique.filter(u => !u.lastmod);
+  if (undated.length) {
+    console.warn(`   ⚠️  sitemap: ${undated.length} URLs have no lastmod (${dates.size ? 'no source file with git history: ' + undated.slice(0, 5).map(u => u.loc).join(', ') : 'git history unavailable'})`);
+  }
+  const body = unique.map(u =>
     `  <url>\n    <loc>${SITE_ORIGIN}${u.loc.replace(/&/g, '&amp;')}</loc>\n` +
-    `    <lastmod>${u.lastmod || today}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n` +
+    (u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : '') + `    <changefreq>${u.freq}</changefreq>\n` +
     `    <priority>${u.priority}</priority>\n  </url>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf8');
-  console.log(`   wrote sitemap.xml (${urls.length} URLs)`);
+  console.log(`   wrote sitemap.xml (${unique.length} URLs, ${unique.filter(u => u.lastmod).length} with lastmod)`);
 }
 
 // ─── llms.txt: a link-rich map of the curriculum for AI agents ───────────
-function writeLlms(phases, glossaryCount, artifactCount, certifications, learningPaths, additions) {
+function writeLlms(phases, glossaryCount, artifactCount, certifications, learningPaths, additions, facts = courseFacts({ lessons: 0, phases: phases.length })) {
   const rawOrigin = 'https://raw.githubusercontent.com/fancyboi999/ai-engineering-from-scratch-zh/' + resolveRef();
   let total = 0;
   phases.forEach(p => { total += p.lessons.filter(l => lessonPath(l.url)).length; });
   let out = `# AI Engineering from Scratch · 简体中文版\n\n`;
-  out += `> 一套免费、开源的 AI 工程课程，从零亲手实现核心算法——${total} 节课，横跨 ${phases.length} 个阶段，从线性代数到自主 agent。Python、TypeScript、Rust、Julia、Go。\n\n`;
+  out += `> 一套免费、开源的 AI 工程课程，从零亲手实现核心算法——${total} 节课，横跨 ${phases.length} 个阶段，从线性代数到自主 agent。代码使用 ${facts['languages-and']}。\n\n`;
   out += `Canonical site: ${SITE_ORIGIN}\n`;
   out += `Source: https://github.com/fancyboi999/ai-engineering-from-scratch-zh\n`;
   out += `Upstream: https://github.com/rohitg00/ai-engineering-from-scratch\n`;
-  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n\n`;
+  out += `License: ${facts.license} (https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/LICENSE) · 免费，无需注册\n`;
+  out += `Programming languages: ${facts.languages}${facts.updatedIso ? ` · Lessons last updated: ${facts.updatedIso}` : ''}\n`;
+  out += `Glossary terms: ${glossaryCount} · Reusable outputs (prompts/skills/agents): ${artifactCount}\n`;
+  out += `Markdown：本文件链接的本站页面在请求头发送 Accept: text/markdown 时返回 Markdown，也可以在路径后、查询串前加 .md 访问（例如 ${SITE_ORIGIN}/glossary/attention.md，课程页为 ${SITE_ORIGIN}/lessons/<阶段>/<课程>.md）。默认返回 HTML。\n`;
+  out += `Agent 技能：${SITE_ORIGIN}/skill.md 说明如何搜索和阅读本站。\n\n`;
   out += `主课程页面在构建时预渲染；课程目录还可能包含可运行的 code/ 和 quiz.json。\n\n`;
   for (const phase of phases) {
     out += `## 阶段 ${phase.id}：${phase.name}\n`;
@@ -2403,11 +2575,15 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
     out += `\n`;
   }
   out += `## 其它\n`;
+  out += `- [AI Engineering from Scratch 中文版首页](${SITE_ORIGIN}/) — 课程覆盖的内容和起步入口\n`;
   out += `- [课程表](${SITE_ORIGIN}/catalog.html) — 可搜索的完整课程索引\n`;
   out += `- [路线图](${SITE_ORIGIN}/prereqs.html) — 跨阶段的前置依赖顺序\n`;
   if (learningPaths && learningPaths.length) out += `- [AI 工程学习路径](${SITE_ORIGIN}/learning-paths.html) — ${learningPaths.length} 条按目标组织的学习路线\n`;
   if (glossaryCount > 0) out += `- [术语表](${SITE_ORIGIN}/glossary.html) — ${glossaryCount} 个术语的通俗定义\n`;
+  out += `- [AI 工程工具全景](${SITE_ORIGIN}/landscape.html) — 按用途分类的开源与闭源 AI 工程工具图谱，数据位于 landscape/entries\n`;
+  if (additions.hubs && additions.hubs.credits) out += `- [免费额度](${SITE_ORIGIN}${additions.hubs.credits.href}) — ${additions.hubs.credits.count} 个面向创业团队、开源维护者与研究者的免费额度与权益项目，逐项对照服务商页面核对，数据位于 credits/programs.json\n`;
   out += `- [开发者资源](${SITE_ORIGIN}/developer.html) — 机器可读入口和内容协商说明\n`;
+  out += `- [站点更新 feed](${SITE_ORIGIN}/feed.xml) — Atom 订阅：最近更新的课程、对比与实操指南、免费额度目录\n`;
   out += `- [OpenAPI 描述](${SITE_ORIGIN}/openapi.json) — 公开只读资源接口\n`;
   if (certifications && certifications.programs && certifications.programs.length) {
     out += `\n## 认证备考\n`;
@@ -2423,7 +2599,9 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
       out += `\n`;
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      out += `- [${lesson.name}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}) · [raw](${rawOrigin}/${lesson.path}/docs/zh.md)`;
+      // 与站点地图使用同一个地址（带首个 track），llms 才能逐页覆盖站点地图。
+      const track = lesson.trackIds && lesson.trackIds[0];
+      out += `- [${lesson.name}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}${track ? `&track=${encodeURIComponent(track)}` : ''}) · [raw](${rawOrigin}/${lesson.path}/docs/zh.md)`;
       if (lesson.summary) out += ` — ${lesson.summary}`;
       out += `\n`;
     }
@@ -2431,18 +2609,54 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
   if (additions) {
     out += '\n## 实战项目与技术手册\n';
     out += `- [实战项目](${SITE_ORIGIN}/projects.html) — ${additions.projects.projects.length} 项，${additions.projects.projects.reduce((sum, project) => sum + project.stages.length, 0)} 个阶段\n`;
-    for (const project of additions.projects.projects) out += `- [${project.title}](${SITE_ORIGIN}/project/${project.id}/) — ${project.summary}\n`;
+    for (const project of additions.projects.projects) {
+      out += `- [${project.title}](${SITE_ORIGIN}/project/${project.id}/) — ${project.summary}\n`;
+      for (const stage of project.stages) out += `  - [${stage.number}. ${stage.title}](${SITE_ORIGIN}/project/${project.id}/${stage.id}/)\n`;
+    }
     out += `- [技术手册](${SITE_ORIGIN}/manuals.html)\n`;
-    for (const manual of additions.manuals) out += `- [${manual.title}](${SITE_ORIGIN}/manual-${manual.id}.html) — ${manual.summary}\n`;
+    const manualBuilder = require('./build-manuals');
+    for (const manual of additions.manuals) {
+      out += `- [${manual.title}](${SITE_ORIGIN}/manual-${manual.id}.html) — ${manual.summary}\n`;
+      for (const line of manualBuilder.manualSectionLinks(manual)) out += `  ${line}\n`;
+    }
     out += '\n## 速查表与学习工具\n';
-    for (const page of additions.hubs.cheatsheetPages) out += `- [${page.href}](${SITE_ORIGIN}${page.href})\n`;
+    const sheetTitles = new Map((additions.hubs.cheatsheetTopics || []).map(topic => [topic.href, topic.title]));
+    for (const page of additions.hubs.cheatsheetPages) out += `- [${sheetTitles.get(page.href) || (page.href === '/cheatsheets' ? '速查表索引' : page.href)}](${SITE_ORIGIN}${page.href})\n`;
     out += `- [学习方法](${SITE_ORIGIN}/how-to-learn.html)\n- [Agent 技能](${SITE_ORIGIN}/skills.html)\n- [AI Agent 内部机制](${SITE_ORIGIN}/inside-an-ai-agent.html)\n`;
     if (additions.hubs.practice) {
       out += '\n## 编程练习\n';
       out += `- [编程练习](${SITE_ORIGIN}/practice) — ${additions.hubs.practice.problems.length} 道题，在浏览器中实现算法、复现论文方法、训练小模型或运行实验。Python 与 NumPy 在 Web Worker 中运行；也可用 \`python3 scripts/practice/run.py <id> <file>\` 在本机检查。\n`;
       for (const problem of additions.hubs.practice.problems) out += `- [${problem.meta.title}](${SITE_ORIGIN}${problem.href}) — ${problem.meta.summary}\n`;
+      for (const track of additions.hubs.practice.tracks || []) out += `- [练习路径：${track.title}](${SITE_ORIGIN}${track.href}) — ${track.summary} 按顺序包含 ${track.problems.length} 道题。\n`;
+    }
+    if (additions.hubs.interviews && additions.hubs.interviews.items.length) {
+      const built = additions.hubs.interviews;
+      out += '\n## 面试题与排障场景\n';
+      out += `${built.cards.length} 个主题包含 ${built.questions.length} 道面试题与 ${built.scenarios.length} 个排障场景。[题库索引](${SITE_ORIGIN}/interviews) [题库 JSON](${SITE_ORIGIN}/api/interviews.json) 站点地图：\`${SITE_ORIGIN}/sitemap-interviews.xml\`\n\n`;
+      for (const card of built.cards) {
+        const items = built.byCard.get(card.id) || [];
+        if (!items.length) continue;
+        out += `### [${card.title}](${SITE_ORIGIN}/interviews/${card.id})\n\n`;
+        for (const item of items) out += `- [${item.data.title}](${SITE_ORIGIN}/interviews/${item.card}/${item.id})（${item.kind === 'scenario' ? '排障场景' : '面试题'}，难度 ${item.data.level}）\n`;
+        out += '\n';
+      }
+    }
+    if (additions.hubs.playground && !additions.hubs.playground.skipped) {
+      out += '\n## 浏览器内运行课程代码\n';
+      out += `- 在 ${additions.hubs.playground.lessons} 节带代码的课程中，有 ${additions.hubs.playground.browser} 节可以用 Pyodide 直接在浏览器里运行 Python：课程页的「在浏览器中运行」按钮会打开编辑器并运行课程代码。[可运行课程清单](${SITE_ORIGIN}/playground-map.json) 列出每节课的代码文件，以及它能否在浏览器中运行。\n`;
     }
     out += `- [反编译器内部机制](${SITE_ORIGIN}/inside-a-decompiler.html)\n- [LLM 推理 GPU 内部机制](${SITE_ORIGIN}/inside-an-llm-serving-gpu.html)\n`;
+    const entryPages = (additions.hubs.comparePages || []).filter(page => page.entry);
+    for (const [type, heading, summary, base] of [
+      ['comparison', '对比', '篇 AI 工具、技术与课程的对比。每页先给出简短结论，再给对比表、常见问题和相关课程', 'compare'],
+      ['guide', '实操指南', '篇分步实操指南。每页先给出简短结论，每一步都标出对应的课程', 'how-to'],
+    ]) {
+      const pages = entryPages.filter(page => page.type === type);
+      if (!pages.length) continue;
+      out += `\n## ${heading}\n`;
+      out += `${pages.length} ${summary}。[${heading}索引](${SITE_ORIGIN}/${base}) 站点地图：\`${SITE_ORIGIN}/sitemap-compare.xml\`\n\n`;
+      for (const page of pages) out += `- [${page.entry.data.title}](${SITE_ORIGIN}${page.href})：${page.entry.data.description} 更新于 ${page.lastmod}。\n`;
+    }
     out += '\n## 阶段与术语发现\n';
     for (const page of [...additions.hubs.phasePages, ...additions.hubs.termPages]) out += `- [${page.href.startsWith('/phase/') ? additions.hubs.phaseModels.find(model => model.href === page.href).name : additions.hubs.termModels.find(model => model.href === page.href).term.term}](${SITE_ORIGIN}${page.href})\n`;
   }
@@ -2485,13 +2699,14 @@ function bottomNavHtml(flat, idx) {
   return nav;
 }
 
-function lessonJsonLd(title, desc, url) {
+function lessonJsonLd(title, desc, url, entry) {
   // 与 lesson.html 客户端 updateLessonSeo 的 JSON-LD 同构
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'LearningResource', name: title, description: desc, url: url,
         inLanguage: 'zh-CN', isAccessibleForFree: true,
+        ...(entry ? require('../api/lesson').lessonResourceFacts(entry) : {}),
         isPartOf: { '@type': 'Course', name: 'AI Engineering from Scratch 简体中文版', url: SITE_ORIGIN } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: '首页', item: SITE_ORIGIN },
@@ -2610,22 +2825,30 @@ function writeLessonPages(phases, lessonManifest) {
       () => '<link rel="canonical" href="' + url + '">\n  <meta property="og:url" content="' + url + '">'
     );
     page = page.replace('</head>', () =>
-      '  <script type="application/ld+json" id="lessonJsonLd">' + lessonJsonLd(title, desc, url) + '</script>\n</head>');
+      '  <script type="application/ld+json" id="lessonJsonLd">' + lessonJsonLd(title, desc, url, lessonManifest && lessonManifest.lessons[f.rel]) + '</script>\n</head>');
     page = page.replace(LOADING_BLOCK, () => article);
     if (lessonManifest) {
       const entry = lessonManifest.lessons[f.rel];
       const og = require('../lib/og-cards');
       page = withCard(page, 'lesson', entry.id || f.rel, og.lessonCard(entry));
+      const lessonLinkMaps = require('../api/lesson').lessonLinkMaps(path.join(__dirname, 'lesson-terms.json'));
       page = page.replace(/<!-- AIFS:LESSON-HUBS:START -->[\s\S]*?<!-- AIFS:LESSON-HUBS:END -->/,
         () => '<!-- AIFS:LESSON-HUBS:START -->' + require('../api/lesson').lessonHubLinks(entry, title, {
           hubRoutes: require('../lib/hub-routes'),
-          lessonTerms: JSON.parse(fs.readFileSync(path.join(__dirname, 'lesson-terms.json'), 'utf8')).lessons,
+          ...lessonLinkMaps,
           cheatsheets: JSON.parse(fs.readFileSync(path.join(__dirname, 'cheatsheet-map.json'), 'utf8')).lessons,
           practice: JSON.parse(fs.readFileSync(path.join(__dirname, 'practice-map.json'), 'utf8')).lessons,
         }) + '<!-- AIFS:LESSON-HUBS:END -->');
     }
     // 注入预渲染标记：boot 据此跳过运行时 fetch，直接走 enhanceLesson + fetchQuiz
-    const prerenderedPayload = { path: f.rel, quiz };
+    const prerenderedPayload = {
+      path: f.rel,
+      quiz,
+      files: {
+        code: lessonDirectoryEntries(f.rel, 'code'),
+        outputs: lessonDirectoryEntries(f.rel, 'outputs'),
+      },
+    };
     page = page.replace(
       SCRIPT_ANCHOR,
       '  <script>window.__PRERENDERED__ = ' + JSON.stringify(prerenderedPayload).replace(/</g, '\\u003c') + ';</script>\n' + SCRIPT_ANCHOR
@@ -2657,11 +2880,11 @@ function projectPageContent(template, project, stage) {
   const href = item => `/project/${project.id}/${item.id}/`;
   const hero = `<div class="pj-hero-grid"><div><h1>${esc(project.title)}</h1>` +
     `<p class="pj-lede">${esc(project.summary || project.tagline)}</p>` +
-    `<div class="pj-meta-row"><span>${project.stages.length} 阶段</span><span>~${project.hours} 小时</span>` +
+    `<div class="pj-meta-row"><span>${project.stages.length} 阶段</span> <span>~${project.hours} 小时</span> ` +
     `<span>${esc(project.languages.join(', '))}</span></div></div>` +
     `<div class="pj-hero-side">${project.youWillBuild ? `<h2>最终产物</h2><p>${esc(project.youWillBuild)}</p>` : ''}</div></div>`;
   const rail = project.stages.map(item => `<li><a class="pj-stage-link${stage === item ? ' is-current' : ''}" href="${href(item)}"` +
-    `${stage === item ? ' aria-current="step"' : ''}><span class="pj-stage-n">${item.number}</span>` +
+    `${stage === item ? ' aria-current="step"' : ''}><span class="pj-stage-n" data-markdown-ignore>${item.number}</span>` +
     `<span class="pj-stage-text"><span class="pj-stage-title">${esc(item.title)}</span></span></a></li>`).join('');
   let article;
   if (stage) {
@@ -2707,6 +2930,9 @@ function writeProjectPages(projects, ogCards) {
   );
 
   const og = require('../lib/og-cards');
+  const { documentMarkdown } = require('../lib/html-markdown');
+  const markdownRoot = path.join(__dirname, 'agent-pages', 'project');
+  fs.rmSync(markdownRoot, { recursive: true, force: true });
   let projectCount = 0;
   let stageCount = 0;
 
@@ -2776,10 +3002,18 @@ function writeProjectPages(projects, ogCards) {
     const projectOutDir = path.join(projectRoot, project.id);
     fs.mkdirSync(projectOutDir, { recursive: true });
     fs.writeFileSync(path.join(projectOutDir, 'index.html'), projectPage, 'utf8');
+    const markdownDir = path.join(markdownRoot, project.id);
+    fs.mkdirSync(markdownDir, { recursive: true });
+    const note = `项目文件：${projects.repo}/tree/main/projects/${project.id}。完整项目说明的 Markdown：GET ${SITE_ORIGIN}/api/v1/resource?path=projects/${project.id}`;
+    fs.writeFileSync(path.join(markdownRoot, `${project.id}.md`), documentMarkdown(projectPage, projectUrl, { note }), 'utf8');
     projectCount++;
 
     for (const stage of project.stages) {
       const stageUrl = `${SITE_ORIGIN}/project/${project.id}/${stage.id}/`;
+      // 总览页是默认打开第 1 阶段的工作区，渲染后与第 1 阶段页正文相同；
+      // 第 1 阶段页把 canonical 交给总览页，避免 Google 判为重复页后自行改选。
+      // projects.js 的 updateProjectSeo 在运行时按同一规则改写 canonical。
+      const stageCanonical = stage === project.stages[0] ? projectUrl : stageUrl;
       const stageTitle = `${stage.title} - ${project.title} - 项目 - 从零开始学 AI 工程`;
       const stageDesc = stage.summary || `${project.title} 的第 ${stage.number} 阶段：${stage.title}`;
       const difficultyLabels = { starter: '入门', builder: '构建', engineer: '工程', systems: '系统', frontier: '前沿', core: '核心' };
@@ -2792,7 +3026,7 @@ function writeProjectPages(projects, ogCards) {
             '@type': 'LearningResource',
             name: stage.title,
             description: stageDesc,
-            url: stageUrl,
+            url: stageCanonical,
             inLanguage: 'zh-CN',
             isAccessibleForFree: true,
             educationalLevel: difficultyLabel,
@@ -2834,22 +3068,56 @@ function writeProjectPages(projects, ogCards) {
         );
       }
       stagePage = stagePage.replace('</head>',
-        `  <link rel="canonical" href="${stageUrl}">\n` +
-        `  <meta property="og:url" content="${stageUrl}">\n` +
+        `  <link rel="canonical" href="${stageCanonical}">\n` +
+        `  <meta property="og:url" content="${stageCanonical}">\n` +
         `  <script type="application/ld+json" data-project-seo>${stageJsonLd}</script>\n</head>`);
       stagePage = projectPageContent(stagePage, project, stage);
 
       const stageOutDir = path.join(projectOutDir, stage.id);
       fs.mkdirSync(stageOutDir, { recursive: true });
       fs.writeFileSync(path.join(stageOutDir, 'index.html'), stagePage, 'utf8');
+      fs.writeFileSync(path.join(markdownDir, `${stage.id}.md`), documentMarkdown(stagePage, stageUrl, { title: `${stage.title}（${project.title}）` }), 'utf8');
       stageCount++;
     }
   }
 
+  fs.writeFileSync(path.join(__dirname, 'agent-pages', 'projects.md'), projectsMarkdown(projects), 'utf8');
   console.log(`   wrote ${projectCount} project pages and ${stageCount} stage pages under site/project/`);
 }
 
+// 项目目录页由浏览器按 projects-data.js 渲染；Markdown 版本直接从同一份项目数据列出每个项目和阶段。
+function projectsMarkdown(projects) {
+  const lines = ['# 实战项目', '', `规范页面：${SITE_ORIGIN}/projects.html`, '',
+    `${projects.projects.length} 个分阶段实战项目。每个项目最后交付一个能运行的工具，每个阶段都有在本机运行的评分脚本。`, ''];
+  for (const level of projects.levels || []) {
+    const list = projects.projects.filter(project => project.level === level.level);
+    if (!list.length) continue;
+    lines.push(`## ${level.name || `等级 ${level.level}`}`, '');
+    for (const project of list) {
+      lines.push(`### [${project.title}](${SITE_ORIGIN}/project/${project.id}/)`, '', project.summary || project.tagline || '', '',
+        `${project.stages.length} 个阶段 · 约 ${project.hours} 小时 · ${project.languages.join('、')}`, '');
+      for (const stage of project.stages) lines.push(`${stage.number}. [${stage.title}](${SITE_ORIGIN}/project/${project.id}/${stage.id}/)${stage.summary ? `：${stage.summary}` : ''}`);
+      lines.push('');
+    }
+  }
+  lines.push(`[课程索引](${SITE_ORIGIN}/llms.txt)`, '');
+  return lines.join('\n');
+}
+
 // ─── 自动同步站点文案里的课程数 / 产出数 ─────
+// 课程事实（语言、许可证、最后更新日期）写回首页、关于页和课程目录里带 data-fact 的元素。
+function syncCourseFacts(facts, siteDir = __dirname) {
+  for (const name of ['index.html', 'about.html', 'catalog.html']) {
+    const file = path.join(siteDir, name);
+    if (!fs.existsSync(file)) continue;
+    const before = fs.readFileSync(file, 'utf8');
+    const after = syncFacts(before, facts);
+    if (after === before) continue;
+    fs.writeFileSync(file, after, 'utf8');
+    console.log(`   synced course facts in ${name}`);
+  }
+}
+
 function syncCounts(lessons, outputs) {
   const targets = ['index.html', 'about.html', 'catalog.html', 'prereqs.html', 'lesson.html', 'cmdpalette.js'];
   for (const f of targets) {
@@ -3023,14 +3291,20 @@ function verifyCurriculum() {
 
 module.exports = {
   FIGURE_PROVIDER_ORDER,
+  sharedScriptVersion,
+  versionBuiltPages,
   buildFigureProviderManifest,
   discoverFigureProviderOrder,
   discoverArtifacts,
+  parseGlossary,
   discoverUsedFigureIds,
   buildSeoManifests,
+  annotateDates,
+  urlsetXml,
   canonicalCertificationUrl,
   canonicalLessonUrl,
   githubSourceUrl,
+  lessonDirectoryEntries,
   lessonDocumentSeo,
   parseReadme,
   parseRoadmap,
@@ -3046,6 +3320,8 @@ module.exports = {
   writeLessonPages,
   withCard,
   writeHubSitemaps,
+  hubPageSources,
+  syncCourseFacts,
   hubLlms,
 };
 

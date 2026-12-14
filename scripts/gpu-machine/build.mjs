@@ -9,6 +9,7 @@ import * as M from "./model.mjs";
 import { ABSTRACT, SPECS } from "./hardware.mjs";
 import { NAMES, PART_ORDER, SCENARIOS } from "./content.mjs";
 import { W, H } from "./parts.mjs";
+import { importBundle, sample } from "../machine-import/bundle.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -28,7 +29,7 @@ const round = (value) => Math.round(value * 1000) / 1000;
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const PILL = 10.5;
-const pillWidth = (text) => text.length * PILL * 0.62 + PILL * 1.6;
+const pillWidth = (text) => ink.pillWidth(text, PILL);
 function placeLabels(rig) {
   const entries = rig.LABELS.map((label) => ({ label, a: k.iso(label.at, rig.P), w: pillWidth(label.text) }));
   const xs = entries.map((e) => e.a[0]);
@@ -89,6 +90,9 @@ const DATA = {
   machine: { l4: { model: M.MACHINE.l4.model }, gb10: { model: M.MACHINE.gb10.model } },
 };
 
+const IMPORT = importBundle(join(HERE, "import.mjs"));
+const SAMPLES = [sample(join(HERE, "samples", "sglang-bench-l4.jsonl"), "两条 L4 压测记录", "Qwen3-8B 在 SGLang 1.0.0 上分别跑 8 和 64 个用户，裁剪自 SGLang 101 的采集数据")];
+
 const script = [
   module("../agent-machine/kit/iso-kit.mjs", "K"),
   module("../agent-machine/kit/ink.mjs", "Ink", [['import { iso, segment, slabOf, solidSvg } from "./iso-kit.mjs";', "const { iso, segment, slabOf, solidSvg } = K;"]]),
@@ -97,6 +101,8 @@ const script = [
   module("data.mjs", "Dt"),
   module("model.mjs", "M", [['import { ENV, LOGS, RUNS, SOURCES } from "./data.mjs";', "const { ENV, LOGS, RUNS, SOURCES } = Dt;"], ['import { SPECS } from "./hardware.mjs";', "const { SPECS } = Hw;"]]),
   `const D = ${JSON.stringify(DATA)};`,
+  IMPORT.script,
+  `const MI_SAMPLES = ${JSON.stringify(SAMPLES)};`,
   readFileSync(join(HERE, "live.js"), "utf8"),
 ].join("\n");
 const wrapped = `(() => {\n${script}\n})();`;
@@ -163,7 +169,7 @@ const html = `<!DOCTYPE html>
       var poster = /[?&]poster(?:=([a-z0-9]))?\\b/.exec(location.search); if (poster) root.setAttribute('data-poster', poster[1] || '1');
     })();
   </script>
-  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}</style>
+  <style>${k.ISO_CSS}${ink.INK_CSS}${readFileSync(join(HERE, "materials.css"), "utf8")}${readFileSync(join(HERE, "page.css"), "utf8")}${IMPORT.css}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">跳到正文</a>
@@ -188,6 +194,7 @@ const html = `<!DOCTYPE html>
           <button type="button" class="gm-btn" data-gm-repair>修复</button>
           <button type="button" class="gm-btn" data-gm-explode aria-pressed="false">展开</button>
           <button type="button" class="gm-btn" data-gm-reset>重置</button>
+          <button type="button" class="gm-btn" data-gm-import aria-haspopup="dialog">载入压测结果</button>
           <div class="gm-speed" role="group" aria-label="动画速度">
             <span>速度</span>
             <button type="button" data-gm-speed="0.5" aria-pressed="false">½×</button>
@@ -252,6 +259,7 @@ const html = `<!DOCTYPE html>
           <button type="button" role="tab" id="gm-tab-specs" aria-controls="gm-panel-specs" aria-selected="false" tabindex="-1" data-gm-tab="specs">规格</button>
         </div>
         <div class="gm-panel" id="gm-panel-run" role="tabpanel" aria-labelledby="gm-tab-run" data-gm-panel="run">
+          <div data-gm-import-banner hidden></div>
           <p class="gm-label">设备</p>
           <p class="gm-work" data-gm-model></p>
           <p class="gm-label">工作负载</p>
@@ -259,7 +267,7 @@ const html = `<!DOCTYPE html>
           <p class="gm-label">结果 <span class="gm-status" data-gm-status data-status="served">已响应</span></p>
           <p class="gm-truth" data-gm-outcome></p>
           <p class="gm-muted" data-gm-measured></p>
-          <p class="gm-honest">这是交互模拟。页面不会在浏览器中运行模型。缓存池大小、权重大小、分块大小、单步时间、首 token 时间和吞吐量，均取自 SGLang 101 在 NVIDIA L4 与 NVIDIA GB10 上采用三个随机种子运行所得数据的中位数。接纳请求数和权重读取占比，是根据这些数据和公开带宽计算得出。页面会标出未实测的设置。动画速度便于阅读，未按真实时间缩放。</p>
+          <p class="gm-honest" data-gm-honest>这是交互模拟。页面不会在浏览器中运行模型。缓存池大小、权重大小、分块大小、单步时间、首 token 时间和吞吐量，均取自 SGLang 101 采用三个随机种子运行所得数据的中位数：NVIDIA L4 除高温降频那组外跑在 SGLang 1.0.0 上，NVIDIA GB10 跑在 SGLang 0.5.22 上。接纳请求数和权重读取占比，是根据这些数据和公开带宽计算得出。页面会标出未实测的设置。动画速度便于阅读，未按真实时间缩放。</p>
           <div class="gm-share">
             <button type="button" class="gm-btn" data-gm-copy>复制当前配置链接</button>
           </div>
@@ -295,14 +303,14 @@ const html = `<!DOCTYPE html>
       <h2>机器展示了什么</h2>
       <div class="gm-why-grid">
         <p><strong>Decode 就是读取内存。</strong>L4 上以 BF16 运行 Qwen3-8B 时，每步解码读取 16.41 GB 权重。按 300 GB/s 峰值带宽计算，至少需要 54.7 ms；单用户实测一步耗时 60.16 ms。此时 SM 在等待数据。</p>
-        <p><strong>读取字节更少，单步速度更快。</strong>L4 上的 FP8 权重为 8.81 GB。单用户每步降至 39.66 ms，释放的内存让 KV 缓存池从 24,094 扩大到 142,369 个 token。64 个用户时，输出速度从 250.85 提升到 735.91 tok/s。</p>
-        <p><strong>缓存池决定哪些请求能运行。</strong>只有池中有空间时，调度器才会接纳请求。64 个用户同时请求时，BF16 缓存池只能容纳 37 个，其余请求需要等待。内存比例为 0.74 时，四个 2,048-token 前缀无法同时放入，首 token 中位时间为 12.6 秒；共享前缀为 1,024 个 token 时则为 0.47 秒。</p>
-        <p><strong>启动间隔很短。</strong>未启用 CUDA graphs 时，每次 kernel 启动都要由主机发起。L4 单用户每步约 60 ms，启动间隔只增加 0.47 ms。相比读取权重的时间，启动路径影响很小。</p>
+        <p><strong>读取字节更少，单步速度更快。</strong>L4 上的 FP8 权重为 8.81 GB。单用户每步降至 39.65 ms，释放的内存让 KV 缓存池从 24,094 扩大到 142,369 个 token。64 个用户时，输出速度从 255.40 提升到 736.22 tok/s。</p>
+        <p><strong>缓存池决定哪些请求能运行。</strong>只有池中有空间时，调度器才会接纳请求。64 个用户同时请求时，BF16 缓存池只能容纳 37 个，其余请求需要等待。内存比例为 0.74 时，四个 2,048-token 前缀无法同时放入，首 token 中位时间为 12.2 秒；共享前缀为 1,024 个 token 时则为 0.49 秒。</p>
+        <p><strong>启动间隔很短。</strong>未启用 CUDA graphs 时，每次 kernel 启动都要由主机发起。L4 单用户每步约 60 ms，启动间隔只增加 0.49 ms。相比读取权重的时间，启动路径影响很小。</p>
       </div>
       <div class="gm-cta">
         <p>在你自己的 GPU 上测量。</p>
         <a class="gm-btn gm-btn--primary" href="manual-sglang-101.html">阅读 SGLang 101 手册</a>
-        <a class="gm-btn" href="/lesson?path=${encodeURIComponent("phases/17-infrastructure-and-production/09-production-quantization")}">生产环境中的量化</a>
+        <a class="gm-btn" href="/lessons/17-infrastructure-and-production/09-production-quantization/">生产环境中的量化</a>
       </div>
     </section>
   </main>
@@ -315,7 +323,7 @@ const html = `<!DOCTYPE html>
         <a href="about.html">关于</a>
         <a href="catalog.html">课程表</a>
         <a href="glossary.html">术语表</a>
-        <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new/choose" target="_blank" rel="noopener">反馈问题</a>
+        <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20inside-an-llm-serving-gpu%3A%20" target="_blank" rel="noopener">反馈问题</a>
       </div>
     </div>
   </footer>

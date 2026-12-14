@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "本课如何划分 2026 年的 LLM 可观测性市场？",
       "options": [
-        "Python 与 TypeScript",
-        "本地部署 与 云",
-        "开发平台（捆绑了评测/prompt/会话）与 网关/遥测工具",
-        "厂商 与 开源"
+        "以 Python 为先、深度支持 notebook 的工具，与以 TypeScript 为先的 Web 工具",
+        "部署在你 VPC 内的本地方案，与全托管的多租户云 SaaS",
+        "捆绑评测、prompt 和会话的开发平台，与网关/遥测工具",
+        "厂商托管的 SaaS 工具，与有社区支持的自托管开源工具"
       ],
       "correct": 2,
       "explanation": ""
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "相对于 Datadog 这类一体化可观测性技术栈，Arize AX 的主要规模化卖点是什么？",
       "options": [
-        "总是更贵",
-        "通过零拷贝的 Iceberg/Parquet 集成，在规模化场景下大约便宜 100 倍",
-        "便宜 10%",
-        "在每天 100 万事件以内免费"
+        "每种规模下都更贵，因为每条 trace 要存两种格式",
+        "零拷贝 Iceberg/Parquet 集成，规模化约便宜 100 倍",
+        "只便宜 10% 左右，几乎没有实质区别可言",
+        "每天 100 万事件以内免费，超出部分才开始计费"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "本课认为为了可移植性，哪一层是错误的埋点层？",
       "options": [
-        "使用 OpenTelemetry GenAI 语义约定",
-        "在你的 agent 框架内部埋点，因为这会把你与该框架耦合在一起",
-        "在成功请求上按 5% 采样",
-        "在 HTTP/OpenAI-SDK 层埋点"
+        "使用 OpenTelemetry GenAI 语义约定，这会把 trace 绑定到某个厂商",
+        "在你的 agent 框架内部埋点，这会把你与该框架耦合",
+        "对成功请求按 5% 采样",
+        "在 HTTP/OpenAI-SDK 层埋点，这会隐藏 token 计数"
       ],
       "correct": 1,
       "explanation": ""
@@ -55,9 +55,9 @@
       "question": "本课把哪一套 OpenTelemetry 约定认定为 2026 年各可观测性工具之间的互操作层？",
       "options": [
         "GenAI 语义约定（gen_ai.system、gen_ai.request.model、gen_ai.usage.input_tokens）",
-        "OTel HTTP 语义约定",
-        "OTel 数据库语义约定",
-        "OTel 消息（messaging）语义约定"
+        "OTel HTTP 语义约定（http.request.method、http.route、http.response.status_code）",
+        "OTel 数据库语义约定（db.system.name、db.operation.name、db.collection.name）",
+        "OTel 消息语义约定（messaging.system、messaging.operation.name、messaging.destination.name）"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么本课主张全量 trace 保留无法在超过每天 100 万请求时扩展？",
       "options": [
-        "厂商会阻止它",
-        "保留所需的存储成本超过了 LLM 调用本身；团队必须采样（例如 100% 错误、100% 高成本、5% 成功）",
-        "Phoenix 只支持 100 万条 trace",
-        "OpenTelemetry 对 trace 总量设有上限"
+        "账号每天超过 100 万请求后，厂商会阻止完整 trace 保留",
+        "保留的存储成本超过 LLM 调用本身，所以团队必须对成功请求采样",
+        "Phoenix 每个项目只支持 100 万条 trace，之后拒绝每个新 span",
+        "OpenTelemetry 的默认导出器把 trace 量限制在每天 100 万个 span"
       ],
       "correct": 1,
       "explanation": ""

@@ -20,7 +20,10 @@ test('every project and stage has readable, distinct HTML before JavaScript runs
       const route = `/project/${project.id}/${stage.id}/`;
       assert.ok(main.includes(`href="${route}"`), route + ' is discoverable without JavaScript');
       const html = read(route.slice(1) + 'index.html');
-      assert.ok(html.includes(`rel="canonical" href="https://aieng-zh.cn${route}"`), route);
+      // 第 1 阶段与总览页渲染相同，canonical 归总览页；其余阶段指向自身。
+      const canonical = stage === project.stages[0] ? `/project/${project.id}/` : route;
+      assert.ok(html.includes(`rel="canonical" href="https://aieng-zh.cn${canonical}"`), route);
+      assert.ok(html.includes(`property="og:url" content="https://aieng-zh.cn${canonical}"`), route);
       assert.ok(html.includes(`id="pjDoc" data-prerendered-stage="${stage.id}"`), route);
       assert.doesNotMatch(html, /正在加载项目|正在加载课程/, route);
       const source = fs.readFileSync(path.join(__dirname, '..', stage.doc), 'utf8');
@@ -69,4 +72,37 @@ test('figure providers resolve at the site root when a stage uses a nested URL',
     assert.ok(url.pathname.startsWith('/figures/projects/'), url.href);
     assert.ok(fs.existsSync(path.join(__dirname, url.pathname)));
   }
+});
+
+test('runtime SEO keeps the first stage canonical on the project overview', () => {
+  const source = read('projects.js');
+  const seo = source.slice(source.indexOf('  function difficultyLabel('), source.indexOf('\n  }\n', source.indexOf('  function difficultyLabel(')) + 4) +
+    source.slice(source.indexOf('  function updateProjectSeo('), source.indexOf('  async function renderProject('));
+  const project = projects.find(item => item.stages.length > 1);
+  const run = stage => {
+    const link = { href: '' };
+    const metas = {};
+    const structured = { textContent: JSON.stringify({ '@graph': [{}, { itemListElement: [] }] }) };
+    const document = {
+      title: '',
+      querySelector(selector) {
+        if (selector === 'link[rel="canonical"]') return link;
+        if (selector === 'script[data-project-seo]') return structured;
+        return metas[selector] || (metas[selector] = { content: '' });
+      },
+    };
+    const context = vm.createContext({ document, JSON });
+    vm.runInContext(seo, context);
+    context.updateProjectSeo(project, stage);
+    return { canonical: link.href, ogUrl: metas['meta[property="og:url"]'].content, data: JSON.parse(structured.textContent) };
+  };
+  const overview = `https://aieng-zh.cn/project/${project.id}/`;
+  const first = run(project.stages[0]);
+  assert.equal(first.canonical, overview);
+  assert.equal(first.ogUrl, overview);
+  assert.equal(first.data['@graph'][0].url, overview);
+  assert.equal(first.data['@graph'][1].itemListElement[3].item, `${overview}${project.stages[0].id}/`);
+  const second = run(project.stages[1]);
+  assert.equal(second.canonical, `${overview}${project.stages[1].id}/`);
+  assert.equal(run(null).canonical, overview);
 });

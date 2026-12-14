@@ -6,21 +6,21 @@
       "stage": "pre",
       "question": "Anthropic 如何区分工作流（workflow）和 agent？",
       "options": [
-        "工作流跑在 CPU 上；agent 需要 GPU",
-        "工作流是无状态的；agent 是有状态的",
-        "工作流是工程师拥有的预定义图；agent 是模型拥有的动态工具调度",
-        "工作流用 embedding；agent 用工具"
+        "工作流遵循工程师写的图；agent 让模型自行调度工具",
+        "工作流用 embedding 做检索；agent 的每个动作都用工具",
+        "工作流无状态；agent 有状态，在所有调用之间保留记忆",
+        "工作流跑在 CPU 服务器上；agent 的推理循环需要专用 GPU"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "工作流 = 工程师拥有的预定义代码路径；agent = 模型拥有那张图。"
     },
     {
       "stage": "pre",
       "question": "支撑全部五种模式的增强型 LLM 有哪三种能力？",
       "options": [
-        "Plan、execute、reflect",
-        "向量、KV、图",
-        "Embedding、微调、RAG",
+        "Plan、execute、reflect，作为内层循环反复进行",
+        "向量库、键值缓存和图数据库",
+        "Embedding、微调，以及对私有文档的 RAG",
         "搜索（检索）、工具（动作）、记忆（持久化）"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "并行化（parallelization）有哪两种形态？",
       "options": [
-        "分区（sectioning，不同的块）和投票（voting，对同一 prompt 调用 N 次再聚合）",
-        "有状态和无状态",
-        "热和冷",
-        "同步和异步"
+        "分区（不同的块）和投票（同一 prompt 调用 N 次）",
+        "有状态和无状态，取决于是否保留历史",
+        "热和冷，取决于模型是否已加载",
+        "同步和异步，取决于调用是否会阻塞调用方的执行"
       ],
       "correct": 0,
       "explanation": "并行化是分区或投票；两者都扇出 N 个调用并聚合。"
@@ -66,22 +66,22 @@
       "stage": "post",
       "question": "按本课所说，什么时候工作流胜过 agent？",
       "options": [
-        "在可预测、有成本边界或有合规边界的任务上，图可以被枚举和审计",
-        "总是",
-        "只在 GPU 上",
-        "只在聊天时"
+        "在聊天产品中，简短的固定回复胜过任何模型主导的循环",
+        "总是，因为固定的图在每个任务和预算下都胜过模型主导的循环",
+        "在 GPU 主机上，批处理使固定的图步骤比 agent 步骤更便宜",
+        "在可预测、成本有界、图可被枚举和审计的任务上"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "工作流更便宜、更易调试、可审计；当步骤可知时就选它。"
     },
     {
       "stage": "post",
       "question": "本课推荐的默认起点是什么？",
       "options": [
-        "构建一个自定义 MCTS",
-        "微调模型",
-        "一个多 agent 框架",
-        "直接 API 调用；只在持久状态、actor 并发或角色模板能值回其成本时才加框架"
+        "在写任何编排代码前，先在自己的任务数据上微调模型",
+        "发布前在候选计划和工具调用上构建自定义 MCTS 搜索",
+        "一开始就用带 planner、worker 和 reviewer agent 的多 agent 框架",
+        "直接 API 调用；只在持久状态、actor 或角色值回成本时才加框架"
       ],
       "correct": 3,
       "explanation": "Schluntz 和 Zhang：从简单开始；只在有正当理由时才增加框架复杂度。"

@@ -45,7 +45,7 @@ test('problem pages use Chinese metadata, the statement and the starter', () => 
     assert.match(html, new RegExp(`<link rel="canonical" href="https://aieng-zh.cn/practice/${problem.id}">`));
     assert.match(html, /<h2 id="task"/);
     assert.match(html, /data-editor-input/);
-    assert.ok(html.includes(`/lesson?path=${encodeURIComponent(problem.meta.lesson)}`), `${problem.id} does not link its lesson`);
+    assert.ok(html.includes(`href="/lessons/${problem.meta.lesson.replace(/^phases\//, '')}/"`), `${problem.id} does not link its lesson`);
     if (problem.meta.cheatsheet) assert.ok(html.includes(`/cheatsheets/${problem.meta.cheatsheet}`));
     assert.match(html, /"@type":"LearningResource"/);
     assert.match(html, /data-pyodide="https:\/\/cdn\.jsdelivr\.net\/pyodide\/v314\.0\.7\/full\/"/);
@@ -141,7 +141,7 @@ test('clean URLs route to the practice pages and the run data is not indexed', (
 });
 
 test('the menu, the footers and the hub pages link to the practice pages', () => {
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'lib', 'site-navigation.js'), 'utf8'), /\{ href: 'practice', label: '编程练习' \}/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'lib', 'site-navigation.js'), 'utf8'), /\{ href: 'practice', label: '编程练习', priority: true \}/);
   assert.match(fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), /编程练习/);
   assert.match(fs.readFileSync(path.join(__dirname, 'build-hubs.js'), 'utf8'), /\['\/practice', '编程练习'\]/);
 });

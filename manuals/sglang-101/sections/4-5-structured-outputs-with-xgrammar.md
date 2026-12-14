@@ -6,6 +6,8 @@
 
 读完本节，你能用 JSON schema、正则表达式或 EBNF 语法约束输出，也能解释 mask 的成本、读取语法队列，判断生成后还需检查什么。
 
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自上游在 SGLang 0.5.22 上的运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 直观的修复为什么行不通 {#s-structured-outputs-with-xgrammar-the-obvious-fix-and-why-it-fails}
 
 直观做法是生成后验证，失败就重试。它能工作，但依然很慢。它也会在你最关心的情况下失效：温度 0 时，重试相同 prompt 只会再次返回同一条错误回复。
@@ -14,14 +16,14 @@
 
 ## SGLang 做了什么 {#s-structured-outputs-with-xgrammar-what-sglang-does}
 
-请求在采样参数中携带一种约束：`json_schema`、`regex`、`ebnf` 或 `structural_tag`。OpenAI chat API 会将 `response_format` 映射到同样的字段。`--grammar-backend` 选择编译引擎，v0.5.22 默认 `xgrammar`，其余选项为 `outlines`、`llguidance` 和 `none`。
+请求在采样参数中携带一种约束：`json_schema`、`regex`、`ebnf` 或 `structural_tag`。OpenAI chat API 会将 `response_format` 映射到同样的字段。`--grammar-backend` 选择编译引擎，1.0.0 默认 `xgrammar`，其余选项为 `outlines`、`llguidance` 和 `none`。
 
 ```figure
 id: fig-4-8
 kind: flow
 title: 一个约束请求：从到达到采样
 claim: 请求在语法队列等待时，schema 在线程池中编译一次，之后每个 decode 步骤都对 logits 应用 mask。
-caption: 从左向右读。缓存 key 为约束类型和文本，命中缓存可跳过线程池。依据 v0.5.22 的 GrammarManager 与 ModelRunner._preprocess_logits。
+caption: 从左向右读。缓存 key 为约束类型和文本，命中缓存可跳过线程池。依据 v1.0.0 的 GrammarManager 与 ModelRunner._preprocess_logits。
 ```
 
 1. **查找。** 语法管理器用约束类型和文本构造 key，例如 `("json", schema)`。如果 key 对应的已编译语法在缓存中，就立即返回。
@@ -34,9 +36,9 @@ Apple silicon 上，MLX runtime 只有使用 `--mlx-enable-sampling` 才应用�
 
 **语法队列：** 语法仍在编译的请求列表。`/metrics` 用 `sglang:num_grammar_queue_reqs` 导出其长度。
 
-## v0.5.22 未启用 jump-forward {#s-structured-outputs-with-xgrammar-jump-forward-is-not-active-at-v0-5-22}
+## SGLang 1.0 没有 jump-forward {#s-structured-outputs-with-xgrammar-jump-forward-is-not-active-at-v0-5-22}
 
-SGLang 论文描述过 jump-forward 解码。语法只允许一种续写时，例如固定文本 `{"name": "`，服务器无需运行模型就写出它。v0.5.22 的语法类仍有 jump-forward 方法，但搜索 runtime 后，语法类之外找不到调用者。调度器没有使用它们，所以即使处于固定文本中，也应预期每个 token 都要一次前向传播。这是代码阅读结论，我们没有运行计时测试。
+SGLang 论文描述过 jump-forward 解码。语法只允许一种续写时，例如固定文本 `{"name": "`，服务器无需运行模型就写出它。0.5.22 的语法类仍有 jump-forward 方法，但语法类之外没有任何代码调用它们。1.0.0 删除了这些方法 {{code}}。即使处于固定文本中，也应预期每个 token 都要一次前向传播。这是代码阅读结论，我们没有运行计时测试。
 
 ## 应该测什么 {#s-structured-outputs-with-xgrammar-what-to-measure}
 
@@ -83,4 +85,4 @@ Schema 限制了结构，没有约束事实。约束回复说“NVIDIA A100”�
 - 在负载下增加新 schema 时，观察 sglang:num_grammar_queue_reqs。
 ```
 
-来源： capture/out/serve-help.txt, capture/gpu/out-gb10/structured.txt, capture/gpu/structured_probe.py, python/sglang/srt/constrained/grammar_manager.py (process_req_with_grammar, get_ready_grammar_requests), constrained/base_grammar_backend.py, constrained/xgrammar_backend.py, model_executor/model_runner.py (_preprocess_logits), sampling/sampling_params.py, arg_groups/serving_hook.py (handle_grammar_backend), arg_groups/choices.py (GRAMMAR_BACKEND_CHOICES), observability/metrics_collector.py（v0.5.22）; SGLang 论文（arXiv 2312.07104）; issue #37707、#38863; Varad More 的实践报告（2026-04-22）.
+来源： capture/out/serve-help.txt, capture/gpu/out-gb10/structured.txt, capture/gpu/structured_probe.py, python/sglang/srt/constrained/grammar_manager.py (process_req_with_grammar, get_ready_grammar_requests), constrained/base_grammar_backend.py, constrained/xgrammar_backend.py, model_executor/model_runner.py (_preprocess_logits), sampling/sampling_params.py, arg_groups/serving_hook.py (handle_grammar_backend), arg_groups/choices.py (GRAMMAR_BACKEND_CHOICES), observability/metrics_collector.py（v1.0.0）; SGLang 论文（arXiv 2312.07104）; issue #37707、#38863; Varad More 的实践报告（2026-04-22）; 捕获文件录制于 SGLang 0.5.22; 正文提到 0.5.22 行为时，依据 v0.5.22 的同一批文件; SGLang v1.0.0 发布说明.

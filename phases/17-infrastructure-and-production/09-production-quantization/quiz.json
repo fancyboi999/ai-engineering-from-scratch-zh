@@ -18,36 +18,36 @@
       "stage": "check",
       "question": "当在 vLLM 中需要 multi-LoRA 时，本课为数据中心 GPU 服务挑选的格式是哪一种？",
       "options": [
+        "NVFP4",
         "GGUF Q4_K_M",
-        "AWQ",
-        "配合 Marlin 内核的 GPTQ",
-        "NVFP4"
+        "配合融合 GEMM 内核的 AWQ",
+        "配合 Marlin 内核的 GPTQ"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "AWQ 中「我的模型现在只有 4 GB 了」这个陷阱是什么？",
       "options": [
-        "AWQ 只缩小权重；KV 缓存和激活是独立的，在生产批次规模下可能额外增加 30-50 GB",
-        "AWQ 实际上并不会缩小权重",
+        "AWQ 与 vLLM 不兼容，量化检查点启动时加载失败",
+        "AWQ 缩小权重，但 KV 缓存和激活是独立的，会额外增加几十 GB",
         "AWQ 需要 INT8 的 KV 缓存",
-        "AWQ 与 vLLM 不兼容"
+        "AWQ 不会缩小磁盘上的权重，加载时检查点仍接近 FP16 大小"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "为什么用通用网页文本校准 AWQ 会损害领域模型？",
       "options": [
-        "它只在 AMD GPU 上工作",
-        "它会禁用 Marlin 内核",
-        "它会增大模型尺寸",
-        "算法在「该保护哪些权重」上做出了错误决策，从而拉低领域准确率（例如在 HumanEval 上掉几个 Pass@1 点）"
+        "它保护了错误的权重，让领域准确率掉了几个 HumanEval Pass@1 点",
+        "它会禁用 Marlin 内核，量化模型退回到缓慢的反量化",
+        "它为每层额外存储缩放张量，从而增大模型尺寸",
+        "它只能在 AMD GPU 上工作，在 NVIDIA 硬件上失败"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": ""
     },
     {

@@ -6,12 +6,12 @@
       "stage": "pre",
       "question": "这个毕业项目产出什么？",
       "options": [
-        "一篇研究论文",
-        "一个监控仪表盘",
-        "一个带版本的、可直接放入的目录（agent-workbench-pack/），含七个面，外加一个能幂等铺设它们的 bin/install.sh",
-        "一个新的 LLM"
+        "一篇研究论文，在三个基准上比较工作台 agent 和基线 agent",
+        "一个监控仪表盘，按次运行绘制 token 花费、延迟和门裁决",
+        "一个基于工作台轨迹微调的新 LLM，让它遵循 AGENTS.md 规则",
+        "一个带版本的可直接放入的目录，含七个面和 bin/install.sh"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "这个包是配方；每次安装是一份上桌的菜。"
     },
     {
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么这个包携带一个 VERSION 文件？",
       "options": [
-        "为了 SEO",
-        "为了追踪 agent 智商",
-        "需要迁移的 schema/脚本变更升主版本；新增升次版本；仅文档升补丁版本；目标 repo 记录它是对照哪个版本安装的",
-        "为了在 Hacker News 上打广告"
+        "为了 SEO，让包的仓库页面在 agent 工作台相关搜索里排名更高",
+        "为了追踪 agent 智商，用公开推理基准给每个包版本打分",
+        "迁移用主版本，新增用次版本，文档用补丁版本；目标 repo 记录所装版本",
+        "为了在 Hacker News 上打广告，帖子标题带版本号能拿更多赞"
       ],
       "correct": 2,
       "explanation": "与 npm、Cargo、pyproject.toml 形态相同；VERSION 是契约，不是营销。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在这个包里，跨工具分发长什么样？",
       "options": [
-        "硬编码每个工具的路径",
-        "为每个工具手动复制",
-        "一个源文件加符号链接（ln -s AGENTS.md CLAUDE.md、.cursor/rules/、.github/copilot-instructions.md），使同一来源扇出到每个编码 agent",
-        "每个工具一处厂商锁定"
+        "每个工具一处厂商锁定，栈里每个编码 agent 单独付费授权",
+        "把文件手动复制到每个工具的配置文件夹，每周手动保持同步",
+        "一个源文件加符号链接，扇出到每个 agent",
+        "把每个工具的路径硬编码进安装脚本，每支持一个 agent 一个分支"
       ],
       "correct": 2,
       "explanation": "Nx 的 nx ai-setup 是参考；这个包的安装器用符号链接做同样的事。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "本课建议卸载器（uninstaller）如何行为？",
       "options": [
-        "禁用 git",
-        "遇到非平凡状态就拒绝；绝不删除用户的 agent_state.json、task_board.json 或 outputs/；只移除 schemas、scripts、docs 和 AGENTS.md（可选退出）",
-        "只删 docs",
-        "删除一切，包括状态"
+        "对该 repo 禁用 git 并删除 .git 文件夹，让包碰不到历史",
+        "遇到非平凡状态就拒绝；保留状态文件和 outputs/，只移除其余部分",
+        "只删 docs 文件夹，所有脚本、schema 和状态文件原样留在磁盘上",
+        "删除一切包括状态，让目标 repo 恰好回到安装前的文件树"
       ],
       "correct": 1,
       "explanation": "状态属于用户；这个包不拥有它。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "什么东西被排除在这个包之外？",
       "options": [
-        "Schemas",
-        "Scripts",
-        "安装器",
-        "项目特定的任务、厂商 SDK 调用、团队入职文字——这个包与框架无关，应与入职材料并列、而非嵌入其中"
+        "为每个新会话验证状态、运行探针并生成交接包的脚本",
+        "每个 repo 里状态文件、任务板和反馈记录的 schema",
+        "铺设各个面的安装器，以及移除它们的卸载器",
+        "项目特定的任务、厂商 SDK 调用和入职文字；这个包与框架无关"
       ],
       "correct": 3,
       "explanation": "任务属于目标 repo 的任务板，而非这个包；厂商 SDK 调用会把包锁死到一个框架上。"
@@ -78,10 +78,10 @@
       "stage": "post",
       "question": "这个包通过什么渠道一次性发布到众多编码 agent？",
       "options": [
-        "邮件附件",
-        "只有 GitHub release notes",
-        "SkillKit 式分发（skillkit install agent-workbench-pack）从单一来源把它铺设到 32 个 AI agent 上",
-        "手动复制"
+        "给每个 agent 的维护者发邮件附件，附上手动安装步骤",
+        "只发 GitHub release notes，由每个 agent 的维护者自己找来复制文件",
+        "SkillKit 式分发：skillkit install 从一个来源覆盖 32 个 agent",
+        "在每台开发机上把文件夹手动复制进每个 agent 的配置目录"
       ],
       "correct": 2,
       "explanation": "包仓库是真相来源；SkillKit 是分发渠道；厂商锁定随之瓦解。"

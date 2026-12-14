@@ -18,12 +18,12 @@
       "stage": "check",
       "question": "2025 年的哪个事件使新项目不再默认选用 TGI？",
       "options": [
-        "TGI 放弃了 CUDA 支持",
-        "TGI 于 2025 年 12 月 11 日进入维护模式 —— 此后只做 bug 修复",
-        "TGI 被 Anthropic 收购",
-        "TGI 涨价了"
+        "TGI 于 2025 年 12 月 11 日进入维护模式，此后只修 bug",
+        "Hugging Face 在 2025 年把服务器改为付费许可后，TGI 涨价了",
+        "TGI 在 2025 年被 Anthropic 收购，并入其推理栈",
+        "TGI 在 2025 年的版本里放弃了 CUDA 支持，转向 ROCm 加速器"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": ""
     },
     {
@@ -32,10 +32,10 @@
       "options": [
         "Apple M4",
         "AMD MI300X",
-        "NVIDIA Hopper",
-        "仅 CPU（无加速器）"
+        "仅 CPU（无加速器）",
+        "配 HBM3 显存的 NVIDIA Hopper GPU"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "本课推荐在相同的 GGUF 或 HF 权重上采用什么样的「开发到生产」流水线？",
       "options": [
-        "开发用 Ollama，预发用 llama.cpp，生产用 vLLM（前缀密集型则用 SGLang）",
-        "从头到尾只用 TRT-LLM",
-        "处处都用 TGI",
-        "开发用 Ollama，生产也用 Ollama"
+        "开发用 Ollama，预发用 llama.cpp，生产用 vLLM 或 SGLang",
+        "开发、预发、生产只用 TRT-LLM，每种 GPU 型号各构建一次",
+        "开发、预发和生产都用 TGI，共用一个容器镜像",
+        "开发和生产都用 Ollama，在同一个负载均衡器后横向扩展"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么不建议在共享的生产环境中使用 Ollama？",
       "options": [
-        "它只能在 Windows 上运行",
-        "它无法加载 GGUF",
-        "它是闭源的",
-        "Go 的 HTTP 序列化带来额外开销，并发管理比 vLLM 更简陋，且 OpenTelemetry 支持滞后"
+        "它只能在 Windows 上运行，因为运行时依赖 DirectML",
+        "它无法加载 GGUF 文件，模型必须先转成 safetensors",
+        "它是闭源的，团队无法审计服务路径，也无法打补丁修复",
+        "Go 的 HTTP 序列化有开销，并发控制更简单，OTel 支持滞后"
       ],
       "correct": 3,
       "explanation": ""

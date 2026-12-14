@@ -214,9 +214,9 @@
 :root[data-poster] .site-header, :root[data-poster] .site-footer, :root[data-poster] .gm-toolbar, :root[data-poster] .gm-left, :root[data-poster] .gm-right, :root[data-poster] .gm-readouts, :root[data-poster] .gm-flash, :root[data-poster] .gm-why, :root[data-poster] .gm-idea, :root[data-poster] .gm-look, :root[data-poster] .gm-hintbar, :root[data-poster] .gm-step, :root[data-poster] .gm-now, :root[data-poster] .skip-link { display: none !important; }
 :root[data-poster] .gm-screen { display: block; height: auto; min-height: 0; padding: 0; }
 :root[data-poster] .gm { padding: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; }
-:root[data-poster] .gm-hero { position: absolute; left: 56px; top: 64px; width: 440px; padding: 0; z-index: 2; }
+:root[data-poster] .gm-hero { position: absolute; left: 56px; top: 64px; width: 384px; padding: 0; z-index: 2; }
 :root[data-poster] .gm-hero-row { display: block; }
-:root[data-poster] .gm h1 { font-size: 3rem; margin-bottom: 22px; }
+:root[data-poster] .gm h1 { font-size: 3rem; margin-bottom: 22px; word-break: keep-all; }
 :root[data-poster] .gm-hook { font-size: 1.24rem; }
 :root[data-poster] .gm-sub { display: block; margin: 10px 0 0; font-size: 0.86rem; }
 :root[data-poster] .gm-hero::after { content: "aieng-zh.cn · 交互模拟"; display: block; margin-top: 96px; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--blueprint); }
@@ -345,7 +345,6 @@
 :root[data-render] *, :root[data-render] *::before, :root[data-render] *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .gm-stepbtn[data-status="next"] { animation: none; } }
 @media (max-width: 1100px) { .gm-steps { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
-:root[data-poster="m"] body { zoom: 1; }
 :root[data-poster] .gm-center { right: 16px; top: 150px; width: 720px; }
 :root[data-poster="m"] .gm-center { right: auto; left: 50%; transform: translateX(-50%); width: 1180px; top: 50px; }
 :root[data-poster] .gm-figure { min-height: 0; }

@@ -6,48 +6,48 @@
       "stage": "pre",
       "question": "支撑 SGLang KV 缓存复用的核心数据结构是什么？",
       "options": [
-        "一棵基数树（radix tree），每个节点拥有一段 token 范围及其 KV 块",
-        "一个以完整 prompt 为键的哈希表",
-        "一个以请求 id 为键的跳表（skip list）",
-        "一棵存放 attention 分数的 B 树"
+        "一棵 attention 分数的 B 树，叶子存放缓存的 softmax 行",
+        "一个以完整 prompt 字符串为键的哈希表，各存一条 KV 记录",
+        "一个以请求 id 为键的跳表，每个请求一条 KV 记录",
+        "一棵基数树，每个节点拥有一段 token 范围及其 KV 块"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "为什么 FCFS 调度对 SGLang 上的前缀密集型流量是错误的？",
       "options": [
-        "FCFS 可能在下一个长前缀请求到来之前就把热门前缀分支驱逐掉，从而破坏基数树的复用",
+        "FCFS 需要有序的 ROCm stream 队列",
         "FCFS 与 PagedAttention 不兼容",
-        "FCFS 只在 AMD GPU 上工作",
-        "FCFS 是 SGLang 推荐的策略"
+        "FCFS 会让长 prompt 饿死，因为调度器每步都先挑最短的请求",
+        "它可能在下一个长前缀请求命中前驱逐热门前缀分支，破坏复用"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "SGLang 的缓存感知调度器使用什么粒度的驱逐来匹配基数树的形状？",
       "options": [
-        "仅按请求",
-        "随机驱逐",
-        "整条分支，从最短被使用的叶子节点开始",
-        "单个 token"
+        "单个 token，从最旧的缓存项开始",
+        "整条分支，从最短被使用的叶子开始",
+        "按请求，丢弃最旧的已完成请求",
+        "在整棵树上随机驱逐缓存块"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "对工程师而言，保持基数树共享前缀可被发现的最直接手段是什么？",
       "options": [
-        "调低 GPU 显存利用率旋钮",
-        "始终使用静态批处理",
-        "禁用连续批处理",
-        "固定 prompt 模板的顺序，让不可变内容（system、tools、schema）始终排在最前面"
+        "调低 GPU 显存利用率旋钮，给基数树留出更多余量",
+        "排好 prompt 模板顺序，让不可变内容排在最前",
+        "禁用连续批处理，让每个请求独立保留自己的前缀缓存",
+        "使用静态批处理，让批次里每个请求共享一个固定的 padding 前缀"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": ""
     },
     {
@@ -55,9 +55,9 @@
       "question": "本课认为 RadixAttention 在哪种负载模式下不会带来优势？",
       "options": [
         "使用独特 prompt、没有共享 system prompt 的单次生成",
-        "带有共享检索前言的 RAG",
-        "共享工具 schema 的 agent",
-        "带有重复开场白的语音负载"
+        "每次通话开头重复同一段开场白的语音负载",
+        "在会话每一轮都复用共享工具 schema 的 agent",
+        "给每个查询前置同一份共享检索前言的 RAG 流水线"
       ],
       "correct": 0,
       "explanation": ""

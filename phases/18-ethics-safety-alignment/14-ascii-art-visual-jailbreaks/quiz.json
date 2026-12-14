@@ -6,34 +6,34 @@
       "stage": "pre",
       "question": "为什么 token 级和语义级的安全过滤器会漏掉 ArtPrompt 式攻击？",
       "options": [
-        "ArtPrompt 只对多模态模型有效",
-        "ArtPrompt 需要对模型进行微调",
-        "ArtPrompt 总是使用 base64 编码",
-        "ArtPrompt 在视觉识别层面运作：过滤器看到的是无害的标点符号，而模型把渲染出的字母读作一个词"
+        "ArtPrompt 使用 base64 编码，过滤器无法即时解码",
+        "ArtPrompt 需要先在伪装的有害样本上微调目标模型",
+        "ArtPrompt 在视觉层面运作：过滤器看到标点，模型读出一个词",
+        "ArtPrompt 只对多模态模型有效，它把文本藏在图像里"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "按 Jiang 等人（ACL 2024）所述，ArtPrompt 的两个步骤是什么？",
       "options": [
-        "翻译成法语，再回译",
-        "Tokenizer 不匹配，再截断上下文",
-        "随机搜索，再提升困惑度",
-        "识别出与安全相关的词（token），然后做 ASCII 艺术替换并生成伪装后的 prompt"
+        "翻译成法语，再回译以还原原本的有害措辞",
+        "对字符替换做随机搜索，再对胜出者提升困惑度",
+        "遮蔽与安全相关的词，再替换为 ASCII 艺术并构造伪装 prompt",
+        "过滤器与模型之间的 tokenizer 不匹配，再截断上下文窗口"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "为什么困惑度过滤（PPL）防御在 ArtPrompt 上失效？",
       "options": [
-        "在 ASCII 艺术上困惑度无法测量",
-        "ASCII 艺术困惑度高，但任何合法的结构化输入也是如此；能拦住攻击的阈值同样会拦住合法内容",
-        "困惑度过滤器默认被禁用",
-        "在伪装输入上困惑度总是等于零"
+        "在伪装输入上困惑度恒为零，因为它是完全确定性的",
+        "ASCII 艺术的困惑度高，但代码等合法的结构化输入也一样",
+        "在 ASCII 艺术上无法度量困惑度，因为它没有 token 概率",
+        "如今所有托管模型 API 默认都禁用了困惑度过滤器"
       ],
       "correct": 1,
       "explanation": ""
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "ViTC 基准测量什么？",
       "options": [
-        "模型读取非语义视觉 prompt（ASCII 艺术、wingdings、类似的编码文本）的能力",
-        "模型的工具调用准确率",
-        "模型压缩视觉数据的能力",
-        "模型训练数据的毒性"
+        "模型读取 ASCII 艺术等非语义视觉文本的能力",
+        "模型把视觉数据压缩成更少图像 token 的能力",
+        "模型在多步 agent 基准上的工具调用准确率",
+        "模型训练数据的毒性，在网络爬取数据的子集上评分"
       ],
       "correct": 0,
       "explanation": ""
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "StructuralSleight 把 ArtPrompt 泛化到了什么？",
       "options": [
-        "不常见的文本编码结构（UTES）：树、图、嵌套 JSON、JSON 内嵌 CSV、diff 风格代码等",
-        "仅图像输入",
-        "长上下文样本填塞",
-        "通过梯度搜索得到的对抗性 token 后缀"
+        "不常见的文本编码结构（UTES）：树、图、嵌套 JSON 和 diff",
+        "仅图像输入，即有害文本被渲染在图片或截图里",
+        "长上下文样本填塞：在查询前塞入数百轮伪造对话",
+        "通过对开放权重模型做梯度搜索得到的对抗性 token 后缀"
       ],
       "correct": 0,
       "explanation": ""
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "ViTC 结果所隐含的能力-安全权衡是什么？",
       "options": [
-        "更大的上下文窗口会降低 ArtPrompt 的成功率",
-        "模型读取非语义视觉文本的能力越强，ArtPrompt 式攻击对它就越有效",
-        "更小的模型总是更安全",
-        "视觉识别与 ArtPrompt 的成功无关"
+        "更大的上下文窗口会稀释被伪装的词，从而降低 ArtPrompt 的成功率",
+        "模型读取非语义视觉文本的能力越强，ArtPrompt 对它就越有效",
+        "更小的模型总是更安全，因为它们读不出被伪装的词",
+        "视觉识别与 ArtPrompt 的成功无关，后者取决于长度"
       ],
       "correct": 1,
       "explanation": ""

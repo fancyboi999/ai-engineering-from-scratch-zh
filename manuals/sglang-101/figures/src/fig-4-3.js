@@ -4,7 +4,7 @@ const { figure } = require('../../../_shared/figkit.js');
 
 module.exports = figure('fig-4-3', {
   height: 456,
-  title: "v0.5.22 默认注意力后端",
+  title: "1.0 默认注意力后端",
   desc: "决策树按模型注意力类型分为左侧 MHA、右侧 MLA。MHA：因 issue 17411，Hopper 加 CUDA 12.3 用 fa3；Blackwell SM100 用 trtllm_mha，K/V 宽度不等则 fa4；AMD 用 aiter；Apple MPS 用 torch_native；其他 GPU 用 flashinfer，模型带 attention sinks 则 triton。MLA：Hopper 用 fa3；Blackwell 用 flashinfer，DeepSeek V3 覆盖为 trtllm_mla；AMD 在 16 或 128 KV head 时用 aiter；其余用 triton。",
 }, f => {
   const root = f.box({ x: 180, y: 20, w: 280, h: 46, hue: 'blue', title: 'get_default_attn_backend', sub: "未设置 --attention-backend" });

@@ -38,8 +38,8 @@
 | L1、L2、L3 | HiCache 三层：GPU 池、固定主机内存池和可选共享存储后端 | [3.5](#s-eviction-policies-and-hicache) |
 | Logprob | 服务器采样分布下，一个 token 的对数概率 | [4.6](#s-deterministic-inference-and-logprobs) |
 | Mamba 层 | 每个序列保存一份固定大小状态的状态空间层或线性注意力层 | [3.6](#s-hybrid-models-and-the-cache) |
-| 匹配率 | 新请求与网关树匹配的字符数，除以请求长度 | [6.4](#s-sgl-model-gateway) |
-| 内存释放 | `POST /release_memory_occupation` 按标签释放 GPU 内存，`POST /resume_memory_occupation` 恢复它 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| 匹配率 | 在 0.5.22 网关中，新请求与其树匹配的字符数除以请求长度。`sgl-router` 改为匹配 token | [6.4](#s-sgl-model-gateway) |
+| 内存释放 | `POST /release_memory_occupation` 按标签释放 GPU 内存，`POST /resume_memory_occupation` 恢复它。在 1.0 上两者都需要管理密钥 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 | 模型 world | 共同保存一份模型的 GPU 集合 | [6.1](#s-tp-size-dp-size-and-attn-dp-size) |
 | 多头潜在注意力（MLA） | DeepSeek 注意力，每 token 保存一个压缩潜在向量，代替每头的 key 和 value | [3.1](#s-kv-bytes-per-token-and-the-kv-pool) |
 | 原生 API | SGLang 端点，主要是 `POST /generate` | [2.5](#s-streaming-stop-strings-and-the-openai-api) |
@@ -48,7 +48,7 @@
 | 在线量化 | SGLang 在加载时转换全精度权重 | [4.3](#s-quantization) |
 | OpenAI API | 采用 OpenAI 格式的 `/v1/chat/completions`、`/v1/completions` 和 `/v1/models` 端点 | [2.5](#s-streaming-stop-strings-and-the-openai-api) |
 | 重叠调度 | 一个 batch 的 CPU 工作与另一个 batch 的 GPU 工作同时运行 | [2.4](#s-the-overlap-scheduler) |
-| 暂停与恢复 | `POST /pause_generation` 接收模式，默认 `abort` 会结束全部运行中请求 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| 暂停与恢复 | `POST /pause_generation` 接收模式，默认 `abort` 会结束全部运行中请求。在 1.0 上需要管理密钥 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 | 峰值并发请求数 | 基准运行一秒内，任意时刻活跃请求数的最大值 | [5.1](#s-sglang-benchmark-serving) |
 | 流水线并行（PP） | 完整层依次分配给不同 GPU，`--pp-size` 设置阶段数 | [6.1](#s-tp-size-dp-size-and-attn-dp-size) |
 | Prefill | 对完整 prompt 的前向传播，计算其 key、value 和首个输出 token | [1.3](#s-what-the-server-does-with-your-request) |
@@ -72,6 +72,6 @@
 | 双 batch 重叠（TBO） | 调度器将 batch 切成两个 micro-batch，一个运行注意力，另一个等待通信 | [6.2](#s-moe-serving-deepep-and-eplb) |
 | 验证前向传播（Verify pass） | 目标模型对全部提议 token 执行一次前向传播，接受最长匹配前缀并额外增加一个 token | [4.4](#s-speculative-decoding) |
 | 权重量化 | 用更少比特保存模型权重，例如 FP8、FP4 或 INT4 | [4.3](#s-quantization) |
-| 权重更新会话 | `begin_weight_update`、一次或多次 `update_weights_from_*` 调用，然后 `end_weight_update` | [7.2](#s-sglang-as-an-rl-rollout-engine) |
+| 权重更新会话 | `begin_weight_update`、一次或多次 `update_weights_from_*` 调用，然后 `end_weight_update`；在 1.0 上全部需要管理密钥 | [7.2](#s-sglang-as-an-rl-rollout-engine) |
 
 来源：sections/ 下各文件中的术语定义；front.md。

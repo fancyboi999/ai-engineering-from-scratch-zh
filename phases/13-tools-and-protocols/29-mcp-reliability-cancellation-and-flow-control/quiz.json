@@ -18,12 +18,12 @@
       "stage": "check",
       "question": "在 MCP 2026-07-28 中，客户端如何通过 stdio 取消正在进行的请求？",
       "options": [
+        "用正在运行的请求的 JSON-RPC ID 调用 tasks/cancel",
         "发送带有活动请求 ID 的 notifications/cancelled",
-        "关闭每请求一个的 SSE 流",
-        "向 MCP 端点发送 DELETE 请求",
-        "为 JSON-RPC ID 调用 tasks/cancel"
+        "针对该请求向 MCP 端点发送 DELETE 请求",
+        "关闭该请求对应的每请求一个的 SSE 流"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "stdio 没有按请求划分的响应流，因此客户端发送即发即弃的 notifications/cancelled 通知。"
     },
     {
@@ -42,12 +42,12 @@
       "stage": "check",
       "question": "每次空闲超时之前都持续有进度到达。哪一个截止时间仍必须终止失控的请求？",
       "options": [
-        "代理保活间隔",
-        "Task 轮询间隔",
-        "下一次分页游标过期时间",
-        "从请求开始算起的绝对最大超时"
+        "网关上配置的代理保活间隔",
+        "Task 记录中返回的 Task 轮询间隔",
+        "从请求开始算起的绝对最大超时",
+        "由 server 设定的下一次分页游标过期时间"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "有效进度可以重置空闲时钟，但绝对最大截止时间必须继续生效。"
     },
     {
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "一个订阅 SSE 流在数个进度事件后中断。哪种恢复计划符合 MCP 2026-07-28？",
       "options": [
-        "保留旧请求 ID，并假定没有丢失更新",
-        "从 Last-Event-ID 恢复，并重放每个正在进行的变更",
-        "打开新的 listen 请求，重新获取权威状态，并避免重放不安全的变更",
-        "打开一个 GET 事件流并恢复 Mcp-Session-Id"
+        "保留旧请求 ID，并假定中断期间没有丢失更新",
+        "从 Last-Event-ID 恢复，并在新流上重放每个正在进行的变更",
+        "打开新的 listen 请求，重新获取状态，并避免重放不安全的变更",
+        "打开一个 GET 事件流，恢复 Mcp-Session-Id，并继续旧请求"
       ],
       "correct": 2,
       "explanation": "现代 MCP 流不能通过 Last-Event-ID 恢复。恢复使用新请求，加上权威重新获取和显式的重试安全性。"

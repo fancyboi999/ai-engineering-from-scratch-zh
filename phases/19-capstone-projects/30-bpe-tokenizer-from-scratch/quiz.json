@@ -6,24 +6,24 @@
       "stage": "pre",
       "question": "byte-level BPE tokenizer 为什么要从 256 个符号的字母表开始？",
       "options": [
-        "这是支持英语的最小字母表",
-        "它恰好和大多数加速器上的 GPU warp 大小对齐",
-        "这样就不用存 merge table 了",
-        "这样能保证任何 UTF-8 输入都可以被表示，不需要先学任何 merge 规则"
+        "它保证在任何 merge 之前，所有 UTF-8 输入都能被表示",
+        "它与多数加速器和 CPU 上的 GPU warp 大小一致",
+        "它免去了推理时存储 merge table 的需要",
+        "这是支持英语的最小字母表"
       ],
-      "correct": 3,
+      "correct": 0,
       "explanation": "256 个原始 byte id 能覆盖所有可能的 UTF-8 输入。因为任何输入都可以表示为 byte 序列，所以永远不需要 unknown token。"
     },
     {
       "stage": "check",
       "question": "BPE 训练的每一步做了什么？",
       "options": [
-        "删除频率最低的 id 来缩小词表",
-        "随机拆分一个词并给它分配新 id",
-        "训练一个小型神经网络来给 subword 打分",
-        "统计语料中所有相邻 symbol pair 的频率，然后合并频率最高的那个"
+        "拆分语料中的一个随机词，并给各片段分配新 id",
+        "统计语料中相邻 pair 的频率，合并最频繁的一对",
+        "每步训练一个小型神经网络，给候选 subword 打分",
+        "每步移除最不常见的 id，从而缩小词表"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "每一步在整个语料中找到出现频率最高的相邻 pair，把它合并成一个新 symbol，并记录这条 merge 规则。"
     },
     {
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "为什么 decoder 永远不需要 unknown-token id？",
       "options": [
-        "每个学到的 token 都是两个已知 token 的拼接，递归到底就是单个 byte",
+        "每个学到的 token 都是两个已知 token 的拼接，直到单个 byte",
         "decoder 对 unknown id 总是返回空字符串",
-        "模型在采样时会拒绝 unknown id",
-        "encoder 在解码之前会剥离 unknown token"
+        "模型在推理采样时会拒绝 unknown id",
+        "encoder 在解码开始前就剥离了 unknown token"
       ],
       "correct": 0,
       "explanation": "每个 id 要么对应一个原始 byte，要么由两个先前已知的 id 组成。递归展开最终一定终止于 byte，byte 可以解码成 UTF-8。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "当目标词表大小增大时，同一句话的编码长度会怎样变化？",
       "options": [
-        "保持不变，因为每个 id 编码一个 byte",
-        "随词表大小线性增长",
-        "趋于减少，因为更大的词表能覆盖更多 subword",
-        "随机波动，因为 BPE 是非确定性的"
+        "它保持不变，因为每个 id 编码一个 byte 的文本",
+        "它随词表大小线性增长，因为 id 变得更长",
+        "它趋于缩短，因为更大的词表覆盖更多 subword",
+        "它随机波动，因为 BPE 的 merge 是非确定性的"
       ],
       "correct": 2,
       "explanation": "更大的词表学到了更多的 merge，常见 subword 会被合并成单个 id，编码序列因此变短。"

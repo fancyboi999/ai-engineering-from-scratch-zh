@@ -18,24 +18,24 @@
       "stage": "check",
       "question": "为什么本课用带 attention mask 加权的 mean pooling，而不是在序列轴上做简单 mean？",
       "options": [
-        "简单 mean 忽略了 batch 维度。",
-        "简单 mean 在 transformer 上数学上无定义。",
-        "mean pooling 按惯例必须 mask，即使没有 pad。",
-        "padding 位置会产生无关的 hidden state，拉偏 pooled 向量。"
+        "简单 mean 忽略 batch 维度，对所有样本一起求平均。",
+        "按惯例 mean pooling 必须 mask，即使没有 pad 位置。",
+        "padding 位置带入无关的 hidden state，稀释 pooled 向量。",
+        "对带 attention 的 transformer 输出，简单 mean 在数学上无定义。"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "padding token 不携带信号，但 body 仍然会为它们产生 hidden state。不做 mask 的话，padding 位置会污染 pooled representation，在一个 batch 中短序列 pad 到最长样本时尤其明显。"
     },
     {
       "stage": "check",
       "question": "`train_classifier` 中优化器用 `[p for p in model.parameters() if p.requires_grad]` 构造。这个写法保证了什么？",
       "options": [
-        "从只有可训练参数的子集构建 param group，这样 head-only 和 full-FT 两种情况共用同一条代码路径。",
-        "Adam 构造器要求这么写。",
-        "告诉 PyTorch 对冻结参数也做 autograd。",
-        "当 body 被冻结时静默忽略 head。"
+        "body 被冻结时静默忽略 head，以节省优化器内存。",
+        "Adam 构造器要求如此，它会直接拒绝冻结参数。",
+        "只优化可训练的子集，所以 head-only 和 full-FT 共用一条路径。",
+        "告诉 PyTorch 仍然对冻结参数做 autograd，用于记录日志。"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "优化器只更新其 param list 里的参数。按 requires_grad 过滤后，同一个训练函数能同时适用于两种策略；切换靠的是 freeze 调用，不是循环本身。"
     },
     {

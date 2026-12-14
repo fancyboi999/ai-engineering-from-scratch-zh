@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在评测框架的 JSONL 格式中，定义一个 task example 的四个字段是什么？",
       "options": [
-        "input 和 output",
-        "name, score, payload, vendor",
-        "id, prompt, targets, metric，以及一个可选的 extras 字典用于放指标需要的附加数据。",
-        "weights 和 bias"
+        "input, output, label, grader，以及放标注员备注的可选 notes 字典",
+        "model, temperature, seed, max_tokens，以及放采样配置的可选 config 字典",
+        "id, prompt, targets, metric，以及放指标附加数据的可选 extras 字典",
+        "name, score, payload, vendor，以及放单次调用耗时的可选 latency 字典"
       ],
       "correct": 2,
       "explanation": "JSONL 行就是契约。extras 字段让 code_exec 指标可以传 io_pairs 而不污染 prompt。"
@@ -18,34 +18,34 @@
       "stage": "pre",
       "question": "为什么 metric 函数签名是 (prediction, targets, extras) -> float？",
       "options": [
-        "它返回的是整数。",
-        "随意选择。",
-        "这是能同时处理单 target 字符串匹配、多 reference rouge-l 和带附加数据的 code_exec 的最小签名，同时保持分数在可比较的 [0.0, 1.0] 范围内。",
-        "它需要 model 对象。"
+        "它与 sklearn 的 scorer 签名一致，因此能直接传给 sklearn 的评估函数",
+        "能同时处理字符串匹配、多 reference rouge-l 和 code_exec 的最小签名",
+        "它需要 model 对象，这样预测有歧义时每个指标都能重新查询模型",
+        "它返回匹配 token 的整数个数，而不是 0 到 1 之间的分数"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "[0,1] 范围内的浮点数意味着 per-task 和 overall 分数都是可解释的平均值。extras 槽位是 code_exec 获取 io_pairs 的方式。"
     },
     {
       "stage": "check",
       "question": "code_exec 指标如何防御恶意预测？",
       "options": [
-        "它拒绝任何包含 def 的内容。",
-        "它在一个剥离了 __builtins__ 的命名空间里运行预测，只暴露少数安全名称；import 语句会失败因为 importer 不在作用域内。",
-        "它使用沙箱容器。",
-        "它没有防御。"
+        "它没有防御，因为框架信任预测，只靠 wall clock 超时来阻止滥用行为",
+        "它先扫描源码文本，拒绝任何包含 def、import 或 exec 的预测",
+        "它为每条预测启动一个禁用网络的全新沙箱容器，每次运行后销毁",
+        "用剥离了 __builtins__ 的字典运行，import 因 importer 不在作用域而失败"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "这节课的安全命名空间把 builtins 削减到少数几个名称。测试断言 import os 返回分数 0.0 而不是被执行。"
     },
     {
       "stage": "check",
       "question": "Model adapter 抽象带来了什么好处？",
       "options": [
-        "没有好处。",
-        "torch 要求它。",
-        "它让模型更快。",
-        "它是框架中唯一与模型相关的代码；换一个 adapter 指向新的供应商，task、metric、runner 和排行榜格式全都不用动。"
+        "运行时没有作用；它只是重命名供应商字段，让排行榜能打印模型名",
+        "torch.nn 要求它，这样打分时 adapter 才能在 CPU 和 GPU 之间移动",
+        "它通过跨 task 缓存重复 prompt 并共享 key cache 来加速模型",
+        "它是与模型相关的代码；换一个 adapter 指向新供应商，task、metric、runner 都不用动"
       ],
       "correct": 3,
       "explanation": "课程里的 ToyAdapter 是一个确定性的模式匹配器。一个面向真实供应商的 HttpAdapter 有同样的 generate(prompts) -> list[str] 接口。"
@@ -54,10 +54,10 @@
       "stage": "check",
       "question": "为什么排行榜 JSON 带一个类似 leaderboard.v1 的 schema 字符串？",
       "options": [
-        "随意的。",
-        "为了 SEO。",
-        "压缩文件用。",
-        "这样未来格式变更时升级版本号，下游 dashboard 可以据此分发处理逻辑而不是静默出错。"
+        "这样搜索引擎能索引排行榜页面，并按版本字符串给每次 run 排名",
+        "它告诉 loader 读取时使用哪种压缩编解码器，由版本后缀决定",
+        "它是每次 run 随机生成的 token，避免两个排行榜文件互相覆盖",
+        "格式变更时升级版本号，下游 dashboard 据此分发，而不是静默出错"
       ],
       "correct": 3,
       "explanation": "跟第 47 课 checkpoint payload 一样的套路。Schema 字段就是迁移钩子。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "看排行榜，overall_score 怎么算的？比较两次 run 时要注意什么？",
       "options": [
-        "正确数求和。",
-        "随机采样。",
-        "取最好的 task 分数。",
-        "Per-task 分数（各在 [0,1]）取平均；比较时还要 diff 分数变动的 task 的 per-example 预测，因为光看分数会掩盖到底哪些样例退步了。"
+        "最好的 task 分数；比较时还要检查最大值来自哪个 task，因为其余的会被完全忽略",
+        "每个 task 随机抽 100 个样例；比较时还要检查两次 run 的采样种子和样例是否相同",
+        "各 task 正确数之和；比较时还要检查两次 run 的 task 规模和样例数是否相同",
+        "各 task 分数（[0,1]）的平均；还要 diff 变动 task 的逐样例预测，因为分数会掩盖退步"
       ],
       "correct": 3,
       "explanation": "Per-task mean 的 mean 让每个 task 权重相等。用 --include-per-example 把预测级别的证据放在分数旁边，这样退步就看得到了。"

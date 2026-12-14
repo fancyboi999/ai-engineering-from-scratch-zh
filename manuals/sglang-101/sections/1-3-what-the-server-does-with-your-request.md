@@ -6,6 +6,8 @@
 
 读完本节，你能说出请求的两个阶段和评估服务的四项指标，也能说明 SGLang 控制什么、哪些事由模型和你负责。
 
+**实测版本：SGLang 0.5.22 与 1.0.0。** 本节的 Mac 日志和数字来自我们在 SGLang 0.5.22 上的运行，L4 日志和数字来自 SGLang 1.0.0。正文描述的命令和行为以 SGLang 1.0.0 为准。
+
 ## 两个阶段，两类成本 {#s-what-the-server-does-with-your-request-two-phases-with-two-different-costs}
 
 **Prefill：** 对整个 prompt 做前向传播，在一个批次中计算每个 prompt token 的 key 和 value，并生成首个输出 token。**Decode：** 逐个生成后续 token 的循环；每个请求的每个 token 都要做一次前向传播。
@@ -30,7 +32,7 @@ Median TTFT (ms):                        162.98
 Mean TPOT (ms):                          4.38      
 ```
 
-每个 prompt token 最多约耗时 0.32 ms，而每个输出 token 耗时 4.38 ms，在这台 Mac 上相差约 14 倍。0.32 ms 是上限，因为 TTFT 还包括排队和首个 decode 步骤。在记录中的 L4 上，Qwen3-8B 的差距约为 160 倍：512-token prompt 用时 189 ms，而每个输出 token 用时 60 ms。服务引擎可以共享或跳过 prefill 工作。对于 decode，它主要通过批处理，让一次权重读取服务多个请求。[第 4.4 节](#s-speculative-decoding)展示减少 decode 步数的另一种方法。
+每个 prompt token 最多约耗时 0.32 ms，而每个输出 token 耗时 4.38 ms，在这台 Mac 上相差约 14 倍。0.32 ms 是上限，因为 TTFT 还包括排队和首个 decode 步骤。在记录中的 L4 上，Qwen3-8B 在 SGLang 1.0.0 下的差距约为 160 倍：512-token prompt 用时 188 ms，而每个输出 token 用时 60 ms。服务引擎可以共享或跳过 prefill 工作。对于 decode，它主要通过批处理，让一次权重读取服务多个请求。[第 4.4 节](#s-speculative-decoding)展示减少 decode 步数的另一种方法。
 
 ```figure
 id: fig-1-1
@@ -51,7 +53,7 @@ caption: 从左向右读。两列来自同一次单请求基准运行。来源�
 
 前三者相互制约。更大批次提高吞吐量，却降低每个用户收到 token 的速度。大 prefill 块让长 prompt 更早完成，但它运行时会阻塞同批所有 decode。[第 5.1 节](#s-sglang-benchmark-serving)展示实际扫描中的权衡。
 
-SGLang 基准工具输出 TTFT、TPOT、ITL 和吞吐量。0.5.22 版本不输出 goodput，因此要从逐请求记录计算。[推理指标课](phases/17-infrastructure-and-production/08-inference-metrics-goodput)实现了这项计算。
+SGLang 基准工具输出 TTFT、TPOT、ITL 和吞吐量。在 1.0.0 中，传入以毫秒为单位的目标（例如 `--goodput ttft:1000 tpot:100`）后，它还会输出 goodput {{code}}。0.5.22 没有这个选项，所以我们的运行从逐请求记录计算 goodput。[推理指标课](phases/17-infrastructure-and-production/08-inference-metrics-goodput)实现了这项计算。
 
 ## SGLang 的职责边界 {#s-what-the-server-does-with-your-request-what-sglang-owns-and-what-it-does-not}
 
@@ -62,7 +64,7 @@ id: fig-1-2
 kind: layers
 title: SGLang 的职责
 claim: SGLang 负责分词、调度、KV 缓存和前向传播，模型与运维者负责质量、内存和路由。
-caption: 从客户端到权重，自上而下读。灰色层在 SGLang 外部。来源：v0.5.22 源码与 capture/out/server-default.log。
+caption: 从客户端到权重，自上而下读。灰色层在 SGLang 外部。来源：v1.0.0 源码与 capture/out/server-default.log。
 ```
 
 三件事仍在外部。模型决定答案内容。上游 Mac 上的 0.6B 模型被要求说出一个行星名，却回答了并非行星的 "Ardens"。SGLang 正确且快速地提供了这个答案，任何服务引擎都无法让模型自动答对。
@@ -81,8 +83,8 @@ source: capture/gpu/out-l4/server-default.log
 lang: text
 note: 第 1.1 节 /generate 请求的 prefill 行和响应行。
 ---
-[2026-10-17 14:43:41] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.82
-[2026-10-17 14:43:41] INFO:     127.0.0.1:58314 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-05 15:31:16 PID2560356] Prefill batch, #new-seq: 1, #new-token: 3, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2.76
+[2026-12-05 15:31:17] INFO:     127.0.0.1:38556 - "POST /generate HTTP/1.1" 200 OK
 ```
 
 `#new-token: 3` 与 `#cached-token: 2` 相加等于五个 prompt token。这组数字是 SGLang 输出中最有用的信息。[第 3.4 节](#s-prefix-friendly-prompts)仅用它们就能找到未命中缓存的 prompt。
@@ -110,4 +112,4 @@ caption: 自上而下读。数字来自第 1.1 节的 L4 请求。来源：captu
 - Prompt 共享前缀时可选 SGLang，不共享时先测量。
 ```
 
-来源： capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py 和 python/sglang/srt/entrypoints/http_server.py，v0.5.22; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default)
+来源： capture/out/bench-random-c1.txt, capture/out/generate.txt, capture/out/server-default.log, capture/gpu/out-l4/server-default.log; python/sglang/benchmark/serving.py 和 python/sglang/srt/entrypoints/http_server.py，v1.0.0; AIMultiple, "LLM Inference Engines" (https://aimultiple.com/inference-engines, 2026-01-25), capture/gpu/summary/l4.json (load.default); Mac 捕获文件记录于 SGLang 0.5.22，L4 捕获文件记录于 SGLang 1.0.0; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明

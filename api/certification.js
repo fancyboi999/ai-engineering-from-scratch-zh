@@ -1,5 +1,8 @@
 const fs = require('fs');
 const path = require('path');
+const { pageError, representation } = require('../lib/agent-http');
+const { withMarkdownDirective } = require('../lib/agent-directive');
+const { documentMarkdown } = require('../lib/html-markdown');
 
 const ORIGIN = 'https://aieng-zh.cn';
 const SEO_START = '<!-- AIFS:CERTIFICATION-SEO:START -->';
@@ -61,9 +64,17 @@ function queryNames(req) {
   return names;
 }
 
+// /certification.md 由 vercel.json 重写成 format=md，总是返回 Markdown。
+function markdownSuffix(req) {
+  let pathname = '';
+  try { pathname = new URL(req.url || '/', 'http://localhost').pathname; } catch (_) {}
+  return /\.md$/.test(pathname) || queryValue(req, 'format') === 'md';
+}
+
 function hasUnknownQuery(req) {
+  const suffix = markdownSuffix(req);
   return Array.from(queryNames(req)).some(function (name) {
-    return !CERTIFICATION_QUERY_NAMES.has(name);
+    return !CERTIFICATION_QUERY_NAMES.has(name) && !(suffix && name === 'format');
   });
 }
 
@@ -168,17 +179,71 @@ function certificationHead(entry, trackId, assets) {
   ].join('\n');
 }
 
+function trackLessonHref(lesson, trackId) {
+  const params = new URLSearchParams();
+  params.set('path', lesson.path);
+  params.set(
+    /^certifications\/[a-z0-9][a-z0-9-]*\/lessons\//.test(lesson.path) ? 'track' : 'fromTrack',
+    trackId
+  );
+  return `/lesson?${params.toString()}`;
+}
+
+function fillMount(html, id, content) {
+  if (!content) return html;
+  return html.replace(new RegExp(`(<div\\b[^>]*\\bid="${id}"[^>]*>)</div>`), function (_, open) {
+    return `${open}${content}</div>`;
+  });
+}
+
+const ASSESSMENT_KINDS = { diagnostic: '诊断', mock: '模拟考试', practice: '练习' };
+
+function domainsHtml(entry) {
+  const domains = Array.isArray(entry.domains) ? entry.domains : [];
+  return domains.map(function (domain) {
+    const objectives = Array.isArray(domain.objectives) ? domain.objectives : [];
+    const weight = domain.weight != null ? `${domain.weight}%` : '核心';
+    return `<h3>${escapeHtml(domain.name || domain.id)}（${escapeHtml(weight)}）</h3>${objectives.length ? `<ul>${objectives.map(function (objective) { return `<li>${escapeHtml(objective)}</li>`; }).join('')}</ul>` : ''}`;
+  }).join('');
+}
+
+function assessmentsHtml(entry) {
+  const assessments = Array.isArray(entry.assessments) ? entry.assessments : [];
+  return assessments.map(function (assessment) {
+    const facts = [ASSESSMENT_KINDS[assessment.kind] || assessment.kind, assessment.questionCount ? `${assessment.questionCount} 道题` : '', assessment.timeLimitMinutes ? `${assessment.timeLimitMinutes} 分钟` : ''].filter(Boolean).join(' · ');
+    const href = `/assessment?id=${encodeURIComponent(assessment.id)}`;
+    return `<h3><a href="${escapeHtml(href)}">${escapeHtml(assessment.title || '练习测试')}</a></h3>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}${assessment.summary ? `<p>${escapeHtml(assessment.summary)}</p>` : ''}`;
+  }).join('');
+}
+
+function studyPlansHtml(entry) {
+  const plans = Array.isArray(entry.studyPlans) ? entry.studyPlans : [];
+  return plans.map(function (plan) {
+    const facts = [plan.durationDays ? `${plan.durationDays} 天` : '', plan.hoursPerWeek ? `每周 ${plan.hoursPerWeek} 小时` : ''].filter(Boolean).join(' · ');
+    const milestones = Array.isArray(plan.milestones) ? plan.milestones : [];
+    return `<h3>${escapeHtml(plan.label || plan.id || '学习计划')}</h3>${facts ? `<p>${escapeHtml(facts)}</p>` : ''}${milestones.length ? `<ul>${milestones.map(function (step) { return `<li>${escapeHtml(step)}</li>`; }).join('')}</ul>` : ''}`;
+  }).join('');
+}
+
+// 认证路线页的领域、评估和学习计划由浏览器渲染；Markdown 版本先把它们填进挂载点再转换，最后列出全部课程。
+function certificationMarkdown(entry, trackId, html) {
+  const lessons = trackLessons(entry);
+  const footer = `[全部认证路线](${ORIGIN}/certifications.html) | [课程索引](${ORIGIN}/llms.txt)`;
+  let filled = fillMount(html, 'trackDomains', domainsHtml(entry));
+  filled = fillMount(filled, 'trackAssessments', assessmentsHtml(entry));
+  filled = fillMount(filled, 'trackStudyPlans', studyPlansHtml(entry));
+  const page = documentMarkdown(filled, canonicalForTrack(trackId), { title: entry.title }).replace(/\n\[课程索引\]\([^)]*\)\n$/, '');
+  const list = lessons.map(function (lesson, index) {
+    return `${index + 1}. [${lesson.title}](${ORIGIN}${trackLessonHref(lesson, trackId)})`;
+  });
+  return withMarkdownDirective([page, ...(list.length ? ['## 路线全部课程', '', ...list, ''] : []), footer, ''].join('\n'));
+}
+
 function certificationFallback(entry, trackId) {
   const lessons = trackLessons(entry);
   const visibleLessons = lessons.slice(0, 12);
   const lessonItems = visibleLessons.map(function (lesson) {
-    const params = new URLSearchParams();
-    params.set('path', lesson.path);
-    params.set(
-      /^certifications\/[a-z0-9][a-z0-9-]*\/lessons\//.test(lesson.path) ? 'track' : 'fromTrack',
-      trackId
-    );
-    const href = `/lesson?${params.toString()}`;
+    const href = trackLessonHref(lesson, trackId);
     return `<li><a href="${escapeHtml(href)}">${escapeHtml(lesson.title)}</a></li>`;
   }).join('');
   const remaining = lessons.length - visibleLessons.length;
@@ -190,29 +255,34 @@ function certificationFallback(entry, trackId) {
     `        <h1>${escapeHtml(entry.title)}</h1>`,
     excerpt || entry.description ? `        <p class="cert-track-summary">${escapeHtml(entry.description || excerpt)}</p>` : '',
     `        <p>这条免费社区学习路线按明确顺序组织了 ${lessons.length} 节实践课程，并连接原创诊断和练习。它不颁发证书，也不复刻受保护的考试题目。</p>`,
-    lessonItems ? `        <h2>路线课程</h2><ol>${lessonItems}</ol>` : '',
-    remaining > 0 ? `        <p>交互路线中还有 ${remaining} 节课程。</p>` : '',
-    `        <div class="cert-track-hero-actions"><a class="cert-action" href="/certifications.html">全部认证路线</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">打开交互路线</a></div>`,
+    lessonItems ? `        <h2 data-markdown-ignore>路线课程</h2><ol data-markdown-ignore>${lessonItems}</ol>` : '',
+    remaining > 0 ? `        <p data-markdown-ignore>交互路线中还有 ${remaining} 节课程。</p>` : '',
+    `        <div class="cert-track-hero-actions" data-markdown-ignore><a class="cert-action" href="/certifications.html">全部认证路线</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">打开交互路线</a></div>`,
     '      </div>',
   ].filter(Boolean).join('\n');
+}
+
+// 404、405、500 按 Accept 返回 HTML 错误页、Markdown 或 problem details。
+function sendError(req, res, status, code, title, detail) {
+  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
 }
 
 function errorPage(title, message) {
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch 中文版</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="恢复导航"><ul><li><a href="/certifications.html">认证路线</a></li><li><a href="/catalog.html">课程目录</a></li><li><a href="/sitemap.xml">站点地图</a></li><li><a href="/llms.txt">Agent 课程索引</a></li></ul></nav></main></body></html>`;
 }
 
-function send(res, method, status, body, cacheControl) {
+function send(res, method, status, body, cacheControl, type = 'text/html') {
   const payload = String(body || '');
   res.statusCode = status;
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Type', `${type}; charset=utf-8`);
   res.setHeader('Cache-Control', cacheControl);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Length', String(Buffer.byteLength(payload)));
   res.end(method === 'HEAD' ? '' : payload);
 }
 
-function sendRedirect(res, method, trackId) {
-  res.setHeader('Location', `/certification?id=${encodeURIComponent(trackId)}`);
+function sendRedirect(res, method, trackId, suffix) {
+  res.setHeader('Location', `/certification${suffix ? '.md' : ''}?id=${encodeURIComponent(trackId)}`);
   send(res, method, 308, '', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
 }
 
@@ -224,13 +294,17 @@ function createHandler(options) {
     const method = String(req.method || 'GET').toUpperCase();
     if (method !== 'GET' && method !== 'HEAD') {
       res.setHeader('Allow', 'GET, HEAD');
-      send(res, method, 405, errorPage('不支持该方法', '认证页面只接受 GET 或 HEAD。'), 'no-store');
+      sendError(req, res, 405, 'method_not_allowed', '不支持该方法', '认证页面只接受 GET 或 HEAD。');
       return;
     }
 
     const requestedId = queryValue(req, 'id') || queryValue(req, 'track');
+    const suffix = markdownSuffix(req);
+    const markdownRequested = suffix || representation(req.headers && req.headers.accept) === 'text/markdown';
+    res.setHeader('Vary', 'Accept, Accept-Encoding');
+    if (suffix) res.setHeader('X-Robots-Tag', 'noindex');
     if (!validTrackId(requestedId)) {
-      send(res, method, 404, errorPage('找不到认证路线', '这个路线 ID 不存在。请从认证目录、站点地图或课程目录继续。'), 'no-store');
+      sendError(req, res, 404, 'resource_not_found', '找不到认证路线', '这个路线 ID 不存在。请从认证目录、站点地图或课程目录继续。');
       return;
     }
 
@@ -242,20 +316,26 @@ function createHandler(options) {
       if (!manifest || !manifest.tracks || typeof manifest.tracks !== 'object') throw new Error('manifest-shape');
       const entry = resolveTrack(manifest.tracks, requestedId);
       if (!entry || !entry.id || !entry.title) {
-        send(res, method, 404, errorPage('找不到认证路线', '这个路线 ID 不在当前认证目录中。请从认证目录、站点地图或课程目录继续。'), 'no-store');
+        sendError(req, res, 404, 'resource_not_found', '找不到认证路线', '这个路线 ID 不在当前认证目录中。请从认证目录、站点地图或课程目录继续。');
         return;
       }
       const trackId = entry.id;
       const canonicalRequest = queryValue(req, 'id') === trackId && !queryValue(req, 'track');
       if (queryNames(req).has('legacy') || !canonicalRequest || hasUnknownQuery(req)) {
-        sendRedirect(res, method, trackId);
+        sendRedirect(res, method, trackId, suffix);
         return;
       }
       let html = replaceMarkedRegion(template, SEO_START, SEO_END, certificationHead(entry, trackId, assets));
       html = replaceMarkedRegion(html, FALLBACK_START, FALLBACK_END, certificationFallback(entry, trackId));
+      if (markdownRequested) {
+        res.setHeader('Content-Language', 'zh-CN');
+        if (suffix) res.setHeader('Link', `<${canonicalForTrack(trackId)}>; rel="alternate"; type="text/html"`);
+        send(res, method, 200, certificationMarkdown(entry, trackId, html), 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800', 'text/markdown');
+        return;
+      }
       send(res, method, 200, html, 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
     } catch (_) {
-      send(res, method, 500, errorPage('认证页面暂不可用', '认证页面组装失败，请先从认证目录继续。'), 'no-store');
+      sendError(req, res, 500, 'content_unavailable', '认证页面暂不可用', '认证页面组装失败，请先从认证目录继续。');
     }
   };
 }

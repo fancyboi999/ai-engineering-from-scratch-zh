@@ -1,10 +1,12 @@
 # 混合模型与缓存
 
-> 滑动窗口和 Mamba 层保存的状态，无法像逐 token 树那样在任意位置拆分，因此 v0.5.22 中许多缓存失败报告都来自混合模型。
+> 滑动窗口和 Mamba 层保存的状态，无法像逐 token 树那样在任意位置拆分，因此 0.5 系列中许多缓存失败报告都来自混合模型。
 
 团队部署混合线性注意力和全注意力层的模型，开启 HiCache，运行二十个命中主机层的请求。二十个答案都流畅，却回答了另一个 prompt。Usage 显示全量缓存 token，日志没有警告。
 
 读完本节，你能解释混合模型为何打破[基数树](#s-radixcache)的简单图景，并在用户替你试错前验证模型缓存。
+
+**实测版本：SGLang 0.5.22。** 本节的日志和数字来自我们在 SGLang 0.5.22 上的运行。正文描述的命令和行为以 SGLang 1.0.0 为准。
 
 ## 三种层状态 {#s-hybrid-models-and-the-cache-three-kinds-of-layer-state}
 
@@ -35,19 +37,21 @@ note: 默认配置启动日志两行。
 
 SWA 的树记录窗口 KV 被丢弃的位置，匹配在那里停止。`--swa-full-tokens-ratio` 设置 SWA 池相对完整池大小，默认为 `None`，由模型特定覆盖值设定。DeepSeek-V4 覆盖值为 0.1 {{code}}。
 
-Mamba 的树在部分节点存状态快照，请求复用时复制它。`--mamba-radix-cache-strategy` 选择快照保留方式：默认 `auto`，另有 `no_buffer`、`extra_buffer`、`extra_buffer_lazy` {{code}}。`--mamba-track-interval` 设置 decode 保存快照频率，默认每 256 token。
+Mamba 的树在部分节点存状态快照，请求复用时复制它。在 1.0 中，`--hybrid-cache-checkpoints-level` 决定快照存放位置 {{code}}。默认值 2 只在请求分叉处和请求结束处保存状态，每条路径软上限为一个状态。级别 3 在每个 prefill 分块和每个 decode 跟踪点都保存状态，即 0.5.22 的行为。同时带有滑动窗口层的模型，在两个级别下都会在每个分块保存快照。
+
+`--mamba-radix-cache-strategy` 选择快照保留方式：默认 `auto`，另有 `no_buffer`、`extra_buffer`、`extra_buffer_lazy` {{code}}。在级别 3 下，`--mamba-track-interval` 设置 decode 保存快照的频率，默认每 256 token。1.0 还新增了标为实验性的 `--enable-unified-memory`，它把 KV 池和状态池放进一个共享缓冲区。
 
 ```figure
 id: fig-3-6
 kind: tree
 title: Mamba 前缀只能从快照恢复
-claim: 新请求匹配 Mamba 模型 1,800 token，从最后 1,792-token 快照恢复，再 prefill 八个 token。
-caption: 从根向下读。按 --mamba-track-interval 默认值每 256 decode token 保存快照。Token 数为示例，并非捕获。
+claim: 使用级别 3 快照时，新请求匹配 Mamba 模型 1,800 token，从 1,792-token 快照恢复，再 prefill 八个 token。
+caption: 从根向下读。在 --hybrid-cache-checkpoints-level 3 下，按 --mamba-track-interval 每 256 decode token 保存快照。在 1.0 的默认级别 2 下，快照只位于分叉点和请求结束处。同时带有滑动窗口层的模型仍在每个分块保存快照。Token 数为示例，并非捕获。
 ```
 
 ## Issue 中的问题 {#s-hybrid-models-and-the-cache-what-goes-wrong-in-the-issues}
 
-v0.5.22 中有许多混合模型缓存问题报告。我们没有亲自运行混合模型。以下四个 issue 展示了不同故障类型。
+0.5 系列中有许多混合模型缓存问题报告。我们没有亲自运行混合模型。以下四个 issue 展示了不同故障类型。1.0 的默认级别 2 改变了快照的位置，因此要在 1.0 上重新检查第 2、3 个 issue。
 
 1. **主机层命中返回错误答案。** Issue #39830 是开头故事 {{issue #39830}}。开启 HiCache 的混合线性注意力模型，20 次主机命中全部流畅回答另一个 prompt。冷请求和 GPU 命中正确。
 2. **相同 prompt 完全不复用。** Issue #22935 中，重复 prompt 的匹配在边内结束，拆分节点没有 Mamba 状态 {{issue #22935}}，因此只能停在最后一个有状态节点，相同 prompt 也无法复用。
@@ -72,4 +76,4 @@ v0.5.22 中有许多混合模型缓存问题报告。我们没有亲自运行混
 - 每次升级前读模型家族的开放缓存 issue。
 ```
 
-来源： python/sglang/srt/mem_cache/unified_radix_cache.py, python/sglang/srt/mem_cache/unified_cache/components/README.md, python/sglang/srt/arg_groups/fields/exec_.py (mamba_radix_cache_strategy, mamba_track_interval), python/sglang/srt/arg_groups/fields/schedule.py (swa_full_tokens_ratio), python/sglang/srt/arg_groups/model_overrides/deepseek_v4.py, python/sglang/srt/arg_groups/fields/observability.py (kv_canary)，v0.5.22, capture/out/server-default.log, issue #39830, #22935, #37834, 和 #36131; GitHub 提交列表，路径 python/sglang/srt/mem_cache，2026-09-01 至 v0.5.22 标签（333 个提交，计数日期 2026-10-22）
+来源： python/sglang/srt/mem_cache/unified_radix_cache.py, python/sglang/srt/mem_cache/unified_cache/components/README.md, python/sglang/srt/arg_groups/fields/exec_.py (mamba_radix_cache_strategy, mamba_track_interval), python/sglang/srt/arg_groups/fields/schedule.py (swa_full_tokens_ratio), python/sglang/srt/arg_groups/model_overrides/deepseek_v4.py, python/sglang/srt/arg_groups/fields/observability.py (kv_canary)，v1.0.0, capture/out/server-default.log, issue #39830, #22935, #37834, 和 #36131; GitHub 提交列表，路径 python/sglang/srt/mem_cache，2026-09-01 至 v0.5.22 标签（333 个提交，计数日期 2026-10-22）; 捕获文件记录于 SGLang 0.5.22; 正文提到 0.5.22 行为之处，对应 v0.5.22 的同一文件; SGLang v1.0.0 发布说明.

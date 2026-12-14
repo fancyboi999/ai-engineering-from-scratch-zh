@@ -6,46 +6,46 @@
       "stage": "pre",
       "question": "哪些组成部分主导了 TTFT（首 token 时延）？",
       "options": [
-        "权重的磁盘 I/O",
+        "每个请求重新加载模型权重的磁盘 I/O",
+        "最后一个输出 token 的仅 decode 前向时间",
         "排队时间、网络请求时间和 prefill 时间",
-        "仅 decode 的前向计算时间",
-        "Tokenizer 的 GIL 开销"
+        "Tokenizer 的 GIL 开销以及输出的 detokenization"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "本课把哪个指标称为对产品真正重要的那个？",
       "options": [
-        "平均 ITL",
-        "Goodput —— 同时满足所有 SLO 约束的请求所占比例",
-        "以每秒 token 数计的总吞吐量",
-        "GPU 占空比"
+        "池中所有副本平均的 GPU 占空比",
+        "基准测试中所有请求平均出来的 ITL 均值",
+        "所有副本合计的每秒 token 总吞吐量",
+        "Goodput：同时满足所有 SLO 的请求所占比例"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "为什么用平均值来报告 LLM 延迟是错误的统计量？",
       "options": [
-        "LLM 延迟分布是右偏的；用户会经常遭遇被平均值掩盖的 P99 离群值",
-        "GenAI-Perf 不支持平均值",
-        "平均值只适用于 prefill，不适用于 decode",
-        "平均值在流式响应上永远无法计算"
+        "平均值只对 prefill 阶段有定义，对 decode 步骤没有定义",
+        "GenAI-Perf 和 LLMPerf 的报告都不支持平均值",
+        "平均值无法在分块输出的流式响应上计算",
+        "延迟是右偏的，平均值会掩盖用户实际遇到的 P99 离群值"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     },
     {
       "stage": "check",
       "question": "为什么 GenAI-Perf 和 LLMPerf 对同一次运行的 TPOT 会得出不一致的结果？",
       "options": [
-        "GenAI-Perf 只在 Blackwell 上运行",
-        "它们采样了不同的请求",
-        "LLMPerf 用微秒，GenAI-Perf 用毫秒",
-        "GenAI-Perf 在计算 ITL 时排除了 TTFT，而 LLMPerf 把它包含进去，因此工具的选择改变了数值"
+        "GenAI-Perf 只能在 Blackwell 上运行，所以报告的内核与 LLMPerf 不同",
+        "它们从数据集中采样不同的请求，所以每次运行的逐 token 平均值会有分歧",
+        "LLMPerf 报告微秒，GenAI-Perf 报告毫秒，所以数值不同",
+        "GenAI-Perf 在 ITL 里排除 TTFT，LLMPerf 包含它，所以工具选择会改变数值"
       ],
       "correct": 3,
       "explanation": ""
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "哪一组最能体现本课对 2026 年一个 70B 对话模型所设定的合理面向消费者的 SLO？",
       "options": [
-        "TTFT P99 800 ms，TPOT P99 25 ms，输出 <300 token 时 E2E P99 3 秒，goodput >= 99%",
         "TTFT P99 8 秒，TPOT P99 200 ms，goodput 50%",
-        "平均 TTFT 10 ms，平均 TPOT 1 ms",
-        "仅 P50，不设更高的分位数"
+        "P50 TTFT 800 ms，P50 TPOT 25 ms，E2E P50 3 秒，不设更高分位数",
+        "只看平均值：平均 TTFT 10 ms，平均 TPOT 1 ms",
+        "TTFT P99 800 ms，TPOT P99 25 ms，E2E P99 3 秒，goodput >= 99%"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": ""
     }
   ]

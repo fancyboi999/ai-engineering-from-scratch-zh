@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "阅读前思考：同事说他的模型在 held-out 集上 perplexity 为 4.2，问模型是不是好的。最站得住脚的回答是？",
       "options": [
-        "Perplexity 只反映模型对语言分布的拟合程度，不能说明模型是否能遵循指令或给出正确答案。",
-        "没有显式 prompt 的话 perplexity 没有意义。",
-        "是的：perplexity 低于 5 就说明模型好。",
-        "只有 judge 模型才能回答这个问题。"
+        "Perplexity 反映的是语言拟合程度，不是指令遵循或答案正确性。",
+        "没有显式 prompt 和固定的 chat 模板，perplexity 没有意义。",
+        "是的：perplexity 低于 5 就说明模型好到可以上生产。",
+        "只有 judge 模型能回答这个问题，因为人对质量的看法不一致。"
       ],
       "correct": 0,
       "explanation": "Perplexity 只是一个维度。模型可以 perplexity 很低但事实类任务答错，也可以 perplexity 还行但生成质量很差。你需要多个 eval，各测一个维度。"
@@ -18,12 +18,12 @@
       "stage": "check",
       "question": "Perplexity eval 对所有非 pad 位置的 per-token negative log-likelihood 求和，再除以非 pad token 总数。为什么不直接对 per-batch perplexity 取平均？",
       "options": [
-        "对 per-batch perplexity 取平均在数学上是等价的。",
-        "Perplexity 对批量数据未定义。",
-        "对 per-batch perplexity 取平均赋予每个 batch 相同的权重，导致短 batch 中的每个 token 相比长 batch 中的 token 具有更大权重，从而产生有偏的汇总结果。",
-        "Batch 里有 pad token，必须始终取平均。"
+        "对 per-batch 取平均给每个 batch 相同权重，短 batch 的 token 占比更大",
+        "对 per-batch perplexity 取平均在这里数学上等价，只是实现起来更慢一些",
+        "除非每条序列等长，否则 Perplexity 对批量数据未定义。",
+        "Batch 里有 pad token，必须始终计入指标取平均。"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Per-token 汇总是教科书定义，能避免 batch size 和序列长度引入的偏差。Per-batch 平均是个常见 bug，在序列长度不一的数据上会算出不同的结果。"
     },
     {
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "你把 mock judge 换成了真正的前沿模型 judge。流水线最少需要改什么？",
       "options": [
-        "把整个 eval 套件迁移到异步 I/O。",
-        "把传给 `judge_eval` 的 `judge_fn` 参数替换为一个同签名的函数：(instruction, prediction, reference) -> JudgeVerdict。",
+        "把整个 eval 套件迁移到异步 I/O，以便并发调用 API。",
+        "把 judge_fn 换成同签名、返回 JudgeVerdict 的函数。",
         "在 DEFAULT_WEIGHTS 中新增一项。",
-        "重写聚合器以接受不同的分数范围。"
+        "重写聚合器，让它接受不同的分数范围并重新缩放。"
       ],
       "correct": 1,
       "explanation": "Judge 接口是 `(instruction, prediction, reference) -> JudgeVerdict`。任何符合该签名的函数都能直接替换。流水线通过这个边界与 judge 实现解耦，这正是设计的要点。"
@@ -66,12 +66,12 @@
       "stage": "post",
       "question": "你的 aggregate score 为 0.72，但 exact-match 是 0.40，judge 是 4.5/5。模型在做什么取舍？",
       "options": [
-        "Aggregate 算错了。",
-        "模型精确命中 gold string 的频率较低，但 judge 认为开放式回答质量不错。",
+        "Judge 和 exact-match 定义上就是对不齐的。",
         "模型在 LM 语料上过拟合了。",
-        "Judge 和 exact-match 定义上就是对不齐的。"
+        "权重之和不为 1，所以 aggregate 算错了。",
+        "它经常没命中 gold string，但 judge 认为它的开放式回答不错。"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "EM 低但 judge 高说明模型在做释义：答案实质上是对的，但跟 gold 不是逐字符匹配的。这正是 EM 漏掉而 judge 捕捉到的维度。这种取舍是有信息量的，不是 bug。"
     }
   ]

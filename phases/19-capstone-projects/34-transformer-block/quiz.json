@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "一个 decoder transformer block 内部有哪两个 sublayer？",
       "options": [
-        "Embedding lookup 和 softmax",
-        "卷积和循环门控",
-        "RNN encoder 和 decoder",
-        "Multi-head causal attention 和逐位置 MLP，各自包裹在一条 residual connection 里"
+        "Embedding lookup 和 softmax，各自包裹在 residual connection 中",
+        "带 residual 的 multi-head causal attention 和逐位置 MLP",
+        "卷积和循环门控，各自包裹在 skip connection 中",
+        "一个 RNN encoder 和一个 decoder，各自包裹在 residual connection 中"
       ],
-      "correct": 3,
+      "correct": 1,
       "explanation": "现代 decoder LLM 的每个 block 都是 attention 加 MLP，各有自己的 residual 路径和自己的 LayerNorm。"
     },
     {
       "stage": "check",
       "question": "在深层网络中，pre-LN 和 post-LN 的关键区别是什么？",
       "options": [
-        "post-LN 在 GPU 上更快",
-        "pre-LN 只适用于 encoder",
-        "pre-LN 用了不同的 attention 数学",
-        "pre-LN 让 residual 信号保持未归一化状态，梯度可以干净地传到 embedding；post-LN 把 norm 放在 residual add 之后，会在深层压缩梯度，需要 warmup"
+        "Post-LN 在 GPU 上更快，因为它把 norm 融合进 residual 加法",
+        "Pre-LN 使用不同的 attention 数学，score 在 norm 之前计算",
+        "Pre-LN 只适用于 encoder，因为 decoder 需要在 residual 之后做 norm",
+        "Pre-LN 让 residual 保持未归一化，梯度在深层也能顺畅传播"
       ],
       "correct": 3,
       "explanation": "pre-LN 在常见学习率下不需要 warmup 就能稳定训练；post-LN 是 2017 年原始论文的做法，需要 warmup。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "multi-head attention 中的 causal mask 做了什么？",
       "options": [
-        "对 attention score 做归一化",
-        "随机丢弃 token",
-        "选取 batch 中最长的序列",
-        "把 attention logits 的上三角设为负无穷，使位置 i 不能 attend 到大于 i 的位置"
+        "对 attention score 归一化，使每行之和为一",
+        "选取 batch 中最长的序列，并把其他序列 pad 到同样长度",
+        "训练步骤中从每个序列随机丢弃 token",
+        "把 logits 的上三角设为负无穷"
       ],
       "correct": 3,
       "explanation": "忘记 causal mask 就等于训了一个能看到未来 token 的模型；mask 是唯一保证因果性的部件。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "为什么用融合的 QKV 投影而不是三个独立的 linear？",
       "options": [
-        "它改变了模型的表达能力",
-        "它去掉了 residual",
-        "它避免了 softmax",
-        "一个宽度为 3 倍 d_model 的 linear 把三次 kernel launch 和三次 matmul 合成一次，在所有加速器上都更快，且与 GPT-2 参考实现一致"
+        "它把 query 和 key 投影折叠在一起，从而避免了 softmax",
+        "它完全去掉了 attention 子层周围的 residual connection",
+        "它通过在投影中混合 head，改变了模型的表达能力",
+        "一个 3*d_model 的 linear 以一次 matmul 取代三次，并与 GPT-2 一致"
       ],
       "correct": 3,
       "explanation": "数学一样，kernel 更少；GPT-2、LLaMA 和 Mistral 的参考实现都用了融合投影。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Dropout 不该放在 transformer block 的哪里？",
       "options": [
-        "residual identity 路径本身上，因为这会破坏让梯度在深层畅通流动的加法恒等性",
-        "attention softmax 输出上",
-        "feed-forward 扩展内部",
-        "第二个 MLP linear 之后"
+        "在 residual identity 路径上，这会破坏深层的梯度流",
+        "在 attention softmax 的输出上，value 矩阵相乘之前",
+        "在 feed-forward 扩展内部，两个 linear 层之间",
+        "在第二个 MLP linear 之后，residual 相加之前"
       ],
       "correct": 0,
       "explanation": "dropout 应该放在 attention 输出和 MLP 的 residual 更新上，永远不要放在 residual 的 identity 分支上。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "为什么把 causal mask 注册为 buffer 而不是每次 forward 时分配？",
       "options": [
-        "buffer 是加密的",
-        "buffer 只能在 GPU 上运行",
-        "buffer 能提高数值精度",
-        "mask 只取决于最大上下文长度，在构造时分配一次、每次 forward 时切片出活跃窗口，就能避免长上下文场景下的分配器热点"
+        "buffer 是加密的，所以 checkpoint 里的 mask 不会被篡改",
+        "buffer 只能在 GPU 上运行，这样每次调用之间 mask 都不会回到 CPU",
+        "buffer 能提高 softmax 在被 mask 位置上的数值精度",
+        "mask 只取决于最大上下文长度，所以构造时建一次，每次调用时切片"
       ],
       "correct": 3,
       "explanation": "用 register_buffer 分配一次，forward 时切片；否则 mask 就成了每次调用的分配开销。"

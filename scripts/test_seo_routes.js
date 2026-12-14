@@ -193,6 +193,42 @@ test('lesson route drops lang=en with a permanent redirect', function () {
   assert.equal(response.headers.location, '/lesson?path=phases%2F01-math%2F01-vectors');
 });
 
+test('lesson structured data states type, time, objectives and date only when the lesson has them', function () {
+  const read = function (assets) {
+    const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+    const response = invoke(handler, { method: 'GET', url: '/lesson?path=phases%2F01-math%2F01-vectors', query: { path: 'phases/01-math/01-vectors' } });
+    assert.equal(response.statusCode, 200);
+    return JSON.parse(response.body.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  };
+  const bare = read(makeAssets());
+  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'dateModified']) assert.equal(field in bare, false, field);
+  const assets = makeAssets();
+  const entry = assets.lesson.manifest.lessons['phases/01-math/01-vectors'];
+  Object.assign(entry, { learningResourceType: 'Build', timeRequired: 'PT75M', dateModified: '2026-11-09', teaches: ['加两个向量。', '安全处理 </script>。'] });
+  const full = read(assets);
+  assert.equal(full.inLanguage, 'zh-CN');
+  assert.equal(full.learningResourceType, 'Build');
+  assert.equal(full.timeRequired, 'PT75M');
+  assert.equal(full.dateModified, '2026-11-09');
+  assert.deepEqual(full.teaches, entry.teaches);
+  entry.dateModified = 'yesterday';
+  assert.equal('dateModified' in read(assets), false);
+});
+
+test('prerendered lesson pages carry the same structured data facts as the API', function () {
+  const repoRoot = path.join(__dirname, '..');
+  const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'site', 'lesson-seo.json'), 'utf8'));
+  const lessonPath = 'phases/00-setup-and-tooling/01-dev-environment';
+  const entry = manifest.lessons[lessonPath];
+  assert.ok(entry.learningResourceType && entry.timeRequired && entry.teaches.length, 'lesson file states type, time and objectives');
+  const html = fs.readFileSync(path.join(repoRoot, 'site', 'lessons', '00-setup-and-tooling', '01-dev-environment', 'index.html'), 'utf8');
+  const node = JSON.parse(html.match(/<script type="application\/ld\+json" id="lessonJsonLd">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  assert.equal(node.inLanguage, 'zh-CN');
+  for (const field of ['learningResourceType', 'timeRequired', 'teaches', 'dateModified']) {
+    assert.deepEqual(node[field], lessonApi.lessonResourceFacts(entry)[field], field);
+  }
+});
+
 test('lesson route renders unique crawlable HTML with a path-only canonical', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
@@ -601,6 +637,14 @@ test('deployment routes the root and extensionless pages through handlers withou
   const rewrites = new Map(config.rewrites.map(function (rule) { return [rule.source, rule.destination]; }));
   const routes = new Map((config.routes || []).map(function (rule) { return [rule.src, rule]; }));
   assert.equal(rewrites.get('/lesson'), '/api/lesson');
+  assert.equal(
+    rewrites.get('/learn/:cleanPhase([a-z0-9-]+)/:cleanLesson([a-z0-9-]+)'),
+    '/api/lesson?cleanPhase=:cleanPhase&cleanLesson=:cleanLesson'
+  );
+  assert.equal(
+    rewrites.get('/learn/:cleanPhase([a-z0-9-]+)/:cleanLesson([a-z0-9-]+)/'),
+    '/api/lesson?cleanPhase=:cleanPhase&cleanLesson=:cleanLesson'
+  );
   assert.equal(rewrites.get('/certification'), '/api/certification');
   assert.equal(rewrites.has('/'), false);
   assert.equal(routes.get('/').dest, '/api/markdown?path=/');
@@ -637,6 +681,17 @@ test('site runtime sources keep zh static lesson canonicals and contextual route
     const source = fs.readFileSync(path.join(repoRoot, relativePath), 'utf8');
     assert.doesNotMatch(source, /aiengineeringfromscratch\.com/, relativePath);
   });
+});
+
+test('command palette destinations resolve from the site root', function () {
+  // 命令面板挂在 /lessons/<phase>/<lesson>/、/project/<id>/<stage>/ 等子目录页上，相对地址会解析成 404。
+  const source = fs.readFileSync(path.join(__dirname, '..', 'site', 'cmdpalette.js'), 'utf8');
+  const branch = source.slice(source.indexOf("r.kind === 'certification-lesson'"), source.indexOf("r.kind === 'certification-track'"));
+  assert.match(branch, /dest = '\/lesson\?path=' \+ encodeURIComponent\(r\.lessonPath\)/);
+  assert.match(source, /url: +'\/certification\?id=' \+ encodeURIComponent\(trackId\)/);
+  assert.match(source, /'\/glossary\.html#' \+ encodeURIComponent\(r\.slug\)/);
+  assert.match(source, /'\/glossary\.html\?q=' \+ encodeURIComponent\(r\.name\)/);
+  assert.doesNotMatch(source, /'(?:lesson|certification|glossary)(?:\.html)?[?#]/);
 });
 
 test('GitHub source links use immutable preview revisions and main in production', function () {
@@ -719,7 +774,7 @@ function withLessonMarkdown(assets) {
   return assets;
 }
 
-test('lesson Markdown negotiation returns exact Chinese source and byte-accurate HEAD metadata', () => {
+test('lesson Markdown negotiation returns the Chinese source under a fixed header and byte-accurate HEAD metadata', () => {
   const assets = withLessonMarkdown(makeAssets());
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
   const query = { path: 'phases/01-math/01-vectors' };
@@ -727,7 +782,11 @@ test('lesson Markdown negotiation returns exact Chinese source and byte-accurate
     const get = invoke(handler, { method: 'GET', query, headers: { accept } });
     const head = invoke(handler, { method: 'HEAD', query, headers: { accept } });
     assert.equal(get.statusCode, 200);
-    assert.equal(get.body, assets.lesson.readMarkdown());
+    // 一级标题下多出 agent 提示、阶段与规范页面的固定页头，其余行与中文源逐行一致。
+    const served = get.body.split('\n');
+    assert.match(served[2], /^> 给 AI agent：本站索引是 \[\/llms\.txt\]/);
+    assert.match(served[5], /^规范页面：https:\/\/aieng-zh\.cn\//);
+    assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), assets.lesson.readMarkdown());
     assert.equal(get.headers['content-type'], 'text/markdown; charset=utf-8');
     assert.equal(get.headers['content-language'], 'zh-CN');
     assert.equal(get.headers.vary, 'Accept, Accept-Encoding');
@@ -759,11 +818,23 @@ test('lesson HTML uses the shared renderer for full Chinese body and safely embe
 test('lesson negotiation fails closed for unsupported types and source failures', () => {
   const assets = withLessonMarkdown(makeAssets());
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
-  for (const accept of ['application/json', '*/*;q=0', 'text/html;q=0, text/markdown;q=0']) {
+  for (const accept of ['image/png', '*/*;q=0', 'text/html;q=0, text/markdown;q=0']) {
     const response = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept } });
     assert.equal(response.statusCode, 406);
     assert.equal(response.headers['cache-control'], 'no-store');
   }
+  const json = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept: 'application/json' } });
+  assert.equal(json.statusCode, 200);
+  assert.match(json.headers['content-type'], /^application\/json/);
+  const body = JSON.parse(json.body);
+  assert.deepEqual(Object.keys(body), ['path', 'kind', 'title', 'description', 'url', 'sourceUrl', 'lang', 'markdown']);
+  assert.equal(body.markdown, assets.lesson.readMarkdown());
+  const missing = invoke(handler, { method: 'GET', query: { path: 'phases/99-none/01-none' }, headers: { accept: 'application/json' } });
+  assert.equal(missing.statusCode, 404);
+  assert.match(missing.headers['content-type'], /^application\/problem\+json/);
+  const missingMarkdown = invoke(handler, { method: 'GET', query: { path: 'phases/99-none/01-none' }, headers: { accept: 'text/markdown' } });
+  assert.equal(missingMarkdown.statusCode, 404);
+  assert.match(missingMarkdown.body, /^# 找不到课程/);
   assets.lesson.readMarkdown = () => { throw new Error('SourceBoundary: symlink'); };
   for (const accept of ['text/html', 'text/markdown']) {
     const response = invoke(handler, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept } });
@@ -779,7 +850,9 @@ test('both published certification programs serve Markdown and independent-prepa
   for (const lessonPath of ['certifications/claude/lessons/01-models', 'certifications/mcpa/lessons/01-discovery']) {
     const markdown = invoke(handler, { method: 'GET', query: { path: lessonPath }, headers: { accept: 'text/markdown' } });
     assert.equal(markdown.statusCode, 200);
-    assert.equal(markdown.body, assets.lesson.readMarkdown());
+    const served = markdown.body.split('\n');
+    assert.match(served[4], /独立社区备考课程.*不保证通过考试。 {2}$/);
+    assert.equal(served.slice(0, 2).concat(served.slice(7)).join('\n'), assets.lesson.readMarkdown());
     const html = invoke(handler, { method: 'GET', query: { path: lessonPath } });
     assert.equal(html.statusCode, 200);
     assert.match(html.body, /独立社区备考/);
@@ -814,9 +887,12 @@ test('Hub mount only activates with a declared, matching phase route and filters
   assets.lesson.lessonTerms = { [entry.path]: [{ term: '向量', href: '/glossary/vector' }, { term: '危险', href: 'javascript:alert(1)' }] };
   const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
   const request = () => invoke(handler, { method: 'GET', query: { path: entry.path } });
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  // 没有匹配的阶段 Hub 时不出现阶段路径和术语，只保留署名英文原文。
+  const unmatched = request().body;
+  assert.doesNotMatch(unmatched, /class="lesson-hub-trail"|\/glossary\/vector/);
+  assert.match(unmatched, /class="lesson-hub-terms lesson-source"/);
   entry.context.hub = '/phase/wrong';
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  assert.doesNotMatch(request().body, /class="lesson-hub-trail"/);
   entry.context.hub = '/phase/math';
   const html = request().body;
   assert.match(html, /class="lesson-hub-links"/);
@@ -824,8 +900,9 @@ test('Hub mount only activates with a declared, matching phase route and filters
   assert.match(html, /href="\/glossary\/vector">向量/);
   assert.doesNotMatch(html, /javascript:alert|危险/);
   assert.match(html, /"item":"https:\/\/aieng-zh\.cn\/phase\/math"/);
+  assert.equal((html.match(/class="lesson-hub-terms lesson-source"/g) || []).length, 1);
   assets.lesson.hubRoutes = null;
-  assert.doesNotMatch(request().body, /class="lesson-hub-links"/);
+  assert.doesNotMatch(request().body, /class="lesson-hub-trail"/);
 });
 
 test('OG reader adapter uses Chinese helper card IDs and never swallows rendering failures', () => {
@@ -847,4 +924,173 @@ test('OG reader adapter uses Chinese helper card IDs and never swallows renderin
   assert.equal(invoke(lesson, { method: 'GET', query: { path: 'phases/01-math/01-vectors' } }).statusCode, 500);
   assert.equal(invoke(track, { method: 'GET', query: { id: 'claude-example' } }).statusCode, 500);
   assert.equal(invoke(lesson, { method: 'GET', query: { path: 'phases/01-math/01-vectors' }, headers: { accept: 'text/markdown' } }).statusCode, 200);
+});
+
+test('the playground query survives the lesson and /learn/ routes and every redirect ends on a page', function () {
+  const assets = makeAssets();
+  const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });
+  const land = function (url) {
+    const hops = [];
+    let response = invoke(handler, { method: 'GET', url });
+    while (response.statusCode === 308 && hops.length < 3) {
+      hops.push(response.headers.location);
+      if (hops[hops.length - 1].indexOf('/lessons/') === 0) return { status: 308, hops };
+      response = invoke(handler, { method: 'GET', url: hops[hops.length - 1] });
+    }
+    return { status: response.statusCode, hops };
+  };
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1'), { status: 200, hops: [] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&playground=1'), { status: 200, hops: [] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1&learningPath=math'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&learningPath=math&playground=1'] });
+  assert.deepEqual(land('/api/lesson?legacy=1&path=phases%2F01-math%2F01-vectors&playground=1'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&playground=1'] });
+  assert.deepEqual(land('/lesson?path=phases%2F01-math%2F01-vectors&playground=1&utm_source=feed'), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors&playground=1'] });
+  for (const value of ['yes', '', '0']) {
+    assert.deepEqual(land(`/lesson?path=phases%2F01-math%2F01-vectors&playground=${value}`), { status: 200, hops: ['/lesson?path=phases%2F01-math%2F01-vectors'] }, value);
+  }
+  assert.deepEqual(land('/learn/math/vectors?playground=1'), { status: 308, hops: ['/lessons/01-math/01-vectors/?playground=1'] });
+  assert.deepEqual(land('/learn/math/vectors?playground=0'), { status: 308, hops: ['/lessons/01-math/01-vectors/'] });
+});
+
+test('/learn/<phase>/<lesson> with or without trailing slash permanently redirects 308 to /lessons/<phase>/<lesson>/', () => {
+  const assets = makeAssets();
+  let markdownReads = 0;
+  assets.lesson.readMarkdown = () => {
+    markdownReads += 1;
+    return '# 不应在 308 跳转时读取正文';
+  };
+  const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
+  const query = { cleanPhase: 'math', cleanLesson: 'vectors' };
+  const redirectShapes = [
+    { url: '/learn/math/vectors' },
+    { url: '/learn/math/vectors/' },
+    { url: '/learn/01-math/01-vectors' },
+    { url: '/learn/01-math/01-vectors/' },
+    { url: '/learn/math/vectors', query },
+    { url: '/learn/math/vectors/', query },
+    { url: '/learn/math/vectors?cleanPhase=math&cleanLesson=vectors', query },
+    { url: '/api/lesson?cleanPhase=math&cleanLesson=vectors', query },
+    { url: '/learn/math/vectors', query: { cleanPhase: ['math', 'math'], cleanLesson: ['vectors', 'vectors'] } },
+    { url: '/learn/math/vectors/', headers: { accept: 'text/markdown' } },
+    { url: '/learn/math/vectors?lang=zh&utm_source=upstream' },
+    { url: '/learn/math/vectors/?lang=en&learningPath=missing-path' },
+    { url: '/learn/math/vectors/?learningPath=__proto__&fromTrack=toString' },
+    { url: '/api/lesson?cleanPhase=math&cleanLesson=vectors&path=phases/07-transformers/09-vectors', query: { cleanPhase: 'math', cleanLesson: 'vectors', path: 'phases/07-transformers/09-vectors' } },
+  ];
+
+  for (const shape of redirectShapes) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = invoke(handler, Object.assign({ method }, shape));
+      assert.equal(response.statusCode, 308, `${method} ${JSON.stringify(shape)}`);
+      assert.equal(response.headers.location, '/lessons/01-math/01-vectors/', `${method} ${JSON.stringify(shape)}`);
+      assert.equal(response.body, '');
+    }
+  }
+  assert.equal(markdownReads, 0);
+
+  const withLearningPath = invoke(handler, {
+    method: 'GET',
+    url: '/learn/math/vectors/?learningPath=mcp-engineering&lang=hi&utm_source=x',
+  });
+  assert.equal(withLearningPath.statusCode, 308);
+  assert.equal(withLearningPath.headers.location, '/lessons/01-math/01-vectors/?learningPath=model-context-protocol');
+
+  const withFromTrack = invoke(handler, {
+    method: 'GET',
+    url: '/learn/math/vectors?fromTrack=claude-example',
+  });
+  assert.equal(withFromTrack.statusCode, 308);
+  assert.equal(withFromTrack.headers.location, '/lessons/01-math/01-vectors/?fromTrack=claude-example');
+
+  for (const bad of [
+    { method: 'GET', url: '/learn/math/missing' },
+    { method: 'GET', url: '/learn/math/missing/' },
+    { method: 'GET', url: '/learn/claude/models' },
+    { method: 'GET', url: '/learn?path=phases/01-math/01-vectors', query: { path: 'phases/01-math/01-vectors' } },
+    { method: 'GET', url: '/learn/-bad/slug?path=phases/01-math/01-vectors', query: { cleanPhase: '-bad', cleanLesson: 'slug', path: 'phases/01-math/01-vectors' } },
+    { method: 'GET', url: '/learn/__proto__/toString?path=phases/01-math/01-vectors' },
+    { method: 'GET', url: '/learn/__proto__/toString?cleanPhase=math&cleanLesson=vectors', query },
+    { method: 'GET', url: '/api/lesson?cleanPhase=-bad&cleanLesson=slug&path=phases/01-math/01-vectors', query: { cleanPhase: '-bad', cleanLesson: 'slug', path: 'phases/01-math/01-vectors' } },
+    { method: 'GET', url: '/api/lesson?cleanPhase=__proto__&cleanLesson=toString&path=phases/01-math/01-vectors', query: Object.assign(Object.create(null), { cleanPhase: '__proto__', cleanLesson: 'toString', path: 'phases/01-math/01-vectors' }) },
+    { method: 'GET', url: '/lesson?cleanPhase=math&cleanLesson=vectors', query },
+    { method: 'GET', url: '/lesson.html?cleanPhase=math&cleanLesson=vectors', query },
+  ]) {
+    const response = invoke(handler, bad);
+    assert.equal(response.statusCode, 404, JSON.stringify(bad));
+    assert.equal(response.headers['cache-control'], 'no-store');
+  }
+
+  for (const prodUrl of [
+    '/learn/setup-and-tooling/dev-environment',
+    '/learn/setup-and-tooling/dev-environment/',
+    '/learn/00-setup-and-tooling/01-dev-environment',
+    '/learn/00-setup-and-tooling/01-dev-environment/',
+  ]) {
+    const prodResponse = invoke(lessonApi, { method: 'GET', url: prodUrl, headers: { host: 'aieng-zh.cn' } });
+    assert.equal(prodResponse.statusCode, 308, prodUrl);
+    assert.equal(prodResponse.headers.location, '/lessons/00-setup-and-tooling/01-dev-environment/', prodUrl);
+  }
+});
+
+test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG cards stay on /lessons/<phase>/<lesson>/', () => {
+  const repoRoot = path.join(__dirname, '..');
+  const ogCards = require('../lib/og-cards');
+  const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'site', 'lesson-seo.json'), 'utf8'));
+  const sitemap = fs.readFileSync(path.join(repoRoot, 'site', 'sitemap.xml'), 'utf8');
+  const llms = fs.readFileSync(path.join(repoRoot, 'site', 'llms.txt'), 'utf8');
+  const llmsFull = fs.readFileSync(path.join(repoRoot, 'site', 'llms-full.txt'), 'utf8');
+
+  assert.doesNotMatch(sitemap, /\/learn\//);
+  assert.doesNotMatch(llms, /https:\/\/aieng-zh\.cn\/learn\//);
+  assert.doesNotMatch(llmsFull, /https:\/\/aieng-zh\.cn\/learn\//);
+
+  const samplePath = 'phases/00-setup-and-tooling/01-dev-environment';
+  const expectedPath = '/lessons/00-setup-and-tooling/01-dev-environment/';
+  const expectedCanonical = 'https://aieng-zh.cn' + expectedPath;
+  const entry = manifest.lessons[samplePath];
+  assert.equal(entry.canonicalUrl, expectedCanonical);
+  assert.equal(ogCards.lessonCard(entry).path, expectedPath);
+  assert.ok(sitemap.includes(`<loc>${expectedCanonical}</loc>`));
+  // lastmod 只来自 git 历史：必须是不晚于今天的日期，不能是构建日。
+  // 有完整历史时每条都要有；浅克隆拿不到历史时整体缺失，不能只缺一部分。
+  const today = new Date().toISOString().slice(0, 10);
+  const blocks = sitemap.split('<url>').slice(1);
+  const dates = blocks.map(block => (block.match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1]).filter(Boolean);
+  for (const date of dates) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(date <= today, date);
+  }
+  const shallow = require('node:child_process').execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: repoRoot, encoding: 'utf8' }).trim() !== 'false';
+  assert.equal(dates.length, shallow ? 0 : blocks.length, 'every sitemap URL has a lastmod when git history is available');
+
+  // sitemap 只列 canonical：没有 track 等阅读上下文参数，没有重复；认证课与其页面 canonical 一致。
+  const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match => match[1].replace(/&amp;/g, '&'));
+  assert.equal(new Set(locs).size, locs.length);
+  assert.ok(locs.every(loc => !/[?&]track=/.test(loc)));
+  for (const [lessonPath, lesson] of Object.entries(manifest.lessons)) {
+    if (lessonPath.startsWith('certifications/')) assert.ok(locs.includes(lesson.canonicalUrl), lesson.canonicalUrl);
+  }
+  assert.ok(llmsFull.includes(`(${expectedCanonical})`));
+
+  const prerenderedHtml = fs.readFileSync(
+    path.join(repoRoot, 'site', 'lessons', '00-setup-and-tooling', '01-dev-environment', 'index.html'),
+    'utf8'
+  );
+  assert.match(prerenderedHtml, new RegExp(`<link rel="canonical" href="${expectedCanonical}">`));
+  assert.match(prerenderedHtml, new RegExp(`<meta property="og:url" content="${expectedCanonical}">`));
+  // 署名英文原文：链到原站同一课，canonical 仍自引用，不输出 hreflang。
+  assert.match(prerenderedHtml, /<p class="lesson-hub-terms lesson-source"><span>英文原文：<\/span><a href="https:\/\/aiengineeringfromscratch\.com\/learn\/setup-and-tooling\/dev-environment" lang="en">AI Engineering from Scratch<\/a> · Rohit Ghumare · <a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/LICENSE">MIT 许可<\/a><\/p>/);
+  assert.doesNotMatch(prerenderedHtml, /hreflang/);
+  assert.match(prerenderedHtml, /<meta property="og:image" content="https:\/\/aieng-zh\.cn\/og\/lesson\/phases\/00-setup-and-tooling\/01-dev-environment\.png\?v=[0-9a-f]{12}">/);
+});
+
+test('lessons credit the same lesson on the English site with its author and license', function () {
+  assert.equal(lessonApi.upstreamLessonUrl('phases/00-setup-and-tooling/01-dev-environment'),
+    'https://aiengineeringfromscratch.com/learn/setup-and-tooling/dev-environment');
+  assert.equal(lessonApi.upstreamLessonUrl('certifications/claude/lessons/00-certification-strategy'),
+    'https://aiengineeringfromscratch.com/lesson?path=certifications%2Fclaude%2Flessons%2F00-certification-strategy');
+  const assets = makeAssets();
+  const entry = assets.lesson.manifest.lessons['certifications/claude/lessons/01-models'];
+  const html = lessonApi.lessonHubLinks(entry, 'Models', assets.lesson);
+  assert.match(html, /英文原文：<\/span><a href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=certifications%2Fclaude%2Flessons%2F01-models" lang="en">/);
+  assert.match(html, /Rohit Ghumare · <a href="https:\/\/github\.com\/rohitg00\/ai-engineering-from-scratch\/blob\/main\/LICENSE">MIT 许可<\/a>/);
 });

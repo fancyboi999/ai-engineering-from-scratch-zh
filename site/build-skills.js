@@ -1,14 +1,19 @@
 'use strict';
 const { renderHeader, HEADER_ASSET_VERSION } = require('../lib/site-navigation');
 
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { AGENT_DIRECTIVE_MARKDOWN } = require('../lib/agent-directive');
 
 const ROOT = path.join(__dirname, '..');
 const SKILLS = path.join(ROOT, 'skills');
 const ORIGIN = 'https://aieng-zh.cn';
 const REPO = 'fancyboi999/ai-engineering-from-scratch-zh';
 const GITHUB = `https://github.com/${REPO}`;
+// 站点技能：告诉 agent 如何使用本网站（区别于仓库里教课程的技能），构建时复制到 /skill.md 并写发现索引。
+const SITE_SKILL = 'ai-engineering-from-scratch-zh';
+const DISCOVERY_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
 const AGENTS = 'Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent';
 
 const GROUPS = [
@@ -308,7 +313,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
 
       <section class="sk-cta">
         <p>agent 如何发现和加载技能</p>
-        <a class="sk-btn sk-btn--primary" href="lesson?path=phases%2F13-tools-and-protocols%2F22-skills-and-agent-sdks">阅读课程</a>
+        <a class="sk-btn sk-btn--primary" href="/lessons/13-tools-and-protocols/22-skills-and-agent-sdks/">阅读课程</a>
         <a class="sk-btn" href="${GITHUB}/tree/main/skills" target="_blank" rel="noopener">查看 GitHub 上的全部技能 ↗</a>
       </section>
     </div>
@@ -323,7 +328,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
         <a href="catalog.html">课程表</a>
         <a href="skills.html" >技能</a>
         <a href="glossary.html">术语表</a>
-        <a href="${GITHUB}/issues/new/choose" target="_blank" rel="noopener">报告问题</a>
+        <a href="${GITHUB}/issues/new?template=bug_report.yml&amp;title=%5Bbug%5D%20skills%20page%3A%20" target="_blank" rel="noopener">报告问题</a>
       </div>
     </div>
   </footer>
@@ -356,11 +361,35 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
   fs.mkdirSync(siteDir, { recursive: true });
   fs.writeFileSync(path.join(siteDir, 'skills.html'), html.replace(/^[ \t]+$/gm, ''));
   fs.writeFileSync(path.join(siteDir, 'skills.md'), markdown(meta, artifacts));
+  writeAgentSkill();
   return { total, artifacts };
 }
 
+function skillFrontMatter(text) {
+  const block = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!block) throw new Error('站点技能缺少 front matter。');
+  const fields = {};
+  for (const line of block[1].split('\n')) {
+    const field = /^([a-z-]+):\s*(.*)$/.exec(line);
+    if (field) fields[field[1]] = field[2].replace(/^"(.*)"$/, '$1');
+  }
+  return fields;
+}
+
+function writeAgentSkill(siteDir = __dirname) {
+  const dir = path.join(siteDir, 'agent-skills');
+  const bytes = fs.readFileSync(path.join(dir, SITE_SKILL, 'SKILL.md'));
+  const { name, description } = skillFrontMatter(bytes.toString('utf8'));
+  if (name !== SITE_SKILL) throw new Error(`站点技能必须命名为 ${SITE_SKILL}。`);
+  const digest = `sha256:${crypto.createHash('sha256').update(bytes).digest('hex')}`;
+  const json = value => `${JSON.stringify(value, null, 2)}\n`;
+  fs.writeFileSync(path.join(siteDir, 'skill.md'), bytes);
+  fs.writeFileSync(path.join(dir, 'index.json'), json({ $schema: DISCOVERY_SCHEMA, skills: [{ name, type: 'skill-md', description, url: `/.well-known/agent-skills/${name}/SKILL.md`, digest }] }));
+  fs.writeFileSync(path.join(dir, 'legacy-index.json'), json({ skills: [{ name, description, files: ['SKILL.md'] }] }));
+}
+
 function markdown(meta, artifacts) {
-  const lines = ['# 技能 · 从零开始学 AI 工程', '', `规范页面： ${ORIGIN}/skills.html`, '', `安装全部技能： \`npx skills add ${REPO}\`. 安装单个技能时加 \`--skill <name>\`. 支持 ${AGENTS}。`, ''];
+  const lines = ['# 技能 · 从零开始学 AI 工程', '', AGENT_DIRECTIVE_MARKDOWN, '', `规范页面：${ORIGIN}/skills.html`, '', `安装全部技能：\`npx skills add ${REPO}\`。安装单个技能时加 \`--skill <name>\`。支持 ${AGENTS}。`, ''];
   GROUPS.forEach((group, i) => {
     lines.push(`## ${String(i + 1).padStart(2, '0')} ${group.title}`, '', group.when, '');
     for (const [name, info] of Object.entries(group.skills)) {

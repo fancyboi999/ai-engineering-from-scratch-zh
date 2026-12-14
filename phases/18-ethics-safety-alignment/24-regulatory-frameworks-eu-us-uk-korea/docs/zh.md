@@ -57,7 +57,7 @@
 
 ### 美国 CAISI（2025 年 6 月）
 
-特朗普政府把 NIST 的 AI Safety Institute 转变为 Center for AI Standards and Innovation。据副总统 Vance 在巴黎 AI 行动峰会的发言，转向「促增长的 AI 政策」。降低对部署前评估的强调；强调标准和创新支持。是对 EU AI 法案监管姿态的国内对冲。
+特朗普政府把 NIST 的 AI Safety Institute 转变为 Center for AI Standards and Innovation。据副总统 Vance 在巴黎 AI 行动峰会的发言，转向「促增长的 AI 政策」。降低对部署前评估的强调；强调标准和创新支持。是对 EU AI 法案监管姿态的国内对冲。2026 年 NIST 再次改名，更名为 Center for Advancing Innovation and Standards for Super Intelligence（CAISSI）。
 
 ### 韩国 AI 基本法
 
@@ -115,7 +115,7 @@ an-eu-act-timeline
 | GPAI | 「通用 AI」 | 大型基础模型；系统性风险子集有额外义务 |
 | 第 50 条 | 「透明度义务」 | AI 生成内容标注；2026 年 8 月适用 |
 | 英国 AISI | 「AI Security Institute」 | 2025 年 2 月改名；更窄的前沿安全聚焦 |
-| CAISI | 「美国 AI 标准中心」 | 2025 年 6 月从 AI Safety Institute 改名；促增长姿态 |
+| CAISI | 「美国 AI 标准中心」 | 2025 年 6 月从 AI Safety Institute 改名；促增长姿态；2026 年改名为 CAISSI |
 | 韩国 AI 基本法 | 「MSIT 横向监管」 | 亚洲第一部全面 AI 法律；2026 年 1 月生效 |
 | 系统性风险 GPAI | 「那个 1e25 FLOP 阈值」 | 额外义务分层；估计约束 5-15 家公司 |
 

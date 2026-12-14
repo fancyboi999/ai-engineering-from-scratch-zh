@@ -6,22 +6,22 @@
       "stage": "pre",
       "question": "既然每节课都已经有自己的测试，为什么还需要一个顶点项目？",
       "options": [
-        "更好评分",
-        "更慢",
-        "装饰",
-        "组合是一项独立的性质：各部件可以都通过单元测试，但集成起来却死锁、loss 发散，或者一起跑时内存增长"
+        "更好评分，因为 demo 会给每个学生打印一个等级并自动发布",
+        "更慢；顶点项目按顺序重跑每个之前的测试，总耗时是更好的基准",
+        "组合是独立的性质：各单元可以都通过测试，集成后却死锁、发散或泄漏内存",
+        "纯装饰；顶点项目只是给课程加一个最终汇总页，完全不测试任何新行为"
       ],
-      "correct": 3,
+      "correct": 2,
       "explanation": "端到端测试能抓住任何单独部件测不出的接线 bug：rendezvous、barrier 顺序、gather 契约。"
     },
     {
       "stage": "pre",
       "question": "这个 demo 校验哪四条不变量？",
       "options": [
-        "硬件",
-        "速度",
-        "每秒 token 数",
-        "(a) loss 跑到第 20 步无 NaN，(b) 每个 rank 的参数范数一致，(c) 每个 rank 的 optimizer 内存符合 ZeRO-1 公式，(d) 第 10 步的 checkpoint 重新加载后字节相等"
+        "每秒 token 数高于阈值，线缆带宽在链路上限的 5% 以内，第 20 步 loss 低于 1.0，且步耗时波动很小，没有明显的掉队 rank",
+        "硬件检测：GPU 型号、NCCL 版本、驱动构建、互连、集群拓扑，以及每个节点的主机名与网卡",
+        "步速高于固定阈值，GPU 峰值利用率高于 90%，20 步后验证准确率达到预设目标，且无任何 rank 掉线",
+        "20 步内 loss 无 NaN，各 rank 参数范数一致，optimizer 内存符合 ZeRO-1，第 10 步 checkpoint 重载一致"
       ],
       "correct": 3,
       "explanation": "每条不变量抓一类不同的组合 bug：NaN 抓发散，范数一致抓同步漂移，内存抓分片 bug，checkpoint 抓写入原子性。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么模型用一个微型 GPT 而不是 MLP？",
       "options": [
-        "显得高级",
-        "更快",
-        "必需",
-        "GPT 引入了 LayerNorm 的运行统计量、embedding 梯度形状，以及 softmax+cross-entropy 的边界情况，这些是 MLP 会掩盖掉的"
+        "在 demo 输出里显得高级，因为 GPT 最后打印的 token 样本比 MLP 更长，也更像真实语言",
+        "更快，因为微型 GPT 比同参数量的 MLP 用更少的步数训练完",
+        "ZeRO-1 公式要求如此",
+        "GPT 引入 embedding 梯度形状和 softmax+cross-entropy 边界情况，MLP 会掩盖它们"
       ],
       "correct": 3,
       "explanation": "MLP 的梯度同步在第 77 课已经验证过了；顶点项目需要一个边界情况更多的模型，来证明组合在真实算子下成立。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "在这个语境里「自终止」是什么意思？",
       "options": [
-        "手动",
-        "固定步数（20）、完成后 exit 0、无人值守；如果任何部件死锁，demo 永不返回，CI 就能抓到",
-        "进程把自己杀掉",
-        "崩溃恢复"
+        "手动：没有步数上限，loss 曲线走平后需要操作者敲停止命令",
+        "固定步数（20）、完成后 exit 0、无人值守；死锁则永不返回，CI 能抓到",
+        "进程在第一次出现 NaN loss 之后用信号杀死自己，以节省集群时间",
+        "崩溃恢复：任何 rank 失败时，demo 从最新 checkpoint 重启并继续"
       ],
       "correct": 1,
       "explanation": "一个有界、以 exit 0 结束的运行让测试装置能断言终止；while-True 循环会掩盖死锁。"
@@ -54,24 +54,24 @@
       "stage": "check",
       "question": "这个 demo 是怎么把 DDP 和 ZeRO 结合起来的？",
       "options": [
-        "用 DDP 风格的 init 时 broadcast 做参数同步，用 ZeRO-1 的 reduce-scatter+all-gather 替换 optimizer.step；DDP 的梯度 all-reduce 被吸收进 ZeRO 的 reduce-scatter",
-        "只用 DDP",
-        "两者同时",
-        "只用 ZeRO"
+        "只用 DDP；关闭 ZeRO-1，每个 rank 持有完整 optimizer state 并在本地跑 optimizer.step，不做分片",
+        "init 时 DDP 风格 broadcast；ZeRO-1 的 reduce_scatter+all-gather 取代 optimizer.step 与梯度 all-reduce",
+        "ZeRO 取代 DDP；去掉 DDP 包装，每个 rank 保留自己的权重副本并跳过 broadcast",
+        "两者同时：DDP 跑完整的梯度 all-reduce，ZeRO-1 再对同样的 buffer 跑第二次 reduce_scatter，两遍通信叠加，带宽翻倍"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "ZeRO-1 通过 reduce-scatter 掌管梯度同步，所以 DDP 单独的 all-reduce 就不需要了；init 时的 broadcast 是唯一存活下来的 DDP 专属调用。"
     },
     {
       "stage": "post",
       "question": "为什么生产环境用挂钟（wall-clock）的 checkpoint 节奏，而不是步数？",
       "options": [
-        "看着更干净",
-        "NCCL 要求",
-        "步耗时会随序列长度和 microbatch 数量变化；10 分钟一次的节奏不论模型大小都对应相同的算力",
-        "更快"
+        "步耗时随序列长度和 microbatch 数量变化；10 分钟的节奏对应相同的算力",
+        "NCCL 要求如此，它的看门狗会中止固定时间窗口内没写文件的作业",
+        "更快，因为读时钟比训练循环里的步数计数比较更便宜",
+        "在训练日志里更清爽，因为 checkpoint 时间与集群节点的挂钟对齐"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "本课为了清晰用基于步数的方式；生产运行通常每 5-15 分钟挂钟时间保存一次。"
     }
   ]
