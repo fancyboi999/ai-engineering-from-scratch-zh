@@ -517,7 +517,7 @@
       "domain": "deployment-and-orchestration",
       "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
       "type": "single",
-      "prompt": "智能体写入后丢失了工具响应。重试前必须检查什么？",
+      "prompt": "agent 写入后丢失了工具响应。重试前必须检查什么？",
       "options": [
         "上一名用户开始会话的时间",
         "语言模型保存的最后一句话",
@@ -537,7 +537,7 @@
       "domain": "monitoring-operations-security",
       "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
       "type": "single",
-      "prompt": "请求量持平，平均交互轮次翻倍，智能体成本增加。应该分析什么？",
+      "prompt": "请求量持平，平均交互轮次翻倍，agent 成本增加。应该分析什么？",
       "options": [
         "只统计部署区域标签的数量",
         "每个已完成任务的轮次和词元数",
@@ -581,7 +581,7 @@
       "options": [
         "单独搭建用于文件验证的端点",
         "长期维护一套常驻流处理系统",
-        "借助会话智能体逐行转发数据",
+        "借助会话 agent 逐行转发数据",
         "收到文件后核对校验和并保存到 S3"
       ],
       "correct": [
@@ -940,7 +940,7 @@
       "domain": "monitoring-operations-security",
       "objective": "保护机器学习与 AI 工作负载和模型端点。",
       "type": "single",
-      "prompt": "哪份发布产物能帮助确认已部署的智能体、模型和索引与测试时一致？",
+      "prompt": "哪份发布产物能帮助确认已部署的 agent、模型和索引与测试时一致？",
       "options": [
         "一张没有附带证据的聊天回复截图",
         "最新检查点，但没有测试过的依赖记录",
@@ -1040,7 +1040,7 @@
       "domain": "deployment-and-orchestration",
       "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
       "type": "multiple",
-      "prompt": "智能体调用会修改状态的工具时，哪两项控制有帮助？（选两项）",
+      "prompt": "agent 调用会修改状态的工具时，哪两项控制有帮助？（选两项）",
       "options": [
         "在支持时使用稳定的幂等键",
         "在语言模型外部做动作授权",

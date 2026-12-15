@@ -30,7 +30,7 @@
     {
       "id": "devops-mock-002",
       "domain": "observability",
-      "objective": "为服务和智能体埋点并采集遥测数据",
+      "objective": "为服务和 agent 埋点并采集遥测数据",
       "type": "single",
       "prompt": "内部 RAG 门户夜间无人访问，但运维人员需要在早晨用户开始提问前发现登录故障。哪种信号合适？",
       "options": [
@@ -130,7 +130,7 @@
     {
       "id": "devops-mock-007",
       "domain": "observability",
-      "objective": "为服务和智能体埋点并采集遥测数据",
+      "objective": "为服务和 agent 埋点并采集遥测数据",
       "type": "single",
       "prompt": "运维人员需要从提供向量服务的受支持 Compute Engine 虚拟机采集进程及主机遥测数据。应使用哪个组件？",
       "options": [
@@ -230,7 +230,7 @@
     {
       "id": "devops-mock-012",
       "domain": "observability",
-      "objective": "为服务和智能体埋点并采集遥测数据",
+      "objective": "为服务和 agent 埋点并采集遥测数据",
       "type": "single",
       "prompt": "agent 负责人要监控工具超时，又不想收集 prompt。应该上报什么？",
       "options": [
@@ -350,7 +350,7 @@
     {
       "id": "devops-mock-018",
       "domain": "governance",
-      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "objective": "运维彼此隔离的预发布环境、生产环境与 agent 环境",
       "type": "single",
       "prompt": "检索服务的预发布触发器使用了生产部署者身份。怎样降低预发布变更影响生产索引的风险？",
       "options": [
@@ -650,7 +650,7 @@
     {
       "id": "devops-mock-033",
       "domain": "governance",
-      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "objective": "运维彼此隔离的预发布环境、生产环境与 agent 环境",
       "type": "single",
       "prompt": "团队在 GKE 上为每次改动创建临时模型评估环境，闲置环境却越来越多。哪项控制能解决资源残留？",
       "options": [

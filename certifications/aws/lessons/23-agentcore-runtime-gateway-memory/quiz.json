@@ -36,7 +36,7 @@
         "Memory"
       ],
       "correct": 0,
-      "explanation": "Gateway 能将已有的 API、Lambda 函数和后端服务包装为兼容 MCP 的工具，供智能体发现和调用。"
+      "explanation": "Gateway 能将已有的 API、Lambda 函数和后端服务包装为兼容 MCP 的工具，供 agent 发现和调用。"
     },
     {
       "stage": "check",

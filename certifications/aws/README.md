@@ -152,4 +152,4 @@ AIP-C01 路线从共享基础课（00–09）开始，接下来是第 10–39 �
 
 ### 解决方案架构师专业级
 
-[SAP-C03 路线](tracks/sap-c03.json)在共享基础课之上增加了 18 个 AI 工作负载案例（150–167）。先完成[诊断测验](assessments/sap-c03/diagnostic.json)，再准备 [RAG 与智能体架构方案包](lessons/167-solution-architecture-packet/docs/zh.md)，最后参加[模拟考试](assessments/sap-c03/mock-01.json)。学习时随时查阅[服务术语表](research/sap-c03-service-glossary.md)。
+[SAP-C03 路线](tracks/sap-c03.json)在共享基础课之上增加了 18 个 AI 工作负载案例（150–167）。先完成[诊断测验](assessments/sap-c03/diagnostic.json)，再准备 [RAG 与 agent 架构评审材料](lessons/167-solution-architecture-packet/docs/zh.md)，最后参加[模拟考试](assessments/sap-c03/mock-01.json)。学习时随时查阅[服务术语表](research/sap-c03-service-glossary.md)。

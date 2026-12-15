@@ -9,7 +9,7 @@
     {
       "id": "google-paa-diag-001",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "财务团队想自动接收发票。按合规要求，核验、查询 ERP、转交审批的顺序固定，只有供应商分类需要理解语义。应选哪种架构？",
       "options": [
@@ -72,7 +72,7 @@
     {
       "id": "google-paa-diag-004",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "平台团队在 CI 中运行无人值守的编程 agent，为不可信的 PR 修补依赖漏洞。哪种执行环境最能限制事故影响范围？",
       "options": [
@@ -112,7 +112,7 @@
     {
       "id": "google-paa-diag-006",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "single",
       "prompt": "编程 agent 修复了一个身份认证缺陷，声称检查全部通过。合并前用什么门槛来确认修复有效且安全？",
       "options": [
@@ -153,7 +153,7 @@
     {
       "id": "google-paa-diag-008",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "用 Agent Development Kit（ADK）开发应用时，无论 prompt 怎么写，工具单次退款都不能超过 500 美元。该把这条硬约束放在哪里？",
       "options": [
@@ -213,7 +213,7 @@
     {
       "id": "google-paa-diag-011",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "团队要部署托管的 ADK 编排器和用 Go 编写、访问内部 VPC 数据库的独立 MCP 服务器。优先选择哪组运行环境？",
       "options": [

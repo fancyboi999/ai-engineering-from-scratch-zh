@@ -16,7 +16,7 @@
     },
     {
       "stage": "check",
-      "question": "智能体要发现已获准的业务工具，又不想由每个智能体单独维护一份不同的静态注册表。哪项 AWS 功能合适？",
+      "question": "agent 要发现已获准的业务工具，又不想由每个 agent 单独维护一份不同的静态注册表。哪项 AWS 功能合适？",
       "options": [
         "Amazon Bedrock AgentCore Gateway",
         "Amazon SageMaker AI 模型注册表",
@@ -24,11 +24,11 @@
         "Amazon API Gateway WebSocket API"
       ],
       "correct": 0,
-      "explanation": "AgentCore Gateway 能向智能体提供工具接口，模型调用、浏览器连接和模型注册都不提供这种获批工具接口。"
+      "explanation": "AgentCore Gateway 能向 agent 提供工具接口，模型调用、浏览器连接和模型注册都不提供这种获批工具接口。"
     },
     {
       "stage": "check",
-      "question": "人工审批了智能体提出的 12 美元退款，但智能体在调用工具前把金额改为 15 美元。现在怎么办？",
+      "question": "人工审批了 agent 提出的 12 美元退款，但 agent 在调用工具前把金额改为 15 美元。现在怎么办？",
       "options": [
         "新金额在预算内就允许执行",
         "拒绝执行，要求重新审批变更",

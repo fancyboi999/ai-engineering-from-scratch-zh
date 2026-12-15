@@ -231,7 +231,7 @@
       "domain": "monitoring-operations-security",
       "objective": "监控机器学习与 AI 模型的推理和表现。",
       "type": "single",
-      "prompt": "智能体生成模型输出需 1.6 秒，接着串行调用工具需 0.9 秒。这两步共耗时多久？",
+      "prompt": "agent 等待模型输出需 1.6 秒，接着串行调用工具需 0.9 秒。这两步共耗时多久？",
       "options": [
         "3.4 秒",
         "0.7 秒",

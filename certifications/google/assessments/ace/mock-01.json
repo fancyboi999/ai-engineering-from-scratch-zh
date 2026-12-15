@@ -151,7 +151,7 @@
     {
       "id": "ace-mock-01-008",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "一段短小的处理程序要在 Cloud Storage 新增对象时记录一条信息，供下游生成向量。应怎样部署？",
       "options": [
@@ -191,7 +191,7 @@
     {
       "id": "ace-mock-01-010",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "一款兼容的文稿撰写 agent 需要托管会话，不想由团队自己维护 HTTP 会话存储。应该部署到哪里？",
       "options": [
@@ -435,7 +435,7 @@
     {
       "id": "ace-mock-01-022",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "项目要加速推理，运行环境只针对受支持的 NVIDIA CUDA GPU 编译。工程师应配置什么？",
       "options": [
@@ -495,7 +495,7 @@
     {
       "id": "ace-mock-01-025",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "multiple",
       "prompt": "训练控制器需要 Kubernetes 自定义资源，但团队希望把节点管理交给平台。哪两项实施决策合适？",
       "options": [
@@ -657,7 +657,7 @@
     {
       "id": "ace-mock-01-033",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "训练系统需要专用内核模块，还要直接管理操作系统软件包。哪种计算服务对这些操作限制最少？",
       "options": [
@@ -1000,7 +1000,7 @@
     {
       "id": "ace-mock-01-050",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "HTTP 检索后端运行在 Compute Engine 上，不能因单个可用区故障而失去全部副本。哪种设计合适？",
       "options": [
