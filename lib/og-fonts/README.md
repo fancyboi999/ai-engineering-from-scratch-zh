@@ -43,7 +43,7 @@ node scripts/check_og_cards.js --require-manifests
 
 ## 大小与内存
 
-当前字体目录约 **2.26 MB**，其中 CJK JSON 约 **1.98 MB**；单张 96px CJK atlas 解压 bitmap **18,159,015 字节**，三个拉丁 atlas 的 bitmap 合计 **1,264,247 字节**。不同显示字号共用 CJK bitmap，不为每个字号重复解压。96px 源 glyph 缩放到标题、标签与摘要，避免只用小尺寸拉丁字体冒充中文。
+当前字体目录约 **2.30 MB**，其中 CJK JSON 约 **2.01 MB**；单张 96px CJK atlas 解压 bitmap **18,354,331 字节**，三个拉丁 atlas 的 bitmap 合计 **1,264,247 字节**。不同显示字号共用 CJK bitmap，不为每个字号重复解压。96px 源 glyph 缩放到标题、标签与摘要，避免只用小尺寸拉丁字体冒充中文。
 
 运行时内存还包括 Node、堆、zlib 临时分配和 bitmap，不能以压缩 JSON 大小估算进程 RSS。API 最多缓存 64 张压缩 PNG。字集补齐会增加包大小和内存，应记录新 bitmap/JSON 大小并重新验证部署包限制。此方案以子集和明确缺字失败换取小 bundle，而不是为完整 CJK 的每个字号生成大 atlas。
 
