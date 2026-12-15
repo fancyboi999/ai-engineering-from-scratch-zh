@@ -130,6 +130,15 @@
 - 安装： `npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill mcpa-certification`
 - 源文件： https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md
 
+### google-certification (v1.1.0)
+
+按 Google Cloud 考试路线学习，运行本地实验、诊断薄弱考点并练习完整模拟卷。
+
+- 你可以说： "准备 Google Cloud 认证", "继续云架构师备考"
+- 写入产物： GOOGLE-CERTIFICATION.md
+- 安装： `npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill google-certification`
+- 源文件： https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/google-certification/SKILL.md
+
 ### aws-certification (v1.0.0)
 
 识别 AWS 考试版本，逐节完成无需云账号的本地基础实验。
