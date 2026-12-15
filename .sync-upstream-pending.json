@@ -8,7 +8,6 @@
     "aws-dva-c03",
     "aws-sap-c03",
     "aws-dea-c01",
-    "google-pde",
     "ac53ac798-review-ci-production"
   ],
   "decisions": [
