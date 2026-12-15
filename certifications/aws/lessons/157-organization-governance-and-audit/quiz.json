@@ -1,0 +1,78 @@
+{
+  "lesson": "157-organization-governance-and-audit",
+  "title": "组织治理与审计",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "SCP 对生产推理账户有什么作用？",
+      "options": [
+        "记录每次 API 操作",
+        "授予新的部署操作权限",
+        "还原已经归档的资源",
+        "设定权限上限"
+      ],
+      "correct": 3,
+      "explanation": "在给定边界内，SCP 用于设定权限上限。收到删除告警并不能证明不可变证据在删除后仍然存在。"
+    },
+    {
+      "stage": "check",
+      "question": "AI 平台想把训练 OU 限制在获批区域内，同时允许各团队自己部署。哪种机制可以设定该上限？",
+      "options": [
+        "Organizations 服务控制策略",
+        "IAM Identity Center 权限授予",
+        "CloudTrail 账户事件选择器",
+        "CloudWatch 计费指标告警"
+      ],
+      "correct": 0,
+      "explanation": "SCP 可为受影响的成员账户主体设定权限上限。监控和授予权限都不能设置覆盖整个 OU 的边界。"
+    },
+    {
+      "stage": "check",
+      "question": "安全团队需要把新的独立训练账户接入现有 Organizations 登陆区。哪种机制专为此设计？",
+      "options": [
+        "Amazon CloudWatch 跨账户指标",
+        "AWS Control Tower 账户接入机制",
+        "AWS Backup 跨区域复制作业",
+        "Amazon EC2 Image Builder 镜像配方"
+      ],
+      "correct": 1,
+      "explanation": "Control Tower 支持登陆区治理和账户接入。遥测、备份和镜像流水线可以在后续使用，却不负责接入账户。"
+    },
+    {
+      "stage": "check",
+      "question": "推理部署发生事故，审计人员必须区分部署 API 调用和端点的资源配置。哪项来源记录 API 活动？",
+      "options": [
+        "针对组织的 Budgets 通知",
+        "展示集群容量的 CloudWatch 看板",
+        "配置好的 CloudTrail 组织跟踪",
+        "Config 聚合器的当前资源视图"
+      ],
+      "correct": 2,
+      "explanation": "CloudTrail 记录受支持的 API 活动。AWS Config 则提供所支持配置的历史和评估信息，回答的是另一类取证问题。"
+    },
+    {
+      "stage": "post",
+      "question": "哪条观测记录符合 Rookwood Media 的模型审计保留要求（实际保留天数 / 要求天数 / 是否独立归档）？",
+      "options": [
+        "730 / 365 / 0",
+        "-1 / 365 / 1",
+        "90 / 365 / 1",
+        "365 / 365 / 1"
+      ],
+      "correct": 3,
+      "explanation": "基准满足示例中的全部要求。如果工作负载也控制证据归档，只有保留期合规还不够。"
+    },
+    {
+      "stage": "post",
+      "question": "模型审计保留模拟用例阻止变更时，团队应怎么做？",
+      "options": [
+        "记录阻断原因，补充缺少的证据",
+        "用备选用例通过的结果作为晋级依据",
+        "把这个不利场景从评审中删除",
+        "将失败自动视为例外放行"
+      ],
+      "correct": 0,
+      "explanation": "备选用例通过不能抵消未满足的要求。告警本身不能证明模型审计记录仍然完好。"
+    }
+  ]
+}

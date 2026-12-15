@@ -1,0 +1,78 @@
+{
+  "lesson": "153-agentcore-and-human-approval",
+  "title": "AgentCore 工具边界与人工审批",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪条记录可以授权调整这笔理赔？",
+      "options": [
+        "可读取其他理赔的有效会话",
+        "模型内容评估全部通过的结果",
+        "对一般付款政策的引用",
+        "针对本次具体请求且仍有效的批准"
+      ],
+      "correct": 3,
+      "explanation": "要符合给定边界，批准必须针对本次请求且仍然有效。即使已经签名，过期的决定也不能授权所请求的状态变更。"
+    },
+    {
+      "stage": "check",
+      "question": "智能体要发现已获准的业务工具，又不想由每个智能体单独维护一份不同的静态注册表。哪项 AWS 功能合适？",
+      "options": [
+        "Amazon Bedrock AgentCore Gateway",
+        "Amazon SageMaker AI 模型注册表",
+        "Amazon Bedrock 模型调用",
+        "Amazon API Gateway WebSocket API"
+      ],
+      "correct": 0,
+      "explanation": "AgentCore Gateway 能向智能体提供工具接口，模型调用、浏览器连接和模型注册都不提供这种获批工具接口。"
+    },
+    {
+      "stage": "check",
+      "question": "人工审批了智能体提出的 12 美元退款，但智能体在调用工具前把金额改为 15 美元。现在怎么办？",
+      "options": [
+        "理赔单相同，因此允许执行",
+        "拒绝执行，要求重新审批变更",
+        "新金额在预算内就允许执行",
+        "仅在文本含私密数据时才拦截"
+      ],
+      "correct": 1,
+      "explanation": "审批覆盖的是原提案，不是该理赔单上的任何请求。费用上限和内容检查都无法取代执行时的审批校验。"
+    },
+    {
+      "stage": "check",
+      "question": "银行想拦截助手生成的违规文本。哪项控制针对模型内容，而非业务交易？",
+      "options": [
+        "在发布环节使用 CloudFormation 钩子",
+        "附加一个权限宽泛的工具执行角色",
+        "应用 Bedrock Guardrails 策略",
+        "等待 Step Functions 任务令牌"
+      ],
+      "correct": 2,
+      "explanation": "Guardrails 能筛查模型输入或输出。工具角色、审批流程和基础设施钩子分别作用于其他授权或部署决策。"
+    },
+    {
+      "stage": "post",
+      "question": "哪条观测记录满足 Meadow Mutual 的实验要求（剩余有效分钟数 / 批准金额（美分）/ 提议金额（美分）/ 已执行次数）？",
+      "options": [
+        "0 / 1200 / 1200 / 0",
+        "15 / 1200 / 1300 / 0",
+        "-1 / 1200 / 1200 / 0",
+        "5 / 1200 / 1200 / 0"
+      ],
+      "correct": 3,
+      "explanation": "基准满足示例中的全部要求。此处假定租户、理赔单和币种不变，生产中必须将三者都绑定到审批并做原子校验。"
+    },
+    {
+      "stage": "post",
+      "question": "边界失败用例返回结果时，Meadow Mutual 应如何处理？",
+      "options": [
+        "记录阻断原因，补充缺少的证据",
+        "用备选用例通过的结果作为晋级依据",
+        "把这个不利场景从评审中删除",
+        "将失败自动视为例外放行"
+      ],
+      "correct": 0,
+      "explanation": "备选用例通过不能抵消未满足的要求。即使已经签名，过期的决定也不得授权所请求的状态变更。"
+    }
+  ]
+}
