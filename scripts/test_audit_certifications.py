@@ -45,6 +45,18 @@ class StudyPlanAuditTests(unittest.TestCase):
         self.assertTrue(any("contiguous" in message for message in findings))
         self.assertTrue(any("expected day 14" in message for message in findings))
 
+    def test_short_aws_plans_validate_steps_without_inventing_hours(self) -> None:
+        plans = [{"id": "aib-c01-7-day", "label": "七天计划", "steps": ["做练习"] * 7},
+                 {"id": "aib-c01-14-day", "label": "两周计划", "steps": ["第 1–4 天：实验", "第 5–14 天：复习"]}]
+        track = {"id": "aws-aib-c01", "studyPlans": plans}
+        audit = Audit()
+        check_study_plans(audit, Path("aib-c01.json"), track)
+        self.assertFalse(audit.findings)
+        plans[0]["steps"].pop()
+        plans[1]["steps"][0] = "第 1–3 天：实验"
+        check_study_plans(audit, Path("aib-c01.json"), track)
+        self.assertEqual(2, len(audit.findings))
+
     def test_week_ranges_must_cover_every_week_exactly_once(self) -> None:
         plan = {"id": "cloud-42", "label": "六周计划", "durationDays": 42,
                 "hoursPerWeek": 8, "milestones": ["第 1–2 周：基础", "第 3-4 周：实验", "第 5–6 周：复盘"]}

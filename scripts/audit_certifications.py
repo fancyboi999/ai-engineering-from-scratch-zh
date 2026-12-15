@@ -1043,20 +1043,30 @@ def check_study_plans(audit: Audit, path: Path, track: dict[str, Any]) -> None:
                 audit.add("C074", path, f"duplicate study plan id {plan_id!r}")
             seen_ids.add(plan_id)
         require_string(audit, path, plan.get("label"), f"{location}.label")
-        duration = plan.get("durationDays")
+        # AIB 原始方案只有按天的 steps，没有每周工时，不凭空添加该字段。
+        steps_plan = track.get("id") == "aws-aib-c01" and "steps" in plan
+        if steps_plan:
+            match = re.fullmatch(r"aib-c01-(7|14)-day", plan_id or "")
+            duration = int(match.group(1)) if match else None
+        else:
+            duration = plan.get("durationDays")
         if not isinstance(duration, int) or isinstance(duration, bool) or duration < 1:
             audit.add("C074", path, f"{location}.durationDays must be a positive integer")
             duration = None
         hours = plan.get("hoursPerWeek")
-        if not isinstance(hours, (int, float)) or isinstance(hours, bool) or not 0 < hours <= 168:
+        if not steps_plan and (not isinstance(hours, (int, float)) or isinstance(hours, bool) or not 0 < hours <= 168):
             audit.add("C074", path, f"{location}.hoursPerWeek must be between 0 and 168")
-        milestones = plan.get("milestones")
+        milestones = plan.get("steps" if steps_plan else "milestones")
         if not isinstance(milestones, list) or not milestones or not all(isinstance(item, str) and item.strip() for item in milestones):
             audit.add("C074", path, f"{location}.milestones must be a non-empty string array")
             continue
         if duration is None:
             continue
 
+        if steps_plan and duration == 7:
+            if len(milestones) != duration:
+                audit.add("C074", path, f"{location} expected one step per day")
+            continue
         day_ranges: list[tuple[int, int]] = []
         week_numbers: list[int] = []
         for milestone in milestones:
