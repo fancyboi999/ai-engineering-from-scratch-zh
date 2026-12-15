@@ -1,0 +1,16 @@
+# AWS 来源核验记录
+
+上游于 **2026-12-13** 通过 Exa（`exa-67e1`）核验以下公开资料。日期记录上游核验时间，不代表中文站再次核验。发布备考路线前应复查指南和预约详情。美元金额是美国标价，不是其他币种的估算，也不含当地税费估算。不使用考生回忆、泄题题库或非公开考试材料。
+
+| 核验日期 | 来源 | 采用的依据 |
+|---|---|---|
+| 2026-12-13 | [AWS 指南目录](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)、[考试政策](https://aws.amazon.com/certification/policies/before-testing/) | 根据考试代码识别指南版本。指南和预约详情的用途不同。 |
+| 2026-12-13 | [AIF-C01 指南](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html)、[认证页面](https://aws.amazon.com/certification/certified-ai-practitioner/) | AI 与机器学习 20%，生成式 AI 24%，基础模型应用 28%，负责任的 AI 14%，安全、合规与治理 14%。美国标价 100 美元，时长 90 分钟。 |
+| 2026-12-13 | [AIP-C01 指南](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html)、[认证页面](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/) | 基础模型集成、数据管理与合规 31%，实现与集成 26%，安全与治理 20%，运行效率 12%，测试、验证及故障排查 11%。美国标价 300 美元，180 分钟，75 题。 |
+| 2026-12-13 | [SAP 版本对比](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html)、[DVA 版本对比](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html) | SAP-C03 于 2026 年 11 月 17 日开考；DVA-C03 于 2026 年 12 月 1 日开考。 |
+| 2026-12-13 | [MLA-C02 指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html)、[AWS 9 月更新](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)、[MLA 预约页](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/) | MLA-C02 测试版于 2026 年 9 月 29 日开考。AWS 公告称 2027 年 1 月 14 日正式开放，MLA-C01 同日彻底停考。预约表格的一格写成了 ME1-C02，公开指南与公告则使用 MLA-C02。请核实考试语种与预约列表。 |
+| 2026-12-13 | [CloudOps 认证](https://aws.amazon.com/certification/certified-cloudops-engineer-associate/)、[机器学习专项认证](https://aws.amazon.com/certification/certified-machine-learning-specialty/) | 云运维工程师助理级是 SOA-C03 的新名称，不追溯修改已经取得的 SysOps 证书。机器学习专项考试已于 2026 年 3 月 31 日停考。 |
+| 2026-12-13 | [IAM 最佳实践](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)、[责任共担](https://aws.amazon.com/compliance/shared-responsibility-model/) | 人员和工作负载应使用临时凭证；客户承担的控制责任取决于服务和配置。 |
+| 2026-12-13 | [AWS 区域和可用区](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html)、[AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-billing.html) | 区域和可用区的术语；费用报表能补充但不能替代资源检查。 |
+| 2026-12-13 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) | 账单和通知可能滞后于实际用量；单靠告警无法强制封顶。 |
+| 2026-12-13 | [Amazon Bedrock 概览](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) | Bedrock 通过多种推理接口提供托管的基础模型访问能力。基础课不锁定模型目录或承诺区域覆盖范围。 |

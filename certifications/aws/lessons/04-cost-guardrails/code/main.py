@@ -1,0 +1,15 @@
+# AWS 共享基础课： 04-cost-guardrails.
+# Lesson: certifications/aws/lessons/04-cost-guardrails/docs/zh.md
+# Reference: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+# 只使用本地模拟数据，示例不会调用 AWS。
+
+def spend_plan(requests, unit_cents, spent_cents, ceiling_cents):
+    if min(requests, unit_cents, spent_cents, ceiling_cents) < 0:
+        raise ValueError("cost inputs must be non-negative")
+    estimate = spent_cents + requests * unit_cents
+    return estimate, estimate <= ceiling_cents
+
+
+if __name__ == "__main__":
+    estimate, allowed = spend_plan(15, 2, 10, 50)
+    print(f"{estimate} synthetic cents; run approved: {allowed}")

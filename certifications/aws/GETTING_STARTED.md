@@ -1,0 +1,10 @@
+# AWS 认证备考入门
+
+1. 在 [AWS 官方认证考试指南](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)中选择目标。预约前核实考试代码、考试语言和版本。[核验记录](research/source-verification-ledger.md)列出了课程所依据的版本，请以 AWS 当前页面为准。
+2. 用 Python 3 学习[共享基础课](README.md#共享基础课)。从[第一节交互实验](lessons/00-exam-guides-and-versions/docs/zh.md)开始，运行本地示例和测试，再完成六道原创测验题。所有练习都在本地模拟，不要求在 AWS 上创建资源。
+3. 把本课的输出模板复制到 `learning-artifacts/aws/`，用自己的模拟场景填写。记下下一课和未解决的问题。
+4. 需要 AI 辅导时，可以对 agent 说：“请阅读 `skills/aws-certification/SKILL.md`，带我学习 AWS 共享基础课。我的目标考试是［名称和代码］。”Claude Code 会自动发现镜像 skill。
+
+若目标考试还没有中文路线，请结合共享基础课和对应的官方指南学习。
+
+本课程由社区独立编写，不隶属于 AWS，也未获 AWS 认可、赞助或授权，不颁发 AWS 证书。
