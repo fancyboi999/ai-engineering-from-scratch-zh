@@ -65,14 +65,17 @@
 
   <main id="main" class="pj-page">
     <section class="pj-container pj-hero" aria-labelledby="pjTitle">
-      <div class="pj-eyebrow">项目 · 从简单到进阶</div>
-      <h1 id="pjTitle">构建真正有人用的工具。</h1>
-      <p class="pj-lede">每个项目把课程知识变成可运行产物：报告生成器、记忆服务器、任务队列或 agent。你逐阶段构建，评分器检查每个阶段，导师陪你完成。</p>
-      <div class="pj-hero-stats" id="pjStats"></div>
-      <div class="pj-actions">
-        <a class="pj-action" id="pjStartLink" href="#ladder">开始第一个项目</a>
-        <a class="pj-action secondary" href="#submit">提交你的项目</a>
+      <div>
+        <div class="pj-eyebrow">项目 · 从简单到进阶</div>
+        <h1 id="pjTitle">构建真正有人用的工具。</h1>
+        <p class="pj-lede">每个项目把课程知识变成可运行产物：报告生成器、记忆服务器、任务队列或 agent。你逐阶段构建，评分器检查每个阶段，导师陪你完成。</p>
+        <div class="pj-hero-stats" id="pjStats"></div>
+        <div class="pj-actions">
+          <a class="pj-action" id="pjStartLink" href="#ladder">开始第一个项目</a>
+          <a class="pj-action secondary" href="#submit">提交你的项目</a>
+        </div>
       </div>
+      <aside class="pj-preview" id="pjPreview" aria-label="项目预览" hidden></aside>
     </section>
 
     <section class="pj-container pj-section" aria-labelledby="howTitle">
@@ -99,11 +102,13 @@
     <section class="pj-container pj-section" id="ladder" aria-labelledby="ladderTitle">
       <div class="pj-section-heading"><div><div class="pj-eyebrow">进阶阶梯</div><h2 id="ladderTitle">选择难度</h2></div><p>五个级别，每级增加一种新的工程挑战。新项目编写或提交后加入对应级别。</p></div>
       <div class="pj-filters" role="toolbar" aria-label="筛选项目">
+        <input id="pjSearch" type="search" aria-label="搜索项目" placeholder="按项目或编程语言搜索">
         <label class="pj-role-pick" for="pjRole">职业路线 <select id="pjRole"><option value="">全部职业</option></select></label>
 <div class="pj-filter-group" id="pjSourceFilter"></div>
         <label class="pj-toggle"><input type="checkbox" id="pjShowPlanned" checked> 显示规划项目</label>
       </div>
       <p class="pj-role-note" id="pjRoleNote" hidden></p>
+      <p class="pj-count" id="pjCount" role="status"></p>
 <div class="pj-ladder" id="pjLadder" aria-live="polite"></div>
     </section>
 

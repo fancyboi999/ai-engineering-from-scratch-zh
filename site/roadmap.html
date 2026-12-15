@@ -68,13 +68,18 @@
   <main class="roadmap-page" id="main">
     <section class="roadmap-hero roadmap-container" aria-labelledby="roadmapTitle">
       <div class="roadmap-hero-copy">
-        <span class="roadmap-eyebrow">课程导航</span>
-        <h1 id="roadmapTitle">从第一性原理走向生产 AI。</h1>
-        <p class="roadmap-lede">20 个相连阶段构成一张自上而下的依赖图。沿路线向下，查看任意阶段背后的前置要求，并从本地保存的进度准确续上。</p>
+        <span class="roadmap-eyebrow">你的进度</span>
+        <h1 id="roadmapTitle">学习路线图</h1>
+        <p class="roadmap-lede">选一个阶段，看看需要哪些基础、后面能学什么。浏览器会根据本地进度推荐下一课。</p>
+        <div class="roadmap-entry">
+          <a class="roadmap-action roadmap-action-primary" id="roadmapResume" href="catalog.html">浏览课程</a>
+          <a href="#learningMapTitle">查看地图</a>
+        </div>
       </div>
       <div class="roadmap-hero-stats" aria-label="路线图摘要">
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapPhaseCount">20</strong><span class="roadmap-hero-stat-label">阶段</span></div>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapLessonCount">—</strong><span class="roadmap-hero-stat-label">课程</span></div>
+        <progress aria-label="已完成的课程" id="roadmapMeter" value="0" max="1"></progress>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapProgressCount">—</strong><span class="roadmap-hero-stat-label">你的进度</span></div>
         <div class="roadmap-hero-stat"><strong class="roadmap-hero-stat-value" id="roadmapNextPhase">阶段 00</strong><span class="roadmap-hero-stat-label">建议下一步</span></div>
       </div>

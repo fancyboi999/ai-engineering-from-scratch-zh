@@ -26,9 +26,12 @@
     .guide-page pre { background: var(--bg-surface, rgba(0,0,0,.04)); border: 1px solid var(--rule-soft); padding: 14px 16px; overflow-x: auto; font-size: .86rem; line-height: 1.6; }
     .guide-page code { font-family: var(--font-mono); font-size: .88em; overflow-wrap: anywhere; }
     .guide-page pre code { overflow-wrap: normal; }
-    .guide-page h2 { scroll-margin-top: 80px; }
-    .guide-toc { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 28px 0 8px; padding: 14px 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
-    @media (max-width: 640px) { .trust-page { padding: 100px 0 56px; } }
+    .guide-page h2 { scroll-margin-top: var(--header-offset); }
+    .guide-toc a { display: flex; align-items: center; gap: 9px; min-height: 42px; counter-increment: step; text-decoration: none; }
+    .guide-toc a::before { content: counter(step, decimal-leading-zero); color: var(--ink-mute); }
+    .guide-toc a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+    .guide-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 2px 14px; counter-reset: step; margin: 28px 0 8px; padding: 14px 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    @media (max-width: 640px) { .trust-page { padding: 56px 0 56px; } }
   </style>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
@@ -81,6 +84,7 @@
     <h1>如何学完一节课</h1>
     <p>每节课都按同样的顺序组织。本页说明每个环节的任务、代码的运行位置，以及练习卡住时的处理方法。开始第一节课前读一遍，遇到不清楚的步骤再回来查。</p>
 
+    <nav class="course-routes" aria-label="跟着做"><a href="/lessons/00-setup-and-tooling/01-dev-environment/">打开第一课 →</a><a href="catalog.html">选择其他课程</a></nav>
     <nav class="guide-toc" aria-label="本页目录">
       <a href="#setup">一次性配置</a>
       <a href="#read">阅读</a>
