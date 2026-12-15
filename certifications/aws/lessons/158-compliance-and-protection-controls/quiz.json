@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "在合作伙伴模型评测中，Clean Rooms 规则起什么作用？",
       "options": [
-        "过滤所有互联网流量",
+        "为调查人员签发凭证",
         "记录云账户的 API 调用",
         "限定允许进行的分析",
-        "为调查人员签发凭证"
+        "过滤所有互联网流量"
       ],
       "correct": 2,
       "explanation": "在给定边界内，规则用于限定许可的分析范围。例外要有真正的到期时间和可重复的检查，不能只有审批工单。"
@@ -31,9 +31,9 @@
       "question": "公有推理 API 需要托管服务检查可疑 HTTP 请求，同时还要在代码内验证语料库访问权限。哪项服务满足第一个需求？",
       "options": [
         "在支持的入口部署 AWS WAF",
-        "用 Amazon GuardDuty 路由 HTTP",
         "用 Amazon Macie 授权订单",
-        "为订单数据库配置 AWS Config"
+        "为订单数据库配置 AWS Config",
+        "用 Amazon GuardDuty 路由 HTTP"
       ],
       "correct": 0,
       "explanation": "WAF 按规则检查受支持的 HTTP 流量，不能替代应用内的归属检查。Config、GuardDuty 和 Macie 解决的是其他问题。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "团队怀疑 S3 中的训练语料库含敏感数据，需要相应的发现报告。哪项服务直接满足需求？",
       "options": [
-        "AWS Verified Access",
+        "AWS Security Token Service",
         "Amazon Macie",
         "AWS Clean Rooms",
-        "AWS Security Token Service"
+        "AWS Verified Access"
       ],
       "correct": 1,
       "explanation": "Macie 可发现 S3 中的敏感数据。其他服务分别用于应用访问、协作或签发凭证，不负责扫描已存储的对象。"
@@ -55,9 +55,9 @@
       "question": "哪条观测记录符合 Tern Research 的合作伙伴评测策略要求（例外已用天数 / 最长天数 / 原始数据行数 / 区域匹配）？",
       "options": [
         "21 / 14 / 0 / 1",
-        "-1 / 14 / 0 / 1",
+        "7 / 14 / 1 / 1",
         "14 / 14 / 0 / 1",
-        "7 / 14 / 1 / 1"
+        "-1 / 14 / 0 / 1"
       ],
       "correct": 2,
       "explanation": "基准满足示例中的全部要求。此处例外在规定的最后一天仍有效；还需要单独检查输出限制。"
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "合作伙伴评测策略模拟用例阻止变更时，团队应怎么做？",
       "options": [
-        "将失败自动视为例外放行",
         "用备选用例通过的结果作为晋级依据",
         "把这个不利场景从评审中删除",
+        "将失败自动视为例外放行",
         "记录阻断原因，补充缺少的证据"
       ],
       "correct": 3,

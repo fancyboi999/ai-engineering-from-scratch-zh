@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《推理故障实验记录表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md)）。填写**预测假设和限定范围的目标**、**质量中止信号与负责操作的人员**和**恢复结果与不利条件下的演练证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《推理故障实验记录表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md)）。填写**预测假设和限定范围的目标**、**质量中止信号与负责操作的人员**和**恢复结果与不利条件下的演练证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

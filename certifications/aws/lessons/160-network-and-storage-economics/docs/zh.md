@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《模型制品传输与恢复核算表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md)）。填写**源站、边缘和模型权重的数据量**、**训练快照的取回与恢复时间**和**满足要求且成本最低的分发路径**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《模型制品传输与恢复核算表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md)）。填写**源站、边缘和模型权重的数据量**、**训练快照的取回与恢复时间**和**满足要求且成本最低的分发路径**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

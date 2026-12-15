@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《混合 GPU 路由与故障切换工作表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md)）。填写**GPU 端点 DNS 及反向路径**、**实测推理流量与切换容量**和**正常和故障切换后的吞吐量**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《混合 GPU 路由与故障切换工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md)）。填写**GPU 端点 DNS 及反向路径**、**实测推理流量与切换容量**和**正常和故障切换后的吞吐量**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

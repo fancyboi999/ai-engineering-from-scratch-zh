@@ -56,7 +56,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《GPU 推理确认与回放工作表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md)）。填写**模型执行情况与持久化结果**、**推理状态与防重复机制**和**最终结果查询和避免重复发布的证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《GPU 推理确认与回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md)）。填写**模型执行情况与持久化结果**、**推理状态与防重复机制**和**最终结果查询和避免重复发布的证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

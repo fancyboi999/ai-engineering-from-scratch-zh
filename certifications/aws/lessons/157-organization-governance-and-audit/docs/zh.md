@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《AI 平台组织单元与证据工作表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/157-organization-governance-and-audit/outputs/review-sheet.md)）。填写**训练和推理的 OU 设计**、**模型 API 日志保管责任和例外到期时间**和**例外范围、测试及有效期**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《AI 平台组织单元与证据工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/157-organization-governance-and-audit/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/157-organization-governance-and-audit/outputs/review-sheet.md)）。填写**训练和推理的 OU 设计**、**模型 API 日志保管责任和例外到期时间**和**例外范围、测试及有效期**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

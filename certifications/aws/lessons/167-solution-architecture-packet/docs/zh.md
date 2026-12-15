@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《RAG 与 agent 的五领域架构评审材料》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md)）。填写**RAG 流程、模型版本和推理隔离**、**各领域的架构决策记录（ADR）、被否决的方案和证据负责人**和**重试预算、引用恢复和切换结果**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《RAG 与 agent 的五领域架构评审材料》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md)）。填写**RAG 流程、模型版本和推理隔离**、**各领域的架构决策记录（ADR）、被否决的方案和证据负责人**和**重试预算、引用恢复和切换结果**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

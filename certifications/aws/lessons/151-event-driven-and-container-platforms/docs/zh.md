@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《嵌入消费者回放工作表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md)）。填写**修订版分区与保留窗口**、**嵌入检查点与最坏情况下的消费滞后**和**入口选择、扫描与回滚镜像摘要**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《嵌入消费者回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md)）。填写**修订版分区与保留窗口**、**嵌入检查点与最坏情况下的消费滞后**和**入口选择、扫描与回滚镜像摘要**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

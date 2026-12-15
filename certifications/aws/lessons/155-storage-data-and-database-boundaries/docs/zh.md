@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《训练数据集一致性矩阵》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md)）。填写**训练任务与版本对应关系的写入约束**、**固定的特征快照标识**和**分区选择和允许的滞后时间**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《训练数据集一致性矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md)）。填写**训练任务与版本对应关系的写入约束**、**固定的特征快照标识**和**分区选择和允许的滞后时间**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

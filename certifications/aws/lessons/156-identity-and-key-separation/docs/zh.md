@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《训练主体与密钥访问矩阵》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md)）。填写**训练角色的信任关系和数据集策略**、**拒绝审计员读取与恢复身份读取数据集的权限设计**和**审计员被拒和恢复身份读取成功的实测证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《训练主体与密钥访问矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md)）。填写**训练角色的信任关系和数据集策略**、**拒绝审计员读取与恢复身份读取数据集的权限设计**和**审计员被拒和恢复身份读取成功的实测证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

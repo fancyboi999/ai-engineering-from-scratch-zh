@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《模型服务集群切换核对表》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md)）。填写**GPU 容量、权重、索引和客户端依赖**、**目录复制、引用一致性与写入冻结**和**目标端开始写入前后的回滚流程**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《模型服务集群切换核对表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md)）。填写**GPU 容量、权重、索引和客户端依赖**、**目录复制、引用一致性与写入冻结**和**目标端开始写入前后的回滚流程**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

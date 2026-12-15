@@ -81,3 +81,5 @@ AWS [考试政策](https://aws.amazon.com/certification/policies/before-testing/
 |---|---|---|
 | 2026-12-13 | [DVA-C03 指南](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html)、[认证页面](https://aws.amazon.com/certification/certified-developer-associate/) | 使用 AWS 服务开发 30%、安全 26%、测试和部署 22%、排障和优化 22%。65 题（50 题计分、15 题不计分），130 分钟。美国标价 150 美元，量表通过分数 720，有效期三年。DVA-C02 于 2026 年 11 月 30 日停考。架构设计、CI/CD 流水线设计、基础模型选型、提示工程和 RAG 架构设计不在范围内。 |
 | 2026-12-13 | [Lambda 与 SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html)、[Lambda 配额](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)、[Kinesis 配额](https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html)、[CodeDeploy 配置](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html)、[Bedrock 数据保护](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) | 第 130–149 课：队列可见性超时至少为函数超时的六倍；内存 10,240 MB、超时 1,800 秒、五个层、环境变量 4 KB；每个预置分片每秒写入 1 MB 或 1,000 条记录；预定义的金丝雀、线性和全量部署配置；Bedrock 不使用提示和回答训练模型。 |
+
+专题核验记录：[解决方案架构师专业级（SAP-C03）](sap-c03-verification.md)。

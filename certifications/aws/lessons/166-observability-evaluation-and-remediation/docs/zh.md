@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将本课 [《可观测性与有限度的自动修复操作手册》](../outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/166-observability-evaluation-and-remediation/outputs/review-sheet.md)）。填写**有效完成数和分阶段遥测数据**、**评估样本群体和回归门槛**和**限制修复范围并支持撤销**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《可观测性与有限度的自动修复操作手册》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/166-observability-evaluation-and-remediation/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/166-observability-evaluation-and-remediation/outputs/review-sheet.md)）。填写**有效完成数和分阶段遥测数据**、**评估样本群体和回归门槛**和**限制修复范围并支持撤销**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
 
 ## 验证
 

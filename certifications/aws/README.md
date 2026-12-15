@@ -33,6 +33,7 @@
 | SCS-C03 | [安全专项](https://aieng-zh.cn/certification?id=aws-scs-c03) | [诊断测验（18 题）](assessments/scs-c03/diagnostic.json)和[全真模拟考试（65 题，170 分钟）](assessments/scs-c03/mock-01.json) | [SCS-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 课 |
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
+| SAP-C03 | [解决方案架构师专业级](https://aieng-zh.cn/certification?id=aws-sap-c03) | [诊断测验（15 题）](assessments/sap-c03/diagnostic.json)和[全真模拟考试（75 题，180 分钟）](assessments/sap-c03/mock-01.json) | [SAP-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html) | 28 课 |
 | DEA-C01 | [数据工程师助理级](https://aieng-zh.cn/certification?id=aws-dea-c01) | [诊断测验（16 题）](assessments/dea-c01/diagnostic.json)和[全真模拟考试（65 题，130 分钟）](assessments/dea-c01/mock-01.json) | [DEA-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html) | 16 课 |
 | DVA-C03 | [开发者助理级](https://aieng-zh.cn/certification?id=aws-dva-c03) | [诊断测验（12 题）](assessments/dva-c03/diagnostic.json)和[全真模拟考试（65 题，130 分钟）](assessments/dva-c03/mock-01.json) | [DVA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html) | 26 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
@@ -148,3 +149,7 @@ AIP-C01 路线从共享基础课（00–09）开始，接下来是第 10–39 �
 - [147 · 从日志、追踪和部署输出定位根因](lessons/147-root-cause-analysis/docs/zh.md)
 - [148 · 接入日志、指标、追踪和健康检查](lessons/148-observability-and-alerts/docs/zh.md)
 - [149 · 综合项目：调优并发与性能，验证上线准备](lessons/149-performance-and-readiness-capstone/docs/zh.md)
+
+### 解决方案架构师专业级
+
+[SAP-C03 路线](tracks/sap-c03.json)在共享基础课之上增加了 18 个 AI 工作负载案例（150–167）。先完成[诊断测验](assessments/sap-c03/diagnostic.json)，再准备 [RAG 与智能体架构方案包](lessons/167-solution-architecture-packet/docs/zh.md)，最后参加[模拟考试](assessments/sap-c03/mock-01.json)。学习时随时查阅[服务术语表](research/sap-c03-service-glossary.md)。
