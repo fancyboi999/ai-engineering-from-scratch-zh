@@ -72,7 +72,8 @@
   ],
   "tracks": [
     "aws-aib-c01",
-    "aws-saa-c03"
+    "aws-saa-c03",
+    "aws-soa-c03"
   ],
   "sharedLessons": [
     "certifications/aws/lessons/00-exam-guides-and-versions",

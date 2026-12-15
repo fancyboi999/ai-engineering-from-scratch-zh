@@ -29,9 +29,14 @@
 |---|---|---|---|---|
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
+| SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
 
 ### 解决方案架构师助理级
 
 [SAA-C03 路线](tracks/saa-c03.json)包括七节共享基础课和 22 节架构课（100–121），涵盖模型服务、RAG 数据摄取与检索、加速器成本决策。先完成[诊断测验](assessments/saa-c03/diagnostic.json)，对照[服务术语表](saa-c03-glossary.md)学习，再部署和移除本地 [MCP 检索服务](lessons/121-mcp-service-capstone/docs/zh.md)，最后参加[全真模拟考试](assessments/saa-c03/mock-01.json)。
 
 模拟考试包含 20 道安全题、16 道韧性题、16 道性能题和 13 道成本优化题，近似对应官方大纲权重。模拟题全部计入原始练习分，正式考试则有 15 道不计分题。
+
+### 云运维工程师助理级
+
+准备 SOA-C03 时，先读[云运维工作流](lessons/200-cloudops-operator-workflow/docs/zh.md)，再结合[考试大纲](tracks/soa-c03.json)和[服务术语表](tracks/soa-c03-service-glossary.md)学习。
