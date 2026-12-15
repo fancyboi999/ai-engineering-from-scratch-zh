@@ -188,6 +188,12 @@ test('the directory keeps lesson search and shared foundations without loading p
   const keys = source.programs.filter(program => source.tracks.some(t => t.programId === program.id))
     .map(program => program.id.replace(/-certifications?$/, ''));
   assert.ok(keys.includes('claude') && keys.includes('mcpa'));
+  const home = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const links = Array.from(home.matchAll(/certifications(?:\.html)?\?program=(\w+)/g), m => m[1]);
+  assert.deepEqual(links.sort(), [...keys].sort());
+  for (const [key, value] of Object.entries(require('./build').certificationStats(source))) {
+    if (key !== 'programs') assert.ok(home.includes('data-cert-stat="' + key + '">' + value + '</strong>'));
+  }
   for (const key of keys) {
     assert.ok(tab.el('certTrackIndex').innerHTML.includes('data-program="' + key + '"'), key);
     assert.ok(fs.existsSync(path.join(__dirname, 'logos', 'certifications', key + '.png')), key);

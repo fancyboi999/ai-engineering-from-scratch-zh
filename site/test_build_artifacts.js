@@ -546,12 +546,12 @@ test('generated manual sections and the lesson reader load the current data bund
 });
 
 test('shared site asset families use the expected cache keys on every page', () => {
-  const release = '20261106a';
+  const release = '20261215a';
   const styleRelease = HEADER_ASSET_VERSION;
   const navigationRelease = HEADER_ASSET_VERSION;
   assert.match(navigationRelease, /^\d{8}[a-z]$/);
   const narrationRelease = '20261021a';
-  const roadmapRelease = '20261026a';
+  const roadmapRelease = '20261215a';
   const pages = [
     'about.html',
     'assessment.html',
@@ -2952,4 +2952,45 @@ test('prerendered lessons carry their code and outputs listings so file panels s
   const fetcher = html.match(/function repositoryDirectoryFetch\(apiPath, cb\) \{[\s\S]*?\n      \}\n/)[0];
   assert.ok(fetcher.indexOf('prerendered.files') < fetcher.indexOf('githubDirectoryFetch'), 'build-time listing must win over the GitHub API');
   assert.match(html, /if \(file\.type === 'dir'\) \{[\s\S]*?打开目录[\s\S]*?return;/);
+});
+
+test('curriculum filters cover each published phase exactly once and start unfiltered', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const root = path.resolve(__dirname, '..');
+  const roadmap = parseRoadmap(fs.readFileSync(path.join(root, 'ROADMAP.md'), 'utf8'));
+  const phases = parseReadme(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), roadmap);
+  const filters = [...homepage.matchAll(/<button [^>]*data-phases="([^"]+)" aria-pressed="([^"]+)"/g)];
+  assert.deepEqual(filters[0].slice(1), ['all', 'true']);
+  assert.ok(filters.slice(1).every(([, , pressed]) => pressed === 'false'));
+  assert.deepEqual(filters.slice(1).flatMap(([, ids]) => ids.split(' ').map(Number)), phases.map(p => p.id));
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.match(app, /completedLessonPaths/);
+  assert.match(app, /completed\.has\(lp\)/);
+});
+
+test('each learning rate follows the displayed loss surface and stays on the plot', () => {
+  const homepage = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const { loss, minimum, descent, project, steps } = require('./descent');
+  const rates = [...homepage.matchAll(/<option value="([\d.]+)" data-hint/g)].map(match => Number(match[1]));
+  assert.deepEqual(rates, [0.08, 0.3, 1.5]);
+  assert.equal(loss(minimum.x, minimum.y), 0);
+  for (const rate of rates) {
+    const path = descent(rate);
+    assert.equal(path.length, steps + 1);
+    for (const [i, point] of path.entries()) {
+      const { x, y } = point;
+      assert.equal(point.loss, loss(x, y));
+      assert.ok(Math.abs(x) <= 2.4 && Math.abs(y) <= 1.95);
+      const [u, v] = project(point);
+      assert.ok(u > 0 && u < 620 && v > 0 && v < 355);
+      if (i === steps) continue;
+      const delta = 1e-6;
+      assert.ok(Math.abs(path[i + 1].x - x + rate * (loss(x + delta, y) - point.loss) / delta) < 1e-5);
+      assert.ok(Math.abs(path[i + 1].y - y + rate * (loss(x, y + delta) - point.loss) / delta) < 1e-5);
+    }
+  }
+  const [slow, normal, fast] = rates.map(descent);
+  assert.ok(normal.every((p, i) => !i || p.loss < normal[i - 1].loss));
+  assert.ok(normal[steps].loss < 0.02 && slow[steps].loss > 1);
+  assert.ok(fast[4].loss > fast[3].loss, 'the example calls out overshooting at step 4');
 });

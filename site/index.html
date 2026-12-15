@@ -72,7 +72,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="certification-badges.css?v=20261215a">
   <link rel="stylesheet" href="course-home.css?v=20261215a">
   <link rel="stylesheet" href="next-step.css?v=a7a40c433bd4">
   <style>
@@ -1792,7 +1793,7 @@
     .cert-spotlight { padding: 8px 0 48px; }
     .cert-spotlight-card {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, 40%);
       gap: 28px;
       align-items: center;
       padding: clamp(24px, 4vw, 40px);
@@ -1810,7 +1811,9 @@
     .cert-spotlight p { max-width: 68ch; margin: 14px 0 0; color: var(--ink-soft); line-height: 1.65; }
     .cert-spotlight-proof { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 0.7rem/1.4 var(--font-mono); color: var(--ink-mute); }
     .cert-spotlight-proof strong { color: var(--blueprint); }
-    .cert-spotlight-actions { display: grid; gap: 10px; min-width: 190px; }
+    .cert-spotlight .cert-badges { width: min(384px, 100%); justify-self: center; }
+    .cert-spotlight .cert-badges a { text-decoration: none; }
+    .cert-spotlight-actions { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); display: grid; gap: 10px; min-width: 190px; }
     .cert-spotlight-actions a { justify-content: center; text-align: center; }
     @media (max-width: 720px) {
       .cert-spotlight-card { grid-template-columns: 1fr; }
@@ -2250,10 +2253,15 @@
         <div>
           <div class="cert-spotlight-eyebrow">云与 AI 认证 · 独立备考</div>
           <h2 id="certSpotlightTitle">用真实系统训练认证决策</h2>
-          <p>选择 AWS、Google Cloud 或 Claude 等认证路线，逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
-          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong data-cert-stat="tracks">23</strong> 条路线</span><span><strong data-cert-stat="lessons">345</strong> 节认证课</span><span><strong data-cert-stat="questions">2143</strong> 道原创评估题</span></p>
+          <p>按目标岗位选择认证路线，逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
+          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong data-cert-stat="tracks">6</strong> 条路线</span><span><strong data-cert-stat="lessons">99</strong> 节认证课</span><span><strong data-cert-stat="questions">587</strong> 道原创评估题</span></p>
           <p><small>与各认证机构无隶属关系，不颁发证书，也不保证通过。</small></p>
         </div>
+        <nav class="cert-badges" aria-label="按认证项目查看路线">
+          <a class="cert-badge" href="certifications.html?program=aws"><img src="logos/certifications/aws.png" width="88" height="88" loading="lazy" decoding="async" alt="">AWS</a>
+          <a class="cert-badge" href="certifications.html?program=claude"><img src="logos/certifications/claude.png" width="88" height="88" loading="lazy" decoding="async" alt="">Claude</a>
+          <a class="cert-badge" href="certifications.html?program=mcpa"><img src="logos/certifications/mcpa.png" width="88" height="88" loading="lazy" decoding="async" alt="">MCPA</a>
+        </nav>
         <div class="cert-spotlight-actions">
           <a class="masthead-btn masthead-btn--primary" href="certifications.html">查看认证路线</a>
           <a class="masthead-btn" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener">使用 GitHub 导师</a>
@@ -2429,9 +2437,9 @@
   </script>
   <script src="descent.js?v=20261215a" defer></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
-  <script src="app.js?v=9242b29b9100"></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
+  <script src="app.js?v=768430ce8d7a"></script>
   <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 </body>
 </html>

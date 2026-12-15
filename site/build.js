@@ -1198,7 +1198,18 @@ function syncCertificationStats(certifications) {
   const stats = certificationStats(certifications);
   const indexPath = path.join(__dirname, 'index.html');
   const before = fs.readFileSync(indexPath, 'utf8');
+  const badges = certifications.programs.filter(program =>
+    certifications.tracks.some(track => track.programId === program.id)
+  ).map(program => {
+    const key = program.id.replace(/-certifications?$/, '');
+    const label = { aws: 'AWS', claude: 'Claude', google: 'Google Cloud', mcpa: 'MCPA' }[key];
+    if (!label) return '';
+    return `          <a class="cert-badge" href="certifications.html?program=${key}"><img src="logos/certifications/${key}.png" width="88" height="88" loading="lazy" decoding="async" alt="">${label}</a>`;
+  }).filter(Boolean).join('\n');
   const after = before.replace(
+    /(<nav class="cert-badges" aria-label="按认证项目查看路线">)[\s\S]*?(<\/nav>)/,
+    (_, open, close) => `${open}\n${badges}\n        ${close}`
+  ).replace(
     /(<strong data-cert-stat="(programs|tracks|lessons|questions)">)\d+(<\/strong>)/g,
     (match, open, name, close) => `${open}${stats[name]}${close}`
   );
@@ -2187,7 +2198,7 @@ function withCard(html, type, id, spec) {
 }
 
 // 页面样式表一族的缓存键。样式表在浏览器缓存一天、HTML 只缓存五分钟，族内任一样式表内容变化都要升级此键。
-const SHARED_STYLE_VERSION = '20261106a';
+const SHARED_STYLE_VERSION = '20261215a';
 
 // 共享脚本按各自内容取缓存键：data.js 随每次课程内容变动重建，手工升级的键会漏掉。
 // 构建时间戳与 projects-data.js 顶层生成日期不参与计算，内容不变时键保持稳定，HTML 不会因跨日重建而产生差异。
@@ -2207,7 +2218,7 @@ function sharedScriptVersion(name, siteDir = __dirname) {
 
 // src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
 function versionSharedAssets(html, siteDir = __dirname) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|certification-catalog|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|certification-catalog|content-source|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
     (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
@@ -2215,7 +2226,7 @@ function versionSharedAssets(html, siteDir = __dirname) {
     .replace(/((?<![\w-])href=["']\/?((?:learning-paths|next-step|placement)\.css))(?:\?[^"']*)?(["'])/g,
       (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/((?<![\w-])href=["']\/?(?:roadmap|intelligence-check|certifications|certification-badges|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
-    .replace(/(\bsrc=["']\/?roadmap\.js)(?:\?[^"']*)?(["'])/g, '$1?v=20261026a$2');
+    .replace(/(\bsrc=["']\/?roadmap\.js)(?:\?[^"']*)?(["'])/g, '$1?v=20261215a$2');
 }
 
 // 在 data.js 与 certification-data.js 写出之后运行：站点根页面与 manual/ 下的手册小节页都按最终内容取缓存键。
