@@ -494,8 +494,9 @@
     return assessment && assessment.version != null ? assessment.version : 1;
   }
 
-  function assessmentBest(id) {
-    var assessment = data().assessmentsById[id] || null;
+  function assessmentBest(meta) {
+    var id = meta.id;
+    var assessment = (data().assessmentsById || {})[id] || meta;
     if (!window.AIFSCertProgress || typeof window.AIFSCertProgress.getBest !== 'function') return null;
     try {
       var best = window.AIFSCertProgress.getBest(id, assessmentVersion(assessment));
@@ -620,7 +621,7 @@
     var complete = completedLessons(track);
     var percent = total ? Math.round((complete / total) * 100) : 0;
     var assessments = Array.isArray(track.assessments) ? track.assessments : [];
-    var attempted = assessments.filter(function (meta) { return assessmentBest(meta.id); }).length;
+    var attempted = assessments.filter(function (meta) { return assessmentBest(meta); }).length;
     mount.innerHTML = '<div class="cert-progress-head"><div><div class="cert-eyebrow">本地进度</div><h2 id="progressTitle">你的进度</h2></div><div class="cert-progress-number">' + percent + '%</div></div>' +
       '<div class="cert-progress-bar" role="progressbar" aria-labelledby="progressTitle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + percent + '"><div class="cert-progress-fill" style="--cert-progress:' + (percent / 100) + '"></div></div>' +
       '<div class="cert-progress-detail"><span>' + complete + ' / ' + total + ' 节课已完成</span><span>' + attempted + ' / ' + assessments.length + ' 套测评已作答</span><span>' + (progressIsPersistent() ? '仅保存在当前浏览器' : '浏览器存储不可用；进度只是临时状态') + '</span></div>';
@@ -693,8 +694,8 @@
     var assessments = Array.isArray(track.assessments) ? track.assessments : [];
     mount.classList.toggle('cert-two-card-grid', assessments.length === 2 || assessments.length === 4);
     mount.innerHTML = assessments.length ? assessments.map(function (meta) {
-      var assessment = data().assessmentsById[meta.id] || meta;
-      var best = assessmentBest(meta.id);
+      var assessment = (data().assessmentsById || {})[meta.id] || meta;
+      var best = assessmentBest(meta);
       var version = assessmentVersion(assessment);
       var attempts = assessmentAttempts(meta.id, version);
       var latest = attempts[0] || null;
@@ -819,8 +820,17 @@
     var id = query('id');
     var mount = document.getElementById('assessmentMount');
     var located = findAssessmentMeta(id);
-    var assessment = data().assessmentsById[id];
     if (!mount) return;
+    var banks = data().assessmentsById || {};
+    var assessment = Object.prototype.hasOwnProperty.call(banks, id) ? banks[id] : null;
+    if (!assessment && located && located.meta.chunk) {
+      data().loadAssessment(located.meta).then(function (bank) {
+        renderAssessmentLoaded(mount, bank, located.track);
+      }).catch(function () {
+        mount.innerHTML = '<div class="cert-error"><h1>练习加载失败</h1><p>请检查网络，刷新后重试。已保存的作答不会被删除。</p><a class="cert-action" href="certifications.html">所有认证</a></div>';
+      });
+      return;
+    }
     if (!assessment && located && located.meta.path && window.AIFSContentSource) {
       fetch(window.AIFSContentSource.repoUrl(located.meta.path)).then(function (response) {
         if (!response.ok) throw new Error('无法加载练习数据');

@@ -669,3 +669,39 @@ test('a started sitting whose answers were all cleared still records a timeout a
   assert.equal(attempts[0].timedOut, true);
   assert.match(back.el('assessmentMount').innerHTML, /练习结果/);
 });
+
+test('lazy assessment metadata preserves the version, draft and retake across page loads', async () => {
+  const storage = sharedStorage();
+  const clock = makeClock(START);
+  const certifications = certificationData(5);
+  const bank = certifications.assessmentsById['mock-a'];
+  bank.version = 7;
+  delete certifications.assessmentsById;
+  Object.assign(certifications.tracks[0].assessments[0], { version: 7, chunk: 'fixture', questionCount: 2 });
+  let reads = 0;
+  certifications.loadAssessment = async meta => {
+    assert.equal(meta.id, bank.id);
+    reads++;
+    return bank;
+  };
+  const launch = async () => {
+    const tab = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications });
+    await new Promise(resolve => setImmediate(resolve));
+    return tab;
+  };
+  const first = await launch();
+  first.answer('q1', 0);
+  const second = await launch();
+  assert.match(second.el('assessmentMount').innerHTML, / checked/);
+  second.submit();
+  const track = loadTab({ storage, clock, page: 'track', search: '?id=t1', certifications });
+  assert.match(track.el('trackAssessments').innerHTML, /查看最近结果/);
+  assert.equal(reads, 2, 'opening the track must not load any full exam');
+  const bad = loadTab({ storage, clock, page: 'assessment', search: '?id=__proto__', certifications });
+  assert.match(bad.el('assessmentMount').innerHTML, /未找到测评/);
+  assert.equal(reads, 2);
+  certifications.loadAssessment = async () => { throw Error('network unavailable'); };
+  const failure = await launch();
+  assert.match(failure.el('assessmentMount').innerHTML, /练习加载失败/);
+  assert.equal(failure.api.getAttempts(bank.id, 7).length, 1);
+});

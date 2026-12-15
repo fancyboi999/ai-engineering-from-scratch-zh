@@ -93,6 +93,7 @@ site/build-meta.js
 # 认证课程数据也由 build.js 在部署时生成，不提交。
 site/certification-data.js
 site/certification-catalog.js
+site/certification-content/
 site/figure-manifest.js
 site/lesson-seo.json
 site/certification-seo.json

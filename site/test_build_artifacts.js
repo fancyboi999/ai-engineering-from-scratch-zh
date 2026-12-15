@@ -514,31 +514,60 @@ test('built pages, nested manual sections and the lesson loader carry content ca
   const lesson = path.join(dir, 'lesson.html');
   const section = path.join(dir, 'manual', 'manual-demo', 'intro.html');
   fs.writeFileSync(path.join(dir, 'data.js'), '// Last built: 2026-01-01T00:00:00.000Z\nconst PHASES = [];\n');
-  fs.writeFileSync(path.join(dir, 'certification-data.js'), 'window.CERTS = [];\n');
-  fs.writeFileSync(lesson, "<script>script.src = 'certification-data.js?v=20260831a';</script>\n<script src=\"data.js\"></script>\n");
+  fs.writeFileSync(path.join(dir, 'certification-catalog.js'), 'window.CERTS = [];\n');
+  fs.writeFileSync(lesson, "<script>script.src = 'certification-catalog.js?v=20260831a';</script>\n<script src=\"data.js\"></script>\n");
   fs.mkdirSync(path.dirname(section), { recursive: true });
   fs.writeFileSync(section, '<script src="/data.js"></script>\n');
 
   versionBuiltPages(dir);
-  const certKey = sharedScriptVersion('certification-data.js', dir);
+  const certKey = sharedScriptVersion('certification-catalog.js', dir);
   const dataKey = sharedScriptVersion('data.js', dir);
-  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`script.src = 'certification-data.js?v=${certKey}'`), 'the on-demand loader must use the content key');
+  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`script.src = 'certification-catalog.js?v=${certKey}'`), 'the on-demand loader must use the content key');
   assert.ok(fs.readFileSync(section, 'utf8').includes(`<script src="/data.js?v=${dataKey}">`), 'nested manual sections must use the content key');
 
   const snapshot = [lesson, section].map(file => fs.readFileSync(file, 'utf8'));
   versionBuiltPages(dir);
   assert.deepEqual([lesson, section].map(file => fs.readFileSync(file, 'utf8')), snapshot, 'a second pass must not change the pages');
 
-  fs.writeFileSync(path.join(dir, 'certification-data.js'), 'window.CERTS = [1];\n');
-  fs.utimesSync(path.join(dir, 'certification-data.js'), new Date(), new Date(Date.now() + 5000));
+  fs.writeFileSync(path.join(dir, 'certification-catalog.js'), 'window.CERTS = [1];\n');
+  fs.utimesSync(path.join(dir, 'certification-catalog.js'), new Date(), new Date(Date.now() + 5000));
   versionBuiltPages(dir);
-  assert.notEqual(sharedScriptVersion('certification-data.js', dir), certKey);
-  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`certification-data.js?v=${sharedScriptVersion('certification-data.js', dir)}'`), 'changed content must change the loader key');
+  assert.notEqual(sharedScriptVersion('certification-catalog.js', dir), certKey);
+  assert.ok(fs.readFileSync(lesson, 'utf8').includes(`certification-catalog.js?v=${sharedScriptVersion('certification-catalog.js', dir)}'`), 'changed content must change the loader key');
+});
+
+test('prerendered supplemental lessons request an existing site-root bundle only in track context', async () => {
+  const route = '/lessons/11-llm-engineering/14-model-context-protocol/';
+  const html = fs.readFileSync(path.join(__dirname, route, 'index.html'), 'utf8');
+  const loader = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1])
+    .find(source => source.includes('window.__AIFS_CERTIFICATION_DATA_READY ='));
+  assert.ok(loader, 'built lesson must contain the conditional loader');
+  for (const [entry, search, prefix] of [
+    [route, '', ''], [route, '?fromTrack=google-paa', ''], [route, '?track=google-paa', ''],
+    ['/site/lesson.html', '?path=certifications/google/lessons/31-cloud-run-deployment', '/site'],
+  ]) {
+    const requests = [];
+    const location = new URL(entry + search, 'https://aieng-zh.cn');
+    const document = {
+      createElement: tag => { assert.equal(tag, 'script'); return {}; },
+      head: { appendChild: script => { requests.push(new URL(script.src, location).pathname); script.onload(); } },
+    };
+    const window = { location };
+    const loads = [];
+    vm.runInNewContext(loader, { window, document, URLSearchParams, CERTIFICATIONS: { loadLesson: path => loads.push(path) } });
+    await window.__AIFS_CERTIFICATION_DATA_READY;
+    assert.deepEqual(loads, entry === route ? [] : [location.searchParams.get('path')]);
+    assert.equal(requests.length, search ? 1 : 0);
+    for (const request of requests) {
+      assert.equal(request, prefix + '/certification-catalog.js');
+      assert.ok(fs.existsSync(path.join(__dirname, request.slice(prefix.length))), request);
+    }
+  }
 });
 
 test('generated manual sections and the lesson reader load the current data bundles', () => {
   const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
-  assert.ok(lessonHtml.includes(`script.src = 'certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
+  assert.ok(lessonHtml.includes(`var src = '/certification-catalog.js?v=${sharedScriptVersion('certification-catalog.js')}'`));
   const sectionRoot = path.join(__dirname, 'manual');
   if (!fs.existsSync(sectionRoot)) return;
   const pages = fs.readdirSync(sectionRoot, { recursive: true }).filter(name => name.endsWith('.html'));
