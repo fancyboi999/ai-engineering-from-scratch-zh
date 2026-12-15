@@ -55,7 +55,8 @@ class StudyPlanAuditTests(unittest.TestCase):
         plans[0]["steps"].pop()
         plans[1]["steps"][0] = "第 1–3 天：实验"
         check_study_plans(audit, Path("aib-c01.json"), track)
-        self.assertEqual(2, len(audit.findings))
+        for index in (0, 1):
+            self.assertTrue(any(f"studyPlans[{index}]" in str(f) for f in audit.findings))
 
     def test_week_ranges_must_cover_every_week_exactly_once(self) -> None:
         plan = {"id": "cloud-42", "label": "六周计划", "durationDays": 42,

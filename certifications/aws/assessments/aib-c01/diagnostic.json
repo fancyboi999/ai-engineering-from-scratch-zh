@@ -1,0 +1,271 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "id": "aws-aib-c01-diagnostic",
+  "version": 1,
+  "track": "aws-aib-c01",
+  "kind": "diagnostic",
+  "title": "AI 商业策略师诊断测验",
+  "timeLimitMinutes": 24,
+  "questions": [
+    {
+      "id": "aib-diagnostic-d1-01",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "哪项操作会根据已有样本生成模型产物？",
+      "options": [
+        "收集用户反馈但暂不使用",
+        "用固定模型处理一条新记录",
+        "人工审批后生成一份回执",
+        "用训练样本拟合模型"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "训练会根据已有样本拟合模型，得到模型产物。把固定模型应用到新记录上属于推理，而只收集反馈并不会发生拟合。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-03",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "single",
+      "prompt": "一线员工将从亲自起草改为审核 AI 初稿。培训演练应重点检验什么？",
+      "options": [
+        "能否生成尽可能长的初稿",
+        "能否识别证据不足并上报",
+        "能否背出各供应商的价格档位",
+        "能否激活尽可能多的账号"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "新角色要求员工能独立判断，必要时主动介入。激活了多少账号、提示词有多长，都不能证明员工能安全地审核初稿。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-01",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "一份提案只写了“今年要用生成式 AI”。业务负责人首先应补充什么？",
+      "options": [
+        "其他团队采用的技术趋势清单",
+        "全公司统一使用的提示词模板",
+        "可衡量的成果和对照基准",
+        "具体模型名称和账号数量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "明确工作流程要改善的结果，再设定用于比较的基准，团队才能判断 AI 是否创造价值，以及更简单的改动是否更有效。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-03",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "助手的有害输出比例突然升高。一条有用的告警应包含什么？",
+      "options": [
+        "事件负责人及启动控制措施的条件",
+        "已经报名参加试点的员工总数",
+        "建议等使用量进一步增加后再评估",
+        "试点培训中图表用过哪些颜色"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "告警要能在明确的响应时间内触发行动。事先指定负责人和控制影响范围的步骤，才能让告警成为实际控制手段，而非单纯展示数据。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d1-02",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "财务团队希望拦截每笔超出固定上限的采购。应首先采用什么办法？",
+      "options": [
+        "生成个性化采购建议",
+        "设置确定性的审批规则",
+        "允许智能体设定上限",
+        "用模型估计平均支出"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "既然金额上限已经明确，就可以用规则精确执行。预测和生成适合处理其他类型的任务，不应替代这项硬性政策约束。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-02",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "AI 试点一个月节省了 800 美元，同期成本是 1,000 美元。当月投资回报率是多少？",
+      "options": [
+        "负 25%",
+        "正 20%",
+        "负 20%",
+        "正 80%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "从收益中扣除全部成本，净损失是 200 美元。投资回报率的分母是投入的 1,000 美元，而不是节省的金额，因此结果是负 20%。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-01",
+      "domain": "readiness-transformation",
+      "objective": "评估企业采用 AI 的准备程度与成熟度。",
+      "type": "single",
+      "prompt": "转型计划既没有划拨支持经费，也没有指定负责人。哪一步最能改善实施准备？",
+      "options": [
+        "先为所有团队购买账号，之后再选角色",
+        "停用现有流程，迫使管理层达成一致",
+        "为范围有限的试点配备资源并指定负责人",
+        "调查员工对模型原理的了解程度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "角色和投入能力都落实后，准备工作才算具体。小范围试点能检验这些投入是否足以支撑目标流程，而不必先假定全企业都能推行。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-02",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "两个部门对同一个业务结果使用了不同的标签。合并数据之前应该先做什么？",
+      "options": [
+        "保留两种标签，不记录定义差异",
+        "选较大的数据集训练，并称其具有代表性",
+        "让最终用户忽略相互矛盾的预测",
+        "商定统一定义，再验证源数据如何映射"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只有先统一定义，才能准确理解模型要预测的目标。还应核实源记录能否正确映射到这一定义，并检查重要案例是否被系统性遗漏。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-01",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "一条建议可能导致某人无法及时获得有时限要求的服务。哪种复核机制与风险相称？",
+      "options": [
+        "拒绝前由人复核，必要时推翻建议",
+        "先自动拒绝，之后出具使用报告",
+        "仅在模型自称不确定时才升级复核",
+        "拒绝后再在界面上显示警告"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "涉及重大后果的决策，应允许人在伤害发生之前有效干预。事后通知以及模型自报的置信程度，都不能可靠地防止错误拒绝。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d4-04",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "试点显示能节省不少时间，但尚未测试人工接管流程。下一批推广前应做什么？",
+      "options": [
+        "停用旧流程，避免重复投入",
+        "既然有价值，就直接扩大试点",
+        "调整仪表盘，只展示节省的时间",
+        "按真实负载演练人工接管"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "即使 AI 失效，推广后的业务也必须能继续运转。让更多团队依赖该系统之前，要先演练如何把工作交还给人员配备充足的人工流程。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d2-03",
+      "domain": "strategy-value",
+      "objective": "利用 AI 建立竞争优势。",
+      "type": "single",
+      "prompt": "竞争对手下周就能获得同款模型。什么仍有助于保护你的 AI 服务优势？",
+      "options": [
+        "参考流程中消耗更多词元",
+        "独有且经过验证的服务反馈数据集",
+        "为助手界面选择的产品名称",
+        "竞争对手暂时推迟一次产品评审"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "独有的反馈数据能支撑其他团队不易复制的持续改进。大家都能使用的模型和界面上的命名选择，通常无法提供相同程度的保护。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d1-03",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "每天都有新流程生效。哪种方法最适合在回答时提供当前有效的依据？",
+      "options": [
+        "只用旧流程做一次模型微调",
+        "引用往年积累的流程示例",
+        "延长回答并提高生成随机性",
+        "从已获授权的现行流程中检索"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "检索可以在推理时补充当前有权访问的上下文。虽然仍需按生效日期筛选，但无需让模型只依赖过去文档训练出的权重。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-diagnostic-d3-02",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "控制措施通过测试后，谁应正式决定是否接受剩余风险？",
+      "options": [
+        "已被授予相应风险接受权限的人",
+        "默认交给供应商的销售工程师",
+        "点击试点报名表的任何一位用户",
+        "最初起草项目说明的工作人员"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "接受剩余风险是一项有明确问责关系的审批决定，不能靠默认同意。应由组织治理制度为该风险等级指定的授权人作出决定。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    }
+  ]
+}

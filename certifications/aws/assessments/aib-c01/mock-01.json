@@ -1,0 +1,1723 @@
+{
+  "answerOrder": "balanced-shuffle",
+  "id": "aws-aib-c01-mock-01",
+  "version": 1,
+  "track": "aws-aib-c01",
+  "kind": "mock",
+  "title": "AI 商业策略师测试版全真模拟考试",
+  "timeLimitMinutes": 170,
+  "questions": [
+    {
+      "id": "aib-mock-d2-04",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "资格申请表常缺少城市代码，因为该字段可不填。负责人应优先考虑什么？",
+      "options": [
+        "在现有表单中校验城市代码",
+        "为每份表单生成新的代码说明",
+        "开发能批准异常申请的智能体",
+        "增加模型猜测缺失的城市代码"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "问题的根源是录入时少了一条明确的必填规则。直接改表单就有可能避免错误，也不会引入猜测字段值带来的不确定性。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-01",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "会员制公益组织利用历年续费记录训练模型，再把模型用于本月的会员。第二步是什么？",
+      "options": [
+        "训练",
+        "微调",
+        "标注",
+        "推理"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "把已经训练好的模型应用到新样本上，就是推理。只有系统使用这些新样本更新模型时，这个操作才算训练。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit",
+        "certifications/aws/lessons/80-aib-exam-and-decision-brief"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-14",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "项目声称节约了 400 个工时，但排班不能调整，团队也已有闲置产能。应如何处理？",
+      "options": [
+        "区分估算的节约工时和已兑现的财务收益",
+        "最终评估只统计软件许可证的采购支出",
+        "把这些工时记为已确认的薪酬支出减少额",
+        "把同一批工时同时算作增收和成本节约"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "节省的工时并不一定已转化为现金或新增产出。要说清如何重新分配人力，验证收益确实兑现后，才能宣称获得了财务回报。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-03",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "公司拥有独特的维护数据，但内部缺乏实施经验。与合作伙伴怎样约定最能保留长期选择权？",
+      "options": [
+        "让合作伙伴单独决定运行验收标准",
+        "约定数据权利、交接方式和技能传授",
+        "永久转让权利，不限制后续复用",
+        "等合同到期之后再补充项目文档"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "保留数据权利并培养内部能力，才能在未来有其他选择。不能让合作伙伴独揽所有决策，也不应只有对方才会运行这套系统。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-17",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "客服团队在训练集中增加了有代表性的多语言样本。哪项结果必须经过验证，而不能直接假定？",
+      "options": [
+        "推理时模型已经不需要新的输入",
+        "清洗数据即可代替对新增来源的隐私审批",
+        "在独立的多语言案例上表现有所改善",
+        "增加样本就能保证实际使用时各群体表现相同"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "扩大训练数据覆盖面可能有帮助，但要另外准备评估集，才能在不复用训练样本的前提下衡量整体改进和各细分群体的表现。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-16",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "生产环境出现隐私告警。处置手册应优先说明什么？",
+      "options": [
+        "由谁控制影响范围，如何保全证据",
+        "怎样提高模型上下文长度限制",
+        "由谁为受影响员工购买新订阅",
+        "如何描述问题而不通知治理部门"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "及时控制影响范围并保留证据，才能快速响应并落实责任。调整技术参数或安排后续采购，都不能替代眼下的事件处置。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-20",
+      "domain": "strategy-value",
+      "objective": "利用 AI 建立竞争优势。",
+      "type": "single",
+      "prompt": "制造商能利用独有的服务历史预测设备故障。哪项提案改变了商业模式，而不只是削减内部成本？",
+      "options": [
+        "下调主管培训所需的预算估算",
+        "更快汇总每周的帮助台对话记录",
+        "缩短起草内部会议纪要的时间",
+        "推出与主动维护挂钩的可用率保障服务"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "提供可用率保障服务会改变客户购买的内容和企业交付价值的方式。内部辅助工具也可能很有用，但它本身并不构成新的商业模式。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-07",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "获批的助手不支持一门重要语言，员工于是把文件上传到个人工具。最有用的第一步是什么？",
+      "options": [
+        "补足合规语言支持，明确数据使用规则",
+        "临时将全部个人助手视作已审批工具",
+        "仅根据报名人数增加就批准试点",
+        "直接封禁，不调查哪些工作需求没有满足"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "员工的工作流程里确实存在缺口。通过获批渠道补上这项能力，并讲清哪些数据处理方式可以使用，才能减少私下绕开管理的动机。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-10",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "试点投入 20,000 美元，可归因于该项目的收益为 24,000 美元。同期投资回报率是多少？",
+      "options": [
+        "120%",
+        "83.3%",
+        "20%",
+        "16.7%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "先从 24,000 美元收益中扣除成本，得到 4,000 美元净收益。再除以 20,000 美元总投资，得到投资回报率 20%。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-15",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "翻译助手在某个小区域表现下滑，但全球汇总结果稳定。生命周期监测应触发哪种行动？",
+      "options": [
+        "从运行仪表盘移除该区域的指标",
+        "总体结果合格，因此维持原有推广安排",
+        "排查区域漂移，验证期间调整路由",
+        "提高所有区域的回答总量目标"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "拆开查看各群体的表现，可以发现被平均值掩盖的退化。应先控制受影响路径的风险，验证修复有效后再扩大使用范围。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-17",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "试点跟踪不安全输出比例，却没定义何时叫停。还需要什么才能补齐控制措施？",
+      "options": [
+        "明确阈值、响应负责人和应对动作",
+        "把所有评估结果单独存放在报告中",
+        "每次请求模型时都通知全体员工",
+        "提高图表刷新频率并增加显示细节"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "控制措施要把监测信号和实际决策连起来。明确阈值、响应人和处置动作，才能确保发现问题后确实会采取限制措施或升级处理。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-03",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "贷款机构在归档时丢失了训练样本中的全部撤回申请。项目发起人应首先调查什么？",
+      "options": [
+        "缺失申请造成的选择偏差",
+        "工具执行拥有过多自主权",
+        "推理时缺少提示词示例",
+        "模型上下文窗口发生变化"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "少了一整类申请，训练和验证数据就可能不再具有代表性。题目并没有给出提示词设计或工具授权存在问题的证据。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-16",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "实验室想从照片中读取序列号，并填入库存字段。哪种试验最贴合所需能力？",
+      "options": [
+        "构建有权自行采购替换部件的智能体",
+        "部署不进行任何校验的邮件生成助手",
+        "评测文档或图像字段提取并核验结果",
+        "根据历史订单预测每台设备的寿命"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "所需输出是从图片提取的一个字段，写入库存记录前应验证其准确性。预测设备寿命和授予自动采购权都不能解决字段提取问题。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-05",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "维修分诊试点中，两种语言的总体准确率相同，但漏掉紧急工单的比例不同。该如何解读？",
+      "options": [
+        "只需评估请求总数较少的那个群体",
+        "应将可接受的阈值改成总体平均值",
+        "总体指标可能掩盖严重错误的群体差异",
+        "总体准确率相同足以证明业务处理公平"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "不同错误的后果不一样，不能只看准确率。应按语言比较紧急工单的漏判率，并查看代表性案例，而不是认为一个总体指标就足够。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-08",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "两个候选试点都符合政策。其中一个预计节省的金额高得多，却没有可信的输入数据。下一步最合适的投入是什么？",
+      "options": [
+        "优先扩大预计节省金额更高的方案",
+        "先签企业级采购合同，附上未来业绩条件",
+        "大幅提高战略影响权重，抵消数据准备不足",
+        "先验证数据假设，再决定是否扩大投入"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "范围有限的调查能提高证据可信度，又不必做出难以撤销的承诺。预计收益再高，也无法消除实现收益所需数据是否可靠的不确定性。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-16",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "试点计划把节省的时间投入积压工单。哪项指标最能验证这一收益已经兑现？",
+      "options": [
+        "选用的 AI 服务的公开标价",
+        "已经拥有登录账号的员工人数",
+        "未增加返工却解决了更多符合条件的工单",
+        "针对已有工单生成的初稿数量增幅"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "经核实解决了更多工单，说明释放出的产能得到了重新利用。初稿数和开通账号数都不能证明节省的时间转化成了有效工作。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-07",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "团队准备在新地区部署合同助手。开放生产访问前必须做什么？",
+      "options": [
+        "工具不变，就假定两地适用相同规定",
+        "请法务和隐私负责人核实当地义务",
+        "先使用现有客户记录，之后再申请审批",
+        "要求供应商免除本公司的全部责任"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "即使工具不变，进入新地区仍可能改变数据处理和合规义务。公司必须在授权使用前明确适用哪些要求、如何满足这些要求。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-10",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "multiple",
+      "prompt": "托管助手会保存业务文档。以下哪两项仍由客户自己负责？请选择两项。",
+      "options": [
+        "向员工分配已批准记录的访问权限",
+        "取得供应商基础模型的商业转售许可",
+        "维护供应商机房内的物理硬件",
+        "给供应商托管服务器的操作系统打补丁",
+        "决定哪些记录可以上传"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "客户决定提交哪些数据以及谁能访问这些数据。硬件和托管服务器操作系统由供应商维护。转售模型所需的许可与使用该助手无关。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-13",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "加入很长的附件后，理赔摘要漏掉了一条决定性的条款。应先检查什么？",
+      "options": [
+        "供应商能否使用更短的品牌名",
+        "组装上下文后条款是否还在",
+        "训练能否生成长度更大的条款",
+        "能否为更多员工购买许可证"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "先检查推理时实际提供给模型的证据。如果关键条款因为上下文预算或筛选步骤被删掉，调整回答风格也无法找回这条依据。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-22",
+      "domain": "strategy-value",
+      "objective": "利用 AI 建立竞争优势。",
+      "type": "single",
+      "prompt": "团队可以马上复制竞争对手的基础自动化功能，也可以探索独特的新服务。哪项发现更支持后者？",
+      "options": [
+        "采用的模型允许输入更多词元",
+        "客户愿意为独有数据带来的成果付费",
+        "试点能用掉最多的剩余预算",
+        "它的内部演示界面最引人注目"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "独特的数据能带来客户愿意付费的结果，这才支持差异化价值。界面精美、模型更大或花费更多，本身都不是竞争优势的证据。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-18",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "供应商更换上游模型后，一种原先罕见的错误开始频繁出现。运营负责人应做什么？",
+      "options": [
+        "只改受影响指标的名称，盲目保留原阈值",
+        "用留出案例比较版本并设置变更准入条件",
+        "一边扩大使用范围，一边等待更多样本",
+        "允许供应商未经验证直接替换现有模型"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "即便客户代码未变，上游的重大调整也可能改变表现。应在可比的案例上重新评估，并保留受控发布或回退到旧版的路径。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-19",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "公共福利申请助手既不能解释拒绝理由，也无法将被拒申请转交复核。项目发起人应选择什么方案？",
+      "options": [
+        "让看不到原始证据的另一模型负责复核",
+        "缩小范围，直至当事人能理解或质疑决定",
+        "发布免责声明来代替申诉渠道",
+        "由于回复中位耗时缩短，保持原有范围"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "重大决定不能为了速度而放弃透明度和救济渠道。缩小适用范围，可以在不取消必要保障的情况下保留一部分收益。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-18",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "两版提示词得分不同。哪种试验最能支持可靠比较？",
+      "options": [
+        "按同一量表盲评相同案例",
+        "只把新版提示词用于更容易的请求",
+        "在人员配置不同的条件下比较点击量",
+        "由各团队自选案例和评委"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "固定测试案例和评分标准，比在任务、评委或运行条件都不同的情况下比较得分，更能单独识别提示词改动带来的影响。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-11",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "什么证据最能证明销售助手落实了最小权限原则？",
+      "options": [
+        "角色与资源的权限矩阵，附拒绝访问测试结果",
+        "所有员工获准读取各区域的全部记录",
+        "从供应商产品文档复制的集成清单",
+        "全公司放开访问后获得很高的满意度"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "权限矩阵明确谁需要什么信息。再用本应被拒绝的请求做反向测试，才能证明助手确实会拒绝越权请求，而不只是文档中写了限制。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-24",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "某供应商的固定报价看起来很便宜，但每个例外都需要资深员工复核。应该怎样比较方案？",
+      "options": [
+        "两款工具的成本模型都排除例外情况",
+        "用相同的代表性工作流程比较总成本",
+        "批准方案后把所有复核工时按零计价",
+        "只比标价，不计处理例外的工作"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "总成本要包含人员投入和处理例外的工作量。用可比案例核算，才能避免低廉的订阅价格掩盖实际流程中会产生的人工成本。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-20",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "团队增加了第二个智能体，负责只读的专业分析。交接时应明确什么？",
+      "options": [
+        "委派范围及尚待核实的证据",
+        "要求不附原始请求就重新提交决定",
+        "保证第一个智能体从未出过错",
+        "允许第二个智能体批准任何交易"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "有效的交接要保留上下文并明确授权边界。把任务交给另一个智能体时，不能暗中扩大权限，也不能把未确定的事项当成事实。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-11",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "商业论证先计算扣除复核工时后净节省的分钟数，又把复核工时列作一项费用。该如何调整？",
+      "options": [
+        "两次计算都把节约的分钟数视为现金",
+        "从全部指标和报告里删除复核时间",
+        "将已经计入的返工再列为一项费用",
+        "统一核算口径，复核工时只计一次"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "如果计算收益时已经扣除复核时间，在成本端再扣一次就是重复计算。可以用净额法或总额法，但前后必须保持一致。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-09",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "助手会影响不可逆的资格认定。公司应怎样为它划分风险等级？",
+      "options": [
+        "先评估采取缓解措施前的影响和可能性",
+        "按预计财务回报直接划分风险等级",
+        "只要承诺安排复核人员就定为最低风险",
+        "只根据供应商对部署方式的分类确定等级"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "固有风险反映的是采取任何缓解措施之前，业务活动本身的风险。只有验证控制措施后，才能评估剩余风险并确定相应的审批要求。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-11",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "客服机器人找对了政策却漏掉了例外条款。哪条指令最方便测试？",
+      "options": [
+        "尽可能做到专业且准确",
+        "引用规则并列出例外条款",
+        "用友好的语气作出自信的回答",
+        "采用适用于所有地区的优雅风格"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "明确规定输出必须包含什么，评审者就能逐项核对相关规则和适用限制。笼统地要求提高质量，并没有规定可以验证的具体行为。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-15",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "采购机器人不能回答用户无权查看的合同内容。访问权限最早应在哪个阶段强制执行？",
+      "options": [
+        "等生成的回答显示后再检查",
+        "将用户的完整查询加入训练集后",
+        "在检索记录进入模型上下文之前",
+        "在回答末尾附上自愿遵守的提示"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "访问限制应在组装上下文之前落实。只靠输出过滤器，可能既无法防止受保护信息被暴露，也无法避免这些信息被错误使用。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-19",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "试点的准确率已经达标，但待复核队列增长速度超过了人员处理能力。上线评审该怎样决定？",
+      "options": [
+        "只在本季度结束时统计复核积压情况",
+        "模型准确率已达标，立即扩大部署",
+        "暂停扩容，确认含人工复核的处理能力",
+        "先取消复核，等活跃用户足够多再恢复"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "生产准备还取决于人员能力和业务连续性，不能只看模型分数。先调整队列流程或缩小范围，再按典型负载测试，确认能承接后才扩大使用。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-01",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "一家零售商看到对手发布聊天机器人，也想投入 AI。选工具前应做什么？",
+      "options": [
+        "按感兴趣的用户人数分配预算",
+        "选功能清单最长的供应商",
+        "部署与对手数量一致的模型",
+        "定义问题、现有基准和目标"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "在选工具前，提案就应说明希望得到的结果和可信的比较基准。竞争对手的动作既不能确定业务需求，也无法衡量方案价值。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-08",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "分析师怀疑数据源悄悄丢弃了周末活动。哪项测试能提供有用的证据？",
+      "options": [
+        "只查看服务提供方承诺的可用率",
+        "不检查导出内容，只增加每日导出的存储空间",
+        "再次比较工作日的汇总数据",
+        "抽取周末交易并全流程追踪"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "沿数据流程追踪有代表性的事件，能检查它们在摄取、关联之后是否还存在。全局可用率并不能证明数据覆盖了所需人群和结果。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-07",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "中央团队为了一个预测试点，要求访问所有部门的记录。数据管理负责人应该要求什么？",
+      "options": [
+        "承诺等验证结束后再确定数据权利",
+        "若审批缓慢就先复制到个人存储",
+        "在平台整个生命周期内无限制访问",
+        "按用途和数据归属制定访问方案"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "共享数据要符合已批准的用途和实际访问需要。明确负责人及使用限制，既能追溯责任，也能防止不必要的数据暴露。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-14",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "single",
+      "prompt": "项目组合有业务、法务和工程评审人，但无人负责最终投产决定。管理层应该建立什么机制？",
+      "options": [
+        "列明产品功能及其预计交付日期",
+        "明确决策权，并指定担责人",
+        "由没有发布权限的临时主席轮值",
+        "要求每次讨论都增加参会人数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "跨职能团队仍需要一位为决策负责的人，并要有升级处理路径。增加会议或罗列清单，并不能解决谁有权批准行动的问题。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-20",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "新的面向客户的 AI 受理流程在获批前，应邀请哪些人参与评审？",
+      "options": [
+        "仅邀请公开上线后选出的一线员工",
+        "仅邀请负责谈判合同的采购人员",
+        "业务、技术、安全、法务和隐私人员",
+        "仅邀请开发概念验证原型的团队"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "跨职能评审能同时覆盖流程价值、技术证据、安全风险和法律限制。单个团队通常既无权决定所有事项，也难以了解全部相关风险。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-02",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "某流程已有成熟的套装产品，交付时间紧，人员有限。哪种获取方式值得优先做受控试验？",
+      "options": [
+        "先确定要买的产品，之后再测试其限制",
+        "用典型场景评测成品，并核实退出条款",
+        "未明确服务归属就先聘请合作伙伴",
+        "在没有长期维护人员的情况下自建定制平台"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "成熟产品若能满足实际约束，有助于缩短交付周期。在签长期合同前，用典型场景验证并核对退出条款，可以及早发现限制。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-11",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "multiple",
+      "prompt": "哪两项分工正确区分了项目发起人和一线推广骨干的职责？请选择两项。",
+      "options": [
+        "发起人亲自完成每一次资源权限审核",
+        "推广骨干代其他部门承诺拨款",
+        "发起人协调落实跨团队资源",
+        "由推广骨干默认接受整个企业的剩余风险",
+        "推广骨干反映工作流程中的阻力"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "管理层发起人负责消除组织障碍；一线推广骨干负责帮助同事学习、汇集反馈，不会因此自动承担高管职责或企业风险的正式问责。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-16",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "公司想复用培训方案，又不想让总部直接运营每个流程。哪种组织结构较合适？",
+      "options": [
+        "由供应商管理推广团队，内部不设负责人",
+        "由唯一的中央委员会批准每项日常结果",
+        "建立卓越中心，各地设运营负责人",
+        "各部门完全分开，不共享控制措施和经验"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "卓越中心可以汇总并分享模式和学习经验。各地负责人仍要管理当地人员、流程，以及各自场所的日常运营决策。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-21",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "首批用户运行稳定，下一批正值旺季，复核人员还更少。新一轮计划应该包括什么？",
+      "options": [
+        "照搬原有上线日期，测试方案不作调整",
+        "因为需求增加，调低准确率要求",
+        "按峰值负载验证，明确暂停条件",
+        "承诺全面上线后再解决复核能力问题"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "负载和人力条件已有明显变化。要在新环境中确认监督与响应仍有效，并明确授权具体人员在条件不满足时暂停推广。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-19",
+      "domain": "strategy-value",
+      "objective": "利用 AI 建立竞争优势。",
+      "type": "single",
+      "prompt": "主要竞争对手都能购买同一款起草工具。哪项能力更可能维持竞争优势？",
+      "options": [
+        "独占产品默认的回答语气",
+        "用专有流程反馈持续改善决策",
+        "抢先启用产品中的每一项功能",
+        "在培训演示中复制一项公开基准"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "相比获取通用软件，难以复制的数据和反馈循环更能形成持久优势。还需要验证这套机制确实改善了相关业务结果。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-10",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "政策助手只检索到过时的配送手册。怎样调整最能直接解决问题？",
+      "options": [
+        "允许模型多次采样生成创意回答",
+        "用措辞更强烈的旧条款做微调",
+        "只索引经过批准且生效的版本",
+        "增加保留的历史对话轮数"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "问题出在交给模型的依据。通过版本管理和检索限制纠正上下文，才能修复问题；增加回答数量或创造性并不能让依据变新。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-04",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "组织既需要可追溯性，又必须限制敏感信息留存。初步设计应如何取舍？",
+      "options": [
+        "无限期保留每一条原始输入供日后审计",
+        "公开全部决策日志以提升透明度",
+        "保护最少必要证据并限制保存期限",
+        "删除所有文档，确保员工无法查看"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "这两个目标可以兼顾：对必要的证据实行访问限制，并规定保留时长。记录全部原始数据或完全不保留记录，都无法同时满足两项需求。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-06",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "multiple",
+      "prompt": "助手读完邮件后，可以自行选择日历工具并创建预约。哪两种措施直接约束其行动权限？请选择两项。",
+      "options": [
+        "记录日历操作供事后复核",
+        "衡量生成文字的阅读难度",
+        "扩大历史提醒的上下文窗口",
+        "限制可调用的日历操作",
+        "预约之前必须获得确认"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "确认机制限制智能体何时行动，操作权限限制它能做什么。日志有助于事后调查，而增加上下文和检查可读性同样不能强制执行授权边界。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-08",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "评审发现，试点有评估结果，但没有任何人有权叫停系统。缺少什么？",
+      "options": [
+        "另一位负责撰写产品动态的成员",
+        "多一页汇总基准分数的幻灯片",
+        "供应商提供的一份模型设置清单",
+        "承担责任且有权决策的运营负责人"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "负责人既要有权干预，也要承担干预的责任。增加技术证据可以帮助判断是否该停机，但不会自动赋予任何人决策权。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-18",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "试点声称满意度提升，但问卷受访者的构成变了。分析师应如何处理？",
+      "options": [
+        "把每一分满意度统一换算成固定金额",
+        "忽略一切非财务影响指标",
+        "说明不确定性，并对比构成相近的受访群体",
+        "只根据平均数升高就宣布成功"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "满意度本身可以有价值，不必人为换算成金额。核查受访者构成并披露不确定性，能让结论更可信，也能避免把变化过度归功于试点。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-18",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "试点遵循某一地区的法规和数据来源政策。扩展到新地区时，哪项计划最适合？",
+      "options": [
+        "核查当地限制，先启用可回退的一批用户",
+        "只根据地区平均结果就扩大到所有运营点",
+        "把原地区的批准沿用到每一次新部署中",
+        "推广完成后只统计产品的登录次数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "法规、政策和人员条件变化都可能使原有证据不再适用。先独立评估一批用户并限制开放范围，同时保留回退能力。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-15",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "一项小试验仅由一名专家使用合成记录完成，结果良好。全面推广前最合适的下一步是什么？",
+      "options": [
+        "文档尚未完成就批准全面使用",
+        "将试验分数公布为所有站点均已就绪的证据",
+        "停用人工流程，日后再评估业务连续性",
+        "有支持和控制措施后，面向小批真实用户上线"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "在受控范围内上线，才能在全面推广前检验实际运行条件。一旦真实用户和案例依赖该流程，就需要支持、监控和应急接管机制。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling",
+        "certifications/aws/lessons/89-ai-strategy-capstone"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-09",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "评估人员需要还原过去一次推荐是如何产生的。哪些记录最有用？",
+      "options": [
+        "带版本的数据来源链和字段转换记录",
+        "未记录来源版本的原始项目排期",
+        "当前存储中记录的总行数",
+        "最近一次汇总的质量评分"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "能够追溯版本的数据来源和转换记录，可以说明系统当时可能使用了哪些信息。现在的汇总数据无法还原过去的具体决策过程。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-12",
+      "domain": "governance-responsible-ai",
+      "objective": "建立 AI 治理架构并满足监管合规要求。",
+      "type": "single",
+      "prompt": "高风险试点通过了模型评估，却还没有获得敏感数据使用授权。应怎样决定？",
+      "options": [
+        "记录所需审批结果前不开放访问",
+        "从登记表中删除敏感数据问题",
+        "缩短提示词长度上限并立即上线",
+        "复核人没看到明显错误，继续推进"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "模型质量和数据授权是两道独立的门槛。评估通过不能取代法律或治理制度要求的审批，必须先明确获准使用相关数据。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-08",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "新增一个配送站上传扫描记录后，包裹路由模型变得不太可靠。什么证据最能检验是否发生了数据漂移？",
+      "options": [
+        "询问是否给各个团队印发过模型说明",
+        "按站点比较输入和错误分布随时间的变化",
+        "比较几家竞争路由平台的公开价格",
+        "只审计最初那次训练消耗的计算资源"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "按配送站分别查看输入和实测错误的时间序列，能定位是否有变化与新工作流程有关，避免这种变化被全局汇总数据掩盖。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-06",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "团队必须将流程迁移到新供应商，又不能耽误按期发薪。哪项计划最能降低切换风险？",
+      "options": [
+        "导出数据通过验证前就撤销原有访问权",
+        "相信功能同名就能保证业务连续",
+        "等供应商演示一份样例报表就切换",
+        "双轨运行，对账核验，并演练回退"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "发薪有严格的时间要求。并行运行可以验证输出和实际处理能力；如果新方案失效，提前演练过的接管流程能避免不必要的中断。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-14",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "员工助手引用了获准使用的手册，但被引用的内容并不支持它的说法。哪项评估能查出这个问题？",
+      "options": [
+        "跟踪用户重复提交提示词的频率",
+        "计算已建立索引的手册总数",
+        "统计回答是否至少包含一条引用",
+        "对照引用段落逐条核实回答中的主张"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只看有没有引用，检验的是格式。逐条对照主张和依据，才能发现误导或不相关的引用，即使引用的文档本身已经获得批准。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-04",
+      "domain": "readiness-transformation",
+      "objective": "评估企业采用 AI 的准备程度与成熟度。",
+      "type": "single",
+      "prompt": "团队能够支持一个业务部门，却还不能将其数据与其他部门隔离。下一步怎样做最合适？",
+      "options": [
+        "立即扩大使用，以判断是否有人需要隔离",
+        "假定使用相同的提示词就能沿用访问限制",
+        "不经评审就要求其他团队合并各自的数据集",
+        "扩展到其他部门之前验证隔离能力"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "准备程度要结合拟开放的范围来判断。在原部门以外的人员开始使用前，必须单独取得证据，证明不同业务部门之间的数据确实得到隔离。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-21",
+      "domain": "strategy-value",
+      "objective": "利用 AI 建立竞争优势。",
+      "type": "single",
+      "prompt": "某项 AI 服务的需求刚刚出现，用户是否愿意采用还不明确。怎样投资更有战略意义？",
+      "options": [
+        "按真实需求和单位经济效益分阶段投入",
+        "只根据模型基准测试得分分配全部资金",
+        "还没验证需求就先建设覆盖全国的容量",
+        "等竞争对手公布利润数据后才开始试验"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "分阶段投入可以在避免过度承诺的同时积累证据。扩大容量前，要验证客户是否真的有需求、单次交付能否划算，以及客户能获得什么价值。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-02",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "零售商有商品 ID、销售时间戳和数千条自由撰写的顾客投诉。规划试点时，哪种区分最有用？",
+      "options": [
+        "ID 和时间是固定字段，投诉是自由文本",
+        "日期从多家门店收集就变成了非结构化数据",
+        "全部放进同一个桶，数据就都结构化了",
+        "只有顾客投诉才能作为监督学习的数据"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "固定字段有明确的结构定义，自由文本却没有同样规则的结构。两种数据都仍可能存在错误，也都可能遗漏部分业务场景。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-13",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "月度仪表盘显示 AI 成本在增加，可用结果数量却没变。哪个指标最能反映这种趋势？",
+      "options": [
+        "上一季度完成的试验总数",
+        "每个被采纳结果的成本，计入失败请求",
+        "只统计成功请求的平均提示词长度",
+        "年度许可证承诺费用除以全体员工人数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "按被采纳的产出核算单位成本，能揭示支出是否增加而价值没有同步增长。失败请求也会产生实际费用，所以必须计入成本。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-02",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "诊所希望让起草助手发送包含个人信息的提醒。哪种发布设计最重视隐私？",
+      "options": [
+        "把同一条提醒记录重复用于后续产品训练",
+        "将全部提醒草稿放入团队公开的共享仓库",
+        "只使用必要字段，发送前核对接收人",
+        "复制患者的全部记录以便尽量提高准确率"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "尽量少用不必要的数据，并确认信息发往正确的对象。草稿写得更加完整，不能替代对访问权限和信息送达对象的控制。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-02",
+      "domain": "readiness-transformation",
+      "objective": "评估企业采用 AI 的准备程度与成熟度。",
+      "type": "single",
+      "prompt": "团队已经完成受控的概念验证，数据也可靠，但从未处理过非工作时间的事件。接下来投什么才能支持上线？",
+      "options": [
+        "为事件响应轮值安排人手和培训",
+        "给计划范围外的员工购买更多许可证",
+        "先覆盖全部区域，之后再分配支持人员",
+        "由原团队再搭建一个独立的演示环境"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "下一阶段要补齐的是实际运营能力。指定轮值人员并演练事件响应，比扩大使用范围或重复演示更能直接解决已经暴露的问题。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-03",
+      "domain": "readiness-transformation",
+      "objective": "评估企业采用 AI 的准备程度与成熟度。",
+      "type": "single",
+      "prompt": "成熟度评分取数据、人员、运营和治理四项的平均值。某项目平均分很高，但没有关键数据集的使用许可。应该怎么办？",
+      "options": [
+        "调整评分权重，让数据缺口不再重要",
+        "平均分优于同类项目即可上线",
+        "不论平均分多高，都暂停相关用途",
+        "一旦开始训练就视为合规已完成"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "强制性控制是必须通过的门槛，而不是可以互相抵消的平均分项。项目不能因为其他维度表现好，就自行认定有权访问数据。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-12",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "single",
+      "prompt": "反复验证并修改提示词后，模型仍经常违反既定标签格式。这项任务不需要外部事实。哪种试验合理？",
+      "options": [
+        "立即取消规则并切换为自动发布",
+        "尝试微调并用独立样本评估",
+        "运行时检索供应商最新的报价单",
+        "扩大复核人权限，让其能修改源数据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "如果有合适的示例，微调可能帮助模型形成稳定的输出行为。评估时要用独立的留出样本，不能用改变模型的那批样本判断质量。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-05",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "一项 AI 试验预计影响很大，却没获准使用所需记录。怎样决定才有充分依据？",
+      "options": [
+        "先暂停，解决数据使用限制后再测试",
+        "把记录移到供应商提供的测试工作区",
+        "预期回报很高，可以忽略数据限制",
+        "扩大试验，以积累申请许可所需证据"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "受限数据构成硬性门槛，不能像低分那样靠其他高分抵消。只能在现有权限范围内测试，或在使用之前取得适当批准。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-20",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "怎样区分能帮助扩大部署的反馈机制与仅展示活动量的仪表盘？",
+      "options": [
+        "只有工程团队能看到事件信息",
+        "证据会交给有权调整下一批部署的负责人",
+        "每个已登录账号都被计入投资回报",
+        "仪表盘刷新速度高于政策更新速度"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "反馈只有影响决策时才能帮助扩展部署。把业务结果和风险信号交给负责解决问题或暂停下一批部署的人，才能形成有效的改进循环。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-14",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "传播团队为什么要跟踪 AI 生成营销活动所用素材的许可？",
+      "options": [
+        "掌握来源许可记录就无需再进行事实核查",
+        "只要使用辅助工具，产出就一定属于私有内容",
+        "只要放置警告横幅就能解决著作权问题",
+        "成果的使用方式和来源权利可能引发知识产权风险"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "权利和来源问题独立于事实准确性及内容安全。要核查计划中的实际使用与分发方式，不能假定生成了内容就自动获得全部相关权利。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-15",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "multiple",
+      "prompt": "服务类 AI 试点要兼顾速度与风险，应测量哪两个指标？请选择两项。",
+      "options": [
+        "接受评测的模型品牌数量",
+        "打开过试点仪表盘的员工占比",
+        "最终处理结论的错误率",
+        "同类案例的实际处理耗时",
+        "举办内部启动宣讲的次数"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "只有处理结果的质量仍然合格，提速才有价值。应该针对可比任务同时衡量耗时和错误率。查看仪表盘、举办宣讲和比较模型的次数都衡量不了这两项结果。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-06",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "一名主管每小时必须审批 400 条 AI 建议，而且看不到原始依据。什么改动能让监督真正有效？",
+      "options": [
+        "不提供原始依据，单独展示模型置信度",
+        "降低复核量，展示依据并授予否决权",
+        "要求主管加快每一条建议的审批速度",
+        "自动采纳建议之后增加一个确认按钮"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "有意义的监督需要足够的处理能力、可靠的依据，以及在造成伤害前主动干预的权限。提高审批定额或改变展示方式并不能提供这些条件。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-09",
+      "domain": "ai-literacy",
+      "objective": "描述核心 AI 概念并定义术语。",
+      "type": "single",
+      "prompt": "哪项描述准确区分了商品目录业务中的预测任务与生成任务？",
+      "options": [
+        "预测描述，用智能体标注每一次退货",
+        "训练商品描述，只对见过的商品做推理",
+        "生成退货记录，只靠固定规则推断描述",
+        "预测退货情况，生成商品目录描述"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "退货预测根据特征估计结果，描述生成则产出新的文字。两种任务都可能很有价值，但都不必依赖能够自主执行整个流程的智能体。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-19",
+      "domain": "ai-literacy",
+      "objective": "应用生成式 AI 的概念与技术。",
+      "type": "multiple",
+      "prompt": "起草助手还要处理获批材料未涵盖的请求。应把哪两种预期行为纳入评估？请选择两项。",
+      "options": [
+        "模型自报置信度高就发布回答",
+        "拒绝给出缺乏依据的结论",
+        "根据行业惯例补齐剩余草稿",
+        "改用其他组织的政策",
+        "转交给明确指定的复核渠道"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "既要识别缺少证据的情况，又要提供复核路径。模型的自信程度、通行做法和其他组织的政策都不能代替经过批准的指引。",
+      "references": [
+        "certifications/aws/lessons/82-genai-adaptation-and-evaluation"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-06",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "模型依赖每天可靠更新的价格。部署前应重点做哪项基础设施测试？",
+      "options": [
+        "在两种浏览器上比较仪表盘的加载速度",
+        "打印供应商架构图，但不测试数据交付",
+        "列出模型目录中的全部可选组件",
+        "检测漏更并恢复到上次安全可用的流程"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "通过演练检验能否发现更新缺失并恢复运行，才能验证实际运营要求。一张架构图或与价格依赖无关的性能测试，都不能证明业务可以持续运行。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-17",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "人工复核耗时难以预测，服务费又随用量变化。续约前项目发起人应补充什么？",
+      "options": [
+        "只做一份假设每次请求都成功的预测",
+        "分析复核投入、业务量与成本的敏感性",
+        "降低质量标准以确保正回报",
+        "开展新调查，不对工作负载做任何假设"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "真实用量和复核投入都存在不确定性，进而影响投资回报率。给出一组有依据的假设范围，才能看出投资何时盈亏平衡、何时不再划算。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-03",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "理赔助手对一起严重案件给出了没有依据的建议。怎样设计最能防止造成伤害？",
+      "options": [
+        "付款之后再请客户对决定提出异议",
+        "只要模型声称有信心就保留原建议",
+        "提高采样随机性并采用下一次生成的答案",
+        "阻止自动执行，转由人员依据证据复核"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "当缺乏证据的输出可能带来严重后果时，必须在执行前介入。仅凭模型自报的信心或事后申诉，无法防止伤害马上发生。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-05",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "出版商想用多年历史结果和营销活动特征估计每月订阅量。哪种初步方案最适合这个目标？",
+      "options": [
+        "将监督式预测与基准方案对比评估",
+        "把写作风格要求设为固定编辑规则",
+        "选择能调整营销款项的智能体",
+        "不用结果标签，只进行生成式改写"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "这项任务要根据历史目标值预测可观察的数量。训练预测模型并与简单基准对比，比生成文字或让智能体自动采取行动更符合目标。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-17",
+      "domain": "readiness-transformation",
+      "objective": "将 AI 从试点扩展至全企业部署。",
+      "type": "single",
+      "prompt": "AI 服务在首批上线期间停滞。哪种能力可以避免这次事件演变成业务中断？",
+      "options": [
+        "只能在服务恢复后查看的仪表盘",
+        "故障后重新修订的产品上线公告",
+        "已演练、有足够人手的人工流程",
+        "完全阻止人工处理的迁移方案"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "要保持业务连续，AI 服务不可用时也必须有一条能继续处理工作的路径。停用原有能力前，先要为备用流程安排人手并验证其有效性。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-07",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "分诊试点多次在成本和质量上输给改进后的表单。下轮拨款应该依据什么？",
+      "options": [
+        "本季度是否给模型起了新名字",
+        "与更好替代方案相比的未来预期结果",
+        "有多少团队听说了这款产品",
+        "团队已经为该试点花了多少钱"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "继续投入并不能收回已经花掉的钱。要对照备选方案比较未来还需投入的成本和现实可得的增量收益。如果已无值得验证的假设，就应停止。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-23",
+      "domain": "strategy-value",
+      "objective": "制定与业务目标一致的 AI 战略。",
+      "type": "single",
+      "prompt": "销售团队因助手能快速写邮件而选中了它。哪个验收标准更符合业务战略？",
+      "options": [
+        "在供应商顾问的反馈中获得积极评价",
+        "即使合格线索变少，也要让邮件总量最大",
+        "提高全部生成邮件初稿的平均字数",
+        "加快合格线索跟进，且不增加错误陈述"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "符合战略的标准应反映预期业务结果，并明确质量底线。即使合格线索的跟进毫无改善，初稿数量和所获赞誉仍可能增加。",
+      "references": [
+        "certifications/aws/lessons/83-ai-portfolio-and-sourcing"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-13",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "single",
+      "prompt": "获批助手无法处理实际工作中的例外情况，员工转而绕过它。如何应对最好？",
+      "options": [
+        "收集实例，与员工一起改进获批流程",
+        "不分析流程受阻的原因就处罚使用量低的人",
+        "把账号开通数量视为员工的长期能力",
+        "未经评审就开放更多未经批准的替代工具"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "一线案例能揭示操作受阻的位置，并让团队知道哪些地方需要改进。解决实际缺口，远比只看使用量就把问题归为员工抵触更有用。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-01",
+      "domain": "governance-responsible-ai",
+      "objective": "将负责任的 AI 原则用于业务决策。",
+      "type": "single",
+      "prompt": "人力资源部门的文稿试点显示，某一员工语言群体的复核质量较低。哪类证据最有助于决定干预措施？",
+      "options": [
+        "员工打开欢迎页面的总次数",
+        "供应商在公开基准上取得的综合分数",
+        "公司全部办公地点汇总后的批准比例",
+        "按语言群体划分的错误类型与样本数量"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "各群体的错误分布与样本量，能揭示平均数可能掩盖的差异，也有助于判断目前观察到的差距是否还需要更多证据来确认。",
+      "references": [
+        "certifications/aws/lessons/85-responsible-ai-and-human-oversight"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-01",
+      "domain": "readiness-transformation",
+      "objective": "评估企业采用 AI 的准备程度与成熟度。",
+      "type": "single",
+      "prompt": "高管宣布要在全企业推广 AI，但任何部门都没分到时间、预算或责任。成熟度评估应该得出什么结论？",
+      "options": [
+        "目标宏大，但缺少准备就绪的实证",
+        "公司已证明其企业级部署能力成熟",
+        "缺失的所有运营责任都能由供应商承担",
+        "项目可以等迁移结束再开始衡量效果"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "领导表态并不等于已经配备人员和运营能力。要判断扩大部署是否现实，应寻找明确的负责人、可投入的资源和实际运转的流程作为证据。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d1-04",
+      "domain": "ai-literacy",
+      "objective": "识别和选择合适的 AI 解决方案类型。",
+      "type": "single",
+      "prompt": "医院行政部门必须拒绝缺少员工 ID 的报销单，不允许例外。哪种做法最能减少错误和复杂性？",
+      "options": [
+        "把判断交给具备规划能力的智能体",
+        "根据历史获批表单预测信息是否完整",
+        "生成一段说明，然后接受所有表单",
+        "用固定规则校验必填字段"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "业务要求已经明确，而且判断结果是确定的。既不需要消除歧义，也不需要适应不同情形，此时引入学习模型只会增加出错方式。",
+      "references": [
+        "certifications/aws/lessons/81-ai-literacy-and-solution-fit"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-09",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "排班试点在包含节假日的月份缩短了平均处理时间。负责人把改善归功于 AI 前应该检查什么？",
+      "options": [
+        "只分析不需要人工修正的案例",
+        "核对两个月使用的模型名称是否一致",
+        "对照基准期比较任务构成和人员配置",
+        "确认提示词长度是否也有所下降"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "任务构成和人员配置都可能干扰前后对比。如果再排除经过人工修正的案例，就会进一步高估新流程实际带来的改善。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-10",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "single",
+      "prompt": "管理者发现有些员工担心 AI 会让整个岗位消失。最合适的变革干预措施是什么？",
+      "options": [
+        "在部署已无法撤销前对计划保密",
+        "要求先提交提示词，之后再谈岗位影响",
+        "具体说明岗位变化并提供反馈渠道",
+        "只介绍技术能力和许可证的价格"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "员工真正担心的是自身工作受到的影响。明确沟通、说明不同岗位的具体变化并提供表达疑虑的渠道，才能回应这一障碍。单靠技术演示建立不了信任。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-12",
+      "domain": "readiness-transformation",
+      "objective": "推动企业范围的变革，培养员工应用 AI 的能力。",
+      "type": "single",
+      "prompt": "员工从亲自撰写决策意见转为复核 AI 初稿。岗位培训应重点训练什么？",
+      "options": [
+        "不考虑错误，每小时批准更多初稿",
+        "要求每位员工都能搭建推理系统",
+        "背熟供应商提供的全部服务目录",
+        "识别薄弱证据，练习推翻错误建议"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "复核人员必须能发现问题并采取行动。培训应演练核查证据、升级处理和推翻建议，而不是牺牲质量来追求单位时间的处理量。",
+      "references": [
+        "certifications/aws/lessons/88-ai-adoption-and-scaling"
+      ]
+    },
+    {
+      "id": "aib-mock-d2-12",
+      "domain": "strategy-value",
+      "objective": "衡量并展示 AI 的业务价值。",
+      "type": "single",
+      "prompt": "客户助手生成了更多初稿，但经核实解决的问题数没有增加。哪种解释最有依据？",
+      "options": [
+        "解决数没变说明模型在技术上已经失效",
+        "增加账号数必然能提高经核实的解决数量",
+        "前置信号改善，但尚未证明结果有价值",
+        "初稿增加就能证明给客户带来了价值"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "产出数量反映的是活动量。要证明客户获得了价值，还要衡量流程的实际结果，并查清初稿增多为什么没有带来更多问题解决。",
+      "references": [
+        "certifications/aws/lessons/84-ai-business-value-and-roi"
+      ]
+    },
+    {
+      "id": "aib-mock-d4-05",
+      "domain": "readiness-transformation",
+      "objective": "为 AI 建设数据和基础设施底座。",
+      "type": "single",
+      "prompt": "三个站点对漏发货物的定义不同。怎样才能建立可靠的共用数据集？",
+      "options": [
+        "统一仪表盘的视觉风格",
+        "统一标签和责任归属，按来源核对数据",
+        "选择记录数量最多的那个定义",
+        "保留原标签不变，只增加训练记录"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "要先统一业务结果的含义和管理责任，再按这一共同定义逐一核对源记录。只增加样本会保留原有歧义，并不能解决口径不一致的问题。",
+      "references": [
+        "certifications/aws/lessons/87-ai-readiness-and-data-foundations"
+      ]
+    },
+    {
+      "id": "aib-mock-d3-13",
+      "domain": "governance-responsible-ai",
+      "objective": "识别企业 AI 风险并指导风险缓解策略。",
+      "type": "single",
+      "prompt": "数据源变更后，聊天机器人开始引用已经停用的套餐名称。哪项行动最能立即降低风险？",
+      "options": [
+        "暂时缩短可提供客服支持的时段",
+        "暂停相关回答，修正数据源并重新测试",
+        "只报告生产环境中使用机器人的人数",
+        "让员工反复改写问题直到旧名称消失"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "修复证据来源期间，应先限制受影响的回答。重新测试可以在恢复服务之前验证改动确实有效，降低同类错误再次出现的可能性。",
+      "references": [
+        "certifications/aws/lessons/86-ai-governance-and-risk"
+      ]
+    }
+  ]
+}
