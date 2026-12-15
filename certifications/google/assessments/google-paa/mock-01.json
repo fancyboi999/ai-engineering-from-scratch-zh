@@ -886,7 +886,7 @@
       "type": "single",
       "prompt": "Cloud Run 灰度发布时，新版 agent 只接收 10% 的流量，单次请求的 token 费用却翻倍，p95 延迟也超过了服务目标。该怎么做？",
       "options": [
-        "立即自动回滚，把流量切回上一个稳定版本",
+        "立即触发回滚，将流量目标改回上一个稳定版本",
         "先关闭 Cloud Monitoring 告警，等下周五迭代结束再说",
         "把 max_turns_per_request 提到 100，让慢循环跑完",
         "将新版流量提高到 100%，从线上客户请求中收集更多计费样本"
@@ -894,7 +894,7 @@
       "correct": [
         0
       ],
-      "explanation": "灰度发布就是为了限制故障影响范围。只要监控发现错误率、延迟或成本超过了约定的服务目标，就应立即把流量切回稳定版本。",
+      "explanation": "新版的费用和时延都已超标，应停止放量并触发回滚。Cloud Run 调整流量分配需要时间，要继续观察各版本的请求量和延迟，确认服务恢复。",
       "references": [
         "certifications/google/lessons/34-latency-cost-and-rollout-controls"
       ]

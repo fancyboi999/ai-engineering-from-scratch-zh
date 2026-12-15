@@ -743,12 +743,12 @@
         "因为 Secret Manager 要求每个 API 密钥保留两份副本",
         "方便未经 IAM 验证的公网用户测试 rev-002",
         "因为每次开始灰度发布，Cloud Run 都会删除所有生产项目中的上一版",
-        "这样回滚时能立即把全部流量切回未经改动的稳定版"
+        "这样回滚时能把流量重新指向未经改动的稳定版"
       ],
       "correct": [
         3
       ],
-      "explanation": "版本不可变，Cloud Run 就能在已验证的稳定版和灰度版之间直接切换流量。指标一旦恶化，不到一分钟即可回滚。",
+      "explanation": "保留独立的稳定版，回滚时只须调整流量分配，无须重新构建。Cloud Run 的路由变更并非即时生效，过渡期间两个版本都可能收到请求，处理中的请求会继续执行。",
       "references": [
         "certifications/google/lessons/31-cloud-run-deployment"
       ]
