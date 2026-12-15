@@ -4,7 +4,7 @@
   "examCode": "DEA-C01",
   "credential": "AWS 认证数据工程师（助理级）",
   "shortName": "数据工程师助理级",
-  "level": "Associate",
+  "level": "助理级",
   "accent": "orange",
   "summary": "用 AI 数据流水线练习 DEA-C01：摄取训练特征与推理事件，治理评估数据，在本地完成从来源快照到按权限过滤检索的 RAG 语料发布。",
   "audience": "在 AWS 上实现和维护数据流水线的数据工程师和数据架构师。",

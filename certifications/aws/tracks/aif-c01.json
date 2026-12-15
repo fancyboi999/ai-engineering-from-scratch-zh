@@ -4,7 +4,7 @@
   "examCode": "AIF-C01",
   "credential": "AWS 认证 AI 从业者",
   "shortName": "AI 从业者",
-  "level": "Foundational",
+  "level": "基础级",
   "accent": "amber",
   "summary": "从服务选型和评测到负责任的上线流程，在 AWS 场景中练习人工智能、机器学习和生成式 AI 的基础判断。",
   "audience": "使用或评估 AWS AI 和机器学习系统的人，包括不直接构建模型的业务和技术岗位人员。",

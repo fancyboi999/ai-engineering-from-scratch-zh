@@ -858,11 +858,22 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
   }
   const fromTrackIdsByLesson = new Map();
   for (const track of certifications.tracks || []) {
-    for (const lesson of track.lessons || []) {
-      if (!lesson || !lesson.path || lesson.path.startsWith('certifications/')) continue;
-      const ids = fromTrackIdsByLesson.get(lesson.path) || [];
+    const pathOf = ref => typeof ref === 'string' ? ref : ref && ref.path;
+    const lessons = new Set((track.lessons || []).map(pathOf));
+    // 只承认大纲和题目实际引用的补充课。所属认证课仍走 track，不能伪造来源。
+    const candidates = new Set([...lessons, ...(track.deepDives || []).map(pathOf)]);
+    for (const meta of track.assessments || []) {
+      const assessment = (certifications.assessmentsById || {})[meta.id] || meta;
+      for (const question of assessment.questions || []) {
+        for (const ref of question.references || []) candidates.add(pathOf(ref));
+      }
+    }
+    for (const candidate of candidates) {
+      if (typeof candidate !== 'string' || !/^(?:phases|certifications)\//.test(candidate)) continue;
+      if (candidate.startsWith('certifications/') && lessons.has(candidate)) continue;
+      const ids = fromTrackIdsByLesson.get(candidate) || [];
       if (!ids.includes(track.id)) ids.push(track.id);
-      fromTrackIdsByLesson.set(lesson.path, ids);
+      fromTrackIdsByLesson.set(candidate, ids);
     }
   }
 
@@ -933,7 +944,7 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       next: null,
       navigationByTrack: {},
       learningPathIds: [],
-      fromTrackIds: [],
+      fromTrackIds: (fromTrackIdsByLesson.get(lesson.path) || []).slice().sort(),
       sourceUrl: githubSourceUrl(lesson.path),
       canonicalUrl: canonicalLessonUrl(lesson.path),
     };

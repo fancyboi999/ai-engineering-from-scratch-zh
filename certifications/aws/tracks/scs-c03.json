@@ -4,7 +4,7 @@
   "examCode": "SCS-C03",
   "credential": "AWS 认证安全专项",
   "shortName": "安全专项",
-  "level": "Specialty",
+  "level": "专项",
   "accent": "red",
   "summary": "围绕跨账户的 Amazon Bedrock 助手，练习检测、响应和预防安全事件。课程包含离线实验、诊断测验、全真模拟考试，以及要求整理安全证据包的综合项目。",
   "audience": "负责保障 AWS 工作负载和组织安全的安全工程师、云架构师与平台工程师。",

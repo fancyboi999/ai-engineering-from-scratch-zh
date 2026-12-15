@@ -273,6 +273,28 @@ test('lesson route gives JavaScript a loading state and no-JavaScript readers a 
   assert.equal((response.body.match(/<h1(?:\s|>)/g) || []).length, 1);
 });
 
+test('certification supplements keep only a declared origin and never combine it with track', function () {
+  const assets = makeAssets();
+  const path = 'certifications/claude/lessons/01-models';
+  const base = '/lesson?path=' + encodeURIComponent(path);
+  const handler = lessonApi.createHandler({ loadAssets: () => assets.lesson });
+  assets.lesson.manifest.lessons[path].fromTrackIds = ['aws-aib-c01'];
+  function request(params) {
+    return invoke(handler, { method: 'GET', query: { path, ...params }, url: base + '&' + new URLSearchParams(params) });
+  }
+  const origin = request({ fromTrack: 'aws-aib-c01' });
+  assert.equal(origin.statusCode, 200);
+  assert.doesNotMatch(origin.body, /canonical"[^>]+fromTrack=/);
+  for (const fromTrack of ['not-declared', 'claude-example', '../bad']) {
+    const rejected = request({ fromTrack });
+    assert.equal(rejected.statusCode, 308);
+    assert.equal(rejected.headers.location, base);
+  }
+  const mutuallyExclusive = request({ track: 'claude-example', fromTrack: 'aws-aib-c01' });
+  assert.equal(mutuallyExclusive.statusCode, 308);
+  assert.equal(mutuallyExclusive.headers.location, base + '&track=claude-example');
+});
+
 test('lesson route keeps certification navigation inside the selected track', function () {
   const assets = makeAssets();
   const handler = lessonApi.createHandler({ loadAssets: function () { return assets.lesson; } });

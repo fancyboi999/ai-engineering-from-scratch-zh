@@ -218,7 +218,7 @@
     try {
       var parsed = new URL(url, location.href);
       if (parsed.origin !== location.origin) return '';
-      var file = parsed.pathname.split('/').pop() || 'index.html';
+      var file = parsed.pathname.replace(/\/+$/, '').split('/').pop() || 'index.html';
       if (file.indexOf('.') === -1) file += '.html';
       return file.toLowerCase();
     } catch (_) {
@@ -264,7 +264,7 @@
     if (/^\/cheatsheets(?:\/|$)/.test(pathname)) target = 'cheatsheets.html';
     if (current === 'certification.html' || current === 'assessment.html') {
       target = 'certifications.html';
-    } else if (current === 'lesson.html') {
+    } else if (current === 'lesson.html' || /^\/lessons\//.test(pathname)) {
       target = 'catalog.html';
       try {
         var params = new URLSearchParams(location.search);

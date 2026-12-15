@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Google Cloud 上的 agent 模式与编排](../20-agent-patterns-and-orchestration/)
+**前置要求：** [Google Cloud 上的 agent 模式与编排](../../20-agent-patterns-and-orchestration/docs/zh.md)
 **预计时间：** ~110 分钟
 
 ## 学习目标

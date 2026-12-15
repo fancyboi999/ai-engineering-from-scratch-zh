@@ -4,7 +4,7 @@
   "examCode": "SOA-C03",
   "credential": "AWS 认证云运维工程师（助理级）",
   "shortName": "云运维工程师助理级",
-  "level": "Associate",
+  "level": "助理级",
   "accent": "orange",
   "summary": "通过 GPU 推理、RAG 恢复和训练数据安全的离线实验练习 SOA-C03 运维技能，再在综合项目中处理一次模型服务事故。",
   "audience": "负责部署和维护 AWS 工作负载的云运维人员、系统管理员和平台工程师。",

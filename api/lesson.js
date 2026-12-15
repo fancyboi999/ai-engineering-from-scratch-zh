@@ -555,7 +555,7 @@ function normalizedLessonLocation(req, lessonPath, entry, assets) {
     needsRedirect = true;
   }
 
-  if (!certificationLesson && hasQuery(req, 'fromTrack')) {
+  if (hasQuery(req, 'fromTrack')) {
     const fromTrack = queryValue(req, 'fromTrack');
     if (!hasNavigationContext && validTrackId(fromTrack) && listedValue(entry.fromTrackIds, fromTrack)) {
       params.set('fromTrack', fromTrack);
@@ -563,8 +563,6 @@ function normalizedLessonLocation(req, lessonPath, entry, assets) {
     } else {
       needsRedirect = true;
     }
-  } else if (certificationLesson && hasQuery(req, 'fromTrack')) {
-    needsRedirect = true;
   }
 
   if (hasQuery(req, 'lang')) {

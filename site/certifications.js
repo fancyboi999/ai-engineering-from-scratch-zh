@@ -646,14 +646,21 @@
       var lesson = findLesson(path);
       var done = lessonIsComplete(path);
       var domains = Array.isArray(normalized.domains) ? normalized.domains : [];
-      var origin = path.indexOf('phases/') === 0 ? '核心课程' : (normalized.role || lesson.type || '认证课程');
+      var roles = { core: '核心', orientation: '导览', practice: '练习', foundation: '基础', capstone: '综合项目' };
+      var role = normalized.role || lesson.type || '认证课程';
+      var origin = path.indexOf('phases/') === 0 ? '核心课程' : (Object.prototype.hasOwnProperty.call(roles, role) ? roles[role] : role);
       return '<article class="cert-lesson-row' + (done ? ' is-complete' : '') + '">' +
         '<div class="cert-lesson-num">' + String(index + 1).padStart(2, '0') + '</div>' +
         '<div class="cert-lesson-copy"><h3>' + esc(lesson.name) + '</h3><p>' + esc((done ? '已完成 · ' : '') + origin + (lesson.summary ? ' · ' + lesson.summary : '')) + '</p></div>' +
-        '<div class="cert-domain-chips">' + domains.map(function (domain) { return '<span class="cert-domain-chip">' + esc(domain) + '</span>'; }).join('') + '</div>' +
+        '<div class="cert-domain-chips">' + domains.map(function (domain) { return '<span class="cert-domain-chip">' + esc(domainLabel(track, domain)) + '</span>'; }).join('') + '</div>' +
         '<a class="cert-lesson-open" href="/lesson?path=' + encodeURIComponent(path) + '&track=' + encodeURIComponent(track.id) + '">' + (done ? '复习' : '打开') + ' →</a>' +
       '</article>';
     }).join('') : '<div class="cert-empty">这条路线暂未添加课程。</div>';
+  }
+
+  function domainLabel(track, id) {
+    var match = track && (track.domains || []).find(function (domain) { return domain.id === id; });
+    return match && (match.name || match.title) || id;
   }
 
   function renderDeepDives(track) {
@@ -919,7 +926,7 @@
     mount.innerHTML = '<div class="assessment-shell"><div class="cert-breadcrumb"><a href="certifications.html">认证</a><span>/</span>' + (track ? '<a href="certification.html?id=' + encodeURIComponent(track.id) + '">' + esc(track.examCode || track.shortName || track.id) + '</a><span>/</span>' : '') + '<span>练习</span></div><section class="assessment-hero"><div class="cert-eyebrow">' + esc(assessmentKindLabel(assessment.kind)) + '</div><h1>' + esc(title) + '</h1><p>' + esc(assessment.summary || assessment.description || '完成原创场景题后提交，即可查看解析和知识域反馈。') + '</p><p class="assessment-scoring-note">准备好后即可提交；未作答题目按错误计算。</p><div class="cert-meta-row">' + metaChip(questions.length + ' 道原创题') + metaChip(limit ? limit + ' 分钟限制' : '不限时') + metaChip(progressIsPersistent() ? '已保存到本地' : '进度仅在当前页面有效') + '</div></section>' +
       '<div class="cert-notice"><strong>仅为练习分数</strong><p>结果是本开源课程计算的百分比，不是官方量表分数、认证决定或通过保证。</p></div>' +
       (limit ? '<div class="cert-timer" id="assessmentTimer" role="timer" aria-live="off" aria-label="剩余时间"><span>剩余时间</span><strong id="assessmentTimerValue">' + formatRemaining(draft.startedAt ? draft.deadlineAt - Date.now() : limit * 60000) + '</strong></div>' : '') +
-      '<form class="assessment-form" id="assessmentForm" tabindex="-1" aria-label="测评题目">' + questions.map(function (question, index) { return renderQuestion(question, index, draft.answers[question.id] || []); }).join('') + '<div class="cert-submit-row"><p>可以提交未完成的作答；未答题按错误计算，提交后显示解析。</p><button class="cert-action" type="submit">提交练习</button></div></form></div>';
+      '<form class="assessment-form" id="assessmentForm" tabindex="-1" aria-label="测评题目">' + questions.map(function (question, index) { return renderQuestion(question, index, draft.answers[question.id] || [], track); }).join('') + '<div class="cert-submit-row"><p>可以提交未完成的作答；未答题按错误计算，提交后显示解析。</p><button class="cert-action" type="submit">提交练习</button></div></form></div>';
 
     var form = document.getElementById('assessmentForm');
     form.addEventListener('change', function (event) {
@@ -965,10 +972,10 @@
     return String(value).replace(/(["\\])/g, '\\$1');
   }
 
-  function renderQuestion(question, index, selected) {
+  function renderQuestion(question, index, selected, track) {
     var inputType = question.type === 'multiple' ? 'checkbox' : 'radio';
     selected = Array.isArray(selected) ? selected : [];
-    return '<fieldset class="cert-question"><legend><div class="cert-question-head"><span class="cert-question-kicker">第 ' + (index + 1) + ' 题 · ' + esc(question.domain) + '</span><span class="cert-question-kicker">' + (question.type === 'multiple' ? '多选' : '单选') + '</span></div><div class="cert-question-prompt">' + esc(question.prompt) + '</div></legend><div class="cert-option-list">' + question.options.map(function (option, optionIndex) {
+    return '<fieldset class="cert-question"><legend><div class="cert-question-head"><span class="cert-question-kicker">第 ' + (index + 1) + ' 题 · ' + esc(domainLabel(track, question.domain)) + '</span><span class="cert-question-kicker">' + (question.type === 'multiple' ? '多选' : '单选') + '</span></div><div class="cert-question-prompt">' + esc(question.prompt) + '</div></legend><div class="cert-option-list">' + question.options.map(function (option, optionIndex) {
       var isSelected = selected.map(Number).indexOf(optionIndex) !== -1;
       var checked = isSelected ? ' checked' : '';
       return '<label class="cert-option' + (isSelected ? ' is-selected' : '') + '"><input type="' + inputType + '" name="question-' + attr(question.id) + '" value="' + optionIndex + '" data-question="' + attr(question.id) + '"' + checked + '><span>' + esc(option) + '</span></label>';
@@ -1149,7 +1156,7 @@
       }
       return '<li>' + esc(label) + '</li>';
     }).join('');
-    return '<article class="cert-review ' + (ok ? 'is-correct' : 'is-wrong') + '" id="review-' + attr(question.id || index + 1) + '"><div class="cert-question-kicker">第 ' + (index + 1) + ' 题 · ' + esc(question.domain) + ' · ' + (ok ? '正确' : '复习') + '</div><h3>' + esc(question.prompt) + '</h3><div class="cert-review-answer"><strong>你的答案</strong><p>' + esc(pickedLabels.length ? pickedLabels.join('；') : '未作答') + '</p></div>' + (!ok ? '<div class="cert-review-answer"><strong>正确答案</strong><p>' + esc(correctLabels.join('；')) + '</p></div>' : '') + '<div class="cert-review-explanation"><strong>解析</strong><p>' + esc(question.explanation || '尚未添加解析。') + '</p></div>' + (refs ? '<ul class="cert-reference-list">' + refs + '</ul>' : '') + '</article>';
+    return '<article class="cert-review ' + (ok ? 'is-correct' : 'is-wrong') + '" id="review-' + attr(question.id || index + 1) + '"><div class="cert-question-kicker">第 ' + (index + 1) + ' 题 · ' + esc(domainLabel(track, question.domain)) + ' · ' + (ok ? '正确' : '复习') + '</div><h3>' + esc(question.prompt) + '</h3><div class="cert-review-answer"><strong>你的答案</strong><p>' + esc(pickedLabels.length ? pickedLabels.join('；') : '未作答') + '</p></div>' + (!ok ? '<div class="cert-review-answer"><strong>正确答案</strong><p>' + esc(correctLabels.join('；')) + '</p></div>' : '') + '<div class="cert-review-explanation"><strong>解析</strong><p>' + esc(question.explanation || '尚未添加解析。') + '</p></div>' + (refs ? '<ul class="cert-reference-list">' + refs + '</ul>' : '') + '</article>';
   }
 
   function init() {

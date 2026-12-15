@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [在 Google Cloud 上集成企业数据与工作流](../22-enterprise-data-and-workflow-integrations/)
+**前置要求：** [在 Google Cloud 上集成企业数据与工作流](../../22-enterprise-data-and-workflow-integrations/docs/zh.md)
 **预计时间：** ~120 分钟
 
 ## 学习目标

@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [仓库指令、技能、钩子与 Agents CLI](../24-repository-instructions-and-reusable-skills/)
+**前置要求：** [仓库指令、技能、钩子与 Agents CLI](../../24-repository-instructions-and-reusable-skills/docs/zh.md)
 **预计时间：** ~125 分钟
 
 ## 学习目标

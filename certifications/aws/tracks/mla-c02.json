@@ -4,7 +4,7 @@
   "examCode": "MLA-C02",
   "credential": "AWS 认证机器学习工程师助理级",
   "shortName": "机器学习工程师助理级",
-  "level": "Associate",
+  "level": "助理级",
   "accent": "orange",
   "summary": "通过无须凭证的 SageMaker AI 和 Bedrock 实验备考 MLA-C02。两套模拟卷各 85 题，长度与英文测试版一致。课程多选题有四个选项，AWS 则有五个或更多。英文测试版预约代码为 ME1-C02。AWS 在 2026 年 9 月的培训与认证博客中公布，正式版计划于 2027 年 1 月 14 日开考，预约前请核实最新安排。",
   "audience": "在 AWS 上构建和运维传统机器学习、基础模型、检索及 agent 工作流的机器学习、MLOps、LLMOps 和数据工程师。",

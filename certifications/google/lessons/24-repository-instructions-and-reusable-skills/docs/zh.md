@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱](../23-coding-agents-on-google-cloud/)
+**前置要求：** [Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱](../../23-coding-agents-on-google-cloud/docs/zh.md)
 **预计时间：** ~115 分钟
 
 ## 学习目标

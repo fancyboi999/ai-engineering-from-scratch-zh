@@ -4,7 +4,7 @@
   "examCode": "DOP-C02",
   "credential": "AWS 认证 DevOps 工程师（专业级）",
   "shortName": "DevOps 工程师专业级",
-  "level": "Professional",
+  "level": "专业级",
   "accent": "orange",
   "summary": "学习发布和运维 RAG 服务：把关模型变更，规划 GPU 集群规模，排查推理故障，在无需凭证的模拟环境中演练回滚。",
   "audience": "准备在 AWS 上配置、运行和恢复分布式系统的 DevOps 工程师与平台运维人员。",

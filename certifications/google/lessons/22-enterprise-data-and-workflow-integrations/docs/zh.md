@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [用 Workflow Builder 和 CX Agent Studio 设计低代码 agent](../21-low-code-agent-design/)
+**前置要求：** [用 Workflow Builder 和 CX Agent Studio 设计低代码 agent](../../21-low-code-agent-design/docs/zh.md)
 **预计时间：** ~125 分钟
 
 ## 学习目标

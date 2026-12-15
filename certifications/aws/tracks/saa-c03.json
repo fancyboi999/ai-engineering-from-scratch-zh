@@ -4,7 +4,7 @@
   "examCode": "SAA-C03",
   "credential": "AWS 认证解决方案架构师（助理级）",
   "shortName": "解决方案架构师助理级",
-  "level": "Associate",
+  "level": "助理级",
   "accent": "amber",
   "summary": "围绕模型服务、RAG 流水线和加速器工作负载，学习设计安全、有韧性、高性能且成本合理的 AWS 架构。在离线综合项目中部署并测试只读 MCP 检索工具。",
   "audience": "准备在 AWS 上设计工作负载的云从业者、开发者和架构师。",
