@@ -73,7 +73,7 @@ python3 -m unittest discover -s certifications/google/lessons/66-cloud-architect
 
 ## 综合项目关联
 
-展示评审过的材料，比较备选设计，论证你的决定。再用 [AEFS 原创案例集](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md) 换一个业务背景做练习。
+展示评审过的材料，比较备选设计，论证你的决定。再用 [AEFS 原创案例集](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/PCA_CASEBOOK.md) 换一个业务背景做练习。
 
 ## 官方资料
 

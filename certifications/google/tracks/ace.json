@@ -129,21 +129,6 @@
   ],
   "deepDives": [
     {
-      "path": "certifications/google/lessons/30-agent-runtime-deployment",
-      "label": "部署 Agent Runtime",
-      "reason": "比较托管智能体会话与容器部署"
-    },
-    {
-      "path": "certifications/google/lessons/31-cloud-run-deployment",
-      "label": "部署 Cloud Run",
-      "reason": "练习为智能体和 MCP 工具配置伸缩及修订版本发布"
-    },
-    {
-      "path": "certifications/google/lessons/25-mcp-tool-contracts",
-      "label": "MCP 工具契约",
-      "reason": "接入真实客户端前，复习工具发现和输入验证"
-    },
-    {
       "path": "certifications/google/lessons/05-responsible-ai-and-data-governance",
       "label": "负责任的 AI 与数据治理",
       "reason": "将工作负载控制措施拓展到 AI 数据治理"

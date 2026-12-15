@@ -158,4 +158,4 @@ python3 -m unittest discover tests -v
 - [Google Cloud Generative AI Leader 考试指南](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf)
 - [Google Cloud 引入外部依据概览](https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview)
 - [Vertex AI 更名为 Gemini Enterprise Agent Platform 的说明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
-- [深入学习 RAG 流水线](../../../../../phases/11-llm-engineering/03-rag-pipeline/)
+- [深入学习 RAG 流水线](../../../../../phases/11-llm-engineering/06-rag/)

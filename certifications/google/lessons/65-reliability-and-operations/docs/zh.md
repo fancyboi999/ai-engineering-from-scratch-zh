@@ -77,7 +77,7 @@ python3 -m unittest discover -s certifications/google/lessons/65-reliability-and
 
 ## 综合项目关联
 
-把本次决策及其证据写入[架构决策材料](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone&track=google-pca)。再用 [AEFS 原创案例集](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/PCA_CASEBOOK.md)换一个业务背景做练习。
+把本次决策及其证据写入[架构决策材料](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone&track=google-pca)。再用 [AEFS 原创案例集](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/PCA_CASEBOOK.md)换一个业务背景做练习。
 
 ## 官方资料
 

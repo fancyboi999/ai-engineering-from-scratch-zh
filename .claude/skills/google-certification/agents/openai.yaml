@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google 认证辅导"
+  short_description: "选择 Google Cloud 考试，沿独立编写的路线备考"
+  default_prompt: "请用 google-certification 帮助我准备 Google Cloud 认证考试。"
