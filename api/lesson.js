@@ -1,3 +1,4 @@
+const errorPage = require('../lib/recovery-page');
 const fs = require('fs');
 const path = require('path');
 const { parseMd, readLessonMarkdown, prerenderedCode } = require('../site/lesson-markdown');
@@ -447,10 +448,6 @@ function lessonHubLinks(entry, heading, assets) {
     source,
     '      </nav>',
   ].filter(Boolean).join('\n');
-}
-
-function errorPage(title, message) {
-  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch 中文版</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="恢复导航"><ul><li><a href="/catalog.html">课程目录</a></li><li><a href="/sitemap.xml">站点地图</a></li><li><a href="/llms.txt">Agent 课程索引</a></li></ul></nav></main></body></html>`;
 }
 
 function send(res, method, status, body, cacheControl, type = 'text/html') {

@@ -155,6 +155,14 @@ test('the deployed routes negotiate unknown paths and the API index', async () =
     const markdownRefused = await get('/__agent-404-probe', 'text/markdown;q=0, text/html');
     assert.equal(markdownRefused.status, 404);
     assert.match(markdownRefused.headers.get('content-type'), /^text\/html/, 'q=0 does not select Markdown');
+    for (const route of ['/resources/old-bookmark', '/lesson?path=phases/01-math/99-missing', '/certification?id=missing-path']) {
+      const response = await get(route, 'text/html');
+      assert.equal(response.status, 404, route);
+      const html = await response.text();
+      assert.match(html, /<meta name="viewport"[^>]*width=device-width/, route);
+      assert.match(html, /<link [^>]*href="\/style\.css[?"]/, route);
+      assert.match(html, /<a [^>]*href="\/catalog"/, route);
+    }
     const apiBypass = await get('/api/nope?page=1&api=0', 'text/markdown');
     assert.equal(apiBypass.status, 404);
     assert.equal(apiBypass.headers.get('content-type'), 'application/problem+json; charset=utf-8');
