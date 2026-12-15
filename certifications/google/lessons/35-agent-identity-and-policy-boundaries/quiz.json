@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "即使管理员误在其他项目授予角色，什么机制仍能限定 Agent Identity 可访问的项目？",
       "options": [
+        "Cloud CDN 公共边缘缓存",
         "Gemini 的 prompt 温度上限",
         "Cloud Build 构建产物保留策略",
-        "Cloud CDN 公共边缘缓存",
         "主体访问边界（PAB）策略"
       ],
       "correct": 3,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "什么能阻止 BigQuery 和 Cloud Storage API 中的数据违规流入外部项目？",
       "options": [
-        "README.md 中的 Markdown 免责声明",
-        "VPC Service Controls 服务边界",
         "允许匿名访问的公开负载均衡器",
-        "提高 Cloud Run 的 max_instances 上限"
+        "VPC Service Controls 服务边界",
+        "提高 Cloud Run 的 max_instances 上限",
+        "README.md 中的 Markdown 免责声明"
       ],
       "correct": 1,
       "explanation": "VPC Service Controls 在托管服务的 API 层建立数据边界，阻止未经授权的外传。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "生产 agent 为什么要避免 roles/owner 和 roles/editor 这类基本角色？",
       "options": [
-        "基本角色不能调用 Gemini Flash 端点",
         "Agent Registry 只支持个人 Gmail 账号",
+        "Cloud Trace 会忽略这些角色",
         "权限覆盖范围太广，失误会波及大量项目资源",
-        "Cloud Trace 会忽略这些角色"
+        "基本角色不能调用 Gemini Flash 端点"
       ],
       "correct": 2,
       "explanation": "基本角色提供宽泛的项目级权限，往往远超某个 agent 完成任务所需的最小范围。"

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "agent 的问题解决率一夜之间下降 12%，工程师应先查什么？",
       "options": [
+        "公开文档门户渲染时使用的 CSS 字体颜色",
         "笔记本中设置的模型温度",
-        "不看日志，直接动手重写全部系统 prompt",
         "Cloud Trace 中的分布式追踪记录",
-        "公开文档门户渲染时使用的 CSS 字体颜色"
+        "不看日志，直接动手重写全部系统 prompt"
       ],
       "correct": 2,
       "explanation": "端到端追踪可以区分故障来自检索、模型、工具，还是底层运行环境。"
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "向 Cloud Trace 和 Cloud Logging 导出 prompt 与工具数据前，必须做什么？",
       "options": [
+        "从全部 span 中删除数值型延迟字段",
         "把每份客户 PDF 转为 base64 写进 span 标签",
         "给每一跳随机生成追踪 ID，隐藏调用关系",
-        "从全部 span 中删除数值型延迟字段",
         "在导出器内清理个人身份信息，并移除请求中的认证头"
       ],
       "correct": 3,
@@ -32,8 +32,8 @@
       "options": [
         "把匿名回归测试加入阻断式 CI 检查",
         "把完整客户对话原样粘贴进 README",
-        "每二十四小时重启一次 Cloud Run 容器",
-        "交付紧张时停用自动检查"
+        "交付紧张时停用自动检查",
+        "每二十四小时重启一次 Cloud Run 容器"
       ],
       "correct": 0,
       "explanation": "把故障提炼成匿名案例，交给 Cloud Build 在合并前强制验证，既保护隐私又能发现回归。"
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "用什么标准关联 ADK、Agent Search、Cloud Run MCP 和 A2A 间的同一请求？",
       "options": [
-        "Accept-Language-Agent",
-        "W3C traceparent",
         "X-Forwarded-Prompt-Length",
+        "W3C traceparent",
+        "Accept-Language-Agent",
         "Cache-Control-Max-Turns"
       ],
       "correct": 1,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "追踪显示 ACL 索引过期，Agent Search 返回零个片段，模型说缺少数据。问题在哪一层？",
       "options": [
-        "Gemini 模型权重，需要从头训练",
         "开发者电脑上的 Python 单元测试运行器",
+        "负责在聊天界面中渲染消息气泡的前端 CSS 样式表",
         "检索层没有提供上下文，并非模型或提示出错",
-        "负责在聊天界面中渲染消息气泡的前端 CSS 样式表"
+        "Gemini 模型权重，需要从头训练"
       ],
       "correct": 2,
       "explanation": "检索 span 表明上下文根本没送达，应该修复索引，而不是修改 prompt。"

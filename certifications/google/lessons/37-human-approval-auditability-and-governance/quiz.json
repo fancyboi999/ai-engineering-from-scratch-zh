@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "人工审批为什么要绑定确切的参数哈希和有效期？",
       "options": [
-        "替代底层 Cloud Run 服务的 IAM 角色",
-        "只要人工批准一次就关闭 Cloud Audit Logs",
         "允许以后的所有 agent 永久复用该批准记录",
+        "只要人工批准一次就关闭 Cloud Audit Logs",
+        "替代底层 Cloud Run 服务的 IAM 角色",
         "防止请求被修改或在有效期外重放时滥用批准"
       ],
       "correct": 3,
@@ -19,9 +19,9 @@
       "question": "要记录 agent 读取过哪些企业记录，需要检查并启用哪类审计日志？",
       "options": [
         "Data Access Audit Logs",
-        "Static CSS Build Logs",
         "Browser Console Logs",
-        "Local Git Commit Logs"
+        "Local Git Commit Logs",
+        "Static CSS Build Logs"
       ],
       "correct": 0,
       "explanation": "管理活动日志关注配置变更，数据访问审计日志才会记录对受保护业务数据的读取。"
@@ -32,8 +32,8 @@
       "options": [
         "把审计摘要粘贴到可编辑的团队知识库",
         "用存储桶锁定功能固定日志留存策略",
-        "每次部署后都停用 Cloud Trace 跨度记录",
-        "在开发者电脑上保存 JSON 日志文件"
+        "在开发者电脑上保存 JSON 日志文件",
+        "每次部署后都停用 Cloud Trace 跨度记录"
       ],
       "correct": 1,
       "explanation": "Cloud Storage Bucket Lock 可强制执行一次写入、多次读取的留存策略，保护审计记录。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "Agent Registry 中的每条生产记录都应包含哪些治理信息？",
       "options": [
-        "最近客服会话中客户的原始信用卡号",
         "便于调试的明文数据库密码和 SSH 私钥",
         "多个无关项目共用的通配 IAM 角色",
+        "最近客服会话中客户的原始信用卡号",
         "负责团队、风险等级、版本标签和评审日期"
       ],
       "correct": 3,
@@ -68,8 +68,8 @@
       "options": [
         "删除数据库副本或修改生产 IAM 权限",
         "通过 Agent Search 阅读公开的产品常见问题",
-        "检查预发布端点目前是否健康",
-        "把公开的状态码整理成一张只读汇总表"
+        "把公开的状态码整理成一张只读汇总表",
+        "检查预发布端点目前是否健康"
       ],
       "correct": 0,
       "explanation": "删除副本或修改 IAM 策略可能不可逆或影响范围很大，执行前必须取得人工批准。"

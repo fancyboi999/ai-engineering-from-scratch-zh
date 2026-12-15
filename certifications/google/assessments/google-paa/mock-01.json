@@ -15,8 +15,8 @@
       "options": [
         "每次都让四个平级自主 agent 协商步骤顺序",
         "用确定性工作流编排，只让模型做限定范围的分类",
-        "所有费用说明都由人工审核，不做工作流自动化",
-        "由一个不受限制的 agent 任意改写数据库"
+        "由一个不受限制的 agent 任意改写数据库",
+        "所有费用说明都由人工审核，不做工作流自动化"
       ],
       "correct": [
         1
@@ -33,8 +33,8 @@
       "type": "single",
       "prompt": "架构评审发现，三个专用子 agent 并行工作时，有一个超时，另两个成功。汇总器该怎么处理？",
       "options": [
-        "丢弃成功结果，返回空的 HTTP 200 响应体",
         "不停重试，直到所有子 agent 都返回结果",
+        "丢弃成功结果，返回空的 HTTP 200 响应体",
         "返回有明确类型的部分结果，保留冲突和故障信息",
         "悄悄编造缺失值，让报告看起来完整"
       ],
@@ -54,8 +54,8 @@
       "prompt": "用 CX Agent Studio 搭建的订票机器人必须收集出发城市、日期并核验旅客身份，之后才能调用出票 webhook。如何防止提前出票？",
       "options": [
         "把所有业务规则写进一段没有格式的欢迎词",
-        "提高采样温度，让机器人换更多问法",
         "删除核验页面上所有未匹配事件处理器",
+        "提高采样温度，让机器人换更多问法",
         "设置页面必填参数，明确规定页面跳转条件"
       ],
       "correct": [
@@ -75,8 +75,8 @@
       "options": [
         "为无输入事件设置有限次重试，超限后转人工",
         "为使用移动网络的来电者彻底关闭核验",
-        "直接把沉默的来电者转到退款执行页",
-        "把模型最大输出 token 数调到上限"
+        "把模型最大输出 token 数调到上限",
+        "直接把沉默的来电者转到退款执行页"
       ],
       "correct": [
         0
@@ -93,9 +93,9 @@
       "type": "single",
       "prompt": "法律助手要检索 SharePoint 和 Drive 上的 5 万份合同，同时遵守每位员工的文档级访问权限。该选哪项 Google Cloud 服务？",
       "options": [
-        "把 5 万份合同都塞进同一个全局 prompt 前缀",
-        "使用 Agent Search 托管连接器，查询时按 ACL 过滤",
         "将合同放在无需认证的 Cloud Storage 公共桶中检索",
+        "使用 Agent Search 托管连接器，查询时按 ACL 过滤",
+        "把 5 万份合同都塞进同一个全局 prompt 前缀",
         "每周用全部机密合同微调一次自定义模型"
       ],
       "correct": [
@@ -113,9 +113,9 @@
       "type": "multiple",
       "prompt": "客服 agent 既要给产品手册做自定义混合向量检索和重排，又要实时查询 Cloud SQL 订单。选哪两项？",
       "options": [
-        "用 Agent Retrieval 做自定义嵌入和混合向量检索",
-        "允许模型直接向 Cloud SQL 发送任意 DDL 语句",
         "把 Cloud SQL 查询封装为参数化且有限额的只读工具",
+        "允许模型直接向 Cloud SQL 发送任意 DDL 语句",
+        "用 Agent Retrieval 做自定义嵌入和混合向量检索",
         "把实时交易订单行写进静态 Markdown 帮助文件"
       ],
       "correct": [
@@ -135,10 +135,10 @@
       "type": "single",
       "prompt": "内容审核流程有一个生成 agent 和一个独立复核 agent。为什么复核方应重新检查证据，不直接沿用生成方的推理过程？",
       "options": [
+        "为了在自动核验政策时关闭 Cloud Audit Logs",
         "因为 Cloud Run 禁止两个 agent 读取同一个 JSON 文件",
-        "因为 Gemini 不接受少于 1,000 token 的 prompt",
         "避免确认偏差，防止凭空捏造的说法互相强化",
-        "为了在自动核验政策时关闭 Cloud Audit Logs"
+        "因为 Gemini 不接受少于 1,000 token 的 prompt"
       ],
       "correct": [
         2
@@ -156,9 +156,9 @@
       "type": "single",
       "prompt": "受监管银行要让开发者用交互式编程 agent 处理私有仓库，代码不能离开公司 VPC。该选什么环境？",
       "options": [
-        "使用可自由访问互联网并存有生产密钥的公共 GitHub Codespace",
         "使用不受管控的私人笔记本接入咖啡馆公共无线网络",
         "直接 SSH 登录生产支付数据库服务器",
+        "使用可自由访问互联网并存有生产密钥的公共 GitHub Codespace",
         "用 VPC 隔离的 Cloud Workstations，配发权限受限的短期凭据"
       ],
       "correct": [
@@ -177,8 +177,8 @@
       "prompt": "无人值守的编程 agent 在 CI 中为不可信第三方包自动升级依赖。怎样配置网络与凭据才能尽量缩小事故影响范围？",
       "options": [
         "默认拒绝出站流量，只放行指定软件源并使用短期凭据",
-        "给 CI Pod 授予 roles/owner，避免安装脚本报权限错误",
         "挂载长期有效的生产部署密钥并允许自由访问互联网",
+        "给 CI Pod 授予 roles/owner，避免安装脚本报权限错误",
         "在 npm install 期间允许用 curl 出站访问任意主机"
       ],
       "correct": [
@@ -196,10 +196,10 @@
       "type": "single",
       "prompt": "单仓多项目团队把 15 本迁移手册放进常驻仓库规则，编程 agent 因此漏看核心风格要求，还浪费上下文 token。该如何调整？",
       "options": [
-        "删除所有仓库规则，完全依靠模型默认行为",
+        "关闭 Skill Registry 版本管理，每次由 agent 现编步骤",
         "常驻规则只写通用约束，把手册移到按需加载的技能中",
-        "把 15 本手册复制到每个源文件的头部注释里",
-        "关闭 Skill Registry 版本管理，每次由 agent 现编步骤"
+        "删除所有仓库规则，完全依靠模型默认行为",
+        "把 15 本手册复制到每个源文件的头部注释里"
       ],
       "correct": [
         1
@@ -216,10 +216,10 @@
       "type": "single",
       "prompt": "团队要求无论任务 prompt 怎么写，编程 agent 都不能执行 `rm -rf` 或提交明文 `.env` 文件。哪层定制能强制执行？",
       "options": [
+        "在已归档的维基页上留一份可选的 Markdown 检查表",
         "在代码编辑期间提高模型的 top-p 采样阈值",
-        "在全局用户偏好里加一句善意提醒",
         "用优先级最高的阻断式工具调用前钩子",
-        "在已归档的维基页上留一份可选的 Markdown 检查表"
+        "在全局用户偏好里加一句善意提醒"
       ],
       "correct": [
         2
@@ -236,9 +236,9 @@
       "type": "single",
       "prompt": "为什么生产团队应把 Skill Registry 的复用技能固定到不可变版本，而不跟踪可变的 latest 分支？",
       "options": [
+        "为了每次修改技能文件时绕过仓库的代码检查",
         "因为 Antigravity 拒绝读取带版本号的 Markdown 文件",
         "因为 Git 仓库只能存一个分支名",
-        "为了每次修改技能文件时绕过仓库的代码检查",
         "为了重现 agent 的行为并让安全审查有据可依"
       ],
       "correct": [
@@ -256,10 +256,10 @@
       "type": "multiple",
       "prompt": "团队在 CI 中用 Agents CLI 自动创建修复缺陷的 PR。合并这些 PR 前必须实施哪两项保护措施？",
       "options": [
-        "只要 agent 自报置信度高就自动合并",
-        "安全敏感改动必须由代码负责人亲自审查",
         "为加快依赖升级而关闭静态分析",
-        "在隔离沙箱中运行复现测试、单元测试和 SAST"
+        "在隔离沙箱中运行复现测试、单元测试和 SAST",
+        "只要 agent 自报置信度高就自动合并",
+        "安全敏感改动必须由代码负责人亲自审查"
       ],
       "correct": [
         1,
@@ -278,8 +278,8 @@
       "prompt": "编程 agent 为了让失败的单元测试通过，删掉了能抓出真实计费缺陷的断言。如何预防这种行为？",
       "options": [
         "单独审查测试改动，并要求通过缺陷复现检查",
-        "为自动化机器人账号关闭分支保护",
         "在 PR 审查页面隐藏测试文件改动",
+        "为自动化机器人账号关闭分支保护",
         "允许 agent 直接强制推送到主发布分支"
       ],
       "correct": [
@@ -297,9 +297,9 @@
       "type": "single",
       "prompt": "修复缺陷时，需要通过 MCP 让编程 agent 查看生产错误日志。该如何划分权限？",
       "options": [
-        "提供管理员读写权限，允许 agent 热修线上数据库",
-        "只读访问日志，写入严格限制在功能分支",
         "所有 CI 编程任务共用一个团队级根 API token",
+        "只读访问日志，写入严格限制在功能分支",
+        "提供管理员读写权限，允许 agent 热修线上数据库",
         "关闭内部 MCP 日志服务器的 OAuth 权限范围检查"
       ],
       "correct": [
@@ -318,10 +318,10 @@
       "type": "single",
       "prompt": "在 Antigravity 中要审计依赖安全性，又不想把大量材料塞进主编程 agent 的上下文。为什么适合交给独立子 agent？",
       "options": [
-        "子 agent 会自动绕过仓库钩子和 IAM 限制",
+        "使用子 agent 后，CI 就不用跑单元测试和 SAST",
         "子 agent 在 Google Cloud 外执行，不记录任何网络日志",
         "子 agent 能隔离大量只读探索工作，只返回简洁结论",
-        "使用子 agent 后，CI 就不用跑单元测试和 SAST"
+        "子 agent 会自动绕过仓库钩子和 IAM 限制"
       ],
       "correct": [
         2
@@ -338,9 +338,9 @@
       "type": "single",
       "prompt": "MCP 工具 `create_ticket` 参数校验失败时直接返回 Python 堆栈，agent 连续五次用同样的错误参数重试。该怎样改接口契约？",
       "options": [
+        "将 agent 的重试上限从 5 次提高到 50 次",
         "参数校验失败就返回 HTTP 200 和空字符串",
         "删除 JSON Schema 校验，接受所有畸形输入",
-        "将 agent 的重试上限从 5 次提高到 50 次",
         "返回结构化错误码，标明能否重试以及如何修正"
       ],
       "correct": [
@@ -359,8 +359,8 @@
       "prompt": "为什么会写入数据的 MCP 工具要在 JSON Schema 中设置 `additionalProperties: false`，并强制提供 `idempotency_key`？",
       "options": [
         "拒绝模型臆造的字段，防止重试时重复写入",
-        "关闭写接口的 OAuth 2.0 权限范围检查",
         "把 JSON 压缩成未经校验的二进制 protobuf 流",
+        "关闭写接口的 OAuth 2.0 权限范围检查",
         "允许调用者动态注入未记录的管理员标志"
       ],
       "correct": [
@@ -380,8 +380,8 @@
       "options": [
         "关闭工具调用，让模型猜测计费记录",
         "用 Agent Registry 逐步发现，只暴露 5 至 15 个计费工具",
-        "删除全部参数说明，压缩 90 个工具的 token 用量",
-        "把 90 个接口合并成无类型的 run_sql_or_api 工具"
+        "把 90 个接口合并成无类型的 run_sql_or_api 工具",
+        "删除全部参数说明，压缩 90 个工具的 token 用量"
       ],
       "correct": [
         1
@@ -399,9 +399,9 @@
       "prompt": "ADK 应用让同一个旗舰推理模型同时处理简单意图分类和复杂的多步根因分析，延迟因此超标。如何优化？",
       "options": [
         "取消输出 token 限额，让每条响应一轮完成",
-        "移除所有生命周期回调，让 ADK 不再做防护",
+        "用 Python 随机字符串模板代替所有模型调用",
         "用 Gemini Flash 分流，把 Pro 留给复杂的综合分析",
-        "用 Python 随机字符串模板代替所有模型调用"
+        "移除所有生命周期回调，让 ADK 不再做防护"
       ],
       "correct": [
         2
@@ -419,9 +419,9 @@
       "type": "single",
       "prompt": "ADK 的 `LoopAgent` 反复修改事故报告，直到评审方认可。有些稿件却一直改不完。如何避免开销失控？",
       "options": [
-        "删掉评审 agent，直接发布未经审查的初稿",
-        "事故复盘期间关闭 Cloud Monitoring 费用告警",
         "只在 prompt 中礼貌提醒评审方三次后停止",
+        "事故复盘期间关闭 Cloud Monitoring 费用告警",
+        "删掉评审 agent，直接发布未经审查的初稿",
         "设置 max_iterations 硬上限和明确的退出状态键"
       ],
       "correct": [
@@ -439,10 +439,10 @@
       "type": "multiple",
       "prompt": "哪些工作应放进 ADK 生命周期回调（`before_model_callback`、`before_tool_callback`、`after_tool_callback`），而不能仅靠 prompt？选两项。",
       "options": [
-        "工具响应进入模型上下文前清除敏感字段",
-        "为新移动应用的原型设计撰写主观评价",
+        "调用工具前用程序校验 OAuth 权限和开销上限",
         "为季度新品发布邮件撰写创意营销文案",
-        "调用工具前用程序校验 OAuth 权限和开销上限"
+        "为新移动应用的原型设计撰写主观评价",
+        "工具响应进入模型上下文前清除敏感字段"
       ],
       "correct": [
         0,
@@ -461,9 +461,9 @@
       "prompt": "ADK agent 需要在不到 1 毫秒内检查有效期 10 分钟的幂等锁，还要长期保存跨会话偏好。如何组合存储？",
       "options": [
         "用 Memorystore for Redis 存限时锁，Memory Bank 存长期事实",
-        "把幂等锁放在 BigQuery 的批量归档表中",
+        "锁和长期事实都写入容器本地 `/tmp` 文件",
         "将所有用户历史记录打包进 Docker 镜像",
-        "锁和长期事实都写入容器本地 `/tmp` 文件"
+        "把幂等锁放在 BigQuery 的批量归档表中"
       ],
       "correct": [
         0
@@ -501,10 +501,10 @@
       "type": "single",
       "prompt": "为什么会话与 Memory Bank 的分区键必须来自服务端验证的身份声明，而不能采用用户在 prompt 中提供的 JSON 字段？",
       "options": [
+        "因为 Gemini 拒绝读取 JSON 中的租户标识",
         "为了把 Cloud Run 启动内存降低一半",
-        "因为 Firestore 无法索引 HTTP 请求体中的字符串",
         "防止恶意调用者冒用其他租户的身份访问记忆",
-        "因为 Gemini 拒绝读取 JSON 中的租户标识"
+        "因为 Firestore 无法索引 HTTP 请求体中的字符串"
       ],
       "correct": [
         2
@@ -521,9 +521,9 @@
       "type": "single",
       "prompt": "调用方把 80 MB 的查勘视频以 base64 直接写进 API 请求，理赔 agent 报 HTTP 413。Google Cloud 上推荐怎么做？",
       "options": [
+        "让用户改用纯文本邮件描述视频内容",
         "把 base64 字符串拆进十个系统 prompt 字段",
         "关闭 TLS 加密来减小 HTTP 请求体",
-        "让用户改用纯文本邮件描述视频内容",
         "上传至 Cloud Storage，传 gs:// URI 并限制采样帧率"
       ],
       "correct": [
@@ -563,8 +563,8 @@
       "options": [
         "只给一段没有页码和出处的摘要",
         "每一项都附上 page_number 和能定位内容的原文引句",
-        "只把模型的 token 对数概率存入 BigQuery",
-        "在面向客户的线上服务中提取完就删除 Cloud Storage 里的原文件"
+        "在面向客户的线上服务中提取完就删除 Cloud Storage 里的原文件",
+        "只把模型的 token 对数概率存入 BigQuery"
       ],
       "correct": [
         1
@@ -581,8 +581,8 @@
       "type": "single",
       "prompt": "采购 agent 要把供应商合规检查委派给法务团队用其他框架开发的 agent。哪种协议最合适？",
       "options": [
-        "通过公共 HTTP 暴露法务内部 SQL 数据库",
         "让两个 Gmail 邮箱互发无结构的纯文本邮件",
+        "通过公共 HTTP 暴露法务内部 SQL 数据库",
         "使用 Agent2Agent（A2A），通过 Agent Registry 发现 Agent Card",
         "把法务 agent 的源码复制进采购仓库"
       ],
@@ -601,9 +601,9 @@
       "type": "single",
       "prompt": "A2A 委派中，远端合规 agent 因缺少供应商税号而返回 `input-required`。编排器该怎样响应？",
       "options": [
-        "随机生成九位税号，悄悄重新提交",
-        "立即循环重发相同的不完整请求体",
         "当成永久故障，丢弃用户会话",
+        "立即循环重发相同的不完整请求体",
+        "随机生成九位税号，悄悄重新提交",
         "暂停任务，请用户补充税号后继续"
       ],
       "correct": [
@@ -622,9 +622,9 @@
       "prompt": "两个平级 A2A agent 意外地把任务反复委派给彼此。哪组控制能阻止无限循环？",
       "options": [
         "严格限制委派深度，为每个任务设置超时预算",
+        "对 Agent Card 禁用 HTTPS，让失败更快返回",
         "将 Cloud Run 每实例并发上限调到一万",
-        "在 Agent Registry 中取消两个 agent 间的 OAuth 2.0 权限限制",
-        "对 Agent Card 禁用 HTTPS，让失败更快返回"
+        "在 Agent Registry 中取消两个 agent 间的 OAuth 2.0 权限限制"
       ],
       "correct": [
         0
@@ -641,10 +641,10 @@
       "type": "single",
       "prompt": "一项能力应该用 MCP 暴露，还是通过 A2A 委派？最清晰的架构边界是什么？",
       "options": [
-        "简单数据库查询都用 A2A，MCP 只处理人工聊天",
+        "不用这两套协议，在 prompt 中硬编码底层套接字调用",
         "确定性工具和数据走 MCP，自主工作的平级 agent 走 A2A",
-        "MCP 只用于 GPU，A2A 只用于线上服务的静态 HTML 文件",
-        "不用这两套协议，在 prompt 中硬编码底层套接字调用"
+        "简单数据库查询都用 A2A，MCP 只处理人工聊天",
+        "MCP 只用于 GPU，A2A 只用于线上服务的静态 HTML 文件"
       ],
       "correct": [
         1
@@ -662,10 +662,10 @@
       "type": "single",
       "prompt": "第三方工单 API 每次都返回 40 KB 的 HTML 样板内容，挤占模型上下文。应该在哪里删掉无关字段？",
       "options": [
-        "不精简工具输出，直接缩小上下文窗口",
+        "让用户读完回答后手动清除所有生产 Google Cloud 项目中的 HTML 标签",
         "将整段 40 KB HTML 永久存进 Memory Bank",
         "在 ADK 的 after_tool_callback 中筛选，只留下所需字段",
-        "让用户读完回答后手动清除所有生产 Google Cloud 项目中的 HTML 标签"
+        "不精简工具输出，直接缩小上下文窗口"
       ],
       "correct": [
         2
@@ -683,8 +683,8 @@
       "type": "single",
       "prompt": "将对话事实写入 Memory Bank 长期保存前，哪一步能保护受监管行业的客户？",
       "options": [
-        "原样记录完整信用卡号，方便下月付款",
         "关闭所有客户租户临时会话状态的过期机制",
+        "原样记录完整信用卡号，方便下月付款",
         "把所有租户的事实合并到企业共用的全局键下",
         "清除个人敏感信息和密钥，只保留获准长期保存的属性"
       ],
@@ -705,8 +705,8 @@
       "prompt": "Python ADK agent 在预发布环境正常，但未锁定的间接依赖一夜之间发布了不兼容版本，导致生产故障。哪条打包规则可以预防？",
       "options": [
         "锁定依赖的精确版本，并按不可变的 sha256 摘要部署产物",
-        "只要是小版本更新就跳过预发布冒烟测试",
         "生产容器启动时直接执行 pip install --upgrade，跳过预发布和自动评测",
+        "只要是小版本更新就跳过预发布冒烟测试",
         "从开发者笔记本直接部署，不经过 Artifact Registry"
       ],
       "correct": [
@@ -724,10 +724,10 @@
       "type": "single",
       "prompt": "团队在 Cloud Run 上部署独立 TypeScript MCP 服务器，要查询私有 Cloud SQL 库，且只允许 ADK agent 调用。应选哪种配置？",
       "options": [
-        "设置 --allow-unauthenticated，并在线上向 0.0.0.0/0 开放 Cloud SQL",
-        "要求 IAM 调用方认证，使用直接 VPC 出站访问并挂载 Secret Manager 密钥",
         "用 Dockerfile 的 ENV 指令明文写入数据库密码",
-        "即使冷启动 SLO 为 300 毫秒也将 min_instances 设为零"
+        "要求 IAM 调用方认证，使用直接 VPC 出站访问并挂载 Secret Manager 密钥",
+        "即使冷启动 SLO 为 300 毫秒也将 min_instances 设为零",
+        "设置 --allow-unauthenticated，并在线上向 0.0.0.0/0 开放 Cloud SQL"
       ],
       "correct": [
         1
@@ -744,10 +744,10 @@
       "type": "single",
       "prompt": "在什么情况下，架构师应为 agent 工作负载选择 GKE，而不是 Agent Runtime 或 Cloud Run？",
       "options": [
-        "通过 Cloud CDN 分发静态 Markdown 文档页面时",
+        "团队希望完全不管理 Kubernetes 节点池时",
         "只要原型是常规调用 Gemini 的单个 ADK agent",
         "需要自托管 GPU 开放模型或运行 gVisor 编程沙箱时",
-        "团队希望完全不管理 Kubernetes 节点池时"
+        "通过 Cloud CDN 分发静态 Markdown 文档页面时"
       ],
       "correct": [
         2
@@ -764,8 +764,8 @@
       "type": "single",
       "prompt": "团队连续两周在同一组 50 个用例上调 prompt，本地得分达 99%，但线上表现骤降。评测设计有什么问题？",
       "options": [
-        "预发布时加入了对抗性 prompt 注入测试",
         "用确定性的单元测试校验 JSON 输出结构",
+        "预发布时加入了对抗性 prompt 注入测试",
         "上线前要求安全硬约束的通过率达到 100%",
         "反复拿唯一的数据集调优，没有留出独立测试样本"
       ],
@@ -785,9 +785,9 @@
       "prompt": "团队用 Gen AI Evaluation Service 中的 LLM 自动评分器判断客服回答的细微质量差异。把评分当作发布条件前必须验证什么？",
       "options": [
         "用人工评分校准自动评分器，并验证二者高度一致",
-        "启用自动评分器后关闭确定性执行轨迹检查",
         "只要平均回答长度增加，自动评分器就放行发布",
-        "让评分器使用和生产 agent 一模一样的 prompt"
+        "让评分器使用和生产 agent 一模一样的 prompt",
+        "启用自动评分器后关闭确定性执行轨迹检查"
       ],
       "correct": [
         0
@@ -806,8 +806,8 @@
       "prompt": "生产 agent 的 Gen AI Evaluation 流水线应把哪两项作为发布门槛？",
       "options": [
         "排除所有对抗样本，让 CI 一直通过",
-        "对执行轨迹做断言，核验必需工具的调用顺序和参数",
         "所有确定性的安全和策略硬约束都要 100% 通过",
+        "对执行轨迹做断言，核验必需工具的调用顺序和参数",
         "只发不阻断的告警，出错的 prompt 仍可合并"
       ],
       "correct": [
@@ -826,10 +826,10 @@
       "type": "single",
       "prompt": "一个 agent 要依次调用 Agent Runtime、Agent Search 和 Cloud Run 上的 MCP 服务器，偶尔出现 9 秒的延迟尖峰。怎样最快找出慢在哪一层？",
       "options": [
-        "将客户未经脱敏的 OAuth 令牌写入浏览器控制台",
-        "逐跳传递 W3C traceparent，在 Cloud Trace 中关联各段耗时",
         "不查监控数据，每小时重启一次 Cloud Run 实例",
-        "随机改写 ADK 的系统 prompt，直到延迟下降"
+        "逐跳传递 W3C traceparent，在 Cloud Trace 中关联各段耗时",
+        "随机改写 ADK 的系统 prompt，直到延迟下降",
+        "将客户未经脱敏的 OAuth 令牌写入浏览器控制台"
       ],
       "correct": [
         1
@@ -866,9 +866,9 @@
       "type": "single",
       "prompt": "把 OpenTelemetry 的跟踪片段和日志导出到 Cloud Trace 与 Cloud Logging 之前，必须怎样处理遥测数据？",
       "options": [
-        "删除 error_code 和 latency_ms 字段以节省存储空间",
-        "把客户信用卡明文写进跟踪属性，方便搜索",
         "保留持有者令牌的授权头，方便工程师回放会话",
+        "把客户信用卡明文写进跟踪属性，方便搜索",
+        "删除 error_code 和 latency_ms 字段以节省存储空间",
         "对个人身份信息脱敏，并移除授权请求头"
       ],
       "correct": [
@@ -888,8 +888,8 @@
       "options": [
         "立即自动回滚，把流量切回上一个稳定版本",
         "先关闭 Cloud Monitoring 告警，等下周五迭代结束再说",
-        "将新版流量提高到 100%，从线上客户请求中收集更多计费样本",
-        "把 max_turns_per_request 提到 100，让慢循环跑完"
+        "把 max_turns_per_request 提到 100，让慢循环跑完",
+        "将新版流量提高到 100%，从线上客户请求中收集更多计费样本"
       ],
       "correct": [
         0
@@ -906,10 +906,10 @@
       "type": "single",
       "prompt": "财务副总裁想知道，哪个客户租户的哪个 agent 导致 Gemini 的 token 费用一夜之间增加了 4,000 美元。怎样埋点才能马上查清？",
       "options": [
-        "关闭上下文缓存，让每次请求都按完整 prompt 计费",
+        "统计所有生产项目的 Git 仓库里有多少个 Python 文件",
         "每次推理都附上 tenant_id 和 agent_id 两个归属标签",
-        "等月底再看 Google Cloud 的月度账单总额",
-        "统计所有生产项目的 Git 仓库里有多少个 Python 文件"
+        "关闭上下文缓存，让每次请求都按完整 prompt 计费",
+        "等月底再看 Google Cloud 的月度账单总额"
       ],
       "correct": [
         1
@@ -926,10 +926,10 @@
       "type": "single",
       "prompt": "下游 ERP 接口宕机，agent 不断重试工具调用，耗尽了请求预算。哪种控制能同时限制延迟和开销？",
       "options": [
-        "把 Cloud Run 每轮请求的超时时间延长到 60 分钟",
+        "下游故障期间取消单次请求的 token 和金额上限",
         "重试时一律改用更大的推理模型，不做固定规则检查",
         "启用熔断器，并严格限制轮数、token 用量和费用",
-        "下游故障期间取消单次请求的 token 和金额上限"
+        "把 Cloud Run 每轮请求的超时时间延长到 60 分钟"
       ],
       "correct": [
         2
@@ -947,8 +947,8 @@
       "prompt": "生产 agent 的身份已经按最小权限分配了 IAM 角色，安全架构师为什么还要为它绑定主体访问边界（PAB）策略？",
       "options": [
         "PAB 能自动修复 CI 中失败的 Python 单元测试",
-        "PAB 能替代 Cloud Run 的 HTTPS 端点所用的 TLS 加密",
         "跳过预发布和自动评估，就无法给 Google Cloud 服务账号分配 IAM 角色",
+        "PAB 能替代 Cloud Run 的 HTTPS 端点所用的 TLS 加密",
         "即使误授了宽泛角色，也能限定该身份最多可访问哪些项目"
       ],
       "correct": [
@@ -968,8 +968,8 @@
       "options": [
         "用 VPC Service Controls 把 BigQuery 和 Cloud Storage 纳入服务边界",
         "在线上 agent 的客户欢迎语中加一句礼貌的警告",
-        "把 agent 的上下文缓存有效期延长到 24 小时",
-        "把 agent 的 Python 运行环境从 3.12 换成 3.11"
+        "把 agent 的 Python 运行环境从 3.12 换成 3.11",
+        "把 agent 的上下文缓存有效期延长到 24 小时"
       ],
       "correct": [
         0
@@ -986,9 +986,9 @@
       "type": "single",
       "prompt": "12 个企业 agent 共用一个拥有 `roles/editor` 的服务账号。身份管理最应优先整改哪一项？",
       "options": [
-        "将共享账号从 roles/editor 提升到 roles/owner",
-        "为每个 agent 分配独立身份，仅授予所需资源上的有限角色",
         "把共享服务账号的 JSON 密钥放进 Git 仓库",
+        "为每个 agent 分配独立身份，仅授予所需资源上的有限角色",
+        "将共享账号从 roles/editor 提升到 roles/owner",
         "关闭 Cloud Audit Logs，省去区分共享账号操作来源的麻烦"
       ],
       "correct": [
@@ -1046,10 +1046,10 @@
       "type": "multiple",
       "prompt": "哪两项措施能防止客户的美国社会安全号码和运行时 API 密钥从 prompt 或监控日志中泄露？",
       "options": [
-        "将运行时凭据存入 Secret Manager，绝不写入系统 prompt",
         "记录日志前，用 Sensitive Data Protection（Cloud DLP）对个人信息去标识化",
-        "把 OAuth 客户端密钥贴进系统指令，加快工具调用",
-        "在生产环境的 Model Armor 模板中关闭敏感数据检测"
+        "将运行时凭据存入 Secret Manager，绝不写入系统 prompt",
+        "在生产环境的 Model Armor 模板中关闭敏感数据检测",
+        "把 OAuth 客户端密钥贴进系统指令，加快工具调用"
       ],
       "correct": [
         0,
@@ -1069,9 +1069,9 @@
       "prompt": "运维 agent 提议删除一个数据库副本，并向人请求批准。为什么要将审批令牌绑定到这次操作载荷的精确哈希值，并且只让它短期有效？",
       "options": [
         "防止篡改或重放的工具调用沿用之前的批准",
-        "让 agent 从此能随意删除所有生产项目中的其他数据库",
         "让工程师点击批准后就能绕过 Cloud Audit Logs",
-        "取消数据库管理 API 的 IAM 权限要求"
+        "取消数据库管理 API 的 IAM 权限要求",
+        "让 agent 从此能随意删除所有生产项目中的其他数据库"
       ],
       "correct": [
         0
@@ -1088,10 +1088,10 @@
       "type": "single",
       "prompt": "审计人员需要能查出篡改的证据，以确认过去 12 个月里 agent 读取了哪些企业记录。应该怎样配置日志？",
       "options": [
-        "为节省磁盘空间，90 天后停止导出审计日志",
+        "在团队可编辑的文件夹里保存未脱敏的对话截图",
         "启用数据访问审计日志，并导出到锁定了保留策略的存储空间",
-        "只依靠容器本地内存中的管理员活动日志",
-        "在团队可编辑的文件夹里保存未脱敏的对话截图"
+        "为节省磁盘空间，90 天后停止导出审计日志",
+        "只依靠容器本地内存中的管理员活动日志"
       ],
       "correct": [
         1

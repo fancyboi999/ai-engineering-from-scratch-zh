@@ -7,8 +7,8 @@
       "question": "agent 每次请求都重发 4 万 token 的政策手册，延迟和花费居高不下。如何优化？",
       "options": [
         "将 HTTPS 改成不加密的 HTTP，加快握手",
-        "关闭 Cloud Monitoring 告警，避免超支时通知值班人员",
         "删除政策检查，把 prompt 缩到一句话",
+        "关闭 Cloud Monitoring 告警，避免超支时通知值班人员",
         "对共用静态前缀启用 Gemini 上下文缓存"
       ],
       "correct": 3,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "10% 流量的灰度版让 p95 延迟和单次费用都变成三倍。怎样保护用户？",
       "options": [
-        "灰度版本接管全部流量，让平均值更稳定",
         "停用 Cloud Trace 记录以节省容器 CPU",
+        "把灰度版的 max_turns_per_request 提到五十",
         "触发自动回滚，把流量切回上一稳定版本",
-        "把灰度版的 max_turns_per_request 提到五十"
+        "灰度版本接管全部流量，让平均值更稳定"
       ],
       "correct": 2,
       "explanation": "把自动回滚与 Cloud Monitoring 的 SLO 告警关联，就不必等人手动切回旧版本。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "agent 调用下游 MCP 工具时，熔断器有什么作用？",
       "options": [
-        "清除 Gemini 缓存的政策手册",
         "紧急发布修复时绕过预发布环境评测",
         "工具返回 HTTP 403 时自动扩大 IAM 授权范围",
+        "清除 Gemini 缓存的政策手册",
         "工具连续失败时切断连锁重试，避免故障扩大"
       ],
       "correct": 3,
@@ -67,9 +67,9 @@
       "question": "为什么只监控 HTTP 5xx 发生率不够？",
       "options": [
         "循环重试可能已超出费用目标，却仍返回 HTTP 200",
-        "Cloud Logging 不保留任何 HTTP 200 响应",
+        "Cloud Run 容器崩溃时绝不返回 HTTP 5xx 状态码",
         "Gemini 在 token 耗尽时只会返回 HTTP 418",
-        "Cloud Run 容器崩溃时绝不返回 HTTP 5xx 状态码"
+        "Cloud Logging 不保留任何 HTTP 200 响应"
       ],
       "correct": 0,
       "explanation": "即使最后状态码表示成功，过多重试也可能让服务又慢又贵。监控 p95 和单次成本才能发现这种退化。"

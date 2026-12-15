@@ -31,8 +31,8 @@
       "question": "ADK agent 无权访问资源时，MCP 服务应怎样响应？",
       "options": [
         "返回不可重试的 permission_denied 并提示上报",
-        "返回 HTTP 200 和空列表，让 agent 认为没有记录",
         "服务端自动换用权限更高的管理员凭据",
+        "返回 HTTP 200 和空列表，让 agent 认为没有记录",
         "返回包含内部服务账号名称的完整后端错误堆栈"
       ],
       "correct": 0,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "MCP 输入为何要将 additionalProperties 设为 false？",
       "options": [
-        "关闭企业只读查询的 OAuth 2.0 范围检查",
+        "允许工具传递未记录的参数",
         "调用后端前拒绝未声明或模型编造的字段",
-        "在本地测试中绕过 Agent Registry 的结构校验",
-        "允许工具传递未记录的参数"
+        "关闭企业只读查询的 OAuth 2.0 范围检查",
+        "在本地测试中绕过 Agent Registry 的结构校验"
       ],
       "correct": 1,
       "explanation": "在 MCP 边界就能拦截模型编造或额外插入的参数。"
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "MCP 为什么要返回带 source_uri 和 fetched_at 的 JSON 而非几 MB 原始日志？",
       "options": [
-        "Cloud Run 不能流式返回超过 4 KB 的 UTF-8 响应",
         "省去解析代码的所有单元测试",
+        "Cloud Run 不能流式返回超过 4 KB 的 UTF-8 响应",
         "Gemini 只接收键名全为数字的 JSON",
         "节省上下文预算，保留可核实的引用来源"
       ],

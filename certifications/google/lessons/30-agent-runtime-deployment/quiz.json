@@ -20,8 +20,8 @@
       "options": [
         "向 Cloud Logging 和 Cloud Trace 写入结构化 JSON 事件",
         "用专用 GPU 节点池自托管开放模型，或定制 K8s 沙箱",
-        "把 Python agent 端点注册到 Agent Registry",
-        "通过 HTTPS 调用 Gemini Flash，使用托管记忆"
+        "通过 HTTPS 调用 Gemini Flash，使用托管记忆",
+        "把 Python agent 端点注册到 Agent Registry"
       ],
       "correct": 1,
       "explanation": "GPU 节点池、gVisor 沙箱和自定义 Kubernetes 网络都能发挥 GKE 的底层控制优势。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "为什么生产部署不宜用默认 Compute Engine 服务账号？",
       "options": [
-        "Agent Runtime 拒绝为使用 IAM 的容器扩容",
         "默认服务账号无法向 Cloud Trace 写入记录",
+        "Memory Bank 只接受开发者个人账号",
         "默认账号可能被授予远超当前 agent 所需的访问权限",
-        "Memory Bank 只接受开发者个人账号"
+        "Agent Runtime 拒绝为使用 IAM 的容器扩容"
       ],
       "correct": 2,
       "explanation": "独立的最小权限身份既缩小误操作的影响，也能按 agent 追溯访问记录。"
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "将新的 Agent Runtime 版本上线前，怎样保护生产用户？",
       "options": [
-        "在部署之前立刻删除上一稳定版本",
         "关闭 Cloud Trace 以降低发布期间的请求开销",
         "解除全部 Python 依赖锁定，现场安装最新 SDK",
+        "在部署之前立刻删除上一稳定版本",
         "通过预发布自动评测，并准备已验证的回滚目标"
       ],
       "correct": 3,
@@ -56,8 +56,8 @@
       "options": [
         "Vertex AI Agent Engine",
         "BigQuery Agent Warehouse",
-        "Cloud SQL Session Engine",
-        "Cloud Build Agent Runner"
+        "Cloud Build Agent Runner",
+        "Cloud SQL Session Engine"
       ],
       "correct": 0,
       "explanation": "Google Cloud 的名称变更对照表中，Vertex AI Agent Engine 对应 Agent Runtime。"
