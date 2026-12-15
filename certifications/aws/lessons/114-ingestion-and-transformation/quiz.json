@@ -31,9 +31,9 @@
       "stage": "check",
       "question": "Kinesis Data Streams 中单条记录的放置位置由什么决定？",
       "options": [
-        "消费者组名称",
-        "S3 目标后缀",
         "生产方账户的存续时间",
+        "S3 目标后缀",
+        "消费者组名称",
         "分区键的值"
       ],
       "correct": 3,
@@ -44,8 +44,8 @@
       "question": "哪项服务能先缓冲记录，再将其投递到 S3？",
       "options": [
         "Amazon Route 53",
-        "AWS Direct Connect",
         "AWS Network Firewall",
+        "AWS Direct Connect",
         "Amazon Data Firehose"
       ],
       "correct": 3,
@@ -57,8 +57,8 @@
       "options": [
         "跳过无关分区的扫描",
         "延长每次查询的保留期",
-        "并行读取所有无用字段",
-        "取消存储访问授权"
+        "取消存储访问授权",
+        "并行读取所有无用字段"
       ],
       "correct": 0,
       "explanation": "查询的过滤条件可用于裁剪分区，让查询引擎少读一些数据。"
@@ -67,10 +67,10 @@
       "stage": "post",
       "question": "如何防止可重试的转换作业写入重复数据？",
       "options": [
-        "延长 IAM 角色信任策略",
-        "明确设置覆盖或去重规则",
         "扩大 DNS 解析器缓存",
-        "调整无关的预算阈值"
+        "明确设置覆盖或去重规则",
+        "调整无关的预算阈值",
+        "延长 IAM 角色信任策略"
       ],
       "correct": 1,
       "explanation": "重复处理相同输入时，仍应保证输出符合原本的业务语义。"

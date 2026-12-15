@@ -45,6 +45,14 @@ class StudyPlanAuditTests(unittest.TestCase):
         self.assertTrue(any("contiguous" in message for message in findings))
         self.assertTrue(any("expected day 14" in message for message in findings))
 
+    def test_week_ranges_must_cover_every_week_exactly_once(self) -> None:
+        plan = {"id": "cloud-42", "label": "六周计划", "durationDays": 42,
+                "hoursPerWeek": 8, "milestones": ["第 1–2 周：基础", "第 3-4 周：实验", "第 5–6 周：复盘"]}
+        self.assertEqual(self.findings_for([plan]), [])
+        for mark in ("第 2–4 周：重叠", "第 4 周：缺口", "第 4–3 周：倒序", "第 3–7 周：越界"):
+            plan["milestones"][1] = mark
+            self.assertTrue(self.findings_for([plan]), mark)
+
     def test_week_plan_must_cover_declared_duration(self) -> None:
         findings = self.findings_for([
             {

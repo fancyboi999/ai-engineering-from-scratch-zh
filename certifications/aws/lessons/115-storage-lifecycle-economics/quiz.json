@@ -7,9 +7,9 @@
       "stage": "pre",
       "question": "估算访问归档模型检查点的开销时，应该计入什么？",
       "options": [
-        "只看目标存储桶的存续时间",
-        "只看最低的存储单价",
         "只看对象总数",
+        "只看最低的存储单价",
+        "只看目标存储桶的存续时间",
         "取回费用和还原时间"
       ],
       "correct": 3,
@@ -21,8 +21,8 @@
       "options": [
         "冷存储中的离线导出文件",
         "S3 Glacier Instant Retrieval",
-        "S3 Glacier Flexible Retrieval",
-        "S3 Glacier Deep Archive"
+        "S3 Glacier Deep Archive",
+        "S3 Glacier Flexible Retrieval"
       ],
       "correct": 1,
       "explanation": "Instant Retrieval 支持实时访问，列出的其他 S3 归档类别需要先还原。"
@@ -31,8 +31,8 @@
       "stage": "check",
       "question": "启用版本控制的存储桶中，当前对象过期后可能还留下什么？",
       "options": [
-        "IAM 角色中的加密版本",
         "仅上传失败的对象",
+        "IAM 角色中的加密版本",
         "仅源存储桶的 ACL 规则",
         "非当前版本和删除标记"
       ],
@@ -44,9 +44,9 @@
       "question": "什么时候要考虑提前删除费用？",
       "options": [
         "未满该层最低存储时长就移除对象",
+        "比较同一子网中的两条路由",
         "在目标账户中创建角色",
-        "向区域终端节点请求密钥",
-        "比较同一子网中的两条路由"
+        "向区域终端节点请求密钥"
       ],
       "correct": 0,
       "explanation": "部分存储层按最低时长收费，提前删除仍可能要为剩余时长付费。"
@@ -55,8 +55,8 @@
       "stage": "post",
       "question": "为什么生命周期删除后还可能有存储费？",
       "options": [
-        "临时 IAM 会话永不过期",
         "访问者 HTTPS 会新建第二个桶",
+        "临时 IAM 会话永不过期",
         "留存的版本可能仍在计费",
         "CloudFront DNS 从不删除记录"
       ],

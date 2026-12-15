@@ -7,10 +7,10 @@
       "stage": "pre",
       "question": "哪项服务可为 Linux 模型评估进程提供共享文件接口？",
       "options": [
-        "Amazon EBS",
+        "Amazon KMS",
         "Amazon SQS",
         "Amazon EFS",
-        "Amazon KMS"
+        "Amazon EBS"
       ],
       "correct": 2,
       "explanation": "EFS 提供共享文件系统，EBS 提供块存储，SQS 则用于消息传递。"
@@ -43,10 +43,10 @@
       "stage": "check",
       "question": "在 EC2 上需要一个可用区级块设备，最适合用什么服务？",
       "options": [
-        "Amazon SQS",
+        "Amazon EFS",
         "Amazon EBS",
-        "Amazon S3",
-        "Amazon EFS"
+        "Amazon SQS",
+        "Amazon S3"
       ],
       "correct": 1,
       "explanation": "EBS 提供持久化的块设备，可以挂载到同一可用区内的兼容实例。"
@@ -55,8 +55,8 @@
       "stage": "post",
       "question": "什么情况下 EBS 更可能先碰到 IOPS 上限，而非字节速率上限？",
       "options": [
-        "角色会话已经过期",
         "还原一个归档对象",
+        "角色会话已经过期",
         "少量超大块操作",
         "大量小块随机操作"
       ],
@@ -68,9 +68,9 @@
       "question": "关于单可用区 EBS 卷的位置，哪种说法正确？",
       "options": [
         "卷位于一个 AWS 可用区内",
-        "卷横跨任意对等 VPC",
         "卷默认覆盖全球",
-        "卷位于 DNS 区域内"
+        "卷位于 DNS 区域内",
+        "卷横跨任意对等 VPC"
       ],
       "correct": 0,
       "explanation": "挂载卷受到可用区限制，但可以从快照在目标可用区还原出一个卷。"

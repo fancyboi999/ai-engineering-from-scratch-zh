@@ -1061,13 +1061,18 @@ def check_study_plans(audit: Audit, path: Path, track: dict[str, Any]) -> None:
         week_numbers: list[int] = []
         for milestone in milestones:
             day_match = re.match(r"^第\s*(\d+)(?:[–-](\d+))?\s*天[：:]", milestone)
-            week_match = re.match(r"^第\s*(\d+)\s*周[：:]", milestone)
+            week_match = re.match(r"^第\s*(\d+)(?:[–-](\d+))?\s*周[：:]", milestone)
             if day_match:
                 start = int(day_match.group(1))
                 end = int(day_match.group(2) or start)
                 day_ranges.append((start, end))
             elif week_match:
-                week_numbers.append(int(week_match.group(1)))
+                start = int(week_match.group(1))
+                end = int(week_match.group(2) or start)
+                if not 1 <= start <= end <= duration // 7:
+                    audit.add("C074", path, f"{location} invalid week range {start}–{end}")
+                else:
+                    week_numbers.extend(range(start, end + 1))
             else:
                 audit.add("C074", path, f"{location} milestone lacks a day or week range: {milestone!r}")
 

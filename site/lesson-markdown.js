@@ -6,7 +6,7 @@ const path = require('node:path');
 const MDRender = require('./md-render');
 
 function readLessonMarkdown(root, lessonPath, manifest) {
-  if (!/^(?:phases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*|certifications\/(?:claude|mcpa)\/lessons\/[a-z0-9][a-z0-9-]*)$/.test(lessonPath || '') ||
+  if (!/^(?:phases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*|certifications\/(?:claude|mcpa|aws|google)\/lessons\/[a-z0-9][a-z0-9-]*)$/.test(lessonPath || '') ||
       !manifest || !manifest.lessons || !Object.prototype.hasOwnProperty.call(manifest.lessons, lessonPath) ||
       !manifest.lessons[lessonPath] || manifest.lessons[lessonPath].path !== lessonPath) {
     throw new Error('SourceBoundary: lesson is outside the published manifest');

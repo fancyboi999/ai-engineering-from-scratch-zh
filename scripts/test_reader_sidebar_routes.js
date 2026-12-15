@@ -24,7 +24,9 @@ test('actual sidebar-generated URLs resolve and fetch under static core, legacy,
   const learningPath = data.LEARNING_PATHS.find(entry => entry.id === 'software-engineering-fundamentals');
   const career = data.LEARNING_PATHS.find(entry => entry.kind === 'career-route');
   const careerStart = career.lessons[0].path.replace(/^phases\//, '/lessons/') + '/';
+  const foundations = require('../site/build').parseCertifications().programs.find(p => p.id === 'aws-certifications');
   const cases = [
+    { name: 'shared foundations', pathname: '/lesson?path=' + foundations.sharedLessons[0], path: foundations.sharedLessons[0], foundations },
     { name: 'static core', pathname: '/lessons/00-setup-and-tooling/01-dev-environment/', path: corePath },
     { name: 'legacy core', pathname: '/lesson.html?path=' + corePath, path: corePath },
     { name: 'static learningPath', pathname: '/lessons/00-setup-and-tooling/01-dev-environment/?learningPath=' + learningPath.id, path: corePath, learningPath },
@@ -40,14 +42,20 @@ test('actual sidebar-generated URLs resolve and fetch under static core, legacy,
       } },
       currentPhaseIndex: 0, currentLessonSlug: '01-dev-environment', lessonPath: mode.path,
       learningPathMode: !!mode.learningPath, learningPath: mode.learningPath,
-      certificationMode: !!mode.track, certificationSupplementalMode: false, certificationTrack: mode.track,
-      flatLessons: mode.track ? mode.track.lessons.map(lesson => ({ ...lesson, lessonName: lesson.title }))
+      certificationFoundation: mode.foundations || null, certificationMode: !!mode.track, certificationSupplementalMode: false, certificationTrack: mode.track,
+      flatLessons: mode.foundations ? mode.foundations.sharedLessons.map(path => ({ path, lessonName: path }))
+        : mode.track ? mode.track.lessons.map(lesson => ({ ...lesson, lessonName: lesson.title }))
         : mode.learningPath ? mode.learningPath.lessons.map(lesson => ({ ...lesson, lessonName: lesson.name || lesson.title || lesson.path })) : [],
       lessonProgressClass: () => '', learningPathGateClass: () => '', learningPathGateAttributes: () => '',
     });
     vm.runInContext(['escapeHtml', 'lessonHref', 'learningPathLessonHref', 'extractPhaseSlug', 'extractLessonSlug', 'buildSidebar'].map(actualFunction).join('\n') + '\nbuildSidebar();', context);
     const urls = [...sidebar.innerHTML.matchAll(/href="([^"]+)"/g)].map(match => new URL(match[1].replace(/&amp;/g, '&'), origin + mode.pathname));
     assert.ok(urls.length > 0, mode.name);
+    if (mode.foundations) {
+      assert.equal(urls[0].pathname, '/certifications.html');
+      assert.deepEqual(urls.slice(1).map(url => url.searchParams.get('path')), mode.foundations.sharedLessons);
+      assert.ok(urls.every(url => !url.searchParams.has('track')));
+    }
     if (mode.learningPath) assert.equal(urls[0].pathname, mode.learningPath.kind === 'career-route' ? '/learning-paths.html' : '/catalog.html');
     for (const url of urls) {
       assert.equal(url.origin, origin); assert.ok(!url.pathname.includes('/catalog.html') || url.pathname === '/catalog.html', url.href);
