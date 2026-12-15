@@ -9,6 +9,7 @@ AEFS 为 Google Cloud 的各项认证提供独立学习路线：
 | 按业务、安全和可靠性要求设计及运维云解决方案 | **已上线：** [Professional Cloud Architect（`pca`）](tracks/pca.json)，7 课、12 题诊断测验、56 题全真模拟考试，另有[两个原创练习案例](PCA_CASEBOOK.md)和架构决策材料 | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
 | 训练、部署并运维预测式和生成式模型 | **已上线：** [Professional Machine Learning Engineer（`pmle`）](tracks/pmle.json)，8 课、12 题诊断测验、55 题全真模拟考试，另有带监控的离线机器学习发布综合项目，依据 2026 年 6 月 1 日英文指南 | [Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) |
 | 治理交付流水线，保障生产系统可靠运行 | **已上线：** [Professional Cloud DevOps Engineer（`devops`）](tracks/devops.json)，7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练 | [Professional Cloud DevOps Engineer](https://cloud.google.com/learn/certification/cloud-devops-engineer) |
+| 在 Google Cloud 上设计、构建、评估、部署和治理 agent | **已上线：** [Agentic Architect（`google-paa`）](tracks/google-paa.json)，25 课、15 题诊断测验、两套各 55 题全真模拟考试，另有部署 ADK 与 MCP 的综合项目 | [Agentic Architect](https://cloud.google.com/learn/certification/agentic-architect) |
 
 可以使用 [Google 认证辅导技能](../../skills/google-certification/SKILL.md)选择路线、互动学习，并在 `GOOGLE-CERTIFICATION.md` 中记录进度。请兼容的 agent 使用 `google-certification`，或在 Claude Code 中运行 `/google-certification`。
 

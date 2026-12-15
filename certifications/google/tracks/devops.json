@@ -151,6 +151,11 @@
       "path": "certifications/google/lessons/45-iam-and-workload-identity",
       "label": "IAM 与工作负载身份",
       "reason": "复习限制访问范围和无密钥工作负载身份"
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "label": "部署 Cloud Run",
+      "reason": "探索智能体和 MCP 工具的流量拆分与运行时伸缩"
     }
   ],
   "assessments": [

@@ -12,6 +12,8 @@
 
 **Professional Cloud DevOps Engineer（`DEVOPS`）**：7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练。
 
+**Agentic Architect（`PAA`）**：25 课、15 题诊断测验、两套各 55 题全真模拟考试，另有部署 ADK 与 MCP 的综合项目。
+
 本课程不隶属于 Google，未获 Google 的认可、赞助或授权。课程不颁发认证，也不保证通过考试。
 
 ## 已发布路线
@@ -23,6 +25,7 @@
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | 12 题诊断测验、56 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 课 |
 | PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | 12 题诊断测验、55 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 课 |
 | DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 课 |
+| PAA | [Google Cloud Certified - Professional Agentic Architect](tracks/google-paa.json) | 15 题诊断测验、两套各 55 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 课 |
 
 ## 课程索引
 
@@ -73,6 +76,8 @@
 - [86 · 监控并保护 AI 解决方案](lessons/86-model-monitoring-and-responsible-ai/)
 - [87 · 综合项目：发布受监控的机器学习模型](lessons/87-ml-release-capstone/)
 
+可选的拓展课包括共享的 [Agent Runtime](lessons/30-agent-runtime-deployment/)、[Cloud Run](lessons/31-cloud-run-deployment/)、[MCP 契约](lessons/25-mcp-tool-contracts/)和[负责任的 AI](lessons/05-responsible-ai-and-data-governance/)。必修路线不要求已有 agent 工程经验。
+
 ### Professional Cloud DevOps Engineer
 
 - [100 · 治理 DevOps 环境](lessons/100-govern-devops-environments/)
@@ -82,6 +87,28 @@
 - [104 · 观测工作负载与排查故障](lessons/104-observe-and-troubleshoot-workloads/)
 - [105 · 优化性能与成本](lessons/105-optimize-performance-and-cost/)
 - [119 · 演练一次 DevOps 生产发布](lessons/119-devops-release-capstone/)
+
+### Agentic Architect
+
+- [20 · Google Cloud 上的 agent 模式与编排](lessons/20-agent-patterns-and-orchestration/)
+- [21 · 用 Workflow Builder 和 CX Agent Studio 设计低代码 agent](lessons/21-low-code-agent-design/)
+- [22 · 在 Google Cloud 上集成企业数据与工作流](lessons/22-enterprise-data-and-workflow-integrations/)
+- [23 · Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱](lessons/23-coding-agents-on-google-cloud/)
+- [24 · 仓库指令、技能、钩子与 Agents CLI](lessons/24-repository-instructions-and-reusable-skills/)
+- [25 · MCP 工具契约、模式与渐进式发现](lessons/25-mcp-tool-contracts/)
+- [26 · 用 ADK 开发自定义 agent 与选择模型](lessons/26-adk-agent-development/)
+- [27 · 会话、Memory Bank 与上下文管理](lessons/27-state-and-sessions/)
+- [28 · 多模态数据接入与结构化 agent 输入](lessons/28-multimodal-and-structured-agent-inputs/)
+- [29 · Agent2Agent（A2A）委派与发现](lessons/29-a2a-delegation/)
+- [30 · 在 Agent Runtime 上部署 agent](lessons/30-agent-runtime-deployment/)
+- [31 · 在 Cloud Run 上部署自定义 agent 和 MCP 服务器](lessons/31-cloud-run-deployment/)
+- [32 · agent 评估数据集、执行轨迹与评分标准](lessons/32-agent-evaluation-datasets-and-rubrics/)
+- [33 · 回归测试、OpenTelemetry 追踪与 CI 门禁](lessons/33-regression-testing-and-trace-debugging/)
+- [34 · 延迟、成本、上下文缓存与发布控制](lessons/34-latency-cost-and-rollout-controls/)
+- [35 · Agent Identity、IAM 最小权限与策略边界](lessons/35-agent-identity-and-policy-boundaries/)
+- [36 · Model Armor、prompt 注入防护与数据边界](lessons/36-secrets-prompt-injection-and-data-boundaries/)
+- [37 · 人工审批、Cloud Audit Logs 与 agent 治理](lessons/37-human-approval-auditability-and-governance/)
+- [38 · 架构师综合项目：部署接入受管 MCP 的 ADK agent](lessons/38-architect-capstone-deployed-adk-mcp/)
 
 ## 入门与编写
 

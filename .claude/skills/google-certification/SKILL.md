@@ -3,7 +3,7 @@ name: google-certification
 version: 1.1.0
 description: >
   《从零开始学 AI 工程》独立编写的 Google Cloud 认证课程 AI 辅导与入门流程。
-  适用于生成式 AI 负责人、助理云工程师、专业云架构师、专业机器学习工程师、专业云 DevOps 工程师的课程、实验、诊断和全真模拟考试。
+  适用于生成式 AI 负责人、助理云工程师、专业云架构师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师的课程、实验、诊断和全真模拟考试。
 ---
 
 # Google 认证辅导
@@ -24,6 +24,7 @@ https://raw.githubusercontent.com/fancyboi999/ai-engineering-from-scratch-zh/mai
    - `google-pca`：`google-pca-diagnostic`、`google-pca-mock-01`，位于 `certifications/google/assessments/pca/`。
    - `google-pmle`：`google-pmle-diagnostic`、`google-pmle-mock-01`，位于 `certifications/google/assessments/pmle/`。
    - `google-devops`：`google-devops-diagnostic`、`google-devops-mock-01`，位于 `certifications/google/assessments/devops/`。
+   - `google-paa`：`google-paa-diagnostic`、`google-paa-mock-01`、`google-paa-mock-02`，位于 `certifications/google/assessments/google-paa/`。
    - 将答错的考点映射回题目引用的课程，在 `GOOGLE-CERTIFICATION.md` 中记录分数。
 4. 学习者作答前，只展示题目，不透露答案。多选题必须与正确选项集合完全一致才得分。只报告原始练习得分百分比，按每题的引用建议复习内容。
 5. 宿主能运行 Node.js 20 或更高版本且可打开本地浏览器时，每次会话为受支持的课程提议一次使用 `lesson-screen`。屏幕交互绝不能算作测验答案。

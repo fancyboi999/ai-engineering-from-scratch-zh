@@ -1,0 +1,391 @@
+{
+  "id": "google-paa",
+  "slug": "google-paa",
+  "examCode": "PAA",
+  "credential": "Google Cloud Certified - Professional Agentic Architect",
+  "shortName": "Agentic Architect",
+  "level": "Professional architecture",
+  "accent": "blue",
+  "summary": "使用 ADK、MCP、A2A、Agent Runtime、Cloud Run 和 Model Armor，在 Google Cloud 上设计、构建、评估、部署、保护和治理生产级智能体系统。",
+  "audience": "负责在 Google Cloud 上设计、实施、评估、部署和治理企业智能体解决方案的云架构师、AI 工程师和技术负责人。",
+  "recommendedExperience": [
+    "拥有至少 3 年构建、测试、部署和管理云解决方案的行业经验",
+    "至少有 1 年在 Google Cloud 上用 Gemini、ADK、MCP 或 A2A 构建智能体解决方案的经验",
+    "有使用 IAM、VPC Service Controls 和 Secret Manager 保护云工作负载的实战经验",
+    "能阐明运行时、时延、成本、评估和治理之间的取舍及理由"
+  ],
+  "exam": {
+    "items": 55,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 12,
+    "format": "50～60 道单选题与多选题",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "英文版 PDF（2026 年 12 月 11 日核验）",
+    "effective": "2026 年",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "low-code-agents",
+      "name": "设计与开发低代码智能体",
+      "weight": 13,
+      "objectives": [
+        "在工作流、单智能体与多智能体架构之间做选择",
+        "使用 Workflow Builder 和 CX Agent Studio 设计低代码对话流程",
+        "使用 Agent Search、Agent Retrieval 和连接器集成企业数据源"
+      ]
+    },
+    {
+      "id": "coding-agents",
+      "name": "开发与管理编程智能体",
+      "weight": 17,
+      "objectives": [
+        "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+        "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
+        "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核"
+      ]
+    },
+    {
+      "id": "custom-agents",
+      "name": "设计与开发定制智能体",
+      "weight": 33,
+      "objectives": [
+        "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
+        "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+        "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
+        "通过 Cloud Storage URI 处理多模态输入，定义结构化模式并追溯来源",
+        "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派"
+      ]
+    },
+    {
+      "id": "evaluation-deployment",
+      "name": "评估与部署智能体解决方案",
+      "weight": 22,
+      "objectives": [
+        "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+        "构建含标准样本、留出样本和对抗样本的评估套件，加入轨迹断言和经过校准的评分细则",
+        "使用 OpenTelemetry、Cloud Trace 和可阻止发布的 Cloud Build 检查排查生产回归问题",
+        "通过上下文缓存、硬性预算、服务水平目标（SLO）和金丝雀发布自动回滚来优化时延与成本"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "保护与治理智能体解决方案",
+      "weight": 15,
+      "objectives": [
+        "使用专用 Agent Identity、最小权限 IAM、PAB 和 VPC-SC，并将实际权限限定在与调用方权限的交集内",
+        "使用 Model Armor、Cloud DLP、Secret Manager 和客户管理的加密密钥（CMEK）防范提示注入与数据泄露",
+        "实施绑定请求内容的人工在环（HITL）审批、锁定保留期限的 Cloud Audit Logs 和紧急停用开关"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "domains": [
+        "low-code-agents",
+        "custom-agents"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/01-gemini-models-and-model-selection",
+      "domains": [
+        "custom-agents",
+        "evaluation-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/02-prompts-and-context",
+      "domains": [
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/03-grounding-and-retrieval",
+      "domains": [
+        "low-code-agents",
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/04-output-evaluation-and-human-review",
+      "domains": [
+        "evaluation-deployment",
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/20-agent-patterns-and-orchestration",
+      "domains": [
+        "low-code-agents",
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/21-low-code-agent-design",
+      "domains": [
+        "low-code-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/22-enterprise-data-and-workflow-integrations",
+      "domains": [
+        "low-code-agents",
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/23-coding-agents-on-google-cloud",
+      "domains": [
+        "coding-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/24-repository-instructions-and-reusable-skills",
+      "domains": [
+        "coding-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/25-mcp-tool-contracts",
+      "domains": [
+        "custom-agents",
+        "coding-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/26-adk-agent-development",
+      "domains": [
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/27-state-and-sessions",
+      "domains": [
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/28-multimodal-and-structured-agent-inputs",
+      "domains": [
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/29-a2a-delegation",
+      "domains": [
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/30-agent-runtime-deployment",
+      "domains": [
+        "evaluation-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "domains": [
+        "evaluation-deployment",
+        "custom-agents"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics",
+      "domains": [
+        "evaluation-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/33-regression-testing-and-trace-debugging",
+      "domains": [
+        "evaluation-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/34-latency-cost-and-rollout-controls",
+      "domains": [
+        "evaluation-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/35-agent-identity-and-policy-boundaries",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/37-human-approval-auditability-and-governance",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp",
+      "domains": [
+        "low-code-agents",
+        "coding-agents",
+        "custom-agents",
+        "evaluation-deployment",
+        "security-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "phases/11-llm-engineering/14-model-context-protocol",
+      "label": "模型上下文协议（MCP）",
+      "reason": "深入了解 MCP 传输、模式协商与工具服务器"
+    },
+    {
+      "path": "phases/11-llm-engineering/17-agent-framework-tradeoffs",
+      "label": "智能体框架选型",
+      "reason": "比较自定义循环、图编排器和托管智能体 SDK"
+    },
+    {
+      "path": "phases/11-llm-engineering/10-evaluation",
+      "label": "大语言模型评估",
+      "reason": "深入学习统计评分、评分细则设计与回归测试框架模式"
+    },
+    {
+      "path": "phases/11-llm-engineering/07-advanced-rag",
+      "label": "进阶检索增强生成（RAG）",
+      "reason": "探索混合检索、重排序和引入企业数据作为回答依据时的取舍"
+    },
+    {
+      "path": "phases/17-infrastructure-and-production/13-llm-observability",
+      "label": "大语言模型可观测性",
+      "reason": "大规模采集分布式智能体的执行轨迹并跟踪各追踪区段的预算"
+    },
+    {
+      "path": "phases/17-infrastructure-and-production/20-shadow-canary-progressive",
+      "label": "影子发布与金丝雀发布",
+      "reason": "设计渐进式交付方案与自动回滚触发条件"
+    },
+    {
+      "path": "phases/17-infrastructure-and-production/25-security-secrets-audit",
+      "label": "安全、机密与审计",
+      "reason": "加强机密注入、最小权限 IAM 和可检测篡改的审计日志机制"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-paa-diagnostic",
+      "path": "certifications/google/assessments/google-paa/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Agentic Architect 诊断测验",
+      "timeLimitMinutes": 30
+    },
+    {
+      "id": "google-paa-mock-01",
+      "path": "certifications/google/assessments/google-paa/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Agentic Architect 全真模拟考试 1",
+      "timeLimitMinutes": 120
+    },
+    {
+      "id": "google-paa-mock-02",
+      "path": "certifications/google/assessments/google-paa/mock-02.json",
+      "kind": "mock",
+      "title": "Professional Agentic Architect 全真模拟考试 2",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "google-paa-28-day",
+      "label": "28 天架构师冲刺计划",
+      "durationDays": 28,
+      "hoursPerWeek": 14,
+      "milestones": [
+        "第 1–4 天：公共基础（00～05）与诊断基线",
+        "第 5–8 天：编排、低代码智能体与企业数据（20～22）",
+        "第 9–12 天：编程智能体、技能与 MCP 契约（23～25）",
+        "第 13–17 天：ADK、会话与记忆、多模态输入和 A2A（26～29）",
+        "第 18–21 天：Agent Runtime、Cloud Run、评估、链路追踪、成本与发布（30～34）",
+        "第 22–25 天：Agent Identity、PAB、VPC-SC、Model Armor、DLP、治理与人工在环（35～37）",
+        "第 26–28 天：部署 ADK + MCP 综合项目（38），完成模拟考试 1、查漏补缺后再做模拟考试 2"
+      ]
+    },
+    {
+      "id": "google-paa-56-day",
+      "label": "56 天生产实践计划",
+      "durationDays": 56,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "第 1 周：公共基础（00～05）与诊断测验",
+        "第 2 周：编排、低代码流程与企业数据引用（20～22）",
+        "第 3 周：编程智能体沙箱、技能与 MCP 契约（23～25）",
+        "第 4 周：ADK 回调、会话、Memory Bank 与多模态输入（26～28）",
+        "第 5 周：A2A 委派、Agent Runtime 与 Cloud Run MCP 部署（29～31）",
+        "第 6 周：评估套件、Cloud Trace 调试与成本和发布控制（32～34）",
+        "第 7 周：Agent Identity、PAB、VPC-SC、Model Armor、DLP 与治理（35～37）",
+        "第 8 周：综合项目验收（38）、模拟考试 1、专项复习与模拟考试 2"
+      ]
+    }
+  ]
+}

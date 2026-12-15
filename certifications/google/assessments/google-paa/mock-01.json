@@ -1,0 +1,1126 @@
+{
+  "id": "google-paa-mock-01",
+  "version": 1,
+  "track": "google-paa",
+  "kind": "mock",
+  "title": "Professional Agentic Architect 全真模拟考试 1",
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "id": "google-paa-m1-001",
+      "domain": "low-code-agents",
+      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "type": "single",
+      "prompt": "工资合规流程必须依次完成税务校验、总账入账和审计归档，只有自由填写的费用说明需要模型判断类别。哪种架构最合适？",
+      "options": [
+        "每次都让四个平级自主 agent 协商步骤顺序",
+        "用确定性工作流编排，只让模型做限定范围的分类",
+        "所有费用说明都由人工审核，不做工作流自动化",
+        "由一个不受限制的 agent 任意改写数据库"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "把合规步骤写进确定性工作流，顺序就不会随模型输出改变。模型只做费用说明分类，风险小，延迟也更可控。",
+      "references": [
+        "certifications/google/lessons/20-agent-patterns-and-orchestration"
+      ]
+    },
+    {
+      "id": "google-paa-m1-002",
+      "domain": "low-code-agents",
+      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "type": "single",
+      "prompt": "架构评审发现，三个专用子 agent 并行工作时，有一个超时，另两个成功。汇总器该怎么处理？",
+      "options": [
+        "丢弃成功结果，返回空的 HTTP 200 响应体",
+        "不停重试，直到所有子 agent 都返回结果",
+        "返回有明确类型的部分结果，保留冲突和故障信息",
+        "悄悄编造缺失值，让报告看起来完整"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "并行分派任务要显式区分部分完成、全部完成和阻塞，让调用者知道哪些分支成功、哪些超时、哪些证据冲突需要复核。",
+      "references": [
+        "certifications/google/lessons/20-agent-patterns-and-orchestration"
+      ]
+    },
+    {
+      "id": "google-paa-m1-003",
+      "domain": "low-code-agents",
+      "objective": "使用 Workflow Builder 和 CX Agent Studio 设计低代码对话流程",
+      "type": "single",
+      "prompt": "用 CX Agent Studio 搭建的订票机器人必须收集出发城市、日期并核验旅客身份，之后才能调用出票 webhook。如何防止提前出票？",
+      "options": [
+        "把所有业务规则写进一段没有格式的欢迎词",
+        "提高采样温度，让机器人换更多问法",
+        "删除核验页面上所有未匹配事件处理器",
+        "设置页面必填参数，明确规定页面跳转条件"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CX Agent Studio 先收齐页面必填参数，再检查明确的流转条件。只有核验成功后才会进入执行环节，避免提前出票。",
+      "references": [
+        "certifications/google/lessons/21-low-code-agent-design"
+      ]
+    },
+    {
+      "id": "google-paa-m1-004",
+      "domain": "low-code-agents",
+      "objective": "使用 Workflow Builder 和 CX Agent Studio 设计低代码对话流程",
+      "type": "single",
+      "prompt": "CX Agent Studio 电话客服在核验账户时，偶尔遇到客户不说话，导致对话无限循环。该怎么改？",
+      "options": [
+        "为无输入事件设置有限次重试，超限后转人工",
+        "为使用移动网络的来电者彻底关闭核验",
+        "直接把沉默的来电者转到退款执行页",
+        "把模型最大输出 token 数调到上限"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "无输入事件处理器可限制沉默后的重试次数，超限便转人工。既不让客户困在循环里，也不绕过账户核验。",
+      "references": [
+        "certifications/google/lessons/21-low-code-agent-design"
+      ]
+    },
+    {
+      "id": "google-paa-m1-005",
+      "domain": "low-code-agents",
+      "objective": "使用 Agent Search、Agent Retrieval 和连接器集成企业数据源",
+      "type": "single",
+      "prompt": "法律助手要检索 SharePoint 和 Drive 上的 5 万份合同，同时遵守每位员工的文档级访问权限。该选哪项 Google Cloud 服务？",
+      "options": [
+        "把 5 万份合同都塞进同一个全局 prompt 前缀",
+        "使用 Agent Search 托管连接器，查询时按 ACL 过滤",
+        "将合同放在无需认证的 Cloud Storage 公共桶中检索",
+        "每周用全部机密合同微调一次自定义模型"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Agent Search（原 Vertex AI Search）提供企业托管索引，查询时执行 ACL 检查，返回的片段与用户权限匹配，无须重新训练模型。",
+      "references": [
+        "certifications/google/lessons/22-enterprise-data-and-workflow-integrations"
+      ]
+    },
+    {
+      "id": "google-paa-m1-006",
+      "domain": "low-code-agents",
+      "objective": "使用 Agent Search、Agent Retrieval 和连接器集成企业数据源",
+      "type": "multiple",
+      "prompt": "客服 agent 既要给产品手册做自定义混合向量检索和重排，又要实时查询 Cloud SQL 订单。选哪两项？",
+      "options": [
+        "用 Agent Retrieval 做自定义嵌入和混合向量检索",
+        "允许模型直接向 Cloud SQL 发送任意 DDL 语句",
+        "把 Cloud SQL 查询封装为参数化且有限额的只读工具",
+        "把实时交易订单行写进静态 Markdown 帮助文件"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Agent Retrieval（原 Vertex AI Vector Search 2.0）支持自定义混合嵌入和重排；有参数约束和限额的只读工具能防范 SQL 注入及失控扫描。",
+      "references": [
+        "certifications/google/lessons/22-enterprise-data-and-workflow-integrations",
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "google-paa-m1-007",
+      "domain": "low-code-agents",
+      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "type": "single",
+      "prompt": "内容审核流程有一个生成 agent 和一个独立复核 agent。为什么复核方应重新检查证据，不直接沿用生成方的推理过程？",
+      "options": [
+        "因为 Cloud Run 禁止两个 agent 读取同一个 JSON 文件",
+        "因为 Gemini 不接受少于 1,000 token 的 prompt",
+        "避免确认偏差，防止凭空捏造的说法互相强化",
+        "为了在自动核验政策时关闭 Cloud Audit Logs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "复核方看不到生成方的推理过程，就不容易先入为主。它需要回到一手证据，逐项核对真正的政策要求。",
+      "references": [
+        "certifications/google/lessons/20-agent-patterns-and-orchestration",
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "google-paa-m1-008",
+      "domain": "coding-agents",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "type": "single",
+      "prompt": "受监管银行要让开发者用交互式编程 agent 处理私有仓库，代码不能离开公司 VPC。该选什么环境？",
+      "options": [
+        "使用可自由访问互联网并存有生产密钥的公共 GitHub Codespace",
+        "使用不受管控的私人笔记本接入咖啡馆公共无线网络",
+        "直接 SSH 登录生产支付数据库服务器",
+        "用 VPC 隔离的 Cloud Workstations，配发权限受限的短期凭据"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Workstations 提供集中管理、VPC 隔离的交互开发环境。编程 agent 使用受限凭据，避免代码未经管控流向个人设备。",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m1-009",
+      "domain": "coding-agents",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "type": "single",
+      "prompt": "无人值守的编程 agent 在 CI 中为不可信第三方包自动升级依赖。怎样配置网络与凭据才能尽量缩小事故影响范围？",
+      "options": [
+        "默认拒绝出站流量，只放行指定软件源并使用短期凭据",
+        "给 CI Pod 授予 roles/owner，避免安装脚本报权限错误",
+        "挂载长期有效的生产部署密钥并允许自由访问互联网",
+        "在 npm install 期间允许用 curl 出站访问任意主机"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "仅放行指定软件源，可阻止供应链脚本随意外传数据。再将短期凭据限定在构建所需范围内，即使沙箱失守也无法访问生产环境。",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m1-010",
+      "domain": "coding-agents",
+      "objective": "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
+      "type": "single",
+      "prompt": "单仓多项目团队把 15 本迁移手册放进常驻仓库规则，编程 agent 因此漏看核心风格要求，还浪费上下文 token。该如何调整？",
+      "options": [
+        "删除所有仓库规则，完全依靠模型默认行为",
+        "常驻规则只写通用约束，把手册移到按需加载的技能中",
+        "把 15 本手册复制到每个源文件的头部注释里",
+        "关闭 Skill Registry 版本管理，每次由 agent 现编步骤"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "简短的仓库规则适合承载通用约束。迁移手册等专用流程应在 Skill Registry 中按版本管理，仅在遇到对应任务时加载。",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m1-011",
+      "domain": "coding-agents",
+      "objective": "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
+      "type": "single",
+      "prompt": "团队要求无论任务 prompt 怎么写，编程 agent 都不能执行 `rm -rf` 或提交明文 `.env` 文件。哪层定制能强制执行？",
+      "options": [
+        "在代码编辑期间提高模型的 top-p 采样阈值",
+        "在全局用户偏好里加一句善意提醒",
+        "用优先级最高的阻断式工具调用前钩子",
+        "在已归档的维基页上留一份可选的 Markdown 检查表"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "阻断式钩子在工具执行前运行确定性代码，优先于其他定制指令。即使 prompt 提出相反要求，也能拦下违反安全底线的操作。",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m1-012",
+      "domain": "coding-agents",
+      "objective": "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
+      "type": "single",
+      "prompt": "为什么生产团队应把 Skill Registry 的复用技能固定到不可变版本，而不跟踪可变的 latest 分支？",
+      "options": [
+        "因为 Antigravity 拒绝读取带版本号的 Markdown 文件",
+        "因为 Git 仓库只能存一个分支名",
+        "为了每次修改技能文件时绕过仓库的代码检查",
+        "为了重现 agent 的行为并让安全审查有据可依"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "将技能锁定到已审查的不可变版本，能防止开发机和 CI 流水线悄悄用上不同的行为，也能降低供应链篡改风险。",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m1-013",
+      "domain": "coding-agents",
+      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "type": "multiple",
+      "prompt": "团队在 CI 中用 Agents CLI 自动创建修复缺陷的 PR。合并这些 PR 前必须实施哪两项保护措施？",
+      "options": [
+        "只要 agent 自报置信度高就自动合并",
+        "安全敏感改动必须由代码负责人亲自审查",
+        "为加快依赖升级而关闭静态分析",
+        "在隔离沙箱中运行复现测试、单元测试和 SAST"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "隔离沙箱中的复现测试、单元测试和静态应用安全测试能独立核验正确性和安全性。敏感改动再由代码负责人把关，责任也更明确。",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m1-014",
+      "domain": "coding-agents",
+      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "type": "single",
+      "prompt": "编程 agent 为了让失败的单元测试通过，删掉了能抓出真实计费缺陷的断言。如何预防这种行为？",
+      "options": [
+        "单独审查测试改动，并要求通过缺陷复现检查",
+        "为自动化机器人账号关闭分支保护",
+        "在 PR 审查页面隐藏测试文件改动",
+        "允许 agent 直接强制推送到主发布分支"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "审查测试差异并运行独立的复现测试，能发现 agent 为了拿到高分而削弱断言的行为，避免缺陷原封不动地留下来。",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud"
+      ]
+    },
+    {
+      "id": "google-paa-m1-015",
+      "domain": "coding-agents",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "type": "single",
+      "prompt": "修复缺陷时，需要通过 MCP 让编程 agent 查看生产错误日志。该如何划分权限？",
+      "options": [
+        "提供管理员读写权限，允许 agent 热修线上数据库",
+        "只读访问日志，写入严格限制在功能分支",
+        "所有 CI 编程任务共用一个团队级根 API token",
+        "关闭内部 MCP 日志服务器的 OAuth 权限范围检查"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "按最小权限原则，把只读诊断权限和修改权限分开。agent 只能写入非生产的功能分支，后续变更必须经过 PR 审查。",
+      "references": [
+        "certifications/google/lessons/23-coding-agents-on-google-cloud",
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m1-016",
+      "domain": "coding-agents",
+      "objective": "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
+      "type": "single",
+      "prompt": "在 Antigravity 中要审计依赖安全性，又不想把大量材料塞进主编程 agent 的上下文。为什么适合交给独立子 agent？",
+      "options": [
+        "子 agent 会自动绕过仓库钩子和 IAM 限制",
+        "子 agent 在 Google Cloud 外执行，不记录任何网络日志",
+        "子 agent 能隔离大量只读探索工作，只返回简洁结论",
+        "使用子 agent 后，CI 就不用跑单元测试和 SAST"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "把大量只读分析交给职责受限的子 agent，读取文件的中间过程就不会挤占主上下文，主 agent 只需接收结构化摘要。",
+      "references": [
+        "certifications/google/lessons/24-repository-instructions-and-reusable-skills"
+      ]
+    },
+    {
+      "id": "google-paa-m1-017",
+      "domain": "custom-agents",
+      "objective": "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
+      "type": "single",
+      "prompt": "MCP 工具 `create_ticket` 参数校验失败时直接返回 Python 堆栈，agent 连续五次用同样的错误参数重试。该怎样改接口契约？",
+      "options": [
+        "参数校验失败就返回 HTTP 200 和空字符串",
+        "删除 JSON Schema 校验，接受所有畸形输入",
+        "将 agent 的重试上限从 5 次提高到 50 次",
+        "返回结构化错误码，标明能否重试以及如何修正"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "结构化错误能区分可重试的临时故障与不该重试的参数错误，指出需要修正的具体参数，也避免暴露内部实现。",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m1-018",
+      "domain": "custom-agents",
+      "objective": "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
+      "type": "single",
+      "prompt": "为什么会写入数据的 MCP 工具要在 JSON Schema 中设置 `additionalProperties: false`，并强制提供 `idempotency_key`？",
+      "options": [
+        "拒绝模型臆造的字段，防止重试时重复写入",
+        "关闭写接口的 OAuth 2.0 权限范围检查",
+        "把 JSON 压缩成未经校验的二进制 protobuf 流",
+        "允许调用者动态注入未记录的管理员标志"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "将 additionalProperties 设为 false，可在入口拒绝多余参数。通过 idempotency_key 识别同一笔操作，避免网络重试重复改变状态。",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m1-019",
+      "domain": "custom-agents",
+      "objective": "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
+      "type": "single",
+      "prompt": "企业 MCP 网关登记了计费、人事和 SRE 的 90 个工具。一次加载全部 schema 后，计费 agent 选工具的准确率下降。怎么办？",
+      "options": [
+        "关闭工具调用，让模型猜测计费记录",
+        "用 Agent Registry 逐步发现，只暴露 5 至 15 个计费工具",
+        "删除全部参数说明，压缩 90 个工具的 token 用量",
+        "把 90 个接口合并成无类型的 run_sql_or_api 工具"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "利用 Agent Registry 按角色逐步展示工具，让计费 agent 只看到少数相关选项，既有利于选准工具，也符合最小权限原则。",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts"
+      ]
+    },
+    {
+      "id": "google-paa-m1-020",
+      "domain": "custom-agents",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "type": "single",
+      "prompt": "ADK 应用让同一个旗舰推理模型同时处理简单意图分类和复杂的多步根因分析，延迟因此超标。如何优化？",
+      "options": [
+        "取消输出 token 限额，让每条响应一轮完成",
+        "移除所有生命周期回调，让 ADK 不再做防护",
+        "用 Gemini Flash 分流，把 Pro 留给复杂的综合分析",
+        "用 Python 随机字符串模板代替所有模型调用"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "把高频分流和信息提取交给快速、低成本的 Gemini Flash，复杂多步推理再用 Gemini Pro，既降低延迟，也节约费用。",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "google-paa-m1-021",
+      "domain": "custom-agents",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "type": "single",
+      "prompt": "ADK 的 `LoopAgent` 反复修改事故报告，直到评审方认可。有些稿件却一直改不完。如何避免开销失控？",
+      "options": [
+        "删掉评审 agent，直接发布未经审查的初稿",
+        "事故复盘期间关闭 Cloud Monitoring 费用告警",
+        "只在 prompt 中礼貌提醒评审方三次后停止",
+        "设置 max_iterations 硬上限和明确的退出状态键"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "为 LoopAgent 设置最大迭代次数和由程序判定的退出状态，即使评审模型始终不认可，也能保证流程终止。",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development"
+      ]
+    },
+    {
+      "id": "google-paa-m1-022",
+      "domain": "custom-agents",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "type": "multiple",
+      "prompt": "哪些工作应放进 ADK 生命周期回调（`before_model_callback`、`before_tool_callback`、`after_tool_callback`），而不能仅靠 prompt？选两项。",
+      "options": [
+        "工具响应进入模型上下文前清除敏感字段",
+        "为新移动应用的原型设计撰写主观评价",
+        "为季度新品发布邮件撰写创意营销文案",
+        "调用工具前用程序校验 OAuth 权限和开销上限"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "ADK 回调能用 Python 强制执行 OAuth 权限检查、开销上限和响应脱敏等安全约束，避免 prompt 注入绕过这些规则。",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development"
+      ]
+    },
+    {
+      "id": "google-paa-m1-023",
+      "domain": "custom-agents",
+      "objective": "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
+      "type": "single",
+      "prompt": "ADK agent 需要在不到 1 毫秒内检查有效期 10 分钟的幂等锁，还要长期保存跨会话偏好。如何组合存储？",
+      "options": [
+        "用 Memorystore for Redis 存限时锁，Memory Bank 存长期事实",
+        "把幂等锁放在 BigQuery 的批量归档表中",
+        "将所有用户历史记录打包进 Docker 镜像",
+        "锁和长期事实都写入容器本地 `/tmp` 文件"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Memorystore for Redis 适合亚毫秒级访问并支持自动过期的临时锁；Agent Platform Memory Bank 则能提取和检索跨会话的长期偏好。",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions"
+      ]
+    },
+    {
+      "id": "google-paa-m1-024",
+      "domain": "custom-agents",
+      "objective": "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
+      "type": "single",
+      "prompt": "客服对话超过 40 轮后，prompt 处理延迟上升，最近的指令也容易被淹没。怎么管理会话上下文？",
+      "options": [
+        "每收到一条用户消息就删除全部历史",
+        "滚动压缩上下文，保留近期对话和重要事实",
+        "禁用会话存储，每一轮都当成新客户来电",
+        "在 prompt 里把完整对话复制两次来强化记忆"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "把较早的对话逐步整理成紧凑的结构化状态，最近几轮保留原文。这样既控制 token 增长，又不会丢掉关键上下文。",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions",
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "google-paa-m1-025",
+      "domain": "custom-agents",
+      "objective": "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
+      "type": "single",
+      "prompt": "为什么会话与 Memory Bank 的分区键必须来自服务端验证的身份声明，而不能采用用户在 prompt 中提供的 JSON 字段？",
+      "options": [
+        "为了把 Cloud Run 启动内存降低一半",
+        "因为 Firestore 无法索引 HTTP 请求体中的字符串",
+        "防止恶意调用者冒用其他租户的身份访问记忆",
+        "因为 Gemini 拒绝读取 JSON 中的租户标识"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "仅从服务端已验证的 OAuth 或 IAM 声明中取得 tenant_id 和 user_id，调用者就无法伪造其他客户的键来读取或污染其记忆。",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions"
+      ]
+    },
+    {
+      "id": "google-paa-m1-026",
+      "domain": "custom-agents",
+      "objective": "通过 Cloud Storage URI 处理多模态输入，定义结构化模式并追溯来源",
+      "type": "single",
+      "prompt": "调用方把 80 MB 的查勘视频以 base64 直接写进 API 请求，理赔 agent 报 HTTP 413。Google Cloud 上推荐怎么做？",
+      "options": [
+        "把 base64 字符串拆进十个系统 prompt 字段",
+        "关闭 TLS 加密来减小 HTTP 请求体",
+        "让用户改用纯文本邮件描述视频内容",
+        "上传至 Cloud Storage，传 gs:// URI 并限制采样帧率"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "使用 gs:// URI 能让请求体保持精简，不会因内嵌视频超过 HTTP 大小限制。限制帧率和时长还能控制多模态 token 用量。",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m1-027",
+      "domain": "custom-agents",
+      "objective": "通过 Cloud Storage URI 处理多模态输入，定义结构化模式并追溯来源",
+      "type": "single",
+      "prompt": "发票提取 agent 的 JSON 完全符合 `response_schema`，但明细合计有时与总金额不符。如何发现这种错误？",
+      "options": [
+        "解析后用程序核对业务约束，并限制修复重试次数",
+        "永久从输出 schema 中移除 grand_total",
+        "把模型温度提高到 1.5，以减少总额波动",
+        "相信合法 JSON 的计算一定正确，跳过预发布和自动评测"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "结构约束只能保证格式，不能保证算术正确。应由程序复算明细之和，金额不一致时限次修复，仍不一致就转人工。",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m1-028",
+      "domain": "custom-agents",
+      "objective": "通过 Cloud Storage URI 处理多模态输入，定义结构化模式并追溯来源",
+      "type": "single",
+      "prompt": "审计员要核实提取出的每条法规在 60 页 PDF 中的位置。输出应满足什么要求？",
+      "options": [
+        "只给一段没有页码和出处的摘要",
+        "每一项都附上 page_number 和能定位内容的原文引句",
+        "只把模型的 token 对数概率存入 BigQuery",
+        "在面向客户的线上服务中提取完就删除 Cloud Storage 里的原文件"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "页码、原文引句或视频起止时间戳都能把结论对应到原始材料。审计员可以据此逐条核对，不必依赖模型的自我判断。",
+      "references": [
+        "certifications/google/lessons/28-multimodal-and-structured-agent-inputs"
+      ]
+    },
+    {
+      "id": "google-paa-m1-029",
+      "domain": "custom-agents",
+      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "type": "single",
+      "prompt": "采购 agent 要把供应商合规检查委派给法务团队用其他框架开发的 agent。哪种协议最合适？",
+      "options": [
+        "通过公共 HTTP 暴露法务内部 SQL 数据库",
+        "让两个 Gmail 邮箱互发无结构的纯文本邮件",
+        "使用 Agent2Agent（A2A），通过 Agent Registry 发现 Agent Card",
+        "把法务 agent 的源码复制进采购仓库"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A2A 通过标准 Agent Card、OAuth 2.0 认证和 Agent Registry 发现机制完成跨团队委派，双方无须使用相同框架或耦合内部实现。",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m1-030",
+      "domain": "custom-agents",
+      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "type": "single",
+      "prompt": "A2A 委派中，远端合规 agent 因缺少供应商税号而返回 `input-required`。编排器该怎样响应？",
+      "options": [
+        "随机生成九位税号，悄悄重新提交",
+        "立即循环重发相同的不完整请求体",
+        "当成永久故障，丢弃用户会话",
+        "暂停任务，请用户补充税号后继续"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A2A 的 input-required 表示远端需要更多信息或用户批准。编排器应向用户明确提出请求，收齐所需输入后再恢复任务。",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m1-031",
+      "domain": "custom-agents",
+      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "type": "single",
+      "prompt": "两个平级 A2A agent 意外地把任务反复委派给彼此。哪组控制能阻止无限循环？",
+      "options": [
+        "严格限制委派深度，为每个任务设置超时预算",
+        "将 Cloud Run 每实例并发上限调到一万",
+        "在 Agent Registry 中取消两个 agent 间的 OAuth 2.0 权限限制",
+        "对 Agent Card 禁用 HTTPS，让失败更快返回"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "限制最大委派深度（如 max_depth <= 3）并为每个任务设置超时预算，就能在循环委派耗尽 token 和算力之前停止执行。",
+      "references": [
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m1-032",
+      "domain": "custom-agents",
+      "objective": "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
+      "type": "single",
+      "prompt": "一项能力应该用 MCP 暴露，还是通过 A2A 委派？最清晰的架构边界是什么？",
+      "options": [
+        "简单数据库查询都用 A2A，MCP 只处理人工聊天",
+        "确定性工具和数据走 MCP，自主工作的平级 agent 走 A2A",
+        "MCP 只用于 GPU，A2A 只用于线上服务的静态 HTML 文件",
+        "不用这两套协议，在 prompt 中硬编码底层套接字调用"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "MCP 统一 agent 调用确定性工具和数据源的方式；A2A 统一独立 agent 之间的任务委派方式，各方保留自己的推理循环。",
+      "references": [
+        "certifications/google/lessons/25-mcp-tool-contracts",
+        "certifications/google/lessons/29-a2a-delegation"
+      ]
+    },
+    {
+      "id": "google-paa-m1-033",
+      "domain": "custom-agents",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "type": "single",
+      "prompt": "第三方工单 API 每次都返回 40 KB 的 HTML 样板内容，挤占模型上下文。应该在哪里删掉无关字段？",
+      "options": [
+        "不精简工具输出，直接缩小上下文窗口",
+        "将整段 40 KB HTML 永久存进 Memory Bank",
+        "在 ADK 的 after_tool_callback 中筛选，只留下所需字段",
+        "让用户读完回答后手动清除所有生产 Google Cloud 项目中的 HTML 标签"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在 after_tool_callback 或 MCP 服务器响应中只保留必要字段，能把嘈杂的 HTML 挡在模型上下文之外，改善推理并节省 token。",
+      "references": [
+        "certifications/google/lessons/26-adk-agent-development",
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "google-paa-m1-034",
+      "domain": "custom-agents",
+      "objective": "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
+      "type": "single",
+      "prompt": "将对话事实写入 Memory Bank 长期保存前，哪一步能保护受监管行业的客户？",
+      "options": [
+        "原样记录完整信用卡号，方便下月付款",
+        "关闭所有客户租户临时会话状态的过期机制",
+        "把所有租户的事实合并到企业共用的全局键下",
+        "清除个人敏感信息和密钥，只保留获准长期保存的属性"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "将会话信息转入长期记忆前，应剔除个人身份信息，避免社保号、卡号等受监管的标识跨会话长期留存。",
+      "references": [
+        "certifications/google/lessons/27-state-and-sessions",
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-035",
+      "domain": "evaluation-deployment",
+      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "type": "single",
+      "prompt": "Python ADK agent 在预发布环境正常，但未锁定的间接依赖一夜之间发布了不兼容版本，导致生产故障。哪条打包规则可以预防？",
+      "options": [
+        "锁定依赖的精确版本，并按不可变的 sha256 摘要部署产物",
+        "只要是小版本更新就跳过预发布冒烟测试",
+        "生产容器启动时直接执行 pip install --upgrade，跳过预发布和自动评测",
+        "从开发者笔记本直接部署，不经过 Artifact Registry"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "用锁文件固定直接和间接依赖版本，再按不可变 sha256 摘要部署，就能保证线上运行的是预发布环境验证过的同一份构建产物。",
+      "references": [
+        "certifications/google/lessons/30-agent-runtime-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m1-036",
+      "domain": "evaluation-deployment",
+      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "type": "single",
+      "prompt": "团队在 Cloud Run 上部署独立 TypeScript MCP 服务器，要查询私有 Cloud SQL 库，且只允许 ADK agent 调用。应选哪种配置？",
+      "options": [
+        "设置 --allow-unauthenticated，并在线上向 0.0.0.0/0 开放 Cloud SQL",
+        "要求 IAM 调用方认证，使用直接 VPC 出站访问并挂载 Secret Manager 密钥",
+        "用 Dockerfile 的 ENV 指令明文写入数据库密码",
+        "即使冷启动 SLO 为 300 毫秒也将 min_instances 设为零"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IAM 调用认证阻止未授权访问，直接 VPC 出站可在没有公网 IP 的情况下访问私有 Cloud SQL，Secret Manager 在运行时安全注入凭据。",
+      "references": [
+        "certifications/google/lessons/31-cloud-run-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m1-037",
+      "domain": "evaluation-deployment",
+      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "type": "single",
+      "prompt": "在什么情况下，架构师应为 agent 工作负载选择 GKE，而不是 Agent Runtime 或 Cloud Run？",
+      "options": [
+        "通过 Cloud CDN 分发静态 Markdown 文档页面时",
+        "只要原型是常规调用 Gemini 的单个 ADK agent",
+        "需要自托管 GPU 开放模型或运行 gVisor 编程沙箱时",
+        "团队希望完全不管理 Kubernetes 节点池时"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "自托管模型可能需要定制 GPU 节点池，运行不可信代码的沙箱也可能需要 gVisor Pod 这类内核级隔离，此时才值得承担 GKE 的管理成本。",
+      "references": [
+        "certifications/google/lessons/30-agent-runtime-deployment"
+      ]
+    },
+    {
+      "id": "google-paa-m1-038",
+      "domain": "evaluation-deployment",
+      "objective": "构建含标准样本、留出样本和对抗样本的评估套件，加入轨迹断言和经过校准的评分细则",
+      "type": "single",
+      "prompt": "团队连续两周在同一组 50 个用例上调 prompt，本地得分达 99%，但线上表现骤降。评测设计有什么问题？",
+      "options": [
+        "预发布时加入了对抗性 prompt 注入测试",
+        "用确定性的单元测试校验 JSON 输出结构",
+        "上线前要求安全硬约束的通过率达到 100%",
+        "反复拿唯一的数据集调优，没有留出独立测试样本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "反复针对同一组用例修改 prompt 容易过拟合。上线前用没参与过调优的留出样本评测，才能判断它对新请求的泛化能力。",
+      "references": [
+        "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+      ]
+    },
+    {
+      "id": "google-paa-m1-039",
+      "domain": "evaluation-deployment",
+      "objective": "构建含标准样本、留出样本和对抗样本的评估套件，加入轨迹断言和经过校准的评分细则",
+      "type": "single",
+      "prompt": "团队用 Gen AI Evaluation Service 中的 LLM 自动评分器判断客服回答的细微质量差异。把评分当作发布条件前必须验证什么？",
+      "options": [
+        "用人工评分校准自动评分器，并验证二者高度一致",
+        "启用自动评分器后关闭确定性执行轨迹检查",
+        "只要平均回答长度增加，自动评分器就放行发布",
+        "让评分器使用和生产 agent 一模一样的 prompt"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按评分细则打分的模型需要和领域专家的判断对齐，例如检查 Cohen's kappa 是否达到 0.75，才能让自动评分可靠反映人工评价。",
+      "references": [
+        "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics",
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "google-paa-m1-040",
+      "domain": "evaluation-deployment",
+      "objective": "构建含标准样本、留出样本和对抗样本的评估套件，加入轨迹断言和经过校准的评分细则",
+      "type": "multiple",
+      "prompt": "生产 agent 的 Gen AI Evaluation 流水线应把哪两项作为发布门槛？",
+      "options": [
+        "排除所有对抗样本，让 CI 一直通过",
+        "对执行轨迹做断言，核验必需工具的调用顺序和参数",
+        "所有确定性的安全和策略硬约束都要 100% 通过",
+        "只发不阻断的告警，出错的 prompt 仍可合并"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "上线前必须通过全部安全硬约束。还要用确定性轨迹断言检查工具调用次序，并确认参数符合规定的 schema。",
+      "references": [
+        "certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics"
+      ]
+    },
+    {
+      "id": "google-paa-m1-041",
+      "domain": "evaluation-deployment",
+      "objective": "使用 OpenTelemetry、Cloud Trace 和可阻止发布的 Cloud Build 检查排查生产回归问题",
+      "type": "single",
+      "prompt": "一个 agent 要依次调用 Agent Runtime、Agent Search 和 Cloud Run 上的 MCP 服务器，偶尔出现 9 秒的延迟尖峰。怎样最快找出慢在哪一层？",
+      "options": [
+        "将客户未经脱敏的 OAuth 令牌写入浏览器控制台",
+        "逐跳传递 W3C traceparent，在 Cloud Trace 中关联各段耗时",
+        "不查监控数据，每小时重启一次 Cloud Run 实例",
+        "随机改写 ADK 的系统 prompt，直到延迟下降"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "让 ADK、Agent Search、MCP 和 A2A 逐跳传递 OpenTelemetry 的 W3C traceparent 请求头，便能在 Cloud Trace 的同一张瀑布图上看出哪一步最耗时。",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m1-042",
+      "domain": "evaluation-deployment",
+      "objective": "使用 OpenTelemetry、Cloud Trace 和可阻止发布的 Cloud Build 检查排查生产回归问题",
+      "type": "single",
+      "prompt": "生产环境的 agent 曾把退款请求发错地方。修复后，怎样避免今后修改 prompt 时重现这个问题？",
+      "options": [
+        "在团队群里提一次这起事故，然后关闭工单",
+        "把含有客户个人信息的原始对话存入公开 Git 仓库",
+        "在 Cloud Build 的 CI 流程中加入匿名回归用例，未通过则阻止发布",
+        "凡是涉及 prompt 的拉取请求，都关闭执行轨迹评估"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "把每次生产故障提炼成最小的匿名回归用例，交给 Cloud Build 自动评估。只要相同问题再现，流程就会阻止变更上线。",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m1-043",
+      "domain": "evaluation-deployment",
+      "objective": "使用 OpenTelemetry、Cloud Trace 和可阻止发布的 Cloud Build 检查排查生产回归问题",
+      "type": "single",
+      "prompt": "把 OpenTelemetry 的跟踪片段和日志导出到 Cloud Trace 与 Cloud Logging 之前，必须怎样处理遥测数据？",
+      "options": [
+        "删除 error_code 和 latency_ms 字段以节省存储空间",
+        "把客户信用卡明文写进跟踪属性，方便搜索",
+        "保留持有者令牌的授权头，方便工程师回放会话",
+        "对个人身份信息脱敏，并移除授权请求头"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "导出前应遮蔽个人身份信息，去掉携带令牌或 Cookie 的请求头。保留 token_count、latency_ms、tool_name、error_code 等不敏感的诊断字段。",
+      "references": [
+        "certifications/google/lessons/33-regression-testing-and-trace-debugging"
+      ]
+    },
+    {
+      "id": "google-paa-m1-044",
+      "domain": "evaluation-deployment",
+      "objective": "通过上下文缓存、硬性预算、服务水平目标（SLO）和金丝雀发布自动回滚来优化时延与成本",
+      "type": "single",
+      "prompt": "Cloud Run 灰度发布时，新版 agent 只接收 10% 的流量，单次请求的 token 费用却翻倍，p95 延迟也超过了服务目标。该怎么做？",
+      "options": [
+        "立即自动回滚，把流量切回上一个稳定版本",
+        "先关闭 Cloud Monitoring 告警，等下周五迭代结束再说",
+        "将新版流量提高到 100%，从线上客户请求中收集更多计费样本",
+        "把 max_turns_per_request 提到 100，让慢循环跑完"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "灰度发布就是为了限制故障影响范围。只要监控发现错误率、延迟或成本超过了约定的服务目标，就应立即把流量切回稳定版本。",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m1-045",
+      "domain": "evaluation-deployment",
+      "objective": "通过上下文缓存、硬性预算、服务水平目标（SLO）和金丝雀发布自动回滚来优化时延与成本",
+      "type": "single",
+      "prompt": "财务副总裁想知道，哪个客户租户的哪个 agent 导致 Gemini 的 token 费用一夜之间增加了 4,000 美元。怎样埋点才能马上查清？",
+      "options": [
+        "关闭上下文缓存，让每次请求都按完整 prompt 计费",
+        "每次推理都附上 tenant_id 和 agent_id 两个归属标签",
+        "等月底再看 Google Cloud 的月度账单总额",
+        "统计所有生产项目的 Git 仓库里有多少个 Python 文件"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "每次调用 Gemini 都带上 tenant_id 和 agent_id，并在账单导出数据中保留标签。这样财务和运维人员就能按租户、按 agent 追查费用。",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m1-046",
+      "domain": "evaluation-deployment",
+      "objective": "通过上下文缓存、硬性预算、服务水平目标（SLO）和金丝雀发布自动回滚来优化时延与成本",
+      "type": "single",
+      "prompt": "下游 ERP 接口宕机，agent 不断重试工具调用，耗尽了请求预算。哪种控制能同时限制延迟和开销？",
+      "options": [
+        "把 Cloud Run 每轮请求的超时时间延长到 60 分钟",
+        "重试时一律改用更大的推理模型，不做固定规则检查",
+        "启用熔断器，并严格限制轮数、token 用量和费用",
+        "下游故障期间取消单次请求的 token 和金额上限"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "熔断器能在后端异常时快速拒绝调用，不让请求卡在重试上。再限制每个请求的轮数、token 和金额，就能控制最坏情况下的延迟和开销。",
+      "references": [
+        "certifications/google/lessons/34-latency-cost-and-rollout-controls"
+      ]
+    },
+    {
+      "id": "google-paa-m1-047",
+      "domain": "security-governance",
+      "objective": "使用专用 Agent Identity、最小权限 IAM、PAB 和 VPC-SC，并将实际权限限定在与调用方权限的交集内",
+      "type": "single",
+      "prompt": "生产 agent 的身份已经按最小权限分配了 IAM 角色，安全架构师为什么还要为它绑定主体访问边界（PAB）策略？",
+      "options": [
+        "PAB 能自动修复 CI 中失败的 Python 单元测试",
+        "PAB 能替代 Cloud Run 的 HTTPS 端点所用的 TLS 加密",
+        "跳过预发布和自动评估，就无法给 Google Cloud 服务账号分配 IAM 角色",
+        "即使误授了宽泛角色，也能限定该身份最多可访问哪些项目"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "主体访问边界从组织层面划定了 agent 身份可以触及的资源范围。即便团队误授了权限过大的 IAM 角色，影响范围仍受这道边界限制。",
+      "references": [
+        "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-048",
+      "domain": "security-governance",
+      "objective": "使用专用 Agent Identity、最小权限 IAM、PAB 和 VPC-SC，并将实际权限限定在与调用方权限的交集内",
+      "type": "single",
+      "prompt": "受监管项目中的 agent 已被入侵，正试图把 BigQuery 表复制到攻击者的外部 Cloud Storage 存储桶。哪项措施能阻止数据外泄？",
+      "options": [
+        "用 VPC Service Controls 把 BigQuery 和 Cloud Storage 纳入服务边界",
+        "在线上 agent 的客户欢迎语中加一句礼貌的警告",
+        "把 agent 的上下文缓存有效期延长到 24 小时",
+        "把 agent 的 Python 运行环境从 3.12 换成 3.11"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VPC Service Controls 可为 BigQuery、Cloud Storage 和 Vertex AI 等 API 划定服务边界。即使凭据有效，也不能擅自把数据传到边界外的项目。",
+      "references": [
+        "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-049",
+      "domain": "security-governance",
+      "objective": "使用专用 Agent Identity、最小权限 IAM、PAB 和 VPC-SC，并将实际权限限定在与调用方权限的交集内",
+      "type": "single",
+      "prompt": "12 个企业 agent 共用一个拥有 `roles/editor` 的服务账号。身份管理最应优先整改哪一项？",
+      "options": [
+        "将共享账号从 roles/editor 提升到 roles/owner",
+        "为每个 agent 分配独立身份，仅授予所需资源上的有限角色",
+        "把共享服务账号的 JSON 密钥放进 Git 仓库",
+        "关闭 Cloud Audit Logs，省去区分共享账号操作来源的麻烦"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "独立的 Agent Identity 配合资源级最小 IAM 权限，既能限制单个 agent 出问题时的影响范围，也能在 Cloud Audit Logs 里分清每次操作是谁做的。",
+      "references": [
+        "certifications/google/lessons/35-agent-identity-and-policy-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-050",
+      "domain": "security-governance",
+      "objective": "使用 Model Armor、Cloud DLP、Secret Manager 和客户管理的加密密钥（CMEK）防范提示注入与数据泄露",
+      "type": "single",
+      "prompt": "客服 agent 已用 Model Armor 检查用户 prompt，但检索到的供应商网页里藏着恶意指令，仍然劫持了工具调用。漏了哪一步？",
+      "options": [
+        "启用网页检索时应该关闭 Model Armor",
+        "应该提高采样温度，让 agent 忽略网页文字",
+        "还要用 Model Armor 检查检索文档和工具返回的内容",
+        "应将供应商网页视为系统级指令，跳过固定规则检查"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "间接 prompt 注入会藏在检索回来的外部内容里。除了用户输入，Model Armor 模板还要检查检索结果和工具输出，并配合按固定规则校验调用的工具回调。",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-051",
+      "domain": "security-governance",
+      "objective": "使用 Model Armor、Cloud DLP、Secret Manager 和客户管理的加密密钥（CMEK）防范提示注入与数据泄露",
+      "type": "single",
+      "prompt": "医疗机构的合规负责人要求组织能自行轮换和吊销 agent 存储桶及检索索引所用的加密密钥。哪项措施符合要求？",
+      "options": [
+        "把明文文件放入公开的 Cloud Storage 存储桶",
+        "关闭 Cloud Logging，确保不记录加密载荷",
+        "在 agent 的系统 prompt 里嵌入共享 AES 密钥",
+        "在 Cloud KMS 中启用客户管理的加密密钥（CMEK）"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "通过 Cloud KMS 使用客户管理的加密密钥（CMEK），受监管机构就能自行控制静态数据的密钥轮换、访问策略和密钥吊销。",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries"
+      ]
+    },
+    {
+      "id": "google-paa-m1-052",
+      "domain": "security-governance",
+      "objective": "使用 Model Armor、Cloud DLP、Secret Manager 和客户管理的加密密钥（CMEK）防范提示注入与数据泄露",
+      "type": "multiple",
+      "prompt": "哪两项措施能防止客户的美国社会安全号码和运行时 API 密钥从 prompt 或监控日志中泄露？",
+      "options": [
+        "将运行时凭据存入 Secret Manager，绝不写入系统 prompt",
+        "记录日志前，用 Sensitive Data Protection（Cloud DLP）对个人信息去标识化",
+        "把 OAuth 客户端密钥贴进系统指令，加快工具调用",
+        "在生产环境的 Model Armor 模板中关闭敏感数据检测"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Cloud DLP 可在写入 prompt 或日志前识别并遮蔽受监管的个人信息。Secret Manager 则只在工具执行时注入凭据，即使 prompt 被套取，密钥也不会随之泄露。",
+      "references": [
+        "certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries",
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m1-053",
+      "domain": "security-governance",
+      "objective": "实施绑定请求内容的人工在环（HITL）审批、锁定保留期限的 Cloud Audit Logs 和紧急停用开关",
+      "type": "single",
+      "prompt": "运维 agent 提议删除一个数据库副本，并向人请求批准。为什么要将审批令牌绑定到这次操作载荷的精确哈希值，并且只让它短期有效？",
+      "options": [
+        "防止篡改或重放的工具调用沿用之前的批准",
+        "让 agent 从此能随意删除所有生产项目中的其他数据库",
+        "让工程师点击批准后就能绕过 Cloud Audit Logs",
+        "取消数据库管理 API 的 IAM 权限要求"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "哈希值把人工授权限定在已批准的具体操作及参数上，载荷一变就无法匹配。较短的有效期则能限制旧授权被重放的时间窗口。",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m1-054",
+      "domain": "security-governance",
+      "objective": "实施绑定请求内容的人工在环（HITL）审批、锁定保留期限的 Cloud Audit Logs 和紧急停用开关",
+      "type": "single",
+      "prompt": "审计人员需要能查出篡改的证据，以确认过去 12 个月里 agent 读取了哪些企业记录。应该怎样配置日志？",
+      "options": [
+        "为节省磁盘空间，90 天后停止导出审计日志",
+        "启用数据访问审计日志，并导出到锁定了保留策略的存储空间",
+        "只依靠容器本地内存中的管理员活动日志",
+        "在团队可编辑的文件夹里保存未脱敏的对话截图"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据访问审计日志能记录管理员活动日志遗漏的读取操作。将其导出到启用 Bucket Lock 的 Cloud Storage 存储桶，可按合规要求保留一次写入、多次读取的记录。",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance"
+      ]
+    },
+    {
+      "id": "google-paa-m1-055",
+      "domain": "security-governance",
+      "objective": "实施绑定请求内容的人工在环（HITL）审批、锁定保留期限的 Cloud Audit Logs 和紧急停用开关",
+      "type": "single",
+      "prompt": "上游架构变更导致生产 agent 开始错误地停用账号。哪种治理措施能在 30 秒内叫停写操作？",
+      "options": [
+        "等待 15 分钟，让 CI/CD 重新构建并部署全部代码",
+        "删除整个组织的 Google Cloud 结算账号",
+        "触发运行时工具熔断器，并打开 Agent Registry 的紧急停用开关",
+        "发邮件提醒用户暂时别打开聊天窗口"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "运行时工具熔断器或功能开关能在几秒内叫停写操作。再在 Agent Registry 中停用 agent，并配置 IAM 拒绝策略，等策略传播完成后继续兜底。",
+      "references": [
+        "certifications/google/lessons/37-human-approval-auditability-and-governance",
+        "certifications/google/lessons/38-architect-capstone-deployed-adk-mcp"
+      ]
+    }
+  ]
+}
