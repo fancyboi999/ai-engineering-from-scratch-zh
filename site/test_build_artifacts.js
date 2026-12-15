@@ -536,9 +536,31 @@ test('built pages, nested manual sections and the lesson loader carry content ca
   assert.ok(fs.readFileSync(lesson, 'utf8').includes(`certification-data.js?v=${sharedScriptVersion('certification-data.js', dir)}'`), 'changed content must change the loader key');
 });
 
+test('prerendered supplemental lessons request an existing site-root bundle only in track context', () => {
+  const route = '/lessons/11-llm-engineering/14-model-context-protocol/';
+  const html = fs.readFileSync(path.join(__dirname, route, 'index.html'), 'utf8');
+  const loader = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1])
+    .find(source => source.includes('window.__AIFS_CERTIFICATION_DATA_READY ='));
+  assert.ok(loader, 'built lesson must contain the conditional loader');
+  for (const search of ['', '?fromTrack=google-paa', '?track=google-paa']) {
+    const requests = [];
+    const location = new URL(route + search, 'https://aieng-zh.cn');
+    const document = {
+      createElement: tag => { assert.equal(tag, 'script'); return {}; },
+      head: { appendChild: script => { requests.push(new URL(script.src, location).pathname); script.onload(); } },
+    };
+    vm.runInNewContext(loader, { window: { location }, document, URLSearchParams });
+    assert.equal(requests.length, search ? 1 : 0);
+    for (const request of requests) {
+      assert.match(request, /^\/certification-[a-z-]+\.js$/);
+      assert.ok(fs.existsSync(path.join(__dirname, request)), request);
+    }
+  }
+});
+
 test('generated manual sections and the lesson reader load the current data bundles', () => {
   const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
-  assert.ok(lessonHtml.includes(`script.src = 'certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
+  assert.ok(lessonHtml.includes(`script.src = '/certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
   const sectionRoot = path.join(__dirname, 'manual');
   if (!fs.existsSync(sectionRoot)) return;
   const pages = fs.readdirSync(sectionRoot, { recursive: true }).filter(name => name.endsWith('.html'));

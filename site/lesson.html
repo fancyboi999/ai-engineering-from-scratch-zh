@@ -3183,7 +3183,7 @@
 
       window.__AIFS_CERTIFICATION_DATA_READY = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = 'certification-data.js?v=d054d7a59024';
+        script.src = '/certification-data.js?v=d054d7a59024';
         script.onload = resolve;
         script.onerror = function () { reject(new Error('certification-data.js 加载失败')); };
         document.head.appendChild(script);
