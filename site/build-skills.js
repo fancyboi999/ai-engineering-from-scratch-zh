@@ -55,6 +55,7 @@ const GROUPS = [
     skills: {
       'claude-certification': { line: '指导四条独立的 Claude 认证备考路线：选择路线、逐课学习、运行实验、参加模拟考试。', say: ['准备 Claude 认证', '继续我的认证备考'], writes: 'CLAUDE-CERTIFICATION.md' },
       'mcpa-certification': { line: '指导 Model Context Protocol Associate 考试备考，提供课程、实践实验和带反馈的练习题。', say: ['准备 MCPA', 'MCPA 模拟考试'], writes: 'MCPA-CERTIFICATION.md' },
+      'google-certification': { line: '按 Google Cloud 考试路线学习，运行本地实验、诊断薄弱考点并练习完整模拟卷。', say: ['准备 Google Cloud 认证', '继续云架构师备考'], writes: 'GOOGLE-CERTIFICATION.md' },
       'aws-certification': { line: '识别 AWS 考试版本，逐节完成无需云账号的本地基础实验。', say: ['准备 AWS 认证', '从 AWS 基础课开始'], writes: 'AWS-CERTIFICATION.md' },
     },
   },

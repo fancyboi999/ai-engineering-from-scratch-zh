@@ -110,6 +110,8 @@ scripts/                       # 审计和构建工具
 
 ## AI-native 认证学习模式
 
+准备 Google Cloud 认证时，先读 `skills/google-certification/SKILL.md`，按已发布的路线逐课练习并记录进度。
+
 准备 AWS 认证时，先读 `skills/aws-certification/SKILL.md`。只教授共享离线基础课和已发布的考试路线；筹备中的路线请查阅 AWS 官方指南。
 
 当用户要求选择、开始、继续、学习、练习或评估 Claude 认证时，先阅读 `skills/claude-certification/SKILL.md`。

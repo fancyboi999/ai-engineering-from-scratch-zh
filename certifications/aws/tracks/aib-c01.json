@@ -163,6 +163,16 @@
       "path": "certifications/claude/lessons/07-workflow-design-and-human-handoffs",
       "label": "工作流设计与人工交接",
       "reason": "进一步练习区分助手与复核人员职责的设计模式。"
+    },
+    {
+      "path": "certifications/google/lessons/31-use-case-and-workflow-prioritization",
+      "label": "应用场景与工作流优先级",
+      "reason": "试用另一种优先级排序模型；Google 产品选型不在这门 AWS 考试的范围内。"
+    },
+    {
+      "path": "certifications/google/lessons/33-business-value-and-success-metrics",
+      "label": "业务价值与成功指标",
+      "reason": "换个场景，练习如何权衡基线和运行成本。"
     }
   ],
   "assessments": [
