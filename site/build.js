@@ -2681,9 +2681,8 @@ function writeLlms(phases, glossaryCount, artifactCount, certifications, learnin
       out += `\n`;
     }
     for (const lesson of Object.values(certifications.lessonsByPath)) {
-      // 与站点地图使用同一个地址（带首个 track），llms 才能逐页覆盖站点地图。
-      const track = lesson.trackIds && lesson.trackIds[0];
-      out += `- [${lesson.name}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}${track ? `&track=${encodeURIComponent(track)}` : ''}) · [raw](${rawOrigin}/${lesson.path}/docs/zh.md)`;
+      // 一课可能被多条路线引用；索引和站点地图都使用不含 track 的规范地址。
+      out += `- [${lesson.name}](${SITE_ORIGIN}/lesson?path=${encodeURIComponent(lesson.path)}) · [raw](${rawOrigin}/${lesson.path}/docs/zh.md)`;
       if (lesson.summary) out += ` — ${lesson.summary}`;
       out += `\n`;
     }

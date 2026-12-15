@@ -1043,6 +1043,13 @@ test('course canonical URLs, prerendered pages, sitemap.xml, llms.txt, and OG ca
   assert.doesNotMatch(llms, /https:\/\/aieng-zh\.cn\/learn\//);
   assert.doesNotMatch(llmsFull, /https:\/\/aieng-zh\.cn\/learn\//);
 
+  const certLinks = [...sitemap.matchAll(/<loc>([^<]+\/lesson\?path=certifications%2F[^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.ok(certLinks.length > 0);
+  for (const link of certLinks) {
+    assert.ok(!link.includes('track='), link);
+    assert.ok(llmsFull.includes('](' + link + ')'), link);
+  }
+
   const samplePath = 'phases/00-setup-and-tooling/01-dev-environment';
   const expectedPath = '/lessons/00-setup-and-tooling/01-dev-environment/';
   const expectedCanonical = 'https://aieng-zh.cn' + expectedPath;

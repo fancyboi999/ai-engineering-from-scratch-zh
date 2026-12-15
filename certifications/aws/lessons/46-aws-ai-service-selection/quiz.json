@@ -7,9 +7,9 @@
       "stage": "pre",
       "question": "哪项服务可以从扫描表单里提取字段？",
       "options": [
-        "Amazon Transcribe",
-        "Amazon Textract",
         "Amazon Polly",
+        "Amazon Textract",
+        "Amazon Transcribe",
         "Amazon Translate"
       ],
       "correct": 1,
@@ -20,9 +20,9 @@
       "question": "按样例 1 的输入（task = extract document fields），「适用服务」应显示什么？",
       "options": [
         "Textract",
-        "未知",
         "Bedrock",
-        "已阻止"
+        "已阻止",
+        "未知"
       ],
       "correct": 0,
       "explanation": "按实验规则，这组输入会返回 Textract。与表中其他样例对比，找出哪个输入改变了决策。"
@@ -32,8 +32,8 @@
       "question": "哪项服务提供托管的多种基础模型访问能力？",
       "options": [
         "Amazon Macie",
-        "Amazon Rekognition",
         "AWS Config",
+        "Amazon Rekognition",
         "Amazon Bedrock"
       ],
       "correct": 3,
@@ -43,8 +43,8 @@
       "stage": "check",
       "question": "按样例 2 的输入（task = transcribe audio），「适用服务」应显示什么？",
       "options": [
-        "没有结果",
         "Quick",
+        "没有结果",
         "Transcribe",
         "Comprehend"
       ],
@@ -55,8 +55,8 @@
       "stage": "post",
       "question": "哪项服务提供用于调研和编写报告的托管 AI 工作区？",
       "options": [
-        "Amazon Rekognition",
         "Amazon SageMaker AI",
+        "Amazon Rekognition",
         "Amazon CloudWatch",
         "Amazon Quick"
       ],
@@ -68,9 +68,9 @@
       "question": "团队想在托管工作区中调研已连接的来源，适合用什么？",
       "options": [
         "Quick",
+        "Transcribe",
         "没有结果",
-        "Comprehend",
-        "Transcribe"
+        "Comprehend"
       ],
       "correct": 0,
       "explanation": "Quick 是托管工作区；其他列出的服务用于分析现有文本或转写音频。"

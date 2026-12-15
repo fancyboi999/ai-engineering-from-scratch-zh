@@ -8,9 +8,9 @@
       "question": "企业想根据已标注工单，把新工单分到固定队列。这是什么任务？",
       "options": [
         "分类",
+        "聚类",
         "摘要",
-        "回归",
-        "聚类"
+        "回归"
       ],
       "correct": 0,
       "explanation": "分类根据有标签的样例学习，预测输入属于哪个已知类别。"
@@ -19,10 +19,10 @@
       "stage": "check",
       "question": "按样例 1 的输入（rule sufficient = True; output = category; labels = True），「处理方法」应显示什么？",
       "options": [
-        "没有结果",
+        "已阻止",
         "未知",
         "rules",
-        "已阻止"
+        "没有结果"
       ],
       "correct": 2,
       "explanation": "按实验规则，这组输入会返回 rules。与表中其他样例对比，找出哪个输入改变了决策。"
@@ -67,9 +67,9 @@
       "stage": "post",
       "question": "按样例 6 的输入（rule sufficient = False; output = category; labels = False），「处理方法」应显示什么？",
       "options": [
-        "未评估",
-        "regression",
         "classification",
+        "regression",
+        "未评估",
         "collect labels"
       ],
       "correct": 3,

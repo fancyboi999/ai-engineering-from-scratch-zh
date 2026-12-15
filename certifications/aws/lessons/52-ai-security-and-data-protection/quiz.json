@@ -20,9 +20,9 @@
       "question": "按样例 1 的输入（requested action = read; resource = public; grants = {('read', 'public')}; data allowed = True），「请求是否获准」应显示什么？",
       "options": [
         "True",
-        "False",
+        "Error",
         "未评估",
-        "Error"
+        "False"
       ],
       "correct": 0,
       "explanation": "按实验规则，这组输入会返回 True。与表中其他样例对比，找出哪个输入改变了决策。"
@@ -31,8 +31,8 @@
       "stage": "check",
       "question": "传输加密保护什么？",
       "options": [
-        "此前审批的有效性",
         "使用全部存储数据的权利",
+        "此前审批的有效性",
         "通过连接传输的数据",
         "模型的预期使用场景"
       ],
@@ -43,9 +43,9 @@
       "stage": "check",
       "question": "按样例 2 的输入（requested action = write; resource = public; grants = {('read', 'public')}; data allowed = True），「请求是否获准」应显示什么？",
       "options": [
+        "Error",
         "未评估",
         "True",
-        "Error",
         "False"
       ],
       "correct": 3,
@@ -55,9 +55,9 @@
       "stage": "post",
       "question": "Bedrock 敏感信息过滤器可以做什么？",
       "options": [
-        "授予数据读取权限",
-        "代替所有合规审查",
         "验证每份文档的所有权",
+        "代替所有合规审查",
+        "授予数据读取权限",
         "减少敏感内容暴露"
       ],
       "correct": 3,
@@ -67,8 +67,8 @@
       "stage": "post",
       "question": "按样例 5 的输入（requested action = read; resource = public; grants = {}; data allowed = True），「请求是否获准」应显示什么？",
       "options": [
-        "Error",
         "未评估",
+        "Error",
         "False",
         "True"
       ],

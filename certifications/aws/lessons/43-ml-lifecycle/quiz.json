@@ -8,8 +8,8 @@
       "question": "训练完成后、部署之前要做什么？",
       "options": [
         "评测",
-        "账单复核",
         "漂移监控",
+        "账单复核",
         "实时推理"
       ],
       "correct": 0,
@@ -20,8 +20,8 @@
       "question": "按样例 1 的输入（data ready = False; trained = False; accepted = False; deployed = False; drift = False），「下一阶段」应显示什么？",
       "options": [
         "evaluate",
-        "未评估",
         "没有结果",
+        "未评估",
         "prepare data"
       ],
       "correct": 3,
@@ -33,8 +33,8 @@
       "options": [
         "输入模式改变",
         "所有预测都错了",
-        "主机已被加密",
-        "模型已重新训练"
+        "模型已重新训练",
+        "主机已被加密"
       ],
       "correct": 0,
       "explanation": "漂移指输入模式改变，说明值得调查，不代表每项预测都错了。"
@@ -43,10 +43,10 @@
       "stage": "check",
       "question": "按样例 2 的输入（data ready = True; trained = False; accepted = False; deployed = False; drift = False），「下一阶段」应显示什么？",
       "options": [
-        "deploy",
+        "未知",
         "train",
-        "monitor",
-        "未知"
+        "deploy",
+        "monitor"
       ],
       "correct": 1,
       "explanation": "按实验规则，这组输入会返回 train。与表中其他样例对比，找出哪个输入改变了决策。"
@@ -55,8 +55,8 @@
       "stage": "post",
       "question": "哪个 AWS 平台支持自定义训练和部署？",
       "options": [
-        "Amazon Macie",
         "Amazon Polly",
+        "Amazon Macie",
         "SageMaker AI",
         "AWS Config"
       ],

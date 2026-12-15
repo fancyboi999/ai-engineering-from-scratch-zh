@@ -7,9 +7,9 @@
       "stage": "pre",
       "question": "检索在生成之前加入了什么？",
       "options": [
+        "训练检查点",
         "额外的 IAM 授权",
         "新的模型权重",
-        "训练检查点",
         "外部来源的资料"
       ],
       "correct": 3,
@@ -21,8 +21,8 @@
       "options": [
         "['policy']",
         "未知",
-        "没有结果",
-        "['current']"
+        "['current']",
+        "没有结果"
       ],
       "correct": 0,
       "explanation": "按实验规则，这组输入会返回 ['policy']。与表中其他样例对比，找出哪个输入改变了决策。"
@@ -43,9 +43,9 @@
       "stage": "check",
       "question": "按样例 2 的输入（records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'guest'}），「可用证据」应显示什么？",
       "options": [
+        "已阻止",
         "未知",
         "['policy']",
-        "已阻止",
         "[]"
       ],
       "correct": 3,
@@ -56,9 +56,9 @@
       "question": "没有合格来源时，哪种做法合适？",
       "options": [
         "给出笃定的政策文本",
-        "忽略用户访问权限",
+        "编造看似可信的来源",
         "说明当前限制",
-        "编造看似可信的来源"
+        "忽略用户访问权限"
       ],
       "correct": 2,
       "explanation": "证据缺失或不可访问时，系统应拒答或转给能核实答案的人。"
@@ -67,10 +67,10 @@
       "stage": "post",
       "question": "按样例 5 的输入（records = [('draft', 'return', 'private'), ('current', 'return', 'staff')]; query = return; allowed = {'staff'}），「可用证据」应显示什么？",
       "options": [
-        "['policy']",
+        "没有结果",
         "['current']",
         "未评估",
-        "没有结果"
+        "['policy']"
       ],
       "correct": 1,
       "explanation": "按实验规则，这组输入会返回 ['current']。与表中其他样例对比，找出哪个输入改变了决策。"

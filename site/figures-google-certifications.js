@@ -493,7 +493,7 @@
       b: { label: '工程能力', defaultValue: 45 },
       choices: [
         { name: 'Workspace / NotebookLM', base: 74, a: -42, b: -26, why: '无需自写代码即可完成日常办公和有来源依据的调研。' },
-        { name: 'Gemini Enterprise / API', base: 62, a: 8, b: 6, why: '少量工程投入即可实现企业搜索、无代码 agent 或预训练 API 调用。' },
+        { name: '企业搜索或 API', base: 62, a: 8, b: 6, why: 'Gemini Enterprise 或预训练 API 只需少量工程投入，适合企业搜索、无代码 agent 或直接调用模型。' },
         { name: 'Agent Platform', base: 44, a: 44, b: 36, why: '适合定制多模态应用、专用 RAG API 和受治理的生产端点。' }
       ],
       formula: '层级 = argmax(定制匹配度, 工程能力)'
