@@ -189,6 +189,24 @@ test('section routes keep stable paths and provide a lastmod date for every docu
   assert.equal(manuals.sectionHref(manual, '#missing'), null);
 });
 
+test('chapter links target the full manual part or reference with exactly one fragment', () => {
+  const manual = manuals.loadManual(fixture({
+    'manual.json': manifest({ status: 'ready' }),
+    'README.md': '# Demo manual\n',
+    'sections/1-1-intro.md': SECTION.replace('Your test needs a manual.', '[Part 1](#p-1) and [Reference](#p-r).'),
+  }).dir);
+  const out = tempDir('manual-part-links-');
+  manuals.writeWeb([manual], out, { only: manual.id });
+  const html = fs.readFileSync(path.join(out, 'manual/manual-demo-101/intro.html'), 'utf8');
+  const full = fs.readFileSync(path.join(out, 'manual-demo-101.html'), 'utf8');
+  for (const [label, id] of [['Part 1', 'p-1'], ['Reference', 'p-r']]) {
+    assert.ok(html.includes(`href="/manual-demo-101#${id}">${label}</a>`), label);
+    assert.ok(full.includes(`id="${id}"`), id);
+  }
+  assert.ok(html.includes('href="/manual-demo-101/ref-figures#s-ref-figures"'));
+  assert.doesNotMatch(html, /href="[^"]*#[^"]*#/);
+});
+
 test('chapter fragment links remain in the current document and assets load at the site root', () => {
   const manual = manuals.loadManual(fixture({ 'manual.json': manifest({ status: 'ready' }), 'README.md': '# Demo manual\n' }).dir);
   const out = tempDir('manual-fragment-links-');
