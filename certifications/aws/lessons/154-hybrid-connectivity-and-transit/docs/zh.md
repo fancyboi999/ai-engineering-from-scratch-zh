@@ -24,7 +24,7 @@ Cedar Clinics 将影像输入和 GPU 推理留在本地。云端 API 通过私�
 
 当客户端和私有域名跨越网络边界时，用 Route 53 Resolver 端点规划 DNS 转发。在两端测试分割视图 DNS，确认切换期间仍得到预期的解析结果。如果只需私下访问一项服务，而不需要通往所有子网的中转路径，可用 PrivateLink 接口端点，不必打通大范围路由。评估 NAT 出口时，比较故障状态下的韧性、跨可用区路径和成本，不要只看正常情况。做好分段，保证路由明确，再独立观测一次真实的故障切换，不能只凭架构图判断。
 
-本课评审对应的考试任务是：1.3 设计混合云集成模式；1.4 设计网络架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：1.3 设计混合云集成模式；1.4 设计网络架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Cedar Clinics 将影像输入和 GPU 推理留在本地。云端 API 通过私�
 aws-154-hybrid-connectivity-and-transit
 ```
 
-按选择器上方的顺序读取各字段：推理流量 / 余量 / VPN 容量（Mbps）。选择“推理负载使 VPN 饱和”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：推理流量 / 余量 / VPN 容量（Mbps）。选择“推理负载使 VPN 饱和”前，先预测结果。
+
+备用连接测得 500 Mbps 时，推理请求占去 400 Mbps，余下的带宽刚好够用吗？把容量换成 720 和 320 Mbps 再判断。即使三条路径都能连通，哪一条会在切换时过载？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-154-hybrid-connectivity-and-transit
 python3 code/main.py
 ```
 
-函数依次接收 `demand_mbps`、`headroom_mbps`、`capacity_mbps`。这里的容量指获准备用路径上实测可用的吞吐量。能建立连接不足以证明在故障期间有足够的吞吐量。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：备用链路承接预测流量、提升备用链路容量、推理负载使 VPN 饱和。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(400, 101, 500)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `demand_mbps`、`headroom_mbps`、`capacity_mbps`。这里的容量指获准备用路径上实测可用的吞吐量。能建立连接不足以证明在故障期间有足够的吞吐量。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：备用链路承接预测流量、提升备用链路容量、推理负载使 VPN 饱和。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Cedar Clinics 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+把要求预留的带宽增加 1 Mbps。用 `(400, 101, 500)` 验证。业务流量并没有变化，为什么原本够用的备用链路现在不够了？
+
+为 Cedar Clinics 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《混合 GPU 路由与故障切换工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md)）。填写**GPU 端点 DNS 及反向路径**、**实测推理流量与切换容量**和**正常和故障切换后的吞吐量**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《混合 GPU 路由与故障切换工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/154-hybrid-connectivity-and-transit/outputs/review-sheet.md)）。填写**GPU 端点 DNS 及反向路径**、**实测推理流量与切换容量**和**正常和故障切换后的吞吐量**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

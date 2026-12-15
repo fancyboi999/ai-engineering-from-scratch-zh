@@ -67,7 +67,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[推理服务发布材料](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/233-devops-release-capstone/outputs/decision-record.md)复制到 `learning-artifacts/aws/233-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[推理服务发布材料](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/233-devops-release-capstone/outputs/decision-record.md)复制到 `learning-artifacts/aws/233-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 源码、镜像摘要、模型、prompt 和索引版本、评估数据集及实测回答依据得分
 - IaC 变更评审、范围及审计证据

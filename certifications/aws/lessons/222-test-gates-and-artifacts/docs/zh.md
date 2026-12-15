@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[发布检查证据包](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/222-test-gates-and-artifacts/outputs/decision-record.md)复制到 `learning-artifacts/aws/222-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[发布检查证据包](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/222-test-gates-and-artifacts/outputs/decision-record.md)复制到 `learning-artifacts/aws/222-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 预置评估数据集、回答依据得分与预发布检索结果
 - 产物摘要与模型版本

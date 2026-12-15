@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[事故时间线](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/231-incident-triage/outputs/decision-record.md)复制到 `learning-artifacts/aws/231-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[事故时间线](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/231-incident-triage/outputs/decision-record.md)复制到 `learning-artifacts/aws/231-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 配对的 prompt、模型和索引版本、依赖证据与缓解措施
 - 信号、时间戳和受影响的流量组

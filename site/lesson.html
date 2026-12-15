@@ -3185,7 +3185,7 @@
       window.__AIFS_CERTIFICATION_DATA_READY = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
         // 正式站和从仓库根目录启动的 /site/ 预览共用同一个版本键。
-        var src = '/certification-catalog.js?v=565ceb9150c8';
+        var src = '/certification-catalog.js?v=e80678c12494';
         script.src = (window.location.pathname.indexOf('/site/') === 0 ? '/site' : '') + src;
         script.onload = resolve;
         script.onerror = function () { reject(new Error('certification-catalog.js 加载失败')); };
@@ -3328,7 +3328,7 @@
   <script src="cmdpalette.js?v=77d806924e02" defer></script>
   <script src="lesson-figures.js?v=9ed45625eaea"></script>
   <script src="code-copy.js?v=20261106a" defer></script>
-  <script src="figure-manifest.js?v=83a0d64faf82"></script>
+  <script src="figure-manifest.js?v=7c12a2e26dbd"></script>
   <script src="figures-manifest.js?v=1a84a933cdad"></script>
   <script>
     (function () {

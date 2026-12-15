@@ -9,7 +9,7 @@
     {
       "id": "google-paa-m1-001",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "工资合规流程必须依次完成税务校验、总账入账和审计归档，只有自由填写的费用说明需要模型判断类别。哪种架构最合适？",
       "options": [
@@ -29,7 +29,7 @@
     {
       "id": "google-paa-m1-002",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "架构评审发现，三个专用子 agent 并行工作时，有一个超时，另两个成功。汇总器该怎么处理？",
       "options": [
@@ -131,7 +131,7 @@
     {
       "id": "google-paa-m1-007",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "内容审核流程有一个生成 agent 和一个独立复核 agent。为什么复核方应重新检查证据，不直接沿用生成方的推理过程？",
       "options": [
@@ -152,7 +152,7 @@
     {
       "id": "google-paa-m1-008",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "受监管银行要让开发者用交互式编程 agent 处理私有仓库，代码不能离开公司 VPC。该选什么环境？",
       "options": [
@@ -172,7 +172,7 @@
     {
       "id": "google-paa-m1-009",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "无人值守的编程 agent 在 CI 中为不可信第三方包自动升级依赖。怎样配置网络与凭据才能尽量缩小事故影响范围？",
       "options": [
@@ -252,7 +252,7 @@
     {
       "id": "google-paa-m1-013",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "multiple",
       "prompt": "团队在 CI 中用 Agents CLI 自动创建修复缺陷的 PR。合并这些 PR 前必须实施哪两项保护措施？",
       "options": [
@@ -273,7 +273,7 @@
     {
       "id": "google-paa-m1-014",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "single",
       "prompt": "编程 agent 为了让失败的单元测试通过，删掉了能抓出真实计费缺陷的断言。如何预防这种行为？",
       "options": [
@@ -293,7 +293,7 @@
     {
       "id": "google-paa-m1-015",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "修复缺陷时，需要通过 MCP 让编程 agent 查看生产错误日志。该如何划分权限？",
       "options": [
@@ -394,7 +394,7 @@
     {
       "id": "google-paa-m1-020",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "ADK 应用让同一个旗舰推理模型同时处理简单意图分类和复杂的多步根因分析，延迟因此超标。如何优化？",
       "options": [
@@ -415,7 +415,7 @@
     {
       "id": "google-paa-m1-021",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "ADK 的 `LoopAgent` 反复修改事故报告，直到评审方认可。有些稿件却一直改不完。如何避免开销失控？",
       "options": [
@@ -435,7 +435,7 @@
     {
       "id": "google-paa-m1-022",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "multiple",
       "prompt": "哪些工作应放进 ADK 生命周期回调（`before_model_callback`、`before_tool_callback`、`after_tool_callback`），而不能仅靠 prompt？选两项。",
       "options": [
@@ -577,7 +577,7 @@
     {
       "id": "google-paa-m1-029",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "采购 agent 要把供应商合规检查委派给法务团队用其他框架开发的 agent。哪种协议最合适？",
       "options": [
@@ -597,7 +597,7 @@
     {
       "id": "google-paa-m1-030",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "A2A 委派中，远端合规 agent 因缺少供应商税号而返回 `input-required`。编排器该怎样响应？",
       "options": [
@@ -617,7 +617,7 @@
     {
       "id": "google-paa-m1-031",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "两个平级 A2A agent 意外地把任务反复委派给彼此。哪组控制能阻止无限循环？",
       "options": [
@@ -658,7 +658,7 @@
     {
       "id": "google-paa-m1-033",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "第三方工单 API 每次都返回 40 KB 的 HTML 样板内容，挤占模型上下文。应该在哪里删掉无关字段？",
       "options": [
@@ -700,7 +700,7 @@
     {
       "id": "google-paa-m1-035",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "Python ADK agent 在预发布环境正常，但未锁定的间接依赖一夜之间发布了不兼容版本，导致生产故障。哪条打包规则可以预防？",
       "options": [
@@ -720,7 +720,7 @@
     {
       "id": "google-paa-m1-036",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "团队在 Cloud Run 上部署独立 TypeScript MCP 服务器，要查询私有 Cloud SQL 库，且只允许 ADK agent 调用。应选哪种配置？",
       "options": [
@@ -740,7 +740,7 @@
     {
       "id": "google-paa-m1-037",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "在什么情况下，架构师应为 agent 工作负载选择 GKE，而不是 Agent Runtime 或 Cloud Run？",
       "options": [
@@ -886,7 +886,7 @@
       "type": "single",
       "prompt": "Cloud Run 灰度发布时，新版 agent 只接收 10% 的流量，单次请求的 token 费用却翻倍，p95 延迟也超过了服务目标。该怎么做？",
       "options": [
-        "立即自动回滚，把流量切回上一个稳定版本",
+        "立即触发回滚，将流量目标改回上一个稳定版本",
         "先关闭 Cloud Monitoring 告警，等下周五迭代结束再说",
         "把 max_turns_per_request 提到 100，让慢循环跑完",
         "将新版流量提高到 100%，从线上客户请求中收集更多计费样本"
@@ -894,7 +894,7 @@
       "correct": [
         0
       ],
-      "explanation": "灰度发布就是为了限制故障影响范围。只要监控发现错误率、延迟或成本超过了约定的服务目标，就应立即把流量切回稳定版本。",
+      "explanation": "新版的费用和时延都已超标，应停止放量并触发回滚。Cloud Run 调整流量分配需要时间，要继续观察各版本的请求量和延迟，确认服务恢复。",
       "references": [
         "certifications/google/lessons/34-latency-cost-and-rollout-controls"
       ]

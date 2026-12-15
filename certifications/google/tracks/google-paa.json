@@ -6,11 +6,11 @@
   "shortName": "智能体架构师专业级",
   "level": "专业架构级",
   "accent": "blue",
-  "summary": "使用 ADK、MCP、A2A、Agent Runtime、Cloud Run 和 Model Armor，在 Google Cloud 上设计、构建、评估、部署、保护和治理生产级智能体系统。",
-  "audience": "负责在 Google Cloud 上设计、实施、评估、部署和治理企业智能体解决方案的云架构师、AI 工程师和技术负责人。",
+  "summary": "使用 ADK、MCP、A2A、Agent Runtime、Cloud Run 和 Model Armor，在 Google Cloud 上设计、构建、评估、部署、保护和治理生产级 agent 系统。",
+  "audience": "负责在 Google Cloud 上设计、实施、评估、部署和治理企业 agent 解决方案的云架构师、AI 工程师和技术负责人。",
   "recommendedExperience": [
     "拥有至少 3 年构建、测试、部署和管理云解决方案的行业经验",
-    "至少有 1 年在 Google Cloud 上用 Gemini、ADK、MCP 或 A2A 构建智能体解决方案的经验",
+    "至少有 1 年在 Google Cloud 上用 Gemini、ADK、MCP 或 A2A 构建 agent 解决方案的经验",
     "有使用 IAM、VPC Service Controls 和 Secret Manager 保护云工作负载的实战经验",
     "能阐明运行时、时延、成本、评估和治理之间的取舍及理由"
   ],
@@ -29,42 +29,42 @@
   "domains": [
     {
       "id": "low-code-agents",
-      "name": "设计与开发低代码智能体",
+      "name": "设计与开发低代码 agent",
       "weight": 13,
       "objectives": [
-        "在工作流、单智能体与多智能体架构之间做选择",
+        "在工作流、单 agent 与多 agent 架构之间做选择",
         "使用 Workflow Builder 和 CX Agent Studio 设计低代码对话流程",
         "使用 Agent Search、Agent Retrieval 和连接器集成企业数据源"
       ]
     },
     {
       "id": "coding-agents",
-      "name": "开发与管理编程智能体",
+      "name": "开发与管理编程 agent",
       "weight": 17,
       "objectives": [
-        "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+        "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
         "编写仓库规则、可复用技能、钩子和 Skill Registry 目录",
-        "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核"
+        "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核"
       ]
     },
     {
       "id": "custom-agents",
-      "name": "设计与开发定制智能体",
+      "name": "设计与开发定制 agent",
       "weight": 33,
       "objectives": [
         "设计严格的 MCP 工具契约，支持渐进式发现与幂等操作",
-        "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+        "构建支持分层模型路由与确定性回调的定制 ADK agent",
         "设计租户隔离的 Sessions、Memory Bank、Firestore 与 Redis 状态管理方案",
         "通过 Cloud Storage URI 处理多模态输入，定义结构化模式并追溯来源",
-        "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派"
+        "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派"
       ]
     },
     {
       "id": "evaluation-deployment",
-      "name": "评估与部署智能体解决方案",
+      "name": "评估与部署 agent 解决方案",
       "weight": 22,
       "objectives": [
-        "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+        "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
         "构建含标准样本、留出样本和对抗样本的评估套件，加入轨迹断言和经过校准的评分细则",
         "使用 OpenTelemetry、Cloud Trace 和可阻止发布的 Cloud Build 检查排查生产回归问题",
         "通过上下文缓存、硬性预算、服务水平目标（SLO）和金丝雀发布自动回滚来优化时延与成本"
@@ -72,7 +72,7 @@
     },
     {
       "id": "security-governance",
-      "name": "保护与治理智能体解决方案",
+      "name": "保护与治理 agent 解决方案",
       "weight": 15,
       "objectives": [
         "使用专用 Agent Identity、最小权限 IAM、PAB 和 VPC-SC，并将实际权限限定在与调用方权限的交集内",
@@ -303,8 +303,8 @@
     },
     {
       "path": "phases/11-llm-engineering/17-agent-framework-tradeoffs",
-      "label": "智能体框架选型",
-      "reason": "比较自定义循环、图编排器和托管智能体 SDK"
+      "label": "agent 框架选型",
+      "reason": "比较自定义循环、图编排器和托管 agent SDK"
     },
     {
       "path": "phases/11-llm-engineering/10-evaluation",
@@ -319,7 +319,7 @@
     {
       "path": "phases/17-infrastructure-and-production/13-llm-observability",
       "label": "大语言模型可观测性",
-      "reason": "大规模采集分布式智能体的执行轨迹并跟踪各追踪区段的预算"
+      "reason": "大规模采集分布式 agent 的执行轨迹并跟踪各追踪区段的预算"
     },
     {
       "path": "phases/17-infrastructure-and-production/20-shadow-canary-progressive",
@@ -363,8 +363,8 @@
       "hoursPerWeek": 14,
       "milestones": [
         "第 1–4 天：公共基础（00～05）与诊断基线",
-        "第 5–8 天：编排、低代码智能体与企业数据（20～22）",
-        "第 9–12 天：编程智能体、技能与 MCP 契约（23～25）",
+        "第 5–8 天：编排、低代码 agent 与企业数据（20～22）",
+        "第 9–12 天：编程 agent、技能与 MCP 契约（23～25）",
         "第 13–17 天：ADK、会话与记忆、多模态输入和 A2A（26～29）",
         "第 18–21 天：Agent Runtime、Cloud Run、评估、链路追踪、成本与发布（30～34）",
         "第 22–25 天：Agent Identity、PAB、VPC-SC、Model Armor、DLP、治理与人工在环（35～37）",
@@ -379,7 +379,7 @@
       "milestones": [
         "第 1 周：公共基础（00～05）与诊断测验",
         "第 2 周：编排、低代码流程与企业数据引用（20～22）",
-        "第 3 周：编程智能体沙箱、技能与 MCP 契约（23～25）",
+        "第 3 周：编程 agent 沙箱、技能与 MCP 契约（23～25）",
         "第 4 周：ADK 回调、会话、Memory Bank 与多模态输入（26～28）",
         "第 5 周：A2A 委派、Agent Runtime 与 Cloud Run MCP 部署（29～31）",
         "第 6 周：评估套件、Cloud Trace 调试与成本和发布控制（32～34）",

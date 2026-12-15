@@ -24,7 +24,7 @@ Kestrel Market 要求每次模型训练只使用一个获批的数据集版本�
 
 将分析用的版本化数据集保存为 S3 对象，用目录描述表结构。Lake Formation 可管理受支持的分析访问，但查询引擎仍需匹配的权限和底层存储访问权。需要用指定版本复现分析时，可以使用 Iceberg 表快照。Glue 作业负责转换记录，Athena 可以原地查询。对分析有用的快照不一定是可用于生产恢复的还原点。分别测量源数据滞后、转换延迟与发布时间。只有客户端确实依赖共享文件语义时才考虑文件协议，新建的对象存储原生流水线不必额外引入文件系统。
 
-本课评审对应的考试任务是：1.5 设计数据、存储和数据库架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：1.5 设计数据、存储和数据库架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Kestrel Market 要求每次模型训练只使用一个获批的数据集版本�
 aws-155-storage-data-and-database-boundaries
 ```
 
-按选择器上方的顺序读取各字段：发布写入次数 / 慢写入次数 / 错误分配次数。选择“训练作业使用了错误版本”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：发布写入次数 / 慢写入次数 / 错误分配次数。选择“训练作业使用了错误版本”前，先预测结果。
+
+前两组的慢写入分别有一次和零次。第三组也没有慢写入，但一次训练拿错了数据集。若仪表盘只显示延迟，哪次发布会被误判为可用？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-155-storage-data-and-database-boundaries
 python3 code/main.py
 ```
 
-函数依次接收 `requests`、`slow_writes`、`incorrect_assignments`。函数使用超过 75 毫秒的写入次数，而非逐个计算延迟分位数。即使所有写入都很快，只要分错一次版本，方案也不能通过。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：数据集分配一致、全部写入符合时限、训练作业使用了错误版本。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(100, 2, 0)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `requests`、`slow_writes`、`incorrect_assignments`。函数使用超过 75 毫秒的写入次数，而非逐个计算延迟分位数。即使所有写入都很快，只要分错一次版本，方案也不能通过。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：数据集分配一致、全部写入符合时限、训练作业使用了错误版本。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Kestrel Market 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+保留正确的版本分配，让慢写入从一次变成两次。用 `(100, 2, 0)` 验证。每 100 次写入最多允许几次超时？把这次失败与分错版本的后果分开记录。
+
+为 Kestrel Market 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《训练数据集一致性矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md)）。填写**训练任务与版本对应关系的写入约束**、**固定的特征快照标识**和**分区选择和允许的滞后时间**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《训练数据集一致性矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/155-storage-data-and-database-boundaries/outputs/review-sheet.md)）。填写**训练任务与版本对应关系的写入约束**、**固定的特征快照标识**和**分区选择和允许的滞后时间**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

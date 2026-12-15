@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[组织防护措施图](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/254-multi-account-governance/outputs/organization-guardrail-map.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[组织防护措施图](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/254-multi-account-governance/outputs/organization-guardrail-map.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - OU 结构和用途
 - 各策略的类型、附加位置、意图及一个必须失败的测试

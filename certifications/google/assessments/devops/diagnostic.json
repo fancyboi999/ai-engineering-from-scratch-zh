@@ -130,7 +130,7 @@
     {
       "id": "devops-diagnostic-007",
       "domain": "observability",
-      "objective": "为服务和智能体埋点并采集遥测数据",
+      "objective": "为服务和 agent 埋点并采集遥测数据",
       "type": "single",
       "prompt": "平台团队不想读取 HTTP 请求内容，只需估算推理子网与向量检索子网间的网络流量。哪项信号合适？",
       "options": [
@@ -150,7 +150,7 @@
     {
       "id": "devops-diagnostic-008",
       "domain": "governance",
-      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "objective": "运维彼此隔离的预发布环境、生产环境与 agent 环境",
       "type": "single",
       "prompt": "评估期间，agent 可能执行不可信的生成脚本。把脚本放在哪里运行最合适？",
       "options": [

@@ -400,7 +400,7 @@
       "domain": "deployment-and-orchestration",
       "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
       "type": "single",
-      "prompt": "既定架构要求用托管执行环境来运行智能体。应配置哪种资源？",
+      "prompt": "既定架构要求用托管执行环境来运行 agent。应配置哪种资源？",
       "options": [
         "CodeArtifact 软件包存储",
         "Glue DataBrew 会话",
@@ -410,7 +410,7 @@
       "correct": [
         2
       ],
-      "explanation": "AgentCore Runtime 可托管受支持的智能体，但它不负责向外部系统写入时的授权，也不是权威的业务记录存储。",
+      "explanation": "AgentCore Runtime 可托管受支持的 agent，但它不负责向外部系统写入时的授权，也不是权威的业务记录存储。",
       "references": [
         "certifications/aws/lessons/70-agent-deployment-and-state"
       ],
@@ -462,7 +462,7 @@
       "domain": "monitoring-operations-security",
       "objective": "监控机器学习与 AI 模型的推理和表现。",
       "type": "single",
-      "prompt": "智能体跟踪记录中有模型执行跨度，却不能把检索与工具调用关联到同一请求。少了什么？",
+      "prompt": "agent 的追踪记录里能看到模型调用的区段，却无法把检索和工具调用关联到同一请求。还缺什么？",
       "options": [
         "费用控制面板上的数据分区键",
         "贯穿各阶段的稳定跟踪或关联 ID",

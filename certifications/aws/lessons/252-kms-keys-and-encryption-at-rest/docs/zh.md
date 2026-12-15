@@ -71,7 +71,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[密钥管理决策记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/252-kms-keys-and-encryption-at-rest/outputs/key-management-decision.md)复制到 `learning-artifacts/aws/`，选两个模拟数据集填写完整。
+将[密钥管理决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/252-kms-keys-and-encryption-at-rest/outputs/key-management-decision.md)复制到 `learning-artifacts/aws/`，选两个模拟数据集填写完整。
 
 - 需求、密钥类型、策略负责人、使用者、轮换和删除计划
 - 带反向测试的密钥策略检查

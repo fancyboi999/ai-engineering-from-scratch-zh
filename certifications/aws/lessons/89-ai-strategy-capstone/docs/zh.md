@@ -63,7 +63,7 @@ python3 main.py
 
 ## 交付产物
 
-用 [`outputs/decision-memo.md`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/decision-memo.md) 作为指导委员会审议材料的模板。[`outputs/scenario.json`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/scenario.json) 是试点准入的参考输入。复制文件，把证据换成另一场景的数据，将新路径传给运行程序。将两次结果附在备忘录中，并注明还缺哪些证据。
+用 [`outputs/decision-memo.md`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/decision-memo.md) 作为指导委员会审议材料的模板。[`outputs/scenario.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/89-ai-strategy-capstone/outputs/scenario.json) 是试点准入的参考输入。复制文件，把证据换成另一场景的数据，将新路径传给运行程序。将两次结果附在备忘录中，并注明还缺哪些证据。
 
 ## 验证
 

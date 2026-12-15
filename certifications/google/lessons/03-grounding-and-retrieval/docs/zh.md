@@ -79,7 +79,7 @@ Generative AI Leader 考试指南第 3.3 节区分了三种证据来源：
 
 ## 交互实验
 
-调整数据归属（企业私有或公开网页）和流水线定制需求，比较 Agent Search 预建 RAG、RAG API 与 Grounding with Google Search。
+按「企业私有数据」和「定制流水线需求」的顺序，分别试 80/20、80/80、20/20 三组练习分数，比较 Agent Search 预建 RAG、RAG API 与 Google 搜索的适用场景。私有数据不能送入公开搜索，评分不能豁免访问控制。
 
 ```figure
 google-03-grounding-rag
@@ -103,7 +103,9 @@ python3 main.py
 python3 -m unittest discover tests -v
 ```
 
-检查器会拒绝私有数据搭配公开搜索的方案，要求高度定制的流水线采用 RAG API，开箱即用的企业搜索采用 Agent Search。它还会强制检查引用，标记无法满足时效性要求的 SLA。
+在第一个场景里只改 `offering`，重跑 `python3 main.py`。对比错误信息和分类规则，最后恢复原值。
+
+样例中的 `benefits-policy-search` 应选 `prebuilt-rag-agent-search`。改成 `grounding-google-search` 会因私有资料不能使用公开搜索而失败。检查器还要求开启引用，并将 `freshnessHours` 限定为 1 至 168 的整数；它不会测量实际数据的新鲜度。
 
 ## 综合项目关联
 

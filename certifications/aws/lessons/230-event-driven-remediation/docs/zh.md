@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[事件修复约定](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/230-event-driven-remediation/outputs/decision-record.md)复制到 `learning-artifacts/aws/230-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[事件修复约定](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/230-event-driven-remediation/outputs/decision-record.md)复制到 `learning-artifacts/aws/230-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 推理告警路由、沙盒内适用的基线、重放键和状态检查
 - 来源、详情类型及获批范围

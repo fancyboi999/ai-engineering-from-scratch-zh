@@ -12,7 +12,7 @@
 - 提出可被实验推翻的业务连续性假设
 - 选择安全且可观测的实验中止条件
 - 在推理连续性演练中计算预测探针的失败百分比
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Heron Transit
 
@@ -24,11 +24,11 @@ Heron Transit 用模型给延误分类。特征存储超时时，请求已经失
 
 AWS Fault Injection Service 支持明确指定目标和停止条件，开展受控实验。开始前只选一个范围明确的假设、一个有负责人认领的目标，并设置中止告警。不要同时引入多项不受控的变更。实验还应覆盖服务配额和灾备端容量。AWS Resilience Hub 评估与 Systems Manager 操作手册能帮助规划并重复实验，但控制面板全绿不等于取得证据。真正的证据是实测的系统反应和验证过的恢复结果。分别决定何时降级、何时切到备用环境、何时切回。
 
-本课评审对应的考试任务是：4.3 设计满足业务连续性和韧性要求的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：4.3 设计满足业务连续性和韧性要求的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
-比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**预测探针失败率**与**演练允许的最高错误率**比较。基准为 3%，另两组为 1% 和 8%。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。特征存储发生故障，预测有效性探针的失败率一旦超限，就必须中止演练。记录原始观察值、采集时间，以及你如何判断这些数据可信。
+比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**预测探针失败率**与**演练允许的最高错误率**比较。基准为 3%，另两组为 1% 和 8%。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。记录原始观察值、采集时间，以及你如何判断这些数据可信。
 
 分开审查正常运行和故障两种情况。模拟特征存储超时，即使端点状态仍显示健康，也要确认预测质量探针能在超限时触发中止。如果证据不足，明确哪些操作可以继续，哪些必须暂停。评审者应能独立复盘你的判断。交互图显示通过，并不代表已经获准创建云资源。
 
@@ -38,7 +38,9 @@ AWS Fault Injection Service 支持明确指定目标和停止条件，开展受�
 aws-164-continuity-and-failure-experiments
 ```
 
-按选择器上方的顺序读取各字段：失败请求 / 总请求 / 中止阈值（%）/ 告警有效。选择“预测失败触发中止”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：失败请求 / 总请求 / 中止阈值（%）/ 告警有效。选择“预测失败触发中止”前，先预测结果。
+
+先看 100 次探测中失败 3 次、1 次和 8 次的区别。恰好达到 3% 时需要中止吗？如果最后一组仍有九成以上的探测成功，为什么仍应停止演练？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-164-continuity-and-failure-experiments
 python3 code/main.py
 ```
 
-函数依次接收 `failed_requests`、`total_requests`、`stop_percent`、`alarm_live`。错误率高于上限，或负责保障安全的告警不可用，都会触发中止。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：预测失败率未超过中止阈值、减少无效预测、预测失败触发中止。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 100, 3, 0)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `failed_requests`、`total_requests`、`stop_percent`、`alarm_live`。错误率高于上限，或负责保障安全的告警不可用，都会触发中止。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：预测失败率未超过中止阈值、减少无效预测、预测失败触发中止。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Heron Transit 写一项仅凭本地函数无法完成的业务验证。模拟特征存储超时，即使端点状态仍显示健康，也要确认预测质量探针能在超限时触发中止。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+保持低失败率，模拟负责叫停演练的告警失效。用 `(1, 100, 3, 0)` 验证。还能依赖仪表盘上的低失败率继续实验吗？写下恢复演练前需要确认的信号。
+
+为 Heron Transit 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《推理故障实验记录表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md)）。填写**预测假设和限定范围的目标**、**质量中止信号与负责操作的人员**和**恢复结果与不利条件下的演练证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《推理故障实验记录表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/164-continuity-and-failure-experiments/outputs/review-sheet.md)）。填写**预测假设和限定范围的目标**、**质量中止信号与负责操作的人员**和**恢复结果与不利条件下的演练证据**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

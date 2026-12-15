@@ -50,13 +50,17 @@ aws-07-model-selection
 python3 code/main.py
 ```
 
-把质量下限从 85 调到 70，再恢复到 85，将延迟上限从 80 降到 50。增加第三个模拟模型，使其价格和质量与某个合格模型相同，测试排序是否稳定。
+在本地副本中只改 `choose_model` 最后两个参数。它们依次表示质量下限和 p95 延迟上限（毫秒）。先预测再运行，每轮都写明两款模型各自通过或失败的条件。
 
-实验只在本地运行。运行自己的场景前，写下输入和预期输出。如果结果不符，先找出导致差异的具体条件，再考虑改代码。这样才能分清是实现漏了某种情况，还是设计本就与你的预想不同。
+- `85, 80`：只有 `steady` 通过。
+- `70, 80`：两者都通过，较便宜的 `tiny` 胜出。
+- `85, 50`：结果为 `None`。注意要把质量下限改回 85，否则 `tiny` 仍会通过。
+
+把阈值恢复到 `85, 80`。复制 `steady` 的整条记录，保留原记录，只把新模型的 `id` 改为 `alpha`。交换两条记录的顺序再跑一次，为什么两次都选 `alpha`？为这个并列场景补一条测试。
 
 ## 交付产物
 
-将[model-selection-memo 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/07-model-selection/outputs/model-selection-memo.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
+将[model-selection-memo 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/07-model-selection/outputs/model-selection-memo.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
 
 - 任务、必备能力及数据所在地域
 - 质量指标与下限，延迟指标与上限

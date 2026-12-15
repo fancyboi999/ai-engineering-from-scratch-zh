@@ -24,7 +24,7 @@
 
 若 HTTP 服务需要按路径路由，可放在应用负载均衡器后面；传输层需求则选网络负载均衡器。ECS Service Connect 帮助 ECS 服务发现和连接彼此，VPC Lattice 可简化跨 VPC、跨账户的应用网络。两者都不能替代事件日志。利用 ECR 扫描结果和生命周期策略管理镜像时，要保留明确用于回滚的制品，并验证能否重新部署旧版本。可恢复的工作流可能跨越容器作业、Lambda 任务和人工等待环节，记下哪些步骤重复执行也安全。
 
-本课评审对应的考试任务是：1.1 设计面向云的架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：1.1 设计面向云的架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain1.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@
 aws-151-event-driven-and-container-platforms
 ```
 
-按选择器上方的顺序读取各字段：保留时间 / 向量化滞后 / 回放缓冲（小时）。选择“向量化检查点已过期”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：保留时间 / 向量化滞后 / 回放缓冲（小时）。选择“向量化检查点已过期”前，先预测结果。
+
+把最早一笔待处理记录当作计时起点。第一组的 36 小时够不够覆盖滞后与恢复时间？第二组延长保留期的同时也增加了积压，还剩多少时间可以重试？第三组恰好保留了 24 小时，为什么仍可能漏掉修订？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-151-event-driven-and-container-platforms
 python3 code/main.py
 ```
 
-函数依次接收 `retention_hours`、`lag_hours`、`buffer_hours`。从仍需读取的最早一条记录开始计算滞后，缓冲时间要足以让服务在记录过期前完成恢复。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：向量化检查点仍保留、延长版本保留期、向量化检查点已过期。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(36, 25, 12)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `retention_hours`、`lag_hours`、`buffer_hours`。从仍需读取的最早一条记录开始计算滞后，缓冲时间要足以让服务在记录过期前完成恢复。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：向量化检查点仍保留、延长版本保留期、向量化检查点已过期。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Hawthorn Docks 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+假设恢复前又多积压了一个小时。用 `(36, 25, 12)` 验证。保留期还是 36 小时，最晚必须提前多久开始恢复？
+
+为 Hawthorn Docks 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《嵌入消费者回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md)）。填写**修订版分区与保留窗口**、**嵌入检查点与最坏情况下的消费滞后**和**入口选择、扫描与回滚镜像摘要**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《嵌入消费者回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/151-event-driven-and-container-platforms/outputs/review-sheet.md)）。填写**修订版分区与保留窗口**、**嵌入检查点与最坏情况下的消费滞后**和**入口选择、扫描与回滚镜像摘要**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

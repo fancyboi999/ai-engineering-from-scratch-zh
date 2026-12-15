@@ -6,7 +6,7 @@
   "shortName": "云工程师助理级",
   "level": "助理级",
   "accent": "blue",
-  "summary": "在 Google Cloud 上配置、部署和运维 AI 工作负载，再在 Cloud Run 上为 AI 智能体发布一款需要身份验证的政策检索工具。",
+  "summary": "在 Google Cloud 上配置、部署和运维 AI 工作负载，再在 Cloud Run 上为 AI agent 发布一款需要身份验证的政策检索工具。",
   "audience": "负责在 Google Cloud 上部署和维护工作负载的云运维人员、平台工程师和开发者。",
   "recommendedExperience": [
     "Google 建议至少具备六个月的 Google Cloud 实践经验",
@@ -39,7 +39,7 @@
       "name": "规划并实施云解决方案",
       "weight": 30,
       "objectives": [
-        "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+        "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
         "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
         "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
         "审核并实施基础设施即代码方案和 AI 辅助生成的计划"
@@ -131,12 +131,12 @@
     {
       "path": "certifications/google/lessons/30-agent-runtime-deployment",
       "label": "部署 Agent Runtime",
-      "reason": "比较托管智能体会话与容器部署"
+      "reason": "比较托管 agent 会话与容器部署"
     },
     {
       "path": "certifications/google/lessons/31-cloud-run-deployment",
       "label": "部署 Cloud Run",
-      "reason": "练习为智能体和 MCP 工具配置伸缩及修订版本发布"
+      "reason": "练习为 agent 和 MCP 工具配置伸缩及修订版本发布"
     },
     {
       "path": "certifications/google/lessons/25-mcp-tool-contracts",

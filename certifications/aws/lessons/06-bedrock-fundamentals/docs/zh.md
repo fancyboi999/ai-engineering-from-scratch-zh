@@ -48,13 +48,17 @@ aws-06-bedrock-fundamentals
 python3 code/main.py
 ```
 
-从通用消息聊天和示例能力集开始。移除 `converse`，预测会回退到哪个接口。尝试一项 `vectorize` 任务，先保留 `embeddings` 但不提供 `invoke-model`，然后加入 `invoke-model`，记录差别。
+复制一份 `code/main.py`，只改最后一行里的 `select_interface` 参数。每次运行前，先写下你预计会选中的接口。
 
-实验只在本地运行。运行自己的场景前，写下输入和预期输出。如果结果不符，先找出导致差异的具体条件，再考虑改代码。这样才能分清是实现漏了某种情况，还是设计本就与你的预想不同。
+1. 保持 `"chat", True`，从能力集合里移除 `"converse"`。剩下 `{"messages", "invoke-model"}` 时应返回 `InvokeModel`。
+2. 换成 `"vectorize", True, {"embeddings"}`。模型可以做嵌入，但没有合适的调用接口，所以返回 `review supported interfaces`。
+3. 在集合里加上 `"invoke-model"`，结果应变成 `InvokeModel`。再移除 `"embeddings"`，这次缺的是模型能力，结果为 `review model capabilities`。
+
+如果日志里只写了“调用失败”，你会要求补上哪些信息，才能分清缺的是接口还是模型能力？
 
 ## 交付产物
 
-将[inference-contract 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/06-bedrock-fundamentals/outputs/inference-contract.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
+将[inference-contract 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/06-bedrock-fundamentals/outputs/inference-contract.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
 
 - 用户任务及所需的模型能力
 - 所选推理接口和原因

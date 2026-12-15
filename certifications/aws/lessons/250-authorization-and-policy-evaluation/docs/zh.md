@@ -67,7 +67,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[授权决策记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/250-authorization-and-policy-evaluation/outputs/authorization-decision-record.md)复制到 `learning-artifacts/aws/`，选择一个失败请求填写完整。
+将[授权决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/250-authorization-and-policy-evaluation/outputs/authorization-decision-record.md)复制到 `learning-artifacts/aws/`，选择一个失败请求填写完整。
 
 - 各类策略的状态和首个决定结果的策略层
 - 解决失败的最小改动和一个反向测试

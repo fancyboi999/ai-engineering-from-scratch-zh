@@ -69,7 +69,7 @@ python3 main.py
 
 ## 交付产物
 
-将[《服务选型记录》](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/46-aws-ai-service-selection/outputs/worksheet.md)复制到自己的学习目录。记录新样例的输入证据和预期结果，以及一个被否决的备选方案和否决理由。不要只写选中的服务或函数输出。评审者还要知道哪些变化会改变决策、谁能核实输入、假设何时失效。遇到未知值就标明未知，并注明可向谁或哪个来源求证。
+将[《服务选型记录》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/46-aws-ai-service-selection/outputs/worksheet.md)复制到自己的学习目录。记录新样例的输入证据和预期结果，以及一个被否决的备选方案和否决理由。不要只写选中的服务或函数输出。评审者还要知道哪些变化会改变决策、谁能核实输入、假设何时失效。遇到未知值就标明未知，并注明可向谁或哪个来源求证。
 
 ## 验证
 

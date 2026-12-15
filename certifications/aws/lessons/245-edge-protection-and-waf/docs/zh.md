@@ -61,7 +61,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[Web ACL 评审表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/245-edge-protection-and-waf/outputs/web-acl-review.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[Web ACL 评审表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/245-edge-protection-and-waf/outputs/web-acl-review.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 每条规则的优先级、匹配条件、操作、测试请求和预期结果
 - 默认操作及理由

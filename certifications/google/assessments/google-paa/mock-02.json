@@ -9,7 +9,7 @@
     {
       "id": "google-paa-m2-001",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "物流公司必须依法依次查询海关信息、计算关税和预订承运服务，只需 Gemini 从杂乱的供应商备注中提取商品编码（HS 编码）。哪种架构最合适？",
       "options": [
@@ -29,7 +29,7 @@
     {
       "id": "google-paa-m2-002",
       "domain": "low-code-agents",
-      "objective": "在工作流、单智能体与多智能体架构之间做选择",
+      "objective": "在工作流、单 agent 与多 agent 架构之间做选择",
       "type": "single",
       "prompt": "两个并行工作的专家 agent 对同一序列号是否符合保修条件给出了相反结论。协调器的归并函数该如何处理？",
       "options": [
@@ -150,7 +150,7 @@
     {
       "id": "google-paa-m2-008",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "开发者在本地使用 Antigravity 重构微服务。怎样设置本地环境，才能避免误伤生产基础设施？",
       "options": [
@@ -170,7 +170,7 @@
     {
       "id": "google-paa-m2-009",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "single",
       "prompt": "为什么临时 GKE 编程沙箱应挂载权限有限的短期 Git 令牌，而不用长期固定的个人访问令牌（PAT）？",
       "options": [
@@ -230,7 +230,7 @@
     {
       "id": "google-paa-m2-012",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "single",
       "prompt": "自动化编程 agent 提交了一个修复界面问题的 PR，却悄悄引入了 SQL 注入风险。哪个 CI 环节能在人工评审前发现问题？",
       "options": [
@@ -250,7 +250,7 @@
     {
       "id": "google-paa-m2-013",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "single",
       "prompt": "为什么 CI 中的编程 agent 在修改生产代码前，应该先运行一条根据缺陷报告专门编写的复现测试？",
       "options": [
@@ -290,7 +290,7 @@
     {
       "id": "google-paa-m2-015",
       "domain": "coding-agents",
-      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程智能体环境",
+      "objective": "在 Antigravity、Cloud Workstations 和 GKE 上配置彼此隔离的编程 agent 环境",
       "type": "multiple",
       "prompt": "企业为无人值守的 CI 编程 agent 制定策略时，应包含哪两项控制措施？",
       "options": [
@@ -311,7 +311,7 @@
     {
       "id": "google-paa-m2-016",
       "domain": "coding-agents",
-      "objective": "对智能体编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
+      "objective": "对 agent 编写的代码实施自动化测试、静态应用安全测试（SAST）与人工审核",
       "type": "single",
       "prompt": "团队在夜间维护时以无交互方式运行 Agents CLI。哪种模式能确保无人看管时不会执行破坏性 shell 命令？",
       "options": [
@@ -392,7 +392,7 @@
     {
       "id": "google-paa-m2-020",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "在 ADK 中，用 `SequentialAgent` 依次受理请求、核验政策、执行业务。为什么这三个环节不交给单个自由规划的 `LlmAgent`？",
       "options": [
@@ -412,7 +412,7 @@
     {
       "id": "google-paa-m2-021",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "在 ADK agent 的哪个位置对用户消息中的敏感个人信息脱敏，才能保证它们不进入 Gemini 推理环节？",
       "options": [
@@ -433,7 +433,7 @@
     {
       "id": "google-paa-m2-022",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "某 ADK 系统用轻量模型判断用户意图，用旗舰模型综合分析复杂法律问题。什么时候应从快速档升级到旗舰档？",
       "options": [
@@ -575,7 +575,7 @@
     {
       "id": "google-paa-m2-029",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "为了让编排器安全地委派任务，A2A Agent Card 会公布哪些信息？",
       "options": [
@@ -595,7 +595,7 @@
     {
       "id": "google-paa-m2-030",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "编排器为什么要通过 Agent Registry 查找其他 agent 的 A2A Agent Card，而不直接信任用户 prompt 里的任意网址？",
       "options": [
@@ -615,7 +615,7 @@
     {
       "id": "google-paa-m2-031",
       "domain": "custom-agents",
-      "objective": "借助 A2A、智能体名片和 Agent Registry 编排跨智能体任务委派",
+      "objective": "借助 A2A、Agent Card 和 Agent Registry 编排跨 agent 任务委派",
       "type": "single",
       "prompt": "远程 A2A 专家 agent 因上游税务服务宕机而中途失败。它应向调用方编排器返回哪种 A2A 生命周期状态？",
       "options": [
@@ -635,7 +635,7 @@
     {
       "id": "google-paa-m2-032",
       "domain": "custom-agents",
-      "objective": "构建支持分层模型路由与确定性回调的定制 ADK 智能体",
+      "objective": "构建支持分层模型路由与确定性回调的定制 ADK agent",
       "type": "single",
       "prompt": "一个 ADK 研究流程要先分别查询文档、工单和指标，再汇总报告。三项查询相互独立且只读，用哪种方式最方便缩短总耗时？",
       "options": [
@@ -696,7 +696,7 @@
     {
       "id": "google-paa-m2-035",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "部署在 Agent Runtime 上的 ADK agent 上生产前必须通过预发布环境的自动验证。发布关卡应要求什么？",
       "options": [
@@ -716,7 +716,7 @@
     {
       "id": "google-paa-m2-036",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "Cloud Run 上的 MCP 服务器要求 p95 延迟不超过 400 毫秒，但每天早晨闲置结束后都会出现 3 秒的延迟尖峰。该改哪项配置？",
       "options": [
@@ -736,19 +736,19 @@
     {
       "id": "google-paa-m2-037",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "Cloud Run 灰度发布时，90% 的流量发给 `rev-001`，10% 发给 `rev-002`。为什么两者必须是各自独立、不可变的版本？",
       "options": [
         "因为 Secret Manager 要求每个 API 密钥保留两份副本",
         "方便未经 IAM 验证的公网用户测试 rev-002",
         "因为每次开始灰度发布，Cloud Run 都会删除所有生产项目中的上一版",
-        "这样回滚时能立即把全部流量切回未经改动的稳定版"
+        "这样回滚时能把流量重新指向未经改动的稳定版"
       ],
       "correct": [
         3
       ],
-      "explanation": "版本不可变，Cloud Run 就能在已验证的稳定版和灰度版之间直接切换流量。指标一旦恶化，不到一分钟即可回滚。",
+      "explanation": "保留独立的稳定版，回滚时只须调整流量分配，无须重新构建。Cloud Run 的路由变更并非即时生效，过渡期间两个版本都可能收到请求，处理中的请求会继续执行。",
       "references": [
         "certifications/google/lessons/31-cloud-run-deployment"
       ]
@@ -917,7 +917,7 @@
     {
       "id": "google-paa-m2-046",
       "domain": "evaluation-deployment",
-      "objective": "固定依赖版本并设置预发布检查关卡，将智能体部署至 Agent Runtime、Cloud Run 或 GKE",
+      "objective": "固定依赖版本并设置预发布检查关卡，将 agent 部署至 Agent Runtime、Cloud Run 或 GKE",
       "type": "single",
       "prompt": "架构团队用 PAB 和 Model Armor 加固了 Agent Runtime 上的 ADK 编排器，下游的 Cloud Run MCP 服务器却仍向公众开放（`--allow-unauthenticated`）。问题在哪？",
       "options": [

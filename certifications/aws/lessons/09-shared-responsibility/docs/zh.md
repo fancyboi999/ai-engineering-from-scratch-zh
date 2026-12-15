@@ -52,13 +52,16 @@ aws-09-shared-responsibility
 python3 code/main.py
 ```
 
-在两项服务上分别尝试 `role configuration`。加入未知控制项，例如 `release readiness`，观察程序如何回应不确定性。再用练习单把这项宽泛的控制措施拆成两项具体职责。
+在 `code/main.py` 的本地副本中保留遍历 `EC2` 和 `Lambda` 的循环，只改 `control_owner` 的第二个参数。每次重跑前先预测两行输出是否相同。
 
-实验只在本地运行。运行自己的场景前，写下输入和预期输出。如果结果不符，先找出导致差异的具体条件，再考虑改代码。这样才能分清是实现漏了某种情况，还是设计本就与你的预想不同。
+- 填 `"role configuration"`，两行都应显示 `customer`。计算服务变了，配置角色的责任没有变。
+- 填 `"release readiness"`，两行都应显示 `review control scope`。这表示模拟表里没有这个控制项，不能凭这个结果把责任分给某一方。
+
+把“能否发布”拆成两个可核查的问题，例如“谁负责配置角色”和“谁负责物理基础设施”。用 `"role configuration"` 和 `"physical infrastructure"` 分别复查，在练习单里写下负责人及所需证据。
 
 ## 交付产物
 
-将[responsibility-matrix 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/09-shared-responsibility/outputs/responsibility-matrix.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
+将[responsibility-matrix 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/09-shared-responsibility/outputs/responsibility-matrix.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
 
 - 工作负载与服务边界
 - 客户侧控制措施、具体负责人和观测证据

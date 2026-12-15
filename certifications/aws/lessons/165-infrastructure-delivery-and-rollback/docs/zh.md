@@ -12,7 +12,7 @@
 - 选择分阶段交付策略
 - 区分制品身份一致性和运行时健康状态
 - 在模型发布与回滚案例中计算灰度发布的错误百分比
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Osprey Parks
 
@@ -24,11 +24,11 @@ Osprey Parks 正把同一版野生动物分类器推广到多个账户。一个�
 
 固定并直接发布测试通过的制品。如果角色权限和制品加密策略允许，CodePipeline 可以编排跨账户流程。使用权限受限的部署角色，通过 Secrets Manager 或 Parameter Store 管理密钥，不要把密钥放进模板或构建日志。查看 ECR 或 Inspector 提供的镜像检查结果，明确谁负责评定严重程度、谁有权批准例外。金丝雀或蓝绿发布时要记录自动回滚的触发条件。只回滚源码撤销不了不兼容的数据写入，在整个回滚窗口内都要保持数据模式兼容。
 
-本课评审对应的考试任务是：5.1 设计基础设施即代码方案；5.2 设计 CI/CD 与 DevSecOps 流水线。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：5.1 设计基础设施即代码方案；5.2 设计 CI/CD 与 DevSecOps 流水线。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
-比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**灰度发布错误率**与**允许继续发布的错误率上限**比较。基准为 2%，另两组为 1% 和 5%。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。静态检查不能代替小流量下的 AI 质量验证，也不能代替对整套模型制品的核验。记录原始观察值、采集时间，以及你如何判断这些数据可信。
+比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**灰度发布错误率**与**允许继续发布的错误率上限**比较。基准为 2%，另两组为 1% 和 5%。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。记录原始观察值、采集时间，以及你如何判断这些数据可信。
 
 分开审查正常运行和故障两种情况。用一套固定版本的模型制品进行灰度发布，模拟配额紧张或分词器变更，证明流水线会在进入下一个账户之前暂停。如果证据不足，明确哪些操作可以继续，哪些必须暂停。评审者应能独立复盘你的判断。交互图显示通过，并不代表已经获准创建云资源。
 
@@ -38,7 +38,9 @@ Osprey Parks 正把同一版野生动物分类器推广到多个账户。一个�
 aws-165-infrastructure-delivery-and-rollback
 ```
 
-按选择器上方的顺序读取各字段：错误数 / 请求数 / 错误率上限（%）/ 产物一致 / 已签名。选择“模型灰度失败率超标”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：错误数 / 请求数 / 错误率上限（%）/ 产物一致 / 已签名。选择“模型灰度失败率超标”前，先预测结果。
+
+三组产物都通过了签名检查。灰度错误率从 2% 降至 1% 时，多出了多少余量？如果变成 5%，签名能不能证明新版适合接收全部流量？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-165-infrastructure-delivery-and-rollback
 python3 code/main.py
 ```
 
-函数依次接收 `errors`、`requests`、`max_percent`、`same_artifact`、`signed`。制品一致性检查同时覆盖镜像摘要、权重和分词器。灰度阶段还要把无效预测计为失败。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：发布包获批且灰度质量达标、降低灰度失败率、模型灰度失败率超标。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 100, 2, 0, 1)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `errors`、`requests`、`max_percent`、`same_artifact`、`signed`。制品一致性检查同时覆盖镜像摘要、权重和分词器。灰度阶段还要把无效预测计为失败。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：发布包获批且灰度质量达标、降低灰度失败率、模型灰度失败率超标。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Osprey Parks 写一项仅凭本地函数无法完成的业务验证。用一套固定版本的模型制品进行灰度发布，模拟配额紧张或分词器变更，证明流水线会在进入下一个账户之前暂停。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+换成有签名但与预发布测试不同的产物。用 `(1, 100, 2, 0, 1)` 验证。错误率仍为 1%，还缺少哪条能把测试结果与待发布版本对应起来的证据？
+
+为 Osprey Parks 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《模型发布与回滚核对表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md)）。填写**基础设施即代码（IaC）、固定的镜像、权重和分词器**、**质量灰度测试与特征模式回滚**和**回滚和写入兼容性**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《模型发布与回滚核对表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/165-infrastructure-delivery-and-rollback/outputs/review-sheet.md)）。填写**基础设施即代码（IaC）、固定的镜像、权重和分词器**、**质量灰度测试与特征模式回滚**和**回滚和写入兼容性**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

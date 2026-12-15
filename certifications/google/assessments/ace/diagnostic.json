@@ -151,7 +151,7 @@
     {
       "id": "ace-diagnostic-008",
       "domain": "planning-and-implementation",
-      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和 agent 运行时",
       "type": "single",
       "prompt": "模型评估任务能从检查点恢复，在线推理却不能中断。哪部分适合使用有折扣、可能被收回的计算资源？",
       "options": [

@@ -61,7 +61,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[安全部署与合规证据检查表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/255-secure-deployment-and-compliance-evidence/outputs/deployment-and-evidence-checklist.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[安全部署与合规证据检查表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/255-secure-deployment-and-compliance-evidence/outputs/deployment-and-evidence-checklist.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 各项流水线检查使用的工具、是否阻断及例外流程
 - 基线的部署方式

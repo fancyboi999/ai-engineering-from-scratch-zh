@@ -19,7 +19,7 @@
 
 演练助手数据摄取镜像的构建凭证泄露场景。停用凭证、保全审计证据、核查语料库或镜像摘要是否变化，分别指定负责人。确认响应人员确实能执行操作，再宣布桌面推演成功。
 
-凌晨 2 点，一条高严重性的发现项报告，有人在使用本应只出现在模型镜像构建服务器上的访问密钥调用 API。值班工程师打开手册，第二步写着“停用密钥”。可当班人员都没有能执行此操作的角色，身份团队的联系人也已离职。SCS-C03 任务 2.1 要求设计并测试事件响应计划。测试正是为了提前发现这种问题。
+凌晨 2 点，值班工程师收到一条高危告警：有人正用一把本该只在模型镜像构建服务器上使用的访问密钥调用 API。工程师翻开响应手册，第二步写着“停用密钥”。当班人员却都没有这个权限，手册里登记的身份团队联系人也已离职。SCS-C03 任务 2.1 要求设计并测试事件响应计划。测试正是为了提前发现这种问题。
 
 ### 操作手册有哪些内容
 
@@ -70,7 +70,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[事件操作手册模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/243-incident-response-readiness/outputs/runbook-template.md)复制到 `learning-artifacts/aws/`，选择一种模拟发现项填写完整。
+将[事件操作手册模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/243-incident-response-readiness/outputs/runbook-template.md)复制到 `learning-artifacts/aws/`，选择一种模拟发现项填写完整。
 
 - 触发条件、严重性、上次演练和应急访问测试日期
 - 至少三个步骤，每步写明负责人、角色、证据和自动化选择

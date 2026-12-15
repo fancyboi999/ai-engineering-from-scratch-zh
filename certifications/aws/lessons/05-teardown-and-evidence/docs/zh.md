@@ -50,13 +50,17 @@ aws-05-teardown-and-evidence
 python3 code/main.py
 ```
 
-用作业、日志和样例文件运行示例。补上缺失的日志记录，先将日志标为 `deletion requested`，再改为 `verified absent`。样例文件保持 `retained by policy` 状态，并在交付产物中写明负责人和复查日期。
+默认清单包括作业 `job`、日志 `logs` 和样例文件 `fixture`。在本地副本里修改传给 `closeout` 的第二个参数，不要动 `created`。每次改完都用上面的命令重跑：
 
-实验只在本地运行。除了现有示例，再设计一个反例。动手前写下输入、预期结果和理由。对照运行结果，判断差异究竟来自自己的推理错误，还是简化模型漏掉了一种情况。
+1. 不填 `logs`，报告显示 `missing evidence`。这和查到日志不存在是两回事。
+2. 在字典里加上 `"logs": "deletion requested"`。日志仍在报告中，因为请求成功不等于资源已经消失。
+3. 只把这项改为 `"logs": "verified absent"`，报告里便只剩 `fixture`。保留它的 `retained by policy` 状态，在交付产物中注明负责人和复查日期。
+
+再试一个反例：给日志填上空字符串。先猜报告会不会隐藏这项，再核对判断条件。为什么空白状态也不能算作资源已删除的证据？
 
 ## 交付产物
 
-将[teardown-report 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/05-teardown-and-evidence/outputs/teardown-report.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[teardown-report 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/05-teardown-and-evidence/outputs/teardown-report.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 运行标识、负责人及本次运行管理的全部资源
 - 按顺序排列的清理计划和后续观测结果

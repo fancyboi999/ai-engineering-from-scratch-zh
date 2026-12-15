@@ -540,15 +540,15 @@
       "prompt": "基于 Bedrock 的聊天机器人会读取不可信网页，其中一个页面藏有要求披露内部数据的指令。哪两项控制能降低风险？",
       "options": [
         "提高回答时使用的采样温度",
-        "为智能体配置更大的模型上下文窗口",
-        "仅授予智能体必需的工具权限",
+        "为 agent 配置更大的模型上下文窗口",
+        "仅授予 agent 必需的工具权限",
         "用 Bedrock Guardrails 筛查输入中的提示攻击"
       ],
       "correct": [
         2,
         3
       ],
-      "explanation": "对输入做提示攻击筛查，有助于减少间接提示注入；即使有注入指令漏过，最小权限也能限制智能体可以执行的操作。",
+      "explanation": "对输入做提示攻击筛查，有助于减少间接提示注入；即使有注入指令漏过，最小权限也能限制 agent 可以执行的操作。",
       "references": [
         "certifications/aws/lessons/247-generative-ai-application-guardrails",
         "certifications/aws/lessons/06-bedrock-fundamentals"
@@ -559,17 +559,17 @@
       "domain": "infrastructure-security",
       "objective": "设计、实施计算工作负载的安全控制并排查问题",
       "type": "single",
-      "prompt": "AI 智能体能调用删除客户记录的工具。应在执行前要求什么？",
+      "prompt": "AI agent 能调用删除客户记录的工具。应在执行前要求什么？",
       "options": [
         "破坏性操作须先经人工批准",
         "用另一个模型单独处理删除请求",
         "缓存以往执行过的删除操作",
-        "为智能体编写更短的系统提示"
+        "为 agent 编写更短的系统提示"
       ],
       "correct": [
         0
       ],
-      "explanation": "限定可以使用的工具范围，并要求对高影响动作进行人工审批，可以避免智能体权限过大。第 247 课「生成式 AI 应用防护」用合成数据练习这一决策。",
+      "explanation": "限定可以使用的工具范围，并要求对高影响动作进行人工审批，可以避免 agent 权限过大。第 247 课「生成式 AI 应用防护」用合成数据练习这一决策。",
       "references": [
         "certifications/aws/lessons/247-generative-ai-application-guardrails"
       ]

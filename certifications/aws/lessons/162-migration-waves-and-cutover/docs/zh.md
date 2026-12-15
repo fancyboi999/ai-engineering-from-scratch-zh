@@ -12,7 +12,7 @@
 - 按依赖顺序划分迁移批次
 - 区分迁移准备与目标端开始接受写入后的回滚
 - 在模型服务集群切换案例中，以秒为单位计算变更数据捕获（CDC）的滞后时间
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Morrow Library
 
@@ -24,11 +24,11 @@ Morrow Library 正把文档助手从私有 GPU 集群迁往 AWS。聊天客户�
 
 AWS DMS 适用于其支持的数据复制场景，DataSync 则用于迁移支持的文件或对象。要分别检查端点兼容性和验证方法。迁移数据库时，先确认初始复制完整，监控 CDC 延迟，冻结写入或协调写入方，核对记录数和关键业务记录，最后再切流量。目标端一旦开始接受写入，仅切回 DNS 可能丢失新变更。应指定切换决策人、客观的放行或中止信号，并准备可信的数据回迁方案。切换 DNS 时要实测各客户端的行为，不能想当然地把 TTL 当成所有客户端切换时间的上限。
 
-本课评审对应的考试任务是：4.1 使用 AWS 框架设计迁移策略。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：4.1 使用 AWS 框架设计迁移策略。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
-比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**CDC 滞后时间（秒）**与**切换时允许的最大滞后时间**比较。基准为 30 秒，另两组为 12 和 75 秒。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。端点健康不代表目录已追平，也不代表可以安全回切。记录原始观察值、采集时间，以及你如何判断这些数据可信。
+比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**CDC 滞后时间（秒）**与**切换时允许的最大滞后时间**比较。基准为 30 秒，另两组为 12 和 75 秒。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。记录原始观察值、采集时间，以及你如何判断这些数据可信。
 
 分开审查正常运行和故障两种情况。目录复制停滞时暂停切换，在新旧两端重放同一条已知的 RAG 查询，并列出目标端已接受写入后回切前必须核对的数据。如果证据不足，明确哪些操作可以继续，哪些必须暂停。评审者应能独立复盘你的判断。交互图显示通过，并不代表已经获准创建云资源。
 
@@ -38,7 +38,9 @@ AWS DMS 适用于其支持的数据复制场景，DataSync 则用于迁移支持
 aws-162-migration-waves-and-cutover
 ```
 
-按选择器上方的顺序读取各字段：滞后秒数 / 最大秒数 / 不一致项 / 是否冻结写入。选择“知识目录滞后阻止切换”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：滞后秒数 / 最大秒数 / 不一致项 / 是否冻结写入。选择“知识目录滞后阻止切换”前，先预测结果。
+
+在写入已经冻结、版本一致的前提下，第一组同步落后 30 秒，第二组只差 12 秒。后者多留了多少余量？第三组端点能正常响应，但目录落后了 75 秒，这时能切流量吗？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-162-migration-waves-and-cutover
 python3 code/main.py
 ```
 
-函数依次接收 `lag_seconds`、`max_lag`、`mismatches`、`writes_frozen`。函数模拟的是源端冻结写入后的最后一次就绪检查，并不执行反向迁移。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：模型切换检查通过、切换前目录已追平、知识目录滞后阻止切换。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 30, 1, 1)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `lag_seconds`、`max_lag`、`mismatches`、`writes_frozen`。函数模拟的是源端冻结写入后的最后一次就绪检查，并不执行反向迁移。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：模型切换检查通过、切换前目录已追平、知识目录滞后阻止切换。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Morrow Library 写一项仅凭本地函数无法完成的业务验证。目录复制停滞时暂停切换，在新旧两端重放同一条已知的 RAG 查询，并列出目标端已接受写入后回切前必须核对的数据。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+把延迟缩短到 1 秒，但保留一条版本不一致的记录。用 `(1, 30, 1, 1)` 验证。此时恢复写入前，应该先核对哪一项差异？
+
+为 Morrow Library 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《模型服务集群切换核对表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md)）。填写**GPU 容量、权重、索引和客户端依赖**、**目录复制、引用一致性与写入冻结**和**目标端开始写入前后的回滚流程**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《模型服务集群切换核对表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/162-migration-waves-and-cutover/outputs/review-sheet.md)）。填写**GPU 容量、权重、索引和客户端依赖**、**目录复制、引用一致性与写入冻结**和**目标端开始写入前后的回滚流程**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

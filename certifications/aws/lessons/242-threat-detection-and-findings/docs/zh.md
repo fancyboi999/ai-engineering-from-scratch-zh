@@ -63,7 +63,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[发现项路由矩阵](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/242-threat-detection-and-findings/outputs/finding-routing-matrix.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[发现项路由矩阵](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/242-threat-detection-and-findings/outputs/finding-routing-matrix.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 各来源及严重性组合对应的路由、负责人和响应时间
 - 各抑制规则的类型、资源或来源范围、理由、评审人和评审日期

@@ -50,13 +50,13 @@ aws-03-iam-and-temporary-credentials
 python3 code/main.py
 ```
 
-在拒绝集合中添加一个与允许项完全相同的组合。把时间调到恰好过期，再用新会话访问另一条路径。运行测试，查看三类请求分别为何受阻。
+在 `decision` 的调用中，把最后一个参数 `set()` 换成 `{("read", resource)}`，让允许和拒绝规则同时命中。然后把 `now` 从 20 改到 60，看看会话恰好到期时的结果。最后恢复原调用，只把第二个参数换成 `"reports/other.json"`，保留原来的允许集合，观察未获授权的路径会怎样处理。
 
 实验只在本地运行。除了现有示例，再设计一个反例。动手前写下输入、预期结果和理由。对照运行结果，判断差异究竟来自自己的推理错误，还是简化模型漏掉了一种情况。
 
 ## 交付产物
 
-将[permission-review 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/03-iam-and-temporary-credentials/outputs/permission-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[permission-review 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/03-iam-and-temporary-credentials/outputs/permission-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 模拟主体与临时凭证有效期
 - 一个获准的操作和资源组合
@@ -71,7 +71,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-默认输出 `allowed`。显式拒绝优先于匹配的允许规则。恰好到期时，会话在评估简化策略之前就会失效。若会话尚新但没有匹配的授权，预期结果是 `implicit deny`。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
+默认输出 `allowed`。同时命中允许和拒绝规则会得到 `explicit deny`。恰好到期时，会话在评估简化策略之前就会失效，返回 `expired session`。若会话尚新但没有匹配的授权，预期结果是 `implicit deny`。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
 
 ## 综合项目关联
 

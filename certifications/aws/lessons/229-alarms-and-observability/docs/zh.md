@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[告警决策记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/229-alarms-and-observability/outputs/decision-record.md)复制到 `learning-artifacts/aws/229-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[告警决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/229-alarms-and-observability/outputs/decision-record.md)复制到 `learning-artifacts/aws/229-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 回答依据探测、p95 延迟窗口和样本缺失时的决策
 - 指标名称、单位和维度

@@ -56,13 +56,13 @@ aws-01-aws-service-glossary
 python3 code/main.py
 ```
 
-给示例增加第二项运维需求。然后传入 `transaction database`，暂时不要添加映射。先说清读写模式，解释为什么不能直接选对象存储，再扩展术语表。
+示例已查询对象存储和审计记录。把 `operational metrics` 作为第三项加入传给 `service_fit` 的列表，看看查询运维指标应选哪个服务。再传入 `transaction database`，暂时不要添加映射。先说清读写模式，解释为什么不能直接选对象存储，再扩展术语表。
 
 实验只在本地运行。除了现有示例，再设计一个反例。动手前写下输入、预期结果和理由。对照运行结果，判断差异究竟来自自己的推理错误，还是简化模型漏掉了一种情况。
 
 ## 交付产物
 
-将[service-decision 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/01-aws-service-glossary/outputs/service-decision.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[service-decision 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/01-aws-service-glossary/outputs/service-decision.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 需求与服务全称
 - 服务能提供和不能提供的能力
@@ -77,7 +77,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-示例把两项需求分别映射到 S3 和 CloudTrail。遇到没建模的需求，返回 `research required`，而非默认选某项服务。试着区分应用指标和审计事件。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
+示例把两项需求分别映射到 S3 和 CloudTrail。遇到没建模的需求，返回 `research required`，而非默认选某项服务。新增的运维指标应匹配 `Amazon CloudWatch`。它记录指标，CloudTrail 则记录 API 活动。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
 
 ## 综合项目关联
 

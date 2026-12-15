@@ -61,7 +61,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[传输中数据评审表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/251-data-in-transit-and-private-access/outputs/transit-encryption-review.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[传输中数据评审表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/251-data-in-transit-and-private-access/outputs/transit-encryption-review.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 各数据路径的加密方式、最低版本、私有路径、落实方式和应失败的测试
 - 采用的存储桶策略条件

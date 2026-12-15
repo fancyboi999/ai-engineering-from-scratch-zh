@@ -74,7 +74,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[SCS-C03 学习计划](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan/outputs/scs-study-plan.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[SCS-C03 学习计划](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan/outputs/scs-study-plan.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 考试代码、指南日期、预约语言和考试方式
 - 六个领域各自的把握程度和计划学时

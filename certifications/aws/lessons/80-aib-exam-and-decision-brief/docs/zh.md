@@ -57,7 +57,7 @@ python3 main.py
 
 ## 交付产物
 
-[`outputs/scenario.json`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/80-aib-exam-and-decision-brief/outputs/scenario.json) 是练习的参考输入。复制文件，改用另一场景的证据，再把新文件路径传给运行程序。交付一份可复用的简短决策记录，写明选取的输入值、相应建议和仍缺少的证据。
+[`outputs/scenario.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/80-aib-exam-and-decision-brief/outputs/scenario.json) 是练习的参考输入。复制文件，改用另一场景的证据，再把新文件路径传给运行程序。交付一份可复用的简短决策记录，写明选取的输入值、相应建议和仍缺少的证据。
 
 ## 验证
 
@@ -71,4 +71,4 @@ python3 -m unittest discover tests -v
 
 把本次决策和触发重新评估的条件写进第 89 课的战略材料。除了最终建议，也要保留支持结论的输入。区分案例数据与政策选择，分别指定负责人核实。
 
-[AWS AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) · [测试版信息、核验记录与服务名称速查](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/research/aib-c01-source-verification.md) · 本课程由社区独立编写，不隶属于 AWS，也未获 AWS 认可。
+[AWS AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) · [测试版信息、核验记录与服务名称速查](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/research/aib-c01-source-verification.md) · 本课程由社区独立编写，不隶属于 AWS，也未获 AWS 认可。

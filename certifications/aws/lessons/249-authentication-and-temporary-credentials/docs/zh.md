@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[身份验证矩阵](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/249-authentication-and-temporary-credentials/outputs/authentication-matrix.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[身份验证矩阵](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/249-authentication-and-temporary-credentials/outputs/authentication-matrix.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 各访问者的机制、有效期、MFA 或设备检查和日志记录
 - 一次含反向测试的信任策略评审

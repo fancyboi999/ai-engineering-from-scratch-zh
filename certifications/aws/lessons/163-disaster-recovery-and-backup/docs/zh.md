@@ -12,7 +12,7 @@
 - 根据业务容忍度比较不同灾备模式
 - 分别衡量端到端耗时与实际数据损失
 - 在 RAG 灾难恢复案例中，以分钟为单位计算端到端恢复时间
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Slate Freight
 
@@ -24,11 +24,11 @@ Slate Freight 的操作人员依赖一个 RAG 助手。系统最多只能丢失 
 
 AWS Backup 可管理备份和保留策略，并为受支持的资源制作跨账户副本。要验证灾备账户、密钥策略和配额。对于支持持续复制的服务器，还可考虑 Elastic Disaster Recovery。但启动灾备实例不等于已验证应用恢复。Route 53 健康检查、Global Accelerator 和 Application Recovery Controller 都能参与流量切换，却没有哪一种能独立验证所有依赖。根据保留要求选用 S3 Object Lock 或 Backup Vault Lock，并实际检查能否访问和读取留下的证据。
 
-本课评审对应的考试任务是：4.2 设计灾难恢复架构；4.3 设计满足业务连续性和韧性要求的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：4.2 设计灾难恢复架构；4.3 设计满足业务连续性和韧性要求的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain4.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
-比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**端到端恢复时间（分钟）**与**可接受的最长恢复时间**比较。基准为 40 分钟，另外两组为 32 和 62 分钟。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。等获授权的用户拿到带引用的回答再停止计时，不能在数据库恢复健康时就停表。记录原始观察值、采集时间，以及你如何判断这些数据可信。
+比较方案前，写下谁负责做决定，从哪个事件开始计量，负责人认可什么样的证据。样例将**端到端恢复时间（分钟）**与**可接受的最长恢复时间**比较。基准为 40 分钟，另外两组为 32 和 62 分钟。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。记录原始观察值、采集时间，以及你如何判断这些数据可信。
 
 分开审查正常运行和故障两种情况。在灾备账户中恢复向量快照和源数据，重放后续修订，确认获授权的请求得到带引用的回答，而另一租户的越权请求被拒绝。如果证据不足，明确哪些操作可以继续，哪些必须暂停。评审者应能独立复盘你的判断。交互图显示通过，并不代表已经获准创建云资源。
 
@@ -38,7 +38,9 @@ AWS Backup 可管理备份和保留策略，并为受支持的资源制作跨账
 aws-163-disaster-recovery-and-backup
 ```
 
-按选择器上方的顺序读取各字段：检测 / 恢复 / 验证 / 丢失时间 / RTO / RPO（分钟）。选择“向量恢复超出 RTO”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：检测 / 恢复 / 验证 / 丢失时间 / RTO / RPO（分钟）。选择“向量恢复超出 RTO”前，先预测结果。
+
+计时从检测故障开始，一直算到用户能拿到有引用的回答。第二组相对第一组在哪个环节省了时间？第三组只丢了 4 分钟的更新，能否因此忽略超出的恢复时间？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-163-disaster-recovery-and-backup
 python3 code/main.py
 ```
 
-函数依次接收 `detect_minutes`、`restore_minutes`、`validate_minutes`、`lost_minutes`、`rto`、`rpo`。即使恢复很快，数据丢失过多也不通过。只有助手向获授权的用户返回带引用的回答，计时才结束。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：及时恢复带引用的检索、预热向量恢复、向量恢复超出 RTO。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(6, 20, 6, 11, 40, 10)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `detect_minutes`、`restore_minutes`、`validate_minutes`、`lost_minutes`、`rto`、`rpo`。即使恢复很快，数据丢失过多也不通过。只有助手向获授权的用户返回带引用的回答，计时才结束。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：及时恢复带引用的检索、预热向量恢复、向量恢复超出 RTO。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Slate Freight 写一项仅凭本地函数无法完成的业务验证。在灾备账户中恢复向量快照和源数据，重放后续修订，确认获授权的请求得到带引用的回答，而另一租户的越权请求被拒绝。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+假设 32 分钟就恢复了服务，却丢了最近 11 分钟的变更。用 `(6, 20, 6, 11, 40, 10)` 验证。恢复时间和数据损失分别触及哪条红线？别把两种分钟数加在一起。
+
+为 Slate Freight 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《RAG 恢复演练记录表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md)）。填写**使用灾备身份恢复向量和源数据**、**授权引用探针、RTO 和源数据更新的 RPO**和**流量切换、授权引用探针和故障回切**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《RAG 恢复演练记录表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/163-disaster-recovery-and-backup/outputs/review-sheet.md)）。填写**使用灾备身份恢复向量和源数据**、**授权引用探针、RTO 和源数据更新的 RPO**和**流量切换、授权引用探针和故障回切**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

@@ -40,7 +40,9 @@ AWS 公布的考试包含 75 道题，其中 65 道计分、10 道不计分，�
 aws-150-sap-c03-architecture-review
 ```
 
-按选择器上方的顺序读取各字段：网关耗时 / 队列交接耗时 / 确认时限（毫秒）。选择“等待推理导致超时”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：网关耗时 / 队列交接耗时 / 确认时限（毫秒）。选择“等待推理导致超时”前，先预测结果。
+
+如果把网关和入队耗时相加，哪一组正好用完 800 毫秒，哪一组还能省下 450 毫秒？最后一组中的 GPU 即使给出了正确预测，API 还能按时确认受理吗？
 
 ## 实践实验
 
@@ -50,13 +52,15 @@ aws-150-sap-c03-architecture-review
 python3 code/main.py
 ```
 
-函数依次接收 `gateway_ms`、`handoff_ms`、`limit_ms`。本地实验只计算同步响应的时间预算。若推理是否已经完成尚不确定，要通过独立、可恢复的工作流核对结果。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：GPU 任务持久化交接、缩短入队路径、等待推理导致超时。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(501, 300, 800)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `gateway_ms`、`handoff_ms`、`limit_ms`。本地实验只计算同步响应的时间预算。若推理是否已经完成尚不确定，要通过独立、可恢复的工作流核对结果。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：GPU 任务持久化交接、缩短入队路径、等待推理导致超时。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Brindle Rail 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+把网关耗时从 500 改为 501 毫秒。用 `(501, 300, 800)` 验证。只慢了 1 毫秒，返回值会变吗？查一下判断用的是小于还是小于等于。
+
+为 Brindle Rail 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《GPU 推理确认与回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md)）。填写**模型执行情况与持久化结果**、**推理状态与防重复机制**和**最终结果查询和避免重复发布的证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《GPU 推理确认与回放工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/150-sap-c03-architecture-review/outputs/review-sheet.md)）。填写**模型执行情况与持久化结果**、**推理状态与防重复机制**和**最终结果查询和避免重复发布的证据**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

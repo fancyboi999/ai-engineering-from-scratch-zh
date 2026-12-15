@@ -59,7 +59,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 交付产物
 
-以[决策记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/206-systems-manager-and-staged-rollouts/outputs/decision-record.md)为模板，在 `learning-artifacts/aws/` 下保存自己的副本，用模拟标签指代资源。写明每项观测的单位、时间窗口和范围。如果用例建议先调查而不是直接操作，请注明哪项观测结果必须发生什么变化，才能批准操作。
+以[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/206-systems-manager-and-staged-rollouts/outputs/decision-record.md)为模板，在 `learning-artifacts/aws/` 下保存自己的副本，用模拟标签指代资源。写明每项观测的单位、时间窗口和范围。如果用例建议先调查而不是直接操作，请注明哪项观测结果必须发生什么变化，才能批准操作。
 
 评审者应能据此分清哪些操作已执行、哪些被否决、是否需要撤销某项变更。为临时变更指定负责人和到期或复审时间。练习记录中不得保存凭证、真实账户标识符、客户数据或私有日志。
 
