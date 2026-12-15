@@ -258,7 +258,7 @@
       }
       var placement = getPlacement();
       if (placement) return { level: level, path: placement.start, reason: '水平测试给你定的起点。' };
-      return { level: level, path: null, reason: '选一个目标，或者做 10 分钟的水平测试。' };
+      return { level: level, path: null, reason: '按想做的项目选课。' };
     }
     if (level === 'advanced') {
       var recent = progress && progress.lastVisited ? progress.lastVisited('phases/') : null;

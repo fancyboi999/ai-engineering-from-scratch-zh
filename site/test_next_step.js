@@ -90,6 +90,24 @@ test('a builder without a goal or placement is sent to pick one', () => {
   assert.equal(step.href, '/learning-paths.html');
 });
 
+test('placement is a separate action, not a link nested in the goal card', () => {
+  function card(seed) {
+    const { next } = load(seed);
+    const doc = { createElement: tag => ({
+      tag, ownerDocument: doc, children: [], classList: { add() {}, remove() {} },
+      appendChild(child) { this.children.push(child); return child; }, setAttribute() {},
+    }) };
+    const el = doc.createElement('div');
+    next.render(el);
+    return el.children.filter(child => child.tag === 'a').map(a => a.href);
+  }
+  const entry = '/learning-paths.html#placementCheck';
+  assert.ok(card().includes(entry));
+  assert.deepEqual(card(level('builder')).slice(0, 2), ['/learning-paths.html', entry]);
+  assert.ok(!card(level('new')).includes(entry));
+  assert.ok(!card(level('builder', { goal: 'rag' })).includes(entry));
+});
+
 test('an advanced learner resumes the last visited lesson, or opens the catalog', () => {
   const { next, progress } = load(level('advanced'));
   assert.equal(next.step().href, '/catalog.html');

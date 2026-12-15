@@ -910,8 +910,9 @@ function sectionTocHtml(manual, current) {
 function sectionTargets(manual) {
   const targets = new Map();
   const base = manualUrl(manual);
-  for (const part of manual.parts) targets.set(part.anchor, `${base}#${part.anchor}`);
-  if (manual.reference) targets.set('p-r', `${base}#p-r`);
+  // Only store the destination page. retargetSectionLinks appends the fragment.
+  for (const part of manual.parts) targets.set(part.anchor, base);
+  if (manual.reference) targets.set('p-r', base);
   for (const { doc } of readingOrder(manual)) {
     const href = sectionHref(manual, doc);
     targets.set(doc.anchor, href);

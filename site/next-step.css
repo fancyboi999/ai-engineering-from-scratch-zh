@@ -129,6 +129,15 @@
     background-color var(--motion-feedback, 180ms) var(--ease-out);
 }
 
+.next-step .next-step-placement {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: normal;
+}
+
 .next-step .next-step-new:active { transform: scale(0.97); }
 
 .next-step.next-step--inset {
