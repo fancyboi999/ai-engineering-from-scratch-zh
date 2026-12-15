@@ -31,9 +31,9 @@
       "stage": "check",
       "question": "哪项服务可以用 Automation 手册执行可重复的响应步骤？",
       "options": [
+        "AWS Shield Standard",
         "Amazon Macie",
         "AWS Artifact",
-        "AWS Shield Standard",
         "AWS Systems Manager"
       ],
       "correct": 3,
@@ -44,8 +44,8 @@
       "question": "一份手册从未演练过，就绪检查应如何看待它？",
       "options": [
         "各步骤都有负责人就算就绪",
-        "没有失败过就算就绪",
         "首次真实事件前免检",
+        "没有失败过就算就绪",
         "已过时，需要安排演练"
       ],
       "correct": 3,
@@ -56,8 +56,8 @@
       "question": "某类发现项会呼叫值班人员，却没有对应手册。这属于什么缺口？",
       "options": [
         "覆盖缺口：响应人员只能临场发挥",
-        "保留缺口：发现项过早到期",
         "严重性缺口：发现项应当为低危",
+        "保留缺口：发现项过早到期",
         "路由缺口：EventBridge 无法匹配"
       ],
       "correct": 0,
@@ -67,8 +67,8 @@
       "stage": "post",
       "question": "应急访问路径有什么用途？",
       "options": [
-        "事件结束后删除日志",
         "日常管理时跳过 MFA",
+        "事件结束后删除日志",
         "常规联合认证不可用时提供访问",
         "给开发人员授予永久管理员权限"
       ],

@@ -7,8 +7,8 @@
       "stage": "pre",
       "question": "哪项服务能发现 S3 存储桶中的个人信息等敏感数据？",
       "options": [
-        "Amazon Inspector",
         "AWS Shield Advanced",
+        "Amazon Inspector",
         "Amazon Macie",
         "Amazon Detective"
       ],
@@ -19,8 +19,8 @@
       "stage": "check",
       "question": "为什么只匹配发现项类型的抑制规则有风险？",
       "options": [
-        "它会阻止 GuardDuty 读取流日志",
         "它会删除所有成员账户中的发现项",
+        "它会阻止 GuardDuty 读取流日志",
         "它会降低每条匹配发现项的严重性",
         "它会归档所有资源上的该类发现项"
       ],
@@ -33,8 +33,8 @@
       "options": [
         "Amazon EventBridge 规则",
         "CloudTrail 事件选择器",
-        "AWS Config 规则",
-        "IAM Access Analyzer"
+        "IAM Access Analyzer",
+        "AWS Config 规则"
       ],
       "correct": 0,
       "explanation": "检测服务以事件形式发出发现项，EventBridge 规则匹配严重性等字段，再将事件发给目标。"
@@ -43,10 +43,10 @@
       "stage": "check",
       "question": "哪种账户模式能让整个组织的检测保持一致？",
       "options": [
+        "用管理账户进行日常初步研判",
         "每个成员账户单独建立跟踪",
-        "各工作负载团队自己手动开启",
         "由安全账户担任委派管理员",
-        "用管理账户进行日常初步研判"
+        "各工作负载团队自己手动开启"
       ],
       "correct": 2,
       "explanation": "委派管理员负责接入成员并集中管理发现项，避免在管理账户内执行日常运维工作。"
@@ -55,9 +55,9 @@
       "stage": "post",
       "question": "两个实例报告相同类型的发现项。去重时如何处理？",
       "options": [
-        "仅按类型合为一条发现项",
-        "资源不同，两条都保留",
         "第三条出现前先抑制这两条",
+        "资源不同，两条都保留",
+        "仅按类型合为一条发现项",
         "只保留两条中较早的一条"
       ],
       "correct": 1,
@@ -69,8 +69,8 @@
       "options": [
         "AWS Firewall Manager",
         "Amazon Detective",
-        "AWS Audit Manager",
-        "Amazon Macie"
+        "Amazon Macie",
+        "AWS Audit Manager"
       ],
       "correct": 1,
       "explanation": "Detective 关联相关活动和实体，帮助分析人员调查发现项。"

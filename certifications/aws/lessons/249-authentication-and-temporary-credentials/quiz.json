@@ -7,10 +7,10 @@
       "stage": "pre",
       "question": "员工登录多个 AWS 账户应使用哪项服务？",
       "options": [
-        "Amazon Cognito 用户池",
+        "仅使用 AWS Directory Service",
         "IAM Identity Center",
         "具有访问密钥的 IAM 用户",
-        "仅使用 AWS Directory Service"
+        "Amazon Cognito 用户池"
       ],
       "correct": 1,
       "explanation": "Identity Center 能联合员工身份，并在多个账户中分配权限集。"
@@ -19,10 +19,10 @@
       "stage": "check",
       "question": "数据中心内的作业需要 AWS 凭证，但不能用长期密钥。哪种方案合适？",
       "options": [
-        "Cognito 身份池的访客角色",
         "每次调用用一个 S3 预签名 URL",
+        "使用轮换密钥的 IAM 用户",
         "配合证书使用 IAM Roles Anywhere",
-        "使用轮换密钥的 IAM 用户"
+        "Cognito 身份池的访客角色"
       ],
       "correct": 2,
       "explanation": "Roles Anywhere 用已注册信任锚对应的 X.509 证书换取临时角色凭证。"
@@ -45,8 +45,8 @@
       "options": [
         "目标账户中没有 VPC",
         "信任策略不信任调用方",
-        "角色附加了过多托管策略",
-        "账户内的 GuardDuty 已关闭"
+        "账户内的 GuardDuty 已关闭",
+        "角色附加了过多托管策略"
       ],
       "correct": 1,
       "explanation": "代入角色失败通常与信任策略、策略条件或调用方自身权限有关。"
@@ -67,8 +67,8 @@
       "stage": "post",
       "question": "在哪里查找代入角色失败的记录？",
       "options": [
-        "AWS Artifact",
         "Amazon Inspector",
+        "AWS Artifact",
         "VPC 流日志",
         "AWS CloudTrail"
       ],

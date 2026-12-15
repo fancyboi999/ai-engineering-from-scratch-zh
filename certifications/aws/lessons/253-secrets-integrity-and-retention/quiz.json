@@ -33,8 +33,8 @@
       "options": [
         "有绕过权限并发送相应请求头的用户",
         "任何拥有 s3:DeleteObject 权限的用户",
-        "保留期结束前任何人都不行",
-        "只有该账户的根用户"
+        "只有该账户的根用户",
+        "保留期结束前任何人都不行"
       ],
       "correct": 0,
       "explanation": "治理模式允许拥有 s3:BypassGovernanceRetention 权限并显式请求绕过限制的用户执行删除。"
@@ -43,10 +43,10 @@
       "stage": "check",
       "question": "法律保留能保护对象版本多久？",
       "options": [
-        "直到存储桶被清空",
+        "默认保护七天",
         "直到有人解除保留",
         "直到下次执行生命周期规则",
-        "默认保护七天"
+        "直到存储桶被清空"
       ],
       "correct": 1,
       "explanation": "法律保留没有到期时间，一直持续到有 s3:PutObjectLegalHold 权限的用户将其解除。"
@@ -55,9 +55,9 @@
       "stage": "post",
       "question": "应用从环境变量读取数据库密码。更好的方案是什么？",
       "options": [
+        "在环境变量中对它做 Base64 编码",
         "存入 CloudFormation 模板",
         "写入实例本地的文件中",
-        "在环境变量中对它做 Base64 编码",
         "运行时从 Secrets Manager 获取"
       ],
       "correct": 3,
