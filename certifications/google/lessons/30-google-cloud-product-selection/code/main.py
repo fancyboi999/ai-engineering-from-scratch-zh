@@ -1,6 +1,6 @@
 """Validate Google Cloud generative AI product-tier selections against scenario constraints.
 
-Lesson: certifications/google/lessons/30-google-cloud-product-selection/docs/en.md
+Lesson: certifications/google/lessons/30-google-cloud-product-selection/docs/zh.md
 Sources: Google Cloud Generative AI Leader Exam Guide (checked 2026-12-11);
          Vertex AI name changes (docs.cloud.google.com, checked 2026-12-11).
 """

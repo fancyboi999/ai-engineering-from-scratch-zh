@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/03-grounding-and-retrieval/docs/en.md
+certifications/google/lessons/03-grounding-and-retrieval/docs/zh.md
 Validates grounding and RAG pipeline choices across first-party, third-party,
 and world data tiers, checking offering fit, ACL enforcement, freshness SLAs,
 and citation rules offline.

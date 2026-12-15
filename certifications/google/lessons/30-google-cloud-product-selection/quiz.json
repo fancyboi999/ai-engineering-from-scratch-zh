@@ -18,7 +18,7 @@
       "stage": "check",
       "question": "运营团队想让员工跨 Google Drive、Confluence 和 ServiceNow 搜索，保留源权限，使用简单的无代码 agent。应选什么？",
       "options": [
-        "Gemini Enterprise 的权限感知搜索与无代码 agent",
+        "Gemini Enterprise 企业搜索和无代码 agent",
         "用 Cloud Vision API 标注图片",
         "每周将 BigQuery SQL 视图导出为静态表格附件",
         "在专用边缘硬件上手工部署自托管的 Gemma 检查点"
@@ -31,7 +31,7 @@
       "question": "航运公司每月收到 50,000 份标准 PDF 提单，想提取成结构化 JSON 字段，尽量少维护 prompt。哪项最合适？",
       "options": [
         "用 NotebookLM 给分析师制作音频概览",
-        "用 Document AI 的预训练表单抽取处理器",
+        "Document AI 预训练处理器",
         "让各地区办公室员工在个人版聊天窗口手工复制粘贴",
         "从公司历年原始邮件开始预训练专有语言模型"
       ],

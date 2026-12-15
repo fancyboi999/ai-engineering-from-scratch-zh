@@ -1,4 +1,4 @@
-# certifications/google/lessons/45-iam-and-workload-identity/docs/en.md
+# certifications/google/lessons/45-iam-and-workload-identity/docs/zh.md
 # Standard guide: https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
 # Product reference: https://cloud.google.com/iam/docs/overview
 # Credential-free validation of the lesson's JSON plan.

@@ -1,4 +1,4 @@
-# certifications/google/lessons/46-cloud-run-mcp-service-capstone/docs/en.md
+# certifications/google/lessons/46-cloud-run-mcp-service-capstone/docs/zh.md
 # Standard guide: https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
 # Product reference: https://cloud.google.com/run/docs/authenticating/service-to-service
 # Credential-free validation of the lesson's JSON plan.

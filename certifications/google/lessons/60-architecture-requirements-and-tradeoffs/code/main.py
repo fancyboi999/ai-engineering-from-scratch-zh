@@ -1,9 +1,9 @@
 # Compare eligible designs under a restoration limit and monthly budget.
-# Lesson: certifications/google/lessons/60-architecture-requirements-and-tradeoffs/docs/en.md
+# Lesson: certifications/google/lessons/60-architecture-requirements-and-tradeoffs/docs/zh.md
 # Guide: https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf
 # Inputs and expected results are synthetic; no cloud account is required.
 
-"""Evaluate a local architecture trade-off fixture (docs/en.md)."""
+"""Evaluate a local architecture trade-off fixture (docs/zh.md)."""
 
 import argparse
 import json

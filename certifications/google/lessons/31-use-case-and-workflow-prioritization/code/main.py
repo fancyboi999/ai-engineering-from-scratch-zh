@@ -1,6 +1,6 @@
 """Score and validate an enterprise generative AI use-case prioritization portfolio.
 
-Lesson: certifications/google/lessons/31-use-case-and-workflow-prioritization/docs/en.md
+Lesson: certifications/google/lessons/31-use-case-and-workflow-prioritization/docs/zh.md
 Source: Google Cloud Generative AI Leader Exam Guide (checked 2026-12-11).
 """
 

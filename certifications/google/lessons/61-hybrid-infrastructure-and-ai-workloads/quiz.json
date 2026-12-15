@@ -45,7 +45,7 @@
       "options": [
         "资源清单上列出两条链路",
         "每月网络账单保持稳定",
-        "成功列出一次路由",
+        "成功列出一次全部动态路由记录",
         "一条路径中断后应用的表现"
       ],
       "correct": 3,
@@ -56,7 +56,7 @@
       "question": "哪个工具能编排可重复执行的准备、训练和验证步骤？",
       "options": [
         "Agent Platform Pipelines",
-        "Cloud Storage 生命周期规则",
+        "Cloud Storage 对象生命周期管理规则",
         "Cloud DNS 响应政策",
         "Private Service Connect"
       ],

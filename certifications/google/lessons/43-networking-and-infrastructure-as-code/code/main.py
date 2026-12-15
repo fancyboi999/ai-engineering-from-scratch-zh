@@ -1,4 +1,4 @@
-# certifications/google/lessons/43-networking-and-infrastructure-as-code/docs/en.md
+# certifications/google/lessons/43-networking-and-infrastructure-as-code/docs/zh.md
 # Standard guide: https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
 # Product reference: https://cloud.google.com/vpc/docs/vpc
 # Credential-free validation of the lesson's JSON plan.

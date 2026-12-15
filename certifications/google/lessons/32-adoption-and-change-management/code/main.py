@@ -1,6 +1,6 @@
 """Validate a generative AI adoption and change-management readiness plan.
 
-Lesson: certifications/google/lessons/32-adoption-and-change-management/docs/en.md
+Lesson: certifications/google/lessons/32-adoption-and-change-management/docs/zh.md
 Source: Google Cloud Generative AI Leader Exam Guide (checked 2026-12-11).
 """
 

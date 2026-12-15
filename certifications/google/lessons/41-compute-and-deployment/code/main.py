@@ -1,4 +1,4 @@
-# certifications/google/lessons/41-compute-and-deployment/docs/en.md
+# certifications/google/lessons/41-compute-and-deployment/docs/zh.md
 # Standard guide: https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
 # Product reference: https://cloud.google.com/compute/docs/instances
 # Credential-free validation of the lesson's JSON plan.

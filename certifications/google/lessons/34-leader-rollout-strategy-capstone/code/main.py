@@ -1,6 +1,6 @@
 """Validate a four-domain Generative AI Leader executive rollout capstone blueprint.
 
-Lesson: certifications/google/lessons/34-leader-rollout-strategy-capstone/docs/en.md
+Lesson: certifications/google/lessons/34-leader-rollout-strategy-capstone/docs/zh.md
 Source: Google Cloud Generative AI Leader Exam Guide (checked 2026-12-11).
 """
 

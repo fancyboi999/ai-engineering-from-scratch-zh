@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/04-output-evaluation-and-human-review/docs/en.md
+certifications/google/lessons/04-output-evaluation-and-human-review/docs/zh.md
 Validates output evaluation scores, release version pins, drift monitoring,
 KPIs, and consequence-appropriate human-in-the-loop (HITL) review tiers
 against offline release-gate fixtures.

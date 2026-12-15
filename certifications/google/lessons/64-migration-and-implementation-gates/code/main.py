@@ -1,9 +1,9 @@
 # Compare migration plans under release evidence and budget constraints.
-# Lesson: certifications/google/lessons/64-migration-and-implementation-gates/docs/en.md
+# Lesson: certifications/google/lessons/64-migration-and-implementation-gates/docs/zh.md
 # Guide: https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf
 # Inputs and expected results are synthetic; no cloud account is required.
 
-"""Evaluate a local architecture trade-off fixture (docs/en.md)."""
+"""Evaluate a local architecture trade-off fixture (docs/zh.md)."""
 
 import argparse
 import json

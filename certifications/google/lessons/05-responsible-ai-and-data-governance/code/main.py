@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/05-responsible-ai-and-data-governance/docs/en.md
+certifications/google/lessons/05-responsible-ai-and-data-governance/docs/zh.md
 Validates SAIF coverage, IAM least privilege, PII privacy controls
 (anonymization or pseudonymization), Security Command Center monitoring,
 and responsible AI transparency, fairness, and accountability gates.

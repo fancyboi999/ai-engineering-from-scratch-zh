@@ -1,6 +1,6 @@
 """Validate a generative AI business value, TCO, and ROI model.
 
-Lesson: certifications/google/lessons/33-business-value-and-success-metrics/docs/en.md
+Lesson: certifications/google/lessons/33-business-value-and-success-metrics/docs/zh.md
 Source: Google Cloud Generative AI Leader Exam Guide (checked 2026-12-11).
 """
 

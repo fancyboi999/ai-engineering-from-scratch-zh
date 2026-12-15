@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/02-prompts-and-context/docs/en.md
+certifications/google/lessons/02-prompts-and-context/docs/zh.md
 Validates prompt-engineering techniques, sampling parameters (temperature,
 top-p, token budgets, output length), safety settings, and fallback rules
 using offline prompt-contract fixtures.

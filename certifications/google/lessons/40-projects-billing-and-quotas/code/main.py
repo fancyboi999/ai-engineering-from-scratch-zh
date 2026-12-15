@@ -1,4 +1,4 @@
-# certifications/google/lessons/40-projects-billing-and-quotas/docs/en.md
+# certifications/google/lessons/40-projects-billing-and-quotas/docs/zh.md
 # Standard guide: https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf
 # Product reference: https://cloud.google.com/billing/docs/how-to/budgets
 # Credential-free validation of the lesson's JSON plan.

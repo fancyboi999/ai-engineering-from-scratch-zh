@@ -21,7 +21,7 @@
         "Vertical Pod Autoscaler",
         "Cloud NAT 自动伸缩器",
         "Horizontal Pod Autoscaler",
-        "Cloud Run 流量管理器"
+        "Cloud Run 的修订版本流量管理器"
       ],
       "correct": 2,
       "explanation": "水平伸缩改变副本数，垂直伸缩调整每个 Pod 的资源请求量或给出调整建议。"
@@ -32,7 +32,7 @@
       "options": [
         "Cloud DNS 公开区域导出",
         "Cloud IAM 角色定义",
-        "Cloud Billing 预算设置",
+        "Cloud Billing 结算账号的预算设置与通知策略",
         "Personalized Service Health"
       ],
       "correct": 3,
@@ -43,7 +43,7 @@
       "question": "哪个机制把匹配的 Cloud Logging 日志条目路由到 BigQuery？",
       "options": [
         "Log Router 接收器",
-        "Monitoring 告警",
+        "Cloud Monitoring 告警",
         "DNS 转发区域",
         "Ops Agent 流水线"
       ],
@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "新 Pod 拉不到镜像时，该检查什么？",
       "options": [
-        "服务对外公开的前端域名所对应的 DNS 记录",
+        "公网前端的 DNS 记录及其解析结果",
         "Cloud Run 服务配置中的最大可用实例数量",
         "Artifact Registry 权限和 Pod 事件",
         "账单导出保留期与查询费"

@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/01-gemini-models-and-model-selection/docs/en.md
+certifications/google/lessons/01-gemini-models-and-model-selection/docs/zh.md
 Validates Google foundation model selection decisions across Gemini, Gemma,
 Imagen, and Veo against modality, context, open-weight, latency, quality,
 and cost gates using offline benchmark fixtures.

@@ -1,5 +1,5 @@
 """Companion code for:
-certifications/google/lessons/00-generative-ai-and-model-limits/docs/en.md
+certifications/google/lessons/00-generative-ai-and-model-limits/docs/zh.md
 Validates workload classification across ML approaches, the five-layer gen AI
 stack, six data-quality dimensions, and foundation model limit mitigations.
 Runs offline against the local assessment artifact with zero cloud credentials.
