@@ -2,6 +2,7 @@
 """检查可验证的中文编辑约束，不对行文质量打分。"""
 from __future__ import annotations
 
+import ast
 import json
 import re
 import sys
@@ -58,8 +59,47 @@ def check_sap(root: Path) -> list[str]:
     return findings
 
 
+def check_aws152(root: Path) -> list[str]:
+    """静态核对内置样例和手动练习，不导入或执行课程代码。"""
+    slug = "152-bedrock-rag-and-inference"
+    folder = root / "certifications/aws/lessons" / slug
+    expected = ((94, 100, 94, 0), (99, 100, 94, 0), (99, 100, 94, 1))
+    findings = []
+
+    tree = ast.parse((folder / "code/main.py").read_text(encoding="utf-8"))
+    cases = [node.value for node in tree.body if isinstance(node, ast.Assign)
+             if any(isinstance(t, ast.Name) and t.id == "CASES" for t in node.targets)]
+    if len(cases) != 1 or ast.literal_eval(cases[0]) != expected:
+        findings.append("AWS 152 code/main.py：CASES 应依次为 94%、99%、99% 且仅最后一组越权 1 次")
+
+    figures = (root / "site/figures-aws.js").read_text(encoding="utf-8")
+    # scenarios 的第三个参数是 JSON 数组；只解析这一课，不依赖其他图的格式。
+    start = re.search(rf"""['"]aws-{slug}['"]\s*:\s*scenarios\([^\[]*""", figures)
+    if not start:
+        return findings + ["AWS 152 site/figures-aws.js：未找到交互图"]
+    try:
+        rows, _ = json.JSONDecoder().raw_decode(figures, start.end())
+        values = tuple(tuple(map(int, row[0].split("：")[-1].split("/"))) for row in rows)
+        states = [re.findall(r"PASS|BLOCK", row[1]) for row in rows]
+    except (ValueError, TypeError, IndexError, AttributeError, KeyError):
+        return findings + ["AWS 152 site/figures-aws.js：无法解析交互图中的输入与结果"]
+    if values != expected or states != [["PASS"], ["PASS"], ["BLOCK"]]:
+        findings.append("AWS 152 site/figures-aws.js：交互图输入或 PASS/PASS/BLOCK 顺序与实验不符")
+
+    body = (folder / "docs/zh.md").read_text(encoding="utf-8")
+    if f"aws-{slug}" not in body:
+        findings.append("AWS 152 课件：未引用本课的交互图")
+    if not (re.search(r"94%\s*[、，,]\s*99%\s*[、，,]\s*99%", body)
+            and re.search(r"越权命中[^。]*0\s*[、，,]\s*0\s*[、，,]\s*1", body)):
+        findings.append("AWS 152 课件：请核对三组内置样例的引用覆盖率和越权命中次数")
+    lab = body.partition("## 实践实验")[2].partition("## ")[0]
+    if "(86, 100, 94, 0)" not in lab or not re.search(r"86%[^。]*手动|手动[^。]*86%", body):
+        findings.append("AWS 152 课件：86% 是手动构造的练习，不是内置样例")
+    return findings
+
+
 def main() -> int:
-    errors = check_sap(ROOT)
+    errors = check_sap(ROOT) + check_aws152(ROOT)
     lessons = banks = 0
     for provider in ("aws", "google"):
         base = ROOT / "certifications" / provider
