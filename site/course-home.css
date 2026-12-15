@@ -1,0 +1,184 @@
+/* 中文版保留原有首屏入口，示例紧接课程介绍。 */
+.course-sampler {
+  --mesh-fill: #dce6ff;
+  --trace: #e84b12;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "intro plot";
+  align-items: center;
+  gap: 32px;
+}
+[data-theme="dark"] .course-sampler { --mesh-fill: #18295b; --trace: #ff8453; }
+.course-sampler .colophon-grid { display: block; min-width: 0; }
+.course-sampler #course-facts { margin-top: 1em; color: var(--ink-soft); }
+.descent {
+  grid-area: plot;
+  align-self: center;
+  min-width: 0;
+  direction: ltr;
+  color: var(--blueprint);
+}
+
+.descent-plot { position: relative; isolation: isolate; }
+.descent-plot > svg { width: 100%; display: block; overflow: visible; }
+.descent-axes, .descent-notes path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.descent-axes { opacity: .48; }
+.descent-notes text {
+  fill: var(--ink);
+  font: italic 20px var(--font-body);
+  stroke: var(--bg);
+  stroke-width: 5px;
+  paint-order: stroke;
+}
+
+.descent-loss {
+  position: absolute;
+  top: 1%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: .79rem/1.35 var(--font-mono);
+  color: var(--ink-soft);
+}
+
+.descent-loss::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--trace);
+  border-radius: 50%;
+}
+
+.descent-loss span { min-width: 5ch; color: var(--ink); font-weight: 600; }
+.descent figcaption {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.descent-heading, .descent-heading a, .descent-heading label, .descent-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.descent-heading { justify-content: space-between; flex-wrap: wrap; }
+.descent-heading a {
+  min-height: 40px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -.018em;
+}
+.descent-heading a span {
+  color: var(--blueprint);
+  font: 500 .74rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.descent-heading label { color: var(--ink-soft); font-size: .9rem; gap: 7px; }
+.descent-heading select {
+  color: var(--ink);
+  border: 1px solid var(--rule-soft);
+  background: var(--bg);
+  border-radius: 2px;
+  padding: 5px 6px;
+  min-height: 34px;
+  font: 500 .79rem var(--font-mono);
+  cursor: pointer;
+}
+
+.descent-controls { gap: 14px; margin-top: 1px; }
+.descent-controls[hidden] { visibility: hidden; display: flex; }
+.descent-hint { text-wrap: pretty; color: var(--ink-soft); font: .94rem/1.4 var(--font-body); margin-top: 5px; }
+.descent-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+  background: var(--bg-surface);
+  width: 38px;
+  height: 38px;
+  flex: none;
+  transition: transform 130ms var(--ease-out), background-color 160ms ease;
+}
+.descent-controls button[data-play] { color: var(--bg); background: var(--blueprint); }
+.descent-controls button:active { transform: scale(.95); }
+.descent-pause, [data-play="playing"] .descent-play { display: none; }
+[data-play="playing"] .descent-pause { display: block; }
+.descent-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  --track: linear-gradient(to right, var(--blueprint) var(--position), var(--rule-soft) var(--position));
+}
+.descent-controls input::-webkit-slider-runnable-track { background: var(--track); height: 5px; border-radius: 5px; }
+.descent-controls input::-moz-range-track { background: var(--track); height: 5px; border-radius: 5px; }
+.descent-controls input::-webkit-slider-thumb {
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--blueprint);
+}
+.descent-controls input::-moz-range-thumb {
+  height: 15px;
+  width: 15px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blueprint);
+}
+.descent-index { font: .77rem/1 var(--font-mono); color: var(--ink-soft); white-space: nowrap; }
+.descent-index span { display: inline-block; width: 2ch; text-align: end; color: var(--ink); }
+
+.phase-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 20px 14px;
+}
+.phase-filters[hidden] { display: none; }
+.phase-filters button {
+  border: 1px solid transparent;
+  transition: transform 150ms var(--ease-out), background-color 150ms ease;
+  padding: 10px 15px;
+  min-height: 40px;
+  background: transparent;
+  font: 500 .83rem/1.4 var(--font-mono);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.phase-filters button[aria-pressed="true"] {
+  color: var(--blueprint);
+  border-color: var(--blueprint-tint-strong);
+  background: var(--blueprint-tint);
+}
+
+
+.phase-cards .phase-card[hidden] { display: none; }
+@media (max-width: 960px) {
+  .course-sampler { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "plot"; }
+  .descent { width: min(100%, 620px); justify-self: center; }
+  .descent-heading { gap: 4px; }
+  .descent-heading a span { display: none; }
+  .phase-filters { gap: 4px; }
+  .phase-filters button { min-height: 44px; padding-inline: 10px; }
+}
+@media (max-width: 420px) {
+  .descent-heading a, .descent-heading label { font-size: .85rem; gap: 4px; }
+  .descent-controls { gap: 6px; }
+  .descent-controls input { min-width: 0; }
+  .descent-loss { font-size: .7rem; }
+}

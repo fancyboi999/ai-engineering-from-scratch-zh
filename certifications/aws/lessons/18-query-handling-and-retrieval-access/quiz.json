@@ -1,0 +1,78 @@
+{
+  "lesson": "18-query-handling-and-retrieval-access",
+  "title": "改写查询并将检索封装为工具",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "用户在一句话里问了两个问题。搜索前，流水线应该怎么做？",
+      "options": [
+        "丢弃第二个问题",
+        "拆解成多个子查询",
+        "将 top_k 调到 100",
+        "换用另一款嵌入模型"
+      ],
+      "correct": 1,
+      "explanation": "将复合问题拆开后，可以针对每个部分单独检索，让两个问题都能获得与其相关的段落作为回答依据。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个知识库 API 会返回排好序的分块，方便你自己构建 prompt？",
+      "options": [
+        "RetrieveAndGenerate",
+        "StartIngestionJob",
+        "Retrieve",
+        "CreateDataSource"
+      ],
+      "correct": 2,
+      "explanation": "Retrieve 返回检索到的分块、相关性分数和元数据。开发者拿到这些内容后自行编写 prompt 并调用模型。"
+    },
+    {
+      "stage": "check",
+      "question": "Converse API 在哪里声明工具的参数模式？",
+      "options": [
+        "IAM 策略中",
+        "仅在系统 prompt 中",
+        "inferenceConfig 中",
+        "toolSpec.inputSchema 中"
+      ],
+      "correct": 3,
+      "explanation": "toolConfig 中的每个 toolSpec 都有一个 inputSchema 字段，用 JSON Schema 描述工具的输入结构。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么不应该把租户范围设成工具参数？",
+      "options": [
+        "模型可能被诱导指定其他租户",
+        "MCP 禁止字符串",
+        "会降低检索速度",
+        "JSON Schema 在这里不能安全保存字符串值"
+      ],
+      "correct": 0,
+      "explanation": "访问范围必须根据已认证的身份确定。由模型传入的参数可能受到注入文本操纵，导致访问其他租户的数据。"
+    },
+    {
+      "stage": "post",
+      "question": "要生成有原文依据且带引用的回答，哪种方式开发工作量最少？",
+      "options": [
+        "SageMaker 批量转换",
+        "RetrieveAndGenerate",
+        "Step Functions 的 Map 状态",
+        "自己编写向量存储客户端"
+      ],
+      "correct": 1,
+      "explanation": "RetrieveAndGenerate 一次托管调用即可完成检索、生成回答和返回引用，无需自行串联这些步骤。"
+    },
+    {
+      "stage": "post",
+      "question": "如何让 IDE 助手和 agent 共用一份检索接口约定？",
+      "options": [
+        "由客户端将两个不同的 prompt 串起来",
+        "共用一个 IAM 用户",
+        "提供定义了输入模式的 MCP 工具",
+        "使用 CloudFront 函数"
+      ],
+      "correct": 2,
+      "explanation": "将检索封装并发布为 MCP 工具之后，所有 MCP 客户端都能通过同一个有明确类型定义的接口进行检索。"
+    }
+  ]
+}

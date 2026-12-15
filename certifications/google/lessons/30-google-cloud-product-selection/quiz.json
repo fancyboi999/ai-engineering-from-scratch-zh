@@ -1,0 +1,78 @@
+{
+  "lesson": "30-google-cloud-product-selection",
+  "title": "选择合适的 Google Cloud 生成式 AI 产品层级",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "销售团队希望在 Meet 总结客户通话，在 Gmail 起草跟进邮件，在 Sheets 清理表格，完全不开发定制软件。哪项最合适？",
+      "options": [
+        "给每份日程邀请编写专用的 Document AI 解析器",
+        "定制 TPU 训练流水线",
+        "从零开始在 Google Kubernetes Engine 上搭建定制容器集群",
+        "为现有办公应用启用 Google Workspace with Gemini"
+      ],
+      "correct": 3,
+      "explanation": "Google Workspace with Gemini 直接把生成式 AI 放进 Gmail、Docs、Sheets、Slides 和 Meet，无需定制开发。"
+    },
+    {
+      "stage": "check",
+      "question": "运营团队想让员工跨 Google Drive、Confluence 和 ServiceNow 搜索，保留源权限，使用简单的无代码 agent。应选什么？",
+      "options": [
+        "Gemini Enterprise 企业搜索和无代码 agent",
+        "每周将 BigQuery SQL 视图导出为静态表格附件",
+        "用 Cloud Vision API 标注图片",
+        "在专用边缘硬件上手工部署自托管的 Gemma 检查点"
+      ],
+      "correct": 0,
+      "explanation": "Gemini Enterprise 可以连接企业 SaaS 存储库，实现受访问控制的搜索和无代码 agent 工作流。"
+    },
+    {
+      "stage": "check",
+      "question": "航运公司每月收到 50,000 份标准 PDF 提单，想提取成结构化 JSON 字段，尽量少维护 prompt。哪项最合适？",
+      "options": [
+        "从公司历年原始邮件开始预训练专有语言模型",
+        "Document AI 预训练处理器",
+        "让各地区办公室员工在个人版聊天窗口手工复制粘贴",
+        "用 NotebookLM 给分析师制作音频概览"
+      ],
+      "correct": 1,
+      "explanation": "Document AI 是专为大批量结构化文档抽取优化的 Google Cloud 预训练 API，不必自行训练模型。"
+    },
+    {
+      "stage": "check",
+      "question": "战略分析师上传了 15 份 PDF 市场报告，希望严格限定在这些资料内综合分析和问答。哪个 Google 工具就是为此设计的？",
+      "options": [
+        "用 Security Command Center 仪表盘发出云网络态势告警",
+        "Cloud Run 容器自动伸缩",
+        "用 NotebookLM 对上传的文档做有依据的综合分析",
+        "为分布式模型训练配置定制 Kubernetes GPU 节点池"
+      ],
+      "correct": 2,
+      "explanation": "NotebookLM 以用户上传的来源作答，适合围绕指定资料开展研究和综合分析。"
+    },
+    {
+      "stage": "post",
+      "question": "软件团队要构建面向客户的多模态 API，锁定 Gemini 版本，自定义 RAG 排序并设置自动评估关卡。哪个层级最合适？",
+      "options": [
+        "仅用于翻译静态网站菜单文字的 Cloud Translation API",
+        "在公开移动结账流程中直接嵌入 NotebookLM 共享笔记本",
+        "只用 Google Workspace Docs 模板",
+        "带 Model Garden 和 RAG API 的 Agent Platform"
+      ],
+      "correct": 3,
+      "explanation": "Gemini Enterprise Agent Platform 能提供生产应用所需的定制 API、模型管理、RAG 控制和评估关卡。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么生成式 AI 负责人不该为每个业务请求都默认定制开发平台？",
+      "options": [
+        "SaaS 足够时，自建平台只会增加工期、费用和维护量",
+        "SaaS 产品从不使用基础模型",
+        "Google Cloud 禁止企业在生产环境中调用定制 API",
+        "自建平台无法连接 IAM 角色或区域云存储"
+      ],
+      "correct": 0,
+      "explanation": "不需要定制时，选现成 SaaS 或预训练 API 能更快创造价值，工程开销也小得多。"
+    }
+  ]
+}

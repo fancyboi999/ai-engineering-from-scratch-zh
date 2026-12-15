@@ -1,0 +1,79 @@
+{
+  "lesson": "248-network-security-controls",
+  "title": "网络安全控制",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "关于安全组，哪种说法正确？",
+      "options": [
+        "只在子网边界上生效",
+        "无状态，需要返回流量规则",
+        "按编号评估允许和拒绝条目",
+        "有状态，只包含允许规则"
+      ],
+      "correct": 3,
+      "explanation": "安全组跟踪连接且只有允许规则，网络 ACL 才是无状态且规则带编号的控制。"
+    },
+    {
+      "stage": "check",
+      "question": "安全组允许 HTTPS，但客户端仍然超时。出站 ACL 只允许 443，为什么会出错？",
+      "options": [
+        "响应发往客户端的临时端口",
+        "安全组需要一条出站 443 规则",
+        "网络 ACL 默认拦截全部 HTTPS",
+        "客户端必须先连接端口 80"
+      ],
+      "correct": 0,
+      "explanation": "ACL 无状态，必须显式允许发往客户端临时端口范围的返回流量。"
+    },
+    {
+      "stage": "check",
+      "question": "条目 90 拒绝端口 22，条目 200 允许该端口。SSH 会怎样？",
+      "options": [
+        "被条目 200 允许",
+        "已跟踪的流量会放行",
+        "被条目 90 拒绝",
+        "取决于安全组的配置"
+      ],
+      "correct": 2,
+      "explanation": "网络 ACL 从最小编号开始评估，第一条匹配的规则就决定结果。"
+    },
+    {
+      "stage": "check",
+      "question": "如何让数据库层只接收应用层流量？",
+      "options": [
+        "向默认 ACL 添加允许条目",
+        "引用应用层安全组作为来源",
+        "把两层放入同一公有子网",
+        "向整个 VPC CIDR 地址块开放端口"
+      ],
+      "correct": 1,
+      "explanation": "引用源安全组，就可以只允许该组成员访问，不用逐一列出地址。"
+    },
+    {
+      "stage": "post",
+      "question": "Direct Connect 链路必须传输加密流量。应添加什么？",
+      "options": [
+        "用于 S3 的网关端点",
+        "更大的虚拟接口规格",
+        "Route 53 私有托管区域",
+        "链路上的 MACsec 或 VPN"
+      ],
+      "correct": 3,
+      "explanation": "Direct Connect 默认不加密。受支持链路上的 MACsec 或 IPsec VPN 可提供加密。"
+    },
+    {
+      "stage": "post",
+      "question": "哪种工具能发现从互联网到数据库子网的路径？",
+      "options": [
+        "Network Access Analyzer",
+        "AWS Audit Manager 评估",
+        "Amazon Macie",
+        "IAM Access Analyzer"
+      ],
+      "correct": 0,
+      "explanation": "Network Access Analyzer 能查找符合你指定范围的网络路径。"
+    }
+  ]
+}

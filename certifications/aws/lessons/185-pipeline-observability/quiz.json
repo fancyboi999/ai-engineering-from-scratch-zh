@@ -1,0 +1,78 @@
+{
+  "lesson": "185-pipeline-observability",
+  "title": "流水线可观测性与故障分诊",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "如何衡量 RAG 助手实际使用的索引是否新鲜？",
+      "options": [
+        "账号调用 API 的总次数",
+        "最新工作进程镜像的年龄",
+        "处于活动状态的作业定义数",
+        "距上次有效发布的时间"
+      ],
+      "correct": 3,
+      "explanation": "最后一次有效发布，才是使用者当下能够读取哪个版本的证据。"
+    },
+    {
+      "stage": "check",
+      "question": "运维人员应去哪里查找应用诊断记录？",
+      "options": [
+        "Amazon CloudWatch Logs 条目",
+        "AWS CloudTrail 事件历史",
+        "Lake Formation 授权",
+        "AWS Billing and Cost Management 控制台"
+      ],
+      "correct": 0,
+      "explanation": "CloudWatch Logs 可以存放工作负载输出的结构化诊断日志。"
+    },
+    {
+      "stage": "check",
+      "question": "如何描述 CloudTrail 提供的证据？",
+      "options": [
+        "活跃工作进程的滞后计数器",
+        "选定的 API 活动记录",
+        "质量检查拒收记录的总体比例",
+        "每条数据内容的完整轨迹"
+      ],
+      "correct": 1,
+      "explanation": "在已配置的范围内，CloudTrail 可以说明谁进行了哪项 API 操作。"
+    },
+    {
+      "stage": "check",
+      "question": "缺少滞后量遥测意味着什么？",
+      "options": [
+        "滞后量一定为零",
+        "数据源已是最新",
+        "当前滞后量未知",
+        "告警已经恢复"
+      ],
+      "correct": 2,
+      "explanation": "没有观测到数值和观测到有效的零值必须分开处理。"
+    },
+    {
+      "stage": "post",
+      "question": "工作进程报告成功后，哪项检查能验证后续路径？",
+      "options": [
+        "部署的 Lambda 版本列表",
+        "IAM 凭据年龄图",
+        "爬网程序定义数量",
+        "实际读取已发布的版本"
+      ],
+      "correct": 3,
+      "explanation": "要验证处理结果是否可用，应检查使用者实际能够看到哪些内容。"
+    },
+    {
+      "stage": "post",
+      "question": "每次运行唯一的 ID 通常应放在哪里？",
+      "options": [
+        "能够互相关联的日志条目",
+        "SQL 表的业务键",
+        "重复的归档类别标签",
+        "每个全局指标的维度中"
+      ],
+      "correct": 0,
+      "explanation": "将高基数标识放在日志中，既方便追踪，也避免指标数量失控。"
+    }
+  ]
+}

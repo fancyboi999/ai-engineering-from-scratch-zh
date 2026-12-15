@@ -1,0 +1,371 @@
+{
+  "id": "aws-scs-c03-diagnostic",
+  "version": 1,
+  "track": "aws-scs-c03",
+  "kind": "diagnostic",
+  "title": "安全专项诊断测验",
+  "timeLimitMinutes": 45,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "scs-c03-diag-001",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "已获批准的扫描器在推理 EC2 实例上产生大量低严重性的 GuardDuty 端口探测发现项。怎样降低噪声，又不掩盖来自其他来源的探测？",
+      "options": [
+        "创建仅匹配端口探测类型的抑制规则",
+        "调低 EventBridge 规则阈值，使其只路由高严重性发现项",
+        "创建同时匹配发现项类型和扫描器 IP 的抑制规则",
+        "在扫描器实例所在的账户中禁用 GuardDuty"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在端口探测发现项中，被探测的实例是资源，扫描器则显示为远程 IP。规则同时限定类型和该 IP，就只会归档该扫描器的探测，其他来源的探测仍会送达响应人员。",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-002",
+      "domain": "detection",
+      "objective": "设计并实施日志记录方案",
+      "type": "single",
+      "prompt": "调查人员需要证明是谁从 S3 删除了政策语料库对象，但组织跟踪只记录管理事件。若要记录今后的删除，必须调整什么？",
+      "options": [
+        "为语料库存储桶选择 S3 数据事件",
+        "为语料库客户端所在子网开启 VPC 流日志",
+        "在组织跟踪中启用 CloudTrail Insights 事件",
+        "创建保留非当前版本的 S3 生命周期规则"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "S3 对象删除属于数据事件。为政策语料库存储桶添加数据事件选择器，才能记录今后的删除及调用主体；现在选择事件并不能找回过去的记录。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-003",
+      "domain": "detection",
+      "objective": "排查安全监控、日志记录与告警方案中的问题",
+      "type": "single",
+      "prompt": "跟踪改用客户管理的 KMS 密钥后，CloudTrail 就不再投递助手平台的审计日志。日志存储桶策略没有变化。最可能的原因是什么？",
+      "options": [
+        "这次变更关闭了日志文件完整性验证",
+        "跟踪不再记录来自其他区域的事件",
+        "存储桶生命周期规则让最新日志对象过期了",
+        "密钥策略没有允许 CloudTrail 使用密钥"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "跟踪采用客户管理的密钥加密时，密钥策略必须允许 CloudTrail 服务使用这把密钥，否则日志投递就会失败。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-004",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "在模型构建环境失陷演练中，没有一位值班人员能停用受影响 IAM 用户的访问密钥。下次演练前应做什么调整？",
+      "options": [
+        "预置具备该权限的响应角色，并测试代入该角色",
+        "为值班工程师创建具备管理员权限的 IAM 用户",
+        "让身份团队把密码分享给值班组",
+        "从事件操作手册中移除停用密钥的步骤"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "手册的每一步都需要为响应人员预先批准并测试访问权限。长期持有广泛的管理员权限或共用密码会带来新风险。第 243 课《事件响应准备》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-005",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "single",
+      "prompt": "一个 EC2 实例正在与已知恶意主机通信。响应人员应先做什么？",
+      "options": [
+        "从加固镜像重新构建实例",
+        "终止实例并启动替代实例",
+        "删除实例角色及其策略",
+        "给实例打标签并为其 EBS 卷创建快照"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应在改变或销毁状态的操作前保全证据，因此打标签和创建快照要先于遏制和恢复。第 244 课《取证、遏制与恢复》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-006",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "single",
+      "prompt": "响应人员用一个空的隔离安全组替换了实例的安全组，但攻击者已建立的连接仍然存在。为什么？",
+      "options": [
+        "安全组只对通过 NAT 网关进入的流量生效",
+        "修改安全组规则不会立即中断已跟踪连接",
+        "在添加规则前，空安全组允许所有流量",
+        "隔离安全组要等实例重启后才生效"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "安全组会跟踪连接，修改规则不会立即中断已跟踪的流量；网络 ACL 拒绝条目则可以切断它。第 244 课《取证、遏制与恢复》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-007",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施网络边缘服务的安全控制并排查问题",
+      "type": "single",
+      "prompt": "草稿 API 的 Web ACL 在优先级 20 放行合作伙伴 IP 集合，在优先级 10 拦截超限来源。合作伙伴超过速率上限会怎样？",
+      "options": [
+        "允许优先于拦截，因此合作伙伴规则生效",
+        "两条规则都生效，WAF 对请求计数",
+        "速率规则会拦截合作伙伴的请求",
+        "由 Web ACL 的默认操作决定结果"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "WAF 从优先级数字最小的规则开始评估，第一个匹配的终止操作决定结果，因此速率规则先执行拦截。",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-008",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "single",
+      "prompt": "一个 SSRF 漏洞让攻击者从实例元数据服务读取了角色凭证。哪项控制能最直接地防范此类情况？",
+      "options": [
+        "附加 AWS Shield Advanced",
+        "强制实例使用 IMDSv2",
+        "每 90 天轮换一次角色",
+        "为 EC2 启用 Amazon Inspector"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IMDSv2 要求使用通过 PUT 请求获取的会话令牌，因此能阻止许多只能发送简单 GET 请求的 SSRF 行为。",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-009",
+      "domain": "infrastructure-security",
+      "objective": "设计网络安全控制并排查问题",
+      "type": "single",
+      "prompt": "某私有模型端点的安全组和网络 ACL 都允许入站 HTTPS，但客户端会超时。出站网络 ACL 只允许端口 443。怎样修复？",
+      "options": [
+        "给实例安全组添加出站 443 规则",
+        "把实例移到没有路由表的子网",
+        "在出站网络 ACL 中允许客户端临时端口范围",
+        "用 VPC 默认安全组替换网络 ACL"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "网络 ACL 无状态，返回客户端的响应需要出站条目允许客户端使用的临时端口。第 248 课《网络安全控制》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-010",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "SaaS 监控供应商在推理账户中代入角色。该角色无条件信任供应商账户。要防止混淆代理人问题，应增加什么？",
+      "options": [
+        "在信任策略中加入 aws:MultiFactorAuthPresent 条件",
+        "用 SCP 对所有主体拒绝 sts:AssumeRole",
+        "在供应商自己的 IAM 角色上附加权限边界",
+        "以供应商为你分配的值设置 sts:ExternalId 条件"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "唯一的外部 ID 要求供应商证明自己正在代表你的租户行事，防止另一客户引导供应商使用你的角色。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-011",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "嵌入作业角色允许 s3:PutObject，但写入清单失败。其权限边界只允许 s3:GetObject。为什么？",
+      "options": [
+        "边界限制了角色的实际权限",
+        "身份策略不能授予任何 S3 写权限",
+        "存储桶必须启用版本控制才能上传",
+        "角色还需要一份授予 s3:PutObject 的 SCP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "实际权限由身份策略和权限边界取交集，超出边界的操作即使获身份策略允许，也仍会被拒绝。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-012",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "哪项工具会报告因策略授权而允许组织外主体访问的 S3 存储桶和 KMS 密钥？",
+      "options": [
+        "Amazon Inspector",
+        "IAM Access Analyzer",
+        "AWS Trusted Advisor",
+        "Network Access Analyzer"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "IAM Access Analyzer 对照组织等信任区域评估资源策略并报告外部访问。第 250 课《授权与策略评估》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-013",
+      "domain": "data-protection",
+      "objective": "设计并实施传输中数据的保护措施",
+      "type": "single",
+      "prompt": "获批 RAG 文档只能通过指定的 S3 VPC 端点访问，且必须使用 TLS。哪些存储桶策略语句能同时满足这两个要求？",
+      "options": [
+        "当 aws:SecureTransport 为 true 时允许，并将 VPC 端点作为主体类型放行",
+        "当 aws:PrincipalOrgID 匹配时允许，区域不同时拒绝",
+        "当 aws:SecureTransport 为 false 时拒绝，aws:SourceVpce 不匹配时也拒绝",
+        "当 s3:x-amz-acl 为 public-read 时拒绝，并允许 VPC CIDR 范围"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "显式拒绝不安全传输和不经指定端点发来的请求，能阻止所要求路径之外的所有路径。第 251 课《传输中的数据与私有访问》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-014",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "管理员的 IAM 策略授予了 kms:*，却不能使用客户管理的密钥解密。最可能的原因是什么？",
+      "options": [
+        "密钥策略未允许 IAM 策略授权",
+        "这把密钥是在另一个可用区中创建的",
+        "密钥启用了自动轮换",
+        "管理员没有权限边界"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "账户中的 IAM 策略要想授予 KMS 密钥的访问权限，必须先得到这把密钥的密钥策略允许。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-015",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "模型审批记录在七年内不得删除，即使管理员也不例外。哪项配置合适？",
+      "options": [
+        "S3 对象锁定使用治理模式，保留七年",
+        "用存储桶策略对所有 IAM 用户拒绝 s3:DeleteObject",
+        "S3 对象锁定使用合规模式，保留七年",
+        "使用 S3 版本控制，配合七年后使版本到期的生命周期规则"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "合规模式不允许任何用户（包括根用户）在期限届满前删除版本或缩短保留期，而治理模式允许有条件地绕过限制。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-016",
+      "domain": "data-protection",
+      "objective": "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施",
+      "type": "single",
+      "prompt": "RAG API 从控制台可见的环境变量中读取向量数据库密码。哪种设计更好？",
+      "options": [
+        "将密码写入实例主目录中的文件",
+        "把密码存入 Secrets Manager，运行时获取",
+        "将密码移入 CloudFormation 模板，作为参数默认值",
+        "在环境变量中用 Base64 编码密码"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Secrets Manager 用 KMS 加密秘密值，通过策略控制访问，支持轮换，避免配置中出现明文。第 253 课《秘密值、完整性与保留策略》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-017",
+      "domain": "security-foundations-and-governance",
+      "objective": "制定集中部署和管理 AWS 账户的策略",
+      "type": "single",
+      "prompt": "安全团队想阻止成员账户退出组织。拒绝策略应附加在哪里，又不会影响哪些账户？",
+      "options": [
+        "在各 OU 上附加 SCP，不影响管理账户",
+        "给各账户附加标签策略，不影响沙箱 OU",
+        "向组织根附加 RCP，不影响委派管理员",
+        "附加声明式策略，不影响日志归档账户"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SCP 限制成员账户内的主体，包括委派管理员，但从不适用于管理账户。第 254 课《多账户治理》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-diag-018",
+      "domain": "security-foundations-and-governance",
+      "objective": "评估 AWS 资源的合规性",
+      "type": "single",
+      "prompt": "审计人员要求提供每个生产训练数据存储桶持续加密的历史证据，而不仅是当前状态的截图。团队应提供什么？",
+      "options": [
+        "仓库中的 CloudFormation Guard 规则文件",
+        "AWS Artifact 中关于 AWS 自有数据中心的报告",
+        "审计当天的 S3 控制台截图",
+        "收集到 Audit Manager 中的持续 AWS Config 评估结果"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config 持续记录配置、评估规则，Audit Manager 按控制项整理不同时期的证据。第 255 课《安全部署与合规证据》用模拟数据练习这项决策。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    }
+  ]
+}

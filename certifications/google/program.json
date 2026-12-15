@@ -1,0 +1,89 @@
+{
+  "id": "google-certifications",
+  "name": "Google Cloud 认证课程",
+  "shortName": "Google Cloud",
+  "provider": "Google Cloud",
+  "publisher": "AI Engineering from Scratch",
+  "version": "1.0.0",
+  "lastVerified": "2026-12-13",
+  "guideVersion": "官方考试页面链接的英文 PDF",
+  "guideEffective": "2026 年 12 月核验",
+  "summary": "独立编写的 Google Cloud 认证备考课程，覆盖生成式 AI 负责人、助理云工程师、专业云架构师、专业数据工程师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师。每条路线都提供学习路径、无需云凭据的实验和原创练习题。",
+  "accessNoticeTitle": "Google Cloud 官方考试指南",
+  "accessNotice": "生成式 AI 负责人、助理云工程师、专业云架构师、专业数据工程师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师均已提供学习路径、动手实验、诊断测验与全真模拟考试。",
+  "disclaimer": "这是社区独立编写的课程，不隶属于 Google，也未获得 Google 的认可、赞助或授权。课程不含真实考试题目，也不颁发 Google 认证。",
+  "scoringNotice": "练习成绩仅为本课程的原始得分百分比，不是 Google Cloud 官方考试成绩，也不能用来预测能否通过考试。",
+  "sourcePolicy": "考试信息请以最新的 Google Cloud 官方考试指南为准，产品行为请以 Google 官方文档为准。所有课程和练习题均为原创。",
+  "prerequisitesPath": "certifications/google/prerequisites.json",
+  "officialLinks": [
+    {
+      "label": "Generative AI Leader",
+      "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
+    },
+    {
+      "label": "Generative AI Leader 考试指南",
+      "url": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+    },
+    {
+      "label": "Associate Cloud Engineer",
+      "url": "https://cloud.google.com/learn/certification/cloud-engineer"
+    },
+    {
+      "label": "Associate Cloud Engineer 考试指南",
+      "url": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"
+    },
+    {
+      "label": "Professional Agentic Architect",
+      "url": "https://cloud.google.com/learn/certification/agentic-architect"
+    },
+    {
+      "label": "Professional Agentic Architect 考试指南",
+      "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf"
+    },
+    {
+      "label": "Professional Cloud Architect",
+      "url": "https://cloud.google.com/learn/certification/cloud-architect"
+    },
+    {
+      "label": "Professional Cloud Architect 标准考试指南",
+      "url": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    },
+    {
+      "label": "Professional Machine Learning Engineer",
+      "url": "https://cloud.google.com/learn/certification/machine-learning-engineer"
+    },
+    {
+      "label": "Professional Machine Learning Engineer 考试指南",
+      "url": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+    },
+    {
+      "label": "Professional Cloud DevOps Engineer",
+      "url": "https://cloud.google.com/learn/certification/cloud-devops-engineer"
+    },
+    {
+      "label": "Professional Cloud DevOps Engineer 考试指南",
+      "url": "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf"
+    },
+    {
+      "label": "Professional Data Engineer",
+      "url": "https://cloud.google.com/learn/certification/data-engineer"
+    },
+    {
+      "label": "Professional Data Engineer 考试指南",
+      "url": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+    },
+    {
+      "label": "Vertex AI 名称变更",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes"
+    }
+  ],
+  "tracks": [
+    "google-gai-l",
+    "google-ace",
+    "google-pca",
+    "google-pde",
+    "google-pmle",
+    "google-devops",
+    "google-paa"
+  ]
+}

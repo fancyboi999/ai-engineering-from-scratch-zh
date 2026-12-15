@@ -1,0 +1,256 @@
+{
+  "id": "aws-dea-c01",
+  "slug": "dea-c01",
+  "examCode": "DEA-C01",
+  "credential": "AWS 认证数据工程师（助理级）",
+  "shortName": "数据工程师助理级",
+  "level": "助理级",
+  "accent": "orange",
+  "summary": "用 AI 数据流水线练习 DEA-C01：摄取训练特征与推理事件，治理评估数据，在本地完成从来源快照到按权限过滤检索的 RAG 语料发布。",
+  "audience": "在 AWS 上实现和维护数据流水线的数据工程师和数据架构师。",
+  "recommendedExperience": [
+    "AWS 建议具备相当于 2–3 年的数据工程经验，并有至少 1–2 年的 AWS 实操经验。"
+  ],
+  "exam": {
+    "items": 65,
+    "questionCount": "65",
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "passingScaledScore": 720,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "单选与多选，50 道计分题和 15 道不计分题",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "DEA-C01 英文指南修订版 1.2（2026 年 11 月 26 日发布）",
+    "effective": "上游于 2026 年 12 月 13 日核验公开指南；考试安排更新请以 AWS 为准",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+  },
+  "domains": [
+    {
+      "id": "ingestion-and-transformation",
+      "name": "数据摄取与转换",
+      "weight": 34,
+      "objectives": [
+        "1.1 执行数据摄取",
+        "1.2 转换与处理数据",
+        "1.3 编排数据流水线",
+        "1.4 应用编程概念"
+      ]
+    },
+    {
+      "id": "data-store-management",
+      "name": "数据存储管理",
+      "weight": 26,
+      "objectives": [
+        "2.1 选择数据存储",
+        "2.2 理解数据目录系统",
+        "2.3 管理数据生命周期",
+        "2.4 设计数据模型与数据模式演进方案"
+      ]
+    },
+    {
+      "id": "operations-and-support",
+      "name": "数据运维与支持",
+      "weight": 22,
+      "objectives": [
+        "3.1 使用 AWS 服务自动处理数据",
+        "3.2 使用 AWS 服务分析数据",
+        "3.3 维护并监控数据流水线",
+        "3.4 确保数据质量"
+      ]
+    },
+    {
+      "id": "security-and-governance",
+      "name": "数据安全与治理",
+      "weight": 18,
+      "objectives": [
+        "4.1 应用身份认证机制",
+        "4.2 应用授权机制",
+        "4.3 确保数据加密与遮蔽",
+        "4.4 准备审计日志",
+        "4.5 理解数据隐私与治理"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/175-dea-exam-blueprint",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "operations-and-support",
+        "security-and-governance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/177-streaming-and-checkpoints",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/178-transform-and-publish",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/179-orchestration-and-recovery",
+      "domains": [
+        "ingestion-and-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/180-data-store-selection",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/181-catalog-and-partitions",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/183-schema-evolution-and-lineage",
+      "domains": [
+        "data-store-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/184-sql-and-query-efficiency",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/185-pipeline-observability",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/186-data-quality-gates",
+      "domains": [
+        "operations-and-support"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/187-data-access-and-encryption",
+      "domains": [
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/188-audit-and-privacy",
+      "domains": [
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/189-retrieval-ready-documents",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "security-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/199-rag-data-pipeline-capstone",
+      "domains": [
+        "ingestion-and-transformation",
+        "data-store-management",
+        "operations-and-support",
+        "security-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-dea-c01-diagnostic",
+      "path": "certifications/aws/assessments/dea-c01/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "数据工程师助理级诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "aws-dea-c01-mock-01",
+      "path": "certifications/aws/assessments/dea-c01/mock-01.json",
+      "kind": "mock",
+      "title": "数据工程师助理级全真模拟考试",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dea-14-day",
+      "label": "14 天复习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "第 1–4 天：完成诊断测验，练习摄取、转换与恢复（第 175–179 课）。",
+        "第 5–7 天：比较存储方案、数据目录、生命周期与模式设计（第 180–183 课）。",
+        "第 8–10 天：练习 SQL、可观测性、质量、访问与审计（第 184–188 课）。",
+        "第 11–12 天：准备可供检索的文档，验证综合项目（第 189、199 课）。",
+        "第 13–14 天：完成 130 分钟的模拟考试，根据错题选择需要重做的实验。"
+      ]
+    },
+    {
+      "id": "dea-28-day",
+      "label": "28 天实战计划",
+      "durationDays": 28,
+      "hoursPerWeek": 6,
+      "milestones": [
+        "第 1 周：完成诊断测验，再模拟摄取和重试场景（第 175–179 课）。",
+        "第 2 周：完成存储、分区、数据模式与 SQL 相关产物（第 180–184 课）。",
+        "第 3 周：练习监控、数据质量、授权与隐私场景（第 185–188 课）。",
+        "第 4 周：完成离线综合项目与模拟考试，重新测试最薄弱的领域（第 189、199 课）。"
+      ]
+    }
+  ]
+}

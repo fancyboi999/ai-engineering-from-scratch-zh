@@ -1,0 +1,228 @@
+{
+  "id": "google-pde",
+  "slug": "pde",
+  "examCode": "PDE",
+  "credential": "Google Cloud Professional Data Engineer（数据工程师专业级）",
+  "shortName": "数据工程师专业级",
+  "level": "专业级",
+  "accent": "blue",
+  "summary": "从模型训练、在线特征和推理分析出发，设计有治理机制的数据系统，并演练检索数据的发布流程。",
+  "audience": "在 Google Cloud 上设计、构建和运维数据工作负载的数据工程师和平台从业者。",
+  "recommendedExperience": [
+    "Google 建议具备至少 3 年行业经验，其中至少 1 年使用 Google Cloud 设计和管理解决方案",
+    "没有硬性先修要求"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "40–50",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "languages": [
+      "英语",
+      "日语"
+    ],
+    "validityMonths": 24,
+    "format": "单选题和多选题（40～50 题）",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "Professional Data Engineer 标准考试指南 v4.2（英文 PDF）",
+    "effective": "2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "design",
+      "name": "设计数据处理系统",
+      "weight": 22,
+      "objectives": [
+        "确保安全与合规",
+        "保障可靠性和数据保真度",
+        "兼顾灵活性和可移植性",
+        "设计数据迁移方案"
+      ]
+    },
+    {
+      "id": "ingest",
+      "name": "采集和处理数据",
+      "weight": 25,
+      "objectives": [
+        "规划数据流水线",
+        "构建数据流水线",
+        "部署数据流水线并投入运行"
+      ]
+    },
+    {
+      "id": "store",
+      "name": "存储数据",
+      "weight": 20,
+      "objectives": [
+        "选择存储系统",
+        "规划数据仓库的使用",
+        "使用数据湖",
+        "设计数据平台方案"
+      ]
+    },
+    {
+      "id": "analyze",
+      "name": "准备用于分析的数据并加以使用",
+      "weight": 15,
+      "objectives": [
+        "为可视化准备数据",
+        "为 AI 与机器学习准备数据",
+        "共享数据"
+      ]
+    },
+    {
+      "id": "operate",
+      "name": "维护数据工作负载并实现自动化",
+      "weight": 18,
+      "objectives": [
+        "优化资源使用",
+        "设计可自动执行和重复执行的流程",
+        "按业务需求组织工作负载",
+        "监控流程并排查问题",
+        "及时发现故障并减轻影响"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/120-data-system-design",
+      "domains": [
+        "design"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/121-data-migration-validation",
+      "domains": [
+        "design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/122-batch-data-pipelines",
+      "domains": [
+        "ingest"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/123-streaming-data-pipelines",
+      "domains": [
+        "ingest"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/124-data-storage-selection",
+      "domains": [
+        "store"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/125-warehouse-and-lake-design",
+      "domains": [
+        "store"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/126-analytics-and-data-sharing",
+      "domains": [
+        "analyze"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/127-data-for-ml-and-rag",
+      "domains": [
+        "analyze"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/128-data-workload-operations",
+      "domains": [
+        "operate"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/139-data-platform-capstone",
+      "domains": [
+        "design",
+        "ingest",
+        "store",
+        "analyze",
+        "operate"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/42-storage-and-data-solutions",
+      "label": "云存储与数据服务",
+      "reason": "复习 Google Cloud 服务类别与数据暂存位置"
+    },
+    {
+      "path": "certifications/google/lessons/03-grounding-and-retrieval",
+      "label": "检索与依据",
+      "reason": "将文档准备工作与基于证据的回答联系起来"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pde-diagnostic",
+      "path": "certifications/google/assessments/pde/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Data Engineer 诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pde-mock-01",
+      "path": "certifications/google/assessments/pde/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Data Engineer 全真模拟考试",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pde-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "第 1–3 天：诊断测验、平台设计与迁移（120～121）",
+        "第 4–6 天：批处理与流处理（122～123）",
+        "第 7–9 天：存储、数据仓库与数据湖（124～125）",
+        "第 10–12 天：分析、机器学习与 RAG、运维（126～128）",
+        "第 13–14 天：发布演练（139）、全真模拟考试与复盘"
+      ]
+    },
+    {
+      "id": "pde-28-day",
+      "label": "28 天稳步学习计划",
+      "durationDays": 28,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "第 1 周：诊断测验与设计（120～121）",
+        "第 2 周：采集与存储（122～125）",
+        "第 3 周：分析、机器学习与 RAG、运维（126～128）",
+        "第 4 周：发布演练（139）、限时模拟考试与查漏补缺"
+      ]
+    }
+  ]
+}

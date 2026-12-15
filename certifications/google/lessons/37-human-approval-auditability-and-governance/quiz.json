@@ -1,0 +1,78 @@
+{
+  "lesson": "37-human-approval-auditability-and-governance",
+  "title": "人工审批、Cloud Audit Logs 与 agent 治理",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "人工审批为什么要绑定确切的参数哈希和有效期？",
+      "options": [
+        "允许以后的所有 agent 永久复用该批准记录",
+        "只要人工批准一次就关闭 Cloud Audit Logs",
+        "替代底层 Cloud Run 服务的 IAM 角色",
+        "防止请求被修改或在有效期外重放时滥用批准"
+      ],
+      "correct": 3,
+      "explanation": "核对参数哈希并设置较短有效期，能把授权限定在指定时间窗口内的特定操作上。"
+    },
+    {
+      "stage": "check",
+      "question": "要记录 agent 读取过哪些企业记录，需要检查并启用哪类审计日志？",
+      "options": [
+        "Data Access Audit Logs",
+        "Browser Console Logs",
+        "Local Git Commit Logs",
+        "Static CSS Build Logs"
+      ],
+      "correct": 0,
+      "explanation": "管理活动日志关注配置变更，数据访问审计日志才会记录对受保护业务数据的读取。"
+    },
+    {
+      "stage": "check",
+      "question": "如何让导出的审计日志在 365 天合规期内不能被修改或删除？",
+      "options": [
+        "把审计摘要粘贴到可编辑的团队知识库",
+        "用存储桶锁定功能固定日志留存策略",
+        "在开发者电脑上保存 JSON 日志文件",
+        "每次部署后都停用 Cloud Trace 跨度记录"
+      ],
+      "correct": 1,
+      "explanation": "Cloud Storage Bucket Lock 可强制执行一次写入、多次读取的留存策略，保护审计记录。"
+    },
+    {
+      "stage": "check",
+      "question": "运维团队需要在 30 秒内阻止生产 agent 的异常写操作。应如何处理？",
+      "options": [
+        "发邮件提醒开发者暂停本地聊天会话",
+        "立即删除整个 Google Cloud 结算账号",
+        "触发集中停用开关或 IAM 拒绝策略",
+        "等待完整的 15 分钟 CI/CD 构建和重新部署流程"
+      ],
+      "correct": 2,
+      "explanation": "预先准备并验证的 Agent Registry 或 IAM 紧急开关可以停止写操作，无须等待代码重新部署。"
+    },
+    {
+      "stage": "post",
+      "question": "Agent Registry 中的每条生产记录都应包含哪些治理信息？",
+      "options": [
+        "便于调试的明文数据库密码和 SSH 私钥",
+        "多个无关项目共用的通配 IAM 角色",
+        "最近客服会话中客户的原始信用卡号",
+        "负责团队、风险等级、版本标签和评审日期"
+      ],
+      "correct": 3,
+      "explanation": "标明责任人、风险、版本与评审节奏，才能持续追溯每个企业 agent 的管理责任。"
+    },
+    {
+      "stage": "post",
+      "question": "下列哪项操作必须经过人工审批，不能完全自主执行？",
+      "options": [
+        "删除数据库副本或修改生产 IAM 权限",
+        "通过 Agent Search 阅读公开的产品常见问题",
+        "把公开的状态码整理成一张只读汇总表",
+        "检查预发布端点目前是否健康"
+      ],
+      "correct": 0,
+      "explanation": "删除副本或修改 IAM 策略可能不可逆或影响范围很大，执行前必须取得人工批准。"
+    }
+  ]
+}

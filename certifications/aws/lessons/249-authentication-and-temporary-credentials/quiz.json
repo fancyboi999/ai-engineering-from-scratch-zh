@@ -1,0 +1,79 @@
+{
+  "lesson": "249-authentication-and-temporary-credentials",
+  "title": "身份验证与临时凭证",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "员工登录多个 AWS 账户应使用哪项服务？",
+      "options": [
+        "仅使用 AWS Directory Service",
+        "IAM Identity Center",
+        "具有访问密钥的 IAM 用户",
+        "Amazon Cognito 用户池"
+      ],
+      "correct": 1,
+      "explanation": "Identity Center 能联合员工身份，并在多个账户中分配权限集。"
+    },
+    {
+      "stage": "check",
+      "question": "数据中心内的作业需要 AWS 凭证，但不能用长期密钥。哪种方案合适？",
+      "options": [
+        "每次调用用一个 S3 预签名 URL",
+        "使用轮换密钥的 IAM 用户",
+        "配合证书使用 IAM Roles Anywhere",
+        "Cognito 身份池的访客角色"
+      ],
+      "correct": 2,
+      "explanation": "Roles Anywhere 用已注册信任锚对应的 X.509 证书换取临时角色凭证。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项信任策略条件能防止 SaaS 供应商遇到混淆代理人问题？",
+      "options": [
+        "将 aws:MultiFactorAuthPresent 设为 true",
+        "将 aws:SecureTransport 设为 true",
+        "将 aws:RequestedRegion 限定为一个区域",
+        "为 sts:ExternalId 设置唯一值"
+      ],
+      "correct": 3,
+      "explanation": "唯一的外部 ID 能确保供应商只在为你的租户服务时代入你的角色。"
+    },
+    {
+      "stage": "check",
+      "question": "AssumeRole 调用返回 AccessDenied，可能的原因是什么？",
+      "options": [
+        "目标账户中没有 VPC",
+        "信任策略不信任调用方",
+        "账户内的 GuardDuty 已关闭",
+        "角色附加了过多托管策略"
+      ],
+      "correct": 1,
+      "explanation": "代入角色失败通常与信任策略、策略条件或调用方自身权限有关。"
+    },
+    {
+      "stage": "post",
+      "question": "要让用户在几分钟内可以下载一个私有对象，选什么？",
+      "options": [
+        "S3 预签名 URL",
+        "给该用户一份 KMS 授权",
+        "永久 IAM 用户",
+        "公有存储桶策略"
+      ],
+      "correct": 0,
+      "explanation": "预签名 URL 利用签名者的权限，在限定时间内授予对特定对象的访问权限。"
+    },
+    {
+      "stage": "post",
+      "question": "在哪里查找代入角色失败的记录？",
+      "options": [
+        "Amazon Inspector",
+        "AWS Artifact",
+        "VPC 流日志",
+        "AWS CloudTrail"
+      ],
+      "correct": 3,
+      "explanation": "STS 调用包括失败的尝试，都会作为 CloudTrail 事件记录。"
+    }
+  ]
+}

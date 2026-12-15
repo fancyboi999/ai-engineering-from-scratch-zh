@@ -1,0 +1,203 @@
+{
+  "id": "google-devops",
+  "slug": "devops",
+  "examCode": "DEVOPS",
+  "credential": "Google Cloud Professional Cloud DevOps Engineer（云 DevOps 工程师专业级）",
+  "shortName": "云 DevOps 工程师专业级",
+  "level": "专业级",
+  "accent": "blue",
+  "summary": "治理和保护 AI 交付环境，发布模型推理服务和 RAG 工作负载，兼顾推理的可靠性、质量与成本。",
+  "audience": "负责在 Google Cloud 上交付和运维生产工作负载的平台工程师、站点可靠性工程师和开发者。",
+  "recommendedExperience": [
+    "Google 建议具备至少 3 年行业经验，其中至少 1 年使用 Google Cloud 设计和管理生产系统",
+    "没有硬性先修要求"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "format": "选择题（50～60 题）；200 美元，另加适用税费",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "2026 年 11 月 23 日英文版标准考试指南（112326 PDF）",
+    "effective": "2026 年 11 月 23 日",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "governance",
+      "name": "搭建和初始化基础设施与组织治理体系",
+      "weight": 18,
+      "objectives": [
+        "设计组织的资源层次结构、网络、IAM 和数据驻留方案",
+        "使用声明式工具和自动化流程管理基础设施",
+        "为云、混合云和多云环境设计 CI/CD 架构",
+        "运维彼此隔离的预发布环境、生产环境与智能体环境",
+        "初始化开发环境，规范 AI 辅助工具的使用"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "为应用、基础设施和机器学习工作负载构建、实施和维护包含持续测试的 CI/CD 流水线",
+      "weight": 30,
+      "objectives": [
+        "为应用、基础设施和机器学习制品构建带触发和审批机制的流水线",
+        "审计部署，选择渐进式发布策略与成功指标",
+        "管理流水线配置、机密、密钥和短期凭据",
+        "通过扫描、来源追溯、证明和环境 IAM 保障软件供应链安全"
+      ]
+    },
+    {
+      "id": "reliability",
+      "name": "应用站点可靠性工程实践",
+      "weight": 18,
+      "objectives": [
+        "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+        "管理服务生命周期、容量、配额与自动伸缩",
+        "通过流量控制、容量调整或回滚缓解故障"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "实施可观测性实践与故障排查",
+      "weight": 22,
+      "objectives": [
+        "为服务和智能体埋点并采集遥测数据",
+        "分析、关联、脱敏、路由和保留日志与链路追踪记录",
+        "管理仪表盘、指标、可采取行动的告警和通知路由",
+        "排查基础设施、交付、应用和遥测问题"
+      ]
+    },
+    {
+      "id": "optimization",
+      "name": "优化性能与成本",
+      "weight": 12,
+      "objectives": [
+        "收集工作负载利用率、性能和优化建议等证据",
+        "通过 FinOps、定价方案和针对不同工作负载的调整优化成本"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/100-govern-devops-environments",
+      "domains": [
+        "governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/101-build-and-secure-delivery",
+      "domains": [
+        "delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/102-release-apps-infrastructure-and-models",
+      "domains": [
+        "delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/103-manage-service-reliability",
+      "domains": [
+        "reliability"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/104-observe-and-troubleshoot-workloads",
+      "domains": [
+        "observability"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/105-optimize-performance-and-cost",
+      "domains": [
+        "optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/119-devops-release-capstone",
+      "domains": [
+        "governance",
+        "delivery",
+        "reliability",
+        "observability",
+        "optimization"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "label": "网络与基础设施即代码",
+      "reason": "批准生产变更前审核路由和基础设施计划"
+    },
+    {
+      "path": "certifications/google/lessons/45-iam-and-workload-identity",
+      "label": "IAM 与工作负载身份",
+      "reason": "复习限制访问范围和无密钥工作负载身份"
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "label": "部署 Cloud Run",
+      "reason": "探索智能体和 MCP 工具的流量拆分与运行时伸缩"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-devops-diagnostic",
+      "path": "certifications/google/assessments/devops/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Cloud DevOps Engineer 诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-devops-mock-01",
+      "path": "certifications/google/assessments/devops/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Cloud DevOps Engineer 全真模拟考试",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "devops-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "第 1–2 天：诊断测验与环境治理（100）",
+        "第 3–6 天：安全交付与工作负载发布（101～102）",
+        "第 7–10 天：可靠性、可观测性与成本（103～105）",
+        "第 11–14 天：发布演练、限时模拟考试与复盘（119）"
+      ]
+    },
+    {
+      "id": "devops-28-day",
+      "label": "28 天稳步学习计划",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：诊断测验、环境边界与基础设施审核（100）",
+        "第 2 周：安全流水线与渐进式部署（101～102）",
+        "第 3 周：可靠性、故障排查与单位经济效益（103～105）",
+        "第 4 周：综合项目、限时模拟考试与基于证据的复盘（119）"
+      ]
+    }
+  ]
+}

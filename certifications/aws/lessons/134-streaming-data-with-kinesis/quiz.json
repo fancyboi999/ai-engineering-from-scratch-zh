@@ -1,0 +1,79 @@
+{
+  "lesson": "134-streaming-data-with-kinesis",
+  "title": "用 Kinesis Data Streams 处理有序数据流",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "两个团队要独立读取同一批推理事件，其中一个还要重放昨天的记录。选什么？",
+      "options": [
+        "两个团队共用同一个 SQS 队列",
+        "一条未设置投递目标的 Firehose 传输流",
+        "一个只配置邮件订阅的 SNS 主题",
+        "有两个独立消费者的 Kinesis 数据流"
+      ],
+      "correct": 3,
+      "explanation": "Kinesis 允许多个消费者各按自己的进度读取，并在保留期内重新读取历史事件。"
+    },
+    {
+      "stage": "check",
+      "question": "Kinesis 怎样决定一条推理事件写入哪个分片？",
+      "options": [
+        "按到达顺序把记录轮流写入各分片",
+        "将分区键的 MD5 值映射到分片区间",
+        "依据上一条记录的序列号选择目标分片",
+        "总是选择当前负载最低的分片接收记录"
+      ],
+      "correct": 1,
+      "explanation": "每个分片占用一段哈希区间，分区键的 MD5 值落在哪段就写入哪个分片。"
+    },
+    {
+      "stage": "check",
+      "question": "预置数据流每秒接收 4,500 条小型推理事件。只按记录速率算需要几个分片？",
+      "options": [
+        "五个分片",
+        "四个分片",
+        "九个分片",
+        "三个分片"
+      ],
+      "correct": 0,
+      "explanation": "每个分片每秒最多写入 1,000 条记录，4,500 除以 1,000 后向上取整得到五个分片。"
+    },
+    {
+      "stage": "check",
+      "question": "模型名作为分区键，热门模型让一个分片限流，其他分片空闲。如何修正？",
+      "options": [
+        "增加分片数量，让同一个模型名称分散到多个分片",
+        "减小 Lambda 事件源映射的批次大小",
+        "改用会话 ID 等取值更多的分区键",
+        "改为让所有消费者使用增强型扇出读取"
+      ],
+      "correct": 2,
+      "explanation": "会话 ID 既把大量对话分散到不同分片，又能让同一个会话保持顺序。"
+    },
+    {
+      "stage": "post",
+      "question": "原始推理事件需写到 S3 做离线评测，团队不想编写消费者程序。用什么？",
+      "options": [
+        "Amazon Data Firehose",
+        "Amazon SNS 主题",
+        "Amazon SQS FIFO",
+        "Kinesis Data Streams"
+      ],
+      "correct": 0,
+      "explanation": "Firehose 可以直接将流式数据投递到 S3，不需要自己维护读取和落盘代码。"
+    },
+    {
+      "stage": "post",
+      "question": "Kinesis Data Streams 对同一会话的事件提供怎样的顺序保证？",
+      "options": [
+        "完全不保证任何记录的顺序",
+        "同一分片有序，可按分区键保持顺序",
+        "整条流的所有分片共同维持全局顺序",
+        "只保证小于一千字节的记录按照写入顺序读取"
+      ],
+      "correct": 1,
+      "explanation": "使用同一个会话键，记录会进入同一分片。分片内有序并不等于跨分片全局有序。"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "210-dns-and-content-delivery",
+  "title": "DNS 与内容分发",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "权威 DNS 已指向替换后的推理端点，递归解析器却返回旧目标。为什么？",
+      "options": [
+        "旧解析结果可能仍在缓存中",
+        "路由表改变了记录格式",
+        "CloudFront 重置了 DNS 委派",
+        "源站 TLS 禁止更新解析器"
+      ],
+      "correct": 0,
+      "explanation": "只要还在适用的 TTL 内，解析器就可能继续使用先前缓存的结果。"
+    },
+    {
+      "stage": "check",
+      "question": "什么决定两次 CloudFront 请求是否共用同一缓存条目？",
+      "options": [
+        "DNS 区域传送间隔",
+        "缓存键的组成",
+        "KMS 密钥轮换周期",
+        "目标组的期望容量"
+      ],
+      "correct": 1,
+      "explanation": "缓存键会根据选定的请求组成部分来区分不同的响应。"
+    },
+    {
+      "stage": "check",
+      "question": "新版本发布后，客户端需要获取更新的静态文件。什么做法有帮助？",
+      "options": [
+        "替换内容前提高 TTL",
+        "沿用原 URI 并移除所有请求头",
+        "用带版本号的对象名发布",
+        "扩大 VPC 路由的目标范围"
+      ],
+      "correct": 2,
+      "explanation": "带版本号的名称改变了缓存查找的键，同时保留了可用于回滚的旧资源。"
+    },
+    {
+      "stage": "check",
+      "question": "CloudFront 执行缓存失效后，什么可能仍然存在？",
+      "options": [
+        "同一 CloudFront 缓存条目永久保留",
+        "已移除的分配配置",
+        "被所有源站阻止的过期对象",
+        "浏览器已缓存的副本"
+      ],
+      "correct": 3,
+      "explanation": "CloudFront 的失效操作不会直接清除客户端浏览器中的缓存。"
+    },
+    {
+      "stage": "post",
+      "question": "私有客户端需要能查询哪项 DNS 配置？",
+      "options": [
+        "与 VPC 关联的私有托管区域",
+        "每次响应对应的 VPC 日志记录",
+        "有对象存储访问权的服务角色",
+        "CDN 的源站请求策略"
+      ],
+      "correct": 0,
+      "explanation": "要返回正确的私有解析结果，解析器必须能访问相应的私有托管区域。"
+    },
+    {
+      "stage": "post",
+      "question": "如何区分是边缘缓存过期，还是源站内容本身过旧？",
+      "options": [
+        "先调大全局故障转移 TTL",
+        "比较边缘响应与直连源站的响应",
+        "发布后删除备份",
+        "统计解析器路由表中的条目"
+      ],
+      "correct": 1,
+      "explanation": "如果源站已更新而边缘仍返回旧内容，差异很可能出在缓存环节。"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "id": "aws-aif-c01",
+  "slug": "aif-c01",
+  "examCode": "AIF-C01",
+  "credential": "AWS 认证 AI 从业者",
+  "shortName": "AI 从业者",
+  "level": "基础级",
+  "accent": "amber",
+  "summary": "从服务选型和评测到负责任的上线流程，在 AWS 场景中练习人工智能、机器学习和生成式 AI 的基础判断。",
+  "audience": "使用或评估 AWS AI 和机器学习系统的人，包括不直接构建模型的业务和技术岗位人员。",
+  "recommendedExperience": [
+    "接触 AWS 上的 AI 和机器学习不超过半年。",
+    "熟悉 AWS 核心服务、IAM、责任共担和定价。"
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 90,
+    "feeUsd": 100,
+    "validityMonths": 36,
+    "passingScaledScore": 700,
+    "scoreScale": "100-1000",
+    "format": "单选与多选（50 道计分题、15 道不计分题）",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "1.2",
+    "effective": "2026 年 10 月 29 日",
+    "lastVerified": "2026-12-13",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+  },
+  "domains": [
+    {
+      "id": "fundamentals-of-ai-and-ml",
+      "name": "AI 与机器学习基础",
+      "weight": 20,
+      "objectives": [
+        "1.1：解释 AI 的基本概念和术语。",
+        "1.2：识别 AI 的实际应用场景。",
+        "1.3：描述 AI 和机器学习的开发生命周期。"
+      ]
+    },
+    {
+      "id": "fundamentals-of-genai",
+      "name": "生成式 AI 基础",
+      "weight": 24,
+      "objectives": [
+        "2.1：解释生成式 AI（GenAI）的基本概念。",
+        "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+        "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。"
+      ]
+    },
+    {
+      "id": "applications-of-foundation-models",
+      "name": "基础模型应用",
+      "weight": 28,
+      "objectives": [
+        "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+        "3.2：选择有效的 prompt 工程技术。",
+        "3.3：描述基础模型的训练和微调过程。",
+        "3.4：描述评估基础模型性能的方法。"
+      ]
+    },
+    {
+      "id": "guidelines-for-responsible-ai",
+      "name": "负责任的 AI 指南",
+      "weight": 14,
+      "objectives": [
+        "4.1：解释如何开发负责任的 AI 系统。",
+        "4.2：认识模型透明性和可解释性的重要性。"
+      ]
+    },
+    {
+      "id": "security-compliance-and-governance",
+      "name": "AI 解决方案的安全、合规与治理",
+      "weight": 14,
+      "objectives": [
+        "5.1：说明保护 AI 系统安全的方法。",
+        "5.2：识别适用于 AI 系统的治理和合规要求。"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/40-exam-orientation",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/41-ai-ml-use-cases",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/42-ml-data-and-learning",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/43-ml-lifecycle",
+      "domains": [
+        "fundamentals-of-ai-and-ml"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/44-generative-ai-fundamentals",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/45-genai-value-and-limits",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/46-aws-ai-service-selection",
+      "domains": [
+        "fundamentals-of-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/47-foundation-model-design-and-rag",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/48-prompt-engineering",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/49-foundation-model-adaptation",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/50-foundation-model-evaluation",
+      "domains": [
+        "applications-of-foundation-models"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/51-responsible-ai-and-explainability",
+      "domains": [
+        "guidelines-for-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/52-ai-security-and-data-protection",
+      "domains": [
+        "security-compliance-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/53-ai-governance-and-compliance",
+      "domains": [
+        "security-compliance-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/54-ai-practitioner-capstone",
+      "domains": [
+        "applications-of-foundation-models",
+        "guidelines-for-responsible-ai",
+        "security-compliance-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "label": "IAM 与临时凭证",
+      "reason": "复习 AWS 角色和短期凭证如何支持最小权限原则。"
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "label": "成本控制",
+      "reason": "对比预算告警与限制真实实验成本的方法。"
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "label": "Amazon Bedrock 基础",
+      "reason": "比较完整的应用设计前，先了解托管推理适用于哪些场景。"
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "label": "责任共担",
+      "reason": "练习区分 AWS 负责的控制措施与自己需要配置和验证的控制措施。"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-aif-c01-diagnostic",
+      "kind": "diagnostic",
+      "title": "AI 从业者诊断测验",
+      "timeLimitMinutes": 25,
+      "path": "certifications/aws/assessments/aif-c01/diagnostic.json"
+    },
+    {
+      "id": "aws-aif-c01-mock-01",
+      "kind": "mock",
+      "title": "AI 从业者全真模拟考试",
+      "timeLimitMinutes": 90,
+      "path": "certifications/aws/assessments/aif-c01/mock-01.json"
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "aif-c01-14-day",
+      "label": "14 天集中复习",
+      "durationDays": 14,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "第 1–3 天：完成诊断测验，复习 AI 和机器学习术语、应用场景与生命周期（40–43）。",
+        "第 4–6 天：学习生成式 AI 概念、业务价值和 AWS 服务选型（44–46）。",
+        "第 7–10 天：学习基础模型应用设计、prompt 编写、模型适配与评测（47–50）。",
+        "第 11–12 天：学完负责任的 AI、安全和治理，完成试点评审（51–54）。",
+        "第 13–14 天：参加全真模拟考试，再按大纲权重排列错题的复习优先级。"
+      ]
+    },
+    {
+      "id": "aif-c01-28-day",
+      "label": "28 天稳步练习",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：完成诊断测验，复习 AI 与机器学习基础（40–43），编写一张用例卡。",
+        "第 2 周：比较两种 AWS 服务设计，构建第一个 RAG 证据样例（44–47）。",
+        "第 3 周：复习 prompt 设计、适配、评测和负责任的 AI（48–51），测试困难案例。",
+        "第 4 周：完成安全与治理课程，提交试点评审材料（52–54），参加计时全真模拟考试。"
+      ]
+    }
+  ]
+}

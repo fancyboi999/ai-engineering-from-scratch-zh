@@ -1,0 +1,78 @@
+{
+  "lesson": "09-shared-responsibility",
+  "title": "责任共担",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "谁负责运行 AWS 的物理基础设施？",
+      "options": [
+        "应用用户",
+        "工作负载运维人员",
+        "AWS 基础设施团队",
+        "账单联系人"
+      ],
+      "correct": 2,
+      "explanation": "底层云基础设施的运行和维护由 AWS 负责。"
+    },
+    {
+      "stage": "check",
+      "question": "谁给 EC2 上的客户机操作系统打补丁？",
+      "options": [
+        "托管运行时",
+        "身份提供方",
+        "设施团队",
+        "EC2 实例所有者"
+      ],
+      "correct": 3,
+      "explanation": "EC2 客户负责管理实例上的客户机操作系统。"
+    },
+    {
+      "stage": "check",
+      "question": "使用 Lambda 时，哪一项仍由客户负责？",
+      "options": [
+        "应用依赖",
+        "物理供电",
+        "底层宿主机网络",
+        "数据中心门禁"
+      ],
+      "correct": 0,
+      "explanation": "托管计算不会转移对应用依赖库的管理责任。"
+    },
+    {
+      "stage": "check",
+      "question": "谁决定模拟工作负载能否处理生产数据？",
+      "options": [
+        "工具的默认设置",
+        "客户侧数据负责人",
+        "客户机操作系统",
+        "服务商设施负责人"
+      ],
+      "correct": 1,
+      "explanation": "数据如何分类、授权哪些工作负载，仍由客户决定。"
+    },
+    {
+      "stage": "post",
+      "question": "某角色权限过宽，应审查哪方的控制措施？",
+      "options": [
+        "楼宇出入管控",
+        "AWS 物理基础设施",
+        "客户侧角色配置",
+        "计算系统固件"
+      ],
+      "correct": 2,
+      "explanation": "AWS 运行 IAM 服务，但工作负载权限由客户选择。"
+    },
+    {
+      "stage": "post",
+      "question": "样例未给某个控制项指定负责人，该怎么办？",
+      "options": [
+        "随便选一位负责人",
+        "默认交给服务商",
+        "把该项移出评审",
+        "核对其范围和证据"
+      ],
+      "correct": 3,
+      "explanation": "遇到未知项，应明确核查服务边界和实际控制措施。"
+    }
+  ]
+}

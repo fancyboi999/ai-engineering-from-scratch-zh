@@ -1,0 +1,1558 @@
+{
+  "id": "aws-sap-c03-mock-01",
+  "version": 3,
+  "answerOrder": "balanced-shuffle",
+  "track": "aws-sap-c03",
+  "kind": "mock",
+  "title": "SAP-C03 全真模拟考试",
+  "timeLimitMinutes": 180,
+  "questions": [
+    {
+      "id": "sap-c03-mock-001",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "图像推理作业已持久化到队列中，但 GPU 预热时间超过网关剩余的 300 毫秒时限。应该给客户端返回什么？",
+      "options": [
+        "队列因作业重复而拒绝接收",
+        "已完成，并附上 GPU 计算结果",
+        "已接受，等待异步处理",
+        "推理仍在等待，判定失败"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "作业已可靠交接，因此可以返回已接受。调度 GPU 和完成推理是之后的事，应该给客户端提供查询状态的途径，而不是编造结果。",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-002",
+      "domain": "operations-automation",
+      "objective": "5.1 设计基础设施即代码方案",
+      "type": "single",
+      "prompt": "要把新的模型服务栈部署到 40 个账户，每个区域允许的失败次数都有上限。应选择哪种方式？",
+      "options": [
+        "在每个区域手动重新创建资源",
+        "用 CloudFormation StackSets 分阶段部署",
+        "编写一个适用面很广的跨账户管理员操作手册",
+        "为每个账户各自修改一份独立模板"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "StackSets 支持跨账户部署，也可以限制各批次的失败数量。分阶段部署统一的栈便于观察故障，避免依赖各不相同的手工副本。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-003",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "嵌入处理程序覆盖了已验证可用版本的镜像标签。怎样才能可靠回滚？",
+      "options": [
+        "缩短所有旧镜像的保留期限",
+        "每次构建时发布两次 latest 标签",
+        "回滚时从旧分支重新构建镜像",
+        "按获批的摘要部署和保留镜像"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "使用不可变的摘要部署，可以准确指定经过测试的镜像内容。即便源码相同，可变标签或重新构建的镜像也可能对应不同的字节。",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-004",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "multiple",
+      "prompt": "两个团队要合作评估模型，但不能公开原始标注样本。哪两项控制措施分别覆盖受限工作区的不同层面？（选两项）",
+      "options": [
+        "为合作方的输出配置分析规则",
+        "把汇总指标当作导出文件的授权凭证",
+        "对合作方的所有查询永久放宽限制",
+        "在应用层对受保护的记录做访问授权"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "分析规则限制协作分析可以输出什么，应用授权则决定谁能访问受保护的记录。指标和不设限的例外都不是授权决策。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-005",
+      "domain": "resilience-migration",
+      "objective": "4.3 设计满足业务连续性和韧性要求的方案",
+      "type": "single",
+      "prompt": "特征存储故障时，推理端点仍能通过健康检查，但预测结果无法使用。演练应该测什么？",
+      "options": [
+        "部署了多少个健康检查端点",
+        "服务稳态下的 CPU 上限",
+        "DNS 查询成功的频率",
+        "故障时预测是否有效"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "预测探针会同时检验特征查询和模型推理。即使特征查询超时导致预测无法使用，健康检查端点也可能仍显示正常。",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-006",
+      "domain": "cloud-architecture",
+      "objective": "1.5 设计数据、存储和数据库架构",
+      "type": "single",
+      "prompt": "审计人员必须使用训练旧版模型时完全相同的数据集，重新运行特征提取。应该保留什么？",
+      "options": [
+        "所有底层存储桶的数量",
+        "最近一次看到的目录标签",
+        "Iceberg 快照标识",
+        "最新一次 Athena 查询耗时"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只要相应快照仍保留，快照标识就能锁定表的状态。当前性能或最新元数据都无法指明当时包含哪些底层记录。",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-007",
+      "domain": "operations-automation",
+      "objective": "5.2 设计 CI/CD 与 DevSecOps 流水线",
+      "type": "single",
+      "prompt": "团队切换模型后，要确认新版本遵守政策的能力不低于旧版。哪项发布检查有帮助？",
+      "options": [
+        "要求模型名称必须改变",
+        "只对比两个模型回答同一条查询的延迟",
+        "固定一组代表性请求做评估",
+        "用吞吐量检查来代替质量检查"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在固定的代表性请求集上评估，才能对比输出是否退步。延迟和吞吐量限制虽有价值，却不能证明模型遵守政策。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-008",
+      "domain": "cloud-architecture",
+      "objective": "1.2 在架构中集成 AI 与机器学习服务",
+      "type": "single",
+      "prompt": "内部 Bedrock 助手读到了同一份操作指南的两个修订版本。政策变更后，发布流水线应验证什么？",
+      "options": [
+        "聊天回答中是否提供了更多佐证链接",
+        "每次请求是否使用最大的嵌入模型",
+        "检索结果中不再出现已废弃的分块",
+        "各副本的对象总字节数是否相等"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只有确认废弃内容不再作为依据出现，更新才是安全的。增加链接、扩大模型和统计字节数都不能证明版本有效。",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-009",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 按 AWS 定价模式设计架构",
+      "type": "single",
+      "prompt": "哪种工作负载最适合测试通过批量推理节省费用？",
+      "options": [
+        "必须立即应答的语音菜单",
+        "列出各个模型名称的发布说明",
+        "交互式故障恢复对话",
+        "每晚执行的离线分类作业"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "每晚运行的作业通常可以接受批处理带来的延迟。让用户等待或涉及安全的同步操作必须先满足严格的响应时限。",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-010",
+      "domain": "cloud-architecture",
+      "objective": "1.5 设计数据、存储和数据库架构",
+      "type": "single",
+      "prompt": "AI 平台既要用事务审批训练数据集的新版本，又要支持特征工程师扫描历史数据。如何划分数据职责？",
+      "options": [
+        "将特征快照本身作为写入方",
+        "每条查询中都混合执行扫描和审批",
+        "只用快照来审批数据集版本",
+        "在 Aurora 中审批，再导出到 S3"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Aurora 可以保证审批事务，S3 则支持下游的特征扫描。快照虽然可以复现历史状态，但不能授权分配新版数据集。",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-011",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "RAG 应用要规定哪些主体可以检索哪些文档集合、调用哪些操作。哪个服务能集中作出应用层授权决策？",
+      "options": [
+        "Amazon Inspector",
+        "AWS Verified Access",
+        "AWS Audit Manager",
+        "Amazon Verified Permissions"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Verified Permissions 按主体、操作和资源评估细粒度的应用授权策略。网络准入、漏洞评估和证据收集分别属于其他职责。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-012",
+      "domain": "security-governance",
+      "objective": "2.1 设计身份安全架构",
+      "type": "single",
+      "prompt": "模型部署角色的身份策略没有允许某项发布操作，但权限边界列出了该操作。权限边界本身会授予这项权限吗？",
+      "options": [
+        "不会，设置了边界的角色不能部署",
+        "不会，边界本身不授予权限",
+        "会，信任该角色就意味着允许它部署",
+        "会，边界会授予列出的所有操作权限"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "权限边界只定义上限，不能补上缺失的权限。仍需另行授权，且授予的权限还受其他适用策略的约束。",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-013",
+      "domain": "cloud-architecture",
+      "objective": "1.4 设计网络架构",
+      "type": "single",
+      "prompt": "两个相互隔离的 VPC 都要访问同一个私有视觉推理 API，彼此之间却不能路由互通。哪种方式只开放该服务？",
+      "options": [
+        "让两个 VPC 共用一张扁平路由表",
+        "通过 AWS PrivateLink 发布该服务",
+        "为每个 VPC 各建一个互联网网关",
+        "为所有子网添加双向的 VPC 路由"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "PrivateLink 能用接口端点仅提供指定服务。大范围开通路由会违反隔离要求，互联网网关也不能实现私有服务访问。",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-014",
+      "domain": "resilience-migration",
+      "objective": "4.3 设计满足业务连续性和韧性要求的方案",
+      "type": "single",
+      "prompt": "一项限定影响范围的实验将让生产推理 API 依赖的特征存储发生故障。获批执行前应该准备什么？",
+      "options": [
+        "由告警触发的停止条件和限定范围的目标",
+        "横跨所有区域的一份统一目标清单",
+        "每天运行一次但无人负责恢复的脚本",
+        "自动重复执行，直到所有目标都故障"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "限制实验范围并设置停止信号，才能控制影响并解释结果。同时做大范围变更或盲目重复只会扩大影响、掩盖原因。",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-015",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "RAG 索引程序必须按顺序重放同一源文档的修订事件，但要并发处理彼此独立的文档。应该选哪个分区键？",
+      "options": [
+        "每个修订版新生成的 UUID",
+        "嵌入处理集群的名称",
+        "事件的时间戳",
+        "源文档的稳定 ID"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "稳定的文档标识可以把同一文档的修订事件分到一起，保证所需的顺序。不同文档仍可并行处理，无需让所有事件挤在同一个键上。",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-016",
+      "domain": "operations-automation",
+      "objective": "5.2 设计 CI/CD 与 DevSecOps 流水线",
+      "type": "single",
+      "prompt": "流水线在测试环境扫描模型端点的容器镜像，却到生产环境再重新构建。怎样保证部署的是已批准的镜像？",
+      "options": [
+        "按摘要将已验证的制品提升到生产环境",
+        "任选一个具有相同可变标签的镜像来扫描",
+        "提高后续作业的镜像扫描并发度",
+        "每次部署都从分支重新构建镜像"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按同一摘要提升制品，能保证各阶段使用的是同一份内容。可变标签相同或源码相同，都不能证明部署的字节完全一致。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-017",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "团队怀疑 S3 训练语料库中含有敏感数据，希望获得敏感数据发现报告。哪个服务能直接满足需求？",
+      "options": [
+        "AWS Clean Rooms",
+        "AWS Verified Access",
+        "AWS Security Token Service",
+        "Amazon Macie"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Macie 可发现 S3 中的敏感数据。其他服务面向协作、应用访问或凭证签发，而不是扫描已存储的对象。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-018",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "嵌入处理程序故障后，需要按时间重新读取 RAG 文档的修订记录。哪个核心组件能保留事件历史？",
+      "options": [
+        "只配置了一个 HTTP 目标的 SNS 主题",
+        "收到消息即清空的 SQS 标准队列",
+        "无存储能力的公有 WebSocket 端点",
+        "设定保留期限的 Kinesis Data Streams"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Kinesis 保留记录不受消费者处理进度的影响，因此支持重放。未持久化事件历史的实时投递通道无法提供这种回顾能力。",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-019",
+      "domain": "security-governance",
+      "objective": "2.1 设计身份安全架构",
+      "type": "single",
+      "prompt": "训练数据角色有读取和解密权限，但另一账户的推理进程无法代入该角色。应先检查哪一层策略？",
+      "options": [
+        "目标角色的信任策略",
+        "归档数据的对象版本历史",
+        "本地对象保留策略",
+        "角色会话中的解密结果"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "首先要确认调用者是否具备代入该角色的资格。只有建立了所需的角色会话，对象读取和解密权限才有意义。",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-020",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 优化存储与数据库成本",
+      "type": "single",
+      "prompt": "很少访问的训练数据集迁到了更便宜的存储层，但每月的模型恢复演练都要取回大量对象。费用预测必须考虑什么？",
+      "options": [
+        "只看读取者数量，不考虑实际读取流量",
+        "数据取回量、存储费和存储层转换费",
+        "只算峰值计算费用，不计数据取回费用",
+        "只算去掉重复对象键之后的存储字节数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "总成本不仅取决于存储量，还取决于访问模式。恢复演练中反复取回数据，可能抵消省下的费用，甚至影响按时恢复。",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-021",
+      "domain": "operations-automation",
+      "objective": "5.4 设计运维自动化方案和高韧性系统",
+      "type": "single",
+      "prompt": "模型网关已被限流，五个嵌入处理程序还在重试。哪种组合能抑制重试引起的流量放大？",
+      "options": [
+        "安排所有任务在同一秒定期重试",
+        "让所有等待的任务都立即重试",
+        "只要错误增多就提高并发度",
+        "限制尝试次数并采用带抖动的退避"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "限制次数可避免负载无休止地持续，随机抖动则防止同时重试。提高并发和统一重试时刻都会让依赖服务更难恢复。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-022",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "推理部署发生事故。审计员需要区分部署 API 的调用记录和端点资源的配置。哪个来源记录 API 活动？",
+      "options": [
+        "显示实例群容量的 CloudWatch 控制面板",
+        "Config 聚合器中的当前资源视图",
+        "针对整个组织的 Budgets 通知",
+        "已配置的 CloudTrail 组织跟踪"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CloudTrail 记录受支持的 API 活动，并在适用的事件中记录调用者信息。AWS Config 提供受支持资源的配置历史和评估结果，回答的是另一类审计问题。",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-023",
+      "domain": "cloud-architecture",
+      "objective": "1.5 设计数据、存储和数据库架构",
+      "type": "single",
+      "prompt": "两个训练编排器试图为同一次运行指定不同的已批准数据集版本。哪种 DynamoDB 写法能保证一次运行只有一个版本？",
+      "options": [
+        "先从本地缓存中读取之前的数据版本",
+        "仅当本次运行尚未指定版本时才赋值",
+        "由客户端自行选择最新的版本",
+        "把两个版本都写入，再比较时间戳"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "条件判断与写入一起发生，才能避免同一次运行被分配互相冲突的版本。若先独立读取，两次读操作都可能看到相同的旧状态。",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-024",
+      "domain": "cost-optimized-design",
+      "objective": "3.3 设计成本分摊与费用可视化方案",
+      "type": "single",
+      "prompt": "财务要按事业部归集加速器、嵌入和推理费用，还要保留详细的账单行项目。该用哪种 AWS 机制？",
+      "options": [
+        "使用成本类别映射账单行项目",
+        "为每个账户增加 CloudWatch 指标",
+        "禁用未加标签资源的用量报告",
+        "通过组织委派管理运行 GuardDuty"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "成本类别（Cost Categories）可以在支持的账单视图中按业务分组。不过，它不会取代明细账单导出，也无法补齐缺失的历史计量数据。",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-025",
+      "domain": "operations-automation",
+      "objective": "5.4 设计运维自动化方案和高韧性系统",
+      "type": "single",
+      "prompt": "即使共享的向量存储不可用，告警仍在反复重启推理进程。应该怎样设计自动修复？",
+      "options": [
+        "让告警等到每月报告生成后再处理",
+        "依赖项的错误一增加就提高并行度",
+        "先查依赖状态，限制修复次数",
+        "按固定间隔重启集群中的每个实例"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "把依赖项健康状态纳入修复条件，并限制操作次数，能同时保护系统和上游依赖。增加并发工作量可能延长故障，而不是解决故障。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-026",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 优化存储与数据库成本",
+      "type": "single",
+      "prompt": "恢复作业必须在五分钟内拿到获批的模型权重。选择存储类别时应考虑什么？",
+      "options": [
+        "恢复耗时分布与取回费",
+        "仅看其他区域中能选用哪些存储类别",
+        "只看卷的平均写入速率",
+        "只看每 GB 最低月费"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "月费最低的存储类别可能无法及时取回数据，也可能带来高额取回费。决策时既要考虑实际访问模式，也要考虑恢复用时。",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-027",
+      "domain": "security-governance",
+      "objective": "2.2 设计落实加密和密钥管理策略的方案",
+      "type": "single",
+      "prompt": "跨账户训练作业能够访问一个用 SSE-KMS 加密的对象，但不能解密。架构师应该结合检查哪两项？",
+      "options": [
+        "外部身份的权限与密钥策略",
+        "CloudTrail 事件选择器与保留期限",
+        "存储桶缓存规则与存储类别",
+        "角色会话名称与对象元数据"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "跨账户使用 KMS 需要两个账户共同授权。能够访问对象或记录日志，本身都不代表已获准执行加解密操作。",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-028",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 按 AWS 定价模式设计架构",
+      "type": "single",
+      "prompt": "推理团队采用较低价的服务层级后，重试变多，输出质量也低于最低标准。选型应以什么为依据？",
+      "options": [
+        "满足 SLO 的每个有效结果的成本",
+        "最高服务层级每个输入 token 的费用",
+        "启动时分配的每个工作节点的费用",
+        "不计拒绝和重试时的单次调用成本"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "只有达到要求且已完成的结果才算完成任务。单次尝试即使便宜，返工增加也可能推高总费用，或导致质量不达标。",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-029",
+      "domain": "cloud-architecture",
+      "objective": "1.2 在架构中集成 AI 与机器学习服务",
+      "type": "single",
+      "prompt": "工程师发现生成式助手引用了其他租户的最新文档。怎样修复数据隔离问题？",
+      "options": [
+        "检索前强制按租户过滤",
+        "推理结束后标记为待复核",
+        "从返回的文本中移除来源链接",
+        "提高回答的置信度门槛"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "必须在私有资料进入生成环节之前实施访问控制。隐藏链接或事后复核回答，都无法阻止未经授权的检索。",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-030",
+      "domain": "operations-automation",
+      "objective": "5.1 设计基础设施即代码方案",
+      "type": "single",
+      "prompt": "同一个模型服务构件在两个区域合成出的网络资源不同。部署前评审者应查看什么？",
+      "options": [
+        "上个月版本发布时的栈状态",
+        "两个区域分别合成出的模板",
+        "仅查看两次运行之间的提交差异",
+        "仅查看导出的部署角色名称"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "合成结果能显示针对每个目标实际拟创建的资源和设置。历史状态或抽象构件的差异可能遗漏各区域特有的影响。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-031",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "两个合作方只想获得获批的汇总评估指标，不交换原始标注样本。应选择什么？",
+      "options": [
+        "把不受限的 SQL 放到私有子网中",
+        "拥有完整 S3 读取权限的跨账户角色",
+        "为每个合作方导出一份共享表",
+        "AWS Clean Rooms 分析规则"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Clean Rooms 可以通过配置分析规则限制协作分析的范围。仅靠私有连接，无法阻止已有权限的用户查看原始数据。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-032",
+      "domain": "operations-automation",
+      "objective": "5.2 设计 CI/CD 与 DevSecOps 流水线",
+      "type": "single",
+      "prompt": "模型金丝雀版本用新格式写入特征行后，质量跌破门槛。哪项事前设计能保证安全回滚？",
+      "options": [
+        "新版上线后立即删除旧版应用的制品",
+        "允许金丝雀版本用自己的账户写入",
+        "新旧版本共存期间保持数据模式兼容",
+        "为每个版本使用不同的流水线名称"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在回滚窗口内，旧版应用必须能读取新版写入的数据。把应用部署回滚到上一版，并不会撤销新版已经完成的写入。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-033",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "GPU 工作节点超时了，不确定推理结果是否已提交。在再次请求推理之前，应先做什么？",
+      "options": [
+        "用一个全新的键重新发布作业",
+        "用原作业键查询已持久化的结果",
+        "向备用工作节点发送一条全新的请求",
+        "延长 SQS 的可见性超时时间"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "持久化记录能够确认工作节点是否已提交预测结果。延长超时不能消除这种不确定性，换新键则可能绕过去重机制。",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-034",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "训练账户的管理员可以停用本地证据导出。如何保护已收集到的模型访问证据？",
+      "options": [
+        "在另一个账户保存受保护的副本",
+        "把月度摘要发给工作负载角色",
+        "把导出文件附到工作负载控制面板",
+        "把日志留在工作负载挂载的磁盘上"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "由独立一方控制的归档可以让已有证据不受工作负载账户内操作的影响。如果副本仍在同一信任边界内，就无法达到这个目的。",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-035",
+      "domain": "cloud-architecture",
+      "objective": "1.3 设计混合云集成模式",
+      "type": "single",
+      "prompt": "本地 GPU 推理服务在高峰期失去主线路。在认定备用 VPN 足够使用之前，应衡量什么？",
+      "options": [
+        "主线路空闲时的吞吐量",
+        "故障切换负载下实测的容量",
+        "没有活跃路由时的连接状态",
+        "正常运行情况下的计费小时数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "备用链路必须能在真实故障条件下承载获准通过的流量。空闲时的测试或状态检查都不足以证明可用容量。",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-036",
+      "domain": "cloud-architecture",
+      "objective": "1.5 设计数据、存储和数据库架构",
+      "type": "multiple",
+      "prompt": "要分别保证训练运行分配到正确的数据版本，以及特征提取过程可复现，应采取哪两项措施？（选两项）",
+      "options": [
+        "使用最新数据集生成过去的报告",
+        "从每晚导出的分析数据中为新运行分配版本",
+        "将特征提取绑定到保留的数据版本",
+        "用条件写入为训练运行分配版本"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "条件写入可避免版本分配冲突。固定数据集快照能让特征提取可复现，同时无需把历史导出文件当作业务数据库使用。",
+      "references": [
+        "certifications/aws/lessons/155-storage-data-and-database-boundaries"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-037",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "推理网关需要按 HTTP 路径把请求分别转给嵌入服务和生成服务。入口团队应配置什么？",
+      "options": [
+        "Network Load Balancer 的 TCP 侦听器组",
+        "Transit Gateway 路由表关联",
+        "Application Load Balancer 侦听器规则",
+        "S3 接口端点策略"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Application Load Balancer 可以匹配 HTTP 路径并将请求转到不同的目标组。其他选项的工作层次不同。",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-038",
+      "domain": "security-governance",
+      "objective": "2.5 设计安全和负责任的 AI 控制措施",
+      "type": "single",
+      "prompt": "银行想拦截助手生成的违规文本。哪种控制措施针对模型内容，而非业务交易？",
+      "options": [
+        "应用 Bedrock Guardrails 策略",
+        "等待 Step Functions 任务令牌",
+        "在发布时使用 CloudFormation Hook",
+        "附加一个能执行所有工具的角色"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "护栏可以筛查模型输入或输出。工具角色、审批工作流和基础设施钩子控制的则是其他授权或部署决策。",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-039",
+      "domain": "operations-automation",
+      "objective": "5.4 设计运维自动化方案和高韧性系统",
+      "type": "single",
+      "prompt": "向量存储恢复与模型服务迁移分别通过了演练，但从未在暂停摄取写入的情况下同时演练。验收应包含什么？",
+      "options": [
+        "再收集一份普通的月度可用性报告",
+        "等到迁移彻底结束以后再考虑",
+        "在切换窗口内重演恢复流程",
+        "重新运行两项旧演练中较便宜的那项"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "联合演练能验证冻结摄取时，检索和模型恢复是否仍可正常运作。分开演练无法暴露仅在切换期间才会出现的依赖关系。",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-040",
+      "domain": "resilience-migration",
+      "objective": "4.2 设计灾难恢复架构",
+      "type": "single",
+      "prompt": "灾备区域中有一套功能齐全但容量较小的 RAG 栈副本，在故障切换时扩容。这是哪种灾备模式？",
+      "options": [
+        "备份与恢复",
+        "温备用（Warm standby）",
+        "仅保留核心组件的引火灯模式",
+        "多区域双活"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "温备用保持一套已缩容但功能完整的工作负载。引火灯模式（Pilot light）只保留部分组件，还要执行额外启动步骤后才能提供服务。",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-041",
+      "domain": "security-governance",
+      "objective": "2.3 设计多账户治理与合规方案",
+      "type": "single",
+      "prompt": "AI 平台通过服务控制策略（SCP）限制使用区域，但获批的模型工作流依赖一个全球性服务。该如何推行这项策略？",
+      "options": [
+        "在试点组织单元（OU）测试范围受限的例外",
+        "依靠支持人员给资源设置正确的名称",
+        "撤销所有账户中的区域限制",
+        "将一条告警视为预防性策略授权"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "严格限定范围并经测试的例外既能满足必要依赖，又不会全面放开原有管控。告警和命名都不会改变授权。",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-042",
+      "domain": "security-governance",
+      "objective": "2.2 设计落实加密和密钥管理策略的方案",
+      "type": "multiple",
+      "prompt": "获得跨账户委派的训练数据读取方需要访问 S3 中经 SSE-KMS 加密的标签。应分别检查哪两项权限？（选两项）",
+      "options": [
+        "读取方有权读取所请求的 S3 对象",
+        "读取方有权批准新的服务角色",
+        "读取方有权设置审计日志保留期限",
+        "读取方有权使用对应的 KMS 密钥"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "读取 S3 对象和用 KMS 解密是两项独立操作。配置审计日志和批准服务角色都不属于这条读取路径。",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-043",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "GPU 工作节点两次收到了同一推理作业。哪种设计能防止重复发布预测结果？",
+      "options": [
+        "延长推理 API 的截止时限",
+        "每次收到消息都选择新的作业键",
+        "延长工作节点的轮询间隔",
+        "按作业键有条件地写入结果"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "用条件写入保存结果，即使重复投递也不会重复发布。改变轮询间隔和换用新标识都不能保证一项逻辑作业只发布一次。",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-044",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "ECS 中的嵌入和重排处理程序需要原生的服务发现功能，并且只在 ECS 内部相互连接。最直接的方案是什么？",
+      "options": [
+        "在每个服务前都部署 CloudFront",
+        "配置 ECS Service Connect",
+        "部署内部 NAT 网关",
+        "让每个服务订阅一个 SNS 主题"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Service Connect 为参与的 ECS 服务提供端点名称，支持服务间通信。出口流量、内容分发和应用消息处理解决的都不是服务发现和连接问题。",
+      "references": [
+        "certifications/aws/lessons/151-event-driven-and-container-platforms"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-045",
+      "domain": "cost-optimized-design",
+      "objective": "3.2 优化数据传输与网络成本",
+      "type": "single",
+      "prompt": "世界各地的边缘推理集群都要反复获取带版本号的公开模型权重。如何减轻源站负载，又不改变所提供的版本？",
+      "options": [
+        "所有下载都通过 NAT 网关转发",
+        "把每次获取请求都复制一份发向源站",
+        "让 CloudFront 缓存带版本号的 URL",
+        "对稳定且带版本号的 URL 禁用边缘缓存"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对于公开制品，可以安全地缓存稳定且带版本号的 URL。增加回源请求或调整无关的 NAT 设置都不能减少重复回源。",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-046",
+      "domain": "operations-automation",
+      "objective": "5.3 设计可观测性与监控方案",
+      "type": "single",
+      "prompt": "应用的推理 p95 延迟保持稳定，agent 却无法再完成交易。哪项观测数据有助于分辨工具故障？",
+      "options": [
+        "整个账户中所有模型的推理请求总次数",
+        "每周采集一次的数据传输费用快照",
+        "关联工作流追踪的工具执行结果",
+        "跨账户汇总的月末 CPU 报告"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "逐个工具记录执行结果并关联追踪信息，才能找到工作流中失败的环节。模型请求量和汇总费用都说明不了下游操作是否成功。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-047",
+      "domain": "security-governance",
+      "objective": "2.5 设计安全和负责任的 AI 控制措施",
+      "type": "multiple",
+      "prompt": "执行器准备执行一笔理赔退款提议，付款前必须验证哪两项？（选两项）",
+      "options": [
+        "调用者有权对这笔理赔执行该操作",
+        "聊天内容包含对相关政策的引用",
+        "审批记录与这笔付款的具体明细绑定",
+        "模型使用的是最高级别的推理服务"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "工具授权规定谁有权操作，审批则把可执行的操作限定在具体业务明细上。模型层级和政策引用都不能授权资金划转。",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-048",
+      "domain": "resilience-migration",
+      "objective": "4.1 使用 AWS 框架设计迁移策略",
+      "type": "single",
+      "prompt": "迁移对象包括 GPU 推理、元数据库和依赖它们的嵌入处理程序。应根据什么划分迁移批次？",
+      "options": [
+        "DNS 名称的字母顺序",
+        "实际观察到的依赖关系及回滚时的相互影响",
+        "按操作系统日期判断哪些服务器最新",
+        "组织架构图中各团队的排列顺序"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "只有实际依赖关系和回滚时的相互影响，才能决定哪些组件适合一起迁移。组织结构和命名规律可能反映不出真实使用情况。",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-049",
+      "domain": "security-governance",
+      "objective": "2.3 设计多账户治理与合规方案",
+      "type": "single",
+      "prompt": "AI 平台要让训练组织单元（OU）只使用获批区域，同时允许各团队在本地自行部署。哪种机制能设定这一权限上限？",
+      "options": [
+        "IAM Identity Center 权限授予",
+        "CloudTrail 账户事件选择器",
+        "CloudWatch 计费指标告警",
+        "Organizations 服务控制策略"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "服务控制策略（SCP）可以为成员账户中受其约束的主体设定权限上限。监控和授权本身都不能为整个 OU 划定这样的边界。",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-050",
+      "domain": "operations-automation",
+      "objective": "5.3 设计可观测性与监控方案",
+      "type": "multiple",
+      "prompt": "哪两个信号有助于识别 agent 回复很快却没把事情办成的情况？（选两项）",
+      "options": [
+        "备份存储桶中对象的平均存放时间",
+        "与追踪记录关联的各工具失败率",
+        "每次工作流启动带来的有效用户结果",
+        "汇总所有区域后的实例标签"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "结果质量反映用户的问题是否得到解决，工具级追踪则能定位失败点。资源标签和备份时长解释不了工作流的行为。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-051",
+      "domain": "resilience-migration",
+      "objective": "4.1 使用 AWS 框架设计迁移策略",
+      "type": "single",
+      "prompt": "现有的模型服务虚拟机必须先迁移，尽量少改动应用，容器化改造留待以后单独处理。适合哪种策略？",
+      "options": [
+        "立即重构为事件驱动的函数",
+        "用新的 SaaS 应用替换它",
+        "无限期地保留在当前网络中",
+        "通过受支持的迁移路径重新托管"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "重新托管对应用改动很少，能满足近期搬迁需求。重构或替换都会改变应用行为或运行前提，应当另行决策。",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-052",
+      "domain": "resilience-migration",
+      "objective": "4.2 设计灾难恢复架构",
+      "type": "single",
+      "prompt": "RAG 栈在 30 分钟后恢复了带引用的问答，恢复时间目标（RTO）为 40 分钟；文档更新丢失了 11 分钟，恢复点目标（RPO）为 10 分钟。结果如何？",
+      "options": [
+        "RTO 未达标，RPO 达标",
+        "两项目标均未达标",
+        "RTO 达标，RPO 未达标",
+        "两项目标均已达标"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RTO 衡量中断时长，RPO 衡量能容忍的数据损失。第一项达标也无法抵消多丢失的那一分钟更新。",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-053",
+      "domain": "resilience-migration",
+      "objective": "4.3 设计满足业务连续性和韧性要求的方案",
+      "type": "single",
+      "prompt": "模型平台的主账户不可用，无法协助恢复。什么证据能证明灾备账户可以恢复 RAG 数据？",
+      "options": [
+        "主账户中显示备份成功的控制台截图",
+        "用灾备账户权限实际恢复并验证结果",
+        "已复制的快照名称和大小清单",
+        "操作手册中关于区域容量的说明"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "用灾备账户真正执行并验证恢复，可以同时测试备份是否可用、能否解密和容量是否充足。仅有复制作业状态不能证明主账户不可用时仍可恢复。",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-054",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "公有推理 API 需要托管服务来检查可疑 HTTP 请求，还会在应用代码中核实语料库访问权限。哪项服务满足前一个要求？",
+      "options": [
+        "在受支持的入口部署 AWS WAF",
+        "给文档目录配置 AWS Config",
+        "用 Amazon Macie 为语料库访问授权",
+        "用 Amazon GuardDuty 路由 HTTP 请求"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "WAF 能按规则评估受支持的 HTTP 流量，但不能取代应用自身的归属权检查。Config、GuardDuty 和 Macie 各有其他用途。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-055",
+      "domain": "resilience-migration",
+      "objective": "4.1 使用 AWS 框架设计迁移策略",
+      "type": "single",
+      "prompt": "旧版预测子系统可以迁到现有 API 后方，不必迁移全部系统。哪种方式适合渐进式改造？",
+      "options": [
+        "用绞杀者模式切换一小部分边界明确的路由",
+        "重新托管整个系统，但不改动任何接口",
+        "一批就替换掉数据库和全部调用方",
+        "在所有代码重写完成前暂停一切发布"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "绞杀者模式在稳定的接口后方逐步替换范围明确的路由。每一步都能验证和回退，无需在同一时间替换所有组件。",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-056",
+      "domain": "operations-automation",
+      "objective": "5.2 设计 CI/CD 与 DevSecOps 流水线",
+      "type": "single",
+      "prompt": "模型发布流水线的测试角色能读取所有生产端点凭证。怎样才能最大限度地缩小影响范围？",
+      "options": [
+        "把每个密钥都写进流水线的环境日志",
+        "各环境分别使用权限受限的部署角色",
+        "每个应用团队各用一套永久凭证",
+        "随制品一起发布部署所使用的凭证"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "按环境限制角色，可约束各环境受委派的操作和可访问资源，让测试部署无需接触生产密钥。永久或共享凭证则会不必要地扩大跨阶段访问范围。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-057",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 优化存储与数据库成本",
+      "type": "single",
+      "prompt": "嵌入流水线稳定后，反复出现的调试日志占了大部分存储费用。哪种策略能降低成本，同时保留有用的监控信号？",
+      "options": [
+        "保留 SLO 指标，缩短调试日志的保留期限",
+        "禁用用户结果指标，保留全部调试日志",
+        "把每个调试字段都作为一个新的指标维度发布",
+        "保留现有调试日志量，延长内容的保存时间"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "保留结果指标能让团队继续了解实际效果，选择性保留日志则能减少数据量。维度基数过高或保存更多字节都会推高费用。",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-058",
+      "domain": "security-governance",
+      "objective": "2.2 设计落实加密和密钥管理策略的方案",
+      "type": "single",
+      "prompt": "审计角色需要查看模型训练数据的沿袭关系和 API 活动，但不得解密样本。怎样划分权限才能保护数据？",
+      "options": [
+        "允许解密，但在审计日志中遮盖姓名",
+        "每次出具审计报告后都轮换密钥",
+        "不给审计角色授予解密权限",
+        "缩短会话时长，同时允许不受限的读取"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "不给解密权限，就能在开放元数据访问的同时保护实际内容。缩短会话和轮换密钥都不能替代禁止未获授权的操作。",
+      "references": [
+        "certifications/aws/lessons/156-identity-and-key-separation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-059",
+      "domain": "security-governance",
+      "objective": "2.5 设计安全和负责任的 AI 控制措施",
+      "type": "single",
+      "prompt": "人工审批通过了 agent 提议的一笔 12 美元退款。agent 调用工具前把金额改成了 15 美元。此时应怎么做？",
+      "options": [
+        "仅当文本含有私密数据时才拦截",
+        "理赔单号一致，因此放行请求",
+        "拒绝执行，要求对变更重新审批",
+        "只要修改后的金额未超预算就放行"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "审批覆盖的是原始提议，不是针对同一理赔单的任意请求。预算上限和内容筛查都不能代替执行时的审批校验。",
+      "references": [
+        "certifications/aws/lessons/153-agentcore-and-human-approval"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-060",
+      "domain": "resilience-migration",
+      "objective": "4.3 设计满足业务连续性和韧性要求的方案",
+      "type": "single",
+      "prompt": "推理服务部署在三个可用区（AZ）中，但依赖同一个区域级向量存储。要证明整个区域失效时仍可继续服务，还缺什么证据？",
+      "options": [
+        "单个实例故障时仍能承载流量",
+        "整个主区域不可用时仍能完成恢复",
+        "流量在本地三个可用区间均衡分配",
+        "本地每个可用区的 CPU 使用率保持稳定"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "区域级依赖可能在当地所有可用区同时失效。只有进行区域级演练，验证复制的状态和客户端操作能否正常使用，才能检验更大范围的故障。",
+      "references": [
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-061",
+      "domain": "operations-automation",
+      "objective": "5.4 设计运维自动化方案和高韧性系统",
+      "type": "single",
+      "prompt": "RAG 架构材料列出了使用的托管服务，却没提被否决的自托管推理方案。应该补充什么？",
+      "options": [
+        "详细列出各个子网内的全部服务",
+        "账户账单页面的截图",
+        "约束、备选方案及复议条件",
+        "每次发布里程碑的内部代号"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "决策记录要说明所选方案为什么符合要求，以及出现哪些证据时应改变决定。仅靠服务清单无法保留这些推理依据。",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-062",
+      "domain": "operations-automation",
+      "objective": "5.4 设计运维自动化方案和高韧性系统",
+      "type": "single",
+      "prompt": "agent 的发布材料通过了成本、恢复和运维检查，却从未验证过租户检索授权。应该怎样决定是否发布？",
+      "options": [
+        "只要实际支出低于目标就发布",
+        "将缺失的检查降为仅供参考的信息",
+        "因缺少必要的安全检查而阻止发布",
+        "计算平均分，达到 80% 就通过"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "安全、可靠性和其他强制检查分别是独立的约束条件。即使成本表现优异，也不能代替缺失的授权证据。",
+      "references": [
+        "certifications/aws/lessons/167-solution-architecture-packet",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-063",
+      "domain": "security-governance",
+      "objective": "2.3 设计多账户治理与合规方案",
+      "type": "single",
+      "prompt": "安全团队要将新的独立训练账户纳入现有的 Organizations 登陆区。哪种机制专门用于此目的？",
+      "options": [
+        "AWS Control Tower 账户注册",
+        "Amazon CloudWatch 跨账户指标",
+        "Amazon EC2 Image Builder 镜像配方",
+        "AWS Backup 跨区域复制作业"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Control Tower 支持登陆区治理和账户注册。之后可以使用遥测、备份和镜像流水线，但它们都不能将账户纳入登陆区。",
+      "references": [
+        "certifications/aws/lessons/157-organization-governance-and-audit"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-064",
+      "domain": "cloud-architecture",
+      "objective": "1.2 在架构中集成 AI 与机器学习服务",
+      "type": "single",
+      "prompt": "一个已训练好的压力预测模型只接收结构化测量值，且需要控制服务端点的容量。哪项方案合适？",
+      "options": [
+        "用 Amazon Athena 为测量值生成嵌入",
+        "只把模型二进制文件存入向量索引",
+        "把每次查询翻译成对话 prompt",
+        "在 SageMaker AI 端点上托管推理"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "SageMaker AI 端点可以直接部署训练好的模型并提供推理服务。生成式 prompt 或向量索引都无法托管这个模型。",
+      "references": [
+        "certifications/aws/lessons/152-bedrock-rag-and-inference",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-065",
+      "domain": "cost-optimized-design",
+      "objective": "3.4 优化存储与数据库成本",
+      "type": "single",
+      "prompt": "嵌入索引进程需要更高的 EBS 预置 IOPS，但现有存储空间已经足够。怎样避免额外购买不需要的容量？",
+      "options": [
+        "扩大所有卷，直到总容量翻一番",
+        "用冷对象存储替代块存储",
+        "评估可独立配置 IOPS 的 gp3 卷",
+        "延长所有数据库备份的版本保留期限"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "使用 gp3 时可以独立于存储容量评估需要预置的性能。增加容量或延长备份保留期都不能直接满足这项需求。",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-066",
+      "domain": "resilience-migration",
+      "objective": "4.1 使用 AWS 框架设计迁移策略",
+      "type": "single",
+      "prompt": "目标端的 RAG 元数据库已追平源端，但又接收了新的文档修订记录。将 DNS 切回之前必须做什么？",
+      "options": [
+        "延长原主机名的 DNS TTL",
+        "将目标端新增写入与原始源端对齐",
+        "停止验证两端的数据复制状态",
+        "重新执行最初的复制，使用源端的旧数据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "只要目标端出现了新写入，直接切回流量就可能丢失已提交的变更。回切前要先对齐数据，或使用经过测试的反向数据通道。",
+      "references": [
+        "certifications/aws/lessons/162-migration-waves-and-cutover"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-067",
+      "domain": "cost-optimized-design",
+      "objective": "3.3 设计成本分摊与费用可视化方案",
+      "type": "single",
+      "prompt": "三个团队共用一张推理账单，已按团队统计 token 用量，但还有来源不明的调用。如何分摊共享费用？",
+      "options": [
+        "给每个团队都分配一整张共享账单的金额",
+        "在报告的收支两端都删去来源不明的流量",
+        "把全部用量都分给最近更新标签的团队",
+        "按实测用量分摊，另列来源不明的部分"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "实测用量是可复现的分摊依据。单列来源不明的用量，既能让结果与总账单对上，也能暴露计量缺口。",
+      "references": [
+        "certifications/aws/lessons/161-cost-allocation-and-lifecycle"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-068",
+      "domain": "cost-optimized-design",
+      "objective": "3.1 按 AWS 定价模式设计架构",
+      "type": "single",
+      "prompt": "GPU 预测任务有稳定的基础用量，风暴期间的补算任务支持从检查点恢复。哪种方式可以减少加速器闲置的费用？",
+      "options": [
+        "无限期地为所有队列预留峰值容量",
+        "按去年的峰值承诺用量，再停止闲置任务",
+        "要求最严格的任务只使用 Spot 容量",
+        "按实测基线承诺用量，突发部分试用 Spot"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "可预测的最低用量适合做用量承诺，支持重试的突发任务则可试用 Spot。按峰值购买，或把严格任务全部放在可能中断的容量上，都忽略了负载特点。",
+      "references": [
+        "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-069",
+      "domain": "cloud-architecture",
+      "objective": "1.4 设计网络架构",
+      "type": "single",
+      "prompt": "混合部署的模型服务需要双向的私有 DNS 解析。路由故障切换后，测试应涵盖什么？",
+      "options": [
+        "两端分别发起的 DNS 查询和返回流量",
+        "服务证书的过期时间",
+        "私有托管区域的总数",
+        "仅从云端工作负载发起的路由追踪"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "从两端重放查询，可以验证转发和返回路径。证书元数据和托管区域数量都无法证明所需的域名能够正常解析。",
+      "references": [
+        "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-070",
+      "domain": "security-governance",
+      "objective": "2.4 设计满足合规要求的架构",
+      "type": "single",
+      "prompt": "内部 agent 门户需要在放行前检查员工身份和设备状态。哪个服务能够控制这一应用入口？",
+      "options": [
+        "Amazon S3 Object Lock",
+        "AWS Verified Access",
+        "Amazon Inspector",
+        "AWS Backup Vault Lock"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Verified Access 可根据已配置的信任上下文评估应用访问请求。漏洞扫描和保留期控制既不会验证员工身份，也不会评估设备状态。",
+      "references": [
+        "certifications/aws/lessons/158-compliance-and-protection-controls"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-071",
+      "domain": "operations-automation",
+      "objective": "5.3 设计可观测性与监控方案",
+      "type": "single",
+      "prompt": "现场作业助手的用户需要的是正确完成任务。哪项服务等级指标最贴切？",
+      "options": [
+        "记录的 API 事件数除以尝试次数",
+        "正确回答的推理耗时中位数",
+        "有效完成次数除以任务启动次数",
+        "每分钟完成的工具调用次数"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "有效完成率衡量的是用户实际获得的结果，放弃或无效的任务都会拉低指标。只看组件耗时和吞吐量则可能一切正常。",
+      "references": [
+        "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-072",
+      "domain": "cloud-architecture",
+      "objective": "1.1 设计面向云的架构",
+      "type": "single",
+      "prompt": "模型验证流程要等待数小时才能收到人工决定，之后从上一个持久化步骤继续。哪项方案适合？",
+      "options": [
+        "定期重新启动、每次都从第一步执行到末尾的验证作业",
+        "持久化的 Step Functions 工作流",
+        "由客户端一直保持的 HTTP 请求",
+        "每次检查之间都休眠的函数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "持久化工作流状态后，应用可以在等待结束后继续执行，不需要一直占用运行资源，也不会重复触发此前所有操作的副作用。",
+      "references": [
+        "certifications/aws/lessons/150-sap-c03-architecture-review",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-073",
+      "domain": "resilience-migration",
+      "objective": "4.3 设计满足业务连续性和韧性要求的方案",
+      "type": "multiple",
+      "prompt": "RAG 栈的区域级恢复演练应该测量哪两项？（选两项）",
+      "options": [
+        "发布恢复操作手册所花的时间",
+        "源端与恢复端最后一次更新的时间差",
+        "预发布存储桶中列出的对象总数",
+        "获授权的请求恢复带引用回答所需的时间"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "通过带引用回答的探针，可以对照 RTO 衡量中断时间。将故障前源端最后一次持久化更新的时间戳与恢复出的最后一次更新相比较，即可对照 RPO 衡量数据损失。对象数或操作手册数都不能证明这两点。",
+      "references": [
+        "certifications/aws/lessons/163-disaster-recovery-and-backup",
+        "certifications/aws/lessons/164-continuity-and-failure-experiments"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-074",
+      "domain": "cost-optimized-design",
+      "objective": "3.2 优化数据传输与网络成本",
+      "type": "single",
+      "prompt": "发往 AWS 的 NAT 流量主要是从 S3 下载到私有推理实例的模型权重。费用评审应先考虑什么？",
+      "options": [
+        "为符合条件的路径使用 S3 网关端点",
+        "为该 VPC 增加第二个 Transit Gateway",
+        "为所有 S3 路径增加第二个 NAT 网关",
+        "给 S3 增加面向互联网的负载均衡器"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "S3 网关端点可以让符合条件的流量不再经过 NAT 处理。比较成本要以实际流量路径为准，推行前还需验证路由和策略。",
+      "references": [
+        "certifications/aws/lessons/160-network-and-storage-economics"
+      ]
+    },
+    {
+      "id": "sap-c03-mock-075",
+      "domain": "operations-automation",
+      "objective": "5.2 设计 CI/CD 与 DevSecOps 流水线",
+      "type": "multiple",
+      "prompt": "模型发布的金丝雀质量检查失败后，哪两个条件有助于安全回滚？（选两项）",
+      "options": [
+        "确保旧版仍能读取新版写入的数据",
+        "按摘要保留上一个已获批且可部署的制品",
+        "只要任意 HTTP 请求成功就自动发布",
+        "每次发布后删除所有旧版镜像"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "既要保留已部署过的制品原始内容，也要保持数据兼容，才能回滚。如果旧版读不了新写入的数据，仅有正确的制品还不够。",
+      "references": [
+        "certifications/aws/lessons/165-infrastructure-delivery-and-rollback"
+      ]
+    }
+  ]
+}

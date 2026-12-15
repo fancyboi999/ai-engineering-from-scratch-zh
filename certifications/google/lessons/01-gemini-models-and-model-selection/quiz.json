@@ -1,0 +1,78 @@
+{
+  "lesson": "01-gemini-models-and-model-selection",
+  "title": "根据工作负载选择合适的 Google 基础模型",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "创意公司想在 Google Cloud 上根据文字故事板生成宣传短片。哪种模型专为这一模态设计？",
+      "options": [
+        "BigQuery ML，用于根据历史媒体支出指标做表格回归",
+        "Gemma，用于轻量级边缘文本分类",
+        "Veo，根据创意 prompt 生成高清视频",
+        "Imagen，合成高清静态图并编辑照片"
+      ],
+      "correct": 2,
+      "explanation": "Veo 是 Google 专为高清视频生成工作流开发的基础模型系列。"
+    },
+    {
+      "stage": "check",
+      "question": "物流公司需要轻量级开放权重模型，在隔离的区域运行时内定制和托管，并完全控制权重。哪种最合适？",
+      "options": [
+        "Gemini Enterprise，替代所有区域自托管运行时",
+        "Veo，生成高清宣传视频",
+        "Imagen，专注于逼真的品牌图片合成和编辑",
+        "Gemma，权重开放、轻量可定制，支持本地托管"
+      ],
+      "correct": 3,
+      "explanation": "Gemma 是 Google 为需要定制、边缘部署或直接控制托管方式的团队提供的开放权重模型系列。"
+    },
+    {
+      "stage": "check",
+      "question": "工程团队希望在统一的 Google Cloud IAM 和结算范围内比较 Gemini、开放模型和第三方合作伙伴模型。应使用什么？",
+      "options": [
+        "Gemini Enterprise Agent Platform 的 Model Garden",
+        "用于保存静态媒体档案的 Cloud Storage 存储桶",
+        "Security Command Center 的云安全态势与告警分诊仪表盘",
+        "用于个人起草备忘录的 Google Workspace Docs 扩展"
+      ],
+      "correct": 0,
+      "explanation": "Gemini Enterprise Agent Platform 上的 Model Garden 在同一套 Google Cloud IAM 与结算机制下提供自研、开放及合作伙伴模型。"
+    },
+    {
+      "stage": "check",
+      "question": "产品团队用 200 项目录抽取任务评测两档 Gemini。快速档准确率 91%，成本只有另一档的三分之一，要求是 88%。应该怎么选？",
+      "options": [
+        "改用图像生成模型提高结构化目录文本的召回率",
+        "选择通过全部实测质量和时延关卡的快速档",
+        "选择昂贵的档位以免日后调优",
+        "跳过基准测试，自动采用最新发布的预览版"
+      ],
+      "correct": 1,
+      "explanation": "应在质量、时延、上下文和治理条件都达标的模型中选择成本最低的。"
+    },
+    {
+      "stage": "post",
+      "question": "营销团队要大规模生成逼真的产品效果图，并编辑季节性活动背景。哪个 Google 模型系列最合适？",
+      "options": [
+        "Natural Language API，从历史商品评价中提取实体",
+        "Gemma，用于轻量表格分类",
+        "Imagen，生成高保真图片并编辑视觉素材",
+        "Veo，根据文字创意故事板合成多秒动态视频"
+      ],
+      "correct": 2,
+      "explanation": "Imagen 是 Google 专门用于高保真图像生成和编辑的模型系列。"
+    },
+    {
+      "stage": "post",
+      "question": "旧架构文档提到 Vertex AI Model Garden 和 Vertex AI Studio。按 Google Cloud 新命名应如何理解？",
+      "options": [
+        "认为平台改名时删除了所有现有 API 端点和 IAM 角色",
+        "认为两项服务都已退役且无替代品",
+        "把原来两项企业生产 API 的全部业务流量改接到面向个人消费者的 Gemini 应用席位",
+        "对应 Agent Platform 的 Model Garden 与 Agent Studio"
+      ],
+      "correct": 3,
+      "explanation": "Google 将 Vertex AI Platform 更名为 Gemini Enterprise Agent Platform，Model Garden 和 Agent Studio 沿用新命名继续提供服务。"
+    }
+  ]
+}

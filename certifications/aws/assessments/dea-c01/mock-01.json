@@ -1,0 +1,1338 @@
+{
+  "id": "aws-dea-c01-mock-01",
+  "version": 1,
+  "track": "aws-dea-c01",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "数据工程师助理级全真模拟考试",
+  "summary": "用 130 分钟完成 65 道原创情境题。每道题都计入本地原始成绩。多选题采用 AEFS 的四选项格式，所选集合与标准答案完全一致才得分。",
+  "timeLimitMinutes": 130,
+  "questions": [
+    {
+      "id": "dea-mock-01-001",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "客服助手需要先将数据库中的语料库完整读取一次，随后每分钟同步编辑。源数据库将变更日志保留一天。应采用哪种摄取方式？",
+      "options": [
+        "用 Athena CTAS 处理昨天的导出",
+        "DMS 全量加载后持续执行 CDC",
+        "每次表更新后运行 Glue 爬网程序",
+        "通过 Transfer Family 每天全量导出"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "DMS 可以先为目标端建立基线，再读取受支持的源日志。仅靠批量处理无法按照要求的频率传递变化。",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-002",
+      "domain": "data-store-management",
+      "objective": "2.1 选择数据存储",
+      "type": "single",
+      "prompt": "个性化端点根据租户和实体 ID 读取或更新单条预先算好的特征记录，每秒执行数千次。主要访问模式适合哪种存储？",
+      "options": [
+        "用 Amazon Athena 查询每日导出的 CSV",
+        "用组合业务键访问 Amazon DynamoDB",
+        "在 AWS Glue Data Catalog 中逐条分区",
+        "每次全表扫描 Amazon Redshift"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "做好键分布规划后，DynamoDB 适合按键定向读写。其他选项无法提供所需的低延迟单条记录更新路径。",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-003",
+      "domain": "operations-and-support",
+      "objective": "3.1 使用 AWS 服务自动处理数据",
+      "type": "single",
+      "prompt": "夜间 RAG 语料转换必须在 01:00 启动，随后要等中间产物验证通过才能加载。怎样把这两项职责分开？",
+      "options": [
+        "让 Athena 表自行调度文件到达时间",
+        "让 Glue 爬网程序根据经过的时间决定何时加载",
+        "用 EventBridge Scheduler 启动 Step Functions 工作流",
+        "用 CloudTrail 跟踪记录重试每次转换"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "定时计划提供触发信号，状态机则能表达步骤依赖与检查。看到作业启动或等待固定时间，都无法证明作业已经完成。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-004",
+      "domain": "security-and-governance",
+      "objective": "4.1 应用身份认证机制",
+      "type": "single",
+      "prompt": "Glue 作业需要反复从 S3 暂存训练数据，不能嵌入员工凭据。怎样建立工作负载身份？",
+      "options": [
+        "让工作负载扮演 IAM 角色",
+        "把数据库密码写入 Glue 脚本",
+        "把 IAM 用户密钥放在原始存储桶",
+        "为团队共享一把静态访问密钥"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "范围受限的 IAM 角色能为工作负载身份提供临时凭据。共享静态密钥或硬编码密码都不具备所需的会话控制能力。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-005",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "模型服务平台上，推理特征、漂移监控和评估要由不同消费者独立处理，每一方都需要重放过去一天的事件。应该共享什么来源？",
+      "options": [
+        "设有保留期的 Kinesis 数据流",
+        "每日的 Redshift 导出清单",
+        "Glue 爬网程序的运行历史",
+        "Firehose 投递错误存储桶"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "数据流在配置的保留期内提供可重放记录。每个消费者自行跟踪进度，不依赖某个投递目标的状态。",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-006",
+      "domain": "data-store-management",
+      "objective": "2.1 选择数据存储",
+      "type": "single",
+      "prompt": "模型注册表需要在一个事务内插入候选版本并更新部署审批，还要用到约束和关联查询。哪个方案合适？",
+      "options": [
+        "Athena 外部表定义",
+        "S3 Standard 对象前缀",
+        "Amazon MSK 主题分区",
+        "Aurora 关系数据库"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "关系型引擎适合在多个实体之间执行事务并维持完整性约束。对象存储与流系统本身并不提供这种关系语义。",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-007",
+      "domain": "operations-and-support",
+      "objective": "3.1 使用 AWS 服务自动处理数据",
+      "type": "single",
+      "prompt": "一个小型无服务器任务要在文件到达 S3 时启动作业，但不能自行处理整个 200 GB 文件。应当怎样用它？",
+      "options": [
+        "取代工作流的全部状态管理",
+        "作为负责给读者授权的调度器",
+        "作为长期运行的单进程文件转换器",
+        "作为提交大型处理作业的触发器"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Lambda 处理函数可以负责启动下游任务，而不必亲自完成繁重计算。真正的计算环境应依据数据量、超时和恢复要求选择。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-008",
+      "domain": "security-and-governance",
+      "objective": "4.1 应用身份认证机制",
+      "type": "single",
+      "prompt": "一个旧数据库在数据摄取时仍要求密码。团队需要存储秘密值并定期轮换，不让密码进入 Git。什么服务合适？",
+      "options": [
+        "配置了轮换的 AWS Secrets Manager",
+        "设置公开事件通知的 Amazon S3",
+        "添加秘密列的 AWS Glue Data Catalog",
+        "使用管理事件选择器的 AWS CloudTrail"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Secrets Manager 可存储并轮换受支持的凭据，无需将它们提交到源码仓库。目录元数据和审计事件都不负责凭据管理。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-009",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "摄取接收端已应用客服文档的第 7 版，还没保存源端进度就崩溃了。再次收到第 7 版，在下次计算嵌入向量之前应怎么办？",
+      "options": [
+        "将源端进度退回到最早的水位线",
+        "分配新标识符，再插入第二条记录",
+        "将已提交的版本视为已经处理",
+        "把重新投递的记录改为第 8 版"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "即使检查点来不及更新，按版本写入仍能保证重放安全。源端可能重新投递接收端已经持久化的变更。",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-010",
+      "domain": "data-store-management",
+      "objective": "2.1 选择数据存储",
+      "type": "multiple",
+      "prompt": "团队在对象数据湖中保存不可变的推理事件，每季度通过 SQL 对指定年份和字段进行分析。哪两项选择能让存储独立且减少扫描？",
+      "options": [
+        "用 Athena 查询对象数据湖",
+        "把列式文件存放在日期分区下",
+        "通过键值扫描逐个读取对象",
+        "将接收状态迁移到流偏移量"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Athena 可以直接查询独立的对象存储，列投影和分区裁剪能减少扫描字节数。流偏移量和按键扫描都不符合这一查询路径。",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-mock-01-011",
+      "domain": "operations-and-support",
+      "objective": "3.1 使用 AWS 服务自动处理数据",
+      "type": "single",
+      "prompt": "夜间 RAG 刷新在 Airflow 上显示成功，但从昨天开始助手一直读不到新的语料库。哪项自动化检查能直接发现这一影响？",
+      "options": [
+        "监控使用者可见的有效版本有多旧",
+        "等下次收到用户报告才发出通知",
+        "不统计运行次数，只统计工作流定义数",
+        "每次工作进程完成尝试都呼叫值班人"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "新鲜度衡量目标端是否有最新且真正可用的结果。编排器内部任务执行成功，并不能证明数据已经发布且可以读取。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery",
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-012",
+      "domain": "security-and-governance",
+      "objective": "4.2 应用授权机制",
+      "type": "single",
+      "prompt": "模型评估人员查询已注册的遥测表时，只能看到获批的元数据，不能看 prompt 列。在支持的引擎中如何落实限制？",
+      "options": [
+        "为表所在前缀设置归档生命周期规则",
+        "授予原始数据读取权，只在看板上做遮蔽",
+        "用 CloudWatch 对广泛的 S3 访问告警",
+        "用 Lake Formation 只授权获批的列"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Lake Formation 可以为受支持的查询引擎实施列级访问控制。还须禁止绕开引擎直接读取全部原始数据，列级限制才真正有效。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-013",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "某个租户贡献了一半的推理遥测量，几乎占满一个分片。该租户只要求每个端点内部保持有序。哪个分区键更有利于均衡负载？",
+      "options": [
+        "稳定的端点 ID",
+        "所有租户共用的常量",
+        "逐条事件生成随机值",
+        "该租户的固定标识"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "稳定的端点 ID 让同一端点的记录留在一起，同时把繁忙租户的不同端点分配到多个分片。随机键会分散需要保持有序的记录。",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-014",
+      "domain": "data-store-management",
+      "objective": "2.1 选择数据存储",
+      "type": "single",
+      "prompt": "工程团队希望在同一套 PostgreSQL 中，对源元数据执行 SQL 事务并使用相似性检索索引。应评估哪个选项？",
+      "options": [
+        "配有清单报告的 S3 Glacier Deep Archive",
+        "对 DynamoDB 全表扫描并过滤",
+        "设置缓冲暂存目的地的 Data Firehose",
+        "使用向量扩展的 Aurora PostgreSQL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "受支持的向量扩展可以让 Aurora PostgreSQL 在 SQL 系统中提供向量访问。生命周期管理、缓冲投递和扫描并不能实现所需的索引。",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-015",
+      "domain": "operations-and-support",
+      "objective": "3.2 使用 AWS 服务分析数据",
+      "type": "single",
+      "prompt": "SQL 报表先将一次推理运行关联到多笔抵扣，再汇总加速器费用。扫描效率不错，但总费用偏高。应怎样修改？",
+      "options": [
+        "在关联前先按运行汇总抵扣",
+        "直接关联后对不同金额求和",
+        "为每次推理选出更多抵扣字段",
+        "保留关联逻辑并扩大日期范围"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "预聚合可以恢复每次推理运行对应一行的粒度。按金额去重会误删收费相同的有效运行，也不能修正关联粒度。",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-016",
+      "domain": "security-and-governance",
+      "objective": "4.2 应用授权机制",
+      "type": "single",
+      "prompt": "分析师既能读取获批的 SQL 视图，又能直接下载不受限制的原始数据。调整策略时要解决什么问题？",
+      "options": [
+        "轮换无关的仓库排序键",
+        "只加强对成功访问视图的监控",
+        "在视图中增加一个已获准的列",
+        "移除意外获得的直接访问路径"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "最小权限也要覆盖其他访问路径，不能只管获批的查询引擎。仅靠监控不能阻止绕开受治理视图的直接读取。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-017",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "multiple",
+      "prompt": "消费者在中断时间超过流保留期后仍需恢复。设计中应提前准备哪两项措施？",
+      "options": [
+        "独立保留一份持久的原始副本",
+        "跟踪可以据此重建的接收端水位线",
+        "每次重试后都轮换消费者密钥",
+        "用当前流的末端位置代替历史"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "独立副本可以保存过期记录，水位线则明确需要重放的范围。反复重试或者移动游标，无法恢复已经从流中清理掉的历史。",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-018",
+      "domain": "data-store-management",
+      "objective": "2.2 理解数据目录系统",
+      "type": "single",
+      "prompt": "推理日志到达了先前未注册的日期前缀。Athena 查询传统 Glue 分区表时，该日期返回零行。运维人员首先应核实什么？",
+      "options": [
+        "Athena 查询结果桶是否已经归档",
+        "爬网角色的显示名称是不是熟悉的名字",
+        "输入对象是不是使用最便宜的存储类别",
+        "目录中的相应分区是否指向新前缀"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "分区元数据如果没有指明新位置，表就可能看不到那些对象。仅凭返回零行，无法判断本次预期的交付是否真的为空。",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-019",
+      "domain": "operations-and-support",
+      "objective": "3.2 使用 AWS 服务分析数据",
+      "type": "single",
+      "prompt": "Athena 从按日分区的 Parquet 文件读取推理快照。模型回归报表只用一天的两列数据，怎样改写查询能减少不必要的读取？",
+      "options": [
+        "选择所有列，再按日期排序",
+        "只读取所需列并过滤分区键",
+        "查询全部数据，先导出再过滤",
+        "取消日期过滤，改为对结果行抽样"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "通过列投影和分区裁剪，可以避免读取无关列与日期。等扫描完数据湖再排序或过滤，已经无法省去之前的读取工作。",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-020",
+      "domain": "security-and-governance",
+      "objective": "4.2 应用授权机制",
+      "type": "multiple",
+      "prompt": "外部账号需要读取一个明确共享的 SSE-KMS 加密对象。哪两层授权至关重要？",
+      "options": [
+        "使用客户管理密钥的授权",
+        "定时执行 CloudWatch 保留任务",
+        "读取指定范围内对象的权限",
+        "带有外部账号名称的表别名"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "跨账号访问既需要适当的对象读取权限，也需要 KMS 授权，并应考虑双方账号中的相关策略。表别名与日志计划不能提供这些权限。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-021",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "嵌入作业要使用八份语料。投递服务逐个通知 S3 对象到达。什么信号最能说明这一批已经可以加载？",
+      "options": [
+        "针对上一批结果执行目标端查询",
+        "清单已与全部八个对象核对一致",
+        "成功收到某一个对象的到达通知",
+        "定时计划已启动目录爬网程序"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "只有声明的每一部分都已到达，批次才算就绪。一次单独的到达通知或爬网程序启动都不足以证明完整性。",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-mock-01-022",
+      "domain": "data-store-management",
+      "objective": "2.2 理解数据目录系统",
+      "type": "single",
+      "prompt": "一条格式错误的推理日志导致爬网程序把延迟列从整数改成了文本。评估程序必须遵守已审核的表结构。该如何调整？",
+      "options": [
+        "通过版本化契约控制模式更新",
+        "以格式错误的数据集作为参考模式",
+        "让爬网程序更频繁地自动运行",
+        "把爬网程序的日志复制到看板"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "自动发现的结果应供审核参考，不代表已经批准。应保留显式契约，在开放新版本前拒绝或隔离违反契约的输入。",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions",
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-023",
+      "domain": "operations-and-support",
+      "objective": "3.2 使用 AWS 服务分析数据",
+      "type": "multiple",
+      "prompt": "分析师改写了 Redshift 中的推理评估查询，让它运行得更快。在认定这是一项改进前应做哪两项检查？",
+      "options": [
+        "要求最终的 SQL 字符串长度完全相等",
+        "按既定业务粒度核对两次结果",
+        "要求两次查询使用完全相同的关联方式",
+        "测量典型负载下的资源消耗"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "先独立验证查询语义，再在可比的负载下比较资源与性能。字符串长度相同或物理计划一致，都不能证明改写带来了实际改善。",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-mock-01-024",
+      "domain": "security-and-governance",
+      "objective": "4.3 确保数据加密与遮蔽",
+      "type": "single",
+      "prompt": "存储桶已强制开启静态加密，但应用还禁止客户端建立明文连接。设计时需另行落实什么？",
+      "options": [
+        "第二套归档类别转换策略",
+        "在对象键中添加另一个分区",
+        "扫描数据爬网程序的镜像",
+        "强制端点请求使用 TLS"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "静态加密保护已保存的字节，TLS 则是独立的传输保护措施。TLS 也不会授予或替代加密对象本身的访问权限。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-mock-01-025",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "single",
+      "prompt": "机器学习团队需要将大量 JSON 推理事件归档与端点元数据关联，再写出分区 Parquet 文件用于评估。哪种选择合适？",
+      "options": [
+        "AWS Glue Spark ETL 作业",
+        "Glue Data Catalog 爬网程序",
+        "Redshift SQL 权限授予操作",
+        "S3 归档类别转换规则"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Glue Spark 可以在加载前完成分布式关联并生成整理好的文件。元数据发现与生命周期变更都不会实际执行这项转换。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-026",
+      "domain": "data-store-management",
+      "objective": "2.2 理解数据目录系统",
+      "type": "single",
+      "prompt": "区域预测查询按非分区列里的日期过滤，结果每个月的数据都被读取。怎样修改才能让引擎通过元数据裁剪分区？",
+      "options": [
+        "选择所有列以便更仔细地检查",
+        "查询前先延长文件的保留期限",
+        "在每个分区里增加小文件的数量",
+        "对真正的日期分区键进行过滤"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "过滤条件直接作用于分区键时，引擎才能提前排除整个位置。等扫描完所有位置再筛掉记录，不能获得同样的效果。",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-027",
+      "domain": "operations-and-support",
+      "objective": "3.3 维护并监控数据流水线",
+      "type": "single",
+      "prompt": "语料源心跳正常，嵌入流水线中的消息等待时间越来越长，目标写入也很慢。哪条调查路径最符合当前证据？",
+      "options": [
+        "增加目录爬网程序的调度频率",
+        "检查消费端吞吐量和目标端容量",
+        "因为心跳过旧而重新设计表结构",
+        "马上归档全部被拒收的数据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据源正常而积压上升，线索指向消费者或下游写入。没有证据表明目录发现或保留策略出错前，不应先调整它们。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-028",
+      "domain": "security-and-governance",
+      "objective": "4.3 确保数据加密与遮蔽",
+      "type": "single",
+      "prompt": "研究数据导出时用可逆的 token 替换了客户姓名。以下哪个判断合理？",
+      "options": [
+        "源数据现在无需另行审核就能共享",
+        "表示经过保护，但仍可能关联到个人",
+        "数据不再需要任何访问控制策略",
+        "导出物在任何环境中都已不可逆地匿名化"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "可逆映射是化名化，不是匿名化的证明。更改数据分类或共享规则前，仍要考虑能否串联记录以及谁能访问映射表。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-029",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "single",
+      "prompt": "团队先将原始推理记录载入 Redshift 暂存表，并要求使用仓库计算资源执行转换。哪个实现符合要求？",
+      "options": [
+        "每次加载前都用 Glue 转换",
+        "批量加载后运行 Redshift SQL",
+        "在上传事件中用 Lambda 转换",
+        "在 DMS 投递到目标前先过滤"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "这是先加载、再在仓库中转换的 ELT 流程。把转换放到上游加载前执行，会改变团队要求的计算边界。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-030",
+      "domain": "data-store-management",
+      "objective": "2.2 理解数据目录系统",
+      "type": "single",
+      "prompt": "研究人员要查明受治理的数据湖表有哪些列，另一个流程要把其中的 ORC 数据转成 Parquet。哪个组件解决第一项需求？",
+      "options": [
+        "S3 对象生命周期过期规则",
+        "Glue Data Catalog 中的表定义",
+        "Step Functions 的任务重试配置",
+        "Kinesis Data Streams 的消费检查点"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据目录描述表的元数据。若要改变对象文件格式，则应另行执行处理作业或能写出文件的查询。",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-mock-01-031",
+      "domain": "operations-and-support",
+      "objective": "3.3 维护并监控数据流水线",
+      "type": "single",
+      "prompt": "RAG 刷新作业上次运行成功，但一次部署后，索引发布年龄指标停止上报。告警应把它当成什么？",
+      "options": [
+        "上游吞吐量已经提高的证明",
+        "能确定新版本的年龄为零",
+        "单独配置的数据缺失状态",
+        "已成功切换到最新清单的信号"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "没有收到测量值，不等于实际测量结果为零。应显式处理数据缺失，检查遥测链路后才判断新鲜度。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-032",
+      "domain": "security-and-governance",
+      "objective": "4.4 准备审计日志",
+      "type": "single",
+      "prompt": "审计需要选定 S3 对象级读取 API 调用的记录。哪种配置能直接提供？",
+      "options": [
+        "按存储总字节数设置告警",
+        "仅启用 CloudTrail 管理事件",
+        "在 CloudTrail 选取相关的 S3 数据事件",
+        "打开数据目录中表结构的历史记录"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对象读取是数据事件，只记录管理事件的跟踪不符合这项审计要求。应让数据事件选择器覆盖目标资源。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-033",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "single",
+      "prompt": "嵌入程序直接列举公开前缀，有时新发布的四个语料文件只能读到三个。不改变文件格式怎样保证读取完整？",
+      "options": [
+        "写入文件前启动爬网程序",
+        "按生产进程标识符过滤",
+        "增加并行上传任务的数量",
+        "读取已提交的版本清单"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "校验通过后，清单可以明确指出获批版本包含的全部对象。加速上传或修改列表元数据仍可能让读取者看到写到一半的批次。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-034",
+      "domain": "data-store-management",
+      "objective": "2.3 管理数据生命周期",
+      "type": "single",
+      "prompt": "Redshift 需要并行加载已经暂存在 S3 上的一批模型评估 CSV，并验证清单中声明的文件。哪种作业合适？",
+      "options": [
+        "为 Redshift COPY 提供文件清单",
+        "对暂存表运行 Redshift UNLOAD",
+        "逐行通过 API Gateway 方法传输",
+        "将每个文件注册成 IAM 资源策略"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "COPY 是批量导入操作，清单可以列明预期的文件集合。UNLOAD 恰好相反，它将查询结果向外导出，而不是导入文件。",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-035",
+      "domain": "operations-and-support",
+      "objective": "3.3 维护并监控数据流水线",
+      "type": "single",
+      "prompt": "运行策略被编辑后，流水线的输出发生变化。运维人员需要找到调用修改 API 的人和时间。应该查看哪个来源？",
+      "options": [
+        "相关的 AWS CloudTrail 管理事件",
+        "只看 Kinesis 生产者的分区键值",
+        "Athena 工作组结果文件的行数",
+        "输出表当前扫描的字节数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CloudTrail 管理事件能给出已捕获的策略修改及其操作主体。工作负载规模和输出统计都无法表明由谁调用了 API。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-036",
+      "domain": "security-and-governance",
+      "objective": "4.4 准备审计日志",
+      "type": "multiple",
+      "prompt": "审计要查清是谁调用了配置 API，随后工作进程应用了哪条内部校验规则。哪两个来源能提供证据？",
+      "options": [
+        "记录检查结论的结构化应用日志",
+        "从费用预测中查找实际应用的校验规则",
+        "从公开存储桶清单中查找 API 调用者",
+        "配置 API 的 CloudTrail 记录"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "CloudTrail 能给出捕获到的 API 调用者和时间。应用日志把规则与结果关联到特定运行，而账单与清单无法提供这两项证据。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-037",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "multiple",
+      "prompt": "团队正为客服助手使用的受治理 RAG 索引准备源文件。发布之前应执行哪两项检查？",
+      "options": [
+        "为全体读者广泛开放原始数据访问",
+        "把定时任务启动当成已通过检查",
+        "验证必需元数据齐全且正文非空白",
+        "核对片段偏移量与暂存原文是否相符"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "应当对即将发布的那个暂存版本检查记录内容和原文锚点。广泛授权或按时调度都不能说明转换结果正确。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-038",
+      "domain": "data-store-management",
+      "objective": "2.3 管理数据生命周期",
+      "type": "single",
+      "prompt": "归档调查人员需要在几分钟内取得旧结果，拟用的存储类别却需要异步恢复，可能超过时限。应该怎样调整？",
+      "options": [
+        "只提高数据保留时长的阈值",
+        "等下一次仓库爬网任务完成",
+        "改用符合取回时限的存储类别",
+        "缩短版本标识符的长度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "保留多久和取回多快是两个不同的问题。应选择能在规定窗口内恢复数据的访问方式，并实际测试它。",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-039",
+      "domain": "operations-and-support",
+      "objective": "3.3 维护并监控数据流水线",
+      "type": "single",
+      "prompt": "RAG 团队把每份源文档的 ID 作为索引健康指标的一个维度，产生了数千条时间序列。应当怎么改？",
+      "options": [
+        "继续为每个片段增加一个新的指标维度",
+        "为每个文档标识符单独建立一条数据流",
+        "限制指标维度取值，将追踪 ID 放入日志",
+        "同时删除健康指标和全部用于关联的标识"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "指标应按取值有限的类别分组，同时在结构化日志中保留具体追踪标识。运维人员无需为每份文档建立时间序列，也能关联事故线索。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-mock-01-040",
+      "domain": "security-and-governance",
+      "objective": "4.5 理解数据隐私与治理",
+      "type": "single",
+      "prompt": "训练数据负责人要在批准使用前，发现受支持的 S3 对象中可能存在的敏感内容。哪项服务相关？",
+      "options": [
+        "用于敏感数据发现的 Amazon Macie",
+        "用于远程上传的 AWS Transfer Family",
+        "用于仓库查询计划的 Amazon Redshift",
+        "用于控制状态切换的 AWS Step Functions"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Macie 可以报告支持的 S3 内容中发现的敏感数据。但发现问题不等于自动保护数据，仍需要明确做出整改和治理决定。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-041",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "single",
+      "prompt": "实验将精确的整数瓦时转换为千瓦时进行对账。哪种表示能避免二进制浮点影响，并准确保留 1005 Wh 的读数？",
+      "options": [
+        "保留两位小数，四舍五入为 1.01",
+        "用整数千瓦时表示为 1",
+        "用二进制浮点数 1.005 直接判断相等",
+        "用三位定点十进制数表示为 1.005"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "源读数换成千瓦时后需要三位小数。使用小数位固定的十进制运算可以准确表示该数值，适合比较和对账。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-042",
+      "domain": "data-store-management",
+      "objective": "2.3 管理数据生命周期",
+      "type": "multiple",
+      "prompt": "对启用版本控制的源集合执行对象删除后，必须同时验证数据湖和下游导出。应检查哪两项？",
+      "options": [
+        "查询引擎的标志是否发生变化",
+        "源对象的非当前版本是否仍然存在",
+        "导出物中是否仍含相关副本",
+        "最繁忙的分片是否增加了容量"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "S3 删除标记可能保留历史版本的字节，单独生成的导出物也可以独立保留数据。两者都需要对照删除政策核实。",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading",
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-043",
+      "domain": "operations-and-support",
+      "objective": "3.4 确保数据质量",
+      "type": "single",
+      "prompt": "RAG 索引预计接收 1,000 份文档，实际只收到 700 份，且都有效。要求覆盖率完全达标时，生成向量之前的检查应报告什么？",
+      "options": [
+        "已收记录有效，但完整性检查失败",
+        "用昨天的预期数量替换今天的数量",
+        "由于没有格式错误，整个批次通过",
+        "给缺少的 300 份填默认值并当作合格"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "有效性针对已经收到的行，完整性则针对整个预期集合。没有看到的另外 300 份记录不能被当成已经覆盖源数据的证据。",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-044",
+      "domain": "security-and-governance",
+      "objective": "4.5 理解数据隐私与治理",
+      "type": "single",
+      "prompt": "其他条件均获批的备份任务准备将副本保存到允许范围之外的区域。发布流程应怎么处理？",
+      "options": [
+        "遮蔽姓名后允许写入任意区域",
+        "让副本保留到下一次审计",
+        "只要由同一角色上传就允许复制",
+        "根据位置策略阻止这次复制"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "角色或数据表示获得批准，并不能推翻区域限制。为受治理的数据创建副本前，应当单独核实目标位置和使用目的。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-mock-01-045",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "single",
+      "prompt": "六项 Glue 作业由不同的定时器调度，常常在两个前置任务完成前就开始发布。团队希望用以 Glue 为主的托管依赖图，应该选什么？",
+      "options": [
+        "AWS Glue Data Catalog",
+        "AWS CloudTrail Lake",
+        "AWS Glue 工作流",
+        "Amazon S3 生命周期"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Glue 工作流可以协调彼此依赖的 Glue 作业和爬网程序。独立定时器或元数据服务无法证明所有前置任务均已完成。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-046",
+      "domain": "data-store-management",
+      "objective": "2.3 管理数据生命周期",
+      "type": "single",
+      "prompt": "Redshift 团队希望将指定的模型评估查询结果持久保存到 S3 中，供将来重建。第一步应该做什么？",
+      "options": [
+        "对查询历史运行一次 Glue 爬网程序",
+        "向批准的存储桶执行 Redshift UNLOAD",
+        "从批准的存储桶执行 Redshift COPY",
+        "从最早的流分片开始重放报表"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "UNLOAD 可以把查询结果写到 S3 中。还要通过恢复验证数据模式、覆盖率和访问权限，仅凭导出命令成功不能证明能恢复。",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-mock-01-047",
+      "domain": "operations-and-support",
+      "objective": "3.4 确保数据质量",
+      "type": "multiple",
+      "prompt": "供应方经常发送重复业务 ID，偶尔还会漏掉整个分区。哪两项检查能区分这些问题？",
+      "options": [
+        "不读取清单，只比较数据模式名称",
+        "只统计字段有效性检查合格的记录数",
+        "将到达情况与预期分区清单核对",
+        "按文档定义的数据粒度断言键唯一"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "键唯一性检查能找出重复项，分区对账能识别覆盖缺口。只统计有效行总数，可能把两种问题都掩盖起来。",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-048",
+      "domain": "security-and-governance",
+      "objective": "4.5 理解数据隐私与治理",
+      "type": "single",
+      "prompt": "一份私有手册已从 RAG 语料库撤下，但较早的服务导出仍可能把它写回向量索引。应采取哪种方案？",
+      "options": [
+        "只在一个看板中隐藏这份手册",
+        "仅删除数据目录中对手册的描述",
+        "移除在线引用并管理所有重建输入",
+        "无限制地保留以前的服务导出"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "撤回范围应涵盖派生的服务产物和仍有可能用来重建的副本。如果只移除元数据，撤下的内容仍可能重新出现。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy",
+        "certifications/aws/lessons/189-retrieval-ready-documents",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-049",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "single",
+      "prompt": "机器学习平台已用 Airflow 调度评估 DAG，希望少维护基础设施，又不想改写现有算子。应选什么？",
+      "options": [
+        "Amazon EventBridge Scheduler",
+        "Amazon Data Firehose",
+        "Amazon MWAA",
+        "AWS Step Functions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "MWAA 提供托管的 Apache Airflow。其他状态机或调度器虽能解决部分编排需求，却需要改变现有 DAG 的执行方式。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-050",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "single",
+      "prompt": "旧版使用者会忽略未知列，新版也能接受没有备注的记录。在这些假设下，哪项生产者变更能沿用原契约？",
+      "options": [
+        "重命名原有文档标识符",
+        "删除旧查询仍会用到的字段",
+        "把费用数值改成任意文本",
+        "增加可选的检查备注字段"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "在给定的新旧读取假设下，增加可选字段不会移除或改变现有字段。其他提议可能使读取程序失败或改变数据语义。",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-051",
+      "domain": "operations-and-support",
+      "objective": "3.4 确保数据质量",
+      "type": "single",
+      "prompt": "数据模式检查会隔离不合格记录。日常日志向一个无权访问原始记录的运维组开放。检查程序应该往日志写什么？",
+      "options": [
+        "全部关联源记录未经遮蔽的副本",
+        "用来访问被隔离文件的秘密值",
+        "带有全部元数据的完整原始行",
+        "稳定的拒收原因和受限记录引用"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只记录诊断所需的最少证据，原始数据留在受限存储中。日常日志不应成为公开读取隔离数据的另一条路径。",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates"
+      ]
+    },
+    {
+      "id": "dea-mock-01-052",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "multiple",
+      "prompt": "发布任务遭遇下游服务的临时限流。哪两项重试措施能同时控制成本和重复副作用？",
+      "options": [
+        "写入时沿用稳定的运行键",
+        "所有重放尝试都跳过校验",
+        "重试时改用管理员权限",
+        "限制重试次数与总耗时"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "重试上限保护容量和时限，稳定的幂等键则在初次结果未知时保护接收端。权限和校验是另外两项独立要求。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-053",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "single",
+      "prompt": "数据模式迁移时，物理列名能立即修改，但两份合作伙伴看板仍在查询旧列名。发布计划应包括什么？",
+      "options": [
+        "不通知使用者就移除旧名称",
+        "重新运行爬网程序代替读取测试",
+        "在看板迁移前提供兼容视图",
+        "立即删除全部较早的分区"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "向后兼容性取决于实际使用方。迁移阶段可用视图维持旧有契约，再通过测试确认两份看板仍能运行。",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-054",
+      "domain": "operations-and-support",
+      "objective": "3.4 确保数据质量",
+      "type": "single",
+      "prompt": "第一次运行没有通过质量检查，使用同一批数据的第二次运行却成功发布。什么证据最能解释差异？",
+      "options": [
+        "当前已配置的每种资源的数量",
+        "运维人员目前担任的职务",
+        "仅第二个工作进程的时间戳",
+        "输入版本、检查策略版本与实测计数"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "带版本的输入、策略及实测计数能让发布决定复现。时间戳更晚，不能说明究竟哪条断言或阈值发生了变化。",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-055",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "single",
+      "prompt": "年度回填和当天摄取任务谁先结束都有可能，但读者绝不能退回旧版本。应设置哪项发布保护？",
+      "options": [
+        "延长所有线上工作进程的超时时间",
+        "用作业完成时间作为唯一业务键",
+        "按目标修订号有条件地更新指针",
+        "不断重试回填直到当日最新任务完成"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "有条件地更新指针可以阻止较早的逻辑版本替换较新的版本。最后结束的那次运行，未必包含最新的数据集。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-056",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "single",
+      "prompt": "审计人员想了解修正源标签后，某一版训练数据集是怎样重新生成的。什么证据最可靠？",
+      "options": [
+        "只提供工作进程当前的进程编号",
+        "展示看板最终汇总结果的截图",
+        "源对象版本和转换程序修订号",
+        "只提供最近一份报表的可读标题"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "血缘信息把具体的发布与来源版本和转换版本联系起来。可变名称或最终合计不能独立确定可以复现的输入。",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-mock-01-057",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "single",
+      "prompt": "状态机中的一个步骤被拒绝访问，下游校验却必须使用它的输出。下一步应该怎么办？",
+      "options": [
+        "阻止依赖任务并核查失败的授权",
+        "改用今天的最新快照重新启动摄取",
+        "在预算内始终重复同一个请求",
+        "继续发布并记录缺少的校验"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "持续的授权错误应该向运维人员报告，依赖任务也没有所需产物。不做任何变更而反复重试，不会产生缺少的授权。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-058",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "single",
+      "prompt": "RAG 团队保留了原始文档版本，但修改了嵌入流水线中的预处理和分块方式。应单独为哪一项设置版本？",
+      "options": [
+        "生成片段的转换规则",
+        "控制台的默认排序偏好",
+        "仅归档策略的显示名称",
+        "仅最近一次角色会话的标签"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "源版本标识输入内容，转换版本说明这些内容如何切分。同一个源文档在不同规则下可能生成不同的片段边界。",
+      "references": [
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-059",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "打包改动导致两份有意构造为不同版本的输入使用了相同的幂等键。哪项测试能最直接地发现它？",
+      "options": [
+        "统计软件包里一共有多少个文件",
+        "发布两个版本并断言写入标识不同",
+        "将同一版本运行两次并比较两份日志",
+        "检查程序在没有网络连接时能否启动"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "要验证键能否区分本应不同的工作，就要实际运行不同版本。重复重放只能验证反方向的性质，也就是相同输入保持一致。",
+      "references": [
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc",
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-060",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "single",
+      "prompt": "源文件将以前可选的字段改成了必填，历史分区却无法提供该字段。哪种测试能避免悄悄破坏语义？",
+      "options": [
+        "部署前统计现有作业定义的数量",
+        "用原调度器仅读取新分区",
+        "混合读取有代表性的新旧分区",
+        "将对象清单大小和昨天的进行比较"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "混合读取会直接检验旧数据能否满足新要求。即使仅查新分区的测试通过，历史回填和旧报表仍可能失败。",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-mock-01-061",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "某个工作进程假定下一个 Kinesis 序列号就是当前值加一。应该怎样修改？",
+      "options": [
+        "用本地处理时间取代流中的位置",
+        "使用文档规定的流迭代器或检查点",
+        "用一个计数器覆盖所有活跃分片",
+        "把观测到的最大序列号视作已送达"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Kinesis 序列号是服务定义的位置，并非连续整数。使用文档规定的迭代器或检查点，才能按正确的分片进度恢复消费。",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-mock-01-062",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "一个转换程序把 Python 布尔值也当成合法的整数测量值。哪项回归测试最能检验契约？",
+      "options": [
+        "把所有非空值都当作测量值",
+        "拒绝 True 但接受整数 1",
+        "把所有布尔值都转换成字符串",
+        "同时拒绝 True 和整数 1"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "宽泛的 Python 整数类型检查可能把两者都放行。该测试要求明确区分布尔标志和实际的整数测量值。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish"
+      ]
+    },
+    {
+      "id": "dea-mock-01-063",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "团队将沙箱和生产环境分开部署，发布前必须审查配置漂移。什么做法有助于复现？",
+      "options": [
+        "仅通过输出文件名记录环境之间的资源差异",
+        "对 CloudFormation 模板和环境输入做版本管理",
+        "手动复制控制台中正在运行的配置",
+        "仅在作业日志中保留部署说明"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "基础设施即代码能让预期资源和参数可审查、可复现。手动控制台操作和输出文件名不能构成可重复执行的部署契约。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-mock-01-064",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "新的重叠规则改变了 RAG 文档片段的起始位置。如何防止混淆新旧嵌入输入？",
+      "options": [
+        "用工作进程启动时间替换文档身份",
+        "同一页的所有片段共用一个 ID",
+        "将分块规则的修订号纳入片段标识",
+        "只对生成的片段数量计算哈希"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "将转换修订号放入标识，服务层就能辨别不同规则生成的产物。稳定的文档身份仍能将这些片段关联回各自的来源。",
+      "references": [
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-mock-01-065",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "single",
+      "prompt": "事件触发的工作进程写完文件后就退出了。发生超时后，编排器不知道写入是否完成。怎样设计处理函数便于重试？",
+      "options": [
+        "为每次尝试随机选择新的目标位置",
+        "检查或覆盖同一个确定的输出标识",
+        "在目标写入开始之前标记进度",
+        "忽略超时并立即发布结果"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "结果不明确时要么查询提交证据，要么采用幂等写入。随机输出标识会造成重复结果，提前推进进度则可能掩盖没有提交的工作。",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints",
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    }
+  ]
+}

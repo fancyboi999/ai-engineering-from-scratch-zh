@@ -1,0 +1,78 @@
+{
+  "lesson": "37-troubleshooting-genai-applications",
+  "title": "排查生成式 AI 应用故障",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "高峰期 Bedrock 返回 HTTP 429 ThrottlingException。这意味着什么？",
+      "options": [
+        "超出了账户配额",
+        "缺少 IAM 策略",
+        "模型 ID 错误",
+        "prompt 格式错误或太长"
+      ],
+      "correct": 0,
+      "explanation": "HTTP 429 限流表示调用已超过账户在该区域对这个模型享有的配额，需要结合模型和区域检查用量。"
+    },
+    {
+      "stage": "check",
+      "question": "回答在句子中间突然停下，stopReason 为 max_tokens。应该怎样解决？",
+      "options": [
+        "轮换 KMS 密钥",
+        "提高 maxTokens 或要求简短回答",
+        "退避后重试",
+        "重新同步知识库并清空缓存"
+      ],
+      "correct": 1,
+      "explanation": "回答因用完允许的输出 token 数而被截断。提高输出上限，或者要求模型在上限内给出更短的回答即可。"
+    },
+    {
+      "stage": "check",
+      "question": "追踪记录显示，正确的分块从未被检索到。应该调整什么？",
+      "options": [
+        "护栏的严格程度",
+        "输出格式",
+        "分块或过滤等检索设置",
+        "换用更大且上下文窗口更长的模型"
+      ],
+      "correct": 2,
+      "explanation": "检索没有找到对应的段落，模型自然无法利用它。应先检查分块方式和过滤条件，让相关内容能够进入候选结果。"
+    },
+    {
+      "stage": "check",
+      "question": "数据源上周已经更新，回答却仍在引用旧政策。应检查什么？",
+      "options": [
+        "模型温度参数",
+        "运行时所在子网的 VPC 端点策略",
+        "护栏版本",
+        "知识库的摄取作业和同步状态"
+      ],
+      "correct": 3,
+      "explanation": "回答过时通常意味着数据源变更后，索引没有完成相应同步。应检查最近的摄取作业是否成功处理了更新。"
+    },
+    {
+      "stage": "post",
+      "question": "agent 反复调用同一个查询工具。最好先修复什么？",
+      "options": [
+        "明确工具调用约定和错误信息",
+        "切换到 Priority 层级",
+        "关闭追踪",
+        "提高迭代次数上限，让它有机会完成工作"
+      ],
+      "correct": 0,
+      "explanation": "反复调用通常是因为工具定义含糊或错误信息不清晰。次数限制能让循环停下来，却解决不了根本问题。"
+    },
+    {
+      "stage": "post",
+      "question": "所有请求都被限流，Invocations 指标却没有数据。为什么没出现峰值？",
+      "options": [
+        "指标默认关闭",
+        "该指标不计入被限流的请求",
+        "Invocations 只统计成功请求",
+        "故障期间由日志取代指标"
+      ],
+      "correct": 1,
+      "explanation": "Invocations 统计已被接受的请求，包括后来失败的请求，但不统计被限流的请求。全部请求被限流时，应查看 InvocationThrottles。"
+    }
+  ]
+}

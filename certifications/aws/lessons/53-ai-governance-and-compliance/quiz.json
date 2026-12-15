@@ -1,0 +1,79 @@
+{
+  "lesson": "53-ai-governance-and-compliance",
+  "title": "治理、合规与审计证据",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务记录受支持的 AWS API 活动？",
+      "options": [
+        "Textract",
+        "Amazon Polly",
+        "CloudFront",
+        "CloudTrail"
+      ],
+      "correct": 3,
+      "explanation": "依据具体配置，CloudTrail 可以记录受支持的 API 活动和身份详情。"
+    },
+    {
+      "stage": "check",
+      "question": "一项评审明天到期，政策规定到期当天仍有效。今天属于什么状态？",
+      "options": [
+        "有效",
+        "过期",
+        "未知",
+        "缺失"
+      ],
+      "correct": 0,
+      "explanation": "到期日尚未过去，因此这项评审今天仍然有效。"
+    },
+    {
+      "stage": "check",
+      "question": "过期的审批适合用作什么？",
+      "options": [
+        "历史证据",
+        "当前授权",
+        "每次发布的豁免",
+        "自动续批依据"
+      ],
+      "correct": 0,
+      "explanation": "过期审批可以证明过去的决定，但当前发布的证据必须符合现在的准入条件。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（required = ['review']; records = {'review': 19}; today = 20），「缺失或已过期的项目」应显示什么？",
+      "options": [
+        "['a', 'b']",
+        "['approval']",
+        "['review']",
+        "没有结果"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 ['review']。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "通过哪项 AWS 服务可以查阅 AWS 合规报告？",
+      "options": [
+        "AWS PrivateLink",
+        "AWS Artifact",
+        "AWS Budgets",
+        "AWS Config"
+      ],
+      "correct": 1,
+      "explanation": "Artifact 可以按需提供适用的 AWS 合规报告，但报告不能替代客户侧控制措施的证据。"
+    },
+    {
+      "stage": "post",
+      "question": "可选记录过期，会让必需记录变成缺失吗？",
+      "options": [
+        "会，所有控制项都如此",
+        "会，只要保留了就会",
+        "不会，它让记录重新有效",
+        "不会，该记录并非必需"
+      ],
+      "correct": 3,
+      "explanation": "样例只会将准入条件要求的记录标为缺失或过期。可选证据不会改变这些要求。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "133-api-gateway-validation-and-stages",
+  "title": "用 API Gateway 校验请求、转换数据和管理阶段",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG API 的 /ask 请求缺少必填的 question 字段，在哪里拒绝最省成本？",
+      "options": [
+        "写对话表时检查条件",
+        "在 Lambda 的处理函数中调用模型之前",
+        "在 API Gateway 请求校验器中",
+        "在 CloudWatch 错误告警中"
+      ],
+      "correct": 2,
+      "explanation": "网关可在后端启动前拒绝错误输入，不必为函数执行或模型推理付费。"
+    },
+    {
+      "stage": "check",
+      "question": "受 Cognito 授权器保护的方法没有收到凭据。客户端会看到什么？",
+      "options": [
+        "限流返回 429 Too Many Requests",
+        "网关返回 401 Unauthorized",
+        "校验返回 400 Bad Request",
+        "集成返回 502 Bad Gateway"
+      ],
+      "correct": 1,
+      "explanation": "缺失认证 token 时先由授权环节返回 401，尚未进入业务请求校验或后端集成。"
+    },
+    {
+      "stage": "check",
+      "question": "一套集成定义要让 prod 调用已批准 prompt 的别名，dev 调用测试别名。怎么做？",
+      "options": [
+        "用用量计划选择不同环境中的别名",
+        "在集成 URI 中引用阶段变量",
+        "用映射模板重命名阶段",
+        "复制两份彼此独立的推理函数代码"
+      ],
+      "correct": 1,
+      "explanation": "不同阶段可以提供不同变量值，集成 URI 据此指向不同的 Lambda 别名。"
+    },
+    {
+      "stage": "check",
+      "question": "推理函数还没开发，前端需要返回固定答案的 /ask 端点。选什么？",
+      "options": [
+        "将请求代理转发到事先部署的占位函数",
+        "创建没有速率限制的用量计划",
+        "使用允许所有调用的 Lambda 授权器",
+        "配置 API Gateway 的模拟集成响应"
+      ],
+      "correct": 3,
+      "explanation": "模拟集成能直接生成固定响应，不必部署真实推理后端或花费模型配额。"
+    },
+    {
+      "stage": "post",
+      "question": "客户端发 question，推理函数收 prompt，怎样避免改动两端代码？",
+      "options": [
+        "请求映射模板",
+        "请求参数校验器",
+        "用量计划密钥",
+        "部署新的阶段"
+      ],
+      "correct": 0,
+      "explanation": "REST API 映射模板可在请求进入后端前重命名字段，同时保持外部契约不变。"
+    },
+    {
+      "stage": "post",
+      "question": "某个 API 密钥的高频请求耗尽大家的模型配额。如何在推理前限制它？",
+      "options": [
+        "设置指向不同函数别名的阶段变量",
+        "在返回结果的响应映射中丢弃回答",
+        "配置针对该密钥限流的用量计划",
+        "设定 question 字段校验规则"
+      ],
+      "correct": 2,
+      "explanation": "用量计划可以按 API 密钥设置请求速率和突发量限制，先挡住超限请求再调用模型。"
+    }
+  ]
+}

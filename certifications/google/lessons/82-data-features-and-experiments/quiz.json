@@ -1,0 +1,79 @@
+{
+  "lesson": "82-data-features-and-experiments",
+  "title": "准备机器学习数据并追踪实验",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "特征关联应以哪个时间点为界？",
+      "options": [
+        "账期结束时间",
+        "执行预测的截点",
+        "模型获批的日期",
+        "文件导出的截止时间"
+      ],
+      "correct": 1,
+      "explanation": "只能使用实际做出预测时已经观察得到的特征值。"
+    },
+    {
+      "stage": "check",
+      "question": "以下哪种读取操作会泄漏信息？",
+      "options": [
+        "按数据可用时间排序",
+        "按事件时间过滤",
+        "锁定特征快照版本",
+        "采用事后更正值"
+      ],
+      "correct": 3,
+      "explanation": "部署在线上的模型在预测时还拿不到后来才收到的更正信息。"
+    },
+    {
+      "stage": "check",
+      "question": "实验元数据中应当记录什么？",
+      "options": [
+        "确切的评估集划分",
+        "只记录模型最终分数",
+        "只记笔记本标题",
+        "可反复使用的个人 token"
+      ],
+      "correct": 0,
+      "explanation": "只有能重现当时用于评估的样例，比较才有依据。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种环境适合受管的原型开发？",
+      "options": [
+        "允许所有访问者匿名参与协作的共享笔记本",
+        "无需身份认证即可公开访问的服务端点",
+        "允许所有用户查看的公开 CI 日志产物",
+        "Workbench 或 Colab Enterprise"
+      ],
+      "correct": 3,
+      "explanation": "这两者都提供托管笔记本环境，并能把访问范围限定在必要的资源上。"
+    },
+    {
+      "stage": "post",
+      "question": "小规模探索适合用哪种处理方式？",
+      "options": [
+        "在内存中运行 Python",
+        "公开部署一个模型",
+        "自定义的推理服务",
+        "分布式流处理集群"
+      ],
+      "correct": 0,
+      "explanation": "小批数据直接放进内存就能处理，不必为此启动分布式任务。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样检验裁判使用的评分准则？",
+      "options": [
+        "只比较模型名称",
+        "只比较两边的 token 预算",
+        "与人工审核样例比对",
+        "比较模型托管区域"
+      ],
+      "correct": 2,
+      "explanation": "对照人工审核结果能发现判断分歧，从而校准裁判。"
+    }
+  ]
+}

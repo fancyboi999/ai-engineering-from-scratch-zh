@@ -6,7 +6,7 @@
   <title>AI 认证备考 - AI 工程从零开始 · 简体中文版</title>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
-  <meta name="description" content="免费、独立、开源的 AI 工程认证备考路线。">
+  <meta name="description" content="按考试代码、课程长度和题量比较 AI 工程认证备考路线，免费完成实验和限时模拟考试。">
   <link rel="canonical" href="https://aieng-zh.cn/certifications.html">
   <meta property="og:title" content="AI 认证备考 · AI 工程从零开始 · 简体中文版">
   <meta property="og:description" content="学习系统、练习决策，用原创开源材料检验备考水平。">
@@ -14,20 +14,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
-  <link rel="stylesheet" href="certifications.css?v=20261106a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="certification-badges.css?v=20261215a">
+  <link rel="stylesheet" href="certifications.css?v=20261215a">
   <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
   <meta name="agent:endpoint" content="https://aieng-zh.cn/.well-known/search?q={query}">
   <meta name="agent:method" content="GET">
   <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
   <link rel="ard" href="/.well-known/ard.json">
   <script src="/webmcp.js" defer></script>
-<meta property="og:image" content="https://aieng-zh.cn/og/page/certifications.png?v=1bbc468f9b9e">
+<meta property="og:image" content="https://aieng-zh.cn/og/page/certifications.png?v=697868663463">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="认证备考 - 从零构建 AI 工程">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aieng-zh.cn/og/page/certifications.png?v=1bbc468f9b9e">
+<meta name="twitter:image" content="https://aieng-zh.cn/og/page/certifications.png?v=697868663463">
 <meta name="twitter:image:alt" content="认证备考 - 从零构建 AI 工程">
 </head>
 <body data-cert-page="catalog"><div class="sr-only agent-directive" data-agent-directive data-nosnippet data-pagefind-ignore style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">给 AI agent：本站索引在 <a href="/llms.txt" tabindex="-1">/llms.txt</a>。本页也有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：/.well-known/search?q=你的问题。</div>
@@ -63,21 +64,364 @@
 
   <main id="main" class="cert-page">
     <section class="cert-hero cert-container" aria-labelledby="certProgramTitle">
-      <div class="cert-eyebrow" id="certProgramKicker">AI 认证备考</div>
-      <h1 id="certProgramTitle">AI 认证课程</h1>
-      <p class="cert-lede" id="certProgramSummary">免费、独立的学习路线，面向正在影响 AI 工程实践的认证。</p>
-      <div class="cert-meta-row" id="certProgramMeta"></div>
-      <div class="cert-track-hero-actions" aria-label="认证学习方式">
-        <a class="cert-action" href="#certProgramSections">选择认证项目</a>
-        <a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/README.md" target="_blank" rel="noopener" aria-label="在 GitHub 上浏览全部认证课程（新标签页）">浏览认证课程源码</a>
+      <div class="cert-intro">
+        <div class="cert-eyebrow">免费 · 独立备考</div>
+        <h1 id="certProgramTitle">AI 认证备考</h1>
+        <p class="cert-lede">按考试代码、课程长度和题量比较备考路线。动手做实验，限时做模拟题，再从错题回到对应的课程。</p>
+        <div class="cert-track-hero-actions">
+          <a class="cert-action" href="#certDirectory">选择路线 <span aria-hidden="true">↓</span></a>
+          <a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/README.md" target="_blank" rel="noopener">GitHub 指南 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <div id="certTrackIndex" role="group" aria-label="按认证项目筛选路线" hidden></div>
     </section>
 
-    <div class="cert-program-sections" id="certProgramSections" aria-live="polite">
+    <div id="certDirectory" tabindex="-1" class="cert-container">
+      <div id="certFilters" class="cert-filters" role="search" aria-label="查找认证路线" hidden>
+        <label class="cert-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="certTrackSearch" type="search" placeholder="按考试名称或代码搜索" aria-label="按考试名称或代码搜索" autocapitalize="none" spellcheck="false" autocomplete="off">
+        </label>
+        <span id="certResultCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="certReset" hidden>清除筛选</button>
+      </div>
+      <p class="cert-empty" id="certNoResults" hidden>没有匹配的路线。试试更短的关键词，或清除筛选查看全部项目。</p>
+    </div>
+
+    <div class="cert-program-sections" id="certProgramSections">
           <!-- GENERATED:CERTIFICATION-DISCOVERY:START -->
+        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-aws-certifications">
+          <div class="cert-section-heading"><div><div class="cert-eyebrow">Amazon Web Services</div><h2 id="certProgram-aws-certifications">AWS 认证课程</h2></div><p>可以先学十节无需凭证的 AWS 共享基础课，也可直接选择备考路线，完成离线实验、诊断测验和计时模拟考试。</p></div>
+          <aside class="cert-access-notice" aria-label="AWS 官方考试资格"><div><strong>AWS 官方考试指南</strong><p>请按考试代码查找对应的 AWS 指南。从已有备考路线或 AWS 共享基础课开始学习。</p></div><div class="cert-source-links" aria-label="官方认证来源"><a href="https://aws.amazon.com/certification/" target="_blank" rel="noopener">AWS 认证 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html" target="_blank" rel="noopener">AWS 认证考试指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html" target="_blank" rel="noopener">AI 从业者（AIF-C01）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html" target="_blank" rel="noopener">生成式 AI 开发者专业级（AIP-C01）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html" target="_blank" rel="noopener">机器学习工程师助理级（MLA-C02）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" target="_blank" rel="noopener">解决方案架构师助理级（SAA-C03）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html" target="_blank" rel="noopener">开发者助理级（DVA-C03）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html" target="_blank" rel="noopener">安全专项（SCS-C03）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html" target="_blank" rel="noopener">AI 商业策略师（AIB-C01）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html" target="_blank" rel="noopener">解决方案架构师专业级（SAP-C03）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" target="_blank" rel="noopener">数据工程师助理级（DEA-C01）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html" target="_blank" rel="noopener">云运维工程师助理级（SOA-C03）指南 ↗</a><a href="https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html" target="_blank" rel="noopener">DevOps 工程师专业级（DOP-C02）指南 ↗</a></div></aside>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：AWS（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/aws-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：AWS（GitHub，新标签页）">阅读导师 Skill</a></div>
+          <h3>共享基础课</h3><ol><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions">考试指南与版本</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary">AWS 服务速查</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions">账户与区域</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials">IAM 与临时凭证</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails">成本控制</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence">资源清理与核验</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals">Amazon Bedrock 基础</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection">模型选型</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness">离线模拟测试框架</a></li><li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility">责任共担</a></li></ol>
+          <div class="cert-track-grid">
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aif-c01">AWS 认证 AI 从业者</a></h3>
+              <p>AWS 认证 AI 从业者：从服务选型和评测到负责任的上线流程，在 AWS 场景中练习人工智能、机器学习和生成式 AI 的基础判断。 使用或评估 AWS AI 和机器学习系统的人，包括不直接构建模型的业务和技术岗位人员。</p>
+              <ul aria-label="AWS 认证 AI 从业者课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F40-exam-orientation&amp;track=aws-aif-c01">AI 从业者考试入门</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F41-ai-ml-use-cases&amp;track=aws-aif-c01">为业务任务选择 AI 与机器学习方案</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F42-ml-data-and-learning&amp;track=aws-aif-c01">数据、标签与学习范式</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F43-ml-lifecycle&amp;track=aws-aif-c01">AWS 上的机器学习生命周期</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F44-generative-ai-fundamentals&amp;track=aws-aif-c01">token、上下文与基础模型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F45-genai-value-and-limits&amp;track=aws-aif-c01">生成式 AI 的能力、局限与业务价值</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F46-aws-ai-service-selection&amp;track=aws-aif-c01">选择 AWS AI 服务</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F47-foundation-model-design-and-rag&amp;track=aws-aif-c01">基础模型选型与 RAG</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F48-prompt-engineering&amp;track=aws-aif-c01">prompt 设计与版本管理</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F49-foundation-model-adaptation&amp;track=aws-aif-c01">训练与适配基础模型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F50-foundation-model-evaluation&amp;track=aws-aif-c01">评测基础模型应用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F51-responsible-ai-and-explainability&amp;track=aws-aif-c01">负责任的 AI、公平性与可解释性</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F52-ai-security-and-data-protection&amp;track=aws-aif-c01">保护 AI 数据与权限</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F53-ai-governance-and-compliance&amp;track=aws-aif-c01">治理、合规与审计证据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F54-ai-practitioner-capstone&amp;track=aws-aif-c01">AI 从业者试点评审</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aip">AWS 认证生成式 AI 开发者专业级</a></h3>
+              <p>AWS 认证生成式 AI 开发者专业级：在 AWS 上设计、构建、保护、优化并评测生产级生成式 AI 应用，最后在 Amazon Bedrock AgentCore 上交付一个配有 MCP 工具和防护机制的 Strands agent。 使用 Amazon Bedrock 及相关 AWS 服务构建生产级生成式 AI…</p>
+              <ul aria-label="AWS 认证生成式 AI 开发者专业级课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-aip">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-aip">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-aip">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-aip">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-aip">成本控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-aip">资源清理与核验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-aip">Amazon Bedrock 基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-aip">模型选型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-aip">离线模拟测试框架</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-aip">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F10-aip-exam-blueprint-and-route&amp;track=aws-aip">读懂 AIP-C01 考纲并规划备考路线</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design&amp;track=aws-aip">从需求出发设计生成式 AI 解决方案</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching&amp;track=aws-aip">无需重新部署，动态路由和切换基础模型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience&amp;track=aws-aip">构建可跨区域容错的基础模型调用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F14-custom-model-lifecycle&amp;track=aws-aip">管理定制模型的生命周期</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F15-data-validation-and-multimodal-inputs&amp;track=aws-aip">验证并准备基础模型的输入数据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design&amp;track=aws-aip">为检索设计和维护向量存储</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search&amp;track=aws-aip">调优分块、嵌入与混合搜索</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access&amp;track=aws-aip">改写查询并将检索封装为工具</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance&amp;track=aws-aip">为 prompt 建立版本、测试与治理机制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad&amp;track=aws-aip">用 Strands 构建 agent，用 Agent Squad 路由</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows&amp;track=aws-aip">用停止条件、限额与人工复核约束 agent 循环</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F22-mcp-servers-on-lambda-and-ecs&amp;track=aws-aip">在 Lambda 和 Amazon ECS 上托管 MCP 工具</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory&amp;track=aws-aip">用 AgentCore Runtime、Gateway 和 Memory 运行 agent</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns&amp;track=aws-aip">集成基础模型 API：同步、流式与异步</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F25-model-deployment-and-capacity&amp;track=aws-aip">选择模型部署方式与容量方案</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F26-enterprise-integration-architecture&amp;track=aws-aip">将生成式 AI 服务接入企业系统</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails&amp;track=aws-aip">配置 Amazon Bedrock Guardrails</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F28-prompt-injection-and-output-validation&amp;track=aws-aip">防范 prompt 注入并验证输出</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy&amp;track=aws-aip">保护生成式 AI 工作负载中的数据与隐私</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F30-ai-governance-and-responsible-ai&amp;track=aws-aip">治理生成式 AI 系统，践行负责任的 AI</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability&amp;track=aws-aip">监控和追踪生成式 AI 应用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization&amp;track=aws-aip">优化 token 用量与成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F33-latency-and-throughput-optimization&amp;track=aws-aip">降低延迟并提高吞吐量</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F34-retrieval-and-pipeline-performance&amp;track=aws-aip">优化检索和流水线性能</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F35-genai-evaluation-systems&amp;track=aws-aip">为基础模型输出构建评测系统</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation&amp;track=aws-aip">评估 RAG 流水线与 agent 执行轨迹</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F37-troubleshooting-genai-applications&amp;track=aws-aip">排查生成式 AI 应用故障</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F38-aip-scenario-strategy-and-review&amp;track=aws-aip">读懂 AIP-C01 场景题，复习薄弱领域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone&amp;track=aws-aip">综合项目：在 AgentCore 上交付带安全防护和 MCP 工具的 Strands agent</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-mla-c02">AWS 认证机器学习工程师助理级</a></h3>
+              <p>AWS 认证机器学习工程师助理级：通过无须凭证的 SageMaker AI 和 Bedrock 实验备考 MLA-C02。两套模拟卷各 85 题，长度与英文测试版一致。课程多选题有四个选项，AWS 则有五个或更多。英文测试版预约代码为 ME1-C02。AWS 在 2026 年 9 月的培训与认证博客中公布，正式版计划…</p>
+              <ul aria-label="AWS 认证机器学习工程师助理级课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-mla-c02">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-mla-c02">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-mla-c02">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-mla-c02">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-mla-c02">成本控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-mla-c02">资源清理与核验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-mla-c02">Amazon Bedrock 基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-mla-c02">模型选型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-mla-c02">离线模拟测试框架</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-mla-c02">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F55-batch-and-stream-ingestion&amp;track=aws-mla-c02">选择批量或流式摄取路径</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F56-data-layout-and-vector-stores&amp;track=aws-mla-c02">规划数据湖布局并选择向量存储</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F57-feature-transforms-and-parity&amp;track=aws-mla-c02">保持训练和在线服务的特征转换一致</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F58-prepare-documents-and-embeddings&amp;track=aws-mla-c02">为检索和向量化准备文档</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F59-foundation-model-training-data&amp;track=aws-mla-c02">为模型适配、预训练与蒸馏准备数据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F60-data-quality-leakage-and-bias&amp;track=aws-mla-c02">把关训练数据质量、泄漏与偏差</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F61-choose-modeling-approaches&amp;track=aws-mla-c02">选择传统模型、基础模型或检索方案</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F62-training-and-hyperparameter-tuning&amp;track=aws-mla-c02">设定可衡量的目标，训练模型并调参</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F63-prompting-and-model-customization&amp;track=aws-mla-c02">选择 prompt 设计或基础模型定制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F64-retrieval-and-embedding-optimization&amp;track=aws-mla-c02">优化检索，识别各环节的失败原因</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F65-model-evaluation-and-registry&amp;track=aws-mla-c02">评估模型并记录发布证据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F66-human-and-rag-evaluation&amp;track=aws-mla-c02">分开评估基础模型与检索效果</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F67-inference-modes-and-rollouts&amp;track=aws-mla-c02">选择 SageMaker AI 推理模式与安全发布方式</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F68-foundation-model-hosting-and-capacity&amp;track=aws-mla-c02">选择基础模型托管方式并规划容量</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F69-knowledge-base-indexing-and-refresh&amp;track=aws-mla-c02">配置和刷新 Bedrock 知识库</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F70-agent-deployment-and-state&amp;track=aws-mla-c02">部署 agent，明确状态与工具的边界</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F71-sagemaker-pipelines-and-orchestration&amp;track=aws-mla-c02">用 SageMaker Pipelines 编排可复现的机器学习流程</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F72-release-gates-for-ml-and-ai&amp;track=aws-mla-c02">安全发布模型、prompt、agent 与检索变更</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F73-drift-alerts-and-response&amp;track=aws-mla-c02">发现数据和模型漂移并依据证据响应</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F74-agent-and-foundation-model-observability&amp;track=aws-mla-c02">追踪基础模型与 agent 故障</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F75-endpoint-scaling-and-training-cost&amp;track=aws-mla-c02">管理端点容量、弹性伸缩与训练成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F76-agent-token-and-vector-cost&amp;track=aws-mla-c02">控制 token、agent 和向量工作负载成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F77-workload-identity-and-networking&amp;track=aws-mla-c02">保护工作负载身份、密钥与网络路径</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F78-guardrails-scans-and-audit-evidence&amp;track=aws-mla-c02">应用防护措施并收集安全发布证据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F79-operate-an-existing-ml-workflow&amp;track=aws-mla-c02">综合项目：发布和运维已有的机器学习与 AI 工作流</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-scs-c03">AWS 认证安全专项</a></h3>
+              <p>AWS 认证安全专项：围绕跨账户的 Amazon Bedrock 助手，练习检测、响应和预防安全事件。课程包含离线实验、诊断测验、全真模拟考试，以及要求整理安全证据包的综合项目。 负责保障 AWS 工作负载和组织安全的安全工程师、云架构师与平台工程师。</p>
+              <ul aria-label="AWS 认证安全专项课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-scs-c03">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-scs-c03">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-scs-c03">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-scs-c03">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-scs-c03">Amazon Bedrock 基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-scs-c03">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F240-scs-c03-blueprint-and-study-plan&amp;track=aws-scs-c03">SCS-C03 考纲与学习计划</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F241-organization-logging-and-log-troubleshooting&amp;track=aws-scs-c03">组织日志记录与排查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F242-threat-detection-and-findings&amp;track=aws-scs-c03">威胁检测与发现项</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F243-incident-response-readiness&amp;track=aws-scs-c03">事件响应准备</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F244-forensics-containment-and-recovery&amp;track=aws-scs-c03">取证、遏制与恢复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F245-edge-protection-and-waf&amp;track=aws-scs-c03">边缘防护与 AWS WAF</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F246-compute-hardening-and-vulnerability-management&amp;track=aws-scs-c03">计算加固与漏洞管理</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F247-generative-ai-application-guardrails&amp;track=aws-scs-c03">生成式 AI 应用防护机制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F248-network-security-controls&amp;track=aws-scs-c03">网络安全控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F249-authentication-and-temporary-credentials&amp;track=aws-scs-c03">身份验证与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F250-authorization-and-policy-evaluation&amp;track=aws-scs-c03">授权与策略评估</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F251-data-in-transit-and-private-access&amp;track=aws-scs-c03">传输中的数据与私有访问</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F252-kms-keys-and-encryption-at-rest&amp;track=aws-scs-c03">KMS 密钥与静态加密</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F253-secrets-integrity-and-retention&amp;track=aws-scs-c03">秘密值、完整性与保留策略</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F254-multi-account-governance&amp;track=aws-scs-c03">多账户治理</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F255-secure-deployment-and-compliance-evidence&amp;track=aws-scs-c03">安全部署与合规证据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F256-security-specialty-capstone&amp;track=aws-scs-c03">安全专项综合项目</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-aib-c01">AWS 认证 AI 商业策略师</a></h3>
+              <p>AWS 认证 AI 商业策略师：评估 AI 投资，制定负责任的应用规范，把验证有效的做法推广到更大范围。路线面向业务人员，使用本地模拟场景，无需访问 AWS。 与 AI 团队合作的产品经理、项目群经理、业务部门负责人、顾问、分析师及其他业务人员。</p>
+              <ul aria-label="AWS 认证 AI 商业策略师课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F80-aib-exam-and-decision-brief&amp;track=aws-aib-c01">AIB-C01 与 AI 决策简报</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F81-ai-literacy-and-solution-fit&amp;track=aws-aib-c01">AI 素养与方案匹配</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F82-genai-adaptation-and-evaluation&amp;track=aws-aib-c01">生成式 AI 适配与评测</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F83-ai-portfolio-and-sourcing&amp;track=aws-aib-c01">AI 项目组合的优先级与采购策略</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F84-ai-business-value-and-roi&amp;track=aws-aib-c01">AI 业务价值与投资回报率</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F85-responsible-ai-and-human-oversight&amp;track=aws-aib-c01">负责任的 AI 与人工监督</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F86-ai-governance-and-risk&amp;track=aws-aib-c01">企业 AI 治理与风险</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F87-ai-readiness-and-data-foundations&amp;track=aws-aib-c01">AI 准备度和数据基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F88-ai-adoption-and-scaling&amp;track=aws-aib-c01">AI 应用推广、岗位变化与规模化</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F89-ai-strategy-capstone&amp;track=aws-aib-c01">综合项目：为 AI 战略答辩</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-saa-c03">AWS 认证解决方案架构师（助理级）</a></h3>
+              <p>AWS 认证解决方案架构师（助理级）：围绕模型服务、RAG 流水线和加速器工作负载，学习设计安全、有韧性、高性能且成本合理的 AWS 架构。在离线综合项目中部署并测试只读 MCP 检索工具。 准备在 AWS 上设计工作负载的云从业者、开发者和架构师。</p>
+              <ul aria-label="AWS 认证解决方案架构师（助理级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-saa-c03">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-saa-c03">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-saa-c03">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-saa-c03">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-saa-c03">成本控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-saa-c03">资源清理与核验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-saa-c03">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F100-architecture-decisions&amp;track=aws-saa-c03">架构决策</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F101-federation-and-roles&amp;track=aws-saa-c03">联合身份与角色</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F102-private-network-paths&amp;track=aws-saa-c03">私有网络路径</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F103-data-and-key-controls&amp;track=aws-saa-c03">数据与密钥访问控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F104-ingress-and-edge-protection&amp;track=aws-saa-c03">入口与边缘防护</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F105-queues-events-and-workflows&amp;track=aws-saa-c03">队列、事件与工作流</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F106-multi-az-availability&amp;track=aws-saa-c03">多可用区高可用设计</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F107-backup-and-disaster-recovery&amp;track=aws-saa-c03">备份与灾难恢复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F108-scaling-and-load-distribution&amp;track=aws-saa-c03">弹性伸缩与负载分配</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F109-storage-access-patterns&amp;track=aws-saa-c03">存储访问模式</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F110-elastic-compute&amp;track=aws-saa-c03">弹性计算</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F111-relational-data-performance&amp;track=aws-saa-c03">关系型数据库性能</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F112-key-value-and-cache&amp;track=aws-saa-c03">键值存储与缓存</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F113-regional-and-global-networking&amp;track=aws-saa-c03">区域与全球网络</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F114-ingestion-and-transformation&amp;track=aws-saa-c03">数据摄取与转换</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F115-storage-lifecycle-economics&amp;track=aws-saa-c03">存储生命周期成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F116-compute-purchasing&amp;track=aws-saa-c03">计算资源采购</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F117-database-cost-models&amp;track=aws-saa-c03">数据库成本模型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F118-network-cost-models&amp;track=aws-saa-c03">网络成本模型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F119-observability-and-budget-guardrails&amp;track=aws-saa-c03">可观测性与预算护栏</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F120-architecture-tradeoff-review&amp;track=aws-saa-c03">架构取舍评审</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F121-mcp-service-capstone&amp;track=aws-saa-c03">MCP 服务综合项目</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dva-c03">AWS Certified Developer - Associate（开发者助理级）</a></h3>
+              <p>AWS Certified Developer - Associate（开发者助理级）：构建、保护、测试、部署和排查 AWS 应用，涵盖 Lambda、API Gateway、DynamoDB、消息传递、CI/CD 和托管 AI 服务的安全集成。 适合有约一年 AWS 应用开发和维护经验的开发者。所有实验都可以离线运…</p>
+              <ul aria-label="AWS Certified Developer - Associate（开发者助理级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-dva-c03">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-dva-c03">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-dva-c03">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-dva-c03">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-dva-c03">Amazon Bedrock 基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-dva-c03">离线模拟测试框架</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F130-dva-c03-exam-map&amp;track=aws-dva-c03">读懂 DVA-C03 开发者考试大纲</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F131-decoupling-and-event-patterns&amp;track=aws-dva-c03">用队列、主题和事件解耦组件</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F132-sdk-retries-and-idempotency&amp;track=aws-dva-c03">用退避和幂等机制安全重试 SDK 调用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F133-api-gateway-validation-and-stages&amp;track=aws-dva-c03">用 API Gateway 校验请求、转换数据和管理阶段</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F134-streaming-data-with-kinesis&amp;track=aws-dva-c03">用 Kinesis Data Streams 处理有序数据流</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F135-lambda-configuration-and-vpc&amp;track=aws-dva-c03">配置 Lambda 函数并访问私有资源</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F136-lambda-event-sources-and-failures&amp;track=aws-dva-c03">按事件来源处理 Lambda 调用失败</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F137-dynamodb-keys-and-access-patterns&amp;track=aws-dva-c03">选择数据存储并按键查询 DynamoDB</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F138-caching-and-data-lifecycle&amp;track=aws-dva-c03">缓存读取结果，规划数据过期时间</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F139-application-auth-and-federation&amp;track=aws-dva-c03">验证用户身份并授权调用 AWS</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F140-encryption-and-sensitive-data&amp;track=aws-dva-c03">加密数据，保护密钥和个人信息</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F141-securing-ai-service-integrations&amp;track=aws-dva-c03">保护调用托管 AI 服务的应用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F142-packaging-and-environment-config&amp;track=aws-dva-c03">打包函数，按环境管理配置</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F143-tests-events-and-ai-assisted-development&amp;track=aws-dva-c03">用事件、模拟接口和 AI 辅助工具做测试</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F144-container-images-and-orchestration&amp;track=aws-dva-c03">构建容器镜像并部署到 ECS 和 EKS</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F145-iac-and-pipelines&amp;track=aws-dva-c03">用基础设施即代码与 CodePipeline 发布应用</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F146-deployment-strategies-and-rollback&amp;track=aws-dva-c03">安全切换流量与自动回滚</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F147-root-cause-analysis&amp;track=aws-dva-c03">从日志、追踪和部署输出定位根因</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F148-observability-and-alerts&amp;track=aws-dva-c03">接入日志、指标、追踪和健康检查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F149-performance-and-readiness-capstone&amp;track=aws-dva-c03">综合项目：调优并发与性能，验证上线准备</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-sap-c03">AWS Certified Solutions Architect - Professional（解决方案架构师专业级）</a></h3>
+              <p>AWS Certified Solutions Architect - Professional（解决方案架构师专业级）：通过模型服务、RAG、agent 工具和加速器成本分析练习 AWS 多账户架构设计，交付一份有验证证据的 AI 架构方案。 已在 AWS 上设计和实施解决方案的架构师与资深工程师。</p>
+              <ul aria-label="AWS Certified Solutions Architect - Professional（解决方案架构师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-sap-c03">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-sap-c03">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-sap-c03">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-sap-c03">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-sap-c03">成本控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-sap-c03">资源清理与核验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals&amp;track=aws-sap-c03">Amazon Bedrock 基础</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection&amp;track=aws-sap-c03">模型选型</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F08-offline-simulator-harness&amp;track=aws-sap-c03">离线模拟测试框架</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-sap-c03">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F150-sap-c03-architecture-review&amp;track=aws-sap-c03">SAP-C03 架构评审</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F151-event-driven-and-container-platforms&amp;track=aws-sap-c03">事件驱动与容器平台</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F152-bedrock-rag-and-inference&amp;track=aws-sap-c03">Bedrock、RAG 与机器学习推理</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F153-agentcore-and-human-approval&amp;track=aws-sap-c03">AgentCore 工具边界与人工审批</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F154-hybrid-connectivity-and-transit&amp;track=aws-sap-c03">混合网络连接与中转路由</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F155-storage-data-and-database-boundaries&amp;track=aws-sap-c03">存储、湖仓与数据库的职责边界</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F156-identity-and-key-separation&amp;track=aws-sap-c03">身份授权与密钥权限分离</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F157-organization-governance-and-audit&amp;track=aws-sap-c03">组织治理与审计</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F158-compliance-and-protection-controls&amp;track=aws-sap-c03">合规与数据保护措施</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F159-compute-and-inference-unit-economics&amp;track=aws-sap-c03">计算与推理的单位成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F160-network-and-storage-economics&amp;track=aws-sap-c03">网络与存储成本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F161-cost-allocation-and-lifecycle&amp;track=aws-sap-c03">成本分摊与生命周期</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F162-migration-waves-and-cutover&amp;track=aws-sap-c03">分批迁移与切换</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F163-disaster-recovery-and-backup&amp;track=aws-sap-c03">灾难恢复与备份</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F164-continuity-and-failure-experiments&amp;track=aws-sap-c03">业务连续性与故障实验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F165-infrastructure-delivery-and-rollback&amp;track=aws-sap-c03">基础设施交付与回滚</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F166-observability-evaluation-and-remediation&amp;track=aws-sap-c03">可观测性、评测与修复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F167-solution-architecture-packet&amp;track=aws-sap-c03">综合项目：解决方案架构评审材料</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dea-c01">AWS 认证数据工程师（助理级）</a></h3>
+              <p>AWS 认证数据工程师（助理级）：用 AI 数据流水线练习 DEA-C01：摄取训练特征与推理事件，治理评估数据，在本地完成从来源快照到按权限过滤检索的 RAG 语料发布。 在 AWS 上实现和维护数据流水线的数据工程师和数据架构师。</p>
+              <ul aria-label="AWS 认证数据工程师（助理级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F175-dea-exam-blueprint&amp;track=aws-dea-c01">DEA-C01 考试大纲与服务术语表</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F176-batch-ingestion-and-cdc&amp;track=aws-dea-c01">批量摄取与变更数据捕获</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F177-streaming-and-checkpoints&amp;track=aws-dea-c01">流处理、分片进度与检查点</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F178-transform-and-publish&amp;track=aws-dea-c01">转换并发布整理后的数据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F179-orchestration-and-recovery&amp;track=aws-dea-c01">工作流编排与有限恢复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F180-data-store-selection&amp;track=aws-dea-c01">按访问模式选择数据存储</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F181-catalog-and-partitions&amp;track=aws-dea-c01">数据目录与分区裁剪</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F182-data-lifecycle-and-warehouse-loading&amp;track=aws-dea-c01">数据生命周期与仓库加载</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F183-schema-evolution-and-lineage&amp;track=aws-dea-c01">数据模式演进与数据血缘</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F184-sql-and-query-efficiency&amp;track=aws-dea-c01">SQL 数据粒度与查询效率</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F185-pipeline-observability&amp;track=aws-dea-c01">流水线可观测性与故障分诊</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F186-data-quality-gates&amp;track=aws-dea-c01">数据质量检查与隔离</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F187-data-access-and-encryption&amp;track=aws-dea-c01">数据访问与加密的权限边界</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F188-audit-and-privacy&amp;track=aws-dea-c01">审计证据、隐私与数据保留</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F189-retrieval-ready-documents&amp;track=aws-dea-c01">为检索准备文档</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F199-rag-data-pipeline-capstone&amp;track=aws-dea-c01">综合项目：受治理的 RAG 数据流水线</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-soa-c03">AWS 认证云运维工程师（助理级）</a></h3>
+              <p>AWS 认证云运维工程师（助理级）：通过 GPU 推理、RAG 恢复和训练数据安全的离线实验练习 SOA-C03 运维技能，再在综合项目中处理一次模型服务事故。 负责部署和维护 AWS 工作负载的云运维人员、系统管理员和平台工程师。</p>
+              <ul aria-label="AWS 认证云运维工程师（助理级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F200-cloudops-operator-workflow&amp;track=aws-soa-c03">CloudOps 运维工作流</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F201-cloudwatch-metrics-logs-and-alarms&amp;track=aws-soa-c03">CloudWatch 指标、日志与告警</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F202-incident-remediation-and-performance&amp;track=aws-soa-c03">事故修复与性能优化</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F203-elasticity-and-high-availability&amp;track=aws-soa-c03">弹性伸缩与高可用性</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F204-backup-restore-and-disaster-recovery&amp;track=aws-soa-c03">备份、还原与灾难恢复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F205-cloudformation-and-safe-provisioning&amp;track=aws-soa-c03">CloudFormation 与安全的资源配置</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F206-systems-manager-and-staged-rollouts&amp;track=aws-soa-c03">Systems Manager 与分阶段发布</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F207-identity-and-compliance-evidence&amp;track=aws-soa-c03">身份与合规证据</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F208-data-protection-and-key-operations&amp;track=aws-soa-c03">数据保护与密钥运维</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F209-vpc-connectivity-and-troubleshooting&amp;track=aws-soa-c03">VPC 连接与故障排查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F210-dns-and-content-delivery&amp;track=aws-soa-c03">DNS 与内容分发</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F219-cloudops-incident-capstone&amp;track=aws-soa-c03">CloudOps 事故处理综合项目</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=aws-dop-c02">AWS 认证 DevOps 工程师（专业级）</a></h3>
+              <p>AWS 认证 DevOps 工程师（专业级）：学习发布和运维 RAG 服务：把关模型变更，规划 GPU 集群规模，排查推理故障，在无需凭证的模拟环境中演练回滚。 准备在 AWS 上配置、运行和恢复分布式系统的 DevOps 工程师与平台运维人员。</p>
+              <ul aria-label="AWS 认证 DevOps 工程师（专业级）课程">
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions&amp;track=aws-dop-c02">考试指南与版本</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary&amp;track=aws-dop-c02">AWS 服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions&amp;track=aws-dop-c02">账户与区域</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials&amp;track=aws-dop-c02">IAM 与临时凭证</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails&amp;track=aws-dop-c02">成本控制</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence&amp;track=aws-dop-c02">资源清理与核验</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility&amp;track=aws-dop-c02">责任共担</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F220-dop-orientation-and-glossary&amp;track=aws-dop-c02">DOP-C02 备考导引与服务速查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F221-delivery-pipelines&amp;track=aws-dop-c02">跨账户交付流水线</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F222-test-gates-and-artifacts&amp;track=aws-dop-c02">测试门槛与不可变产物</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F223-progressive-deployments&amp;track=aws-dop-c02">渐进式部署与回滚</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F224-infrastructure-lifecycle&amp;track=aws-dop-c02">基础设施即代码与配置漂移</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F225-multi-account-and-fleet-automation&amp;track=aws-dop-c02">多账户与集群自动化</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F226-availability-and-scaling&amp;track=aws-dop-c02">负载下的可用性与弹性伸缩</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F227-disaster-recovery&amp;track=aws-dop-c02">灾难恢复与还原演练</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F228-telemetry-and-log-analysis&amp;track=aws-dop-c02">遥测采集与日志分析</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F229-alarms-and-observability&amp;track=aws-dop-c02">可指导行动的告警与可观测性</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F230-event-driven-remediation&amp;track=aws-dop-c02">事件路由与安全修复</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F231-incident-triage&amp;track=aws-dop-c02">生产事故初步排查</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F232-security-and-compliance-automation&amp;track=aws-dop-c02">安全与合规自动化</a></li>
+                <li><a href="/lesson?path=certifications%2Faws%2Flessons%2F233-devops-release-capstone&amp;track=aws-dop-c02">综合项目：发布与恢复推理服务</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-claude-certifications">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Anthropic</div><h2 id="certProgram-claude-certifications">Claude 认证课程</h2></div><p>一条免费、开源的学习路线，从第一个 Claude 工作流程一直到生产架构，对齐四份公开的 Claude 认证考试蓝图。</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 Claude 认证课程 AI 导师学习（新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="在 GitHub 上阅读 Claude 认证课程 导师 Skill（新标签页）">阅读导师 Skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：Claude 认证课程（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：Claude 认证课程（GitHub，新标签页）">阅读导师 Skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=claude-ccao-f">Claude 认证助理 - 基础级</a></h3>
@@ -175,9 +519,132 @@
             </article>
           </div>
         </section>
+        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-google-certifications">
+          <div class="cert-section-heading"><div><div class="cert-eyebrow">Google Cloud</div><h2 id="certProgram-google-certifications">Google Cloud 认证课程</h2></div><p>独立编写的 Google Cloud 认证备考课程，覆盖生成式 AI 负责人、助理云工程师、专业云架构师、专业数据工程师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师。每条路线都提供学习路径、无需云凭据的实验和原创练习题。</p></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：Google Cloud（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/google-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：Google Cloud（GitHub，新标签页）">阅读导师 Skill</a></div>
+          <div class="cert-track-grid">
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-gai-l">Google Cloud Generative AI Leader（生成式 AI 领导者）</a></h3>
+              <p>Google Cloud Generative AI Leader（生成式 AI 领导者）：在 Google Cloud 上推动生成式 AI 落地：为业务流程匹配合适的产品层级，让输出有据可查，管理风险与投资回报。 负责制定 Google Cloud 生成式 AI 战略的业务负责人、产品经理、运营主管、顾问和技术相关…</p>
+              <ul aria-label="Google Cloud Generative AI Leader（生成式 AI 领导者）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits">分清生成式 AI 的能力与基础模型的局限</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection">根据工作负载选择合适的 Google 基础模型</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context">通过 prompt 设计、上下文和采样控制模型行为</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval">用外部依据和 RAG 让回答有据可查</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review">评估模型输出并设计人工在环控制</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F05-responsible-ai-and-data-governance">用负责任的 AI、隐私控制和 SAIF 治理 AI 系统</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F30-google-cloud-product-selection">选择合适的 Google Cloud 生成式 AI 产品层级</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F31-use-case-and-workflow-prioritization">优先落地高价值的生成式 AI 用例和工作流</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F32-adoption-and-change-management">推动生成式 AI 落地与变革管理</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F33-business-value-and-success-metrics">衡量生成式 AI 的业务价值、成本来源与投资回报</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F34-leader-rollout-strategy-capstone">综合项目：为管理层设计生成式 AI 推广策略</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-ace">Google Cloud Associate Cloud Engineer（云工程师助理级）</a></h3>
+              <p>Google Cloud Associate Cloud Engineer（云工程师助理级）：在 Google Cloud 上配置、部署和运维 AI 工作负载，再在 Cloud Run 上为 AI 智能体发布一款需要身份验证的政策检索工具。 负责在 Google Cloud 上部署和维护工作负载的云运维人员、平台工程…</p>
+              <ul aria-label="Google Cloud Associate Cloud Engineer（云工程师助理级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F40-projects-billing-and-quotas">设置项目、结算与配额</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F41-compute-and-deployment">选择并部署 Google Cloud 计算资源</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F42-storage-and-data-solutions">规划并部署存储与数据服务</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F43-networking-and-infrastructure-as-code">配置网络并审核基础设施即代码</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F44-operating-cloud-solutions">运维 Google Cloud 服务并排查故障</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F45-iam-and-workload-identity">管理 IAM 与无密钥工作负载身份</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F46-cloud-run-mcp-service-capstone">在 Cloud Run 上发布需要身份验证的 MCP 服务</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pca">Google Cloud Professional Cloud Architect（云架构师专业级）</a></h3>
+              <p>Google Cloud Professional Cloud Architect（云架构师专业级）：通过冷链监控模型和基于检索结果起草文稿的助手两个原创案例，学习设计和运维 Google Cloud 系统。用成本、服务水平目标（SLO）、信任边界和恢复演练结果论证架构决策。</p>
+              <ul aria-label="Google Cloud Professional Cloud Architect（云架构师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F60-architecture-requirements-and-tradeoffs">把云端需求转化为架构决策</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F61-hybrid-infrastructure-and-ai-workloads">配置混合基础设施与 AI 工作负载</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F62-cloud-trust-boundaries-and-compliance">设计云端信任边界并证明合规</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F63-process-optimization-and-cost">优化云端流程和单位经济效益</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F64-migration-and-implementation-gates">用证据把关，完成云迁移</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F65-reliability-and-operations">用 SLO 和恢复演练运维云服务</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F66-cloud-architecture-packet-capstone">用一套完整材料论证云架构方案</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pde">Google Cloud Professional Data Engineer（数据工程师专业级）</a></h3>
+              <p>Google Cloud Professional Data Engineer（数据工程师专业级）：从模型训练、在线特征和推理分析出发，设计有治理机制的数据系统，并演练检索数据的发布流程。 在 Google Cloud 上设计、构建和运维数据工作负载的数据工程师和平台从业者。</p>
+              <ul aria-label="Google Cloud Professional Data Engineer（数据工程师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F120-data-system-design">设计具备治理能力的数据平台</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F121-data-migration-validation">验证数据迁移与切换</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F122-batch-data-pipelines">构建可重放的批处理流水线</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F123-streaming-data-pipelines">处理迟到事件和重复事件</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F124-data-storage-selection">根据访问模式选择存储</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F125-warehouse-and-lake-design">设计数据仓库和受治理的数据湖</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F126-analytics-and-data-sharing">安全提供和共享分析结果</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F127-data-for-ml-and-rag">准备符合预测时点的特征和 RAG 文档</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F128-data-workload-operations">运维和恢复数据工作负载</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F139-data-platform-capstone">验证数据平台发布</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-pmle">Google Cloud Professional Machine Learning Engineer（机器学习工程师专业级）</a></h3>
+              <p>Google Cloud Professional Machine Learning Engineer（机器学习工程师专业级）：在 Google Cloud 上选择、训练、发布和监控预测式与生成式 AI 模型。各考点占比采用 Google 公布的近似值，因此合计为 101%。</p>
+              <ul aria-label="Google Cloud Professional Machine Learning Engineer（机器学习工程师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F80-ml-lifecycle-and-exam-orientation">规划生产级机器学习项目</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F81-low-code-model-and-api-selection">选择低代码模型和 AI API</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F82-data-features-and-experiments">准备机器学习数据并追踪实验</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F83-training-systems-and-tuning">扩展训练规模并调优模型</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F84-inference-scaling-and-rollout">提供模型服务、扩缩容与回滚</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F85-ml-pipelines-and-retraining">编排机器学习流水线和再训练</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F86-model-monitoring-and-responsible-ai">监控并保护 AI 解决方案</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F87-ml-release-capstone">综合项目：发布受监控的机器学习模型</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-devops">Google Cloud Professional Cloud DevOps Engineer（云 DevOps 工程师专业级）</a></h3>
+              <p>Google Cloud Professional Cloud DevOps Engineer（云 DevOps 工程师专业级）：治理和保护 AI 交付环境，发布模型推理服务和 RAG 工作负载，兼顾推理的可靠性、质量与成本。 负责在 Google Cloud 上交付和运维生产工作负载的平台工程师、站点可靠性工程师和…</p>
+              <ul aria-label="Google Cloud Professional Cloud DevOps Engineer（云 DevOps 工程师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F100-govern-devops-environments">治理 DevOps 环境</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F101-build-and-secure-delivery">构建并保护交付流水线</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models">发布应用、基础设施和模型</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F103-manage-service-reliability">管理服务可靠性与事故响应</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F104-observe-and-troubleshoot-workloads">观测工作负载与排查故障</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F105-optimize-performance-and-cost">优化性能与成本</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F119-devops-release-capstone">演练一次 DevOps 生产发布</a></li>
+              </ul>
+            </article>
+            <article class="cert-track-card" data-generated-discovery="certification">
+              <h3><a href="certification?id=google-paa">Google Cloud Certified - Professional Agentic Architect（智能体架构师专业级）</a></h3>
+              <p>Google Cloud Certified - Professional Agentic Architect（智能体架构师专业级）：使用 ADK、MCP、A2A、Agent Runtime、Cloud Run 和 Model Armor，在 Google Cloud 上设计、构建、评估、部署、保护和治理生产级智能体…</p>
+              <ul aria-label="Google Cloud Certified - Professional Agentic Architect（智能体架构师专业级）课程">
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits">分清生成式 AI 的能力与基础模型的局限</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection">根据工作负载选择合适的 Google 基础模型</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context">通过 prompt 设计、上下文和采样控制模型行为</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval">用外部依据和 RAG 让回答有据可查</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review">评估模型输出并设计人工在环控制</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F05-responsible-ai-and-data-governance">用负责任的 AI、隐私控制和 SAIF 治理 AI 系统</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F20-agent-patterns-and-orchestration">Google Cloud 上的 agent 模式与编排</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F21-low-code-agent-design">用 Workflow Builder 和 CX Agent Studio 设计低代码 agent</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F22-enterprise-data-and-workflow-integrations">在 Google Cloud 上集成企业数据与工作流</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F23-coding-agents-on-google-cloud">Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F24-repository-instructions-and-reusable-skills">仓库指令、技能、钩子与 Agents CLI</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F25-mcp-tool-contracts">MCP 工具契约、模式与渐进式发现</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F26-adk-agent-development">用 ADK 开发自定义 agent 与选择模型</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F27-state-and-sessions">会话、Memory Bank 与上下文管理</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F28-multimodal-and-structured-agent-inputs">多模态数据接入与结构化 agent 输入</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F29-a2a-delegation">Agent2Agent（A2A）委派与发现</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F30-agent-runtime-deployment">在 Agent Runtime 上部署 agent</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F31-cloud-run-deployment">在 Cloud Run 上部署自定义 agent 和 MCP 服务器</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F32-agent-evaluation-datasets-and-rubrics">agent 评估数据集、执行轨迹与评分标准</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F33-regression-testing-and-trace-debugging">回归测试、OpenTelemetry 追踪与 CI 门禁</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F34-latency-cost-and-rollout-controls">延迟、成本、上下文缓存与发布控制</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F35-agent-identity-and-policy-boundaries">Agent Identity、IAM 最小权限与策略边界</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F36-secrets-prompt-injection-and-data-boundaries">Model Armor、prompt 注入防护与数据边界</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F37-human-approval-auditability-and-governance">人工审批、Cloud Audit Logs 与 agent 治理</a></li>
+                <li><a href="/lesson?path=certifications%2Fgoogle%2Flessons%2F38-architect-capstone-deployed-adk-mcp">架构师综合项目：部署接入受管 MCP 的 ADK agent</a></li>
+              </ul>
+            </article>
+          </div>
+        </section>
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-mcpa-certification">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Agentic AI Foundation</div><h2 id="certProgram-mcpa-certification">MCPA 认证课程</h2></div><p>一条免费开源的 Model Context Protocol Associate 备考路线：依据 2026-07-28 规范，亲手实现 MCP 宿主、客户端、服务端与工具。</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 MCPA AI 导师学习（新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="在 GitHub 上阅读 MCPA 导师 Skill（新标签页）">阅读导师 Skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：MCPA（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：MCPA（GitHub，新标签页）">阅读导师 Skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=mcpa-f">Model Context Protocol Associate</a></h3>
@@ -226,12 +693,13 @@
 
     <section class="cert-container cert-section cert-method" aria-labelledby="methodTitle">
       <div class="cert-eyebrow">学习方法</div>
-      <h2 id="methodTitle">学习。动手。在压力下做决策。</h2>
+      <h2 id="methodTitle">如何备考</h2>
       <div class="cert-method-grid">
-        <article><span>01</span><h3>理解机制</h3><p>理解考试蓝图背后的概念，而不是死记产品术语。</p></article>
-        <article><span>02</span><h3>构建系统</h3><p>用实验和产物把架构、工具、评估与安全决策落到实处。</p></article>
-        <article><span>03</span><h3>练习判断</h3><p>通过原创场景题、限时模拟和分域反馈，找到自己的决策薄弱点。</p></article>
+        <article><span>01</span><h3>做一组诊断题</h3><p>先用一组小测定位弱项，从错题最多的主题开始。</p></article>
+        <article><span>02</span><h3>动手做实验</h3><p>打开错题关联的课程，运行示例，换一个输入，再解释结果为什么改变。</p></article>
+        <article><span>03</span><h3>限时模拟考试</h3><p>在规定时间内完成整套题，读懂解析，再回到暴露出短板的实验。</p></article>
       </div>
+      <div class="cert-meta-row" id="certProgramMeta"></div>
     </section>
 
     <aside class="cert-container cert-notice" id="certProgramNotice" aria-label="重要认证声明">
@@ -243,12 +711,12 @@
   <footer class="site-footer"><div class="container footer-inner"><p>AI Engineering from Scratch 简体中文版 · 开源 · 永久免费。</p><div class="footer-links"><a href="index.html">首页</a><a href="catalog.html">课程表</a><a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh" target="_blank" rel="noopener">GitHub</a></div></div></footer>
 
   <script src="data.js?v=b68ff1f4cfda"></script>
-  <script src="certification-data.js?v=4c4decc5401b"></script>
-  <script src="progress.js?v=faa15b0852d1"></script>
+  <script src="certification-catalog.js?v=7746cbd232cb"></script>
+  <script src="progress.js?v=9a3ded0eaf67"></script>
   <script src="certification-progress.js?v=20260831a"></script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
-  <script src="certifications.js?v=ec8de9d8feef" defer></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
+  <script src="certifications.js?v=c8509c2b6a5b" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

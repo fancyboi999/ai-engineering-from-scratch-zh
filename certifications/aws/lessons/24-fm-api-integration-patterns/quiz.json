@@ -1,0 +1,78 @@
+{
+  "lesson": "24-fm-api-integration-patterns",
+  "title": "集成基础模型 API：同步、流式与异步",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "用户觉得聊天助手回答很慢，虽然只花六秒就全部完成。什么改动最有帮助？",
+      "options": [
+        "增加最大输出词元数",
+        "将在线端点替换为离线批量推理作业",
+        "用 ConverseStream 流式返回",
+        "增加一个死信队列"
+      ],
+      "correct": 2,
+      "explanation": "流式返回能在最初一批词元生成后立刻展示，不必等到整段答案全部完成，从而减少用户感受到的等待时间。"
+    },
+    {
+      "stage": "check",
+      "question": "遇到哪种错误时，客户端不该原样重试？",
+      "options": [
+        "ThrottlingException",
+        "ServiceUnavailableException",
+        "InternalServerException",
+        "ValidationException"
+      ],
+      "correct": 3,
+      "explanation": "校验异常通常说明请求内容没有满足约束。原样发送仍会在同一位置失败，应该先修正请求再重新提交。"
+    },
+    {
+      "stage": "check",
+      "question": "每天夜间要以尽量低的成本总结五万份文档。哪种模式合适？",
+      "options": [
+        "Bedrock 批量推理",
+        "调用优先服务层",
+        "WebSocket 流式传输",
+        "同步调用 Converse"
+      ],
+      "correct": 0,
+      "explanation": "对支持批量推理的模型，可以从 S3 读取大规模离线数据进行批处理。在不需要实时响应的任务中，这能降低费用。"
+    },
+    {
+      "stage": "check",
+      "question": "基于 SQS 的流水线中，什么能妥善保留反复处理失败的消息？",
+      "options": [
+        "IAM 权限边界",
+        "死信队列",
+        "只增加消息可见性超时",
+        "CloudFront 缓存"
+      ],
+      "correct": 1,
+      "explanation": "死信队列会接收多次处理仍然失败的消息，将它们保留下来供排查和后续处理，而不是直接丢掉这些消息。"
+    },
+    {
+      "stage": "post",
+      "question": "响应中的 stopReason 为 max_tokens，表示什么？",
+      "options": [
+        "缓存失效",
+        "模型被限流",
+        "答案达到词元上限而截断",
+        "部分内容被防护规则认定为不安全而拦截"
+      ],
+      "correct": 2,
+      "explanation": "返回 max_tokens 表示生成过程已经到达设置的词元上限，模型可能还没说完，因此不能假设答案完整。"
+    },
+    {
+      "stage": "post",
+      "question": "某个租户的请求突然增多，其他租户得不到资源。应增加什么？",
+      "options": [
+        "统一延长每次客户端调用的超时并增加重试次数",
+        "换用更大的模型",
+        "增加文本块的重叠量",
+        "在 API 入口按租户设置配额"
+      ],
+      "correct": 3,
+      "explanation": "可通过 API Gateway 使用计划或按租户设置的配额限制各租户用量，避免单个租户长期占据其他租户所需的容量。"
+    }
+  ]
+}

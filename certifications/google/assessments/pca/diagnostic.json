@@ -1,0 +1,251 @@
+{
+  "id": "google-pca-diagnostic",
+  "version": 1,
+  "track": "google-pca",
+  "kind": "diagnostic",
+  "title": "Professional Cloud Architect 诊断测验",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pca-diagnostic-001",
+      "domain": "architecture-design",
+      "objective": "根据业务需求设计方案",
+      "type": "single",
+      "prompt": "调度团队希望模型把每一次已确认的温度越界都找出来，供人工复核。架构评审首先应明确什么？",
+      "options": [
+        "托管运行环境的名称",
+        "明年的数据库容量",
+        "负责人和检出完整性目标",
+        "统一的前端框架"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "选择训练或推理平台前，先指定调度负责人并确定可量化的温度越界召回率目标。还应单独跟踪误报，防止高召回率掩盖过重的复核工作。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-002",
+      "domain": "architecture-design",
+      "objective": "设计网络、存储和计算资源",
+      "type": "single",
+      "prompt": "每小时扫描一次带标签的训练数据，不能与现有在线事务处理（OLTP）系统的实时写入争抢资源。怎样隔离最合适？",
+      "options": [
+        "提高事务隔离级别",
+        "扩大连接池",
+        "每次写入都顺带做聚合",
+        "把数据复制到分析型存储"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "分析副本可以把训练数据扫描与实时业务写入分开。事务源仍是唯一的权威写入点，再通过刷新计划明确训练副本需要保持多新。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-003",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置网络拓扑",
+      "type": "single",
+      "prompt": "数仓通过支持动态路由的混合网络向 Google Cloud 发送训练数据。哪项 Google Cloud 服务通过 BGP 交换路由？",
+      "options": [
+        "Cloud CDN",
+        "Cloud Armor",
+        "Cloud Router",
+        "Cloud Scheduler"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cloud Router 在受支持的混合网络方案中负责动态交换路由。数据实际经过的路径及其容错能力仍需分别评审。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-004",
+      "domain": "infrastructure-provisioning",
+      "objective": "编排端到端机器学习工作流",
+      "type": "single",
+      "prompt": "机器学习团队需要可审计的数据准备、训练、评估与注册流程，重跑时各步骤必须一致。应部署什么？",
+      "options": [
+        "纳入版本管理的 Agent Platform Pipelines",
+        "每位运维人员各自维护的手动部署脚本",
+        "长期运行的交互式训练笔记本",
+        "名为 latest 的共享产物版本"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "对流水线步骤做版本管理并记录输入，可以复现实验，也能留下证据，证明注册前究竟是哪一个模型通过了验收。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-005",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "外部 CI 要将模型推理容器正式部署到生产环境。应怎样限定联合身份主体的范围？",
+      "options": [
+        "给每个项目授予宽泛的运行时角色",
+        "所有分支共用同一个角色",
+        "信任 CI 提供方的所有用户",
+        "按仓库和部署环境限制权限"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "把身份范围和身份声明条件限定到获批的仓库与环境，可以避免其他仓库或未经批准的工作流继承修改生产环境的权限。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-006",
+      "domain": "security-compliance",
+      "objective": "满足合规设计要求",
+      "type": "single",
+      "prompt": "医疗模型获批的训练输入要复制到另一区域以备恢复。启用复制前架构师应核实什么？",
+      "options": [
+        "导出档案是否压缩",
+        "主存储桶是否带有标签",
+        "备份位置是否获准使用",
+        "计算资源看板是否正常"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "故障恢复也是数据生命周期的一部分。主存储位置获批，并不意味着可以自动在其他地区保存副本，也不会改变数据保留要求。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-007",
+      "domain": "process-optimization",
+      "objective": "分析并定义技术流程",
+      "type": "single",
+      "prompt": "每次部署后批量向量任务都可能失败，团队却只顾加内存，不跟踪模型和镜像版本。怎样改进流程最好？",
+      "options": [
+        "每周提高全部工作节点的资源上限",
+        "将错误链路和具体版本关联起来",
+        "关闭跨团队的告警分组",
+        "将所有任务迁到其他运行环境"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "把遥测数据与发布版本关联起来，可以区分是新版引入了问题，还是需求或容量变化所致，避免把反复出现的症状当成根因。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-008",
+      "domain": "process-optimization",
+      "objective": "分析并定义业务流程",
+      "type": "single",
+      "prompt": "两份 RAG 助手提案给出的节省金额不同，因为其中一份没算人工审核成本。应先纠正什么？",
+      "options": [
+        "只选择最便宜的 API",
+        "统一成本核算范围",
+        "去掉所有计算资源以外的费用",
+        "要求两份方案使用完全相同的硬件"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "总成本应涵盖可比较的工作范围，包括人工和共享服务。只有采用同一口径，才不会把持续发生的费用转嫁出去却误算为节省。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-009",
+      "domain": "implementation",
+      "objective": "指导团队顺利部署系统",
+      "type": "single",
+      "prompt": "迁移演练后记录数一致，但几个账户的余额不同。负责人应怎么做？",
+      "options": [
+        "一边重跑报表，一边切换流量",
+        "记录数相同就批准上线",
+        "降低记录抽样率",
+        "阻止上线并逐项核对数值"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "记录数相同不能证明内容正确。团队需要核对余额等必须保持一致的业务数据，取得充分证据，才能批准切换写入端。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-010",
+      "domain": "implementation",
+      "objective": "通过编程方式与 Google Cloud 交互",
+      "type": "single",
+      "prompt": "新推理后端需要修改生产路由，变更须由同事评审。哪份材料合适？",
+      "options": [
+        "针对目标环境生成的 Terraform 计划",
+        "本地模拟器显示的成功消息",
+        "未经评审的命令历史记录",
+        "上线后的控制台截图"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "针对目标生成的变更计划能说明拟修改的配置，便于批准前评审。实际在生产环境中的表现仍需通过受控验证来确认。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-011",
+      "domain": "operations-excellence",
+      "objective": "使用可观测性解决方案",
+      "type": "single",
+      "prompt": "标注团队报告只有一个地区下载训练数据集很慢。第一步测量什么最有用？",
+      "options": [
+        "按地区划分的用户实际延迟",
+        "每天汇总的对象数量",
+        "全球数据库 CPU 平均利用率",
+        "每月导出数据总量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按地理位置拆分用户实际感受到的延迟，有助于确定影响范围，查明全局平均值是否掩盖了局部网络或应用故障。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-diagnostic-012",
+      "domain": "operations-excellence",
+      "objective": "确保生产环境中的可靠性",
+      "type": "single",
+      "prompt": "检索服务还原后成功启动，但恢复出的最新一笔政策写入发生在中断前两小时。RPO 为 15 分钟。能得出什么结论？",
+      "options": [
+        "最近一次部署未通过健康检查",
+        "恢复点没有达标",
+        "可用性目标已经达到",
+        "恢复耗时没有达标"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "最新可恢复的已提交写入与中断时刻相差两小时，超过了允许丢失的 15 分钟数据。这个间隔衡量的是数据损失，而不是恢复服务所花的时间。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    }
+  ]
+}

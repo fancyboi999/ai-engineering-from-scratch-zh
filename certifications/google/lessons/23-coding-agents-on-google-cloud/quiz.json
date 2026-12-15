@@ -1,0 +1,78 @@
+{
+  "lesson": "23-coding-agents-on-google-cloud",
+  "title": "Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "无人值守的 CI 编程任务为什么要用临时 GKE 沙箱而非共享虚拟机？",
+      "options": [
+        "共享虚拟机会禁用 Claude Code 的 MCP 服务发现",
+        "隔离不可信构建，每个任务重置环境",
+        "沙箱能自动批准并合并 PR，无需人工评审",
+        "共享虚拟机无法安装 Python 编译器"
+      ],
+      "correct": 1,
+      "explanation": "独立的临时环境能隔离安装脚本和生成代码，避免不同任务之间泄露凭据或残留状态。"
+    },
+    {
+      "stage": "check",
+      "question": "交互式编程需要 VPC 边界管控，源码不能签出到本机。选哪项服务？",
+      "options": [
+        "BigQuery BI Engine",
+        "Cloud Storage 归档桶",
+        "Cloud Workstations",
+        "Memorystore for Redis"
+      ],
+      "correct": 2,
+      "explanation": "Cloud Workstations 提供 VPC 隔离、IAM 管控和集中管理源码的交互环境。"
+    },
+    {
+      "stage": "check",
+      "question": "给 Cloud Run 服务修补 SQL 注入后，哪项验证最有说服力？",
+      "options": [
+        "检查 PR 描述是否清楚概述了漏洞的成因",
+        "允许 agent 用行内注释忽略静态检查规则",
+        "确认处理函数所在文件的代码总行数减少",
+        "同一回归测试在修复前失败、修复后通过"
+      ],
+      "correct": 3,
+      "explanation": "同一测试从失败变成通过，才能说明问题得到修复，而非仅仅隐藏了警告。"
+    },
+    {
+      "stage": "check",
+      "question": "沙箱不限制外网访问，最大的安全风险是什么？",
+      "options": [
+        "恶意脚本或 prompt 注入可能导致源码外泄",
+        "运行单元测试时本地磁盘空间耗尽",
+        "agent 无法读取本地 Markdown 仓库规则",
+        "Cloud Trace 无法记录本地 shell 命令运行时长"
+      ],
+      "correct": 0,
+      "explanation": "被篡改的依赖或受诱导的命令可能把代码或秘密发往外部。"
+    },
+    {
+      "stage": "post",
+      "question": "让编程 agent 优化服务性能，合并时应要求什么证据？",
+      "options": [
+        "移除处理函数中的日志和追踪记录",
+        "可复现的前后基准对比和通过的功能单测",
+        "模型自评重构后的循环运行更快",
+        "不经灰度验证就直接将新版本部署至全部生产流量"
+      ],
+      "correct": 1,
+      "explanation": "通过基准实测延迟或内存是否改善，再用功能单元测试确保结果仍然正确。"
+    },
+    {
+      "stage": "post",
+      "question": "重构任务应如何为 Antigravity 或 Claude Code on Google Cloud 接入 MCP？",
+      "options": [
+        "修改 Python 文件时完全禁用 MCP 服务",
+        "把全部 MCP 服务替换为环境变量中的生产数据库明文密码",
+        "只开放查文档、读工单等本次所需的最小权限服务",
+        "为方便开发开放组织所有服务的写权限"
+      ],
+      "correct": 2,
+      "explanation": "缩小工具范围既限制出错影响，也让 agent 更容易选对工具。"
+    }
+  ]
+}

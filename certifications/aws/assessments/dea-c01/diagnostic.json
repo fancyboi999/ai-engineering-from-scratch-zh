@@ -1,0 +1,340 @@
+{
+  "id": "aws-dea-c01-diagnostic",
+  "version": 1,
+  "track": "aws-dea-c01",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "数据工程师助理级诊断测验",
+  "summary": "找出最需要优先练习的考试领域。这些原创情境题只给出练习的原始成绩，不是 AWS 换算分数。",
+  "timeLimitMinutes": 25,
+  "questions": [
+    {
+      "id": "dea-diagnostic-001",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.1 执行数据摄取",
+      "type": "single",
+      "prompt": "RAG 语料库每周日都要根据带版本的完整文件快照重建，不使用变更日志。哪种做法无需流消费者就能满足要求？",
+      "options": [
+        "让爬网程序替换表中的数据记录",
+        "按计划从快照批量加载数据",
+        "持续读取空数据流中的变更",
+        "从 API 审计轨迹提取源记录"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "完整快照配合每周一次的更新频率，适合批量摄取。爬网元数据、API 活动记录或者根本不存在的日志流都不能替代源快照。",
+      "references": [
+        "certifications/aws/lessons/175-dea-exam-blueprint",
+        "certifications/aws/lessons/176-batch-ingestion-and-cdc"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-002",
+      "domain": "data-store-management",
+      "objective": "2.1 选择数据存储",
+      "type": "single",
+      "prompt": "模型评估团队只需偶尔用 SQL 查询 S3 中每月的推理文件，不需要快速事务。哪种起步方案合适？",
+      "options": [
+        "用 IAM 角色名称作索引值",
+        "对每一列都发起一次键值查询",
+        "用 Athena 查询整理好的 S3 文件",
+        "将原始记录全部存为 CloudTrail 事件"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Athena 可以直接查询底层为对象存储的表，不必先把所有记录搬进事务系统。其他方案针对访问控制、审计或不符合需求的查询模式。",
+      "references": [
+        "certifications/aws/lessons/180-data-store-selection"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-003",
+      "domain": "operations-and-support",
+      "objective": "3.3 维护并监控数据流水线",
+      "type": "single",
+      "prompt": "嵌入工作流报告成功，但独立测量发现 RAG 助手提供的索引已落后一天。接下来查什么？",
+      "options": [
+        "对比已发布版本和暂存输出",
+        "延长监控窗口并关闭这次事故",
+        "假定所有读者的权限都正确",
+        "只检查工作进程的数量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "计算任务完成了，对外版本却没有更新。应该检查发布边界和使用者的访问路径，不能把进程成功等同于结果可用。",
+      "references": [
+        "certifications/aws/lessons/185-pipeline-observability"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-004",
+      "domain": "security-and-governance",
+      "objective": "4.1 应用身份认证机制",
+      "type": "single",
+      "prompt": "定时执行的特征作业目前使用开发人员的静态密钥读取获准对象。更好的默认做法是什么？",
+      "options": [
+        "用作业专属的受限角色获取临时凭据",
+        "给每名开发人员相同的加密密钥",
+        "把密钥放进读者看得见的作业参数",
+        "创建一个使用静态密钥的共享运维身份"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "专用角色让作业不必使用员工的凭据，还能限定临时访问范围。共享或嵌入静态凭据会增加暴露风险，也更难核实责任归属。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-005",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.2 转换与处理数据",
+      "type": "single",
+      "prompt": "两个推理事件生产者分别用毫秒和秒上报延迟，评估人员需要以毫秒精确求和。整理层应该怎么做？",
+      "options": [
+        "将所有缺失值转成实测零值",
+        "丢掉单位，原样保留两个数值",
+        "根据屏幕上数值的大小猜单位",
+        "在发布前按明确规则统一单位"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "明确的单位契约让结果可比较、可复现。数值大小不能可靠地说明单位，而用零替代缺失也会改变统计口径。",
+      "references": [
+        "certifications/aws/lessons/178-transform-and-publish",
+        "certifications/aws/lessons/189-retrieval-ready-documents"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-006",
+      "domain": "data-store-management",
+      "objective": "2.2 理解数据目录系统",
+      "type": "single",
+      "prompt": "分析师问，为昨天的推理文件登记数据目录，会不会自动产生一份供 SQL 查询的数据副本？哪个回答准确？",
+      "options": [
+        "表会自动创建一份仓库副本",
+        "爬网程序会复制每条记录到目录",
+        "目录只保存指向数据的元信息",
+        "目录会发布单独的对象备份"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "技术目录记录表结构和存储位置。处理或加载过程可能另行创建副本，但注册目录本身不会复制底层对象。",
+      "references": [
+        "certifications/aws/lessons/181-catalog-and-partitions"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-007",
+      "domain": "operations-and-support",
+      "objective": "3.4 确保数据质量",
+      "type": "single",
+      "prompt": "嵌入输入检查允许所有拒收数为零的批次通过。这次预期有 20 份文档，实际收到空批次。还缺少什么？",
+      "options": [
+        "核对预期输入的完整性断言",
+        "检查暂存区所有列是否都有名称",
+        "范围更宽的源端角色会话权限",
+        "统计当前打开的数据库会话数量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "拒收数为零只能说明已到达的记录没有被拒收。完整性断言还能检查所需输入是否真的送达，因此会阻止这次发布。",
+      "references": [
+        "certifications/aws/lessons/186-data-quality-gates",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-008",
+      "domain": "security-and-governance",
+      "objective": "4.2 应用授权机制",
+      "type": "single",
+      "prompt": "模型评估人员查询加密遥测数据，对象和表授权均已通过审核，但解密遭拒。应该检查哪一项？",
+      "options": [
+        "查询结果的存储保留期限",
+        "实际执行解密的主体对密钥的权限",
+        "表中各分区注册操作的时间间隔",
+        "报表看板面向公众显示的标题"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "解密是一层独立授权。应核实实际访问密钥的主体，不能假设目录或对象权限自动包含密钥使用权限。",
+      "references": [
+        "certifications/aws/lessons/187-data-access-and-encryption"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-009",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.3 编排数据流水线",
+      "type": "multiple",
+      "prompt": "夜间作业在发布时遇到文档明确允许重试的超时。哪两项措施能维持发布契约？",
+      "options": [
+        "把每次尝试提升为新数据集",
+        "即使缺少之前的校验也发布",
+        "限制重试次数和总时长",
+        "沿用同一个逻辑写入标识"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "重试预算限制处理暂时故障的代价，稳定的标识则让结果未知的写入可以核对。跳过校验或每次重试都发布会破坏发布流程。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-010",
+      "domain": "data-store-management",
+      "objective": "2.3 管理数据生命周期",
+      "type": "single",
+      "prompt": "归档嵌入快照节省了费用，但恢复时间超过 RAG 事故的恢复期限。怎样解决这项冲突？",
+      "options": [
+        "延长摄取任务的调度时间范围",
+        "给归档对象改用易读的名称",
+        "选择并测试更快的取回路径",
+        "延长保留期限，恢复流程不变"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "将数据保留得更久并不能让它更快可用。应在所选取回类别下执行恢复测试，确认实际耗时能达到目标。",
+      "references": [
+        "certifications/aws/lessons/182-data-lifecycle-and-warehouse-loading"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-011",
+      "domain": "operations-and-support",
+      "objective": "3.2 使用 AWS 服务分析数据",
+      "type": "single",
+      "prompt": "日报统计去重后的设备事件数，却把设备费与多条事件关联后才求和。如何修正费用虚高？",
+      "options": [
+        "用范围更大的分区过滤替换所有关联",
+        "先按设备把事件汇总为每台一行",
+        "舍弃费用与其他设备相同的设备",
+        "按不同的金额去重而不是按设备 ID"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "先按设备汇总事件才能恢复计划中的关联粒度。不同设备可能收取相同的费用，不能拿金额作为去重依据。",
+      "references": [
+        "certifications/aws/lessons/184-sql-and-query-efficiency"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-012",
+      "domain": "security-and-governance",
+      "objective": "4.4 准备审计日志",
+      "type": "multiple",
+      "prompt": "调查需要找出已记录的存储桶配置 API 调用者，以及工作进程拒收数据的决定。应查看哪两个来源？",
+      "options": [
+        "记录相应 API 操作的 CloudTrail",
+        "记录实际拒收操作的数据目录文档",
+        "记录 API 调用人的存储价格资料",
+        "记录拒收规则判断的结构化应用日志"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "CloudTrail 记录配置范围内的 API 活动，而应用日志说明工作进程自身的拒收决定。价格或表结构信息不能提供这两项事实。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-013",
+      "domain": "ingestion-and-transformation",
+      "objective": "1.4 应用编程概念",
+      "type": "multiple",
+      "prompt": "模型特征消费者重启后重放推理事件位置。样例应测试哪两项性质？",
+      "options": [
+        "出现未处理的缺口时检查点不前移",
+        "重复记录不会再次推进进度",
+        "写入失败总能让下一次写入获准",
+        "所有分片使用相同的末条记录编号"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "已提交的记录应能安全重放，缺失的工作不能被跳过。流的顺序和消费进度都属于明确声明的分区范围。",
+      "references": [
+        "certifications/aws/lessons/177-streaming-and-checkpoints"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-014",
+      "domain": "data-store-management",
+      "objective": "2.4 设计数据模型与数据模式演进方案",
+      "type": "multiple",
+      "prompt": "新版推理日志删除了两项评估程序必需的字段。哪两项做法能降低兼容性风险？",
+      "options": [
+        "暂时保留兼容旧版的数据表示",
+        "更改数据集名称但保留破坏性变更",
+        "用新发布版本验证旧查询",
+        "改用新版调度器隐藏字段变化"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "兼容表示为迁移争取时间，使用代表性查询可以验证读取效果。改名或更改调度方式不能修复已被破坏的读取契约。",
+      "references": [
+        "certifications/aws/lessons/183-schema-evolution-and-lineage"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-015",
+      "domain": "operations-and-support",
+      "objective": "3.1 使用 AWS 服务自动处理数据",
+      "type": "single",
+      "prompt": "定时作业必须等待文件检查通过后才能让仓库表可见。应该怎样控制这个顺序？",
+      "options": [
+        "另设一个比文件检查时间更晚的定时器",
+        "为已写入的文件设置新的生命周期类别",
+        "查询源端角色的 API 审计记录",
+        "编排依赖关系，明确要求检查成功"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "依赖检查能确保校验真正成功后才继续。定时器只能估计完成时间，不能区分校验受阻与校验成功。",
+      "references": [
+        "certifications/aws/lessons/179-orchestration-and-recovery"
+      ]
+    },
+    {
+      "id": "dea-diagnostic-016",
+      "domain": "security-and-governance",
+      "objective": "4.5 理解数据隐私与治理",
+      "type": "single",
+      "prompt": "源文档已经撤回，但共享的 RAG 索引仍在用它回答问题。撤回范围应包括什么？",
+      "options": [
+        "修改查询工具中旧记录的显示标签",
+        "保留旧索引直到某次无关的新导入",
+        "仅删除程序公开的索引说明文档",
+        "移除在线条目并核对重建所用副本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "派生索引及其重建输入都可能保留已撤回的材料。除了当前可见的产物，还要处理可能重新生成被删内容的副本。",
+      "references": [
+        "certifications/aws/lessons/188-audit-and-privacy",
+        "certifications/aws/lessons/199-rag-data-pipeline-capstone"
+      ]
+    }
+  ]
+}

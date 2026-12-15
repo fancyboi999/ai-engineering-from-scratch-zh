@@ -1,0 +1,78 @@
+{
+  "lesson": "56-data-layout-and-vector-stores",
+  "title": "规划数据湖布局并选择向量存储",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "用什么保留维修照片原件？",
+      "options": [
+        "Athena 查询计划",
+        "模型注册表中的条目",
+        "OpenSearch 中的向量",
+        "带版本的 S3 对象"
+      ],
+      "correct": 3,
+      "explanation": "应把实际图片保存在持久对象存储中。嵌入向量只是为检索派生的表示，无法还原原件或其元数据。"
+    },
+    {
+      "stage": "check",
+      "question": "分析师主要按开票月份过滤。怎样减少扫描字节数？",
+      "options": [
+        "按开票月份分区",
+        "按上传者姓名排序",
+        "将行存成图片",
+        "按发票 UUID 分区"
+      ],
+      "correct": 0,
+      "explanation": "让分区键匹配常用的有界查询条件，引擎就能在扫描前排除无关文件。按唯一发票 ID 分区会产生许多小分区，也不匹配月份范围查询。"
+    },
+    {
+      "stage": "check",
+      "question": "过滤结果必须链接到获批条款。每条向量记录要保留什么？",
+      "options": [
+        "仅保留相似度分数",
+        "源版本和对象 ID",
+        "随机重载时间戳和 ID",
+        "仅保留向量维度"
+      ],
+      "correct": 1,
+      "explanation": "稳定的源 ID 和版本能把向量与回答实际使用的证据对应起来。重建索引后，分数和向量形状都无法证明来源。"
+    },
+    {
+      "stage": "check",
+      "question": "已有关系型产品表要和向量匹配结果联表。哪个方案适合？",
+      "options": [
+        "Kinesis Data Streams",
+        "Glue DataBrew",
+        "搭配 pgvector 的 RDS",
+        "SageMaker Model Monitor"
+      ],
+      "correct": 2,
+      "explanation": "采用兼容 pgvector 的 RDS for PostgreSQL，可把向量和关系型产品数据放在一起，沿用筛选条件和联表查询。数据流和监控工具无法回答这类查询。"
+    },
+    {
+      "stage": "post",
+      "question": "扫描上限为 32 MB，最多可扫描几个 4 MB 的分区？",
+      "options": [
+        "4",
+        "16",
+        "12",
+        "8"
+      ],
+      "correct": 3,
+      "explanation": "8 个分区各占 4 MB，刚好耗尽预算。真实表的压缩或列投影会改变实测字节数。"
+    },
+    {
+      "stage": "post",
+      "question": "什么不能和检索元数据过滤混为一谈？",
+      "options": [
+        "底层对象访问授权",
+        "原始文件的平均大小",
+        "查询附带的标签",
+        "表中确切的分区数量"
+      ],
+      "correct": 0,
+      "explanation": "元数据过滤只缩小搜索结果范围，不能替代在身份边界对索引、权威对象或服务端点实施的访问控制。"
+    }
+  ]
+}

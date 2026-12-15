@@ -1,0 +1,78 @@
+{
+  "lesson": "68-foundation-model-hosting-and-capacity",
+  "title": "选择基础模型托管方式并规划容量",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "使用 Bedrock Custom Model Import 前必须核实什么？",
+      "options": [
+        "应用菜单的排列顺序",
+        "原端点分到的流量比例",
+        "支持的模型架构与产物",
+        "只看模型标签上标注的参数量"
+      ],
+      "correct": 2,
+      "explanation": "托管导入路径有文档规定的兼容性限制。拥有模型或知道大小，并不能证明服务可以托管这些产物。"
+    },
+    {
+      "stage": "check",
+      "question": "外部训练的权重已确认兼容。哪种方式允许控制推理容器？",
+      "options": [
+        "通过 Athena 读取权重",
+        "把权重存成 prompt",
+        "向 CloudWatch 发布训练日志",
+        "用 SageMaker AI 托管部署"
+      ],
+      "correct": 3,
+      "explanation": "SageMaker AI 托管支持用受管的推理配置和容器提供兼容模型的预测服务。仅存放对象和日志并不能提供推理。"
+    },
+    {
+      "stage": "check",
+      "question": "凭什么决定是否购买预置吞吐量？",
+      "options": [
+        "测量现有配额下的持续需求",
+        "只比较模型的上下文窗口",
+        "按可能出现的最长输入做决定",
+        "忽略历史利用率和突发流量"
+      ],
+      "correct": 0,
+      "explanation": "要看稳定需求、限流影响和服务实际支持的容量。单看上下文大小不能证明值得固定投入。"
+    },
+    {
+      "stage": "check",
+      "question": "测试 GPU 显存时，除了请求数还要看什么？",
+      "options": [
+        "只看公开端点 URL 的拼写",
+        "token 长度和有效批大小",
+        "术语表中的标签总数",
+        "只看训练所用的优化器"
+      ],
+      "correct": 1,
+      "explanation": "活跃序列和批次形状都会影响推理显存。要测量代表性的 prompt 和生成结果，不能只靠并发数估算。"
+    },
+    {
+      "stage": "post",
+      "question": "16 GB 的练习容量能容纳多少个活跃请求？",
+      "options": [
+        "8",
+        "16",
+        "10",
+        "11"
+      ],
+      "correct": 2,
+      "explanation": "权重占 8 GB，10 个请求另占 7.5 GB。再加第 11 个请求，总数就会达到 16.25 GB。"
+    },
+    {
+      "stage": "post",
+      "question": "允许跨区域推理路由前需要做什么？",
+      "options": [
+        "默认每个请求都留在同一区域",
+        "把 prompt 预算调大到固定值",
+        "停用所有路由请求的监控",
+        "核实获准的目的地和数据驻留要求"
+      ],
+      "correct": 3,
+      "explanation": "请求可能按所选配置路由到其他区域。启用前应确认数据驻留要求和服务支持的路由策略。"
+    }
+  ]
+}

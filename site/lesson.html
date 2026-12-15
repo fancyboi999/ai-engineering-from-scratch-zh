@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
-  <link rel="stylesheet" href="certifications.css?v=20261106a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="certifications.css?v=20261215a">
   <link rel="stylesheet" href="highlights.css?v=20261026a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261026a">
   <link rel="stylesheet" href="code.css?v=20261106a">
@@ -48,6 +48,16 @@
       z-index: 9999;
       transition: width 0.05s linear;
       width: 0%;
+    }
+
+    @supports (animation-timeline: scroll(root)) {
+      .scroll-progress {
+        width: 100%;
+        transform-origin: left;
+        animation: read-lesson linear both;
+        animation-timeline: scroll(root);
+      }
+      @keyframes read-lesson { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     }
 
     .lesson-layout {
@@ -231,7 +241,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      padding: 56px 32px 96px;
+      padding: 34px 32px 96px;
     }
 
     .lesson-hub-links {
@@ -809,31 +819,62 @@
       text-align: left;
     }
 
+    .lesson-location {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+      font: 500 0.78rem/1.45 var(--font-mono);
+    }
+
+    .lesson-location a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--rule-soft);
+    }
+
+    .lesson-location a:hover { color: var(--blueprint); }
+    .lesson-jump { display: none; }
+    @media (max-width: 1279px) {
+      .lesson-jump {
+        display: flex;
+        align-items: stretch;
+        max-width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--rule-soft);
+      }
+      .lesson-jump select, .lesson-jump button {
+        min-width: 0;
+        padding: 8px;
+        min-height: 42px;
+        font: inherit;
+        background: transparent;
+        color: var(--ink);
+        border: 0;
+        border-radius: 0;
+      }
+      .lesson-jump select { width: 200px; font-size: 1rem; }
+      .lesson-jump button { min-width: 44px; border-left: 1px solid var(--rule-soft); color: var(--blueprint); cursor: pointer; }
+    }
+
     .lesson-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 28px;
-      padding: 14px 0;
-      border-top: 1px solid var(--rule-soft);
-      border-bottom: 1px solid var(--rule-soft);
+      gap: 5px 20px;
+      margin: 0 0 16px;
     }
 
     .lesson-meta-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border: 1px solid var(--rule-soft);
+      font: 0.95rem/1.5 var(--font-body);
       color: var(--ink-soft);
-      background: transparent;
     }
 
-    .lesson-meta-tag.time-tag {
-      border-color: var(--blueprint);
-      color: var(--blueprint);
-      background: var(--blueprint-tint);
+    .lesson-meta-tag strong {
+      margin-right: 2px;
+      color: var(--ink);
     }
 
     .lesson-action-panel {
@@ -2718,8 +2759,12 @@
     }
 
     @media (max-width: 768px) {
-      .lesson-main { padding: 56px 16px 60px; }
+      .lesson-main { padding: 22px 16px 80px; }
       .lesson-action-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+      .lesson-location { margin-bottom: 12px; }
+      .lesson-jump { width: 100%; }
+      .lesson-jump select { flex: 1; }
+      .lesson-meta { gap: 4px 16px; }
       .lesson-action-panel.is-collapsed .lesson-action-head { display: flex; flex-wrap: wrap; }
       .lesson-action-loop { grid-template-columns: minmax(0, 1fr); }
       .lesson-action-step {
@@ -3122,7 +3167,7 @@
     <aside class="toc-sidebar" id="tocSidebar" aria-hidden="true"></aside>
   </div>
 
-  <script src="md-render.js?v=24a60f8894b6"></script>
+  <script src="md-render.js?v=430757f70e3b"></script>
   <script src="build-meta.js?v=20261106a"></script>
   <script src="data.js?v=b68ff1f4cfda"></script>
   <script>
@@ -3138,16 +3183,16 @@
 
       window.__AIFS_CERTIFICATION_DATA_READY = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = 'certification-data.js?v=4c4decc5401b';
+        script.src = 'certification-data.js?v=d054d7a59024';
         script.onload = resolve;
         script.onerror = function () { reject(new Error('certification-data.js 加载失败')); };
         document.head.appendChild(script);
       });
     }());
   </script>
-  <script src="content-source.js?v=20261012a"></script>
+  <script src="content-source.js?v=fa6a068cbde3"></script>
   <script src="playground-loader.js?v=4c51400329e1"></script>
-  <script src="progress.js?v=faa15b0852d1"></script>
+  <script src="progress.js?v=9a3ded0eaf67"></script>
   <script src="start-guide.js?v=f6929198a08c"></script>
   <script src="next-step.js?v=1e0f23d50e19"></script>
   <script src="highlights-anchor.js?v=33623843003c"></script>
@@ -3274,11 +3319,11 @@
     });
     window._mermaidReady = mermaid;
   </script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
   <script src="lesson-figures.js?v=9ed45625eaea"></script>
   <script src="code-copy.js?v=20261106a" defer></script>
-  <script src="figure-manifest.js?v=e73e1e2c4fe2"></script>
+  <script src="figure-manifest.js?v=83a0d64faf82"></script>
   <script src="figures-manifest.js?v=1a84a933cdad"></script>
   <script>
     (function () {
@@ -3378,6 +3423,7 @@
       var embeddedLesson = readEmbeddedLesson();
       var certificationTrack = null;
       var certificationOriginTrack = null;
+      var certificationFoundation = null;
       var certificationLesson = null;
       var certificationMode = false;
       var certificationSupplementalMode = false;
@@ -3754,12 +3800,17 @@
             certificationOriginTrack = requestedTrack;
           }
         }
-        if (!certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
+        certificationFoundation = !certificationTrack && !certificationOriginTrack && certificationLesson && Array.isArray(certs.programs)
+          ? certs.programs.find(function (program) {
+            var paths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+            return program.id === certificationLesson.programId && Array.isArray(paths) && paths.includes(lessonPath);
+          }) || null : null;
+        if (!certificationTrack && !certificationOriginTrack && !certificationFoundation && certificationLesson && Array.isArray(certificationLesson.trackIds)) {
           certificationTrack = findCertificationTrack(certificationLesson.trackIds[0]);
         }
         certificationMode = !!(certificationTrack && certificationTrackContains(certificationTrack, lessonPath));
         certificationSupplementalMode = !!(certificationOriginTrack && !certificationMode);
-        learningPath = !certificationMode && !certificationSupplementalMode
+        learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation
           ? findLearningPath(requestedLearningPathId)
           : null;
         learningPathMode = !!(learningPath && learningPathContains(learningPath, lessonPath));
@@ -3771,12 +3822,14 @@
           document.documentElement.dir = 'ltr';
         }
 
-        if (certificationMode) {
-          for (var ci = 0; ci < certificationTrack.lessons.length; ci++) {
-            var certRef = certificationTrack.lessons[ci];
+        if (certificationMode || certificationFoundation) {
+          var certRefs = certificationMode ? certificationTrack.lessons : certificationFoundation.sharedLessons || certificationFoundation.plannedLessons;
+          for (var ci = 0; ci < certRefs.length; ci++) {
+            var certRef = certRefs[ci];
             var certPath = certificationRefPath(certRef);
             if (!certPath) continue;
             var embedded = certs.lessonsByPath[certPath] || null;
+            if (certificationFoundation && (!embedded || embedded.programId !== certificationFoundation.id)) continue;
             var core = embedded ? null : phaseLessonForPath(certPath);
             var display = embedded || (core && core.lesson) || {};
             flatLessons.push({
@@ -3913,14 +3966,19 @@
           return;
         }
 
-        if (certificationMode) {
-          var certHtml = '<div class="sidebar-phase-nav"><a href="certification.html?id=' + encodeURIComponent(certificationTrack.id) + '">&larr; 返回 ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || '认证路线') + '</a></div>';
-          certHtml += '<div class="sidebar-phase-header">' + escapeHtml(certificationTrack.examCode || '认证') + ' · ' + escapeHtml(certificationTrack.shortName || certificationTrack.credential || certificationTrack.title || '备考路线') + '</div>';
+        if (certificationMode || certificationFoundation) {
+          var certHtml = certificationMode
+            ? '<div class="sidebar-phase-nav"><a href="/certification?id=' + encodeURIComponent(certificationTrack.id) + '">&larr; 返回 ' + escapeHtml(certificationTrack.examCode || certificationTrack.shortName || '认证路线') + '</a></div>'
+            : '<div class="sidebar-phase-nav"><a href="certifications.html">&larr; 返回全部认证路线</a></div>';
+          var certTitle = certificationMode
+            ? (certificationTrack.examCode || '认证') + ' · ' + (certificationTrack.shortName || certificationTrack.credential || certificationTrack.title || '备考路线')
+            : (certificationFoundation.shortName || certificationFoundation.name) + ' · 共享基础课';
+          certHtml += '<div class="sidebar-phase-header">' + escapeHtml(certTitle) + '</div>';
           for (var ci = 0; ci < flatLessons.length; ci++) {
             var certLesson = flatLessons[ci];
             var certActive = certLesson.path === lessonPath;
             var certProgress = lessonProgressClass(certLesson.path, true);
-            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="lesson?path=' + encodeURIComponent(certLesson.path) + '&track=' + encodeURIComponent(certificationTrack.id) + '">';
+            certHtml += '<a class="sidebar-lesson-link' + (certActive ? ' active' : '') + '" href="' + lessonHref(certLesson.path) + (certificationMode ? '&track=' + encodeURIComponent(certificationTrack.id) : '') + '">';
             certHtml += '<span class="sidebar-lesson-dot ' + certProgress + '"></span>';
             certHtml += escapeHtml(certLesson.lessonName) + '</a>';
           }
@@ -4061,6 +4119,7 @@
       }
 
       function initScrollProgress() {
+        if (window.CSS && CSS.supports('animation-timeline: scroll(root)')) return;
         var bar = document.getElementById('scrollProgress');
         if (!bar) return;
         window.addEventListener('scroll', function () {
@@ -4207,7 +4266,7 @@
         var el = document.getElementById('lessonContent');
         disposeRenderedLesson(el);
         var contextTrack = certificationContextTrack();
-        var backHref = contextTrack ? 'certification.html?id=' + encodeURIComponent(contextTrack.id) : 'index.html';
+        var backHref = contextTrack ? '/certification?id=' + encodeURIComponent(contextTrack.id) : '/';
         var backText = contextTrack ? '返回认证路线' : '返回首页';
         el.innerHTML = '<div class="lesson-error"><h2>' + title + '</h2><p>' + msg + '</p><a href="' + backHref + '" class="btn btn-primary">' + backText + '</a></div>';
       }
@@ -4345,7 +4404,6 @@
           : ' - AI Engineering from Scratch');
         updateLessonSeo(extractTitle(md), md);
 
-        renderLessonActionPanel(el.querySelector('.lesson-article'));
         enhanceLesson();
       }
 
@@ -4440,7 +4498,7 @@
 
       // 预渲染与运行时课程都经过 enhanceLesson，下一步卡片只挂一次。
       function renderLessonNextStep(article) {
-        if (!article || certificationMode || learningPathMode || !window.AIFSNextStep) return;
+        if (!article || certificationMode || certificationFoundation || learningPathMode || !window.AIFSNextStep) return;
         if (article.querySelector('.lesson-next-step')) return;
         var mount = document.createElement('div');
         mount.className = 'next-step next-step--compact lesson-next-step';
@@ -4527,8 +4585,7 @@
           try { window.localStorage.setItem('aifs:lesson-checklist-open', next ? '1' : '0'); } catch (_) {}
         });
 
-        var metaTags = article.querySelectorAll('.lesson-meta-tag');
-        var anchor = metaTags.length ? metaTags[metaTags.length - 1] : article.querySelector('.learning-objectives, .motto, h1');
+        var anchor = article.querySelector('.lesson-meta') || article.querySelector('.learning-objectives, .motto, h1');
         if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
         else article.insertBefore(panel, article.firstChild);
 
@@ -4648,6 +4705,13 @@
       function enhanceLesson() {
         var el = document.getElementById('lessonContent');
         var article = el && el.querySelector('.lesson-article');
+        var facts = article ? article.querySelectorAll(':scope > .lesson-meta-tag') : [];
+        if (facts.length) {
+          var meta = document.createElement('div');
+          meta.className = 'lesson-meta';
+          facts[0].before(meta);
+          facts.forEach(function (fact) { meta.appendChild(fact); });
+        }
         if (article && !article.querySelector('#lessonActionPanel')) renderLessonActionPanel(article);
         addPlaygroundRunButtons(article);
         renderLessonNextStep(article);
@@ -4783,6 +4847,38 @@
       }
       // ──────────────────────────────────────────────────────────
 
+      function addLessonLocation(article, sidebar) {
+        var entry = flatLessons[currentLessonIndex];
+        var nav = document.createElement('nav');
+        nav.className = 'lesson-location';
+        nav.setAttribute('aria-label', '课程导航');
+        nav.setAttribute('data-markdown-ignore', '');
+        if (entry && entry.phaseId != null) {
+          var phase = document.createElement('a');
+          phase.href = '/catalog.html?phase=' + encodeURIComponent(entry.phaseId);
+          phase.textContent = '阶段 ' + String(entry.phaseId).padStart(2, '0') + ' / ' + entry.phaseName;
+          nav.appendChild(phase);
+        }
+        var links = sidebar.querySelectorAll('.toc-link:not([data-toc-id="lessonActionTitle"])');
+        if (links.length) {
+          var jump = document.createElement('form');
+          jump.className = 'lesson-jump';
+          jump.innerHTML = '<select required aria-label="跳转到章节"><option value="">本页目录</option></select><button type="submit">前往</button>';
+          var select = jump.querySelector('select');
+          links.forEach(function (link, index) {
+            select.add(new Option(link.textContent, String(index)));
+          });
+          jump.addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (select.value !== '') links[Number(select.value)].click();
+          });
+          nav.appendChild(jump);
+        }
+        var previous = article.previousElementSibling;
+        if (previous && previous.classList.contains('lesson-location')) previous.remove();
+        if (nav.childElementCount) article.before(nav);
+      }
+
       function buildTOC() {
         var sidebar = document.getElementById('tocSidebar');
         if (!sidebar) return;
@@ -4866,6 +4962,7 @@
           });
         });
 
+        addLessonLocation(article, sidebar);
         initScrollspy(headings, sidebar);
       }
 
@@ -6917,7 +7014,7 @@
           return;
         }
 
-        if (currentLessonIndex < 0 || typeof PHASES === 'undefined') return;
+        if (certificationFoundation || currentLessonIndex < 0 || typeof PHASES === 'undefined') return;
 
         var panel = document.createElement('div');
         panel.className = 'ai-panel ai-panel--path';
@@ -7000,7 +7097,7 @@
       function renderContinuePanel(container) {
         if (currentLessonIndex < 0) return;
 
-        if (certificationMode) {
+        if (certificationMode || certificationFoundation) {
           var certContinue = document.createElement('div');
           certContinue.className = 'ai-panel ai-panel--continue';
           var certNext = null;
@@ -7010,8 +7107,8 @@
           var certContinueHtml = '<div class="ai-panel-header"><div class="ai-panel-icon">N</div><div class="ai-panel-title">继续认证备考</div></div><div class="continue-panel">';
           if (!certNext) certContinueHtml += '<div class="phase-finished">你已到达这条学习路线的末尾。</div>';
           certContinueHtml += '<div class="continue-links">';
-          if (certNext) certContinueHtml += '<a class="continue-link" href="/lesson?path=' + encodeURIComponent(certNext.path) + '&track=' + encodeURIComponent(certificationTrack.id) + '">下一节：' + escapeHtml(certNext.lessonName) + '</a>';
-          certContinueHtml += '<a class="continue-link" href="certification.html?id=' + encodeURIComponent(certificationTrack.id) + '">路线概览与练习</a>';
+          if (certNext) certContinueHtml += '<a class="continue-link" href="' + lessonHref(certNext.path) + (certificationMode ? '&track=' + encodeURIComponent(certificationTrack.id) : '') + '">下一节：' + escapeHtml(certNext.lessonName) + '</a>';
+          if (certificationMode) certContinueHtml += '<a class="continue-link" href="/certification?id=' + encodeURIComponent(certificationTrack.id) + '">路线概览与练习</a>';
           certContinueHtml += '<a class="continue-link" href="certifications.html">全部认证路线</a></div>';
           certContinueHtml += '<div class="continue-callout">练习结果是课程百分比，不是官方换算分数。请用它定位下一项需要补强的领域。</div></div>';
           certContinue.innerHTML = certContinueHtml;
@@ -7045,7 +7142,7 @@
 
         html += '<div class="continue-links">';
 
-        html += '<a class="continue-link" href="catalog.html?phase=' + encodeURIComponent(phase.id) + '">浏览阶段 ' + String(phase.id).padStart(2, '0') + ' 的全部课程</a>';
+        html += '<a class="continue-link" href="/catalog.html?phase=' + encodeURIComponent(phase.id) + '">浏览阶段 ' + String(phase.id).padStart(2, '0') + ' 的全部课程</a>';
         html += '<a class="continue-link" href="catalog.html">完整课程表</a>';
         html += '</div>';
 

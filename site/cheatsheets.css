@@ -720,8 +720,8 @@
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .cs-search-count {
@@ -883,6 +883,16 @@
   opacity: 0.7;
 }
 
+.cs-track-menu summary {
+  width: fit-content;
+  padding: 12px 0;
+  font: 0.87rem var(--font-mono);
+  color: var(--blueprint);
+  cursor: pointer;
+}
+
+.cs-search-count:empty, .cs-filter-count:empty { display: none; }
+.cs-index-section { scroll-margin-top: var(--header-offset); }
 .cs-track-nav {
   display: flex;
   flex-wrap: wrap;
@@ -897,8 +907,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 4px 0;
+  min-height: 44px;
+  padding: 10px 0;
   color: var(--ink);
 }
 

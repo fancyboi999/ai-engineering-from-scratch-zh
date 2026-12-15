@@ -1,0 +1,79 @@
+{
+  "lesson": "241-organization-logging-and-log-troubleshooting",
+  "title": "组织日志记录与排查",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪类 CloudTrail 事件记录 S3 对象删除？",
+      "options": [
+        "Insights 事件",
+        "网络活动事件",
+        "管理事件",
+        "数据事件"
+      ],
+      "correct": 3,
+      "explanation": "DeleteObject 等对象级操作属于数据事件，需要主动选择才会记录。"
+    },
+    {
+      "stage": "check",
+      "question": "CloudTrail 日志文件完整性验证提供什么？",
+      "options": [
+        "自动把日志复制到其他区域",
+        "能检测日志是否改变的摘要文件",
+        "用 KMS 密钥加密日志文件",
+        "API 调用被拒绝时的告警"
+      ],
+      "correct": 1,
+      "explanation": "完整性验证会写入摘要文件，据此可以判断已投递的日志文件是否被修改或删除。"
+    },
+    {
+      "stage": "check",
+      "question": "跟踪开始使用 KMS 密钥后，日志停止投递。检查完存储桶策略，接下来应先看什么？",
+      "options": [
+        "密钥策略是否允许 CloudTrail 使用密钥",
+        "跟踪是否为该存储桶选择了数据事件",
+        "VPC 是否有 S3 网关端点",
+        "存储桶是否开启 S3 版本控制"
+      ],
+      "correct": 0,
+      "explanation": "启用加密之后，CloudTrail 必须获准使用对应密钥。缺少密钥权限会导致投递中断。"
+    },
+    {
+      "stage": "check",
+      "question": "想查明失陷实例解析过哪些域名，应该看什么？",
+      "options": [
+        "CloudWatch Logs 指标筛选器",
+        "实例所在子网的 VPC 流日志",
+        "CloudTrail 管理事件",
+        "Route 53 Resolver 查询日志"
+      ],
+      "correct": 3,
+      "explanation": "Resolver 查询日志记录来自 VPC 的 DNS 查询，流日志只记录 IP 流量元数据而非域名。"
+    },
+    {
+      "stage": "post",
+      "question": "Security Lake 为什么要按 OCSF 规范化数据？",
+      "options": [
+        "阻止服务写入原始日志",
+        "取代 CloudTrail 成为 API 日志",
+        "查询能通过公共字段关联多个来源",
+        "用同一把 KMS 密钥加密所有来源"
+      ],
+      "correct": 2,
+      "explanation": "OCSF 为不同来源提供统一结构，分析工具由此可以按一致方式关联和筛选数据。"
+    },
+    {
+      "stage": "post",
+      "question": "审计要求流日志保留一年，但日志组只保留 90 天。如何解决？",
+      "options": [
+        "让跟踪记录数据事件",
+        "让跟踪覆盖所有区域",
+        "延长该日志组的保留期",
+        "启用日志文件完整性验证"
+      ],
+      "correct": 2,
+      "explanation": "保留期按日志组设置，其他选项都不能改变流日志的保存时长。"
+    }
+  ]
+}

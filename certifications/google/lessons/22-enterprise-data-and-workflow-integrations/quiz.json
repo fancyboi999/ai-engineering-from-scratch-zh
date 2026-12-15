@@ -1,0 +1,78 @@
+{
+  "lesson": "22-enterprise-data-and-workflow-integrations",
+  "title": "在 Google Cloud 上集成企业数据与工作流",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "agent 查询企业保密文档时，应在哪里过滤访问权限？",
+      "options": [
+        "在客户端界面折叠私密内容所在区域",
+        "在系统 prompt 里要求模型不透露受限企业资料",
+        "检索层查询时按调用者身份和 ACL 筛选",
+        "生成后用正则表达式遮掉人名"
+      ],
+      "correct": 2,
+      "explanation": "片段进入上下文前就要过滤，避免 prompt 注入或摘要泄露越权信息。"
+    },
+    {
+      "stage": "check",
+      "question": "Gemini Enterprise Agent Platform 中，Vertex AI Vector Search 2.0 更名为什么？",
+      "options": [
+        "Agent Runtime",
+        "Cloud Storage",
+        "Agent Search",
+        "Agent Retrieval"
+      ],
+      "correct": 3,
+      "explanation": "Google 的产品更名对照表把 Vertex AI Vector Search 2.0 对应到 Agent Retrieval。"
+    },
+    {
+      "stage": "check",
+      "question": "agent 需要从 20 TB 的 BigQuery 表中读取季度收入。哪种接入最安全？",
+      "options": [
+        "注册参数化 MCP 工具，限制分区和扫描字节数",
+        "让 LLM 以项目所有者账号执行任意 SQL",
+        "把原始账单行放进系统 prompt，方便模型直接查询",
+        "把全部数据导入每年更新一次的向量索引"
+      ],
+      "correct": 0,
+      "explanation": "参数化工具结合分区条件、租户约束和计费字节上限，可减少 SQL 注入、跨租户泄露和费用失控的风险。"
+    },
+    {
+      "stage": "check",
+      "question": "自建 RAG 流程为什么要在初次向量检索后重排？",
+      "options": [
+        "用相似度阈值取代查询时的 ACL 检查",
+        "提高送入上下文的前 k 个片段的准确率",
+        "原始 PDF 更新后就无需再更新向量索引",
+        "直接把 Cloud Storage 视频转为 BigQuery 表"
+      ],
+      "correct": 1,
+      "explanation": "重排针对具体问题重新给候选项打分，减少模型收到的无关内容。"
+    },
+    {
+      "stage": "post",
+      "question": "检索片段为什么要包含 source_uri、updated_at 和 acl_scope？",
+      "options": [
+        "让 BigQuery 从调用者个人配额中扣除费用",
+        "让向量检索服务在后续上传时跳过向量生成",
+        "供下游核验出处、时效和访问权限范围",
+        "索引里没有匹配的文档时让模型编造引用"
+      ],
+      "correct": 2,
+      "explanation": "代码和评审人员能据此识别过期文档、核验引用和审计权限边界。"
+    },
+    {
+      "stage": "post",
+      "question": "何时更适合选 Agent Search，而非自建 Vector Search 检索流程？",
+      "options": [
+        "没有企业文档，只需调用数学函数",
+        "查询要在 Cloud SQL 上执行多表事务",
+        "需要在裸机 GPU 上运行自定义 C++ 近邻搜索内核",
+        "托管文档索引和按权限提供依据就能满足需求"
+      ],
+      "correct": 3,
+      "explanation": "Agent Search 提供托管索引、事实依据和 ACL 支持，团队不必自行维护检索流程。"
+    }
+  ]
+}

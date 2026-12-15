@@ -1,0 +1,78 @@
+{
+  "lesson": "05-responsible-ai-and-data-governance",
+  "title": "用负责任的 AI、隐私控制和 SAIF 治理 AI 系统",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为 AI 工作流准备企业记录时，数据匿名化和假名化的关键差别是什么？",
+      "options": [
+        "假名化会立即删除所有数据列",
+        "两者都要求在公开云存储桶里公布客户姓名",
+        "匿名化不可逆，假名化可以还原",
+        "匿名化只适用于图片，假名化适用于音频"
+      ],
+      "correct": 2,
+      "explanation": "匿名化不可逆地去掉身份关联。假名化用代号替换标识，借助另行保护的映射关系可以还原。"
+    },
+    {
+      "stage": "check",
+      "question": "Google 的哪个框架以六大核心要素保护 AI 系统，涵盖基础设施、检测、自动化、平台控制和业务风险？",
+      "options": [
+        "用于发现开放模型的 Model Garden 目录",
+        "多步企业文档摘要的 prompt 链工作流",
+        "剔除低概率长尾 token 的核采样（top-p）",
+        "Google 安全 AI 框架（SAIF）"
+      ],
+      "correct": 3,
+      "explanation": "Google 的 SAIF 针对 AI 威胁及其所在业务流程定义了六个核心安全要素。"
+    },
+    {
+      "stage": "check",
+      "question": "安全架构师需要集中查看 Google Cloud AI 工作负载的云配置错误、漏洞和当前威胁。最适合用什么工具？",
+      "options": [
+        "Security Command Center",
+        "用于定制备忘录的 Google Workspace Gems",
+        "用于组织客服回复的零样本角色提示",
+        "为营销活动生成横幅的 Imagen 创作端点"
+      ],
+      "correct": 0,
+      "explanation": "Security Command Center 在 Google Cloud 上集中提供安全态势管理、漏洞发现和威胁检测。"
+    },
+    {
+      "stage": "check",
+      "question": "试点时为方便测试 prompt 和上传文件，给每个分析师授予了项目 Owner 权限。这违反哪项治理原则？",
+      "options": [
+        "为高清品牌视觉设置扩散模型加噪计划",
+        "IAM 的最小权限原则",
+        "保持金融 prompt 中思维链的清晰度",
+        "按长视频和音频大小配置多模态上下文窗口"
+      ],
+      "correct": 1,
+      "explanation": "项目 Owner 权限过大，违反最小权限原则，会无谓地扩大凭据泄露或误操作的影响范围。"
+    },
+    {
+      "stage": "post",
+      "question": "招聘筛选助手用十年的历史评估训练，系统性地将新办高校中符合条件的候选人排在更低位置。暴露了什么风险？",
+      "options": [
+        "token 上限过小导致输出截断",
+        "缺少公开天气更新导致知识过时",
+        "历史数据偏见造成不同求职群体间的不公平",
+        "跨区域预配 TPU 引发硬件时延激增"
+      ],
+      "correct": 2,
+      "explanation": "有偏差的历史数据会再现不公平待遇，需要审计数据集、分组做公平性测试并明确人工责任。"
+    },
+    {
+      "stage": "post",
+      "question": "哪组措施最能让客户福利助手具备透明度、可解释性和明确的责任归属？",
+      "options": [
+        "不做访问控制就把原始客户记录复制到共享 prompt",
+        "隐瞒 AI 使用情况并禁用全部审计日志",
+        "提高采样温度、移除安全过滤并跳过审计",
+        "披露 AI 使用情况、展示来源引用并指定负责人"
+      ],
+      "correct": 3,
+      "explanation": "披露 AI 使用情况带来透明度，引用和理由支持解释，指定具体负责人则明确了责任。"
+    }
+  ]
+}

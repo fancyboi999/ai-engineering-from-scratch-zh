@@ -1,0 +1,229 @@
+{
+  "id": "google-pmle",
+  "slug": "pmle",
+  "examCode": "PMLE",
+  "credential": "Google Cloud Professional Machine Learning Engineer（机器学习工程师专业级）",
+  "shortName": "机器学习工程师专业级",
+  "level": "专业级",
+  "accent": "blue",
+  "summary": "在 Google Cloud 上选择、训练、发布和监控预测式与生成式 AI 模型。各考点占比采用 Google 公布的近似值，因此合计为 101%。",
+  "audience": "负责保障 Google Cloud 生产级 AI 系统可靠性的机器学习工程师、应用数据科学家和平台工程师。",
+  "recommendedExperience": [
+    "Google 建议具备至少 3 年行业经验，其中至少 1 年使用 Google Cloud 设计和管理解决方案",
+    "没有硬性先修要求"
+  ],
+  "exam": {
+    "items": 55,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "languages": [
+      "英语",
+      "日语"
+    ],
+    "format": "选择题（50～60 题）",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "截至 2026 年 6 月 1 日的英文版标准考试指南",
+    "effective": "2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf"
+  },
+  "domains": [
+    {
+      "id": "low-code-ai",
+      "name": "设计低代码 AI 解决方案",
+      "weight": 13,
+      "objectives": [
+        "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+        "使用 Google Cloud AI API 和基础模型构建 AI 解决方案"
+      ]
+    },
+    {
+      "id": "data-and-model-collaboration",
+      "name": "通过团队内外协作管理数据和模型",
+      "weight": 16,
+      "objectives": [
+        "探索、预处理并治理机器学习数据与特征",
+        "使用纳入治理范围的笔记本开发模型原型",
+        "跟踪、比较和评估机器学习实验及制品"
+      ]
+    },
+    {
+      "id": "training-at-scale",
+      "name": "将原型扩展为可规模化使用的机器学习模型",
+      "weight": 21,
+      "objectives": [
+        "根据成本、时延、规模和可解释性选择模型与服务架构",
+        "训练和调优各类模型（包括基础模型）并排查问题",
+        "选择训练硬件和分布式训练策略"
+      ]
+    },
+    {
+      "id": "serving-and-scaling",
+      "name": "提供模型服务并扩容",
+      "weight": 20,
+      "objectives": [
+        "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+        "选择合适的端点、特征、硬件和容量，扩展在线推理服务"
+      ]
+    },
+    {
+      "id": "ml-orchestration",
+      "name": "机器学习流水线的自动化与编排",
+      "weight": 18,
+      "objectives": [
+        "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+        "设定重训练策略，实现集成、交付和训练自动化"
+      ]
+    },
+    {
+      "id": "ai-monitoring",
+      "name": "监控 AI 解决方案",
+      "weight": 13,
+      "objectives": [
+        "识别安全、隐私、偏见和可解释性风险",
+        "监控和测试预测式与生成式 AI 系统，排查问题"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation",
+      "domains": [
+        "low-code-ai",
+        "data-and-model-collaboration",
+        "training-at-scale",
+        "serving-and-scaling",
+        "ml-orchestration",
+        "ai-monitoring"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/81-low-code-model-and-api-selection",
+      "domains": [
+        "low-code-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/82-data-features-and-experiments",
+      "domains": [
+        "data-and-model-collaboration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/83-training-systems-and-tuning",
+      "domains": [
+        "training-at-scale"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/84-inference-scaling-and-rollout",
+      "domains": [
+        "serving-and-scaling"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/85-ml-pipelines-and-retraining",
+      "domains": [
+        "ml-orchestration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/86-model-monitoring-and-responsible-ai",
+      "domains": [
+        "ai-monitoring"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/87-ml-release-capstone",
+      "domains": [
+        "low-code-ai",
+        "data-and-model-collaboration",
+        "training-at-scale",
+        "serving-and-scaling",
+        "ml-orchestration",
+        "ai-monitoring"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "phases/02-ml-fundamentals/09-model-evaluation",
+      "label": "模型评估",
+      "reason": "复习综合得分以外的指标与验证方法"
+    },
+    {
+      "path": "phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew",
+      "label": "特征存储与偏差",
+      "reason": "练习保持离线与在线特征处理路径一致"
+    },
+    {
+      "path": "phases/02-ml-fundamentals/20-model-monitoring-and-drift",
+      "label": "模型监控与漂移",
+      "reason": "实施漂移和生产质量检查并解读结果"
+    },
+    {
+      "path": "phases/11-llm-engineering/10-evaluation",
+      "label": "大语言模型评估",
+      "reason": "构建可重复执行的生成式系统比较流程"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pmle-diagnostic",
+      "path": "certifications/google/assessments/pmle/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Machine Learning Engineer 诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pmle-mock-01",
+      "path": "certifications/google/assessments/pmle/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Machine Learning Engineer 全真模拟考试",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pmle-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "第 1–3 天：诊断测验、明确发布目标与托管 AI 选型（80～81）",
+        "第 4–7 天：数据血缘、评估与规模化训练（82～83）",
+        "第 8–11 天：模型服务、编排与监控（84～86）",
+        "第 12–14 天：发布模型、参加模拟考试并回顾错题（87）"
+      ]
+    },
+    {
+      "id": "pmle-28-day",
+      "label": "28 天稳步学习计划",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：诊断测验、基线、低代码系统与数据血缘（80～82）",
+        "第 2 周：训练选型、服务容量与回滚（83～84）",
+        "第 3 周：版本化流水线与监控问题分诊（85～86）",
+        "第 4 周：发布综合项目、限时模拟考试与分考点复习（87）"
+      ]
+    }
+  ]
+}

@@ -10,8 +10,10 @@
 |---|---|---|---|
 | [Claude 认证](claude/README.md) | 2026 年 7 月考试指南公布的四项 Claude 认证 | [Claude 入门](claude/GETTING_STARTED.md) | [Claude 路线](https://aieng-zh.cn/certifications.html) |
 | [MCPA 认证](mcpa/README.md) | Model Context Protocol Associate，对齐 MCP 2026-07-28 规范 | [MCPA 入门](mcpa/GETTING_STARTED.md) | [MCPA 路线](https://aieng-zh.cn/certification?id=mcpa-f) |
+| [Google Cloud 认证](google/README.md) | 六节共享基础课与云端工作负载、生成式 AI 备考路线 | [Google Cloud 入门](google/GETTING_STARTED.md) | [Google Cloud 项目](https://aieng-zh.cn/certifications.html#certProgram-google-certifications) |
+| [AWS 认证](aws/README.md) | 10 节共享基础课，涵盖 AI 从业者（AIF-C01）、生成式 AI 开发者专业级（AIP-C01）、机器学习工程师助理级（MLA-C02）、安全专项（SCS-C03）、AI 商业策略师（AIB-C01）、解决方案架构师助理级（SAA-C03）、开发者助理级（DVA-C03）、解决方案架构师专业级（SAP-C03）、数据工程师助理级（DEA-C01）、云运维工程师助理级（SOA-C03）、DevOps 工程师专业级（DOP-C02） | [AWS 入门](aws/GETTING_STARTED.md) | [AWS 项目](https://aieng-zh.cn/certifications.html#certProgram-aws-certifications) |
 
-每份入门指南都适用于 Claude Code、Codex、ChatGPT、Cursor 或其他 agent：导师 skill 会选择路线、每次教授一课、运行实验，并把进度保存在仓库中。
+每份入门指南均适用于 Claude Code、Codex、ChatGPT、Cursor 或其他 agent。对于已发布的路线，导师技能会逐课教学、运行实验，并把进度保存在仓库中。对于筹备中的路线，导师只协助选择考试和查找官方材料。
 
 ## 规则
 

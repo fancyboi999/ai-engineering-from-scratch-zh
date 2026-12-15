@@ -1,0 +1,79 @@
+{
+  "lesson": "49-foundation-model-adaptation",
+  "title": "训练与适配基础模型",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪种方法能提供每日更新的事实而不改变权重？",
+      "options": [
+        "微调",
+        "检索",
+        "蒸馏",
+        "预训练"
+      ],
+      "correct": 1,
+      "explanation": "检索在发起请求时更新的是上下文，而不是模型参数。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（fresh facts = True; behavior gap = True; approved examples = True; domain corpus = True），「首个实验」应显示什么？",
+      "options": [
+        "retrieval",
+        "当前无法确定实验类型",
+        "已阻止",
+        "该样例没有给出任何实验结果"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 retrieval。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "要用监督微调调整回答风格，适合哪种数据？",
+      "options": [
+        "获批的输入和回答对",
+        "失败请求的调试日志",
+        "未配对的档案语料",
+        "部署成本估算"
+      ],
+      "correct": 0,
+      "explanation": "与未配对的领域文本不同，成对的示范能告诉模型给定输入应该怎样回答。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（fresh facts = False; behavior gap = True; approved examples = True; domain corpus = False），「首个实验」应显示什么？",
+      "options": [
+        "未评估",
+        "retrieval",
+        "fine-tuning pilot",
+        "prompt first"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 fine-tuning pilot。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "什么应该与适配样例分开？",
+      "options": [
+        "问题描述",
+        "成本假设清单",
+        "历史版本保留策略",
+        "留出的评测集"
+      ],
+      "correct": 3,
+      "explanation": "留出测试能独立检查模型在未参加训练的样例上的行为。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（fresh facts = False; behavior gap = False; approved examples = False; domain corpus = False），「首个实验」应显示什么？",
+      "options": [
+        "该样例没有给出任何实验结果",
+        "prompt first",
+        "未评估",
+        "retrieval"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 prompt first。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

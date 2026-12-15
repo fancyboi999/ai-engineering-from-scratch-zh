@@ -1,0 +1,78 @@
+{
+  "lesson": "202-incident-remediation-and-performance",
+  "title": "事故修复与性能优化",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "嵌入队列中的消息等待越来越久，EBS 读取已饱和。排查应从哪里开始？",
+      "options": [
+        "缩短数据库备份保留期",
+        "增加请求日志字段",
+        "提高 DNS 记录的 TTL",
+        "比较卷和 EC2 的上限"
+      ],
+      "correct": 3,
+      "explanation": "EBS 卷和挂载它的实例都有各自的限制。要确认实测饱和值对应哪一层的上限。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个工具可为受支持的 RDS 数据库建立连接池？",
+      "options": [
+        "RDS Proxy",
+        "EC2 Image Builder",
+        "AWS Backup",
+        "Traffic Mirroring"
+      ],
+      "correct": 0,
+      "explanation": "复用连接能减少频繁建立和断开连接的开销，无需改变数据库查询计划。"
+    },
+    {
+      "stage": "check",
+      "question": "什么可以执行限定范围的修复流程？",
+      "options": [
+        "EBS 快照策略",
+        "SSM Automation 运维手册",
+        "Route 53 健康检查",
+        "VPC 对等连接请求"
+      ],
+      "correct": 1,
+      "explanation": "Automation 可以在受限权限下执行限定范围的操作，并验证执行结果。"
+    },
+    {
+      "stage": "check",
+      "question": "两个饱和度信号同时上升，应该怎么做？",
+      "options": [
+        "忽略最早的饱和信号",
+        "清空上次的事故记录",
+        "先找出造成瓶颈的资源",
+        "不设上限地扩展两类资源"
+      ],
+      "correct": 2,
+      "explanation": "两个资源同时饱和并不能说明究竟是哪一层导致了任务积压。"
+    },
+    {
+      "stage": "post",
+      "question": "什么能证明 I/O 调整对工作进程确实有帮助？",
+      "options": [
+        "另一个进程的 CPU 处于空闲状态",
+        "CloudTrail 中出现这次变更事件",
+        "控制台显示了预置的 IOPS",
+        "完成量恢复，排队时间缩短"
+      ],
+      "correct": 3,
+      "explanation": "要看影响用户的积压量和有效吞吐量是否恢复，不能只看配置是否改好了。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样让自动修复流程可以安全重放？",
+      "options": [
+        "检查操作是否已经成功",
+        "每次重试都授予新权限",
+        "不检查就重复每一项变更",
+        "失败后增加操作目标数"
+      ],
+      "correct": 0,
+      "explanation": "先检查执行条件，能避免重试时再次实施不必要甚至有害的变更。"
+    }
+  ]
+}

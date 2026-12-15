@@ -1,0 +1,79 @@
+{
+  "lesson": "115-storage-lifecycle-economics",
+  "answerOrder": "balanced-shuffle",
+  "title": "存储生命周期成本",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "估算访问归档模型检查点的开销时，应该计入什么？",
+      "options": [
+        "只看对象总数",
+        "只看最低的存储单价",
+        "只看目标存储桶的存续时间",
+        "取回费用和还原时间"
+      ],
+      "correct": 3,
+      "explanation": "标价很低的存储层，仍可能无法满足访问时限和预期总费用两项要求。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种归档存储类别无需申请还原就能立即访问？",
+      "options": [
+        "冷存储中的离线导出文件",
+        "S3 Glacier Instant Retrieval",
+        "S3 Glacier Deep Archive",
+        "S3 Glacier Flexible Retrieval"
+      ],
+      "correct": 1,
+      "explanation": "Instant Retrieval 支持实时访问，列出的其他 S3 归档类别需要先还原。"
+    },
+    {
+      "stage": "check",
+      "question": "启用版本控制的存储桶中，当前对象过期后可能还留下什么？",
+      "options": [
+        "仅上传失败的对象",
+        "IAM 角色中的加密版本",
+        "仅源存储桶的 ACL 规则",
+        "非当前版本和删除标记"
+      ],
+      "correct": 3,
+      "explanation": "生命周期中的版本规则决定如何处理非当前版本和删除标记。"
+    },
+    {
+      "stage": "check",
+      "question": "什么时候要考虑提前删除费用？",
+      "options": [
+        "未满该层最低存储时长就移除对象",
+        "比较同一子网中的两条路由",
+        "在目标账户中创建角色",
+        "向区域终端节点请求密钥"
+      ],
+      "correct": 0,
+      "explanation": "部分存储层按最低时长收费，提前删除仍可能要为剩余时长付费。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么生命周期删除后还可能有存储费？",
+      "options": [
+        "访问者 HTTPS 会新建第二个桶",
+        "临时 IAM 会话永不过期",
+        "留存的版本可能仍在计费",
+        "CloudFront DNS 从不删除记录"
+      ],
+      "correct": 2,
+      "explanation": "仅让当前对象过期，不一定会把历史版本也一起删除。"
+    },
+    {
+      "stage": "post",
+      "question": "即使存储费用低，什么情况仍会让某个存储层不值得采用？",
+      "options": [
+        "有一个官方简称",
+        "不能满足恢复时限",
+        "用前缀组织对象",
+        "允许加密请求"
+      ],
+      "correct": 1,
+      "explanation": "如果连硬性还原时限都无法满足，就应在比较费用之前排除该选项。"
+    }
+  ]
+}

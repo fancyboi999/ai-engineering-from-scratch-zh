@@ -1,0 +1,78 @@
+{
+  "lesson": "177-streaming-and-checkpoints",
+  "title": "流处理、分片进度与检查点",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪种服务为自定义消费者提供保留一段时间的分片？",
+      "options": [
+        "Amazon S3 Glacier",
+        "Kinesis Data Streams",
+        "AWS Glue Data Catalog",
+        "Amazon Data Firehose"
+      ],
+      "correct": 1,
+      "explanation": "在保留期内，Kinesis Data Streams 允许消费者重放记录。"
+    },
+    {
+      "stage": "check",
+      "question": "推理特征流水线中的分片检查点表示什么？",
+      "options": [
+        "最早等待处理的写入请求",
+        "上次轮询收到的位置",
+        "上次持久化提交的位置",
+        "已观测的最大事件时间戳"
+      ],
+      "correct": 2,
+      "explanation": "恢复时要从持久化进度开始，不能以尚未完成的操作为准。"
+    },
+    {
+      "stage": "check",
+      "question": "什么情况会造成热点分片？",
+      "options": [
+        "写入后保存检查点",
+        "额外记录一个指标标签",
+        "增加一个独立的消费组",
+        "将写入集中到同一个键"
+      ],
+      "correct": 3,
+      "explanation": "对分区键的选择过于集中会使流量倾斜，降低实际并行度。"
+    },
+    {
+      "stage": "check",
+      "question": "旧位置的保留期已过，恢复时需要什么？",
+      "options": [
+        "独立持久化的恢复来源",
+        "增大重试的间隔时间",
+        "共享其他消费者的游标",
+        "访问已过期记录的早期迭代器"
+      ],
+      "correct": 0,
+      "explanation": "数据流只能重放保留期内的记录，超期恢复需要其他持久化副本。"
+    },
+    {
+      "stage": "post",
+      "question": "事件时间窗口由哪个时间决定？",
+      "options": [
+        "接收端最近一次刷盘时间",
+        "事件携带的时间戳",
+        "发起查询时的系统时间",
+        "工作进程上次重启时间"
+      ],
+      "correct": 1,
+      "explanation": "事件时间指源端事件实际发生的时刻，与消费或查询时间不同。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么不能直接递增 Kinesis 序列号？",
+      "options": [
+        "它们标明投递批次的大小",
+        "它们仅记录事件的分钟数",
+        "它们是服务内部的位置标识",
+        "它们在所有数据流之间共享"
+      ],
+      "correct": 2,
+      "explanation": "实验里人为设置的连续整数，并不是 AWS 服务序列号的真实语义。"
+    }
+  ]
+}

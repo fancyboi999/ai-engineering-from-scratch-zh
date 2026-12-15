@@ -1,3 +1,4 @@
+const recoveryPage = require('../lib/recovery-page');
 const fs = require('fs');
 const path = require('path');
 const { pageError, representation } = require('../lib/agent-http');
@@ -247,13 +248,13 @@ function certificationFallback(entry, trackId) {
     return `<li><a href="${escapeHtml(href)}">${escapeHtml(lesson.title)}</a></li>`;
   }).join('');
   const remaining = lessons.length - visibleLessons.length;
-  const excerpt = entry.excerpt || entry.description;
+  const summary = entry.summary || entry.description || entry.excerpt;
 
   return [
     '      <div class="cert-track-not-found-copy cert-seo-fallback" data-server-rendered="true">',
     '        <div class="cert-eyebrow">独立认证备考</div>',
     `        <h1>${escapeHtml(entry.title)}</h1>`,
-    excerpt || entry.description ? `        <p class="cert-track-summary">${escapeHtml(entry.description || excerpt)}</p>` : '',
+    summary ? `        <p class="cert-track-summary">${escapeHtml(summary)}</p>` : '',
     `        <p>这条免费社区学习路线按明确顺序组织了 ${lessons.length} 节实践课程，并连接原创诊断和练习。它不颁发证书，也不复刻受保护的考试题目。</p>`,
     lessonItems ? `        <h2 data-markdown-ignore>路线课程</h2><ol data-markdown-ignore>${lessonItems}</ol>` : '',
     remaining > 0 ? `        <p data-markdown-ignore>交互路线中还有 ${remaining} 节课程。</p>` : '',
@@ -264,11 +265,7 @@ function certificationFallback(entry, trackId) {
 
 // 404、405、500 按 Accept 返回 HTML 错误页、Markdown 或 problem details。
 function sendError(req, res, status, code, title, detail) {
-  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
-}
-
-function errorPage(title, message) {
-  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch 中文版</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="恢复导航"><ul><li><a href="/certifications.html">认证路线</a></li><li><a href="/catalog.html">课程目录</a></li><li><a href="/sitemap.xml">站点地图</a></li><li><a href="/llms.txt">Agent 课程索引</a></li></ul></nav></main></body></html>`;
+  pageError(req, res, { status, code, title, detail, html: recoveryPage(title, detail, { certification: true }), type: markdownSuffix(req) ? 'text/markdown' : undefined });
 }
 
 function send(res, method, status, body, cacheControl, type = 'text/html') {

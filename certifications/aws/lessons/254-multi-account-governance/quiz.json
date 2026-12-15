@@ -1,0 +1,79 @@
+{
+  "lesson": "254-multi-account-governance",
+  "title": "多账户治理",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "服务控制策略不影响哪些账户？",
+      "options": [
+        "日志归档账户",
+        "组织中的管理账户",
+        "委派管理员账户",
+        "沙箱 OU 中的账户"
+      ],
+      "correct": 1,
+      "explanation": "SCP 只影响成员账户，其中包括委派管理员账户，但不包括管理账户。"
+    },
+    {
+      "stage": "check",
+      "question": "组织根只允许 s3:*，一个 OU 允许全部操作。这个 OU 中的账户能启动 EC2 实例吗？",
+      "options": [
+        "可以，OU 的允许会覆盖组织根",
+        "可以，只要身份策略允许",
+        "不行，组织根未允许",
+        "不行，除非账户加入了 Control Tower"
+      ],
+      "correct": 2,
+      "explanation": "从组织根到账户的每个层级都必须允许相应操作，这个操作才可用。"
+    },
+    {
+      "stage": "check",
+      "question": "哪类策略能在 EC2 增加新 API 后仍维持原有配置？",
+      "options": [
+        "资源控制策略",
+        "权限边界",
+        "服务控制策略",
+        "EC2 声明式策略"
+      ],
+      "correct": 3,
+      "explanation": "声明式策略在服务控制面执行，因此即使 API 变化也可以维持配置基线。"
+    },
+    {
+      "stage": "check",
+      "question": "如何移除众多成员账户的根用户密码？",
+      "options": [
+        "使用集中式根访问",
+        "附加拒绝根用户的 SCP",
+        "为所有 IAM 用户启用 MFA",
+        "每月轮换各账户的密码"
+      ],
+      "correct": 0,
+      "explanation": "通过集中式根访问，管理账户或委派管理员可以移除成员账户的根用户凭证。"
+    },
+    {
+      "stage": "post",
+      "question": "新账户接入后没有启用 GuardDuty。如何防止再次出现？",
+      "options": [
+        "委派管理员为新账户配置自动启用",
+        "向负责创建账户的团队发送提醒",
+        "为新账户设置标签策略",
+        "用 SCP 允许 GuardDuty 操作"
+      ],
+      "correct": 0,
+      "explanation": "通过委派管理配合自动启用，无需人工操作即可让新账户受到保护。"
+    },
+    {
+      "stage": "post",
+      "question": "哪种策略能阻止 AWS AI 服务为改进服务而存储内容？",
+      "options": [
+        "聊天机器人策略",
+        "标签策略",
+        "AI 服务退出策略",
+        "备份策略"
+      ],
+      "correct": 2,
+      "explanation": "AI 服务退出策略控制 AWS AI 服务是否可以存储和使用内容来改进服务。"
+    }
+  ]
+}

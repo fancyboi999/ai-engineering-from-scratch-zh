@@ -1,0 +1,98 @@
+{
+  "id": "aws-certifications",
+  "name": "AWS 认证课程",
+  "shortName": "AWS",
+  "provider": "Amazon Web Services",
+  "publisher": "AI Engineering from Scratch",
+  "version": "1.0.0",
+  "status": "published",
+  "lastVerified": "2026-12-13",
+  "guideVersion": "以 AWS 官方认证考试指南中的考试代码区分版本",
+  "guideEffective": "上游于 2026 年 12 月核验",
+  "summary": "可以先学十节无需凭证的 AWS 共享基础课，也可直接选择备考路线，完成离线实验、诊断测验和计时模拟考试。",
+  "accessNoticeTitle": "AWS 官方考试指南",
+  "accessNotice": "请按考试代码查找对应的 AWS 指南。从已有备考路线或 AWS 共享基础课开始学习。",
+  "disclaimer": "这是独立的社区课程，不隶属于 AWS，也未获 AWS 认可、赞助或授权。本课程不颁发证书，不复现保密考题。",
+  "scoringNotice": "练习成绩是课程的原始得分百分比，既不是 AWS 量表分数，也不能预测是否通过。",
+  "sourcePolicy": "考试信息以最新的 AWS 官方指南和预约页面为准，产品行为请查阅 AWS 官方文档。所有课程和题目均为原创。",
+  "prerequisitesPath": "certifications/aws/prerequisites.json",
+  "officialLinks": [
+    {
+      "label": "AWS 认证",
+      "url": "https://aws.amazon.com/certification/"
+    },
+    {
+      "label": "AWS 认证考试指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html"
+    },
+    {
+      "label": "AI 从业者（AIF-C01）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    },
+    {
+      "label": "生成式 AI 开发者专业级（AIP-C01）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
+    },
+    {
+      "label": "机器学习工程师助理级（MLA-C02）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html"
+    },
+    {
+      "label": "解决方案架构师助理级（SAA-C03）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    },
+    {
+      "label": "开发者助理级（DVA-C03）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+    },
+    {
+      "label": "安全专项（SCS-C03）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+    },
+    {
+      "label": "AI 商业策略师（AIB-C01）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
+    },
+    {
+      "label": "解决方案架构师专业级（SAP-C03）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+    },
+    {
+      "label": "数据工程师助理级（DEA-C01）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+    },
+    {
+      "label": "云运维工程师助理级（SOA-C03）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+    },
+    {
+      "label": "DevOps 工程师专业级（DOP-C02）指南",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html"
+    }
+  ],
+  "tracks": [
+    "aws-aif-c01",
+    "aws-aip",
+    "aws-mla-c02",
+    "aws-scs-c03",
+    "aws-aib-c01",
+    "aws-saa-c03",
+    "aws-dva-c03",
+    "aws-sap-c03",
+    "aws-dea-c01",
+    "aws-soa-c03",
+    "aws-dop-c02"
+  ],
+  "sharedLessons": [
+    "certifications/aws/lessons/00-exam-guides-and-versions",
+    "certifications/aws/lessons/01-aws-service-glossary",
+    "certifications/aws/lessons/02-accounts-and-regions",
+    "certifications/aws/lessons/03-iam-and-temporary-credentials",
+    "certifications/aws/lessons/04-cost-guardrails",
+    "certifications/aws/lessons/05-teardown-and-evidence",
+    "certifications/aws/lessons/06-bedrock-fundamentals",
+    "certifications/aws/lessons/07-model-selection",
+    "certifications/aws/lessons/08-offline-simulator-harness",
+    "certifications/aws/lessons/09-shared-responsibility"
+  ]
+}

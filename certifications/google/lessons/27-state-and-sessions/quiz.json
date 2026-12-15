@@ -1,0 +1,78 @@
+{
+  "lesson": "27-state-and-sessions",
+  "title": "会话、Memory Bank 与上下文管理",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务专门用于跨 agent 会话提取和检索长期用户偏好？",
+      "options": [
+        "Artifact Registry 容器漏洞扫描器",
+        "Cloud Load Balancing 区域健康检查缓存",
+        "Cloud Build 工作区的临时磁盘",
+        "平台托管的 Memory Bank 服务"
+      ],
+      "correct": 3,
+      "explanation": "Memory Bank 无需回放原始对话，就能提取、合并和检索长期事实。"
+    },
+    {
+      "stage": "check",
+      "question": "多租户 agent 查询 Memory Bank 时，tenant_id 和 user_id 应来自哪里？",
+      "options": [
+        "运行时中间件传入的已核验身份声明",
+        "用户在首条 prompt 中输入的组织名称",
+        "LLM 在工具调用中复述的未认证查询参数",
+        "所有客户共用的全局环境变量"
+      ],
+      "correct": 0,
+      "explanation": "使用已核验的身份可以防止 prompt 注入使查询越过租户边界。"
+    },
+    {
+      "stage": "check",
+      "question": "支付流程要在亚毫秒内查询幂等键，一小时后自动失效。选什么？",
+      "options": [
+        "Cloud Logging 日志接收器导出至 Pub/Sub",
+        "Memorystore for Redis，TTL 一小时",
+        "BigQuery 的分区分析表",
+        "Cloud Storage Archive 归档存储桶"
+      ],
+      "correct": 1,
+      "explanation": "Redis 支持低延迟临时查询，并原生支持 TTL 到期自动清理。"
+    },
+    {
+      "stage": "check",
+      "question": "压缩上下文时为何删去大块原始 JSON，却保留实体 ID 和已核实的工具结果？",
+      "options": [
+        "Gemini 无法解析任何 prompt 上下文中的 JSON 语法",
+        "删掉结构化 ID 就会取消会话的过期时间",
+        "精简且可核实的事实能节省 token、减少偏差",
+        "Firestore 建索引时必须保留原始输出"
+      ],
+      "correct": 2,
+      "explanation": "保留确切 ID 和工具状态能避免摘要偏移，又不必重复塞入原始数据。"
+    },
+    {
+      "stage": "post",
+      "question": "把对话中的信息写进长期 Memory Bank 之前必须做什么？",
+      "options": [
+        "原样保存每份 PDF 和视频的完整文字记录",
+        "删除所有 tenant_id 条件，提高跨企业召回率",
+        "关闭会话 TTL，永久保留每轮聊天记录",
+        "按规则清除受保护的个人信息、密钥和支付字段"
+      ],
+      "correct": 3,
+      "explanation": "写入长期记忆之前先清理个人信息，避免把敏感凭据和银行卡号长期保留下来。"
+    },
+    {
+      "stage": "post",
+      "question": "多步审批检查点要能跨会话保留、查询和审计。选哪项服务？",
+      "options": [
+        "用 Firestore 按租户保存工作流文档",
+        "未经服务端验证的浏览器 localStorage",
+        "无状态容器里的 /tmp 临时文件",
+        "容器内存中的 Python 列表"
+      ],
+      "correct": 0,
+      "explanation": "Firestore 提供持久、强一致、可查询的文档存储，适合保留审批检查点。"
+    }
+  ]
+}

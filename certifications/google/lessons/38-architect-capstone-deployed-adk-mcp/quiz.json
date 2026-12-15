@@ -1,0 +1,78 @@
+{
+  "lesson": "38-architect-capstone-deployed-adk-mcp",
+  "title": "架构师综合项目：部署接入受管 MCP 的 ADK agent",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "综合项目为什么把 ADK 编排器放在 Agent Runtime，而独立 MCP 服务放在 Cloud Run？",
+      "options": [
+        "前者原生管理 ADK 会话，后者托管 MCP 容器",
+        "Cloud Run 拒绝来自 Gemini 的 HTTP 流量",
+        "Agent Runtime 不能调用 Google Cloud 内部 HTTPS 端点",
+        "MCP 服务只能运行在浏览器的 JavaScript 标签页"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime 原生提供 ADK 托管会话、Memory Bank 和追踪，Cloud Run 则适合独立的 MCP 容器服务。"
+    },
+    {
+      "stage": "check",
+      "question": "Agent Runtime 已启用 PAB，为什么下游 Cloud Run MCP 服务设为 allow_unauthenticated 仍有风险？",
+      "options": [
+        "Secret Manager 会删除已挂载的密钥",
+        "公网调用者可能不经过编排器就直接访问 MCP 工具",
+        "认证请求会让 Cloud Trace 停止记录延迟跨度",
+        "Gemini Flash 无法解析私有地址返回的 JSON"
+      ],
+      "correct": 1,
+      "explanation": "只保护编排器会在交接处留下缺口，公网可达且不要求认证的 MCP 服务器可被直接访问。"
+    },
+    {
+      "stage": "check",
+      "question": "如何防止检索手册里的间接 prompt 注入触发未经授权的修复操作？",
+      "options": [
+        "给所有 agent 共享一个具有项目所有者权限的服务账号",
+        "关闭数据访问审计日志，移除全部参数结构限制",
+        "筛查检索内容，配合强制工具回调和人工审批",
+        "调高模型温度，不锁定 Python 依赖版本"
+      ],
+      "correct": 2,
+      "explanation": "用 Model Armor 筛查文档、用代码回调验权，再让人工审批绑定具体参数，三层措施互为补充。"
+    },
+    {
+      "stage": "check",
+      "question": "新版接收生产流量前，评测和发布必须满足哪些要求？",
+      "options": [
+        "跳过 Cloud Trace 跨服务追踪，节省网络带宽",
+        "手工试两个 prompt 后立刻切换 100% 流量",
+        "CI 只发提醒，关闭全部轨迹检查",
+        "安全检查全部通过、验证轨迹、灰度时可自动回滚"
+      ],
+      "correct": 3,
+      "explanation": "上线需要安全约束 100% 通过，验证工具调用轨迹，并为灰度版本配置自动回滚。"
+    },
+    {
+      "stage": "post",
+      "question": "哪两项控制既便于事后调查，又能及时停止异常 agent？",
+      "options": [
+        "锁定审计日志留存期，配备一分钟内生效的紧急开关",
+        "把 API 密钥写入 prompt，关闭 IAM 调用者检查",
+        "未经脱敏的控制台输出和匿名公开的 MCP 端点",
+        "可编辑的本地日志和每周一次的手动部署"
+      ],
+      "correct": 0,
+      "explanation": "锁定留存的 Cloud Audit Logs 保留可信证据，集中式开关可在 60 秒内停用写操作。"
+    },
+    {
+      "stage": "post",
+      "question": "如何防止低权限用户借 agent 读取受限故障手册？",
+      "options": [
+        "在聊天界面中用 CSS 样式把无权阅读的段落折叠隐藏",
+        "查询时检查 ACL，并取用户与 agent 权限交集",
+        "将各租户的私有手册全部缓存在全局 prompt 中",
+        "在文字指令中要求模型忘掉所有未授权段落"
+      ],
+      "correct": 1,
+      "explanation": "查询层按双方共有权限筛选候选结果，在任何无权阅读的片段进入上下文前将其剔除。"
+    }
+  ]
+}

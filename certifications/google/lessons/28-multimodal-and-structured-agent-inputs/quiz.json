@@ -1,0 +1,78 @@
+{
+  "lesson": "28-multimodal-and-structured-agent-inputs",
+  "title": "多模态数据接入与结构化 agent 输入",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "怎样把 200 MB 的行车记录仪视频交给 Gemini，避免超出网关限制或挤占会话历史？",
+      "options": [
+        "将完整 MP4 转为 base64 内嵌在聊天 prompt 中",
+        "把原始字节写入 Firestore 会话文档",
+        "通过邮件把链接发给未认证的外部代理",
+        "通过 IAM 授权的 Cloud Storage URI 引用视频"
+      ],
+      "correct": 3,
+      "explanation": "传递 gs:// 链接不必内嵌大文件，还能保留 IAM 权限控制。"
+    },
+    {
+      "stage": "check",
+      "question": "理赔信息提取时，为什么 PDF 要有 page_number，视频要有 timestamp_range_sec？",
+      "options": [
+        "让审计员和下游 agent 能定位并核实原始依据",
+        "否则 Cloud Storage 会自动删除对象",
+        "Gemini 拒绝缺少视频时间范围的 PDF",
+        "JSON Schema 禁止缺少数字时间戳的字符串字段"
+      ],
+      "correct": 0,
+      "explanation": "按媒体给出坐标，审核时就能直接找到并核对原始证据。"
+    },
+    {
+      "stage": "check",
+      "question": "如何控制 45 分钟查勘视频的多模态 token 成本？",
+      "options": [
+        "关闭结构约束，让模型自由撰写文字",
+        "降低取样帧率，并把长视频拆成限时片段",
+        "转为未压缩的 BMP 存档放入 Memorystore",
+        "把每秒 60 帧全部塞入单个 prompt"
+      ],
+      "correct": 1,
+      "explanation": "限制抽帧密度和每段时长，可以让长视频的成本与延迟更可预测。"
+    },
+    {
+      "stage": "check",
+      "question": "模型已尝试修复两次，多模态提取结果仍未通过代码检查。怎么办？",
+      "options": [
+        "持续重试，直到模型最终返回有效的 JSON",
+        "关闭结构校验并自动批准这笔理赔",
+        "附带校验结果，将案件移交人工审核",
+        "把缺失的发票金额全部默认为零"
+      ],
+      "correct": 2,
+      "explanation": "有限重试后转人工，既防止死循环，也避免错误金额被默默写入系统。"
+    },
+    {
+      "stage": "post",
+      "question": "Gemini 已使用严格的 response_schema，为什么还要用代码校验？",
+      "options": [
+        "后验检查能代替存储桶权限管理",
+        "模型推理时 Cloud Storage URI 会删除 JSON 的键",
+        "严格输出约束只适用于纯文本而非 PDF",
+        "结构正确不能保证各项金额之和等于总额"
+      ],
+      "correct": 3,
+      "explanation": "结构约束负责类型和格式，算术关系和有效范围等业务规则还要单独验证。"
+    },
+    {
+      "stage": "post",
+      "question": "从 120 页维修报价 PDF 提取金额，哪个字段能定位依据？",
+      "options": [
+        "page_number",
+        "container_id",
+        "audio_bitrate",
+        "sampling_fps"
+      ],
+      "correct": 0,
+      "explanation": "同时记录 gs:// URI 和 page_number，审核员就能直达对应页面。"
+    }
+  ]
+}

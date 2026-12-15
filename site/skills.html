@@ -10,15 +10,15 @@
   <link rel="canonical" href="https://aieng-zh.cn/skills.html">
   <link rel="alternate" type="text/markdown" href="https://aieng-zh.cn/skills.md">
   <meta property="og:title" content="技能 · 从零开始学 AI 工程">
-  <meta property="og:description" content="18 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
+  <meta property="og:description" content="20 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
   <meta property="og:url" content="https://aieng-zh.cn/skills.html">
   <meta property="og:type" content="website">
   <meta name="twitter:title" content="技能 · 从零开始学 AI 工程">
-  <meta name="twitter:description" content="18 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
+  <meta name="twitter:description" content="20 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -107,10 +107,10 @@
 .sk-eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blueprint); margin: 0 0 12px; }
 .sk h1 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 18px; color: var(--ink); }
 .sk-lede { max-width: 58ch; font-size: 1.15rem; line-height: 1.55; margin: 0 0 24px; color: var(--ink); }
-.sk-install { max-width: 720px; border: 1px solid var(--rule-soft); background: var(--bg-surface); font-family: var(--font-mono); font-size: 0.84rem; }
+.sk-install { max-width: 720px; border: 1px solid var(--rule); box-shadow: var(--shadow-hard); background: var(--bg); font-family: var(--font-mono); font-size: 0.84rem; }
 .sk-install-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--rule-soft); color: var(--ink-mute); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .sk-install pre { margin: 0; padding: 14px 12px; overflow-x: auto; background: none; border: 0; }
-.sk-install pre code { font-size: 0.95rem; color: var(--ink); }
+.sk-install pre code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; color: var(--ink); }
 .sk-install p { margin: 0; padding: 10px 12px 12px; border-top: 1px solid var(--paper-rule); font-family: var(--font-body); font-size: 0.9rem; color: var(--ink-soft); }
 .sk-index { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .sk-index a { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); text-decoration: none; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; transition: border-color var(--motion-feedback) ease; }
@@ -137,7 +137,7 @@
 .sk-card footer { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--paper-rule); font-family: var(--font-mono); font-size: 0.74rem; }
 .sk-card footer a { color: var(--blueprint); text-decoration: none; }
 .sk-card footer a:hover { text-decoration: underline; }
-.sk-copy { min-height: 30px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
+.sk-copy { min-height: 40px; padding: 4px 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color var(--motion-feedback) ease, color var(--motion-feedback) ease; }
 .sk-copy:hover, .sk-copy:focus-visible { background: var(--ink); color: var(--bg); }
 .sk-copy:active { transform: scale(0.97); }
 
@@ -215,7 +215,11 @@
 .sk-btn--primary:hover, .sk-btn--primary:focus-visible { background: var(--accent-hover); color: #fff; }
 
 @media (max-width: 760px) {
-  .sk { padding-top: 88px; }
+  .sk { padding-top: 84px; }
+  .sk-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr)); }
+  .sk-index a { min-height: 44px; align-items: center; padding: 6px 8px; }
+  .sk-lede { font-size: 1.02rem; margin-bottom: 18px; }
+  .sl-head button, .sk-copy { min-height: 44px; }
   .sk-card--example { display: flex; }
   .sk-group-head { grid-template-columns: 48px 1fr; }
   .sk-num { font-size: 2rem; }
@@ -238,12 +242,12 @@
 .sk-how q { quotes: none; font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink); }
 .sk-example svg { fill: var(--m-ink); }
 </style>
-<meta property="og:image" content="https://aieng-zh.cn/og/page/skills.png?v=946efd4f1be9">
+<meta property="og:image" content="https://aieng-zh.cn/og/page/skills.png?v=5d6ebf3c93ba">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Agent 技能 - 从零构建 AI 工程">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aieng-zh.cn/og/page/skills.png?v=946efd4f1be9">
+<meta name="twitter:image" content="https://aieng-zh.cn/og/page/skills.png?v=5d6ebf3c93ba">
 <meta name="twitter:image:alt" content="Agent 技能 - 从零构建 AI 工程">
   <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
   <meta name="agent:endpoint" content="https://aieng-zh.cn/.well-known/search?q={query}">
@@ -285,12 +289,12 @@
 
   <main id="main" class="sk">
     <section class="sk-hero container">
-      <div class="dither sk-band" data-seed="skills" data-label="18 个技能 · 供 agent 使用" aria-hidden="true"></div>
+      <div class="dither sk-band" data-seed="skills" data-label="20 个技能 · 供 agent 使用" aria-hidden="true"></div>
       <p class="sk-eyebrow">FIG_SKL · 编程 agent 技能</p>
       <h1 >技能</h1>
-      <p class="sk-lede">技能是一份简短的指令文件。请求匹配某个技能时，agent 会读取文件并按步骤执行。这 18 个技能用于课程辅导、水平测验，以及图表和手册制作。</p>
+      <p class="sk-lede">技能是一份简短的指令文件。请求匹配某个技能时，agent 会读取文件并按步骤执行。这 20 个技能用于课程辅导、水平测验，以及图表和手册制作。</p>
       <div class="sk-install">
-        <div class="sk-install-bar"><span>安装全部 18 个</span><button type="button" class="sk-copy" data-copy="npx skills add fancyboi999/ai-engineering-from-scratch-zh" >复制</button></div>
+        <div class="sk-install-bar"><span>安装全部 20 个</span><button type="button" class="sk-copy" data-copy="npx skills add fancyboi999/ai-engineering-from-scratch-zh" >复制</button></div>
         <pre><code>npx skills add fancyboi999/ai-engineering-from-scratch-zh</code></pre>
         <p>安装单个技能时加 <code>--skill &lt;name&gt;</code>。先列出技能时加 <code>--list</code>。支持 Claude、Cursor、Codex、OpenClaw、Hermes，以及所有能读取 SKILL.md 的 agent。</p>
       </div>
@@ -484,6 +488,32 @@
             <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener">阅读 SKILL.md ↗</a>
           </footer>
         </article>
+        <article class="sk-card" id="google-certification">
+          <header><h3><code>/google-certification</code></h3><span class="sk-version">v1.1.0</span></header>
+          <p class="sk-line">按 Google Cloud 考试路线学习，运行本地实验、诊断薄弱考点并练习完整模拟卷。</p>
+          <dl>
+            <dt >你可以说</dt><dd><q>准备 Google Cloud 认证</q> <q>继续云架构师备考</q></dd>
+            <dt >写入产物</dt><dd>GOOGLE-CERTIFICATION.md</dd>
+          </dl>
+
+          <footer>
+            <button type="button" class="sk-copy" data-copy="npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill google-certification" aria-label="复制安装命令： google-certification">复制安装命令</button>
+            <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/google-certification/SKILL.md" target="_blank" rel="noopener">阅读 SKILL.md ↗</a>
+          </footer>
+        </article>
+        <article class="sk-card" id="aws-certification">
+          <header><h3><code>/aws-certification</code></h3><span class="sk-version">v1.0.0</span></header>
+          <p class="sk-line">识别 AWS 考试版本，逐节完成无需云账号的本地基础实验。</p>
+          <dl>
+            <dt >你可以说</dt><dd><q>准备 AWS 认证</q> <q>从 AWS 基础课开始</q></dd>
+            <dt >写入产物</dt><dd>AWS-CERTIFICATION.md</dd>
+          </dl>
+
+          <footer>
+            <button type="button" class="sk-copy" data-copy="npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill aws-certification" aria-label="复制安装命令： aws-certification">复制安装命令</button>
+            <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/aws-certification/SKILL.md" target="_blank" rel="noopener">阅读 SKILL.md ↗</a>
+          </footer>
+        </article>
         </div>
       </section>
       <section class="sk-group" id="interview" aria-labelledby="interview-title">
@@ -610,11 +640,11 @@
             <div class="sl-head"><span>技能加载器 · 一次 agent 会话</span><button type="button" class="sl-replay" >重播</button></div>
             <p class="sl-note">选择一个请求。agent 始终保留所有技能的名称和描述。请求匹配时，才读取完整 SKILL.md，再按需读取其中列出的参考文件。</p>
             <div class="sl-asks" role="group" aria-label="请求"><button type="button" class="sl-ask" data-ask="0" aria-pressed="true">测测我的水平</button><button type="button" class="sl-ask" data-ask="1" aria-pressed="false">教我 MCP</button><button type="button" class="sl-ask" data-ask="2" aria-pressed="false">画一张请求路径图</button><button type="button" class="sl-ask" data-ask="3" aria-pressed="false">为这个工具编写手册</button></div>
-            <div class="sl-pane"><h4><span>始终加载</span><span>18 条描述 · 2,124 tokens</span></h4><ol class="sl-always"><li data-skill="start-learning"><span>start-learning</span><b>117</b></li><li data-skill="find-your-level"><span>find-your-level</span><b>121</b></li><li data-skill="course-guide"><span>course-guide</span><b>157</b></li><li data-skill="learn"><span>learn</span><b>119</b></li><li data-skill="lesson-screen"><span>lesson-screen</span><b>170</b></li><li data-skill="check-understanding"><span>check-understanding</span><b>80</b></li><li data-skill="build-project"><span>build-project</span><b>101</b></li><li data-skill="learn-mcp"><span>learn-mcp</span><b>134</b></li><li data-skill="learn-agent-skills"><span>learn-agent-skills</span><b>112</b></li><li data-skill="learn-reverse-engineering"><span>learn-reverse-engineering</span><b>117</b></li><li data-skill="claude-certification"><span>claude-certification</span><b>121</b></li><li data-skill="mcpa-certification"><span>mcpa-certification</span><b>100</b></li><li data-skill="interview-prep"><span>interview-prep</span><b>180</b></li><li data-skill="course-style"><span>course-style</span><b>106</b></li><li data-skill="blueprint-figure"><span>blueprint-figure</span><b>90</b></li><li data-skill="motion-figure"><span>motion-figure</span><b>98</b></li><li data-skill="isometric-explainer"><span>isometric-explainer</span><b>93</b></li><li data-skill="write-manual"><span>write-manual</span><b>108</b></li></ol></div>
+            <div class="sl-pane"><h4><span>始终加载</span><span>20 条描述 · 2,250 tokens</span></h4><ol class="sl-always"><li data-skill="start-learning"><span>start-learning</span><b>117</b></li><li data-skill="find-your-level"><span>find-your-level</span><b>121</b></li><li data-skill="course-guide"><span>course-guide</span><b>157</b></li><li data-skill="learn"><span>learn</span><b>119</b></li><li data-skill="lesson-screen"><span>lesson-screen</span><b>170</b></li><li data-skill="check-understanding"><span>check-understanding</span><b>80</b></li><li data-skill="build-project"><span>build-project</span><b>101</b></li><li data-skill="learn-mcp"><span>learn-mcp</span><b>134</b></li><li data-skill="learn-agent-skills"><span>learn-agent-skills</span><b>112</b></li><li data-skill="learn-reverse-engineering"><span>learn-reverse-engineering</span><b>117</b></li><li data-skill="claude-certification"><span>claude-certification</span><b>121</b></li><li data-skill="mcpa-certification"><span>mcpa-certification</span><b>100</b></li><li data-skill="google-certification"><span>google-certification</span><b>93</b></li><li data-skill="aws-certification"><span>aws-certification</span><b>33</b></li><li data-skill="interview-prep"><span>interview-prep</span><b>180</b></li><li data-skill="course-style"><span>course-style</span><b>106</b></li><li data-skill="blueprint-figure"><span>blueprint-figure</span><b>90</b></li><li data-skill="motion-figure"><span>motion-figure</span><b>98</b></li><li data-skill="isometric-explainer"><span>isometric-explainer</span><b>93</b></li><li data-skill="write-manual"><span>write-manual</span><b>108</b></li></ol></div>
             <div class="sl-pane"><h4><span>本次请求加载</span><span data-loaded-total></span></h4><ol class="sl-loaded" data-loaded></ol></div>
             <div class="sl-meter"><p><span>已用上下文</span><span data-meter-label></span></p><div class="sl-track"><i data-meter></i></div></div>
             <p class="sl-verdict" data-verdict aria-live="polite"></p>
-            <script type="application/json" class="sl-data">{"skills":[{"name":"start-learning","tokens":117},{"name":"find-your-level","tokens":121},{"name":"course-guide","tokens":157},{"name":"learn","tokens":119},{"name":"lesson-screen","tokens":170},{"name":"check-understanding","tokens":80},{"name":"build-project","tokens":101},{"name":"learn-mcp","tokens":134},{"name":"learn-agent-skills","tokens":112},{"name":"learn-reverse-engineering","tokens":117},{"name":"claude-certification","tokens":121},{"name":"mcpa-certification","tokens":100},{"name":"interview-prep","tokens":180},{"name":"course-style","tokens":106},{"name":"blueprint-figure","tokens":90},{"name":"motion-figure","tokens":98},{"name":"isometric-explainer","tokens":93},{"name":"write-manual","tokens":108}],"requests":[{"say":"测测我的水平","skill":"find-your-level","files":[{"path":"find-your-level/SKILL.md","tokens":1710},{"path":"references/answer-key.md","tokens":331}]},{"say":"教我 MCP","skill":"learn-mcp","files":[{"path":"learn-mcp/SKILL.md","tokens":2288}]},{"say":"画一张请求路径图","skill":"blueprint-figure","files":[{"path":"blueprint-figure/SKILL.md","tokens":2074},{"path":"references/kinds.md","tokens":1104},{"path":"references/grammar.md","tokens":1705},{"path":"references/checks.md","tokens":1063}]},{"say":"为这个工具编写手册","skill":"write-manual","files":[{"path":"write-manual/SKILL.md","tokens":4069},{"path":"references/manual-json.md","tokens":1389},{"path":"references/section-template.md","tokens":835},{"path":"references/research-and-sources.md","tokens":920},{"path":"references/prose-rules.md","tokens":845}]}],"full":83483}</script>
+            <script type="application/json" class="sl-data">{"skills":[{"name":"start-learning","tokens":117},{"name":"find-your-level","tokens":121},{"name":"course-guide","tokens":157},{"name":"learn","tokens":119},{"name":"lesson-screen","tokens":170},{"name":"check-understanding","tokens":80},{"name":"build-project","tokens":101},{"name":"learn-mcp","tokens":134},{"name":"learn-agent-skills","tokens":112},{"name":"learn-reverse-engineering","tokens":117},{"name":"claude-certification","tokens":121},{"name":"mcpa-certification","tokens":100},{"name":"google-certification","tokens":93},{"name":"aws-certification","tokens":33},{"name":"interview-prep","tokens":180},{"name":"course-style","tokens":106},{"name":"blueprint-figure","tokens":90},{"name":"motion-figure","tokens":98},{"name":"isometric-explainer","tokens":93},{"name":"write-manual","tokens":108}],"requests":[{"say":"测测我的水平","skill":"find-your-level","files":[{"path":"find-your-level/SKILL.md","tokens":1710},{"path":"references/answer-key.md","tokens":331}]},{"say":"教我 MCP","skill":"learn-mcp","files":[{"path":"learn-mcp/SKILL.md","tokens":2288}]},{"say":"画一张请求路径图","skill":"blueprint-figure","files":[{"path":"blueprint-figure/SKILL.md","tokens":2074},{"path":"references/kinds.md","tokens":1104},{"path":"references/grammar.md","tokens":1705},{"path":"references/checks.md","tokens":1063}]},{"say":"为这个工具编写手册","skill":"write-manual","files":[{"path":"write-manual/SKILL.md","tokens":4069},{"path":"references/manual-json.md","tokens":1389},{"path":"references/section-template.md","tokens":835},{"path":"references/research-and-sources.md","tokens":920},{"path":"references/prose-rules.md","tokens":845}]}],"full":85093}</script>
           </figure><span>交互演示：选择请求。token 数按实际技能文件的字节数除以 4 估算。</span></div>
           <footer>
             <button type="button" class="sk-copy" data-copy="npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill motion-figure" aria-label="复制安装命令： motion-figure">复制安装命令</button>
@@ -711,7 +741,7 @@ python3 scripts/install_skills.py .skills --type all --dry-run</code></pre>
       });
     })();
   </script>
-  <script src="header.js?v=20261126a" defer></script>
+  <script src="header.js?v=20261215a" defer></script>
   <script src="dither.js?v=20261013a" defer></script>
   <script src="skills-demo.js?v=86d00dc2c888" defer></script>
 </body>

@@ -1,0 +1,79 @@
+{
+  "lesson": "40-exam-orientation",
+  "title": "AI 从业者考试入门",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "AIF-C01 练习百分比代表什么？",
+      "options": [
+        "已颁发的证书",
+        "AWS 资格判定",
+        "本课程原始成绩",
+        "AWS 量表分数"
+      ],
+      "correct": 2,
+      "explanation": "练习百分比是本课程原创题的原始成绩，并非官方结果，也不能预测是否通过。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（weight = 28; correct = 4; attempts = 7），「加权缺口」应显示什么？",
+      "options": [
+        "4.0",
+        "14.0",
+        "None",
+        "12.0"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 12.0。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "未作答过的领域如何报告？",
+      "options": [
+        "满分",
+        "免考",
+        "未知",
+        "不合格"
+      ],
+      "correct": 2,
+      "explanation": "样本量为零时没有观测到错题率，应先测量基线再比较。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（weight = 20; correct = 4; attempts = 5），「加权缺口」应显示什么？",
+      "options": [
+        "4.0",
+        "12.0",
+        "0.0",
+        "14.0"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 4.0。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "报告加权复习缺口时还应附上什么？",
+      "options": [
+        "培训课程费用",
+        "已作答的题数",
+        "考试服务商徽标",
+        "自动生成的通过证书"
+      ],
+      "correct": 1,
+      "explanation": "即使两次估算的缺口相同，样本量也可能不同，这会影响结论的可信程度。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（weight = 14; correct = 0; attempts = 0），「加权缺口」应显示什么？",
+      "options": [
+        "None",
+        "12.0",
+        "4.0",
+        "14.0"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 None。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

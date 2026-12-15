@@ -1,0 +1,79 @@
+{
+  "lesson": "104-ingress-and-edge-protection",
+  "answerOrder": "balanced-shuffle",
+  "title": "入口与边缘防护",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个服务能在受支持的入口检查静态模型卡的访问请求？",
+      "options": [
+        "AWS Config",
+        "AWS WAF",
+        "AWS KMS",
+        "Amazon EBS"
+      ],
+      "correct": 1,
+      "explanation": "WAF 在应用请求层工作，可以根据请求属性做出判断。"
+    },
+    {
+      "stage": "check",
+      "question": "CloudFront 通过哪项功能授权访问受支持的私有 S3 源站？",
+      "options": [
+        "源站访问控制",
+        "弹性 IP 分配",
+        "Route 53 故障转移路由",
+        "S3 网站托管"
+      ],
+      "correct": 0,
+      "explanation": "源站访问控制允许访问私有 S3 REST 源站，无需公开存储桶。"
+    },
+    {
+      "stage": "check",
+      "question": "如何检查边缘过滤是否能被绕过？",
+      "options": [
+        "测量边缘缓存平均命中率",
+        "只检查边缘收到的请求数",
+        "测试授权边缘路径及直连源站路径",
+        "只比较 HTTP 客户端的 TLS 密码套件"
+      ],
+      "correct": 2,
+      "explanation": "测试须表明正常流量能经边缘访问，同时对源站的等效直连请求会被拒绝。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种负载均衡器能根据 HTTP 请求路径做路由？",
+      "options": [
+        "应用负载均衡器",
+        "NAT 网关转换器",
+        "网络负载均衡器",
+        "网关负载均衡器"
+      ],
+      "correct": 0,
+      "explanation": "ALB 可以根据路径和主机名等应用层条件路由。"
+    },
+    {
+      "stage": "post",
+      "question": "就绪检查能揭示什么仅凭 TCP 连接无法判断的情况？",
+      "options": [
+        "实例是否有私有 IP",
+        "应用依赖项是否可用",
+        "客户端的网线是否接好",
+        "DNS 能否返回有效结果"
+      ],
+      "correct": 1,
+      "explanation": "就绪检查端点能测试应用能否处理请求，而不只是能否接受连接。"
+    },
+    {
+      "stage": "post",
+      "question": "什么能明确防止客户端与边缘节点之间以明文传输内容？",
+      "options": [
+        "Route 53 延迟路由",
+        "源站缓存键规范化",
+        "源站访问控制",
+        "访问者 HTTPS 策略"
+      ],
+      "correct": 3,
+      "explanation": "访问者 HTTPS 策略控制客户端连接，不要与私有源站授权混淆。"
+    }
+  ]
+}

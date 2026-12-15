@@ -1,0 +1,78 @@
+{
+  "lesson": "75-endpoint-scaling-and-training-cost",
+  "title": "管理端点容量、弹性伸缩与训练成本",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么条件下可以考虑 Managed Spot Training？",
+      "options": [
+        "工作负载的训练输入无法重放",
+        "模型绝不能保存中间成果",
+        "作业可以容忍中断并恢复",
+        "每一个在线请求都必须全程不中断"
+      ],
+      "correct": 2,
+      "explanation": "能容忍中断的训练可以利用 Spot 价格优势。兼容的检查点可减少重复工作，而交互式推理有不同的可用性要求。"
+    },
+    {
+      "stage": "check",
+      "question": "伸缩策略在流量陡增后才启动实例。如何减小启动影响？",
+      "options": [
+        "流量突增前删除所有运行中的实例",
+        "把启动时间记为成功请求的延迟",
+        "只按每月存储支出来伸缩",
+        "保留足够的预热容量或提前扩容"
+      ],
+      "correct": 3,
+      "explanation": "预热或提前准备的容量能缓解被动扩容完成前的延迟。应用真实流量模式和实测启动时间验证设置。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样比较两种训练实例？",
+      "options": [
+        "比较运行时长和完成作业的成本",
+        "忽略重试耗时和资源利用率",
+        "选加速器显存最大的实例",
+        "仅比较公布的每小时单价"
+      ],
+      "correct": 0,
+      "explanation": "资源占用时长和中断都影响总成本。小时价更低的实例如果运行更久，完成一次作业反而可能更贵。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个服务能帮助调查带标签工作负载的成本？",
+      "options": [
+        "Bedrock Prompt Management",
+        "AWS Cost Explorer",
+        "Amazon Kinesis Video Streams",
+        "SageMaker Model Registry"
+      ],
+      "correct": 1,
+      "explanation": "Cost Explorer 可按组分析支出，但需要有相应的成本分配标签和数据。它不能代替运行指标。"
+    },
+    {
+      "stage": "post",
+      "question": "练习的 22 个单位够用多少实例小时？",
+      "options": [
+        "8",
+        "22",
+        "10",
+        "11"
+      ],
+      "correct": 2,
+      "explanation": "减去 4 个固定单位，剩下 18 个。除以 1.8 就是 10 个实例小时，恰好达到样例上限。"
+    },
+    {
+      "stage": "post",
+      "question": "把稀疏流量迁到无服务器推理前，应比较什么？",
+      "options": [
+        "只比较笔记本用户的数量",
+        "一个无关向量索引的使用成本",
+        "只比较训练数据集的大小",
+        "功能支持、启动延迟和实际需求"
+      ],
+      "correct": 3,
+      "explanation": "若容量与冷启动的取舍合适，无服务器模式可用于间歇性负载。还要核实硬件、载荷和延迟限制。"
+    }
+  ]
+}

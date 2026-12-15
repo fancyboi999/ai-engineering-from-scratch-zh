@@ -1,0 +1,79 @@
+{
+  "lesson": "224-infrastructure-lifecycle",
+  "title": "基础设施即代码与配置漂移",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "CDK 会合成什么用于部署？",
+      "options": [
+        "可执行的 Systems Manager 会话",
+        "CloudWatch 指标流",
+        "CloudFormation 模板",
+        "Auto Scaling 组"
+      ],
+      "correct": 2,
+      "explanation": "AWS CDK 将写在代码中的基础设施定义合成为 CloudFormation 模板。"
+    },
+    {
+      "stage": "check",
+      "question": "执行前，什么有助于评审 IaC 更新的影响？",
+      "options": [
+        "CloudWatch 告警历史",
+        "CloudTrail 身份查询",
+        "Secrets Manager 轮换",
+        "CloudFormation 变更集"
+      ],
+      "correct": 3,
+      "explanation": "变更集能预览资源变更，其中也包括可能发生的资源替换。"
+    },
+    {
+      "stage": "check",
+      "question": "更新发生替换时，哪个 CloudFormation 属性决定旧物理资源的去向？",
+      "options": [
+        "UpdateReplacePolicy",
+        "CreationPolicy",
+        "DependsOn",
+        "仅 DeletionPolicy"
+      ],
+      "correct": 0,
+      "explanation": "在受支持的场景下，UpdateReplacePolicy 可以在更新替换期间保留旧资源或为其创建快照。"
+    },
+    {
+      "stage": "check",
+      "question": "未发现配置漂移能证明什么？",
+      "options": [
+        "应用的所有依赖项都健康",
+        "已检查全部嵌套资源",
+        "已检查的设置符合预期",
+        "后续更新不可能再替换资源"
+      ],
+      "correct": 2,
+      "explanation": "漂移状态仅针对已检查的项目，不能证明不受支持的设置正确或应用健康。"
+    },
+    {
+      "stage": "post",
+      "question": "在什么情况下父栈应使用嵌套资源栈？",
+      "options": [
+        "把错误路由到其他区域",
+        "组合可复用的资源栈组件",
+        "依据 OU 策略创建新账户",
+        "将审计 API 事件发布到跟踪记录"
+      ],
+      "correct": 1,
+      "explanation": "嵌套资源栈允许父栈组合多个组件，将它们作为父栈生命周期的一部分来管理。"
+    },
+    {
+      "stage": "post",
+      "question": "哪种情况在获批前需要恢复计划？",
+      "options": [
+        "重命名不影响功能的测试标签",
+        "仅改写资源栈的描述",
+        "在本地阅读生成的模板",
+        "替换保存数据的资源"
+      ],
+      "correct": 3,
+      "explanation": "有状态资源的替换可能造成数据丢失或连接中断，批准前必须明确审查数据保留与恢复安排。"
+    }
+  ]
+}

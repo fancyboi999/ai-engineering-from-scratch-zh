@@ -1,0 +1,78 @@
+{
+  "lesson": "40-projects-billing-and-quotas",
+  "title": "设置项目、结算与配额",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "项目通常关联哪项资源来支付使用费用？",
+      "options": [
+        "Cloud Identity 群组",
+        "组织政策",
+        "Cloud Billing 结算账号",
+        "Asset Inventory 数据源"
+      ],
+      "correct": 2,
+      "explanation": "结算账号负责支付关联项目的使用费用，并不是资源层次中项目的上级。"
+    },
+    {
+      "stage": "check",
+      "question": "预算达到设定阈值时，结算系统默认怎么做？",
+      "options": [
+        "终止正在运行的服务",
+        "禁止项目调用 API",
+        "暂停项目结算",
+        "发送预算提醒"
+      ],
+      "correct": 3,
+      "explanation": "预算机制核算成本并发送通知。结算与工作负载控制是两套独立机制。"
+    },
+    {
+      "stage": "check",
+      "question": "要继承培训文件夹的限制，应把实验项目放在哪里？",
+      "options": [
+        "培训文件夹下",
+        "监控政策下",
+        "资源清单导出项下",
+        "结算账号下"
+      ],
+      "correct": 0,
+      "explanation": "文件夹是资源层次中项目的上级，可以向下传递政策，结算账号做不到。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能列出组织的云资源？",
+      "options": [
+        "Cloud Storage Transfer",
+        "Cloud Asset Inventory",
+        "Cloud Network Service Tiers",
+        "Cloud Billing Budgets"
+      ],
+      "correct": 1,
+      "explanation": "Cloud Asset Inventory 可以列出指定层级范围内受支持的资源与政策。"
+    },
+    {
+      "stage": "post",
+      "question": "某区域支持所需产品，但项目配额已用尽。应该评估什么方案？",
+      "options": [
+        "导出账单或新建仪表盘",
+        "新建文件夹或 Cloud Identity 群组",
+        "提高配额或缩小请求规模",
+        "调整预算或添加告警渠道"
+      ],
+      "correct": 2,
+      "explanation": "某地是否支持产品与配额是否充足是两回事。可以申请增加配额，也可以缩小部署规模。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样让外部员工在没有 Cloud Identity 用户账号的情况下访问 Google Cloud？",
+      "options": [
+        "Workload Identity Federation",
+        "Cloud Storage 统一访问",
+        "服务账号身份模拟",
+        "Workforce Identity Federation"
+      ],
+      "correct": 3,
+      "explanation": "Workforce Identity Federation 代表人员，Workload Identity Federation 代表软件。"
+    }
+  ]
+}

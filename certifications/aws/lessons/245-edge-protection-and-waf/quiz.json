@@ -1,0 +1,79 @@
+{
+  "lesson": "245-edge-protection-and-waf",
+  "title": "边缘防护与 AWS WAF",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "AWS WAF 按什么顺序评估 Web ACL 中的规则？",
+      "options": [
+        "优先级数字最大的先执行",
+        "优先级数字最小的先执行",
+        "先执行 Block，再执行 Allow",
+        "最近添加的规则先执行"
+      ],
+      "correct": 1,
+      "explanation": "WAF 从优先级数字最小的规则开始，遇到首个匹配的终止操作后停止评估。"
+    },
+    {
+      "stage": "check",
+      "question": "某条设置为 Count 的规则匹配了请求。接下来会怎样？",
+      "options": [
+        "WAF 记录匹配并继续评估",
+        "WAF 立即允许该请求通过",
+        "WAF 拦截请求并记录日志",
+        "WAF 立即执行默认操作"
+      ],
+      "correct": 0,
+      "explanation": "Count 不会终止评估，结果仍由后续规则或最后的默认操作决定。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么只用 CloudFront 前缀列表不能充分保护 ALB 源站？",
+      "options": [
+        "所有分配都使用这些地址",
+        "安全组不能使用前缀列表",
+        "前缀列表会拦下全部 CloudFront 流量",
+        "ALB 会忽略安全组中的规则"
+      ],
+      "correct": 0,
+      "explanation": "其他分配也使用这些面向源站的地址，因此还应加入秘密请求头检查。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种功能可以让 S3 存储桶只能通过指定 CloudFront 分配读取？",
+      "options": [
+        "存储桶的 Shield Advanced 防护",
+        "Web ACL 的速率规则",
+        "源站访问控制配合存储桶策略",
+        "存储桶的 CORS 规则"
+      ],
+      "correct": 2,
+      "explanation": "源站访问控制为 CloudFront 请求签名，再用存储桶策略只允许指定分配。"
+    },
+    {
+      "stage": "post",
+      "question": "与 Shield Standard 相比，Shield Advanced 增加什么？",
+      "options": [
+        "为所有客户自动启用防护",
+        "响应团队支持和费用保护",
+        "能够替代 AWS WAF 的规则组",
+        "为所有 S3 源站启用源站访问控制"
+      ],
+      "correct": 1,
+      "explanation": "Standard 自动启用，Advanced 还提供特定资源防护、Shield 响应团队支持和费用保护。"
+    },
+    {
+      "stage": "post",
+      "question": "一条新拦截规则可能误伤正常用户。如何部署？",
+      "options": [
+        "将它设为 Web ACL 的默认操作",
+        "把优先级设为最小数字",
+        "只附加到 S3 源站存储桶",
+        "先用 Count 运行并复查匹配结果"
+      ],
+      "correct": 3,
+      "explanation": "计数模式能在不拦截的情况下观察匹配结果，便于在切换为 Block 前调优规则。"
+    }
+  ]
+}

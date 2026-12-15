@@ -1,0 +1,79 @@
+{
+  "lesson": "137-dynamodb-keys-and-access-patterns",
+  "title": "选择数据存储并按键查询 DynamoDB",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "DynamoDB 哪项操作会先读完整张对话表，再做筛选？",
+      "options": [
+        "按一组键 BatchGetItem",
+        "按主键 GetItem",
+        "在全局索引上执行 Query",
+        "在表上执行 Scan"
+      ],
+      "correct": 3,
+      "explanation": "Scan 遍历表中各项再应用过滤条件，过滤掉的记录也要消耗读取容量。"
+    },
+    {
+      "stage": "check",
+      "question": "已知会话 ID，需要最近一小时的对话恢复模型上下文。用哪个操作？",
+      "options": [
+        "提供完整主键调用 GetItem",
+        "使用时间过滤器执行 Scan",
+        "带键条件的 Query 查询",
+        "附带条件的 PutItem 写入"
+      ],
+      "correct": 2,
+      "explanation": "Query 以会话 ID 等值匹配分区键，再用排序键限定需要的时间范围。"
+    },
+    {
+      "stage": "check",
+      "question": "评测团队想强一致读取差评记录，feedback 是 GSI 的分区键。哪项正确？",
+      "options": [
+        "GSI 读取只支持最终一致性",
+        "必须先把 GSI 转换成 LSI 才能读取",
+        "GSI 查询默认就是强一致读取",
+        "GSI 的强一致读取只消耗一半容量"
+      ],
+      "correct": 0,
+      "explanation": "全局二级索引不提供强一致读取。若要求不能放宽，应调整访问方式或数据设计。"
+    },
+    {
+      "stage": "check",
+      "question": "每秒强一致读取两次 6 KB 的对话记录，需要多少读取容量单位？",
+      "options": [
+        "六个单位",
+        "四个单位",
+        "两个单位",
+        "三个单位"
+      ],
+      "correct": 1,
+      "explanation": "单次强一致读取按 4 KB 向上取整，6 KB 占两个容量单位，每秒两次共需四个。"
+    },
+    {
+      "stage": "post",
+      "question": "两名工程师都从版本 3 开始修改同一份 prompt 模板。如何避免更新丢失？",
+      "options": [
+        "写入时用条件表达式检查预期版本",
+        "第二次写入完成后再发起强一致读取",
+        "提高表中预置的写入容量",
+        "在版本属性上建立全局二级索引"
+      ],
+      "correct": 0,
+      "explanation": "写入前核对预期版本并更新版本号，可拒绝基于过期数据的写入，避免覆盖他人的改动。"
+    },
+    {
+      "stage": "post",
+      "question": "财务需要用临时 SQL 连接租户、token 用量与发票。哪种存储最合适？",
+      "options": [
+        "Amazon SQS 队列",
+        "Amazon S3 Glacier",
+        "Amazon Aurora",
+        "Amazon DynamoDB"
+      ],
+      "correct": 2,
+      "explanation": "Aurora 是支持 SQL 和多表关联的关系型数据库，适合临时分析不同表之间的关系。"
+    }
+  ]
+}

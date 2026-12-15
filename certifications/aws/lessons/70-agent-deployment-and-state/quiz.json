@@ -1,0 +1,78 @@
+{
+  "lesson": "70-agent-deployment-and-state",
+  "title": "部署 agent，明确状态与工具的边界",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个组件负责托管已部署的 AgentCore agent？",
+      "options": [
+        "Amazon S3 Glacier",
+        "AWS Glue Data Quality",
+        "SageMaker Model Registry",
+        "Bedrock AgentCore Runtime"
+      ],
+      "correct": 3,
+      "explanation": "Runtime 为受支持的 agent 和工具提供托管。它不会自动授予业务权限，也不能代替持久操作状态。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样确认上一次工具写入是否已经提交？",
+      "options": [
+        "权威系统的操作回执",
+        "模型生成的摘要",
+        "其他会话的成功响应",
+        "取回的 prompt 上下文大小"
+      ],
+      "correct": 0,
+      "explanation": "持久化的事务记录或回执才是写入证据。模型摘要可能不完整或过时，不应据此批准重复操作。"
+    },
+    {
+      "stage": "check",
+      "question": "多租户 agent 怎样隔离对话状态？",
+      "options": [
+        "在 prompt 中标注密钥",
+        "按操作主体和租户划分状态",
+        "所有记录追加到同一公开历史中",
+        "所有调用方共用每个会话 ID"
+      ],
+      "correct": 1,
+      "explanation": "隔离需要在存储和应用边界强制限定范围。仅靠文字指令挡不住记录在不同主体之间泄漏。"
+    },
+    {
+      "stage": "check",
+      "question": "对于支持重试的写操作，什么措施有助于安全重试？",
+      "options": [
+        "每次让模型回复更长",
+        "扩大工具凭证的权限",
+        "复用原请求的操作键",
+        "每次重试生成新随机键"
+      ],
+      "correct": 2,
+      "explanation": "在服务端强制执行时，稳定的键能把重复请求关联到同一次操作。每次用新键会让重复请求看起来彼此独立。"
+    },
+    {
+      "stage": "post",
+      "question": "符合实验上限的最长等待时间是多少？",
+      "options": [
+        "9 秒",
+        "15 秒",
+        "5 秒",
+        "8 秒"
+      ],
+      "correct": 3,
+      "explanation": "从 15 秒端到端上限中扣掉最初的 7 秒检测时间，剩下 8 秒。这是实验模型，不是托管服务配置。"
+    },
+    {
+      "stage": "post",
+      "question": "执行 agent 建议的工具调用前，仍必须做什么？",
+      "options": [
+        "校验参数并核准本次操作",
+        "让保存的对话状态授予权限",
+        "使用共享管理员权限直接执行",
+        "相信模型输出的工具名"
+      ],
+      "correct": 0,
+      "explanation": "工具参数和拟执行的动作都属于不可信输入。要核验参数，并按当前策略和执行身份为操作授权。"
+    }
+  ]
+}

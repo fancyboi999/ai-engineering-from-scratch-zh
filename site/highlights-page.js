@@ -474,8 +474,10 @@
       if (!total) {
         return add(el('div', { className: 'hlp-empty' }),
           el('h2', null, "还没有高亮"),
-          el('p', null, "在任意课程或手册中选中文字，选择颜色即可保存高亮。保存后会显示在这里，也可添加笔记。"),
-          add(el('p'), el('a', { href: 'catalog.html' }, "浏览课程"), doc.createTextNode(" 或 "), el('a', { href: 'manuals.html' }, "打开手册"), doc.createTextNode('.')));
+          add(el('p'), doc.createTextNode('在课程或手册中'), el('mark', null, '选中一段话'), doc.createTextNode('，挑个颜色标记它，再写下为什么值得记住。')),
+          add(el('div', { className: 'hlp-start' }),
+            el('a', { className: 'btn btn-primary', href: 'catalog.html' }, '浏览课程'),
+            el('a', { className: 'btn btn-secondary', href: 'manuals.html' }, '打开手册')));
       }
       var reset = el('button', { type: 'button', className: 'btn btn-secondary' }, "清除筛选");
       reset.addEventListener('click', function () { clearFilters(true); });
@@ -514,6 +516,7 @@
       var hasAny = lastResult.total > 0;
       filters.hidden = !hasAny;
       toolbar.hidden = !hasAny;
+      count.className = hasAny ? 'hlp-count' : 'hlp-count hlp-count-empty';
       count.textContent = countLabel(lastResult);
       clearButton.disabled = !isFiltered(criteria);
       renderNotices();

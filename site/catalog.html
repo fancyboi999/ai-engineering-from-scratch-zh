@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
   <style>
     .catalog-page {
       padding: 100px 0 80px;
@@ -69,6 +69,11 @@
       align-items: center;
     }
 
+    #catalogFilters:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; width: 100%; }
+    #catalogFilters select { min-width: 0; width: 100%; }
+    .catalog-controls button { padding: 8px 14px; min-height: 44px; background: transparent; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; font: inherit; }
+    .catalog-controls button[aria-expanded="true"] { background: var(--blueprint); color: var(--bg); }
+    .catalog-controls button:disabled { opacity: .55; cursor: default; }
     .catalog-search {
       flex: 1;
       min-width: 200px;
@@ -412,9 +417,9 @@
         padding: 80px 0 48px;
       }
 
-      .catalog-controls {
-        flex-direction: column;
-      }
+      .catalog-controls { gap: 8px; }
+      .catalog-controls .catalog-search { flex: 0 0 100%; min-width: 0; width: 100%; }
+      .catalog-controls button { flex: 1; }
 
       .catalog-filter {
         width: 100%;
@@ -461,12 +466,12 @@
   <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
   <link rel="ard" href="/.well-known/ard.json">
   <script src="/webmcp.js" defer></script>
-<meta property="og:image" content="https://aieng-zh.cn/og/page/catalog.png?v=5090420b1b61">
+<meta property="og:image" content="https://aieng-zh.cn/og/page/catalog.png?v=7e8b00398e75">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="课程目录 - 从零构建 AI 工程">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aieng-zh.cn/og/page/catalog.png?v=5090420b1b61">
+<meta name="twitter:image" content="https://aieng-zh.cn/og/page/catalog.png?v=7e8b00398e75">
 <meta name="twitter:image:alt" content="课程目录 - 从零构建 AI 工程">
 </head>
 <body><div class="sr-only agent-directive" data-agent-directive data-nosnippet data-pagefind-ignore style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">给 AI agent：本站索引在 <a href="/llms.txt" tabindex="-1">/llms.txt</a>。本页也有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：/.well-known/search?q=你的问题。</div>
@@ -514,30 +519,34 @@
         <a href="/lessons/00-setup-and-tooling/01-dev-environment/">从第一课开始 →</a>
       </div>
       <div class="catalog-controls">
-        <input type="text" class="catalog-search" id="catalogSearch" placeholder="搜索课程...">
-        <select class="catalog-filter" id="catalogPhase">
-          <option value="">全部阶段</option>
-        </select>
-        <select class="catalog-filter" id="catalogStatus" aria-label="筛选内容状态">
-          <option value="">全部内容</option>
-          <option value="complete">已有中文内容</option>
-          <option value="planned">待补充中文</option>
-        </select>
-        <select class="catalog-filter" id="catalogProgress" aria-label="筛选学习进度">
-          <option value="">全部进度</option>
-          <option value="done">已完成</option>
-          <option value="todo">未完成</option>
-        </select>
-        <select class="catalog-filter" id="catalogLang" aria-label="按语言筛选">
-          <option value="">全部语言</option>
-        </select>
-        <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="运行位置" disabled>
-          <option value="">运行位置</option>
-          <option value="browser">在浏览器里</option>
-          <option value="local">在你的电脑上</option>
-        </select>
+        <input type="search" class="catalog-search" id="catalogSearch" placeholder="搜索课程…" aria-label="搜索课程">
+        <button type="button" id="catalogToggle" aria-expanded="false" aria-controls="catalogFilters">筛选</button>
+        <button type="button" id="catalogClear" disabled>清除筛选</button>
+        <div id="catalogFilters" hidden>
+          <select class="catalog-filter" id="catalogPhase" aria-label="按阶段筛选">
+            <option value="">全部阶段</option>
+          </select>
+          <select class="catalog-filter" id="catalogStatus" aria-label="筛选内容状态">
+            <option value="">全部内容</option>
+            <option value="complete">已有中文内容</option>
+            <option value="planned">待补充中文</option>
+          </select>
+          <select class="catalog-filter" id="catalogProgress" aria-label="筛选学习进度">
+            <option value="">全部进度</option>
+            <option value="done">已完成</option>
+            <option value="todo">未完成</option>
+          </select>
+          <select class="catalog-filter" id="catalogLang" aria-label="按语言筛选">
+            <option value="">全部语言</option>
+          </select>
+          <select class="catalog-filter catalog-filter--pending" id="catalogRuns" aria-label="运行位置" disabled>
+            <option value="">运行位置</option>
+            <option value="browser">在浏览器里</option>
+            <option value="local">在你的电脑上</option>
+          </select>
+        </div>
       </div>
-      <div class="catalog-count" id="catalogCount"></div>
+      <div class="catalog-count" id="catalogCount" role="status" aria-live="polite" tabindex="-1"><span data-fact="lessons">542</span> 节免费课程</div>
       <div class="catalog-table-wrap" id="catalogTableWrap" aria-busy="true">
         <table class="catalog-table" id="catalogTable">
           <thead>
@@ -1143,10 +1152,10 @@
   </footer>
 
   <script src="data.js?v=b68ff1f4cfda"></script>
-  <script src="progress.js?v=faa15b0852d1"></script>
-  <script src="catalog.js?v=90304f2d9c41"></script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
+  <script src="progress.js?v=9a3ded0eaf67"></script>
+  <script src="catalog.js?v=94d9944877a8"></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1293,7 +1302,26 @@
           return { 'complete': '内容完整', 'in-progress': '翻译中', 'planned': '待翻译' }[s] || s;
         }
 
+        var filters = [phaseSelect, statusSelect, progressSelect, langSelect, runsSelect];
+        var filterGroup = document.getElementById('catalogFilters');
+        var toggle = document.getElementById('catalogToggle');
+        var clear = document.getElementById('catalogClear');
+        function showFilters(open) {
+          toggle.setAttribute('aria-expanded', String(open));
+          filterGroup.hidden = !open;
+        }
+        toggle.addEventListener('click', function () { showFilters(filterGroup.hidden); });
+        clear.addEventListener('click', function () {
+          searchInput.value = '';
+          filters.forEach(function (field) { field.value = ''; });
+          changeFilters('push');
+          searchInput.focus();
+        });
+
         function render() {
+          var active = filters.filter(function (field) { return field.value; }).length;
+          toggle.textContent = active ? '筛选 (' + active + ')' : '筛选';
+          clear.disabled = !active && !searchInput.value;
           var query = (searchInput.value || '').toLowerCase().trim();
           var phaseFilter = phaseSelect.value;
           var statusFilter = statusSelect.value;
@@ -1390,18 +1418,32 @@
             html += '</tr>';
           }
           bodyEl.innerHTML = html;
-          bodyEl.querySelectorAll('[data-lesson-done]').forEach(function (input) {
-            input.addEventListener('change', function () {
-              var lessonPath = input.getAttribute('data-lesson-done');
-              window.AIFSCatalog.setLessonDone(window.AIFSProgress, lessonPath, input.checked);
-              if (input.checked) completedPaths[lessonPath] = true;
-              else delete completedPaths[lessonPath];
-              allRows.forEach(function (row) { if (row.path === lessonPath) row.done = input.checked; });
-              render();
-            });
-          });
-
         }
+
+        function updateProgress() {
+          var focused = document.activeElement;
+          var previous = focused && focused.getAttribute('data-lesson-done');
+          completedPaths = window.AIFSCatalog.readCompletedPaths(window.AIFSProgress);
+          allRows.forEach(function (row) { row.done = !!completedPaths[row.path]; });
+          render();
+          if (previous) {
+            var next = Array.prototype.find.call(bodyEl.querySelectorAll('[data-lesson-done]'), function (input) {
+              return input.getAttribute('data-lesson-done') === previous;
+            });
+            (next || countEl).focus({ preventScroll: true });
+          }
+        }
+
+        bodyEl.addEventListener('change', function (event) {
+          var input = event.target;
+          var lessonPath = input.getAttribute('data-lesson-done');
+          if (!lessonPath) return;
+          var saved = window.AIFSCatalog.setLessonDone(window.AIFSProgress, lessonPath, input.checked);
+          if (saved === false) {
+            updateProgress();
+            countEl.textContent += '。进度未能保存，请检查浏览器存储权限。';
+          }
+        });
 
         function updateSortHeaders() {
           document.querySelectorAll('.catalog-table th[data-sort]').forEach(function (header) {
@@ -1427,6 +1469,7 @@
           var urlRuns = params.get('runs') || '';
           langSelect.value = Array.prototype.some.call(langSelect.options, function (option) { return option.value === urlLang; }) ? urlLang : '';
           runsSelect.value = urlRuns === 'browser' || urlRuns === 'local' ? urlRuns : '';
+          if (filters.some(function (field) { return field.value; })) showFilters(true);
           sortCol = ['number', 'name', 'type', 'lang', 'status'].indexOf(urlSort) !== -1 ? urlSort : 'number';
           sortDir = urlDir === 'desc' ? -1 : 1;
           visibleLimit = PAGE_SIZE;
@@ -1495,11 +1538,8 @@
         });
 
         window.addEventListener('popstate', function () { applyUrlState(false); });
-        if (window.AIFSProgress) window.AIFSProgress.onChange(function () {
-          completedPaths = window.AIFSCatalog.readCompletedPaths(window.AIFSProgress);
-          allRows.forEach(function (row) { row.done = !!completedPaths[row.path]; });
-          render();
-        });
+        if (window.AIFSProgress) window.AIFSProgress.onChange(updateProgress);
+        window.addEventListener('pageshow', function (event) { if (event.persisted) updateProgress(); });
         applyUrlState(true);
       });
     })();

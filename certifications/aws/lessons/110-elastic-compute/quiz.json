@@ -1,0 +1,79 @@
+{
+  "lesson": "110-elastic-compute",
+  "answerOrder": "balanced-shuffle",
+  "title": "弹性计算",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG 请求中由 Lambda 查询元数据，预置并发主要为减少什么？",
+      "options": [
+        "跨区域复制延迟",
+        "S3 生命周期转换次数",
+        "对 IAM 策略的需求",
+        "启动执行环境的延迟"
+      ],
+      "correct": 3,
+      "explanation": "预置并发会提前初始化执行环境，并不能取代对调用方或执行角色的授权。"
+    },
+    {
+      "stage": "check",
+      "question": "容器要持续渲染数小时，团队不想管理主机。哪种方案合适？",
+      "options": [
+        "CloudFront 边缘缓存行为",
+        "S3 Object Lambda 接入点",
+        "Fargate 上的 ECS 容器任务",
+        "每次渲染用一个 Lambda 函数"
+      ],
+      "correct": 2,
+      "explanation": "Fargate 运行容器任务无需管理主机，适合运行时长超过 Lambda 限制的任务。"
+    },
+    {
+      "stage": "check",
+      "question": "为 Lambda 函数设置预留并发有什么效果？",
+      "options": [
+        "消除所有冷启动",
+        "分配预置的执行环境",
+        "扩大账户并发配额",
+        "预留并发容量并设置上限"
+      ],
+      "correct": 3,
+      "explanation": "预留并发为函数保留专用容量并设置上限，预先初始化环境则是预置并发的作用。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种运行环境适合需要自定义内核模块的工作负载？",
+      "options": [
+        "启用源站故障转移的 CloudFront",
+        "可控制操作系统的 EC2",
+        "启用服务发现的 Fargate",
+        "预留容量的 Lambda"
+      ],
+      "correct": 1,
+      "explanation": "EC2 允许控制客户机操作系统，托管函数和 Fargate 平台并不提供这种能力。"
+    },
+    {
+      "stage": "post",
+      "question": "函数反复触及设定的并发上限。什么措施针对这一原因？",
+      "options": [
+        "检查并发限制和下游配额",
+        "再加一个 HTTP 缓存头",
+        "延长日志保留期",
+        "轮换函数执行角色"
+      ],
+      "correct": 0,
+      "explanation": "在安全范围内提高可用并发量或缓冲多余请求才能缓解限流，单纯预热解决不了。"
+    },
+    {
+      "stage": "post",
+      "question": "扩展计算层时为什么还要关注连接数限制？",
+      "options": [
+        "增加容量让 DNS 错误永久存在",
+        "连接数决定写入授权",
+        "更多进程可能压垮数据库",
+        "连接上限能保持备份同步"
+      ],
+      "correct": 2,
+      "explanation": "即使计算层可以增加工作进程，端到端吞吐量仍受下游依赖的限制。"
+    }
+  ]
+}

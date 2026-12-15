@@ -1,0 +1,79 @@
+{
+  "lesson": "109-storage-access-patterns",
+  "answerOrder": "balanced-shuffle",
+  "title": "存储访问模式",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务可为 Linux 模型评估进程提供共享文件接口？",
+      "options": [
+        "Amazon KMS",
+        "Amazon SQS",
+        "Amazon EFS",
+        "Amazon EBS"
+      ],
+      "correct": 2,
+      "explanation": "EFS 提供共享文件系统，EBS 提供块存储，SQS 则用于消息传递。"
+    },
+    {
+      "stage": "check",
+      "question": "IOPS 未达上限，但大块顺序传输速率不再增加。应检查什么？",
+      "options": [
+        "应用的身份提供商",
+        "存储保留策略的生效时长",
+        "以 MiB/s 计的吞吐量上限",
+        "S3 对象的生命周期截止时间"
+      ],
+      "correct": 2,
+      "explanation": "即便操作次数很少，大块读写也可能耗尽每秒可传输的字节额度。"
+    },
+    {
+      "stage": "check",
+      "question": "上传 API 要按键取回数据，哪种存储模型最合适？",
+      "options": [
+        "共享 POSIX 卷",
+        "实例交换空间",
+        "可用区级块磁盘",
+        "对象存储服务"
+      ],
+      "correct": 3,
+      "explanation": "对象存储按名称提供对象，不依赖文件挂载或可用区级的块设备。"
+    },
+    {
+      "stage": "check",
+      "question": "在 EC2 上需要一个可用区级块设备，最适合用什么服务？",
+      "options": [
+        "Amazon EFS",
+        "Amazon EBS",
+        "Amazon SQS",
+        "Amazon S3"
+      ],
+      "correct": 1,
+      "explanation": "EBS 提供持久化的块设备，可以挂载到同一可用区内的兼容实例。"
+    },
+    {
+      "stage": "post",
+      "question": "什么情况下 EBS 更可能先碰到 IOPS 上限，而非字节速率上限？",
+      "options": [
+        "还原一个归档对象",
+        "角色会话已经过期",
+        "少量超大块操作",
+        "大量小块随机操作"
+      ],
+      "correct": 3,
+      "explanation": "每次小块 I/O 仍占用一次操作，但传输的字节数相对较少。"
+    },
+    {
+      "stage": "post",
+      "question": "关于单可用区 EBS 卷的位置，哪种说法正确？",
+      "options": [
+        "卷位于一个 AWS 可用区内",
+        "卷默认覆盖全球",
+        "卷位于 DNS 区域内",
+        "卷横跨任意对等 VPC"
+      ],
+      "correct": 0,
+      "explanation": "挂载卷受到可用区限制，但可以从快照在目标可用区还原出一个卷。"
+    }
+  ]
+}

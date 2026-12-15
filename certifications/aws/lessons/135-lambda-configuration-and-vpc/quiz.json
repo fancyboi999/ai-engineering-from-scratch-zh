@@ -1,0 +1,79 @@
+{
+  "lesson": "135-lambda-configuration-and-vpc",
+  "title": "配置 Lambda 函数并访问私有资源",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "接入 VPC 的函数放在公有子网，仍访问不了外部模型 API。常见原因是什么？",
+      "options": [
+        "处理函数配置中缺少模块名",
+        "没有经过 NAT 网关的出站路由",
+        "函数同时使用两个以上的 Lambda 层",
+        "函数内存低于允许的最低配置"
+      ],
+      "correct": 1,
+      "explanation": "接入 VPC 不会让函数自动获得公网 IP，访问公网通常还需要 NAT 出站路径。"
+    },
+    {
+      "stage": "check",
+      "question": "私有子网中的向量化函数不经公网调用 Bedrock Runtime，应增加什么？",
+      "options": [
+        "在当前私有子网中增设公网 NAT 网关",
+        "在环境变量中设置目标模型的完整名称",
+        "为该服务配置 VPC 接口端点",
+        "给函数分配更多运行内存"
+      ],
+      "correct": 2,
+      "explanation": "Bedrock Runtime 的接口端点提供私有访问路径，不要求请求先经过互联网。"
+    },
+    {
+      "stage": "check",
+      "question": "函数超时 60 秒，无批处理窗口，从 SQS 读取片段。建议的最小可见性超时是多少？",
+      "options": [
+        "360 秒",
+        "60 秒",
+        "120 秒",
+        "900 秒"
+      ],
+      "correct": 0,
+      "explanation": "按函数超时的六倍加上批处理窗口计算，六乘以六十秒等于 360 秒。"
+    },
+    {
+      "stage": "check",
+      "question": "向量化函数使用的向量库密码应该放在哪里？",
+      "options": [
+        "在处理函数源文件中写成一条注释",
+        "随其他依赖文件一起写进函数的部署包",
+        "运行时从 Secrets Manager 读取",
+        "以明文写入 Lambda 环境变量配置"
+      ],
+      "correct": 2,
+      "explanation": "凭据应由专用服务保存并限制访问，使用时按最小权限读取，而不是写入部署产物。"
+    },
+    {
+      "stage": "post",
+      "question": "队列可见性超时短于向量化程序的处理时间，会出现什么问题？",
+      "options": [
+        "函数每次收到的消息批次自动变小",
+        "系统自动增加函数的内存",
+        "队列拒绝接收新的分块",
+        "同一片段可能被重复向量化"
+      ],
+      "correct": 3,
+      "explanation": "第一次处理还未结束时消息已经重新可见，另一个实例就可能再次取走同一片段。"
+    },
+    {
+      "stage": "post",
+      "question": "按本课引用的 2026 年 12 月配额快照，标准 Lambda 函数超时上限是多少？",
+      "options": [
+        "300 秒",
+        "1,800 秒",
+        "3,600 秒",
+        "900 秒"
+      ],
+      "correct": 1,
+      "explanation": "本课模拟器用 1,800 秒作为上限。上线前仍要按调用模式核对最新的 Lambda 配额。"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "205-cloudformation-and-safe-provisioning",
+  "title": "CloudFormation 与安全的资源配置",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "部署模型服务更新前，什么能预览受支持的资源栈变更？",
+      "options": [
+        "CloudFormation 变更集",
+        "Systems Manager 补丁组",
+        "CloudTrail 配置事件",
+        "EC2 启动模板版本"
+      ],
+      "correct": 0,
+      "explanation": "变更集能预览资源操作，在审批前揭示可能涉及的资源替换。"
+    },
+    {
+      "stage": "check",
+      "question": "漂移检测会比较什么？",
+      "options": [
+        "负载均衡器目标数和健康目标数",
+        "受支持属性的实际值与期望值",
+        "当前与过去的 CloudTrail 费用",
+        "名称相同的对象与存储桶"
+      ],
+      "correct": 1,
+      "explanation": "对受支持且显式声明的属性，可以将预期配置与已部署资源的实际配置进行比较。"
+    },
+    {
+      "stage": "check",
+      "question": "资源发生替换时，哪个策略决定如何处置旧的物理资源？",
+      "options": [
+        "DeletionPolicy",
+        "资源栈执行角色",
+        "UpdateReplacePolicy",
+        "资源栈通知 ARN"
+      ],
+      "correct": 2,
+      "explanation": "UpdateReplacePolicy 在更新导致资源替换时生效，而不是在常规删除资源栈时生效。"
+    },
+    {
+      "stage": "check",
+      "question": "变更集预览未显示问题，仍然无法证明什么？",
+      "options": [
+        "计划中的操作可供评审",
+        "提交的模板已被接受",
+        "目标已有相应的变更集",
+        "更新一定能执行成功"
+      ],
+      "correct": 3,
+      "explanation": "即使变更集看起来没有问题，配额、服务校验和授权限制仍可能导致执行失败。"
+    },
+    {
+      "stage": "post",
+      "question": "需要替换有状态资源，但恢复路径还未经验证。现在应该怎么做？",
+      "options": [
+        "暂停操作并演练恢复",
+        "将所有漂移标记为可接受",
+        "重命名资源栈以隐藏影响",
+        "直接执行并删除旧副本"
+      ],
+      "correct": 0,
+      "explanation": "替换操作可能危及现有状态，在实施之前必须证明数据能够恢复。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样让经批准的控制台热修复在下一次部署后仍然生效？",
+      "options": [
+        "永久关闭所有漂移检查",
+        "在代码中同步期望状态",
+        "新建一个账单告警",
+        "把事故记录移入冷存储"
+      ],
+      "correct": 1,
+      "explanation": "更新受管理的期望状态，可以防止日后部署资源栈时把修复误当成无法解释的偏差。"
+    }
+  ]
+}

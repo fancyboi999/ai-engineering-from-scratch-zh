@@ -1,0 +1,79 @@
+{
+  "lesson": "144-container-images-and-orchestration",
+  "title": "构建容器镜像并部署到 ECS 和 EKS",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "生产环境重启后使用了没人评测过的重排模型，但任务定义仍写着 rag-reranker:latest。为什么？",
+      "options": [
+        "生命周期策略重命名了标签",
+        "ECS 根据 Dockerfile 重新构建了镜像",
+        "latest 标签移到了较新的镜像上",
+        "执行角色从错误的区域拉取了镜像"
+      ],
+      "correct": 2,
+      "explanation": "可变标签在测试后可能指向新镜像，应按摘要或不可变标签部署。"
+    },
+    {
+      "stage": "check",
+      "question": "模型服务任务申请一块 GPU，任务定义使用 Fargate 启动类型。必须改什么？",
+      "options": [
+        "将任务级内存提高到 30 GB",
+        "把网络模式切换为 bridge",
+        "再添加一个任务执行角色",
+        "改在配备 GPU 的 EC2 容器实例上运行"
+      ],
+      "correct": 3,
+      "explanation": "Fargate 不支持 gpu 参数，因此 GPU 任务应在采用 GPU 实例类型的 EC2 容器实例上运行。"
+    },
+    {
+      "stage": "check",
+      "question": "期望 GPU 任务数为 4，minimumHealthyPercent 为 50，maximumPercent 为 200。滚动更新期间可以运行多少个任务？",
+      "options": [
+        "恰好 4 个",
+        "4 至 8 个",
+        "2 至 8 个",
+        "2 至 4 个"
+      ],
+      "correct": 2,
+      "explanation": "下限是 ceil(4 × 0.5) = 2，上限是 floor(4 × 2) = 8，因此高峰时集群可能需要满足 8 个任务的 GPU 容量。"
+    },
+    {
+      "stage": "check",
+      "question": "ECR 中积累了很多数 GB 的旧模型服务镜像，存储费用上涨。怎样不影响当前版本就能解决？",
+      "options": [
+        "用生命周期规则让无标签镜像过期",
+        "关闭每次推送时的镜像扫描",
+        "删除仓库后重新推送镜像",
+        "将服务切换到 bridge 网络模式"
+      ],
+      "correct": 0,
+      "explanation": "生命周期规则可以按时间、数量或标签状态让镜像过期，同时保留指定发布版本。"
+    },
+    {
+      "stage": "post",
+      "question": "模型服务器的应用代码需要从 S3 读取权重。哪个角色提供权限？",
+      "options": [
+        "CodeBuild 服务角色",
+        "任务角色",
+        "任务执行角色",
+        "ECS 服务关联角色"
+      ],
+      "correct": 1,
+      "explanation": "任务角色向应用代码提供凭证，而任务执行角色服务于 ECS 代理。"
+    },
+    {
+      "stage": "post",
+      "question": "在 EKS 上，哪个清单设置限制发布期间不可用的模型服务 Pod 数量？",
+      "options": [
+        "imagePullPolicy",
+        "spec.replicas",
+        "serviceAccountName",
+        "maxUnavailable"
+      ],
+      "correct": 3,
+      "explanation": "strategy.rollingUpdate.maxUnavailable 限制发布期间可以中断服务的 Pod 数量。"
+    }
+  ]
+}

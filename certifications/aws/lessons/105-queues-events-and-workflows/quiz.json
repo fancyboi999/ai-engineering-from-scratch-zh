@@ -1,0 +1,79 @@
+{
+  "lesson": "105-queues-events-and-workflows",
+  "answerOrder": "balanced-shuffle",
+  "title": "队列、事件与工作流",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "从标准 SQS 队列取任务的嵌入进程应预料到什么？",
+      "options": [
+        "消息可能重复投递",
+        "删除后仍有永久记录",
+        "每名消费者都各收到一次",
+        "跨键组按序投递"
+      ],
+      "correct": 0,
+      "explanation": "标准队列允许重复投递，消费者须防止同一操作的副作用重复发生。"
+    },
+    {
+      "stage": "check",
+      "question": "消息会改变订单状态，工作进程应何时删除它？",
+      "options": [
+        "状态变更持久化后",
+        "可见性超时之时",
+        "刚收到消息时",
+        "写入业务记录之前"
+      ],
+      "correct": 0,
+      "explanation": "如果进程在提交结果前停止运行，过早删除消息可能让任务永久丢失。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务适合对相互依赖的任务进行有状态的协调？",
+      "options": [
+        "AWS Direct Connect",
+        "AWS Step Functions",
+        "Amazon S3 生命周期",
+        "Amazon Route 53"
+      ],
+      "correct": 1,
+      "explanation": "状态机可以显式定义依赖关系、分支和重试策略，不必将协调逻辑隐藏在应用内部。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个组件能隔离反复失败的队列任务？",
+      "options": [
+        "缓存淘汰策略",
+        "公有 NAT 网关",
+        "快照还原任务",
+        "死信队列"
+      ],
+      "correct": 3,
+      "explanation": "结合死信队列和重驱动策略，可以将多次失败的任务隔离，以便日后排查。"
+    },
+    {
+      "stage": "post",
+      "question": "同一个任务被投递两次，怎样处理才有效？",
+      "options": [
+        "每次尝试都分配新键",
+        "使用稳定的幂等键提交",
+        "先删消息再计算",
+        "把每次投递都当作新任务"
+      ],
+      "correct": 1,
+      "explanation": "稳定的业务键让重试的进程能识别出此前已提交的处理结果。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个组件可以暂存工作，等待处理较慢的消费者就绪？",
+      "options": [
+        "一条 Route 53 记录",
+        "一个 WAF 规则组",
+        "一个 SQS 工作队列",
+        "一个 IAM 权限边界"
+      ],
+      "correct": 2,
+      "explanation": "SQS 可以保留待处理消息，让消费者按照自己的节奏处理任务。"
+    }
+  ]
+}

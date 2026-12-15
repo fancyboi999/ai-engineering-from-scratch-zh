@@ -1,0 +1,1151 @@
+{
+  "id": "google-pca-mock-01",
+  "version": 1,
+  "track": "google-pca",
+  "kind": "mock",
+  "title": "Professional Cloud Architect 全真模拟考试",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pca-mock-01-001",
+      "domain": "operations-excellence",
+      "objective": "支持已部署的解决方案",
+      "type": "single",
+      "prompt": "重启政策助手后，运维人员声称服务已恢复。按操作手册，关闭事故前还应提供什么证据？",
+      "options": [
+        "最新图表的刷新时间戳",
+        "部署列表截图",
+        "只看进程成功退出的状态码",
+        "用户关键流程的探测成功"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应确认受影响的用户流程确实恢复。例如模拟一次政策查询，检查助手能否生成引用预期来源的草稿。仅仅启动进程不能证明问题已解决。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-002",
+      "domain": "infrastructure-provisioning",
+      "objective": "编排端到端机器学习工作流",
+      "type": "single",
+      "prompt": "一项机器学习实验要在多种加速器之间选择。哪种依据最有助于决定资源配置？",
+      "options": [
+        "按名称选择最新的加速器",
+        "假定性能随设备数量线性增加",
+        "只估算存储传输量",
+        "实测模型吞吐量和成本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "有代表性的基准测试要覆盖模型兼容性、设备利用率、保存检查点的开销、吞吐量和成本，也要测量单看设备数无法体现的扩展效果。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-003",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "源码提交已经获批，却不能证明部署的推理镜像就是由这份源码生成。还缺什么证据？",
+      "options": [
+        "镜像仓库所在项目的显示名",
+        "合并消息截图",
+        "构建来源与部署摘要",
+        "所有环境共用的标签"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "产物来源证明和不可变摘要能把实际运行的镜像与获批构建关联起来。只靠标签、提交截图或仓库名无法建立这种联系。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-004",
+      "domain": "architecture-design",
+      "objective": "规划方案的后续改进",
+      "type": "single",
+      "prompt": "政策限制向量语料及其所有副本只能存放在一个区域内。发生什么变化时，值得重新审议这份架构决策记录（ADR）？",
+      "options": [
+        "评审改到一周中的另一天",
+        "政策新增获批地点",
+        "路线图中的服务改了名称",
+        "看板多了一条指标序列"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "之前排除异地恢复方案，是因为政策不允许在其他区域保存副本。第二个位置获批改变了这项约束，其他变动则没有改变方案是否合规。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-005",
+      "domain": "architecture-design",
+      "objective": "设计网络、存储和计算资源",
+      "type": "single",
+      "prompt": "训练平台需要自定义 Kubernetes 控制器，还要配置 Pod 网络和调度。哪种计算方案最合适？",
+      "options": [
+        "Google Kubernetes Engine",
+        "Cloud SQL for PostgreSQL",
+        "配置了生命周期规则的 Cloud Storage",
+        "Cloud Run 函数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GKE 提供部署控制器和配置工作负载所需的 Kubernetes 基础能力。无服务器函数运行环境则刻意隐藏了对 Kubernetes 的底层管理。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-006",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置网络拓扑",
+      "type": "single",
+      "prompt": "三个 AI 团队需要集中管理的子网和共享路由，又要各自保留独立的服务项目。哪种配置合适？",
+      "options": [
+        "共享 VPC 宿主和服务项目",
+        "互不连通的独立 VPC",
+        "每台应用虚拟机都分配公网 IP",
+        "共用同一个项目和编辑者权限"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "共享 VPC 把宿主网络与应用所在的服务项目分开，各团队无需合并成一个应用项目，也能由中央团队统一管理网络。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-007",
+      "domain": "architecture-design",
+      "objective": "根据技术需求设计方案",
+      "type": "single",
+      "prompt": "在线政策助手同步调用检索、重排和模型端点。为达到 p95 延迟目标，设计时必须验证什么？",
+      "options": [
+        "每月的实例总数",
+        "高峰负载下的端到端延迟",
+        "数据库表的总大小",
+        "各组件空闲时的平均延迟"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "尾延迟取决于负载下整条请求路径的表现，包括排队和重试时间。各组件的平均值或静态资源清单都不能证明整体达标。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-008",
+      "domain": "architecture-design",
+      "objective": "根据业务需求设计方案",
+      "type": "single",
+      "prompt": "零售商需要计算税款，已有提供支持的外部服务能做这件事。什么依据能支持优先评估采购而非自建？",
+      "options": [
+        "用供应商品牌代替所有风险评审",
+        "评估集成适配性和合同条款",
+        "决定取消所有监控",
+        "不考虑支持费用的责任分工方案"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "适配性评估要把外部依赖、合同约定、成本和能力与自建方案作比较，而不是假定由外部供应商负责就没有风险。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-009",
+      "domain": "operations-excellence",
+      "objective": "确保生产环境中的可靠性",
+      "type": "multiple",
+      "prompt": "团队计划中断推理依赖，测试助手的备用方案。开始前应明确哪两项条件？",
+      "options": [
+        "移除所有运行保护措施",
+        "限定的影响范围和中止阈值",
+        "负责验证和恢复的人员",
+        "自动将演练扩大到整个生产环境"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "限制演练范围并设定中止阈值，能保护用户。明确谁负责验证和恢复，才能保证系统可以恢复，演练得出的结论也有据可查。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-010",
+      "domain": "architecture-design",
+      "objective": "根据业务需求设计方案",
+      "type": "single",
+      "prompt": "Alder 用模型筛选冷链运输异常。哪项成功指标最能说明设计是否改善了调度工作？",
+      "options": [
+        "基础设施拉取请求数",
+        "按区域统计已配置的主机数",
+        "最新容器镜像生成至今的时长",
+        "运输异常核对处理时长"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "异常核对和处理耗时能直接反映目标流程是否改善。基础设施层面的活动再多，也不能证明给调度人员带来了实际帮助。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-011",
+      "domain": "process-optimization",
+      "objective": "分析并定义业务流程",
+      "type": "single",
+      "prompt": "区域故障演练中，助手恢复了，但没人知道谁负责通知员工、谁手动处理紧急工单。应修订什么计划？",
+      "options": [
+        "应用镜像构建清单",
+        "存储生命周期配置",
+        "业务连续性计划",
+        "GPU 容量分配策略"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "业务连续性计划应指定通知员工和手动处理紧急工单的负责人。技术恢复成功，并不能说明故障期间这些职责已经有人承担。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-012",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "训练数据项目已经使用 IAM，负责人还想设置服务边界，限制跨边界请求访问受支持的托管数据服务。应增加什么机制？",
+      "options": [
+        "VPC Service Controls",
+        "Cloud CDN 签名网址",
+        "Cloud Build 替换变量",
+        "按 CPU 目标自动扩缩容"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VPC Service Controls 能根据请求上下文为支持的服务增加数据边界控制，与身份权限互补。一般网络或部署设置不能代替这种控制。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-013",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "AI 助手的审核界面需要按员工身份控制访问，但不能让审核人员成为项目管理员。应评估什么？",
+      "options": [
+        "在浏览器存储中共享凭据",
+        "为结算服务划定更大的边界",
+        "放宽公网入站访问规则",
+        "搭配 IAM 角色的 Identity-Aware Proxy"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Identity-Aware Proxy 可根据身份控制对受支持应用的访问，再配合权限范围有限的角色，就不用让每个用户都能管理项目资源。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-014",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "部署训练流水线的团队同时能停用生产语料库的加密密钥。怎样重新设计最清晰？",
+      "options": [
+        "每次部署后都轮换密钥",
+        "只允许在下班后部署",
+        "把同样的权限迁移到新项目",
+        "分离部署和密钥管理职责"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "将生产密钥交给另一个有明确责任的角色管理，可以落实职责分离。即使部署者身份被盗用或发生误操作，也能限制其造成的影响。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-015",
+      "domain": "architecture-design",
+      "objective": "根据业务需求设计方案",
+      "type": "single",
+      "prompt": "Alder 冷链：调度团队需要模型发出温度越界告警，但传感器数据和标签只能留在欧盟获批地点。评审时应将哪项作为硬性筛选条件？",
+      "options": [
+        "数据及副本的获批地点",
+        "只看预期能减少多少漏报",
+        "偏好使用统一的运行环境",
+        "运维文档的长度"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "数据驻留规则同时适用于主数据、复制副本和备份。只要不符合规定，即使预期收益很高或运行环境符合偏好，也应排除该方案。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-016",
+      "domain": "architecture-design",
+      "objective": "根据技术需求设计方案",
+      "type": "single",
+      "prompt": "Alder 冷链：预计负载未超过跟踪 API 的计算配额，但还没达到 p95 延迟 200 毫秒的目标，关系型数据库就已饱和。哪项实验有助于选型？",
+      "options": [
+        "联合压测 API 和存储",
+        "只看每日延迟中位数",
+        "不经测试就增加 API 副本",
+        "将所有读取切到分析数据集"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按有代表性的峰值流量做端到端基准测试，才能确认形成瓶颈的数据服务能否在预期需求下满足用户实际感受到的服务目标。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-017",
+      "domain": "architecture-design",
+      "objective": "设计网络、存储和计算资源",
+      "type": "single",
+      "prompt": "Alder 冷链：接收训练集遥测数据的 API 运行在无状态容器中，流量不均，仓库数据库仍是权威数据源。哪个运行环境需要的集群管理工作最少？",
+      "options": [
+        "使用自定义镜像的 Compute Engine",
+        "自行管理节点池的 GKE Standard",
+        "限制扩缩容范围的 Cloud Run",
+        "每组扫描设备配一台专用虚拟机"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cloud Run 能运行遥测容器，无需团队管理集群节点。试点期间应结合扩缩容上限和连接池，防止旧的源数据库负载过高。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-018",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置网络拓扑",
+      "type": "single",
+      "prompt": "Alder 冷链：仓库两条上行链路共用同一台对端路由器。基础设施负责人宣布链路具备冗余前应做什么？",
+      "options": [
+        "在同一台路由器上创建两条路由",
+        "测试彼此独立的端到端路径",
+        "在架构图中将链路再画一遍",
+        "提高主链路的吞吐量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "共用对端路由器的多条链路仍在同一故障域内。要证明冗余有效，既需路径独立，也要验证实际应用在某条路径故障时仍可运行。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-019",
+      "domain": "security-compliance",
+      "objective": "满足合规设计要求",
+      "type": "single",
+      "prompt": "Alder 冷链：财务团队提议将已标注的遥测数据备份到另一个国家，降低模型流水线费用。导出前必须由谁审核方案？",
+      "options": [
+        "成本电子表格的编写者",
+        "销售备份工具的团队",
+        "界面设计系统负责人",
+        "数据政策负责人"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "数据位置要求同样适用于备份和恢复副本。应由隐私或数据政策负责人审核拟用地点，不能因为费用较低就假定可以破例。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-020",
+      "domain": "implementation",
+      "objective": "指导团队顺利部署系统",
+      "type": "single",
+      "prompt": "Alder 冷链：计划切换前复制延迟已归零，但扫描设备重试可能导致训练记录重复。调度团队下一步应检查什么？",
+      "options": [
+        "审计日志文件的总大小",
+        "业务约束和重试影响",
+        "只看跟踪服务的实例数",
+        "只看平均响应时间"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "复制延迟为零并不能证明源操作没有重复，也不能证明业务记录能对上。切换写入端前，应检查重放结果和业务上必须成立的约束。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-021",
+      "domain": "operations-excellence",
+      "objective": "确保生产环境中的可靠性",
+      "type": "single",
+      "prompt": "Alder 冷链：温备环境用 44 分钟恢复了跟踪服务和基于规则的模型备用方案，但恢复出的最后一条遥测记录在中断前 19 分钟提交。RTO 为 60 分钟，RPO 为 15 分钟。如何判定？",
+      "options": [
+        "把两项测量合并为一个目标",
+        "恢复时间不达标，数据损失达标",
+        "两项都通过，立即推广",
+        "时间达标，先修复数据损失问题"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "44 分钟低于 60 分钟的恢复时间目标，但损失 19 分钟数据超过了 15 分钟的恢复点目标。两项都必须独立达标，补齐数据恢复差距前不能通过演练。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-022",
+      "domain": "architecture-design",
+      "objective": "制定迁移计划",
+      "type": "single",
+      "prompt": "某公司迁移按处理器数量授权的现有软件。迁移前估算应包括什么？",
+      "options": [
+        "目标项目的显示颜色",
+        "过去所有迭代负责人的姓名",
+        "首个看板的前端框架",
+        "目标容量下的许可条款"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "软件许可规则会影响成本和可选资源类型。应按目标部署拓扑估算授权费用，并在选定架构前确认适用的许可条款。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-023",
+      "domain": "architecture-design",
+      "objective": "根据技术需求设计方案",
+      "type": "multiple",
+      "prompt": "公开预约 API 要求快速恢复，同时严格限制数据损失。哪两项结果能直接检验这些要求？",
+      "options": [
+        "每月批准的部署次数",
+        "主数据库实例的大小",
+        "最后一笔恢复写入与中断时刻的间隔",
+        "恢复成功处理请求所需的时间"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "从中断到恢复服务的实际耗时检验 RTO，最后一笔可恢复的已提交写入到中断的间隔检验 RPO。审批次数和实例大小都无法证明这两项结果。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-024",
+      "domain": "implementation",
+      "objective": "指导团队顺利部署系统",
+      "type": "single",
+      "prompt": "多个助手共用的检索 API 即将弃用文档版本字段。移除前该做什么？",
+      "options": [
+        "统计用量并迁移客户端",
+        "不做版本规划就改变字段类型",
+        "只给网关团队设定截止日期",
+        "在下一版客户端发布前删除"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "遥测数据能显示调用方是否仍依赖此字段。先做向后兼容的改动，留出客户端迁移时间，能避免部署过程中破坏旧客户端。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-025",
+      "domain": "architecture-design",
+      "objective": "制定迁移计划",
+      "type": "single",
+      "prompt": "一个图书馆网络正在迁移馆藏目录，该目录也是助手回答问题的依据。迁移检索 API 前应做什么？",
+      "options": [
+        "删除旧的写入端点",
+        "停用旧 DNS 记录",
+        "梳理线上实际依赖路径",
+        "先调整所有存储卷大小"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "服务发现和依赖梳理能找出真正的调用方及其路由。第一批迁移时必须保持这些路径连通，并测试实际调用是否正常。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-026",
+      "domain": "process-optimization",
+      "objective": "分析并定义技术流程",
+      "type": "single",
+      "prompt": "部署后模型网关间歇性地返回 503。怎样排查最有用？",
+      "options": [
+        "先替换服务网格，之后再比较",
+        "收集数据前先给所有组件扩容",
+        "按版本查错并跟踪请求路径",
+        "降低采样率，直到告警消失"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "按版本分组并跟踪请求，能在不同时改动多个变量的情况下确定影响范围和可能原因。一次改动太多，反而难以判断究竟是什么解决了事故。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-027",
+      "domain": "process-optimization",
+      "objective": "分析并定义技术流程",
+      "type": "single",
+      "prompt": "生产事故过后，响应人员将原因归为运维人员失误。复盘应重点关注什么？",
+      "options": [
+        "替换最近一名值班响应人员",
+        "所有工作都增加一道人审",
+        "诱因、改进措施及负责人",
+        "删除这次操作的审计历史"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "有效的复盘要找出哪些条件让失误演变成故障，并为纠正措施指定负责人，而不是追究个人责任或不分情况地增加审批负担。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-028",
+      "domain": "implementation",
+      "objective": "指导团队顺利部署系统",
+      "type": "multiple",
+      "prompt": "接收向量计算请求的 API 可能在超时后收到重试。部署检查清单应要求哪两项措施？",
+      "options": [
+        "为每次逻辑写入分配稳定的键",
+        "用集成测试覆盖重复投递",
+        "为重试提供绕过授权的路径",
+        "每次重试都视为全新的逻辑操作"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "稳定的操作标识让服务能够去重。重复投递的集成测试则能证明，超时或网络中断后收到同一请求时，服务仍会安全地处理。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-029",
+      "domain": "architecture-design",
+      "objective": "设计网络、存储和计算资源",
+      "type": "single",
+      "prompt": "团队需要 SQL 事务，还要兼容已有的中小型 PostgreSQL 应用。应先评估什么？",
+      "options": [
+        "托管的 Cloud SQL for PostgreSQL",
+        "用 Cloud Storage 逐行更新",
+        "将 BigQuery 用作同步写入存储",
+        "将 Cloud CDN 用作主要记录存储"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cloud SQL 支持需要的 PostgreSQL 引擎和关系型事务写入，应用无需为此迁移到与原有需求无关的其他存储模型。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-030",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置存储系统",
+      "type": "multiple",
+      "prompt": "哪两项检查能直接验证受监管的模型评估记录是否符合归档保留策略？",
+      "options": [
+        "按保留规则何时允许删除",
+        "控制台中的视图数量",
+        "派生副本是否遵守相同策略",
+        "给上传程序分配的 CPU 数量"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "应核实受限制文件在什么时间才允许删除，以及由这些记录派生的副本是否同样受管控。计算资源和视图数量都不能说明保留要求是否落实。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-031",
+      "domain": "implementation",
+      "objective": "通过编程方式与 Google Cloud 交互",
+      "type": "single",
+      "prompt": "模型发布流水线在测试中使用本地服务模拟器。有针对性的预发布测试应补充什么？",
+      "options": [
+        "核验真实服务的授权和配额",
+        "重复测试本地用过的固定字符串",
+        "再做一套本地云网络替身",
+        "增加不调用服务的单元测试"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "真实预发布环境能检查模拟器没有覆盖的身份权限和服务限制。这些检查是对快速本地功能测试的补充，而不是替代。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-032",
+      "domain": "implementation",
+      "objective": "通过编程方式与 Google Cloud 交互",
+      "type": "single",
+      "prompt": "某项服务在代码中使用临时凭据调用 Google API。应采用什么方式代替抓取 shell 命令输出？",
+      "options": [
+        "受支持的 API 客户端库",
+        "用正则表达式解析 HTML 报告",
+        "未纳入版本管理的控制台操作流程",
+        "由运维人员更新的电子表格"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "正式支持的客户端库提供明确的 API 版本行为和结构化错误。相比解析供人阅读的终端输出，程序更容易验证每次调用的结果。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-033",
+      "domain": "process-optimization",
+      "objective": "分析并定义技术流程",
+      "type": "single",
+      "prompt": "多个 AI 团队经常把新服务项目配置错。什么流程既能减少重复劳动，又保留团队自主权？",
+      "options": [
+        "要求全部团队共用一个运行环境",
+        "使用模板，对例外情况单独评审",
+        "每个项目都手动配置网络",
+        "给所有团队授予宽泛的所有者权限"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "可评审的模板能提供统一的起点，减少重复配置出错。明确允许对例外情况单独评审，还能给特殊工作负载保留调整空间。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-034",
+      "domain": "operations-excellence",
+      "objective": "管理部署和发布",
+      "type": "single",
+      "prompt": "新版检索服务只接收 5% 的流量，但某条低流量查询路径的错误率上升。继续放量前该怎么办？",
+      "options": [
+        "只按全局平均值判断能否上线",
+        "暂停放量，对比这条路径的数据",
+        "取消低流量端点的检查",
+        "立即给所有用户提高新版流量比例"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "全局平均值可能掩盖单条路径上的严重退化。应先限制影响范围并收集可比样本；若证据表明问题严重，就恢复上一版。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-035",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置网络拓扑",
+      "type": "single",
+      "prompt": "服务提供方要向一个网段与自己重叠的使用方开放私有向量 API。怎样避免打通双方的整个地址空间？",
+      "options": [
+        "给两个后端都开通互联网访问",
+        "建立广泛的 VPC 网络对等互连",
+        "通过 Private Service Connect 发布服务",
+        "照搬提供方的子网 CIDR"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Private Service Connect 按服务提供私有访问，无需暴露提供方的整个网络。访问授权和 DNS 解析仍需分别配置。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-036",
+      "domain": "architecture-design",
+      "objective": "根据业务需求设计方案",
+      "type": "single",
+      "prompt": "Bramble 公交：票价和绕行政策经常变化，每份草稿都要有依据。哪种试点既灵活又不需要训练模型？",
+      "options": [
+        "根据过去的工单标签预测回复",
+        "将空白聊天机器人直接部署到生产",
+        "检索获批政策，为草稿提供依据",
+        "按季度政策快照微调模型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "托管检索无需重新训练就能提供最新来源及引用。团队可以先验证资料的时效性和引用是否可靠，再决定是否采用更复杂的设计。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-037",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置预构建的 AI 解决方案或 API",
+      "type": "single",
+      "prompt": "Bramble 公交：另一项试点要从照片中读取站名，无需自行训练模型。首先应评估哪种技术方案？",
+      "options": [
+        "不做基准测试就预订加速器",
+        "专门部署的模型训练集群",
+        "用样图测试预建视觉 API",
+        "把通用数仓作为文字识别运行环境"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "任务只需要提取特定信息，用一批有代表性的照片测试专用 API，就能快速判断是否适用，再决定是否投入模型训练和部署。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-038",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "Bramble 公交：试点可以检索操作手册，但绝不能接入事故报告。应在哪个环节执行这一要求？",
+      "options": [
+        "仅在展示引用来源时",
+        "只写进输出格式指令",
+        "在数据进入索引时",
+        "仅在最终回复编辑环节"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "应从源头阻止未经授权的内容进入索引。调整输出格式、隐藏引用或事后手工编辑，都无法撤销此前已经发生的访问或暴露。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-039",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "multiple",
+      "prompt": "Bramble 公交：发布负责人担心未经授权的事故记录进入 prompt 或调试日志。哪两项控制能直接降低风险？",
+      "options": [
+        "提高所有用户的跟踪采样率",
+        "将检索范围限定在获授权的来源",
+        "给所有员工相同的文档角色",
+        "记录日志前遮蔽敏感字段"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "来源授权能阻止检索到受限内容，脱敏则避免敏感字段留在日志里。扩大访问权限或记录更多内容，反而会增加暴露风险。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-040",
+      "domain": "process-optimization",
+      "objective": "分析并定义业务流程",
+      "type": "single",
+      "prompt": "Bramble 公交：每月推理费用降低了，但客服人员修正回复所用的时间翻倍。应看什么指标来判断成本效益是否改善？",
+      "options": [
+        "端点部署次数",
+        "每份获批草稿的完整成本",
+        "按区域统计每月的运行费用",
+        "只看每份草稿的 token 成本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "计算每份获批输出的成本时，要把审核和返工也算进去。否则推理支出虽然下降，却可能掩盖整体业务成本上升的事实。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-041",
+      "domain": "process-optimization",
+      "objective": "分析并定义业务流程",
+      "type": "single",
+      "prompt": "Bramble 公交：员工反映试点增加了工作量，因为输出需要大量修改。怎样应对最合适？",
+      "options": [
+        "与客服人员开展量化试点",
+        "等账单稳定后再听取反馈",
+        "取消全部人工检查以节省时间",
+        "推广到所有地区，提高使用率"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "邀请有代表性的客服人员参加试点，对照原流程测量返工量和质量。应先据此调整推广条件，再扩大使用范围或减少保护措施。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-042",
+      "domain": "implementation",
+      "objective": "指导团队顺利部署系统",
+      "type": "single",
+      "prompt": "Bramble 公交：即使政策检索失败，试点也必须能随时撤回。哪种发布设计可以限制对用户的影响？",
+      "options": [
+        "马上替换所有现有回复工具",
+        "功能开关加人工备用流程",
+        "立即删除所有旧政策来源",
+        "证据查询失败时改为自动发送"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "可随时关闭的功能开关保留了人工处理路径。即使取不到依据或新版出现问题，系统也不必强行发送未经核实的回复。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates",
+        "certifications/google/lessons/66-cloud-architecture-packet-capstone"
+      ]
+    },
+    {
+      "id": "pca-mock-01-043",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "团队要恢复一份受 CMEK 保护、用于提供事实依据的语料库备份。必须专门测试哪项依赖？",
+      "options": [
+        "每个开发者能否轮换密钥",
+        "恢复身份能否使用所需密钥",
+        "主应用能否创建虚拟机",
+        "密钥名称是否和存储桶名称相同"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "恢复依赖密钥可用，且恢复身份的权限范围正确。应实际测试能否使用所需密钥，不必为此把通用密钥管理权限授给恢复团队。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-044",
+      "domain": "process-optimization",
+      "objective": "分析并定义业务流程",
+      "type": "multiple",
+      "prompt": "比较迁移机器学习数据流水线的总拥有成本（TCO）时，即使训练算力费用不变，也应计入哪两项成本？",
+      "options": [
+        "跨区域数据传输费用",
+        "工程团队名称的数量",
+        "规划演示文稿的页数",
+        "日常运维支持所需的工时"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "人工和数据出站费用都是由架构设计影响的持续运营成本。即使计算容量没有变化，把这两项排除在外也会使比较结果失真。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    },
+    {
+      "id": "pca-mock-01-045",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置计算系统",
+      "type": "single",
+      "prompt": "批量向量回填必须在员工登录前完成，但部分分区遭到抢占后可以重试。怎样搭配容量能兼顾截止时间和成本？",
+      "options": [
+        "只按 CPU 平均利用率扩缩容",
+        "每小时都按峰值需求配置资源",
+        "全部使用 Spot 且不保存检查点",
+        "稳定基础容量加 Spot 扩容"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "可靠的基础容量保证关键任务按时推进，允许重试的额外工作则可以使用更便宜的可中断资源，不必把按时完成任务的希望全押在 Spot 上。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-046",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置计算系统",
+      "type": "single",
+      "prompt": "Cloud Run 快速扩容检索服务，连接数挤满了旧政策数据库。哪项改动能解决实际瓶颈？",
+      "options": [
+        "限制实例数和连接池大小",
+        "统一延长所有客户端的请求超时",
+        "为部署增加更多构建节点",
+        "提高每项服务允许的最大实例数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "限制总连接数，能防止服务无限扩容压垮下游数据库。还应按典型负载进行压力测试，观察下游排队情况和响应延迟。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-047",
+      "domain": "infrastructure-provisioning",
+      "objective": "配置存储系统",
+      "type": "single",
+      "prompt": "归档的模型评估结果在月末审计期间几乎每天都会被读取。选择默认存储类别时应依据什么？",
+      "options": [
+        "每次传输的文件数量",
+        "只看标出的存储单价",
+        "负责人为存储桶选择的标签",
+        "访问、取回和时长成本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应比较整个工作负载的总成本，包括读取费用和最低存储期限带来的费用。只优化存储单价，可能忽略频繁取回数据的成本。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-048",
+      "domain": "operations-excellence",
+      "objective": "评估质量控制措施",
+      "type": "single",
+      "prompt": "与“备份完成”的日志相比，什么证据更能证明还原质量？",
+      "options": [
+        "两个存储桶中的文件名称一致",
+        "导出程序写入的日志条数",
+        "隔离还原并校验完整性",
+        "计划备份时刻的截图"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "实际走一遍隔离恢复流程，并检查还原后数据的完整性，才能证明备份数据不仅复制成功，而且在恢复后仍可使用。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-049",
+      "domain": "operations-excellence",
+      "objective": "应用卓越运营原则",
+      "type": "single",
+      "prompt": "模型网关的 30 天 SLO 是 99.9%，某批 10,000 条符合条件的请求中有 18 条失败。运维评审应如何记录？",
+      "options": [
+        "这批样本证明了全年可用性",
+        "失败次数比预算少两次",
+        "成功率比 SLO 目标高 0.18%",
+        "这批样本的失败次数已超出预算"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "每 10,000 个请求的失败预算是 10 次，实际 18 次已经超出额度。不过，这一批样本并不能证明全年的服务表现。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-050",
+      "domain": "implementation",
+      "objective": "通过编程方式与 Google Cloud 交互",
+      "type": "single",
+      "prompt": "新检索运行环境的基础设施变更计划意外显示要替换源数据库。执行前应怎么做？",
+      "options": [
+        "忽略计划的退出码，稍后再试",
+        "查明原因并提交专门评审",
+        "修改项目标签以跳过评审",
+        "立即执行，并增加日志记录"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "意外的破坏性替换会改变部署风险。授权执行前，应审查它对各项依赖的影响、现有保护设置，以及可回滚或恢复的证据。",
+      "references": [
+        "certifications/google/lessons/64-migration-and-implementation-gates"
+      ]
+    },
+    {
+      "id": "pca-mock-01-051",
+      "domain": "security-compliance",
+      "objective": "满足安全设计要求",
+      "type": "single",
+      "prompt": "公司希望拒绝在不允许的区域创建资源。应在设计中采用什么控制？",
+      "options": [
+        "限制资源位置的组织策略",
+        "更大的全球负载均衡配额",
+        "没有强制执行机制的资源标签",
+        "结算项目中的指标过滤器"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "组织策略能对受支持资源的配置施加限制。仅靠标签、费用告警或配额，并不能强制执行资源必须放在哪些位置的规则。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-052",
+      "domain": "infrastructure-provisioning",
+      "objective": "编排端到端机器学习工作流",
+      "type": "single",
+      "prompt": "团队想证明究竟哪个训练好的模型进入了推理服务。哪项流水线输出最有用？",
+      "options": [
+        "加速器闲置时的截图",
+        "不含运行元数据的可变别名",
+        "笔记本启动时间估计",
+        "产物版本和获准上线的证据"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "将可追溯的产物标识与通过验证的那次运行关联起来，审核人员就能把线上模型的表现与当初批准发布所依据的证据对应起来。",
+      "references": [
+        "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads"
+      ]
+    },
+    {
+      "id": "pca-mock-01-053",
+      "domain": "architecture-design",
+      "objective": "设计网络、存储和计算资源",
+      "type": "single",
+      "prompt": "现有训练框架需要共享的 POSIX 文件系统保存检查点。应优先评估哪种存储？",
+      "options": [
+        "托管文件共享",
+        "文档数据库索引",
+        "分析型数据仓库",
+        "对象事件通知"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "共享文件服务提供应用所需的文件读写语义。查询引擎和对象存储的访问方式不同，不能在不改程序的情况下直接替代这些文件系统能力。",
+      "references": [
+        "certifications/google/lessons/60-architecture-requirements-and-tradeoffs"
+      ]
+    },
+    {
+      "id": "pca-mock-01-054",
+      "domain": "security-compliance",
+      "objective": "满足合规设计要求",
+      "type": "single",
+      "prompt": "审计人员需要证据证明，只有获批主体访问过受监管的模型训练输入。哪项最相关？",
+      "options": [
+        "看板可用时间报告",
+        "受支持的数据库版本清单",
+        "审计日志保护与权限复核",
+        "每月工作负载电子表格"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "应结合数据访问审计记录与权限复核结果来证明访问范围。还要核实必要日志已启用、访问受限、按期保留，并满足相应监管要求。",
+      "references": [
+        "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance"
+      ]
+    },
+    {
+      "id": "pca-mock-01-055",
+      "domain": "operations-excellence",
+      "objective": "使用可观测性解决方案",
+      "type": "single",
+      "prompt": "推理网关连续几分钟快速消耗错误预算，随后恢复。怎样设计告警，既减少噪声又不漏掉持续损失？",
+      "options": [
+        "仅在 CPU 达到峰值时告警",
+        "短长窗口配对检查消耗速率",
+        "每次单独失败都呼叫值班人员",
+        "主要根据每月费用发出告警"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "配对的时间窗口既检查近期影响，也检查预算消耗是否持续。这能减少短暂波动带来的值班呼叫，又不用等到全部预算耗尽才告警。",
+      "references": [
+        "certifications/google/lessons/65-reliability-and-operations"
+      ]
+    },
+    {
+      "id": "pca-mock-01-056",
+      "domain": "process-optimization",
+      "objective": "分析并定义技术流程",
+      "type": "single",
+      "prompt": "推理镜像在预发布环境通过了测试，生产环境却部署了依赖不同的重建版本。哪种技术流程能解决？",
+      "options": [
+        "在每个阶段用本地工具重新构建",
+        "一次构建，逐级发布同一版产物",
+        "延长部署审批时间窗口",
+        "只按命名约定选择产物标签"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "不可变且有明确版本的产物，能保证生产部署使用的就是预发布环境测过的二进制文件，避免不同环境悄悄引入不同的构建结果。",
+      "references": [
+        "certifications/google/lessons/63-process-optimization-and-cost"
+      ]
+    }
+  ]
+}

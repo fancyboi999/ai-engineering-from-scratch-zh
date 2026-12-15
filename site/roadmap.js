@@ -244,6 +244,18 @@
     setText('roadmapProgressCount', completedLessons + ' / ' + totalLessons);
     var recommendation = recommendedPhase();
     setText('roadmapNextPhase', recommendation ? '阶段 ' + formatPhase(recommendation.id) : '全部完成');
+    var meter = document.getElementById('roadmapMeter');
+    if (meter) {
+      meter.max = totalLessons || 1;
+      meter.value = completedLessons;
+    }
+    var resume = document.getElementById('roadmapResume');
+    var lesson = recommendation && nextLessonForPhase(recommendation);
+    var url = lesson && lessonPageUrl(lesson);
+    if (resume) {
+      resume.href = url || 'catalog.html';
+      resume.textContent = url ? (completedLessons ? '继续学习：' : '开始学习：') + lesson.name : '复习课程';
+    }
   }
 
   function renderGraph() {

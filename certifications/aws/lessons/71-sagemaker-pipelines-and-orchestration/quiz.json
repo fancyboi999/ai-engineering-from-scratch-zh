@@ -1,0 +1,78 @@
+{
+  "lesson": "71-sagemaker-pipelines-and-orchestration",
+  "title": "用 SageMaker Pipelines 编排可复现的机器学习流程",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么应当决定流水线步骤的输入？",
+      "options": [
+        "上次编辑笔记本的日期",
+        "已声明的产物依赖关系",
+        "没有血缘信息的可变模型名",
+        "打开标签页的顺序"
+      ],
+      "correct": 1,
+      "explanation": "产物依赖能说明某一步何时可以运行，准确使用了哪些输入。仅靠可变名称，难以可靠地回放和审计。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个服务可路由获准的数据集到达事件，启动编排？",
+      "options": [
+        "AWS Lake Formation",
+        "Amazon EFS",
+        "Amazon EventBridge",
+        "AWS Cost Explorer"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge 能把事件路由到目标，或定时启动操作。还需另一个工作流验证快照并协调处理步骤。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样处理重复的快照通知？",
+      "options": [
+        "自动批准最近一次运行",
+        "删除以前生成的全部指标",
+        "每次重试都生成不同的快照 ID",
+        "用快照 ID 保证启动幂等"
+      ],
+      "correct": 3,
+      "explanation": "稳定的快照标识能把重复事件归到同一个工作单元。运行重试或对账时，它也能帮助追溯来源。"
+    },
+    {
+      "stage": "check",
+      "question": "模型发布前评测未通过，应该怎么做？",
+      "options": [
+        "阻止晋级并保留相关证据",
+        "把保存的失败记录改成成功标签",
+        "只要训练成功就照常发布模型",
+        "改用训练数据重新计算评测指标"
+      ],
+      "correct": 0,
+      "explanation": "训练完成不等于质量获批。应保留失败指标并暂停晋级，让评审者能调查对应的候选版本。"
+    },
+    {
+      "stage": "post",
+      "question": "训练耗时 10 分钟时，样例多久完成？",
+      "options": [
+        "20 分钟",
+        "16 分钟",
+        "15 分钟",
+        "22 分钟"
+      ],
+      "correct": 1,
+      "explanation": "主分支共 14 分钟，比 6 分钟的延迟报告慢。两条分支汇合后，再加 2 分钟评测即可。"
+    },
+    {
+      "stage": "post",
+      "question": "什么时候适合用 Step Functions 补充 SageMaker Pipelines？",
+      "options": [
+        "把端点日志直接当作真实标签",
+        "根据流水线输出直接授予部署权限",
+        "协调范围更广的 AWS 应用工作流",
+        "将每批数据都变成在线模型响应"
+      ],
+      "correct": 2,
+      "explanation": "Step Functions 可以协调更广的服务流程，SageMaker Pipelines 则负责机器学习专用的处理、训练和评测依赖图。"
+    }
+  ]
+}

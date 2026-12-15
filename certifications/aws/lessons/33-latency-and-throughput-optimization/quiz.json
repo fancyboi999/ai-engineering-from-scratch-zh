@@ -1,0 +1,78 @@
+{
+  "lesson": "33-latency-and-throughput-optimization",
+  "title": "降低延迟并提高吞吐量",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "对使用流式响应的用户来说，最明显的是哪项延迟？",
+      "options": [
+        "索引大小",
+        "token 总数",
+        "以小时计的批处理作业时长",
+        "首个 token 延迟"
+      ],
+      "correct": 3,
+      "explanation": "流式响应中，首个 token 一到达，用户就能看到输出。因此等待第一段内容的时长最直接影响用户感受。"
+    },
+    {
+      "stage": "check",
+      "question": "当前先检查输入护栏，再执行检索。怎样缩短首个 token 延迟（TTFT）？",
+      "options": [
+        "让两者并行执行",
+        "提高 token 上限",
+        "在每个 prompt 中加入更多分块",
+        "关闭流式传输"
+      ],
+      "correct": 0,
+      "explanation": "互不依赖的阶段可以同时执行。这样就不必把两段等待时间相加，可以缩短生成首个 token 前的关键路径。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么 prompt 越长，首个 token 延迟（TTFT）就越大？",
+      "options": [
+        "它会增加一道护栏",
+        "模型在生成前需要处理更多输入",
+        "超过长度限制的 prompt 都会被强制切换成批处理模式",
+        "它必然会禁用缓存"
+      ],
+      "correct": 1,
+      "explanation": "处理 prompt 所需的时间会随输入长度增加。模型必须先处理这些输入，之后才能开始生成第一个 token。"
+    },
+    {
+      "stage": "check",
+      "question": "流量增大后，限流次数也跟着增加。怎样提高有效吞吐量？",
+      "options": [
+        "取消所有重试，每次遇到限流都立即返回失败",
+        "加长 prompt",
+        "使用跨区域推理配置文件或提高配额",
+        "减少分块重叠"
+      ],
+      "correct": 2,
+      "explanation": "跨区域推理配置文件能将请求分散到不同区域，提高配额则能直接提升允许的用量上限，两者都可缓解限流。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么要根据 p95 而不是平均值设定延迟预算？",
+      "options": [
+        "AWS 按照 p95 数值为每次请求计费",
+        "p95 永远更低",
+        "平均值无法测量",
+        "尾部慢请求容易引发用户投诉"
+      ],
+      "correct": 3,
+      "explanation": "即使平均延迟表现良好，仍可能有不少用户遇到特别慢的请求。关注 p95 有助于发现这部分尾延迟问题。"
+    },
+    {
+      "stage": "post",
+      "question": "对于支持该功能的模型，哪一项能让延迟敏感的调用得到优先处理？",
+      "options": [
+        "Priority 层级",
+        "S3 Glacier",
+        "批量推理",
+        "Flex 层级"
+      ],
+      "correct": 0,
+      "explanation": "Priority 层级的请求会排在 Standard 层级的请求前面优先处理，从而让延迟敏感的调用更快得到响应。"
+    }
+  ]
+}

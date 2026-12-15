@@ -1,0 +1,79 @@
+{
+  "lesson": "46-aws-ai-service-selection",
+  "title": "选择 AWS AI 服务",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务可以从扫描表单里提取字段？",
+      "options": [
+        "Amazon Polly",
+        "Amazon Textract",
+        "Amazon Transcribe",
+        "Amazon Translate"
+      ],
+      "correct": 1,
+      "explanation": "Textract 提取文档内容和结构；转写、语音合成和翻译解决的是其他需求。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（task = extract document fields），「适用服务」应显示什么？",
+      "options": [
+        "Textract",
+        "Bedrock",
+        "已阻止",
+        "未知"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 Textract。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务提供托管的多种基础模型访问能力？",
+      "options": [
+        "Amazon Macie",
+        "AWS Config",
+        "Amazon Rekognition",
+        "Amazon Bedrock"
+      ],
+      "correct": 3,
+      "explanation": "Bedrock 提供基础模型访问能力和构建生成式 AI 应用所需的工具。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（task = transcribe audio），「适用服务」应显示什么？",
+      "options": [
+        "Quick",
+        "没有结果",
+        "Transcribe",
+        "Comprehend"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 Transcribe。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项服务提供用于调研和编写报告的托管 AI 工作区？",
+      "options": [
+        "Amazon SageMaker AI",
+        "Amazon Rekognition",
+        "Amazon CloudWatch",
+        "Amazon Quick"
+      ],
+      "correct": 3,
+      "explanation": "Quick 可以利用接入的资料生成报告，无须构建定制的机器学习应用。"
+    },
+    {
+      "stage": "post",
+      "question": "团队想在托管工作区中调研已连接的来源，适合用什么？",
+      "options": [
+        "Quick",
+        "Transcribe",
+        "没有结果",
+        "Comprehend"
+      ],
+      "correct": 0,
+      "explanation": "Quick 是托管工作区；其他列出的服务用于分析现有文本或转写音频。"
+    }
+  ]
+}

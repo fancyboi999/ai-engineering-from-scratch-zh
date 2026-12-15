@@ -1,0 +1,78 @@
+{
+  "lesson": "25-mcp-tool-contracts",
+  "title": "MCP 工具契约、模式与渐进式发现",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为何按角色提供 5 到 15 个工具，而不是开放 60 个通用端点？",
+      "options": [
+        "MCP 传输头拒绝超过二十个键的清单",
+        "工具超过十个后 Gemini 就无法解析 JSON Schema 枚举",
+        "小目录提高工具选择准确率，也缩小事故影响范围",
+        "Agent Registry 按只读工具数量收固定费用"
+      ],
+      "correct": 2,
+      "explanation": "按角色渐进展示可精简 prompt、提高选用准确率并落实最小权限。"
+    },
+    {
+      "stage": "check",
+      "question": "写入类 MCP 工具超时重试时，怎样避免重复创建工单？",
+      "options": [
+        "删除 JSON Schema 的必填项，让不完整的输入也能通过",
+        "提高模型温度，让重试时的参数有所变化",
+        "返回原始 Python 堆栈供模型解析行号",
+        "客户端生成幂等键，MCP 服务器强制去重"
+      ],
+      "correct": 3,
+      "explanation": "超时后即使不确定上次是否成功，同一幂等键也能保证写操作最多生效一次。"
+    },
+    {
+      "stage": "check",
+      "question": "ADK agent 无权访问资源时，MCP 服务应怎样响应？",
+      "options": [
+        "返回不可重试的 permission_denied 并提示上报",
+        "服务端自动换用权限更高的管理员凭据",
+        "返回 HTTP 200 和空列表，让 agent 认为没有记录",
+        "返回包含内部服务账号名称的完整后端错误堆栈"
+      ],
+      "correct": 0,
+      "explanation": "明确的不可重试权限错误能终止无效重试，提示上报或安全告知用户。"
+    },
+    {
+      "stage": "check",
+      "question": "MCP 输入为何要将 additionalProperties 设为 false？",
+      "options": [
+        "允许工具传递未记录的参数",
+        "调用后端前拒绝未声明或模型编造的字段",
+        "关闭企业只读查询的 OAuth 2.0 范围检查",
+        "在本地测试中绕过 Agent Registry 的结构校验"
+      ],
+      "correct": 1,
+      "explanation": "在 MCP 边界就能拦截模型编造或额外插入的参数。"
+    },
+    {
+      "stage": "post",
+      "question": "企业应该在哪里登记经批准的 Google Cloud 和第三方 MCP 服务器？",
+      "options": [
+        "写死在各开发仓库的系统 prompt 里",
+        "写在客户端浏览器中供所有用户共用的 localStorage 键里",
+        "在 Agent Registry 管理元数据、权限和版本",
+        "放到无需认证就可读取的公共存储桶里"
+      ],
+      "correct": 2,
+      "explanation": "Agent Registry 集中治理云服务和自建服务器，便于发现经过审核的能力。"
+    },
+    {
+      "stage": "post",
+      "question": "MCP 为什么要返回带 source_uri 和 fetched_at 的 JSON 而非几 MB 原始日志？",
+      "options": [
+        "省去解析代码的所有单元测试",
+        "Cloud Run 不能流式返回超过 4 KB 的 UTF-8 响应",
+        "Gemini 只接收键名全为数字的 JSON",
+        "节省上下文预算，保留可核实的引用来源"
+      ],
+      "correct": 3,
+      "explanation": "紧凑的结果让模型能聚焦相关信息，来源和时间字段则方便核对引用与时效。"
+    }
+  ]
+}

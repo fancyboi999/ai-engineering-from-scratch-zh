@@ -1,0 +1,78 @@
+{
+  "lesson": "31-genai-monitoring-and-observability",
+  "title": "监控和追踪生成式 AI 应用",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个 Bedrock 的 CloudWatch 指标反映因超过配额而被拒绝的请求？",
+      "options": [
+        "InvocationThrottles",
+        "InvocationLatency",
+        "OutputTokenCount",
+        "Invocations"
+      ],
+      "correct": 0,
+      "explanation": "InvocationThrottles 统计被限流的请求数，能直接反映有多少请求因为超出配额而未被接受。"
+    },
+    {
+      "stage": "check",
+      "question": "每次请求的输入 token 数一夜之间翻倍。可能是什么原因？",
+      "options": [
+        "启用了流式传输",
+        "检索带回更多上下文，或没有裁剪聊天记录",
+        "轮换了 KMS 密钥",
+        "删除了原先的护栏，并换成了一个检查规则更严格的版本"
+      ],
+      "correct": 1,
+      "explanation": "输入 token 数增长，通常意味着 prompt 变长了。应先检查检索返回的上下文和携带的对话历史是否增加。"
+    },
+    {
+      "stage": "check",
+      "question": "如何判断回答变慢是卡在检索、工具调用还是生成环节？",
+      "options": [
+        "查看 IAM Access Analyzer 对 agent 角色的分析结果",
+        "查看 S3 清单",
+        "用 X-Ray 或 OpenTelemetry 分步追踪",
+        "查看 AWS Budgets"
+      ],
+      "correct": 2,
+      "explanation": "追踪工具能把单次请求拆分成多个分别计时的步骤。比较各步骤的耗时，就能找到导致回答变慢的环节。"
+    },
+    {
+      "stage": "check",
+      "question": "所有请求都返回 200，用户却反映回答有误。缺少哪种监控？",
+      "options": [
+        "NAT 网关",
+        "更多错误告警",
+        "延长日志保留期限，并按模型配置更细致的错误告警",
+        "抽样检查回答依据、收集用户反馈等质量信号"
+      ],
+      "correct": 3,
+      "explanation": "生成式 AI 的回答质量可能下降，即使没有发生任何请求错误。因此除了状态码，还必须监控回答质量。"
+    },
+    {
+      "stage": "post",
+      "question": "每小时的 token 用量呈现日周期变化，固定阈值告警每天早上都会触发。怎样改进？",
+      "options": [
+        "用 CloudWatch 异常检测",
+        "换用更大的模型",
+        "在每天业务繁忙的时段禁用告警",
+        "采用批量推理"
+      ],
+      "correct": 0,
+      "explanation": "异常检测能学习日常用量的变化规律，在指标偏离预期模式时告警，而不是把每天正常的早高峰当成异常。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么每次请求都要记录 prompt 和护栏的版本？",
+      "options": [
+        "绕过 IAM",
+        "把质量回退追溯到引起问题的具体变更",
+        "让追踪记录更短，方便评审者更快加载控制面板",
+        "减少 token 用量"
+      ],
+      "correct": 1,
+      "explanation": "日志中的版本信息把质量或安全性变化与具体的发布相关联，便于排查是哪一次变更引起了问题。"
+    }
+  ]
+}

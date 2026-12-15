@@ -1,0 +1,1554 @@
+{
+  "id": "aws-aip-mock-02",
+  "version": 1,
+  "track": "aws-aip",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "AIP-C01 全真模拟考试 2",
+  "timeLimitMinutes": 180,
+  "questions": [
+    {
+      "id": "aip-mock-02-001",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.1：分析需求并设计生成式 AI 解决方案",
+      "type": "single",
+      "prompt": "零售商希望基于商品目录提供产品问答，目录变更要在一小时内体现在回答中，每月还有预算上限。哪项要求最能直接排除把微调作为主要方案？",
+      "options": [
+        "回答必须在一小时内反映目录变更",
+        "应用必须采用流式响应",
+        "应用必须在一个 AWS 区域内运行",
+        "必须同时支持英语和西班牙语两种语言的回答"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "每次变更都重新训练既慢又贵，要按小时更新，更适合检索。语言、区域和流式传输方面的要求都不能排除微调。",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/14-custom-model-lifecycle",
+        "certifications/aws/lessons/38-aip-scenario-strategy-and-review"
+      ]
+    },
+    {
+      "id": "aip-mock-02-002",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.1：分析需求并设计生成式 AI 解决方案",
+      "type": "single",
+      "prompt": "概念验证演示了十个令人印象深刻的回答。要把它当作有效证据，还缺什么？",
+      "options": [
+        "本次演示的完整视频录像",
+        "更大的模型和更长、更详细的系统 prompt",
+        "固定测试集、对照基线和通过门槛",
+        "模型提供方的批准"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "有效证据需要可重复测量的结果、可比较的基线和事先确定的门槛。精挑细选的演示无法证明改进。可回顾如何从需求出发设计生成式 AI 方案。",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-003",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.1：分析需求并设计生成式 AI 解决方案",
+      "type": "single",
+      "prompt": "多个团队开发生成式 AI 应用时，总在重复编写护栏、日志和重试代码。任务 1.1 建议怎么做？",
+      "options": [
+        "在各次部署中复用标准化组件",
+        "所有应用共用一个 prompt",
+        "让每个团队自行选择开发模式和依赖库",
+        "把所有团队迁到同一个 AWS 账户"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "遵循 Well-Architected Framework 的指导，将功能封装为标准化组件，能确保实现一致。各自为政或共用一份 prompt 都做不到这一点。",
+      "references": [
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/10-aip-exam-blueprint-and-route"
+      ]
+    },
+    {
+      "id": "aip-mock-02-004",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "团队仅依据公开排行榜选择模型。上线前应该做什么？",
+      "options": [
+        "用自己的任务数据集评估候选模型",
+        "直接采用公开榜单的冠军模型",
+        "使用最新发布的模型",
+        "选择目前可用的上下文窗口最长的模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "公开排名衡量的是其他任务上的表现。判断是否适用，要看自己的数据、质量门槛、延迟和成本。可回顾如何在不重新部署的情况下路由和切换基础模型。",
+      "references": [
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "aip-mock-02-005",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "应用在单个容量有限的区域调用模型，Amazon Bedrock 为该模型提供兼容的跨区域推理配置文件。高峰期也要继续处理请求，该怎么做？",
+      "options": [
+        "使用该模型的跨区域推理配置文件",
+        "自己在每个区域手动部署一份该模型的副本",
+        "高峰时段禁用重试",
+        "将客户端超时时间延长至五分钟"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "容量不足时，跨区域推理会把请求路由到配置文件中的其他区域。延长超时时间和禁用重试都无法增加可用容量。",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-006",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "故障导致所有模型调用路径都不可用。怎样回应用户最好？",
+      "options": [
+        "返回 HTTP 200 和空响应",
+        "不断重试同一次调用，直到客户端最终超时",
+        "拿过时的缓存回答冒充最新结果",
+        "返回降级响应，如实说明当前限制"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "优雅降级应告诉用户哪些功能暂时不可用。把旧回答当作最新结果展示会误导用户，悄悄失败则会掩盖问题。",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-007",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "为什么对被限流的请求重试时要用带随机抖动的指数退避？",
+      "options": [
+        "错开重试时间，避免同时出现大量请求",
+        "让重试请求跳过护栏检查",
+        "提高账户的 token 配额",
+        "每次重试都用新的密钥重新加密请求正文"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "随机抖动让客户端在不同时间发起重试，避免大家同时重试。它不改变配额、加密方式或护栏。可回顾如何构建具备跨区域容错能力的基础模型调用。",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience",
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-mock-02-008",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "用 LoRA 适配器为多个领域提供模型变体，为什么比给每个领域准备完整的微调模型副本更便宜？",
+      "options": [
+        "适配器可以免去 GPU",
+        "适配器会缩小分词器的词表",
+        "适配器会缓存所有响应",
+        "小型适配器共享一个基础模型"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "LoRA 只在共享的基础模型之上训练少量低秩权重，让多个变体复用同一个基础模型。其余说法都不成立。",
+      "references": [
+        "certifications/aws/lessons/14-custom-model-lifecycle"
+      ]
+    },
+    {
+      "id": "aip-mock-02-009",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "multiple",
+      "prompt": "将新版自定义模型提升到生产环境前，流水线应包含哪两个步骤？（选两项）",
+      "options": [
+        "与生产基线进行对比评估",
+        "注册版本，记录沿袭信息和审批状态",
+        "从注册表中删除上一个模型版本",
+        "训练损失下降就跳过评估",
+        "上线过程中关闭所有告警"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "与基线对比，并使用已注册且获批的版本，才能安全上线并随时回退。删除旧版或关闭告警会让发布失去保障。",
+      "references": [
+        "certifications/aws/lessons/14-custom-model-lifecycle"
+      ]
+    },
+    {
+      "id": "aip-mock-02-010",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.3：实现面向基础模型的数据验证和处理流水线",
+      "type": "single",
+      "prompt": "在批处理流水线中，哪个服务可以对数据目录中的表执行 DQDL 数据质量规则？",
+      "options": [
+        "Amazon Translate",
+        "Amazon Polly",
+        "AWS Shield Advanced 规则",
+        "AWS Glue Data Quality"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Glue Data Quality 可执行用数据质量定义语言（DQDL）编写的规则。其他选项不校验数据集。可回顾如何校验并准备供基础模型使用的数据。",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-011",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.3：实现面向基础模型的数据验证和处理流水线",
+      "type": "single",
+      "prompt": "客户备注中，同一产品的名称写法不一。把备注交给模型前，哪一步有助于提升回答质量？",
+      "options": [
+        "提高模型的温度参数",
+        "用 Amazon Comprehend 或 Lambda 提取并规范化实体",
+        "删除备注中的全部元数据，让模型只看到原始文本",
+        "把备注作为图片而不是文本传入"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "实体规范化能让输入保持一致，从而改善检索和回答质量。调整温度或将文本转为图片都不能清洗数据。可回顾如何校验并准备基础模型的输入数据。",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-012",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.3：实现面向基础模型的数据验证和处理流水线",
+      "type": "single",
+      "prompt": "理赔助手必须结合文本处理图片和扫描表单。哪种方案合适？",
+      "options": [
+        "使用 Bedrock 多模态模型或先提取内容再处理的流水线",
+        "对图像文件应用词语过滤器",
+        "跳过所有预处理步骤，直接把原始图像存入向量索引",
+        "把文件路径传给纯文本模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "多模态模型或内容提取步骤能让系统用上图像信息。纯文本模型无法通过路径读取文件，词语过滤器也不能处理图像。",
+      "references": [
+        "certifications/aws/lessons/15-data-validation-and-multimodal-inputs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-013",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.4：设计并实现向量存储方案",
+      "type": "single",
+      "prompt": "知识库需要解析、切分 S3 文档，生成嵌入并同步数据。要尽量减少运维工作，该用什么？",
+      "options": [
+        "在 EC2 实例上自行编写脚本",
+        "每晚运行 EMR 作业生成嵌入",
+        "自建 Lambda 流水线将分块写入 OpenSearch",
+        "Bedrock Knowledge Bases 搭配托管向量存储"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Knowledge Bases 托管从摄取到检索的整个流程。自建流水线则会增加编码和运维工作。可回顾如何设计和维护用于检索的向量存储。",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-014",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.4：设计并实现向量存储方案",
+      "type": "single",
+      "prompt": "文档包含生效日期，回答应优先采用最新政策。团队应增加什么？",
+      "options": [
+        "增加分块重叠长度，让新内容出现更多次",
+        "将日期作为元数据用于过滤或排序",
+        "更大的 top_k 值",
+        "更大的嵌入模型"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "生效日期等元数据可让检索按时间先后过滤或排序。无论模型大小还是 top_k，都不能直接表达文档的日期。",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-015",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.4：设计并实现向量存储方案",
+      "type": "single",
+      "prompt": "公司希望 agent 用内部维基回答问题，但不允许把其中的内容复制到任何其他存储中。应采用什么方案？",
+      "options": [
+        "将维基内容导出到公开的 S3 存储桶",
+        "导出整个维基的全部内容，用它微调模型",
+        "用检索工具直接查询维基 API",
+        "用知识库连接器同步维基内容"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只有通过 API 就地查询的检索工具不需要复制数据。知识库连接器把内容同步到向量存储，公开导出会泄露数据，微调则会把可能过时的内容固化进模型。",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design",
+        "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+      ]
+    },
+    {
+      "id": "aip-mock-02-016",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.4：设计并实现向量存储方案",
+      "type": "single",
+      "prompt": "一个向量索引服务于互不相关的多个领域，且各领域访问规则不同。怎样设计有利于提高精确率并加强隔离？",
+      "options": [
+        "所有领域共用一个索引，不为任何领域保留元数据",
+        "增大每个领域的分块",
+        "跨领域随机分片",
+        "按领域分索引或严格过滤元数据"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "分别建索引或严格过滤可隔离各领域的内容和访问权限，提高相关性。共用一个不过滤的索引则会混杂不同领域。可回顾如何设计和维护用于检索的向量存储。",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-mock-02-017",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.5：为基础模型设计检索增强机制",
+      "type": "single",
+      "prompt": "Amazon Titan Text Embeddings V2 的输出维度可以设为哪些值？",
+      "options": [
+        "只能设为 2,048",
+        "256、512 或 1,024",
+        "64、128 或 256",
+        "128、384、768 或 1,536"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Titan Text Embeddings V2 支持 256、512 和 1,024 维。降低维度可节约存储空间并减少延迟，但准确性会有一定损失。",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-018",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.5：为基础模型设计检索增强机制",
+      "type": "single",
+      "prompt": "比较两种分块策略时，应该根据哪项指标做决定？",
+      "options": [
+        "每份文档平均产生的分块数量",
+        "标注查询的命中率或召回率",
+        "只看摄取速度",
+        "只看索引大小"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "用标注查询测量检索质量，能看出哪种策略更容易找到正确段落。数量和速度不能衡量相关性。可回顾分块、嵌入和混合搜索调优一课。",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-019",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.5：为基础模型设计检索增强机制",
+      "type": "single",
+      "prompt": "检索找到了相关段落，但顺序不理想，导致模型用错了段落。怎样改进？",
+      "options": [
+        "将索引存储切换至 S3 Glacier",
+        "在检索后增加重排模型",
+        "提高生成时的温度参数",
+        "移除分块的元数据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "重排模型会在生成前按相关性重新排列候选段落。温度和存储类别都不能纠正排序。可回顾如何调优分块、嵌入和混合搜索。",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search",
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-020",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.5：为基础模型设计检索增强机制",
+      "type": "single",
+      "prompt": "像「那合同工呢？」这样的追问检索效果很差。系统应该怎么做？",
+      "options": [
+        "提高输出上限，让模型有更多空间解释自己的答案",
+        "忽略历史对话",
+        "将 top_k 调至 100",
+        "检索前结合对话上下文改写查询"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "改写查询可补上前几轮对话中省略的背景，让检索系统看到完整问题。单纯增加结果数或忽略历史都没有帮助。",
+      "references": [
+        "certifications/aws/lessons/18-query-handling-and-retrieval-access"
+      ]
+    },
+    {
+      "id": "aip-mock-02-021",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.6：实施基础模型交互的 prompt 工程策略与治理",
+      "type": "single",
+      "prompt": "为什么生产环境应该使用 Prompt Management 中带编号的版本，而不是正在编辑的草稿？",
+      "options": [
+        "草稿不允许包含变量或推理设置",
+        "带编号的版本可以跳过护栏检查",
+        "草稿每次调用消耗更多 token",
+        "修改草稿会立即影响生产环境"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "带编号的版本不可变。只有在发布并启用新版本后，草稿中的改动才会影响生产环境。其余说法均不成立。",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-022",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.6：实施基础模型交互的 prompt 工程策略与治理",
+      "type": "single",
+      "prompt": "需要通过 prompt 指定明确角色，并让回答严格遵循 JSON 格式。这些指令应该放在哪里？",
+      "options": [
+        "用来渲染回答的界面 CSS 中",
+        "应用的 CloudWatch 日志组名称中",
+        "包含输出模式的托管 prompt 模板中",
+        "模型 ID 字符串中"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在模板中明确角色和输出格式，才能一致地约束模型行为。CSS、模型 ID 和日志组名称都不能给模型下指令。",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-023",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.6：实施基础模型交互的 prompt 工程策略与治理",
+      "type": "single",
+      "prompt": "用户请求含糊时，澄清步骤必须暂停并等待用户答复，再恢复执行。这种流程适合用哪个服务？",
+      "options": [
+        "Amazon S3 Glacier 保险库",
+        "Amazon Lightsail",
+        "AWS Step Functions",
+        "AWS Artifact"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Step Functions 可编排带等待和分支的多步工作流，包括循环澄清。其他选项不是工作流引擎。可回顾如何对 prompt 做版本管理和测试。",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance",
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-024",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "什么情况下，Strands 应用有必要引入第二个 agent？",
+      "options": [
+        "为安全起见，始终需要",
+        "每增加一个新工具时",
+        "某个角色需要独立的 prompt、工具或上下文时",
+        "只要延迟够低，足以再多调用一次模型就应该引入"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "角色确实需要隔离时，增加 agent 才值得。每多一个 agent 都会增加成本、延迟和协调失败的风险。可回顾如何用 Strands 构建 agent 并用 Agent Squad 路由。",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-mock-02-025",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "Strands 中哪种多 agent 模式会按代码指定的固定顺序运行各个 agent？",
+      "options": [
+        "单 agent 循环",
+        "将 agent 作为工具",
+        "工作流（Workflow）",
+        "群体协作（Swarm）"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "工作流明确规定各步骤的执行顺序。群体模式下，agent 自行相互移交任务；用作工具的 agent 则由编排器调用。",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-mock-02-026",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "agent 的操作必须可以安全重试，不能把一笔退款退给客户两次。退款工具应该用什么？",
+      "options": [
+        "为每个退款请求分配幂等键",
+        "更高的迭代次数上限",
+        "在每次发起退款调用前随机等待一段时间",
+        "更详细的工具描述"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "幂等键让工具能识别重复请求，并直接返回第一次的结果。限制迭代次数或增加延迟都无法避免重复执行。",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-027",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "即使附加权限更宽的身份策略，哪项 IAM 功能仍能限制 agent 工具角色通过身份策略获得的权限？",
+      "options": [
+        "S3 存储桶生命周期规则",
+        "权限边界",
+        "资源标签",
+        "CloudWatch 告警"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "权限边界限定身份策略能授予角色的最大权限。资源策略若指定角色 ARN，仍受此边界约束；只有直接授予角色会话主体的权限才不受此限制，但显式拒绝始终生效。标签、告警和生命周期规则都不限制 IAM 权限。可回顾如何通过停止条件、次数限制和人工复核约束 agent 循环。",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-mock-02-028",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "为什么 MCP 工具应该根据调用者身份确定客户 ID，而不是相信模型传入的参数？",
+      "options": [
+        "模型可能受诱导而传入任意参数",
+        "参数会让模式定义过长",
+        "MCP 不支持字符串参数",
+        "查询调用者身份始终比读取参数更快"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "注入内容可能操纵模型传入的参数，所以必须根据认证结果确定身份。其他理由都不成立。可回顾如何在 Lambda 和 Amazon ECS 上托管 MCP 工具。",
+      "references": [
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-029",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "multiple",
+      "prompt": "以下哪两种工作负载更适合把 MCP 服务器部署在 ECS 而不是 Lambda 上？（选两项）",
+      "options": [
+        "按客户 ID 查询数据库，耗时 1 秒且无状态",
+        "每次调用都要运行 45 分钟作业的服务",
+        "仅格式化一个日期的无状态函数",
+        "在内存中维持热缓存的服务",
+        "立即返回的一次性 webhook"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "超过 Lambda 30 分钟超时限制的调用，以及需要维持内存热缓存的服务，都需要常驻容器。短时无状态调用适合 Lambda。可回顾如何在 Lambda 和 Amazon ECS 上托管 MCP 工具。",
+      "references": [
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-mock-02-030",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "AgentCore Gateway 向 Lambda 目标发起出站调用时如何认证？",
+      "options": [
+        "完全不做授权",
+        "使用网关的 IAM 服务角色",
+        "使用最终用户的密码",
+        "使用 prompt 中的静态 API 密钥"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gateway 用自己的服务角色调用 Lambda 目标。把密钥写进 prompt 或使用用户密码都不安全，也不允许未认证的调用。",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-031",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "AgentCore Memory 的哪种策略能从对话中提取用户偏好，写入长期记忆？",
+      "options": [
+        "SEMANTIC",
+        "EPISODIC",
+        "USER_PREFERENCE",
+        "SUMMARIZATION"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "用户偏好策略专门记录偏好。语义策略提取事实，摘要策略生成会话摘要，情景策略记录经历。可回顾如何用 AgentCore Runtime、Gateway 和 Memory 运行 agent。",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-032",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "AgentCore Runtime 会话的微型虚拟机（microVM）最长能存活多久？",
+      "options": [
+        "30 天",
+        "8 小时",
+        "1 小时",
+        "15 分钟"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Runtime 会话最长可运行 8 小时。如果先达到空闲超时限制，会话就会提早结束。其他选项都不是存活时长的上限。",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory"
+      ]
+    },
+    {
+      "id": "aip-mock-02-033",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "multiple",
+      "prompt": "Amazon Bedrock AgentCore 以托管服务的形式提供哪两种能力？（选两项）",
+      "options": [
+        "专门存放 agent 状态的关系型数据库引擎",
+        "将 API 转换为 agent 工具的 Gateway",
+        "在隔离的会话中托管 agent 的 Runtime",
+        "专供 agent 使用的内容分发网络",
+        "用于发送 agent 告警的托管邮件服务"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "AgentCore 提供 Runtime、Gateway、Memory、Identity、Observability 和内置工具，但不提供数据库引擎或 CDN。可回顾如何在 AgentCore Runtime、Gateway 和 Memory 上运行 agent。",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+        "certifications/aws/lessons/39-agentcore-agent-capstone"
+      ]
+    },
+    {
+      "id": "aip-mock-02-034",
+      "domain": "implementation-integration",
+      "objective": "任务 2.2：实施模型部署策略",
+      "type": "single",
+      "prompt": "一项不紧急的打标签任务夜间流量稳定，白天常有突发流量。非紧急部分适合用哪个层级来省钱？",
+      "options": [
+        "长期预留容量",
+        "Flex",
+        "预置吞吐量",
+        "Priority"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Flex 面向时间要求不高的工作负载，价格更低。Priority 和预留容量都更贵。可回顾如何选择模型部署方式和容量。",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity"
+      ]
+    },
+    {
+      "id": "aip-mock-02-035",
+      "domain": "implementation-integration",
+      "objective": "任务 2.2：实施模型部署策略",
+      "type": "single",
+      "prompt": "某项工作负载目前使用大模型，一个较小的模型也通过了评估。正式切换前应该怎么做？",
+      "options": [
+        "增加分块大小",
+        "删除大模型的配置和先前保存的全部测试结果",
+        "为两个模型都启用 Priority 层级",
+        "在相同测试集上评估并比较成本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "要公平比较，就得在同一测试集上评估质量，并确认确实能够省钱。其余步骤无法验证这次变更是否值得。",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity",
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+      ]
+    },
+    {
+      "id": "aip-mock-02-036",
+      "domain": "implementation-integration",
+      "objective": "任务 2.2：实施模型部署策略",
+      "type": "single",
+      "prompt": "哪种方式能预留模型单元来提供专用吞吐量，且既可以承诺使用期限，也可以不承诺？",
+      "options": [
+        "Flex 层级",
+        "预置吞吐量",
+        "批量推理",
+        "按需 Standard 层级"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "预置吞吐量通过预留模型单元提供稳定的吞吐量。按需、批量和 Flex 则按实际用量付费。可回顾如何选择模型部署方式和容量。",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity"
+      ]
+    },
+    {
+      "id": "aip-mock-02-037",
+      "domain": "implementation-integration",
+      "objective": "任务 2.3：设计并实现企业集成架构",
+      "type": "single",
+      "prompt": "私有子网中的生成式 AI 服务必须在没有 NAT 网关的情况下调用 Bedrock。需要什么？",
+      "options": [
+        "Bedrock 运行时的接口型 VPC 端点",
+        "CloudFront 分配",
+        "指向互联网网关的路由",
+        "为子网中的每个实例分配一个公有 IP 地址"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "接口型端点让服务能通过私有网络访问 Bedrock 运行时 API。其他方案都会走互联网路径。可回顾如何将生成式 AI 服务接入企业系统。",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-038",
+      "domain": "implementation-integration",
+      "objective": "任务 2.3：设计并实现企业集成架构",
+      "type": "single",
+      "prompt": "CI/CD 流水线负责部署新 prompt 和模型。增加哪个阶段才能适应生成式 AI 的需求？",
+      "options": [
+        "不做任何测试的阶段",
+        "只在周末流量较低时执行部署的阶段",
+        "发布前评估质量和安全性的阶段",
+        "对 prompt 跳过审批的阶段"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "自动评估关卡能在发布前发现质量和安全性倒退。跳过检查就失去了保护。可回顾如何将生成式 AI 服务接入企业系统。",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-039",
+      "domain": "implementation-integration",
+      "objective": "任务 2.3：设计并实现企业集成架构",
+      "type": "single",
+      "prompt": "移动应用需要安全地调用生成式 AI 后端。应选择哪种模式？",
+      "options": [
+        "在应用中嵌入长期访问密钥，直接调用 Bedrock",
+        "将公开的 S3 存储桶当作队列",
+        "在后端前设置需认证的 API Gateway 端点",
+        "从应用通过 SSH 连接工作节点"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "启用认证的 API Gateway 能让凭证留在服务端并控制访问。嵌入式密钥容易泄露，另外两种方式也不安全。",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-mock-02-040",
+      "domain": "implementation-integration",
+      "objective": "任务 2.4：集成基础模型 API",
+      "type": "single",
+      "prompt": "面向用户的作业耗时 90 秒，超过了 API 客户端的超时时间。应采用哪种模式？",
+      "options": [
+        "用批量推理，每天返回一次结果",
+        "将 maxTokens 降至 10",
+        "用队列异步处理并回调通知状态",
+        "把客户端的同步请求超时时间大幅延长"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "异步处理可以迅速响应，稍后再交付结果。长时间同步等待不可靠，每日批处理太慢，把输出限制得过短又完不成任务。",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-mock-02-041",
+      "domain": "implementation-integration",
+      "objective": "任务 2.4：集成基础模型 API",
+      "type": "single",
+      "prompt": "哪个 API 为多种 Bedrock 模型提供统一的请求格式，让切换模型只需要少量代码改动？",
+      "options": [
+        "S3 PutObject API",
+        "按模型分别构造请求体的 InvokeModel",
+        "Converse API",
+        "CloudWatch PutMetricData API"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Converse 对支持的模型使用统一消息格式，InvokeModel 的请求体则因提供商而异。可回顾如何对接基础模型的同步、流式和异步 API。",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "aip-mock-02-042",
+      "domain": "implementation-integration",
+      "objective": "任务 2.5：实现应用集成模式与开发工具",
+      "type": "single",
+      "prompt": "开发者可以用哪个 AWS 工具在 IDE 中编写和审查生成式 AI 集成代码？",
+      "options": [
+        "AWS Budgets",
+        "Amazon Q Developer",
+        "AWS Artifact",
+        "Amazon Route 53 Resolver"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Amazon Q Developer 可以辅助生成和审查代码。其他工具管理文档、费用或 DNS。可回顾如何将生成式 AI 服务接入企业系统。",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-043",
+      "domain": "implementation-integration",
+      "objective": "任务 2.5：实现应用集成模式与开发工具",
+      "type": "single",
+      "prompt": "前端团队要托管生成式 AI 应用的 Web 界面，希望尽量少管理基础设施。应选哪个服务？",
+      "options": [
+        "AWS Snowball",
+        "AWS Amplify Hosting",
+        "Amazon EMR",
+        "Amazon Redshift Serverless"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Amplify Hosting 内置 CI/CD，适合部署 Web 前端。EMR、Snowball 和 Redshift 用于数据处理和传输。",
+      "references": [
+        "certifications/aws/lessons/26-enterprise-integration-architecture"
+      ]
+    },
+    {
+      "id": "aip-mock-02-044",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "multiple",
+      "prompt": "Guardrails 的哪两项策略有助于处理有害或辱骂性内容？（选两项）",
+      "options": [
+        "用词语过滤器拦截特定禁用词",
+        "将模型调用日志写入 Amazon S3",
+        "对引用内容进行上下文依据检查",
+        "按仇恨、暴力等类别过滤内容",
+        "为重复的 prompt 启用缓存"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "内容过滤器按有害类别评分，词语过滤器则拦截特定用词。依据检查判断回答有无支持，缓存与此无关。可回顾如何配置 Amazon Bedrock Guardrails。",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-045",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "single",
+      "prompt": "即使系统 prompt 写得很好，为什么仍然有必要使用护栏？",
+      "options": [
+        "它们会让模型规模更大",
+        "它们会为每一次请求降低模型的温度参数",
+        "它们能加密 prompt",
+        "它们在模型之外检查输入和输出"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "护栏独立运行，模型无法忽略这些检查。prompt 只是指令，模型有可能不遵守。可回顾如何配置 Amazon Bedrock Guardrails。",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-046",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "single",
+      "prompt": "护栏更新了。生产环境应该如何采用这次变更？",
+      "options": [
+        "更新过程中先撤掉护栏",
+        "创建新的护栏版本，让生产环境指向它",
+        "改为修改 IAM 策略",
+        "直接编辑生产环境正在使用的工作草稿并原地保存"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "按版本管理护栏能明确记录变更，便于回退。直接改生产草稿或撤掉保护都有风险。可回顾如何配置 Amazon Bedrock Guardrails。",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-mock-02-047",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "single",
+      "prompt": "哪类攻击把指令藏在文档中，等模型日后检索到这份文档时再生效？",
+      "options": [
+        "逐渐发生的模型漂移",
+        "间接 prompt 注入",
+        "跨区域数据驻留",
+        "请求限流"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "间接注入通过外部内容而非用户消息传入。漂移、限流和数据驻留是其他问题。可回顾如何防范 prompt 注入并校验输出。",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-048",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "single",
+      "prompt": "agent 代表某位用户调用账户工具。哪项措施最能限制注入攻击造成的损失？",
+      "options": [
+        "在更长的系统 prompt 里写入更严厉的警告",
+        "按调用者身份为工具授予最小权限",
+        "提高温度参数",
+        "增加分块重叠"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "工具只获最小权限，即使 agent 受到操纵，其可执行的操作也有限。prompt 中的警告则可能被绕过。可回顾如何防范 prompt 注入并校验输出。",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-049",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.2：实施数据安全和隐私控制",
+      "type": "multiple",
+      "prompt": "要保护由敏感文档构建的向量存储，应该采用哪两项措施？（选两项）",
+      "options": [
+        "用合适的 KMS 密钥加密",
+        "在护栏中设置禁用主题",
+        "为方便调试而开放公共访问",
+        "增加索引中分块的重叠范围",
+        "严格限制读取者的 IAM 权限"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "加密并限制访问能保护存储的向量。开放公共访问会暴露数据，禁用主题也管不到存储权限。可回顾生成式 AI 工作负载中的数据与隐私保护。",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy"
+      ]
+    },
+    {
+      "id": "aip-mock-02-050",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.2：实施数据安全和隐私控制",
+      "type": "single",
+      "prompt": "Bedrock 模型调用日志可能包含客户数据。团队应如何配置？",
+      "options": [
+        "在所有账户中禁用日志，确保任何客户数据都不留存",
+        "为保持透明，公开日志存储桶",
+        "加密日志存储，限制访问权限和保留期限",
+        "把日志存到系统 prompt 中"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "日志也是数据存储，需要加密、控制访问并设定保留期限。完全禁用日志会丢失审计证据。可回顾生成式 AI 工作负载中的数据与隐私保护。",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-051",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.2：实施数据安全和隐私控制",
+      "type": "single",
+      "prompt": "一项工作负载只能在已获批的区域处理数据。如何跨账户强制执行这一要求？",
+      "options": [
+        "在 README 中提醒团队不要离开指定区域",
+        "使用更大的模型",
+        "配置词语过滤器",
+        "用服务控制策略禁止在其他区域操作"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AWS Organizations 的服务控制策略（SCP）可拒绝批准区域以外的操作。文档和模型设置不能强制限制位置。可回顾生成式 AI 工作负载中的数据与隐私保护。",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "aip-mock-02-052",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.2：实施数据安全和隐私控制",
+      "type": "single",
+      "prompt": "Amazon Bedrock 会用客户的 prompt 和生成的回答来训练基础模型吗？",
+      "options": [
+        "不会，Bedrock 不会用它们训练基础模型",
+        "会，除非客户明确选择退出",
+        "会，但只用于训练客户自己创建的自定义微调模型",
+        "只有开启日志记录时才会"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Bedrock 不会用客户的 prompt 和回答训练 AWS 或第三方的基础模型。日志功能单独由客户控制。可回顾生成式 AI 工作负载中的数据与隐私保护。",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "aip-mock-02-053",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.3：落实 AI 治理与合规机制",
+      "type": "single",
+      "prompt": "哪个服务可以持续检查日志存储桶等资源是否仍然加密且符合要求？",
+      "options": [
+        "AWS Config",
+        "Amazon Polly",
+        "AWS Amplify",
+        "Amazon Translate"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "AWS Config 规则会对照期望设置检查资源配置。其他服务不检查合规性。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-054",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.3：落实 AI 治理与合规机制",
+      "type": "single",
+      "prompt": "哪份文档介绍某项 AWS AI 服务的预期用途、局限性以及负责任 AI 方面的设计取舍？",
+      "options": [
+        "VPC 流日志",
+        "Cost Explorer 月度报告",
+        "S3 清单",
+        "AWS AI 服务卡"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AI 服务卡记录 AWS 服务的预期用途、局限性和负责任 AI 实践。其他选项都是运行记录。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-055",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.3：落实 AI 治理与合规机制",
+      "type": "multiple",
+      "prompt": "从治理角度看，生成式 AI 应用的发布记录应包含哪两项信息？（选两项）",
+      "options": [
+        "模型、prompt 和护栏的版本号",
+        "团队最喜爱的模型排行榜",
+        "负责审批的人和审批日期",
+        "控制台主题的截图",
+        "聊天组件的配色方案"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "版本信息和可追责的审批记录让发布可追溯。偏好和截图都不是治理证据。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-056",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.4：践行负责任的 AI 原则",
+      "type": "single",
+      "prompt": "贷款助手拒绝了申请。哪种负责任 AI 实践能帮助申请人采取下一步行动？",
+      "options": [
+        "为让决定更简短，去掉回答中的全部引用",
+        "解释原因并提供人工申诉渠道",
+        "关闭请求日志",
+        "隐藏决策依据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "解释原因和允许人工申诉有助于保证公平并落实问责，隐瞒理由或证据则适得其反。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-057",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.4：践行负责任的 AI 原则",
+      "type": "single",
+      "prompt": "团队应该怎样检查助手是否对不同客户群体区别对待？",
+      "options": [
+        "在标注评估集上分群体衡量结果",
+        "询问模型是否公平",
+        "统计每条回答的 token 数量",
+        "查看各个 AWS 区域过去一周的平均延迟"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "判断公平性要实际测量各群体的结果。模型自述和运行指标都无法揭示偏差。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-058",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.4：践行负责任的 AI 原则",
+      "type": "single",
+      "prompt": "用户阅读 AI 生成的摘要时，哪种做法有助于提升透明度？",
+      "options": [
+        "关闭用户反馈",
+        "标明由 AI 生成，并附上所用来源的链接",
+        "隐瞒摘要由 AI 撰写的事实",
+        "为节省每张摘要卡片的空间而删除来源链接"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "标明 AI 生成并展示来源，才能让用户自行判断和核实。隐瞒信息会降低信任。可回顾生成式 AI 系统治理与负责任 AI 实践。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-mock-02-059",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.1：实施降低成本和提高资源利用率的策略",
+      "type": "single",
+      "prompt": "Bedrock 的 prompt 缓存条目在两次命中之间通常能保留多久？",
+      "options": [
+        "直到手动删除或模型发生变更",
+        "整整一天",
+        "30 天",
+        "约 5 分钟，每次命中重新计时"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "缓存前缀通常在约 5 分钟没有命中后过期，每次命中都会重新计时。具体限制要查看所用模型的说明。",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-060",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.1：实施降低成本和提高资源利用率的策略",
+      "type": "multiple",
+      "prompt": "许多用户反复询问同一项未变更的政策。哪两项调整可以降低成本？（选两项）",
+      "options": [
+        "为加快响应，让所有流量都走 Priority 层级",
+        "每轮都传入完整历史对话",
+        "提高每个请求的 maxTokens",
+        "将简单问题路由给更便宜的模型",
+        "缓存答案，来源变更时让缓存失效"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "缓存重复问题的答案、将简单任务交给便宜模型，可以减少 token 用量并降低单价。传入完整历史和使用 Priority 层级都会增加成本。",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization",
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching"
+      ]
+    },
+    {
+      "id": "aip-mock-02-061",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.1：实施降低成本和提高资源利用率的策略",
+      "type": "single",
+      "prompt": "长对话每次请求都会重发 30 轮历史记录。如何降低成本又不丢失必要的上下文？",
+      "options": [
+        "调高每次调用的 maxTokens",
+        "将全部流量切换到预置吞吐量的模型单元上",
+        "概括较早的对话，保留最近几轮",
+        "发送所有轮次和全部工具"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "为较早的对话生成摘要，可以在保留关键背景的同时减少输入 token 数。其他选项不会减少输入。可回顾如何优化 token 用量与成本。",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-062",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.2：优化应用性能",
+      "type": "single",
+      "prompt": "用户经常投诉回答慢。延迟服务等级目标（SLO）应使用哪项统计量来反映这种体验？",
+      "options": [
+        "最小延迟",
+        "每日 token 总数",
+        "只看平均延迟",
+        "p95 或 p99 延迟"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "尾延迟能体现引发投诉的那些慢请求，平均值则会掩盖这些体验。可回顾如何降低延迟并提升吞吐量。",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization"
+      ]
+    },
+    {
+      "id": "aip-mock-02-063",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.2：优化应用性能",
+      "type": "single",
+      "prompt": "突发流量在一个区域触发了限流，其他区域的延迟仍然达标。怎样提高吞吐量？",
+      "options": [
+        "减少分块重叠",
+        "延长 prompt",
+        "取消所有重试，一遇到限流就立即返回失败",
+        "使用跨区域推理或提高配额"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "跨区域路由或提高配额可以增加可用容量。调整 prompt 和分块都不能提高配额。可回顾如何降低延迟并提升吞吐量。",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization",
+        "certifications/aws/lessons/13-cross-region-resilience"
+      ]
+    },
+    {
+      "id": "aip-mock-02-064",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.2：优化应用性能",
+      "type": "single",
+      "prompt": "向量索引扩展到大规模后占用太多内存。哪项调整可以牺牲部分准确性来减少内存占用？",
+      "options": [
+        "增加每个分片的副本数",
+        "延长缓存有效期",
+        "建索引时增大 ef_construction 的值",
+        "量化向量或降低嵌入维度"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "量化和降维能缩小每个向量的体积。增加副本和调整上述构建参数只会增加内存占用或无济于事。可回顾如何调优检索与流水线性能。",
+      "references": [
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance",
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-mock-02-065",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.2：优化应用性能",
+      "type": "single",
+      "prompt": "某个索引每晚同步一次，热门查询每小时却会重复很多次。如何降低检索延迟？",
+      "options": [
+        "使用批量推理",
+        "删除所有过滤条件，让每次查询返回更多结果",
+        "缓存检索结果，每次同步时使缓存失效",
+        "换用更大的生成模型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "将检索结果缓存到下次同步，就能避免重复搜索。其他方案并不针对检索延迟。可回顾如何调优检索与流水线性能。",
+      "references": [
+        "certifications/aws/lessons/34-retrieval-and-pipeline-performance"
+      ]
+    },
+    {
+      "id": "aip-mock-02-066",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.3：实现生成式 AI 应用监控系统",
+      "type": "single",
+      "prompt": "发布后流量持平，但每次请求的输入 token 数翻了一番。最可能是什么原因？",
+      "options": [
+        "检索返回的上下文变多，或历史记录未裁剪",
+        "轮换了 KMS 密钥",
+        "启用了流式传输",
+        "删除了原有护栏，并替换成了更严格的新护栏"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "流量不变而 token 用量增长，说明 prompt 可能变长了。护栏、密钥和流式传输都不会增加输入 token。可回顾如何监控与追踪生成式 AI 应用。",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-067",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.3：实现生成式 AI 应用监控系统",
+      "type": "single",
+      "prompt": "不设固定阈值，如何发现 token 用量异常增长？",
+      "options": [
+        "对该指标启用 CloudWatch 异常检测",
+        "每天在业务最繁忙的几个小时内关闭告警",
+        "改用批量推理",
+        "换用更大的模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "异常检测会学习指标的正常波动区间，超出区间时发出告警。其余方案无法识别异常。可回顾如何监控与追踪生成式 AI 应用。",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability"
+      ]
+    },
+    {
+      "id": "aip-mock-02-068",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "single",
+      "prompt": "Amazon Bedrock Evaluations 能给在 Bedrock 之外托管的模型回答打分吗？",
+      "options": [
+        "只有预置吞吐量模式才行",
+        "只适用于托管在 Amazon Bedrock 中的嵌入模型",
+        "可以，自行提供推理生成的回答即可",
+        "完全不能"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bedrock 评估作业可以使用你事先生成的回答，不受其他选项所说的限制。可回顾如何为基础模型的输出构建评估系统。",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-069",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "multiple",
+      "prompt": "在 RAG 评估作业中，哪两项指标用于评估检索环节？（选两项）",
+      "options": [
+        "输出 token 数",
+        "GPU 显存利用率",
+        "上下文相关性",
+        "模型延迟",
+        "上下文覆盖率"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "上下文相关性和覆盖率衡量检索段落是否切题、是否覆盖问题。token 数和延迟属于运行指标。可回顾如何构建基础模型输出评估系统。",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems",
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-070",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "single",
+      "prompt": "某 agent 选择工具的准确率很低。在改进工具参数的准确率之前，应该先解决什么？",
+      "options": [
+        "改进工具选择，包括工具名称和描述",
+        "调整输出 token 上限",
+        "调整向量索引分片的数量及每个分片的副本数",
+        "修改缓存有效期"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "只有选对了工具，参数准确才有意义。因此先要提高工具选择的准确率。可回顾如何评估 RAG 流水线和 agent 的执行轨迹。",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-071",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "single",
+      "prompt": "每次查询理赔记录之前都必须先验证身份。哪种轨迹检查符合要求？",
+      "options": [
+        "按精确顺序匹配轨迹",
+        "以任意顺序匹配轨迹",
+        "不做轨迹检查",
+        "每周随机抽查生产环境中的部分运行记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "这里顺序至关重要。仅按相对顺序匹配时，只要后面还有一对「验证、查询」操作，即使验证前已查过也可能通过。精确顺序匹配会强制执行规定顺序，任意顺序匹配则忽略顺序。可回顾如何评估 RAG 流水线和 agent 轨迹。",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation"
+      ]
+    },
+    {
+      "id": "aip-mock-02-072",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "single",
+      "prompt": "什么时候应该运行 agent 的回归测试套件？",
+      "options": [
+        "每次更改 prompt、工具、模型或检索逻辑时",
+        "只在首次上线时",
+        "仅在客户向支持团队投诉且团队已收到投诉之后",
+        "每年一次"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "每次变更都跑测试，才能在发布前发现回归问题。测试间隔过长，用户可能会先碰到问题。可回顾如何评估 RAG 流水线和 agent 轨迹。",
+      "references": [
+        "certifications/aws/lessons/36-rag-and-agent-evaluation",
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-mock-02-073",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.2：排查生成式 AI 应用故障",
+      "type": "single",
+      "prompt": "高峰时段 Bedrock 返回 HTTP 429 ThrottlingException。这是什么意思？",
+      "options": [
+        "模型 ID 不正确",
+        "缺少 IAM 策略",
+        "超过了账户配额",
+        "prompt 格式有误或过长"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "429 限流表示请求超过了该区域内对应模型的配额。可采用退避策略、增加容量或提高配额。可回顾生成式 AI 应用故障排查一课。",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications"
+      ]
+    },
+    {
+      "id": "aip-mock-02-074",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.2：排查生成式 AI 应用故障",
+      "type": "single",
+      "prompt": "agent 不断调用同一个查询工具，迟迟不结束。最好先怎么处理？",
+      "options": [
+        "提高迭代次数上限，让 agent 有机会完成任务",
+        "关闭追踪",
+        "切换到 Priority 层级",
+        "明确工具的调用约定和错误信息"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "循环往往源于工具定义含糊或错误信息不清晰。调高次数上限只会让循环持续更久。可回顾生成式 AI 应用故障排查一课。",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/21-safeguarded-agent-workflows"
+      ]
+    },
+    {
+      "id": "aip-mock-02-075",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.2：排查生成式 AI 应用故障",
+      "type": "multiple",
+      "prompt": "调用刚选用的模型时遇到 AccessDeniedException。应该检查哪两项？（选两项）",
+      "options": [
+        "prompt 是否低于缓存点的限制",
+        "该区域是否已开启模型访问权限",
+        "是否采用了带随机抖动的指数退避策略重试请求",
+        "温度参数是否在允许范围内",
+        "IAM 策略是否允许对该模型执行该操作"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "访问错误的根源是 IAM 权限或模型访问设置。重试和调整温度都无法解决权限问题。可回顾生成式 AI 应用故障排查一课。",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    }
+  ]
+}

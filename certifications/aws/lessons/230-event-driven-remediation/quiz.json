@@ -1,0 +1,79 @@
+{
+  "lesson": "230-event-driven-remediation",
+  "title": "事件路由与安全修复",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务根据事件字段路由事件？",
+      "options": [
+        "AWS Backup",
+        "CodeBuild",
+        "EventBridge",
+        "CloudFormation"
+      ],
+      "correct": 2,
+      "explanation": "EventBridge 规则按事件属性进行匹配，把符合条件的事件发送到目标。"
+    },
+    {
+      "stage": "check",
+      "question": "在工作进程前面加一个 SQS 队列有什么用？",
+      "options": [
+        "缓冲任务，由消费者控制处理节奏",
+        "直接取代现有的告警策略",
+        "提供告警专用邮件列表",
+        "自动回滚云端变更"
+      ],
+      "correct": 0,
+      "explanation": "持久队列将事件的生产速度和消费者处理任务的速度解耦。"
+    },
+    {
+      "stage": "check",
+      "question": "自动修复系统该如何处理可能过期的发现项？",
+      "options": [
+        "丢弃该服务后续所有变更",
+        "修改前重新检查资源状态",
+        "扩大范围并再次执行变更",
+        "用定时重启取代监控"
+      ],
+      "correct": 1,
+      "explanation": "要根据资源的实时状态判断发现的问题是否仍需处理。"
+    },
+    {
+      "stage": "check",
+      "question": "什么时候才算成功处理了事件？",
+      "options": [
+        "已创建自动化执行角色",
+        "日志中出现过一次事件 ID",
+        "告警已经存在整整一天",
+        "已验证预期变更生效"
+      ],
+      "correct": 3,
+      "explanation": "持久化的完成记录应代表操作成功，而不只是已接收事件。"
+    },
+    {
+      "stage": "post",
+      "question": "目标的死信队列保存什么？",
+      "options": [
+        "重试所产生的费用清单",
+        "每次成功操作的回滚方案",
+        "符合条件的未送达事件",
+        "所有审计记录，不受保留期限制"
+      ],
+      "correct": 2,
+      "explanation": "目标死信队列可以接收符合条件的投递失败事件；要另行检查并按需重放。"
+    },
+    {
+      "stage": "post",
+      "question": "什么设计可以保证正确的操作重放时也安全？",
+      "options": [
+        "限时一分钟但不跟踪进度",
+        "使用操作 ID 并检查完成情况",
+        "重复投递时使用权限更大的角色",
+        "每次尝试都换用新身份"
+      ],
+      "correct": 1,
+      "explanation": "幂等执行能识别已完成的工作，避免重复产生副作用。"
+    }
+  ]
+}

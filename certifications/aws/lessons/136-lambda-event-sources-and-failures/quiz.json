@@ -1,0 +1,79 @@
+{
+  "lesson": "136-lambda-event-sources-and-failures",
+  "title": "按事件来源处理 Lambda 调用失败",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "API Gateway 同步调用聊天函数时遇到异常，谁决定是否重试？",
+      "options": [
+        "由 Lambda 先重试两次再响应",
+        "SQS 源队列的重驱动策略",
+        "收到错误响应的调用方",
+        "函数的失败投递目标"
+      ],
+      "correct": 2,
+      "explanation": "同步调用把执行错误直接返回给调用者，由它依据错误类型和幂等性决定是否重试。"
+    },
+    {
+      "stage": "check",
+      "question": "S3 上传手册触发的函数一直失败，未配置投递目标或死信队列。事件会怎样？",
+      "options": [
+        "自动进入 SQS 重驱动策略的死信队列",
+        "留在存储桶里等到下次上传",
+        "阻止其他 S3 通知发出",
+        "先重试，耗尽次数后丢弃"
+      ],
+      "correct": 3,
+      "explanation": "异步调用失败后 Lambda 会按配置重试，没有失败去向时耗尽重试的事件会被丢弃。"
+    },
+    {
+      "stage": "check",
+      "question": "一批十个 SQS 文档片段中只有一个被模型拒绝。怎样避免其余九个再次处理？",
+      "options": [
+        "把队列 maxReceiveCount 的值设为 1",
+        "将原有事件源替换为异步 SNS 主题通知",
+        "启用部分批次响应，返回失败消息的 ID",
+        "把函数超时提高到队列可见性超时以上"
+      ],
+      "correct": 2,
+      "explanation": "在映射中启用 ReportBatchItemFailures，再报告具体失败项，其余成功消息就不必重新处理。"
+    },
+    {
+      "stage": "check",
+      "question": "SQS 映射中某片段持续失败。应在哪里配置死信队列？",
+      "options": [
+        "API Gateway 的阶段设置",
+        "源队列的重驱动策略",
+        "函数的异步调用配置",
+        "事件源映射的过滤条件"
+      ],
+      "correct": 1,
+      "explanation": "SQS 的死信队列与最大接收次数由源队列的重驱动策略管理，不是函数的异步失败目标。"
+    },
+    {
+      "stage": "post",
+      "question": "一条格式错误的推理事件为何会卡住 Kinesis 的 token 用量看板？",
+      "options": [
+        "Lambda 自动降低了函数内存配置",
+        "分片按序读取，后续记录必须等待",
+        "数据流自动切换到按需模式",
+        "一次处理失败后 Kinesis 会删除整个分片"
+      ],
+      "correct": 1,
+      "explanation": "失败批次反复重试时，同一分片内排在后面的记录不能正常推进。"
+    },
+    {
+      "stage": "post",
+      "question": "下列哪项不支持作为 Lambda 异步调用记录的失败目标？",
+      "options": [
+        "SQS FIFO 队列",
+        "SNS 标准主题",
+        "EventBridge 事件总线",
+        "S3 存储桶"
+      ],
+      "correct": 0,
+      "explanation": "Lambda 异步失败投递支持标准队列和标准主题，但不支持 FIFO 队列或 FIFO 主题。"
+    }
+  ]
+}

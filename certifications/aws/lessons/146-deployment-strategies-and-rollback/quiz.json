@@ -1,0 +1,79 @@
+{
+  "lesson": "146-deployment-strategies-and-rollback",
+  "title": "安全切换流量与自动回滚",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪种预定义配置先向新模型版本切入 10% 流量，五分钟后再切入其余流量？",
+      "options": [
+        "LambdaLinear10PercentEvery1Minute",
+        "LambdaAllAtOnce",
+        "ECSLinear10PercentEvery3Minutes",
+        "LambdaCanary10Percent5Minutes"
+      ],
+      "correct": 3,
+      "explanation": "这种金丝雀配置会先切入 10% 流量，五分钟后再切入剩余的 90%。"
+    },
+    {
+      "stage": "check",
+      "question": "使用 LambdaLinear10PercentEvery1Minute 升级模型，第 3 分钟时触发回答格式错误告警。此时约多少流量已切到新版本？",
+      "options": [
+        "全部流量",
+        "约 90%",
+        "约 40%",
+        "约 10%"
+      ],
+      "correct": 2,
+      "explanation": "线性切流在第 0、1、2、3 分钟各增加 10%，所以告警触发时约已切换 40%。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样让 CodeDeploy 在提示词版本出错时无需人工操作就切回流量？",
+      "options": [
+        "配置 CloudWatch 告警并启用自动回滚",
+        "为新版本的函数配置更大的内存",
+        "给旧镜像设置 ECR 生命周期规则",
+        "在 Parameter Store 中记录旧版本名称"
+      ],
+      "correct": 0,
+      "explanation": "启用自动回滚后，关联到部署组的告警会在触发时让部署自动回滚。"
+    },
+    {
+      "stage": "check",
+      "question": "GPU 重排服务集群必须让旧任务集完整运行，以便立即切回。哪种策略合适？",
+      "options": [
+        "线性切流",
+        "金丝雀部署",
+        "蓝绿部署",
+        "滚动部署"
+      ],
+      "correct": 2,
+      "explanation": "蓝绿部署在切流期间完整保留原环境，因此需要时可以立即切回。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个 Lambda AppSpec 钩子可以在生产流量切换前向新模型版本发送已知问题？",
+      "options": [
+        "ApplicationStop",
+        "AfterAllowTestTraffic",
+        "ValidateService",
+        "BeforeAllowTraffic"
+      ],
+      "correct": 3,
+      "explanation": "BeforeAllowTraffic 在流量切到新 Lambda 版本前运行，执行失败会阻止部署继续。"
+    },
+    {
+      "stage": "post",
+      "question": "堆栈更新成功，十分钟后推理延迟告警触发。CloudFormation 的哪项功能能回滚此次更新？",
+      "options": [
+        "对堆栈执行一次漂移检测",
+        "带监控时段的回滚触发器",
+        "更新后新建一份变更集",
+        "拒绝以后所有更新的堆栈策略"
+      ],
+      "correct": 1,
+      "explanation": "回滚触发器会在更新后的指定监控时段内持续观察所选告警。"
+    }
+  ]
+}

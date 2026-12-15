@@ -1,0 +1,1324 @@
+{
+  "id": "aws-scs-c03-mock-01",
+  "version": 1,
+  "track": "aws-scs-c03",
+  "kind": "mock",
+  "title": "安全专项全真模拟考试",
+  "timeLimitMinutes": 170,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "scs-c03-mock-01-001",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "机器学习平台跨越 40 个 AWS 账户。安全团队希望集中查看 GuardDuty 发现，并自动覆盖新成员账户。应配置什么？",
+      "options": [
+        "在管理账户设置一条复制发现的 EventBridge 规则",
+        "用 SCP 要求在创建每个账户之前就启用 GuardDuty",
+        "为组织指定 GuardDuty 委派管理员并开启自动启用",
+        "每个账户设置一个 GuardDuty 检测器，通过邮件发送发现"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "委派管理员可以在整个组织中管理 GuardDuty。开启自动启用后，新加入的成员账户也能自动获得覆盖，无须逐一手动设置。",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-002",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "Security Hub 的三项不同检查都报告了同一个用于提供回答依据的语料桶暴露。值班人员希望只生成一张最高严重级别的工单。路由器应如何处理？",
+      "options": [
+        "按资源去重，保留最高严重级别",
+        "把每个发现分开路由，便于响应人员掌握全部细节",
+        "计算严重级别的平均值，按均值路由",
+        "只保留最先收到的发现，丢弃其余发现"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按资源分组并保留最高严重级别，既能生成一张可处理的工单，又不会遗漏最紧急的信号。第 242 课「威胁检测与发现」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-003",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "AI 治理团队需要发现组织内候选 S3 训练语料中已有的个人数据。最适合用哪项服务？",
+      "options": [
+        "Amazon Macie",
+        "AWS Firewall Manager",
+        "Amazon Inspector",
+        "Amazon Detective"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Macie 借助托管和自定义的数据标识符，在 S3 中发现敏感数据。它生成的发现还可以发送到 Security Hub。",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-004",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "模型服务平台需要在 GuardDuty 生成高严重级别发现后的几分钟内收到通知。最简单的方案是什么？",
+      "options": [
+        "配置检查 GuardDuty 是否启用的 Config 规则",
+        "用 EventBridge 规则筛选高严重级别发现并发往 SNS 主题",
+        "安全团队每天早上查看统计发现数量的 CloudWatch 仪表板",
+        "每周用 Athena 查询导出到 Amazon S3 的发现"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "GuardDuty 会把发现发布到 EventBridge。规则按严重级别过滤后，就可以近乎实时地通知响应人员。第 242 课「威胁检测与发现」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/242-threat-detection-and-findings"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-005",
+      "domain": "detection",
+      "objective": "设计并实施日志记录方案",
+      "type": "single",
+      "prompt": "安全调查人员需要把机器学习工作负载的 CloudTrail、VPC 流日志和 Route 53 Resolver 日志统一为同一种结构，供多个分析工具使用。哪项服务合适？",
+      "options": [
+        "Amazon Security Lake",
+        "Amazon Inspector",
+        "Amazon Detective",
+        "AWS Audit Manager"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Security Lake 汇集来自 AWS 各来源的安全数据，按开放网络安全架构框架（OCSF）标准化后提供给订阅方。第 241 课「组织日志与排障」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-006",
+      "domain": "detection",
+      "objective": "设计并实施日志记录方案",
+      "type": "single",
+      "prompt": "响应人员要确认一台失陷的推理工作节点解析过哪些域名。应查看什么日志？",
+      "options": [
+        "CloudTrail 管理事件",
+        "所在子网的 VPC 流日志",
+        "弹性负载均衡访问日志",
+        "Route 53 Resolver 查询日志"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Resolver 查询日志会记录 VPC 资源发起的 DNS 查询；流日志显示 IP 流量，却不能告诉你当时解析了哪些域名。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-007",
+      "domain": "detection",
+      "objective": "设计并实施日志记录方案",
+      "type": "single",
+      "prompt": "审计人员需要证据表明，记录训练数据访问的 CloudTrail 文件在投递后没有被改动。应开启什么？",
+      "options": [
+        "跟踪的日志文件完整性验证",
+        "日志桶的 S3 传输加速",
+        "对日志桶执行 Amazon Macie 扫描",
+        "组织跟踪上的 CloudTrail Insights"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "完整性验证会生成带签名的摘要文件，从而发现已经投递的日志文件是否被修改或删除。第 241 课「组织日志与排障」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-008",
+      "domain": "detection",
+      "objective": "排查安全监控、日志记录与告警方案中的问题",
+      "type": "single",
+      "prompt": "组织跟踪只覆盖一个区域，看不到成员账户新开展嵌入计算的区域内的事件。应该改什么？",
+      "options": [
+        "为这个账户启用数据事件",
+        "在新区域关闭日志文件验证",
+        "将跟踪改成多区域跟踪",
+        "在新区域再添加一个存储桶"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "单区域跟踪只记录主区域中的活动。要采集各区域的活动，应改用多区域跟踪。第 241 课「组织日志与排障」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-009",
+      "domain": "detection",
+      "objective": "排查安全监控、日志记录与告警方案中的问题",
+      "type": "multiple",
+      "prompt": "日志里明明有拒绝写入语料的记录，关联日志指标筛选器的 CloudWatch 告警却从不进入 ALARM。应该检查哪两种原因？",
+      "options": [
+        "指标告警采用了错误的统计方式或阈值",
+        "日志组使用客户管理的 KMS 密钥加密",
+        "筛选模式与日志事件的结构不匹配",
+        "日志组的保留期限不到一年"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "看得到拒绝消息，不代表消息结构符合筛选条件。若筛选器确实为拒绝写入生成了指标，还要核实告警使用的统计方式和阈值是否符合预期。",
+      "references": [
+        "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-010",
+      "domain": "detection",
+      "objective": "为 AWS 账户或组织设计并实施监控与告警方案",
+      "type": "single",
+      "prompt": "一份计划把 16% 的时间分给检测领域。若学习者对六个领域的信心相当，哪一项应分到最多时间？",
+      "options": [
+        "身份和访问管理",
+        "检测",
+        "安全基础与治理",
+        "事件响应"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "各领域掌握程度相近时，可以按考试大纲权重分配时间。身份和访问管理占比最高，为 20%。第 240 课「SCS-C03 大纲与学习计划」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-011",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "模型服务还未发生任何事故，助手的安全团队正在制定事件响应计划。下面哪项应该写进计划？",
+      "options": [
+        "写清下一次尚未发生的事件的根本原因",
+        "提前写好每种可能事件的最终客户通知措辞",
+        "指定责任人、联络路径和经过验证的紧急访问方式",
+        "列出将来响应时一定会终止的实例清单"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "准备工作是确保人员、权限和流程都已就绪并经过演练。根因等结论要等事件发生后才能得出。第 243 课「事件响应准备」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-012",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "每种会呼叫推理值班团队的发现都必须有操作手册。如何持续核实这一要求？",
+      "options": [
+        "在每月复盘时逐一询问值班工程师缺少哪些操作手册",
+        "比对触发呼叫的发现类型与手册触发条件集合",
+        "只查阅上一季度实际使用过的手册",
+        "统计内部知识库一共保存了多少操作手册"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "给触发呼叫的发现类型和手册触发条件做集合差，就能列出哪些告警没有对应处理流程。第 243 课「事件响应准备」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-013",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "机器学习平台团队不想等待真实故障，希望测试训练实例停止后的自动响应。哪项服务有帮助？",
+      "options": [
+        "AWS Trusted Advisor 韧性检查",
+        "AWS Artifact",
+        "Amazon Macie",
+        "AWS Fault Injection Service"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Fault Injection Service 可以在受控实验中注入故障，让团队演练响应和恢复流程。第 243 课「事件响应准备」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-014",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "single",
+      "prompt": "模型部署使用的 IAM 角色已失陷。响应人员不能删除角色，但必须撤销现有会话。应该怎么做？",
+      "options": [
+        "修改角色名称，让原 ARN 不再匹配",
+        "轮换账户中每个 IAM 用户的访问密钥",
+        "解除角色信任策略，等待一个小时",
+        "撤销活跃会话，使旧令牌被拒绝"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "撤销会话会增加一项策略，拒绝使用撤销时刻之前签发的会话发出的请求。之后新建的合法会话仍能正常使用。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-015",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "multiple",
+      "prompt": "在处置失陷的自托管推理实例前，哪两项操作可以保全证据？",
+      "options": [
+        "为实例的 EBS 卷创建快照",
+        "根据原始 AMI 重建实例",
+        "终止实例以阻止入侵者",
+        "停止实例前采集内存"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "卷快照保留磁盘状态，内存采集则保留易失状态。直接终止或重建有可能破坏这两类证据。第 244 课「取证、遏制与恢复」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-016",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "single",
+      "prompt": "遏制嵌入工作节点上的事件后，团队用加固过的镜像重建节点，并轮换其密钥。这属于哪个阶段？",
+      "options": [
+        "根除与恢复",
+        "准备",
+        "证据采集与保全",
+        "检测"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "清除入侵者留下的立足点，再用已知可靠的组件恢复服务，属于遏制之后的根除与恢复阶段。第 244 课「取证、遏制与恢复」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-017",
+      "domain": "incident-response",
+      "objective": "响应安全事件",
+      "type": "single",
+      "prompt": "调查人员想把 IAM 角色、IP 地址与 API 调用之间的关联可视化。哪项服务有帮助？",
+      "options": [
+        "Amazon Inspector",
+        "AWS Config",
+        "AWS Shield",
+        "Amazon Detective"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Detective 利用日志和发现构建行为图谱，便于按实体和时间追溯活动。第 244 课「取证、遏制与恢复」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/244-forensics-containment-and-recovery"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-018",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "发现装有训练数据的 S3 存储桶可被公开访问后，必须在几分钟内自动修复。哪项设计合适？",
+      "options": [
+        "从控制台查看 Trusted Advisor 检查结果",
+        "存储团队每个月运行一次脚本",
+        "用 AWS Artifact 报告了解 S3 阻止公开访问的控制措施",
+        "为 Config 规则配置自动修复运行手册"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config 可以发现不合规的存储桶，并调用 Systems Manager Automation 运行手册以阻止公开访问。第 243 课「事件响应准备」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-019",
+      "domain": "incident-response",
+      "objective": "设计并测试事件响应计划",
+      "type": "single",
+      "prompt": "排查可疑模型产物访问时，自动响应误封了一名 IAM 用户。团队应给负责修复的 Lambda 工作流增加什么？",
+      "options": [
+        "增加一个执行相同封禁动作的 Lambda 函数",
+        "检查允许名单，高影响操作先走审批",
+        "延长 EventBridge 重试窗口，并在各次重试间采用指数退避",
+        "提高 Lambda 函数的内存配置"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "高影响的自动化动作应排除已知安全情形，并经人工审批，避免误报导致服务中断。第 243 课「事件响应准备」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/243-incident-response-readiness"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-020",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施网络边缘服务的安全控制并排查问题",
+      "type": "multiple",
+      "prompt": "部分流量直接到达推理 API 的应用负载均衡器（ALB），没有通过 CloudFront 上的 WAF Web ACL。哪两项防护可以阻止这种直连？",
+      "options": [
+        "把 Web ACL 从 CloudFront 迁到 S3 存储桶策略中",
+        "让 ALB 安全组只允许来自 CloudFront 托管前缀列表的流量",
+        "让 CloudFront 加入秘密请求头，ALB 拒绝缺少该请求头的请求",
+        "在 ALB 上开启 Shield Standard 来过滤直连流量"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "把 ALB 的来源限制在 CloudFront 地址范围内，再检查回源专用的秘密请求头，能确保流量经过指定分配及其 Web ACL。",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-021",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施网络边缘服务的安全控制并排查问题",
+      "type": "single",
+      "prompt": "团队准备启用一条新的 WAF 规则，想先观察它会拦截哪些草稿请求。首先使用哪种动作？",
+      "options": [
+        "Allow",
+        "Count",
+        "CAPTCHA",
+        "Block"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Count 只记录匹配情况，不终止后续评估。团队可以先查看影响，再决定是否改成 Block。第 245 课「边缘防护与 AWS WAF」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-022",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施网络边缘服务的安全控制并排查问题",
+      "type": "single",
+      "prompt": "CloudFront 从普通 S3 源桶提供合成评估样本，客户端却也能直接从 S3 获取。应如何修正？",
+      "options": [
+        "为 CloudFront 所用的源存储桶打开 S3 传输加速",
+        "使用源访问控制，并让桶策略只允许指定的 CloudFront 分配访问",
+        "给 CloudFront 分配添加一条 WAF 限速规则",
+        "启用 S3 版本控制并要求删除时进行多因素认证"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "通过源访问控制，CloudFront 可以对发给 S3 的请求签名。私有源桶只授权指定分配的签名读取，无须向公众开放 S3 访问。",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-023",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施网络边缘服务的安全控制并排查问题",
+      "type": "single",
+      "prompt": "公开推理 API 需要 DDoS 响应团队支持，并希望获得符合条件的攻击期间扩容费用保障。应选择哪项服务？",
+      "options": [
+        "AWS WAF 托管规则",
+        "AWS Shield Standard",
+        "AWS Shield Advanced",
+        "AWS Network Firewall"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Shield Advanced 提供增强防护、Shield 响应团队支持与费用保障。Shield Standard 自动提供基础防护，但不含专门的响应团队。",
+      "references": [
+        "certifications/aws/lessons/245-edge-protection-and-waf"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-024",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "single",
+      "prompt": "管理员需要进入私有 GPU 训练节点的命令行，不能开放 22 端口，也不想管理 SSH 密钥。应选择什么？",
+      "options": [
+        "在 Amazon S3 中保存一对共用密钥",
+        "使用开放 22 端口的堡垒机",
+        "配备公网 IP 的互联网网关",
+        "Systems Manager Session Manager"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Session Manager 经由 Systems Manager 代理提供可审计的命令行访问，无需入站端口或长期 SSH 密钥。第 246 课「计算加固与漏洞管理」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-025",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "single",
+      "prompt": "推理镜像流水线必须在容器存在严重漏洞时阻止晋级。哪项服务能提供扫描结果？",
+      "options": [
+        "AWS Shield",
+        "Amazon Macie",
+        "AWS Artifact",
+        "Amazon Inspector"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Inspector 能检查 Amazon ECR 中的容器镜像和 EC2 实例是否存在软件漏洞，流水线可以依据它生成的发现决定是否允许晋级。",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-026",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "single",
+      "prompt": "两个漏洞严重级别相同，其中一个位于对互联网开放的主机上，已有公开利用方式。应如何安排补丁优先级？",
+      "options": [
+        "两台主机都等到下次维护窗口再打补丁",
+        "先修内部主机，因为上面存有数据",
+        "等供应商重新评级后再决定是否修复",
+        "优先修复已有公开利用方式的外网主机"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "网络可达性和已有利用方式都会提高实际风险，应优先修复暴露在外的高风险主机。第 246 课「计算加固与漏洞管理」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-027",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "multiple",
+      "prompt": "基于 Bedrock 的聊天机器人会读取不可信网页，其中一个页面藏有要求披露内部数据的指令。哪两项控制能降低风险？",
+      "options": [
+        "提高回答时使用的采样温度",
+        "为智能体配置更大的模型上下文窗口",
+        "仅授予智能体必需的工具权限",
+        "用 Bedrock Guardrails 筛查输入中的提示攻击"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "对输入做提示攻击筛查，有助于减少间接提示注入；即使有注入指令漏过，最小权限也能限制智能体可以执行的操作。",
+      "references": [
+        "certifications/aws/lessons/247-generative-ai-application-guardrails",
+        "certifications/aws/lessons/06-bedrock-fundamentals"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-028",
+      "domain": "infrastructure-security",
+      "objective": "设计、实施计算工作负载的安全控制并排查问题",
+      "type": "single",
+      "prompt": "AI 智能体能调用删除客户记录的工具。应在执行前要求什么？",
+      "options": [
+        "破坏性操作须先经人工批准",
+        "用另一个模型单独处理删除请求",
+        "缓存以往执行过的删除操作",
+        "为智能体编写更短的系统提示"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "限定可以使用的工具范围，并要求对高影响动作进行人工审批，可以避免智能体权限过大。第 247 课「生成式 AI 应用防护」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/247-generative-ai-application-guardrails"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-029",
+      "domain": "infrastructure-security",
+      "objective": "设计网络安全控制并排查问题",
+      "type": "single",
+      "prompt": "即使负载均衡器的 IP 发生变化，也应只允许它连接推理副本。安全组规则如何填写？",
+      "options": [
+        "仅允许负载均衡器当前的私有 IP",
+        "放行 0.0.0.0/0，完全依靠网络 ACL",
+        "将整个 VPC 的 CIDR 地址块设为允许的来源范围",
+        "将负载均衡器的安全组引用为来源"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "规则引用安全组后，组内资源的流量都可按规则通过。来源资源的 IP 即使发生改变，规则仍然有效。",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-030",
+      "domain": "infrastructure-security",
+      "objective": "设计网络安全控制并排查问题",
+      "type": "single",
+      "prompt": "安全团队需要用有状态的域名规则检查并过滤训练 VPC 与推理 VPC 之间的流量。哪项服务合适？",
+      "options": [
+        "Amazon VPC Reachability Analyzer",
+        "AWS Network Firewall",
+        "网络访问控制列表",
+        "AWS Shield Standard"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Network Firewall 支持按域名、协议做有状态检查。网络 ACL 不保存连接状态，过滤依据是 IP 和端口等网络信息。",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-031",
+      "domain": "infrastructure-security",
+      "objective": "设计网络安全控制并排查问题",
+      "type": "single",
+      "prompt": "平台团队希望不发送探测流量就能核查互联网到 RAG 数据库的访问路径。什么工具有帮助？",
+      "options": [
+        "VPC Flow Logs",
+        "Amazon Inspector",
+        "Network Access Analyzer",
+        "IAM Access Analyzer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Network Access Analyzer 根据网络配置分析符合指定范围的路径，例如核查互联网是否能够访问数据库所在的子网。",
+      "references": [
+        "certifications/aws/lessons/248-network-security-controls"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-032",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "两千名员工已在使用企业身份提供方，需要通过控制台访问 60 个机器学习账户。公司该采用什么？",
+      "options": [
+        "把 IAM Identity Center 与现有身份提供方联合",
+        "在员工需要访问的每个账户中都为其单建一个 IAM 用户",
+        "由服务台向员工分发长期访问密钥",
+        "每个团队共用一个启用 MFA 的 IAM 用户"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Identity Center 只需接入一次员工身份系统，就可以通过权限集提供多个账户的临时凭证。第 249 课「身份验证与临时凭证」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-033",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "本地预处理作业需要短期 AWS 凭证来上传训练数据。它拥有企业 CA 签发的证书，不能保存访问密钥。适合用什么？",
+      "options": [
+        "IAM Roles Anywhere",
+        "EC2 实例配置文件",
+        "Amazon Cognito 用户池",
+        "长期 IAM 用户访问密钥"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Roles Anywhere 可以用受信任 CA 签发的 X.509 证书换取 IAM 角色的临时凭证。第 249 课「身份验证与临时凭证」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-034",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "移动应用需要支持用户注册、登录，并向其提供上传照片所需的有限 AWS 凭证。适合用什么服务？",
+      "options": [
+        "IAM Identity Center",
+        "IAM Roles Anywhere",
+        "Amazon Cognito",
+        "AWS Directory Service"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Cognito 用户池负责应用用户的注册和登录，身份池则能用令牌换取权限有限的 AWS 凭证。第 249 课「身份验证与临时凭证」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-035",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "合作伙伴没有 AWS 凭证，需要在一小时内从 S3 下载一份合成模型评估报告。最简单的办法是什么？",
+      "options": [
+        "与合作伙伴共用一个 VPC 端点",
+        "专门为合作伙伴创建 IAM 用户",
+        "让存储桶策略对外公开一小时",
+        "发放一小时后失效的预签名 URL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "预签名 URL 利用签名者的权限，为单个对象提供限时访问，不必给合作伙伴发放凭证。第 249 课「身份验证与临时凭证」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-036",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "角色信任策略只能允许使用多因素认证（MFA）登录的调用方扮演角色。该使用哪个条件键？",
+      "options": [
+        "aws:SourceVpce",
+        "aws:MultiFactorAuthPresent",
+        "aws:PrincipalOrgID",
+        "aws:SecureTransport"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "当请求使用经过 MFA 获取的临时凭证时，aws:MultiFactorAuthPresent 为真，信任策略可要求满足此条件。第 249 课「身份验证与临时凭证」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-037",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "角色要跨账户读取另一账户中的存储桶。其身份策略允许读取，桶策略却没有提到该角色。结果如何？",
+      "options": [
+        "身份策略已允许，因此请求能通过",
+        "仅在存储桶使用 KMS 密钥时才会拒绝",
+        "请求被拒绝，因为双方必须都允许",
+        "两个账户属于同一组织就会放行"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "跨账户访问时，调用方的身份策略和对方账户的资源策略都必须允许这项操作。第 250 课「授权与策略评估」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-038",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "希望用一份策略，让工程师只能访问标记为其所属机器学习项目的资源。怎么做？",
+      "options": [
+        "每个项目单建一个 IAM 组，分别配置策略",
+        "为各项目分别在账户所属的组织单元上附加 SCP",
+        "采用 ABAC，用条件比较主体与资源的标签",
+        "把每个项目的资源 ARN 都列入权限边界"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "基于属性的访问控制（ABAC）可比较 aws:PrincipalTag/project 和 aws:ResourceTag/project 等标签。新增项目无需改动策略。第 250 课「授权与策略评估」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-039",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "受委派的机器学习账户管理员会为作业创建角色。公司怎样保证这些角色不会超出指定的权限范围？",
+      "options": [
+        "只给管理员生产环境的只读权限",
+        "把会话策略附加到管理员本人的角色上",
+        "要求管理员登录控制台时进行多因素认证",
+        "要求其创建的每个角色都设置权限边界"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "强制给新角色附加权限边界，就能为委派管理员创建的角色限定权限上限。第 250 课「授权与策略评估」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-040",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "扮演某个角色时，会话策略只允许 s3:GetObject，而角色自己的策略允许所有 S3 操作。该会话能执行什么？",
+      "options": [
+        "不能执行任何 S3 操作",
+        "只能执行 s3:GetObject",
+        "所有读取操作",
+        "全部 S3 操作"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "在题设的授权关系中，会话权限是角色身份策略与会话策略所允许权限的交集。第 250 课「授权与策略评估」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-041",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "multiple",
+      "prompt": "团队想在部署新 IAM 策略之前确认开发者不能执行 iam:CreateUser。哪两项工具有帮助？",
+      "options": [
+        "AWS Trusted Advisor 成本检查",
+        "IAM Access Analyzer 策略验证与检查",
+        "Amazon Inspector 网络可达性检查",
+        "IAM 策略模拟器"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "策略模拟器可用策略测试请求，Access Analyzer 能验证策略，还能在部署前针对指定访问权限开展检查。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-042",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "某项 SCP 拒绝 s3:DeleteBucket，而训练数据桶的策略允许成员账户角色删除该桶。这个角色能删除吗？",
+      "options": [
+        "不能，SCP 明确拒绝",
+        "不能，除非是根用户",
+        "可以，桶策略优先",
+        "可以，只要角色使用 MFA"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SCP 中的明确拒绝对受其约束的成员账户主体生效，包括根用户。即使身份策略或资源策略允许该操作，也不改变结果。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-043",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施授权策略并排查问题",
+      "type": "single",
+      "prompt": "Access Analyzer 报告训练语料的 KMS 密钥策略允许一个未知账户的主体访问。团队第一步应做什么？",
+      "options": [
+        "轮换密钥材料，保持策略不变",
+        "把这项发现归档，不让它继续出现在报告中",
+        "核实是否有意授权，若非预期就移除",
+        "立即删除 KMS 密钥以及它保护的所有数据"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "每项外部访问发现都要核对是否属于预期授权。若非预期，应修改策略以撤销访问。第 250 课「授权与策略评估」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/250-authorization-and-policy-evaluation"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-044",
+      "domain": "identity-and-access-management",
+      "objective": "设计、实施身份验证策略并排查问题",
+      "type": "single",
+      "prompt": "负责触发嵌入作业的 Lambda 函数正在使用长期密钥。应换成什么方案？",
+      "options": [
+        "将密钥保存在环境变量中",
+        "为函数设置执行角色",
+        "把密钥放进函数代码包",
+        "用定时脚本轮换密钥"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Lambda 函数可以通过自己的执行角色取得临时凭证，无需另存长期密钥。第 249 课「身份验证与临时凭证」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-045",
+      "domain": "data-protection",
+      "objective": "设计并实施传输中数据的保护措施",
+      "type": "single",
+      "prompt": "训练 VPC 中的 S3 端点不应允许把数据复制到组织外的桶。如何对经过该端点的请求执行此限制？",
+      "options": [
+        "在公司存储桶的策略中要求必须通过该端点访问",
+        "用端点策略只放行组织内部的存储桶",
+        "给网关端点加一个阻止 S3 的安全组",
+        "在路由表中将 S3 流量送往 NAT 网关"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "端点策略可以限定经此端点能够访问的资源，从而阻止数据被复制到外部存储桶。第 251 课「传输中数据与私有访问」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-046",
+      "domain": "data-protection",
+      "objective": "设计并实施传输中数据的保护措施",
+      "type": "single",
+      "prompt": "推理 API 的 ALB 必须拒绝协商 TLS 1.0 或 1.1 的客户端。应该改哪一项？",
+      "options": [
+        "监听器的安全策略",
+        "ALB 访问日志设置",
+        "目标组的健康检查",
+        "VPC 的网络 ACL 规则"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "ELB 安全策略规定监听器接受哪些协议版本和密码套件。选用仅支持 TLS 1.2 及以上版本的策略，即可拒绝旧客户端。",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-047",
+      "domain": "data-protection",
+      "objective": "设计并实施传输中数据的保护措施",
+      "type": "single",
+      "prompt": "内部推理服务商要让其他 VPC 中的使用者私下访问模型网关，又不建立 VPC 对等连接。选什么？",
+      "options": [
+        "使用配有 IP 允许名单的公共网络负载均衡器",
+        "通过 AWS Resource Access Manager 共享中转网关",
+        "将 AWS PrivateLink 与端点服务配合使用",
+        "为每个使用方的应用流量配置 AWS Client VPN"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "PrivateLink 通过使用方 VPC 内的接口端点提供服务，不要求双方互相开放网络。第 251 课「传输中数据与私有访问」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/251-data-in-transit-and-private-access"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-048",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "存放在 S3 中的模型产物必须使用 KMS 密钥加密。公司要能控制密钥策略，并把使用权授予部署账户。需要哪类密钥？",
+      "options": [
+        "AWS 自有 KMS 密钥",
+        "AWS 托管 KMS 密钥",
+        "客户管理的 KMS 密钥",
+        "S3 托管密钥"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只有客户管理的密钥才允许客户编辑密钥策略，这也是授权另一个账户使用密钥所必需的。第 252 课「KMS 密钥与静态加密」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-049",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "变更密钥策略后，已经没有任何主体有权管理密钥。为什么要仔细规划密钥策略？",
+      "options": [
+        "策略不保留管理员可能导致密钥无法管理",
+        "密钥策略限定可以存放已加密数据的区域",
+        "密钥策略一经修改，七天后就会自动删除该密钥",
+        "密钥策略控制每次调用加密 API 的费用"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "密钥策略是首要的访问控制机制。如果策略移除了所有管理员，就不能仅依靠 IAM 策略来恢复对此密钥的管理。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-050",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "multiple",
+      "prompt": "即使工作负载账户的管理员权限失陷，已获准训练输入的备份也必须能够恢复。哪两项控制有帮助？",
+      "options": [
+        "在独立账户中另存备份副本",
+        "启用合规模式的 AWS Backup Vault Lock",
+        "配置将备份转入冷存储的生命周期规则",
+        "为 AWS Backup 任务失败设置 CloudWatch 告警"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "合规锁定的宽限期结束后，保留期中的恢复点不能提前删除。在独立管控的账户保留副本，也能限制失陷管理员的影响范围。第 253 课「密钥、完整性与保留」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-051",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "模型审批记录采用 S3 对象锁定的治理模式保护。关于提前删除，哪种说法准确？",
+      "options": [
+        "即使存储桶尚未启用 S3 版本控制也能生效",
+        "保留期结束前，任何用户都不能删除受保护的版本",
+        "仅适用于存放在 S3 Glacier 存储类别中的对象",
+        "有豁免权限的用户可通过指定请求头删除受保护的版本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "治理模式可以防止大多数用户删除受保护版本，但具备 s3:BypassGovernanceRetention 权限的用户可明确请求例外。第 253 课「密钥、完整性与保留」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-052",
+      "domain": "data-protection",
+      "objective": "设计并实施静态数据的保护措施",
+      "type": "single",
+      "prompt": "法规要求连存储服务本身都不能读到获批训练输入的明文。哪种方式符合要求？",
+      "options": [
+        "采用 S3 密钥的服务端加密",
+        "采用 KMS 密钥的服务端加密",
+        "上传前在客户端完成加密",
+        "存储桶上的默认加密"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "客户端加密让数据在到达存储服务前就已成为密文，服务不接触原始明文。第 252 课「KMS 密钥与静态加密」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-053",
+      "domain": "data-protection",
+      "objective": "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施",
+      "type": "single",
+      "prompt": "检索数据库的凭证必须每 30 天轮换一次，且助手不能停机。哪种方式合适？",
+      "options": [
+        "由运维人员每个月手动编辑 Parameter Store 的字符串参数",
+        "在每台应用服务器上用 cron 作业更新配置文件",
+        "通过更新 CloudFormation 堆栈修改密码模板参数",
+        "用 Secrets Manager 轮换，应用在运行时获取凭证"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Secrets Manager 可定期轮换检索数据库凭证。选择可维持连接的轮换策略，例如在支持时交替使用两个用户，并让助手刷新凭证缓存后重新连接。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-054",
+      "domain": "data-protection",
+      "objective": "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施",
+      "type": "single",
+      "prompt": "公司将自有密钥材料导入 KMS，目前该材料已过期。哪项说法正确？",
+      "options": [
+        "KMS 另存了备份，所以数据仍可读取",
+        "等待七天后，KMS 会自动删除这个密钥",
+        "重新导入相同材料前无法读取受保护的数据",
+        "KMS 会为该密钥自动生成新材料"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "导入的密钥材料过期后，对应密钥会变得不可用，必须重新导入相同的材料才能恢复。KMS 并不会替客户留一份副本。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-055",
+      "domain": "data-protection",
+      "objective": "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施",
+      "type": "single",
+      "prompt": "草稿助手有时会将支付卡号写入 CloudWatch Logs。团队将从源头停止记录卡号，还可以增加哪项日志控制以减少暴露？",
+      "options": [
+        "通过指标筛选器统计包含卡号的日志行数",
+        "配置 CloudWatch Logs 数据保护策略，对卡号做掩码处理",
+        "用订阅筛选器将日志转发到 S3",
+        "将日志组的保留期限缩短到一天"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据保护策略会检测新摄取事件中的敏感字段，对无权解除掩码的查看者隐藏这些值。它不能追溯遮盖旧事件，也不能取代源头脱敏。",
+      "references": [
+        "certifications/aws/lessons/253-secrets-integrity-and-retention"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-056",
+      "domain": "data-protection",
+      "objective": "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施",
+      "type": "single",
+      "prompt": "法规要求加密密钥留在 AWS 之外、由公司控制的硬件中。应使用哪项 KMS 功能？",
+      "options": [
+        "外部密钥存储",
+        "AWS 托管密钥",
+        "自动密钥轮换",
+        "多区域密钥"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "外部密钥存储让密钥材料保存在 AWS 之外、公司自行管理的密钥管理器中。KMS 需要执行加密操作时再调用它。",
+      "references": [
+        "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-057",
+      "domain": "security-foundations-and-governance",
+      "objective": "制定集中部署和管理 AWS 账户的策略",
+      "type": "single",
+      "prompt": "即使成员账户中的训练桶策略允许访问，哪种策略仍能阻止组织外的主体访问这个桶？",
+      "options": [
+        "资源控制策略",
+        "服务控制策略",
+        "权限边界",
+        "标签策略"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "资源控制策略（RCP）为成员账户中的资源设定权限上限。因此，即使资源自身的策略比较宽松，也能拦住外部主体。",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-058",
+      "domain": "security-foundations-and-governance",
+      "objective": "制定集中部署和管理 AWS 账户的策略",
+      "type": "single",
+      "prompt": "组织要在多个账户中禁止公开共享 GPU 工作节点的 EBS 快照，而且 EC2 增加 API 后配置仍应保持有效。该用什么？",
+      "options": [
+        "IAM 用户组",
+        "声明式策略",
+        "备份策略",
+        "标签策略"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "声明式策略直接在控制平面强制执行服务配置。根据 AWS 的说明，即使服务新增 API，已经声明的配置仍会维持。",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-059",
+      "domain": "security-foundations-and-governance",
+      "objective": "制定集中部署和管理 AWS 账户的策略",
+      "type": "single",
+      "prompt": "三十个成员账户还在保管库里存有根用户密码。怎样最有效地降低风险？",
+      "options": [
+        "附加一条只允许根用户登录所有成员账户的 SCP",
+        "从现在开始每 30 天修改一次各账户的根用户密码",
+        "为每个成员账户中的所有 IAM 用户启用 MFA",
+        "通过集中式根访问移除成员账户的根凭证"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "集中式根访问允许管理账户或委派管理员移除成员账户的根凭证，并集中执行根用户任务。第 254 课「多账户治理」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-060",
+      "domain": "security-foundations-and-governance",
+      "objective": "制定集中部署和管理 AWS 账户的策略",
+      "type": "single",
+      "prompt": "团队想把模型推理放在 AWS Organizations 管理账户中。对这个账户而言，哪种做法最稳妥？",
+      "options": [
+        "在管理账户保管成员账户的根密码",
+        "日常工作都使用管理账户的根用户",
+        "直接给管理账户附加 SCP",
+        "管理账户不承载业务工作负载"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "SCP 并不约束组织管理账户。避免在管理账户中运行业务工作负载，可以限制其中某个组件失陷时造成的影响范围。",
+      "references": [
+        "certifications/aws/lessons/254-multi-account-governance",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-061",
+      "domain": "security-foundations-and-governance",
+      "objective": "为云资源实施安全且一致的部署策略",
+      "type": "single",
+      "prompt": "若模板创建的 S3 语料桶没有默认使用获批密钥进行 SSE-KMS 加密，机器学习流水线必须拒绝模板。部署前用什么工具？",
+      "options": [
+        "每月执行一次 AWS Trusted Advisor 检查",
+        "由发布团队审查 AWS Artifact 报告",
+        "在流水线运行 AWS CloudFormation Guard 规则",
+        "用 Amazon Detective 绘制最近部署的关系图"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFormation Guard 用代码化策略检查模板，能在不合规存储桶创建之前终止流水线。S3 默认使用 SSE-S3，故规则要明确核对获批密钥。第 255 课「安全部署与合规证据」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-062",
+      "domain": "security-foundations-and-governance",
+      "objective": "为云资源实施安全且一致的部署策略",
+      "type": "single",
+      "prompt": "审计基线堆栈要部署到某个组织单元内的每个模型服务账户，也要覆盖将来新建的账户。适合用什么？",
+      "options": [
+        "运行逐一遍历当前账户列表的脚本",
+        "使用服务托管权限的 StackSets",
+        "用 AWS RAM 共享模板文件",
+        "为每个账户配置 AWS Service Catalog 产品组合"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "启用自动部署后，采用服务托管权限的 StackSets 能将堆栈部署到目标组织单元中的新账户。第 255 课「安全部署与合规证据」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-063",
+      "domain": "security-foundations-and-governance",
+      "objective": "为云资源实施安全且一致的部署策略",
+      "type": "single",
+      "prompt": "网络团队想在一处给 50 个账户中的推理服务应用 WAF 规则和安全组策略。应选哪项服务？",
+      "options": [
+        "AWS Config",
+        "AWS Control Tower",
+        "AWS Firewall Manager",
+        "AWS Organizations"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Firewall Manager 可以跨账户集中下发和监控 WAF、安全组、Shield Advanced 和 Network Firewall 策略。第 255 课「安全部署与合规证据」用合成数据练习这一决策。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-064",
+      "domain": "security-foundations-and-governance",
+      "objective": "评估 AWS 资源的合规性",
+      "type": "single",
+      "prompt": "审计人员需要 AWS 自身基础设施的 SOC 报告。公司应该去哪里获取？",
+      "options": [
+        "AWS Artifact",
+        "AWS Security Hub",
+        "AWS Audit Manager",
+        "AWS Config"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Artifact 提供 AWS 的合规报告与协议。Audit Manager 则用于收集客户自身使用 AWS 的证据。第 255 课「安全部署与合规证据」用合成数据演练这一决策。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "scs-c03-mock-01-065",
+      "domain": "security-foundations-and-governance",
+      "objective": "评估 AWS 资源的合规性",
+      "type": "single",
+      "prompt": "安全负责人必须证明助手的控制措施确实有效，不能仅证明已经配置。什么证据最有说服力？",
+      "options": [
+        "去年拍摄的控制台首页截图",
+        "能证明控制措施拦截了请求的带日期测试记录",
+        "声称团队遵循 AWS 安全最佳实践的幻灯片",
+        "每个账户启用的各项服务清单"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "注明日期的反向测试能证明测试时确实拦住了请求，清单和幻灯片只能说明声称已配置。要证明当前仍有效，还需要新证据，并在相关变更后重新测试。",
+      "references": [
+        "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+        "certifications/aws/lessons/256-security-specialty-capstone"
+      ]
+    }
+  ]
+}

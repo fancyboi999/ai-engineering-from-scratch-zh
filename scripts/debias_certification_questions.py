@@ -2,9 +2,9 @@
 """Deterministically balance answer positions in certification question banks.
 
 The lesson quizzes and assessment files are hand-authored, but option order is
-mechanical. This script assigns balanced correct-position cycles per file while
-preserving each option's correctness. It is idempotent because it canonicalizes
-correct and incorrect option text before applying a content-seeded order.
+mechanical. Set "answerOrder": "balanced-shuffle" on a bank to shuffle its
+balanced answer positions. Older banks keep their established order. The script
+preserves correctness and is idempotent.
 
 Usage:
     python3 scripts/debias_certification_questions.py
@@ -26,17 +26,18 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-LESSON_QUIZZES = ROOT / "certifications" / "claude" / "lessons"
-ASSESSMENTS = ROOT / "certifications" / "claude" / "assessments"
+CERTIFICATIONS_ROOT = ROOT / "certifications"
 POSITIONAL_ANCHOR = re.compile(
     r"\b(?:all|none)\s+of\s+(?:the\s+)?(?:above|below|these)\b"
-    r"|\b(?:both|neither|either)\s+[A-D]\s+(?:and|or)\s+[A-D]\b",
+    r"|\b(?:both|neither|either)\s+[A-F]\s+(?:and|or)\s+[A-F]\b"
+    r"|(?:以上|以下)(?:选项)?(?:全|均|都)|(?:同时|既)选[A-F]和[A-F]",
     re.IGNORECASE,
 )
 
 
-def question_files() -> list[Path]:
-    return sorted(LESSON_QUIZZES.glob("*/quiz.json")) + sorted(ASSESSMENTS.glob("*/*.json"))
+def question_files(provider: str = "claude") -> list[Path]:
+    program = CERTIFICATIONS_ROOT / provider
+    return sorted(program.glob("lessons/*/quiz.json")) + sorted(program.glob("assessments/*/*.json"))
 
 
 def seed_for(path: str, value: str) -> int:
@@ -78,6 +79,7 @@ def rewrite_question(
     relative_path: str,
     question: dict[str, Any],
     group_index: int,
+    position_order: list[tuple[int, ...]] | None = None,
 ) -> tuple[bool, str | None]:
     options = question.get("options")
     parsed = correct_indices(question)
@@ -101,7 +103,7 @@ def rewrite_question(
     if not cycles:
         return False, "no target answer cycle"
     offset = seed_for(relative_path, f"answer-cycle:{len(options)}:{len(indices)}") % len(cycles)
-    target = cycles[(offset + group_index) % len(cycles)]
+    target = position_order[group_index] if position_order is not None else cycles[(offset + group_index) % len(cycles)]
     identity = question_text(question)
     correct_values = stable_order(correct_values, seed_for(relative_path, identity + ":correct"))
     incorrect_values = stable_order(incorrect_values, seed_for(relative_path, identity + ":incorrect"))
@@ -124,6 +126,27 @@ def questions_in(data: Any) -> list[dict[str, Any]]:
     return questions if isinstance(questions, list) else []
 
 
+def shuffled_positions(relative: str, questions: list[dict[str, Any]]) -> dict[tuple[int, int], list[tuple[int, ...]]]:
+    counts: collections.Counter[tuple[int, int]] = collections.Counter()
+    for question in questions:
+        if not isinstance(question, dict) or not isinstance(question.get("options"), list):
+            continue
+        parsed = correct_indices(question)
+        if parsed is not None:
+            counts[len(question["options"]), len(parsed[0])] += 1
+    orders = {}
+    for (option_count, correct_count), count in counts.items():
+        choices = target_cycles(option_count, correct_count)
+        if not choices:
+            continue
+        rng = random.Random(seed_for(relative, f"answer-shuffle:{option_count}:{correct_count}"))
+        rng.shuffle(choices)
+        order = [choices[i % len(choices)] for i in range(count)]
+        rng.shuffle(order)
+        orders[option_count, correct_count] = order
+    return orders
+
+
 def process(path: Path) -> tuple[
     int,
     list[str],
@@ -133,6 +156,7 @@ def process(path: Path) -> tuple[
     data = json.loads(path.read_text(encoding="utf-8"))
     questions = questions_in(data)
     relative = path.relative_to(ROOT).as_posix()
+    orders = shuffled_positions(relative, questions) if isinstance(data, dict) and data.get("answerOrder") == "balanced-shuffle" else {}
     group_seen: collections.Counter[tuple[int, int]] = collections.Counter()
     distributions: dict[int, collections.Counter[tuple[int, ...]]] = collections.defaultdict(collections.Counter)
     errors: list[str] = []
@@ -148,7 +172,7 @@ def process(path: Path) -> tuple[
             continue
         indices, _ = parsed
         group = (len(options), len(indices))
-        did_change, error = rewrite_question(relative, question, group_seen[group])
+        did_change, error = rewrite_question(relative, question, group_seen[group], orders.get(group))
         group_seen[group] += 1
         if error:
             errors.append(f"question[{index}] {error}")
@@ -164,12 +188,20 @@ def process(path: Path) -> tuple[
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="report drift without writing files")
+    parser.add_argument("--provider", choices=("claude", "mcpa", "aws", "google"), default="claude",
+                        help="只处理指定项目，避免改动其他已发布题库")
     args = parser.parse_args(argv)
     changed_files = 0
     changed_questions = 0
     failures: list[str] = []
 
-    for path in question_files():
+    files = question_files(args.provider)
+    if not files:
+        parser.error(f"{args.provider} 未找到题库")
+    for path in files:
+        if path.is_symlink() or not path.resolve().is_relative_to(CERTIFICATIONS_ROOT / args.provider):
+            failures.append(f"不安全的题库路径：{path}")
+            continue
         changed, errors, distributions, data = process(path)
         relative = path.relative_to(ROOT).as_posix()
         if errors:
@@ -190,7 +222,7 @@ def main(argv: list[str]) -> int:
         print("\n".join(failures), file=sys.stderr)
         return 1
     if args.check and changed_questions:
-        print("Run python3 scripts/debias_certification_questions.py to apply the balanced order.", file=sys.stderr)
+        print(f"Run python3 scripts/debias_certification_questions.py --provider {args.provider} to apply the balanced order.", file=sys.stderr)
         return 1
     return 0
 

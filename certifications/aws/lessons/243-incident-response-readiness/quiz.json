@@ -1,0 +1,79 @@
+{
+  "lesson": "243-incident-response-readiness",
+  "title": "事件响应准备",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "手册中每个步骤除了操作，还要列出什么？",
+      "options": [
+        "成本中心、预算告警和账户标签",
+        "负责人、角色和产生的证据",
+        "区域和默认 VPC ID",
+        "发现项的严重性和颜色代码"
+      ],
+      "correct": 1,
+      "explanation": "步骤必须有人负责、具有能执行该操作的角色，且能产生相应证据，才切实可行。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么要在事件发生前预置响应角色？",
+      "options": [
+        "事件发生期间不能创建任何角色",
+        "这样就不再需要审批",
+        "响应人员不必等新授权就能行动",
+        "GuardDuty 依靠这个角色发布发现项"
+      ],
+      "correct": 2,
+      "explanation": "预先批准角色让响应人员能立即行动。在压力下临时创建访问权限既慢又易出错。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务可以用 Automation 手册执行可重复的响应步骤？",
+      "options": [
+        "AWS Shield Standard",
+        "Amazon Macie",
+        "AWS Artifact",
+        "AWS Systems Manager"
+      ],
+      "correct": 3,
+      "explanation": "Systems Manager Automation 手册每次都按相同方式执行隔离或创建快照等步骤。"
+    },
+    {
+      "stage": "check",
+      "question": "一份手册从未演练过，就绪检查应如何看待它？",
+      "options": [
+        "各步骤都有负责人就算就绪",
+        "首次真实事件前免检",
+        "没有失败过就算就绪",
+        "已过时，需要安排演练"
+      ],
+      "correct": 3,
+      "explanation": "从未演练的计划可能存在未知缺口，因此演练之前都应视作过时。"
+    },
+    {
+      "stage": "post",
+      "question": "某类发现项会呼叫值班人员，却没有对应手册。这属于什么缺口？",
+      "options": [
+        "覆盖缺口：响应人员只能临场发挥",
+        "严重性缺口：发现项应当为低危",
+        "保留缺口：发现项过早到期",
+        "路由缺口：EventBridge 无法匹配"
+      ],
+      "correct": 0,
+      "explanation": "每种触发呼叫的发现项都应对应一个手册触发条件，否则只能临场应对。"
+    },
+    {
+      "stage": "post",
+      "question": "应急访问路径有什么用途？",
+      "options": [
+        "日常管理时跳过 MFA",
+        "事件结束后删除日志",
+        "常规联合认证不可用时提供访问",
+        "给开发人员授予永久管理员权限"
+      ],
+      "correct": 2,
+      "explanation": "正常的身份提供商或角色不可用时，经过测试的应急路径可提供紧急访问。"
+    }
+  ]
+}

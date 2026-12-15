@@ -1,0 +1,253 @@
+{
+  "id": "google-pmle-diagnostic",
+  "version": 1,
+  "track": "google-pmle",
+  "kind": "diagnostic",
+  "title": "Professional Machine Learning Engineer 诊断测验",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pmle-diagnostic-1-01",
+      "domain": "low-code-ai",
+      "objective": "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+      "type": "single",
+      "prompt": "某市要按周预测各站点的数据，现有数据表和分析流程都在 BigQuery 中。先做哪项实验，能让数据转换和预测都在原地完成？",
+      "options": [
+        "把数据表导出到定制训练集群",
+        "在公开端点部署生成式模型",
+        "在 BigQuery ML 中训练并评估预测模型",
+        "用 AutoML 构建图像分类器"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "直接用 SQL 预测，无需导出数据或另建一套推理服务。评估时应按时间顺序留出若干周作为测试集，随机划分可能高估效果。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection",
+        "certifications/google/lessons/80-ml-lifecycle-and-exam-orientation"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-2-01",
+      "domain": "data-and-model-collaboration",
+      "objective": "探索、预处理并治理机器学习数据与特征",
+      "type": "single",
+      "prompt": "欺诈检测模型在交易授权时打分，拒付状态三天后才会填入。使用哪种数据快照，离线评估才可信？",
+      "options": [
+        "关联数仓中各字段的最新值",
+        "只使用授权时已经可见的特征值",
+        "关联账户记录前先删去时间戳",
+        "把拒付状态同时当作特征和标签"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "拒付结果可以作为标签，但做决策时还不知道，所以不能当输入。否则模型相当于提前看到答案，离线评估成绩就会虚高。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-3-01",
+      "domain": "training-at-scale",
+      "objective": "选择训练硬件和分布式训练策略",
+      "type": "single",
+      "prompt": "训练性能分析显示，数据读取已满负荷，加速器却在训练步之间等待。应优先做什么？",
+      "options": [
+        "提高输入管道吞吐量",
+        "立即增配同款加速器",
+        "提高梯度同步频率",
+        "增加模型深度和参数量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "读取端满负荷而计算设备闲置，说明瓶颈在输入端。应先提高数据读取或转换效率，再做性能分析，确认是否值得增加算力。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-4-01",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "保险团队每周六给 900 万份保单打分，没有调用方在线等待结果。哪种推理方式合适？",
+      "options": [
+        "始终预热的公开在线端点",
+        "托管批量预测，输出按版本保存",
+        "在笔记本控件里为每位客户建一列",
+        "在同步调用方之间分配灰度流量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "任务异步执行，更看重吞吐量。批量预测不用维持全天候的低延迟端点，还能保存结果和失败记录，供下游处理。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-5-01",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "流水线已注册模型，却还没记下完成状态就开始重试。怎样避免产生重复产物？",
+      "options": [
+        "按固定版本键幂等注册",
+        "集成测试后只允许手动重试",
+        "每次重试随机生成生产别名",
+        "第一次重试就删除已有产物"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "重试时应按同一个版本键核对已有状态，发现已注册就直接返回原产物。换用随机标识会多创建一份，而不是恢复上一次操作。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-6-01",
+      "domain": "ai-monitoring",
+      "objective": "识别安全、隐私、偏见和可解释性风险",
+      "type": "multiple",
+      "prompt": "生成式客服应用的回复中可能包含客户标识。哪两项控制应在模型 prompt 之外落实？",
+      "options": [
+        "对发出的回复中的敏感字段脱敏",
+        "假定系统消息能强制执行权限限制",
+        "在共享日志中保留全部原始回复",
+        "检索前检查访问权限"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "权限校验和输出控制不能指望模型自觉遵守指令。检索时限定范围，输出时再脱敏，可减少信息暴露，也应避免记录不必要的敏感内容。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-1-02",
+      "domain": "low-code-ai",
+      "objective": "使用 Google Cloud AI API 和基础模型构建 AI 解决方案",
+      "type": "single",
+      "prompt": "一家公用事业公司要从扫描发票中提取供应商编号和各行合计金额，希望先用托管服务，不训练模型。该选什么？",
+      "options": [
+        "让模型预测每月开销",
+        "评估 Document AI 发票处理器",
+        "训练 BigQuery ML 回归模型",
+        "部署通用图像分类端点"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "核心任务是从文档提取结构化字段，不是图像分类或数值预测。导入结果前，应确认所需字段都能提取，并复核置信度低的值。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-2-02",
+      "domain": "data-and-model-collaboration",
+      "objective": "使用纳入治理范围的笔记本开发模型原型",
+      "type": "single",
+      "prompt": "跨团队共享的笔记本共用一个能广泛访问生产环境的服务账号。应优先改什么？",
+      "options": [
+        "连同嵌入的输出一起发布笔记本",
+        "把共享密钥放进团队目录",
+        "给笔记本分配受限执行身份",
+        "给笔记本用户整个项目的所有者权限"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "限定执行身份的权限，既能追溯是谁做的，也能限制失误的影响。交互式使用笔记本不需要整个生产环境的权限，也不应在共享文件中保留敏感输出。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-3-02",
+      "domain": "training-at-scale",
+      "objective": "训练和调优各类模型（包括基础模型）并排查问题",
+      "type": "single",
+      "prompt": "基础模型掌握所需事实，但即使有清楚的 prompt 和示例，仍难以遵守固定输出格式。团队已整理好一批优质样例。值得做哪项实验？",
+      "options": [
+        "用自然语言指令取代结构校验",
+        "用训练样例评估调优后的候选模型",
+        "在留出任务上对比微调模型",
+        "给笔记本添加无关的工作节点副本"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "当 prompt 无法稳定约束重复性任务时，微调可能改善表现。应用独立样例对比效果，同时保留明确的结构校验规则，拦住仍不合格的输出。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-4-02",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "内部服务需要私密访问模型。哪一组合能分别解决网络路由和调用授权问题？",
+      "options": [
+        "公开地址和宽泛的编辑者角色",
+        "定制容器和未签名请求",
+        "私有地址，不设身份策略",
+        "私有连接和受限调用身份"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "私有路由只能限制哪些网络能连到模型，不能决定谁有权调用。再为工作负载分配受限身份，就能独立于网络连通性检查授权。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-5-02",
+      "domain": "ml-orchestration",
+      "objective": "设定重训练策略，实现集成、交付和训练自动化",
+      "type": "single",
+      "prompt": "Model Monitoring 提醒某项输入分布发生了变化，但预测对应的真实标签尚未收齐。重新训练策略该如何响应？",
+      "options": [
+        "直接上线注册表中最新的模型",
+        "关闭该特征今后的所有监控",
+        "认定发生概念漂移并切换所有流量",
+        "启动候选模型评估，但不自动上线"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "输入分布变化不等于输入与目标之间的关系变了。应先查明原因，必要时训练候选模型，等有独立证据支持再决定是否上线。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-diagnostic-6-02",
+      "domain": "ai-monitoring",
+      "objective": "监控和测试预测式与生成式 AI 系统，排查问题",
+      "type": "single",
+      "prompt": "线上数值特征和训练数据相差很大。回放同一批记录仍能复现差异，因为其中一条处理路径对金额的分位做了取整。首先该排查什么？",
+      "options": [
+        "训练与推理的特征转换偏差",
+        "只有下游标签发生了变化",
+        "无关的 GPU 调度变更",
+        "没有标签就推断出的概念漂移"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "同一条输入经过两条路径后结果不同，直接说明训练与线上转换逻辑有偏差。应先修复再回放验证，而不是先归因于样本群体或标签变化。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "113-regional-and-global-networking",
+  "answerOrder": "balanced-shuffle",
+  "title": "区域与全球网络",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为 TCP 推理终端节点做全球路由时，哪项服务可提供静态入口 IP？",
+      "options": [
+        "AWS Systems Manager",
+        "Amazon CloudFront 缓存",
+        "AWS Global Accelerator",
+        "Amazon API Gateway 缓存"
+      ],
+      "correct": 2,
+      "explanation": "Global Accelerator 提供静态入口 IP，并将连接路由到符合条件的健康终端节点。"
+    },
+    {
+      "stage": "check",
+      "question": "VPC A 与 B 已对等连接，B 与 C 也已对等连接。A 到 C 呢？",
+      "options": [
+        "在同一账户下就能互通",
+        "需要另建网络路径",
+        "只取决于 DNS TTL",
+        "默认经 B 转发"
+      ],
+      "correct": 1,
+      "explanation": "VPC 对等连接不支持通过对等 VPC 进行传递路由。"
+    },
+    {
+      "stage": "check",
+      "question": "Route 53 更改解析结果后，什么可能延迟 DNS 切换？",
+      "options": [
+        "缓存的 S3 键的生命周期期限",
+        "DNS 缓存和现有会话",
+        "实例配置文件的创建日期",
+        "NAT 所在可用区的存储量"
+      ],
+      "correct": 1,
+      "explanation": "即便权威 DNS 数据已更新，解析器和客户端仍可能保留旧的解析结果或连接。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能在靠近访问者的位置缓存 HTTP 资源？",
+      "options": [
+        "Amazon Transit Gateway",
+        "AWS Direct Connect",
+        "Amazon CloudFront",
+        "AWS Global Accelerator"
+      ],
+      "correct": 2,
+      "explanation": "CloudFront 是内容分发网络，Global Accelerator 改善路由，但不提供内容缓存。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项服务专为多个 VPC 提供私有路由中心？",
+      "options": [
+        "指向互联网网关的路由",
+        "单条 VPC 对等连接",
+        "Amazon CloudFront 分配",
+        "AWS Transit Gateway"
+      ],
+      "correct": 3,
+      "explanation": "Transit Gateway 支持中心辐射型网络拓扑，而对等连接只提供点到点连接。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么不能默认专线已经加密？",
+      "options": [
+        "私有连接和加密是两回事",
+        "非公网路由会禁用所有防火墙",
+        "专线总会改写 DNS",
+        "专线不允许传输 IP 数据包"
+      ],
+      "correct": 0,
+      "explanation": "必须单独验证传输安全，仅凭连接是私有的，无法证明数据已经加密。"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "46-cloud-run-mcp-service-capstone",
+  "title": "在 Cloud Run 上发布需要身份验证的 MCP 服务",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "如何验证匿名调用方无法调用 agent 的检索工具？",
+      "options": [
+        "不带身份的请求被拒绝",
+        "获批客户端能列出工具",
+        "最大实例数设置较小",
+        "没有公开 DNS 记录"
+      ],
+      "correct": 0,
+      "explanation": "不带身份的请求被拒才能验证调用边界。DNS 可见性和伸缩配置没有测试 IAM。"
+    },
+    {
+      "stage": "check",
+      "question": "什么能精确标识即将发布的政策检索容器？",
+      "options": [
+        "镜像区域",
+        "镜像摘要",
+        "仅使用可变镜像标签",
+        "结算通知 ID"
+      ],
+      "correct": 1,
+      "explanation": "镜像摘要标识不可变的内容，标签以后却可能指向另一个构建版本。"
+    },
+    {
+      "stage": "check",
+      "question": "agent 调用 Cloud Run 检索工具时应提供什么？",
+      "options": [
+        "API 密钥",
+        "MCP 载荷中的刷新 token",
+        "以该服务为受众的 ID token",
+        "从运行时复制的 JSON 密钥"
+      ],
+      "correct": 2,
+      "explanation": "服务间认证时，Cloud Run 要求提供以目标服务为受众的 ID token。"
+    },
+    {
+      "stage": "check",
+      "question": "测试结算提醒成功，能得出什么结论？",
+      "options": [
+        "当前发票金额等于阈值",
+        "达到阈值后停止计费",
+        "项目配额将在该数值重置",
+        "预算通知路径正常"
+      ],
+      "correct": 3,
+      "explanation": "收到提醒能证明通知送达，不能证明最终费用，也不能阻止后续消费。"
+    },
+    {
+      "stage": "post",
+      "question": "检索服务的金丝雀版本返回已撤回的政策。稳定版仍通过发布检查，首先该怎么办？",
+      "options": [
+        "把流量切回稳定版",
+        "删除镜像和所有历史版本",
+        "屏蔽这条发布告警",
+        "暂停身份检查直到恢复"
+      ],
+      "correct": 0,
+      "explanation": "将流量切回健康版本可恢复仅使用已批准来源的基线。保留失败版本的脱敏遥测数据，排查为何返回已撤回的内容。"
+    },
+    {
+      "stage": "post",
+      "question": "服务已经删除，但专用仓库还在。下一步是什么？",
+      "options": [
+        "把仓库转入生产环境结算",
+        "删除实验仓库并重新核查",
+        "只移除预算",
+        "将删除服务视为全部清理完毕"
+      ],
+      "correct": 1,
+      "explanation": "Artifact Registry 独立于 Cloud Run 创建，删除服务后仓库仍可能存在。"
+    }
+  ]
+}

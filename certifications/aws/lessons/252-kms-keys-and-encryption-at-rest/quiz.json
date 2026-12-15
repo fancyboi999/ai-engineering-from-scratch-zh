@@ -1,0 +1,79 @@
+{
+  "lesson": "252-kms-keys-and-encryption-at-rest",
+  "title": "KMS 密钥与静态加密",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "每把 AWS KMS 密钥有多少份密钥策略？",
+      "options": [
+        "恰好一份",
+        "每个 IAM 主体一份",
+        "添加之前没有",
+        "每个 AWS 区域一份"
+      ],
+      "correct": 0,
+      "explanation": "每把 KMS 密钥都恰有一份密钥策略，这是控制该密钥访问的主要手段。"
+    },
+    {
+      "stage": "check",
+      "question": "角色在 IAM 中有 kms:* 权限却不能解密。最可能的原因是什么？",
+      "options": [
+        "密钥策略不允许向 IAM 委派授权",
+        "角色没有附加任何权限边界",
+        "该密钥在过去一年内轮换过",
+        "存储桶未启用 S3 版本控制"
+      ],
+      "correct": 0,
+      "explanation": "只有密钥策略允许账户内的 IAM 策略授权时，IAM 策略才能授予密钥访问权限。"
+    },
+    {
+      "stage": "check",
+      "question": "跨账户共享加密数据需要哪种密钥？",
+      "options": [
+        "AWS 管理的密钥",
+        "保存在 S3 的数据密钥",
+        "AWS 拥有的密钥",
+        "客户管理的密钥"
+      ],
+      "correct": 3,
+      "explanation": "跨账户访问需要编辑密钥策略，只有客户管理的密钥允许你这样做。"
+    },
+    {
+      "stage": "check",
+      "question": "轮换 KMS 密钥材料后，原来的密文会怎样？",
+      "options": [
+        "必须先复制到新的密钥下",
+        "自动用新密钥材料重新加密",
+        "仍能用旧材料解密",
+        "彻底无法解密"
+      ],
+      "correct": 2,
+      "explanation": "KMS 会保留之前的密钥材料，并在解密时自动选择合适的材料。"
+    },
+    {
+      "stage": "post",
+      "question": "计划删除 KMS 密钥时，等待期可设为多久？",
+      "options": [
+        "30 至 90 天",
+        "7 至 30 天",
+        "无需等待",
+        "1 至 7 天"
+      ],
+      "correct": 1,
+      "explanation": "计划删除需要等待 7 至 30 天，过了等待期并删除后就无法恢复密钥。"
+    },
+    {
+      "stage": "post",
+      "question": "公司需要自行生成密钥材料，必要时还要能迅速停用。哪项合适？",
+      "options": [
+        "开启轮换的 AWS 管理密钥",
+        "附有授权的客户管理密钥",
+        "使用共享密码进行客户端加密",
+        "带过期时间的导入密钥材料"
+      ],
+      "correct": 3,
+      "explanation": "导入的材料可以到期或删除，之后还可以重新导入，这与计划删除密钥不同。"
+    }
+  ]
+}

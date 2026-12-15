@@ -1,0 +1,79 @@
+{
+  "lesson": "148-observability-and-alerts",
+  "title": "接入日志、指标、追踪和健康检查",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么 Lambda 回答函数要用嵌入式指标格式上报令牌数量，而不是每次请求都调用 PutMetricData？",
+      "options": [
+        "EMF 指标存放在 X-Ray 中，而不是 CloudWatch 指标中",
+        "EMF 指标完全免费，永远不会产生 CloudWatch 费用",
+        "Lambda 执行角色根本不能使用 PutMetricData",
+        "EMF 指标从日志中提取，请求路径上无需额外调用"
+      ],
+      "correct": 3,
+      "explanation": "CloudWatch 会异步从日志事件提取 EMF 指标，因此请求路径不必再调用指标 API。"
+    },
+    {
+      "stage": "check",
+      "question": "需要按租户 ID 筛选 /ask 追踪。应把租户 ID 放在哪里？",
+      "options": [
+        "X-Ray 元数据",
+        "X-Ray 注解",
+        "日志组名称",
+        "EMF 指标维度字段"
+      ],
+      "correct": 1,
+      "explanation": "X-Ray 会为注解建立索引，支持按注解筛选，而元数据不支持。"
+    },
+    {
+      "stage": "check",
+      "question": "令牌消耗告警采用“五取三”规则，最近五个值为 0、0、9、0、0，阈值为 5。告警处于什么状态？",
+      "options": [
+        "OK",
+        "INSUFFICIENT_DATA",
+        "ALARM",
+        "PENDING"
+      ],
+      "correct": 0,
+      "explanation": "五个数据点中只有一个越界，未达到至少三个越界的要求。"
+    },
+    {
+      "stage": "check",
+      "question": "模型服务容器还在把权重加载到 GPU，暂时无法处理请求。哪项检查应该失败？",
+      "options": [
+        "两项检查都不应失败",
+        "两项检查都应失败",
+        "存活检查",
+        "就绪检查"
+      ],
+      "correct": 3,
+      "explanation": "容器仍然存活，只是尚未就绪。若存活检查失败，容器会在加载完成前重启。"
+    },
+    {
+      "stage": "post",
+      "question": "团队希望每次 CodeDeploy 部署回答函数失败时都收到通知。哪种做法合适？",
+      "options": [
+        "用 EventBridge 规则将部署状态变更发到 SNS 主题",
+        "用部署 ID 命名一个 EMF 维度",
+        "为该部署组的每一条追踪都增加一项 X-Ray 注解",
+        "给部署产物存储桶设置生命周期规则"
+      ],
+      "correct": 0,
+      "explanation": "EventBridge 会接收 CodeDeploy 的状态变更事件，并可将其路由到 SNS。"
+    },
+    {
+      "stage": "post",
+      "question": "什么字段最不适合作为令牌数量指标的维度？",
+      "options": [
+        "AWS 区域代码",
+        "部署阶段",
+        "会话 ID",
+        "模型 ID"
+      ],
+      "correct": 2,
+      "explanation": "会话 ID 的取值数量没有固定上限，用它做维度会让每次会话都产生一个独立指标。"
+    }
+  ]
+}

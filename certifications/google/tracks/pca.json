@@ -1,0 +1,199 @@
+{
+  "id": "google-pca",
+  "slug": "pca",
+  "examCode": "PCA",
+  "credential": "Google Cloud Professional Cloud Architect（云架构师专业级）",
+  "shortName": "云架构师专业级",
+  "level": "专业级",
+  "accent": "blue",
+  "summary": "通过冷链监控模型和基于检索结果起草文稿的助手两个原创案例，学习设计和运维 Google Cloud 系统。用成本、服务水平目标（SLO）、信任边界和恢复演练结果论证架构决策。",
+  "audience": "设计 Google Cloud 和混合系统的云工程师、资深开发者及技术负责人。",
+  "recommendedExperience": [
+    "Google 建议具备至少 3 年行业经验，其中至少 1 年负责设计和管理 Google Cloud 解决方案",
+    "报考没有硬性先修要求"
+  ],
+  "exam": {
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 200,
+    "validityMonths": 24,
+    "format": "50～60 道单选题和多选题，含两个案例分析（占题量的 20%～30%）",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "Google 提供的英文版标准考试指南 PDF（未公布版本号）",
+    "effective": "2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "architecture-design",
+      "name": "设计和规划云解决方案架构",
+      "weight": 25,
+      "objectives": [
+        "根据业务需求设计方案",
+        "根据技术需求设计方案",
+        "设计网络、存储和计算资源",
+        "制定迁移计划",
+        "规划方案的后续改进"
+      ]
+    },
+    {
+      "id": "infrastructure-provisioning",
+      "name": "管理并配置云解决方案的基础设施",
+      "weight": 17.5,
+      "objectives": [
+        "配置网络拓扑",
+        "配置存储系统",
+        "配置计算系统",
+        "编排端到端机器学习工作流",
+        "配置预构建的 AI 解决方案或 API"
+      ]
+    },
+    {
+      "id": "security-compliance",
+      "name": "设计安全合规的方案",
+      "weight": 17.5,
+      "objectives": [
+        "满足安全设计要求",
+        "满足合规设计要求"
+      ]
+    },
+    {
+      "id": "process-optimization",
+      "name": "分析并优化技术与业务流程",
+      "weight": 15,
+      "objectives": [
+        "分析并定义技术流程",
+        "分析并定义业务流程"
+      ]
+    },
+    {
+      "id": "implementation",
+      "name": "管理实施过程",
+      "weight": 12.5,
+      "objectives": [
+        "指导团队顺利部署系统",
+        "通过编程方式与 Google Cloud 交互"
+      ]
+    },
+    {
+      "id": "operations-excellence",
+      "name": "保障解决方案与运维质量",
+      "weight": 12.5,
+      "objectives": [
+        "应用卓越运营原则",
+        "使用可观测性解决方案",
+        "管理部署和发布",
+        "支持已部署的解决方案",
+        "评估质量控制措施",
+        "确保生产环境中的可靠性"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/60-architecture-requirements-and-tradeoffs",
+      "domains": [
+        "architecture-design"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/61-hybrid-infrastructure-and-ai-workloads",
+      "domains": [
+        "infrastructure-provisioning"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/62-cloud-trust-boundaries-and-compliance",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/63-process-optimization-and-cost",
+      "domains": [
+        "process-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/64-migration-and-implementation-gates",
+      "domains": [
+        "implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/65-reliability-and-operations",
+      "domains": [
+        "operations-excellence"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/66-cloud-architecture-packet-capstone",
+      "domains": [
+        "architecture-design",
+        "infrastructure-provisioning",
+        "security-compliance",
+        "process-optimization",
+        "implementation",
+        "operations-excellence"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-pca-diagnostic",
+      "path": "certifications/google/assessments/pca/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Professional Cloud Architect 诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-pca-mock-01",
+      "path": "certifications/google/assessments/pca/mock-01.json",
+      "kind": "mock",
+      "title": "Professional Cloud Architect 全真模拟考试",
+      "questionCount": 56,
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "pca-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "第 1–2 天：完成诊断测验，阅读考试指南，再学习第 60 课的架构设计",
+        "第 3–6 天：配置资源，保障方案安全（61～62）",
+        "第 7–10 天：优化、迁移与运维（63～65）",
+        "第 11–12 天：案例练习与架构决策材料（66）",
+        "第 13–14 天：限时全真模拟考试与专项复习"
+      ]
+    },
+    {
+      "id": "pca-28-day",
+      "label": "4 周实践优先计划",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：诊断测验、需求与基础设施（60～61）",
+        "第 2 周：安全与流程取舍（62～63）",
+        "第 3 周：实施与可靠性演练（64～65）",
+        "第 4 周：案例、综合项目、限时模拟考试与查漏补缺（66）"
+      ]
+    }
+  ]
+}

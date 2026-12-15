@@ -1,0 +1,1562 @@
+{
+  "id": "aws-dop-c02-mock-01",
+  "version": 5,
+  "track": "aws-dop-c02",
+  "kind": "mock",
+  "title": "DevOps 工程师专业级全真模拟考试",
+  "timeLimitMinutes": 180,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "dop-c02-mock-01-007",
+      "domain": "sdlc-automation",
+      "objective": "将自动化测试集成到 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "推理镜像通过了单元测试，但必跑的评测作业有时还没发布回答依据评分就超时了。遇到超时，发布策略应如何处理？",
+      "options": [
+        "把缺失的结果转为通过状态",
+        "采用任意摘要最近一次通过的结果",
+        "只要候选版是最近构建的就继续",
+        "报告完整后才允许晋级"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "证据缺失不能算通过，归档结果也必须针对同一候选版。仅凭构建时间近，无法证明本次发布所需的测试已完成。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-004",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "multiple",
+      "prompt": "团队在另一个账户增加了一项部署操作。哪两项检查能验证角色代入链路？（选两项）",
+      "options": [
+        "确认两个账户的阶段名称相同",
+        "确认目标角色的信任策略列出了工具端主体",
+        "确认源分支可以改名",
+        "确认工具端有权代入该角色"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "角色代入要同时检查两端：调用方的身份权限和目标角色的信任策略。阶段名和分支名都不是 STS 授权依据。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-045",
+      "domain": "monitoring-logging",
+      "objective": "配置日志和指标的采集、聚合与存储。",
+      "type": "multiple",
+      "prompt": "团队想跨检索账户和模型服务账户关联同一推理请求，又不保存用户提示词或检索出的段落。哪两项遥测设计有帮助？（选两项）",
+      "options": [
+        "将客户提示词全文作为指标维度",
+        "仅在失败时记录解密的 API 令牌",
+        "各团队统一版本和服务字段",
+        "在结构化日志中记录生成的请求 ID"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "关联 ID 和稳定字段让团队无需记录私密内容就能跨服务查询。记录令牌有泄露风险，原始提示词作为维度还会导致基数过高。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-015",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "团队不能维持完整的第二套实例集群，但可以容忍短时间内多个版本共存。应优先考虑哪种设计？",
+      "options": [
+        "完全复制后再蓝绿切流",
+        "在蓝色集群旁另建等规模的绿色集群",
+        "限制每批规模的滚动部署",
+        "长期启用另一个活跃区域"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "滚动部署在现有集群中分批修改实例，期间新旧版本短暂共存。其他方案另增一套服务环境，不符合容量限制。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-063",
+      "domain": "security-compliance",
+      "objective": "实施大规模身份与访问管理。",
+      "type": "single",
+      "prompt": "需要跨成员账户管理员工访问，又不想逐个账户建立静态 IAM 用户。哪项合适？",
+      "options": [
+        "IAM Identity Center 权限集",
+        "每个账户一把独立的永久访问密钥",
+        "共用一个生产代码签名角色",
+        "各管理员共享数据库密码"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IAM Identity Center 通过权限集为员工分配账户访问权限。共用静态凭证或应用凭证既不便追责，也不支持员工联合身份管理。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-028",
+      "domain": "configuration-management-iac",
+      "objective": "为复杂任务和大规模环境设计并构建自动化解决方案。",
+      "type": "single",
+      "prompt": "运维人员需要运行经过审批的多步骤操作手册，先检查系统，再实施变更并验证。哪项功能合适？",
+      "options": [
+        "AWS Config 资源清单",
+        "IAM 权限边界",
+        "CloudWatch 复合告警",
+        "Systems Manager Automation"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Systems Manager Automation 能编排运维手册中的步骤。告警只发出信号，权限边界只限制策略，资源清单本身不能执行并验证变更。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-054",
+      "domain": "incident-event-response",
+      "objective": "管理事件源，以处理事件、发送通知并采取相应行动。",
+      "type": "single",
+      "prompt": "推理错误事件会突然大量涌入。验证程序需要按自己的节奏检查，又不能丢失任务。哪个组件能充当缓冲区？",
+      "options": [
+        "只有邮件订阅的 SNS 主题",
+        "工作进程前的 SQS 队列",
+        "展示在看板上的日志查询",
+        "不保存事件副本的告警"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SQS 为消费者缓冲消息。邮件订阅用于通知运维人员，而对信号执行查询或设告警都不能为消费者提供任务队列。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-022",
+      "domain": "configuration-management-iac",
+      "objective": "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+      "type": "single",
+      "prompt": "模型服务组织单位（OU）每月新增账户。每个接入的账户都需要在两个区域部署批准的遥测和费用告警堆栈。怎样最省人工？",
+      "options": [
+        "对账户设置 Systems Manager 关联",
+        "面向 OU 使用自动部署的 StackSets",
+        "在各账户手动更新嵌套堆栈",
+        "建一个堆栈，用两个区域名命名输出"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "服务托管的 StackSets 可向 OU 成员账户的指定区域部署堆栈，开启自动部署后还涵盖新成员。嵌套堆栈和关联都不提供这种基线部署能力。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-065",
+      "domain": "security-compliance",
+      "objective": "实施大规模身份与访问管理。",
+      "type": "single",
+      "prompt": "新运维人员只能创建身份权限受限的角色。如何限制授予权限的范围，同时让各个角色保留自己的策略？",
+      "options": [
+        "把最大权限策略写入运维备注",
+        "所有新角色都使用相同的会话名",
+        "每次部署后都给生产 OU 改名",
+        "强制新角色应用指定的 IAM 权限边界"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "权限边界规定基于身份的授权上限，每个角色仍需自己的策略。名称和备注都无法约束最终生效的权限。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-016",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "候选组延迟告警已改变状态，推理发布控制器却仍按时增加流量权重。下次运行前应接入什么？",
+      "options": [
+        "晋级完成后定时导出日志",
+        "根据告警结果停止继续切流的逻辑",
+        "每一步结束后自动提高阈值",
+        "旧版健康时重试构建"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "放入更多流量前，发布控制器必须先评估健康状况。设置定时间隔或离线存放报告，都不能保证在信号变坏时停止切流。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-002",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "无人值守的流水线需要更新生产堆栈，但开发者不能从自己的工作站获得生产访问权限。哪种设计合适？",
+      "options": [
+        "允许源代码仓库的 Webhook 直接更新堆栈",
+        "所有部署阶段复用一个人工登录角色",
+        "采用信任流水线且权限受限的目标部署角色",
+        "构建期间向开发组授予生产访问权限"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "限定目标角色可缩小受信任主体和更新操作的范围。扩展人员或 Webhook 的权限会绕过受控信任关系，扩大生产环境的访问范围。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-039",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施自动化恢复流程，满足 RTO 和 RPO 要求。",
+      "type": "single",
+      "prompt": "推理中断期间，恢复区域接收并索引了新文档。将 RAG 流量切回前必须怎么做？",
+      "options": [
+        "核对并同步数据，验证原区域已就绪",
+        "直接从较早的快照还原原区域",
+        "先切回流量，再检查复制状态",
+        "删除备用区域产生的写入"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "故障回切必须保护较新的写入并确认原区域可用。数据核对前就迁回客户端，或恢复更早的状态，都可能让中断期间的写入不可见甚至丢失。",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-029",
+      "domain": "configuration-management-iac",
+      "objective": "为复杂任务和大规模环境设计并构建自动化解决方案。",
+      "type": "single",
+      "prompt": "每夜有数百台测试推理主机安装补丁。若同时重启过多主机，提供服务的 GPU 就会不足。哪对设置控制每批规模及何时因错误停止扩大发布？",
+      "options": [
+        "堆栈超时和创建策略",
+        "事件时长和归档期限",
+        "并发度和错误阈值",
+        "规则优先级和日志保留期"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "并发度控制同时执行的任务数量，错误阈值控制失败后何时停止扩大范围。超时、优先级和事件保留期都不统计并行操作的主机数。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-057",
+      "domain": "incident-event-response",
+      "objective": "根据事件实施配置变更。",
+      "type": "single",
+      "prompt": "自动化流程先写入“事件已处理”标记，随即在实施变更前崩溃，重试时又跳过了任务。如何修正？",
+      "options": [
+        "每次重试分配不同的 ID",
+        "取消变更后的应用验证",
+        "更早写入相同的已处理标记",
+        "区分执行中和已验证完成两种状态"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "持久的完成状态必须代表已经验证的工作，不能只代表有人认领。提前写标记、更换 ID 或去掉验证均不能解决中途崩溃的问题。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-012",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "Lambda 的 5% 金丝雀发布修改了 RAG 查询前端的检索过滤器。上下文为空时，候选版请求经常失败，但整体错误率仍低于告警阈值。最佳调整是什么？",
+      "options": [
+        "金丝雀接管全部流量前禁用告警",
+        "将代码包事件改为指标告警",
+        "单独评估候选组的错误和请求数",
+        "调高两组共用的整体告警阈值"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "小分组的异常容易被集群均值掩盖。针对候选组单独采样并测量错误，无需修改部署内容就能让发布关卡及时发现回归。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-009",
+      "domain": "sdlc-automation",
+      "objective": "构建和管理产物。",
+      "type": "single",
+      "prompt": "GPU 推理服务的镜像标签现在指向的内容，与通过延迟和准确率关卡的镜像字节不同。如何避免误把替换后的镜像晋级？",
+      "options": [
+        "给镜像再加一个可变标签",
+        "按关卡记录的摘要部署",
+        "只对比两个仓库的名称",
+        "重新审批原来的标签字符串"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "记录的摘要能锁定已测试的内容，不受标签变动影响。额外的标签、再次审批原标签或仓库同名，都不能验证镜像的实际字节。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-025",
+      "domain": "configuration-management-iac",
+      "objective": "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+      "type": "multiple",
+      "prompt": "基线只能覆盖已接入的项目账户，不能覆盖安全 OU。哪两项控制可以限定并核实范围？（选两项）",
+      "options": [
+        "将已部署的堆栈实例与获批清单核对",
+        "在 StackSet 中只选择指定 OU",
+        "以各堆栈的显示名称作为授权依据",
+        "选中所有 OU，依靠共用堆栈名划分"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "显式限定目标可以控制传播范围，核查堆栈实例清单可以验证部署结果。显示名称不是边界，选择全部 OU 则违反了范围要求。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-026",
+      "domain": "configuration-management-iac",
+      "objective": "为复杂任务和大规模环境设计并构建自动化解决方案。",
+      "type": "single",
+      "prompt": "由 Systems Manager 管理的 GPU 嵌入工作节点需要在预置后及后续配置变更后都保持安装某个运行时软件包。应使用哪项 SSM 功能？",
+      "options": [
+        "单独执行一次 Run Command",
+        "执行一次 Automation",
+        "State Manager 关联",
+        "CloudFormation 堆栈输出"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "State Manager 关联适合定期应用期望配置。一次性的命令或操作手册能做初次安装，却不会自动持续落实该要求。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-010",
+      "domain": "sdlc-automation",
+      "objective": "构建和管理产物。",
+      "type": "single",
+      "prompt": "模型版本已变，但容器没有重新构建。团队需要可复现的事故证据。应保留什么？",
+      "options": [
+        "告警严重性、团队别名和计费区域",
+        "分支名、镜像仓库 URL 和阶段显示标签",
+        "EC2 主机名、任务数量和部署窗口",
+        "镜像摘要、模型版本和推理设置"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "行为取决于已部署的内容、模型和运行时参数。命名、容量和组织元数据能补充背景，但单靠这些信息无法复现发布版本。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-037",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施自动化恢复流程，满足 RTO 和 RPO 要求。",
+      "type": "single",
+      "prompt": "检测到故障 8 分钟后开始恢复 RAG，30 分钟后完成。流量切换和回答依据探测另需 14 分钟。从发现故障起算，恢复共耗时多久？",
+      "options": [
+        "52 分钟",
+        "30 分钟",
+        "44 分钟",
+        "38 分钟"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "从发现故障开始计时，需要算上等待、恢复、切流和验证，即 8 + 30 + 14。只计算数据复制时间或跳过某个阶段都会低估中断时长。",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-068",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "工作负载使用受支持的轮换集成，但不得自己创建数据加密密钥。如何分离职责？",
+      "options": [
+        "Secrets Manager 轮换凭证，KMS 管理密钥授权",
+        "修改 KMS 别名以轮换数据库密码",
+        "用未加密的产物作为密钥的权威来源",
+        "通过人工审批标题传递密钥和密码"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Secrets Manager 管理秘密值和受支持的轮换，KMS 管理加密密钥及其使用权限。两项服务的控制面不能互相替代。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-006",
+      "domain": "sdlc-automation",
+      "objective": "将自动化测试集成到 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "候选版返回 HTTP 200，但上线的推理端点忽略了安全配置。部署后立即做哪项测试最能发现问题？",
+      "options": [
+        "对端点的典型响应断言的冒烟测试",
+        "统计堆栈资源数量的合成测试",
+        "将服务响应模拟为成功的单元测试",
+        "在不同构建节点间比较容器校验和"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "部署后冒烟测试可验证真实部署路径和典型行为。统计合成资源数、模拟成功响应或校验和比较都不会实际执行该路径。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-018",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "single",
+      "prompt": "一项 IaC 变更将替换存储 RAG 向量的有状态 OpenSearch 域。为方便恢复，必须保留原索引所在的域。哪个设置控制替换时如何处理旧域？",
+      "options": [
+        "堆栈输出导出",
+        "只设 DeletionPolicy",
+        "UpdateReplacePolicy",
+        "变更集描述"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "UpdateReplacePolicy 控制更新过程中替换资源时如何处置旧物理资源。单独设置 DeletionPolicy 不涵盖这种更新替换情形。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-019",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "single",
+      "prompt": "一项 CDK 变更更新了 RAG 堆栈使用的网络构件，评审人担心它会替换堆栈的 OpenSearch 域。该怎么做？",
+      "options": [
+        "只看构件暴露的方法名",
+        "只看该环境的指标看板",
+        "先应用堆栈，再查变更历史",
+        "合成模板并检查生成的变更集"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CDK 会合成 CloudFormation 模板，变更集可以预览基础设施影响。源代码方法名和指标看不出是否替换，先应用再查则为时已晚。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-059",
+      "domain": "incident-event-response",
+      "objective": "排查系统和应用故障。",
+      "type": "single",
+      "prompt": "对可比的提示词，推理金丝雀明显产生更多错误。旧模型健康、兼容且仍在服务。值班人员应该先做什么？",
+      "options": [
+        "完成切流以收集全量流量证据",
+        "禁用错误告警，直到发布结束",
+        "用最新的源代码重新构建旧版本",
+        "停止切流，将流量退回旧版本组"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "经过验证且可逆的缓解措施可以立刻减轻影响。扩大影响面或重新构建未经验证的版本不利于控制故障，关闭告警也不能修复服务。",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-055",
+      "domain": "incident-event-response",
+      "objective": "管理事件源，以处理事件、发送通知并采取相应行动。",
+      "type": "single",
+      "prompt": "配置的 EventBridge 目标在允许的重试次数耗尽后仍不可达，团队需要事后检查该事件。应增加什么？",
+      "options": [
+        "源代码仓库的备份计划",
+        "生产部署审批步骤",
+        "受支持的目标死信队列",
+        "专用 CloudWatch 日志指标维度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "目标死信队列能保存符合条件的未送达事件，供团队检查和有意重放。维度、审批和源码备份都无法捕获投递到目标失败的事件。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-061",
+      "domain": "incident-event-response",
+      "objective": "排查系统和应用故障。",
+      "type": "single",
+      "prompt": "团队因为时间吻合，怀疑加速器配额变更导致了昨天的推理中断。什么证据最能支持这一假设？",
+      "options": [
+        "受影响的调用在故障期间耗尽了该配额",
+        "另一个账户使用了同一区域",
+        "有人打开过关于此次变更的邮件",
+        "部署名称中包含昨天的日期"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "证明受影响的调用路径确实耗尽配额，才能将变更与观察到的失败联系起来。时间相关性和偶然吻合的元数据都无法建立因果机制。",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-046",
+      "domain": "monitoring-logging",
+      "objective": "审计、监控和分析日志及指标，以发现问题。",
+      "type": "single",
+      "prompt": "模型看板没有显示候选版错误，但路由变更后候选版请求数也一直为零。能得出什么结论？",
+      "options": [
+        "暂时无法确定该版本的错误率",
+        "应删除生产环境的告警路由",
+        "旧版本错误率也适用于候选版",
+        "该版本满足百分之零的错误预算"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "没有观测到请求，就没有计算错误率的分母。未见异常、旧版分组数据和告警配置都不能证明候选版健康。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-066",
+      "domain": "security-compliance",
+      "objective": "实施大规模身份与访问管理。",
+      "type": "multiple",
+      "prompt": "多个团队共用长期生产密钥部署模型服务镜像。哪两项措施有助于改善现状？（选两项）",
+      "options": [
+        "改为代入权限范围严格受限的角色",
+        "将旧密钥添加到所有目标账户",
+        "在审计事件中记录密钥明文",
+        "验证切换成功后移除被替代的密钥"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "短期会话减少常驻访问权限，迁移后删除被替代的密钥还能关闭旧访问路径。复制或记录密钥材料只会增加泄露风险。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-013",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "multiple",
+      "prompt": "RAG 服务新旧版本共用一张存放会话状态的表，金丝雀期间候选版会写入新检索元数据。哪两项做法能保留回滚能力？（选两项）",
+      "options": [
+        "首次切流前移除旧字段",
+        "发布期间保持新旧数据结构兼容",
+        "发生越界后才重建旧版",
+        "保留已验证的旧版及其配置"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "共享状态兼容，加上已知正常的旧版，才能留下可用的回滚路径。删除旧字段或指望事后再重建旧版，都可能让回滚失败。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-038",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施自动化恢复流程，满足 RTO 和 RPO 要求。",
+      "type": "single",
+      "prompt": "团队想在另一个区域保留一套功能齐全但规模较小的 RAG 查询链路，故障切换后再增加推理容量。哪种策略合适？",
+      "options": [
+        "温备用",
+        "仅靠备份与恢复",
+        "多站点全面双活",
+        "仅保留核心组件的引火灯模式"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "温备用保留一套可用的缩容副本。引火灯只让核心组件保持就绪，备份与恢复到恢复时才创建容量，而双活由多个站点同时提供服务。",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-043",
+      "domain": "monitoring-logging",
+      "objective": "配置日志和指标的采集、聚合与存储。",
+      "type": "single",
+      "prompt": "RAG 服务把每次调用的 UUID 设为 CloudWatch 令牌计数指标的维度，却只按服务告警。应该怎么改？",
+      "options": [
+        "把响应正文作为第二个维度",
+        "延长 UUID 指标的保留期",
+        "UUID 留在日志中，不用作指标维度",
+        "将每个服务名替换为请求 UUID"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "请求标识会产生高基数时间序列。告警应使用取值范围有限的服务维度，逐请求的 ID 则留在结构化日志或跟踪记录中供排查。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-017",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "工具账户向三个目标部署，每个目标的最小权限要求不同。应如何表达这些访问权限？",
+      "options": [
+        "所有阶段共用一份管理员凭证",
+        "按目标分别设置受限部署角色",
+        "所有目标共用一个开发者会话",
+        "为各目标分别建产物存储桶，不使用角色"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "独立角色可以体现目标间权限和信任关系的差异。分开存储桶不能替代 API 授权，共享高权限凭证还会抹去部署信任边界。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-001",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "工具账户中的流水线发起生产部署，目标操作可以读取 S3，却无法解密产物。团队应先检查什么？",
+      "options": [
+        "KMS 密钥及主体权限",
+        "CodeBuild 报告组阈值",
+        "部署组流量配置",
+        "CloudWatch 告警的缺失数据策略"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "跨账户访问使用 SSE-KMS 的对象，既需要密钥授权，也需要身份权限。仅读取对象还不够，部署健康设置则在取回产物之后才生效。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-020",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "multiple",
+      "prompt": "审计人员发现 RAG 文档存储桶的一项受支持的实际设置与 CloudFormation 模板不同。哪两步属于核对修正过程？（选两项）",
+      "options": [
+        "检查并确认受支持属性的漂移",
+        "删除堆栈历史以清除漂移结果",
+        "采用获批代码或恢复声明的状态",
+        "接受全部线上差异作为新基线"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "应先确认哪些受支持的配置确有差异，再通过评审消除差异。盲目接受所有差异或丢失历史，都不能明确预期状态或证明已经纠正。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-047",
+      "domain": "monitoring-logging",
+      "objective": "审计、监控和分析日志及指标，以发现问题。",
+      "type": "single",
+      "prompt": "新推理模型在 100 次请求中出现 9 次错误，旧模型在 900 次请求中出现 1 次错误。新模型的错误率是多少？",
+      "options": [
+        "10%",
+        "1%",
+        "0.9%",
+        "9%"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只看目标分组的分子和分母，得到 9 除以 100。将两组的请求和错误相加算出的是总体结果，不代表候选版此次发布的表现。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-014",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "推理发布要求每 10 分钟向新 GPU 集群多切入等量生产流量，不能先切一小部分，再一下子全切过去。哪种方案合适？",
+      "options": [
+        "两步金丝雀切流",
+        "线性切流",
+        "纯影子流量镜像",
+        "一次性全部切流"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "线性发布反复按相同增量切入流量。两步金丝雀先放入少量样本，再切入剩余流量；镜像则不会切换实际服务流量。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-042",
+      "domain": "monitoring-logging",
+      "objective": "配置日志和指标的采集、聚合与存储。",
+      "type": "single",
+      "prompt": "合规团队需要独立保存新产生的应用日志，而不只是通过账户关联获得读取权限。应如何配置？",
+      "options": [
+        "关联账户并假设系统已复制日志",
+        "将匹配日志转发到有保留策略的目标",
+        "在监控账户设置指标告警",
+        "向另一账户共享看板"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "关联可观测性只提供查看能力，不会自动生成持久副本。转发加目标端保留才能满足存储要求，看板和告警仅提供视图或信号。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-075",
+      "domain": "security-compliance",
+      "objective": "实施安全监控和审计解决方案。",
+      "type": "multiple",
+      "prompt": "即使部署角色失陷或被误用，也要保护审计目标。哪两项选择有帮助？（选两项）",
+      "options": [
+        "用范围严格的策略限定谁可更改审计设置",
+        "允许部署角色任意删除审计记录",
+        "将审计存储管理与部署职责分离",
+        "允许每条应用流水线替换审计目标"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "分离职责并限定审计权限，可以减少能够篡改证据的主体。宽泛的删除和替换权限则会绕过这些保护措施。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-036",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施可扩展的解决方案以满足业务要求。",
+      "type": "single",
+      "prompt": "新 GPU 工作节点需要几分钟才能加载模型权重并通过就绪检查。怎样最能避免高估初期容量？",
+      "options": [
+        "按扩容事件中请求的容量计算实际服务能力",
+        "禁用预热，只测试已命中缓存的请求",
+        "节点一申请启动就视为已就绪",
+        "测量预热时间，并在峰值负载下验证就绪节点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "启动不等于就绪，缓存冷启动时尤其如此。应测量预热过程和就绪后的实际吞吐量，而不是统计申请的资源或只测试已经预热的请求。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-021",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "single",
+      "prompt": "团队希望在单个应用生命周期内，通过一个父堆栈组合多次复用的网络组件。哪种模式合适？",
+      "options": [
+        "SSM Run Command 文档",
+        "父堆栈引用的嵌套堆栈",
+        "覆盖整个组织的 StackSet",
+        "CodePipeline 手动审批操作"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "嵌套堆栈能在父堆栈的生命周期内组合可复用组件。StackSets 用于向不同目标分发堆栈，其他选项都不能组合 CloudFormation 资源。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-073",
+      "domain": "security-compliance",
+      "objective": "实施安全监控和审计解决方案。",
+      "type": "single",
+      "prompt": "哪项服务能评估所覆盖工作负载中软件包的漏洞，而非主要充当集中汇总发现项的中心？",
+      "options": [
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "AWS Security Hub",
+        "AWS CloudFormation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Inspector 评估受支持的工作负载有哪些漏洞，Security Hub 可汇总发现项，CloudTrail 记录 API 调用，CloudFormation 管理声明的基础设施而非软件包。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-051",
+      "domain": "monitoring-logging",
+      "objective": "实现复杂环境中监控与事件管理的自动化。",
+      "type": "single",
+      "prompt": "“三取二”告警观察到一个越界样本和两个已知健康样本。唯一越界的是最新样本。这个窗口应如何判断？",
+      "options": [
+        "只有一个样本越界，不告警",
+        "出现越界，说明数据不足",
+        "最新样本越界，要告警",
+        "两个样本已知健康，要告警"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "这里的 M/N 规则要求三个数据点中有两个越界，且三个点均有观测值。即便唯一越界的是最新样本，也不满足阈值。",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-032",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施满足韧性和业务要求的高可用方案。",
+      "type": "single",
+      "prompt": "共享向量存储短暂超时时，推理负载均衡器会移除所有健康的模型服务器。团队应优先检查什么？",
+      "options": [
+        "延长所有目标组的注销延迟时间",
+        "缩短判定所有节点不健康的超时时间",
+        "区分目标自身健康与共享依赖故障",
+        "关闭整个服务的依赖监控"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "共享依赖失败时，驱逐全部实例可能加重中断。应使用合适的目标级检查，另行监控共享依赖的异常症状，同时保留诊断能力。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-064",
+      "domain": "security-compliance",
+      "objective": "实施大规模身份与访问管理。",
+      "type": "single",
+      "prompt": "CI 角色的身份策略允许一项操作，但适用的 SCP 显式拒绝该操作。结果是什么？",
+      "options": [
+        "角色的允许始终优先",
+        "流水线审批覆盖两份策略",
+        "适用的 SCP 拒绝生效",
+        "资源 ARN 会重命名该操作"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "即使身份策略允许操作，适用的显式拒绝也会阻止它。审批可以允许工作流继续前进，但无法推翻策略评估结果。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-031",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施满足韧性和业务要求的高可用方案。",
+      "type": "single",
+      "prompt": "推理服务在三个可用区分别有 3、4 和 7 个就绪的 GPU 工作节点。失去任一区后，至少要有 8 个节点才能满足延迟目标。团队应得出什么结论？",
+      "options": [
+        "总共 14 个节点证明可以应对全部故障",
+        "更新健康检查就能补足容量",
+        "失去最大区后只剩 7 个节点",
+        "失去最小区没问题就证明能应对所有故障"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "最坏情况是失去最大区的 7 个节点，只剩 7 个。看总量或最容易应对的故障都不能证明容量足够，健康检查也不会增加容量。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-053",
+      "domain": "incident-event-response",
+      "objective": "管理事件源，以处理事件、发送通知并采取相应行动。",
+      "type": "single",
+      "prompt": "修复工具只能处理一个测试账户中推理资源的特定配置发现项，且须经过批准。应在哪里过滤其他账户，确保不会调用目标？",
+      "options": [
+        "指标看板的时间范围",
+        "EventBridge 规则的事件模式",
+        "死信队列的消息可见性超时",
+        "日志组的保留设置"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "规则在调用目标前就能按账户、来源等事件属性筛选。保留期、显示范围和队列可见性都不能限定规则会匹配哪些事件。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-027",
+      "domain": "configuration-management-iac",
+      "objective": "为复杂任务和大规模环境设计并构建自动化解决方案。",
+      "type": "single",
+      "prompt": "GPU 驱动发布设置了错误阈值，试点失败后不再扩大范围。团队对正在安装的补丁应持什么预期？",
+      "options": [
+        "停止操作返回前所有目标都会回滚",
+        "已启动的工作一定会立刻全部取消",
+        "没有上报结果的操作可视为成功",
+        "部分运行中的操作可能仍会完成"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "错误阈值可以限制新任务启动，但停止扩大范围不一定会取消或回滚进行中的任务。应明确跟踪执行结果和已完成的部分变更。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-060",
+      "domain": "incident-event-response",
+      "objective": "排查系统和应用故障。",
+      "type": "single",
+      "prompt": "发布后 RAG 服务中断，但旧版查询程序无法读取新的会话状态格式。哪项后续操作最安全？",
+      "options": [
+        "立即将全部流量切回旧版",
+        "不加判断地重放自动部署流程",
+        "不审查写入情况就删除新结构",
+        "停止扩大影响范围，控制故障"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "不兼容的回滚可能引发另一次中断或造成数据丢失。先暂停变更，根据仍然保留的状态选择控制影响的方案，再考虑恢复数据。",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-035",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施可扩展的解决方案以满足业务要求。",
+      "type": "single",
+      "prompt": "推理流量变化难以预测。团队希望通过伸缩，使每个就绪模型目标实测的请求速率维持在给定水平。哪类策略合适？",
+      "options": [
+        "跟踪每个目标的请求速率指标",
+        "未关联伸缩操作的告警",
+        "等客户反馈延迟后手动调整规模",
+        "每天固定时间定时伸缩"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "目标跟踪会围绕有意义的目标指标调整容量。定时策略适合可预测的需求，人工操作或单有告警则不能持续调整期望容量。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-069",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "故障切换演练中，RAG 恢复账户能看到加密的文档备份却无法解密。演练中应加入哪项检查？",
+      "options": [
+        "将堆栈命名空间改为备份名称",
+        "将源代码迁入公开仓库",
+        "验证执行恢复的身份具备所需的密钥权限",
+        "延长两区 CloudWatch 指标的保留期"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "能找到加密对象不等于能解密。应在紧急情况出现前验证密钥授权和恢复权限，更改无关元数据不能解决访问被拒绝的问题。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-071",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "新模型通过了延迟和回答依据质量检查，但目标推理账户不在获批发布范围内。应如何处理？",
+      "options": [
+        "在发布计时器中暗中设置例外",
+        "阻止晋级，直至正确审查范围",
+        "向工具角色开放所有成员账户",
+        "功能检查通过，继续晋级"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "功能验证不能替代授权。应阻止向未获批目标发布，并重新审查范围，而不是随意扩大访问权限或设置没有记录的例外。",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-050",
+      "domain": "monitoring-logging",
+      "objective": "实现复杂环境中监控与事件管理的自动化。",
+      "type": "single",
+      "prompt": "RAG 服务的所有容器都报告健康，但用户得不到引用。运维人员如何定时监控从检索到回答的完整路径？",
+      "options": [
+        "运行核验引用的 CloudWatch Synthetics 金丝雀",
+        "跟踪已发布构建的压缩镜像大小",
+        "提高主机 CPU 指标的采集频率",
+        "延长现有实例日志组的保留期"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "定时金丝雀向 RAG 查询 API 提交已知问题，验证回答是否引用预期来源。主机指标、镜像大小和日志保留期都无法测试从检索到回答的路径。",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-058",
+      "domain": "incident-event-response",
+      "objective": "根据事件实施配置变更。",
+      "type": "multiple",
+      "prompt": "自动维护流程可能修改批准标签范围以外的资源。应采用哪两项防护？（选两项）",
+      "options": [
+        "写入前再次检查资源是否符合条件",
+        "限制角色权限及目标范围",
+        "重放事件时跳过范围验证",
+        "扩大角色权限以方便排查"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "运行时验证配合最小权限，可以减少元数据变化带来的意外。扩大权限或免除重试检查都会增加误改获批集群之外资源的风险。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-011",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "无状态推理 API 需要在模型回归时快速切回流量，并能承担发布期间两套 GPU 集群的费用。哪种部署方式最合适？",
+      "options": [
+        "不保留旧版的滚动部署",
+        "保留两套环境的蓝绿部署",
+        "在同一套服务器环境中原地部署",
+        "一次性替换原来的整个集群"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "蓝绿部署在流量切往新环境时保留健康的原环境。其他方案会覆盖或丢弃原有服务容量，使得立即切回变得更加困难。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-033",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施满足韧性和业务要求的高可用方案。",
+      "type": "multiple",
+      "prompt": "GPU 推理服务必须在一个可用区失效时持续在线，而且不能切换到其他区域。测试应证明哪两个条件？（选两项）",
+      "options": [
+        "所有服务使用同一种目标健康检查",
+        "所有实例都在主可用区启动",
+        "剩余服务容量足以应对峰值需求",
+        "流量只路由到仍然健康的目标"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "既有冗余路由又有足够的可用容量，才能证明故障期间可以继续服务。只部署在一个区或统一检查设计都无法满足可用区丢失的要求。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-062",
+      "domain": "incident-event-response",
+      "objective": "排查系统和应用故障。",
+      "type": "multiple",
+      "prompt": "模型回滚操作的 API 返回成功。哪两项观察可以验证之前的推理故障已有缓解？（选两项）",
+      "options": [
+        "受影响分组的用户错误指标恢复正常",
+        "先前失败的模拟请求成功了",
+        "旧构建的镜像标签更短",
+        "发布作业得到一个新的唯一标识符"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "用户行为恢复正常、症状指标回落可以验证缓解效果。部署标识符和产物名称只反映管理信息，不能说明系统是否能成功处理请求。",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-048",
+      "domain": "monitoring-logging",
+      "objective": "审计、监控和分析日志及指标，以发现问题。",
+      "type": "multiple",
+      "prompt": "一次权限变更后，RAG 检索延迟突然升高。值班人员既要查明谁调用了 API，也要找到受影响的推理请求。哪两项来源能分别回答这两个问题？（选两项）",
+      "options": [
+        "用 AWS Backup 保留元数据查失败请求",
+        "用结构化应用日志查受影响请求",
+        "用 ECR 生命周期策略查 API 调用人",
+        "用 CloudTrail 查已记录的 API 变更"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "CloudTrail 可从捕获的 AWS API 事件识别操作人和操作，应用日志则提供请求上下文。生命周期和保留设置都无法回答这些问题。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-041",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施满足韧性和业务要求的高可用方案。",
+      "type": "single",
+      "prompt": "发布演练能切换数据库，但流量仍路由到不可用的推理目标。宣布演练成功前，材料中必须证明什么？",
+      "options": [
+        "只需证明数据库恢复作业成功",
+        "恢复路径实际承接了业务流量",
+        "即使没有业务流量也发出新告警",
+        "已另存一份原始镜像"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "存储层恢复不能证明服务已恢复。完整恢复还包括把流量路由到正常目标，并证明应用请求可以通过设计好的恢复路径执行成功。",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-049",
+      "domain": "monitoring-logging",
+      "objective": "实现复杂环境中监控与事件管理的自动化。",
+      "type": "single",
+      "prompt": "推理团队只希望在 p95 推理延迟和 GPU 饱和度都很高时，才因 GPU 容量问题呼叫值班人员。哪项 CloudWatch 功能合适？",
+      "options": [
+        "没有告警目标的日志订阅",
+        "组合子告警状态的复合告警",
+        "跨区域投递的 CloudTrail 跟踪",
+        "发布产物数量的异常检测带"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "复合告警对多个告警状态求值，可以表达逻辑“与”。产物异常检测带、跟踪投递和日志转发都不能组合这两个告警状态。",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-072",
+      "domain": "security-compliance",
+      "objective": "实施安全监控和审计解决方案。",
+      "type": "single",
+      "prompt": "团队既要检测当前配置是否违规，又要识别谁通过 API 做了变更。哪种搭配合适？",
+      "options": [
+        "CloudTrail 查状态，AWS Config 查操作人",
+        "Amazon Inspector 查状态，CloudWatch 查操作人",
+        "Security Hub 查状态，ECR 查操作人",
+        "AWS Config 查状态，CloudTrail 查操作人"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AWS Config 可按规则评估受支持的资源状态。CloudTrail 提供已记录的 AWS API 活动和身份信息，其他服务各有不同的用途。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-024",
+      "domain": "configuration-management-iac",
+      "objective": "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+      "type": "single",
+      "prompt": "某公司在分发工作负载资源之前，需要一套可重复的账户发放流程。应从哪项功能开始？",
+      "options": [
+        "AWS Systems Manager Patch Manager",
+        "CloudWatch Logs 跨账户共享",
+        "Amazon ECR 仓库复制",
+        "AWS Control Tower Account Factory"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Account Factory 在受治理的登陆区内预置标准化账户。可观测性、镜像复制和集群补丁管理是后续任务，都不负责发放账户。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-040",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施自动化恢复流程，满足 RTO 和 RPO 要求。",
+      "type": "multiple",
+      "prompt": "团队将 RAG 源数据和向量存储的备份复制到另一区域，需要证明能在那里提供有依据的回答。演练报告应包含哪两项结果？（选两项）",
+      "options": [
+        "生产部署上的标签数量",
+        "只需证明存在一个备份策略名称",
+        "恢复后通过的应用检查",
+        "实际观测的恢复点和恢复耗时"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "要证明恢复成功，应提供恢复后服务可用的证据，以及实际测量的 RTO 和 RPO。策略名和部署元数据很难说明恢复是否正确、用了多久。",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-070",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "multiple",
+      "prompt": "哪两项防护既能保留生产发布材料的评审价值，又不暴露凭证材料？（选两项）",
+      "options": [
+        "将完整解密后的凭证附在评审材料中",
+        "共享示例使用模拟测试数据",
+        "记录已执行控制的脱敏证据",
+        "将用户私密请求复制到公开测试日志"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "脱敏证据和模拟输入不含机密材料，却能保留评审价值。把凭证值和私密请求放进练习或审计数据中会引入泄露风险。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-067",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "加密关卡通过了，但 RAG 应用启动日志里有解密后的向量存储凭证。哪项变更能解决这一暴露途径？",
+      "options": [
+        "把秘密值用作产物校验和",
+        "不再把秘密值写入应用日志",
+        "对镜像仓库再加密一次",
+        "延长含凭证日志的保留天数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "静态加密无法阻止可读日志泄露信息。应移除输出秘密值的代码，并处置已有的暴露风险，仓库加密和保留策略都无法消除该泄露途径。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-034",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施可扩展的解决方案以满足业务要求。",
+      "type": "single",
+      "prompt": "GPU 嵌入工作节点的 CPU 使用率很低，客户却要等很久才能处理队列中的嵌入任务。应根据什么调整副本数？",
+      "options": [
+        "与节点处理能力关联的队列负载信号",
+        "AWS 组织中的账户数量",
+        "仓库中的镜像标签数量",
+        "工作节点日志组的保留天数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "即使 CPU 使用率很低，每个节点承受的队列压力或合适的等待时长指标也能反映积压。账户数、标签数和保留天数与实际队列处理需求无关。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-008",
+      "domain": "sdlc-automation",
+      "objective": "构建和管理产物。",
+      "type": "multiple",
+      "prompt": "质量回归暴露前，旧推理镜像已过期，导致模型回滚失败。哪两项改动能改善恢复路径？（选两项）",
+      "options": [
+        "所有旧构建复用生产标签",
+        "在规定窗口内保留已知回滚摘要对应的镜像",
+        "演练部署保留下来的版本",
+        "用构建时间戳替代版本 ID"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "保留已知版本并演练部署，才能证明回滚产物可以取回并投入使用。时间元数据和被覆盖的共用标签都不能保留镜像。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-030",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "single",
+      "prompt": "RAG 变更集在另一区域新增 GPU 容量，不替换任何资源。一名工程师因此断言一定能成功。评审时应如何回应？",
+      "options": [
+        "用控制台状态替换模板",
+        "禁用回滚以便与试运行一致",
+        "预览就是最终结果，不必看堆栈事件",
+        "仍需验证配额和执行权限"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "变更集只能预览计划中的资源变更。实际更新仍可能因配额、权限或服务约束失败，其他选项都没有解决预览和执行之间的区别。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-023",
+      "domain": "configuration-management-iac",
+      "objective": "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+      "type": "single",
+      "prompt": "管理员说 SCP 中的 Allow 语句已授予新成员账户角色访问权限。如果没有任何身份策略允许该操作，为什么仍被拒绝？",
+      "options": [
+        "SCP 只在资源告警后生效",
+        "SCP 不能授予角色权限",
+        "OU 名称必须匹配角色 ARN",
+        "SCP 只影响管理账户"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SCP 为成员账户设定权限上限，并不直接授权。仍然需要适用的授权允许该操作，命名方式和告警都与此无关。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-052",
+      "domain": "monitoring-logging",
+      "objective": "实现复杂环境中监控与事件管理的自动化。",
+      "type": "multiple",
+      "prompt": "团队迁移了一条告警，但一直没人确认收到的呼叫。应补充哪两项运维信息？（选两项）",
+      "options": [
+        "明确的告警负责人和路由目标",
+        "增加更多维度，但没有升级处理路径",
+        "使用压缩日志格式，但不指定告警接收人",
+        "链接到写明首个验证步骤的操作手册"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "路由和责任归属明确谁来响应，链接的操作手册让值班人知道该怎么做。增加维度或改变日志编码都不能修复响应流程。",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-074",
+      "domain": "security-compliance",
+      "objective": "实施安全监控和审计解决方案。",
+      "type": "single",
+      "prompt": "安全团队希望在保留原始来源信息的同时，集中管理多项服务产生的发现项。哪项服务合适？",
+      "options": [
+        "Amazon ECR",
+        "AWS CodeBuild",
+        "AWS Security Hub",
+        "AWS Backup"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Security Hub 汇总并管理受支持集成产生的发现项。ECR 存储镜像，Backup 管理恢复数据，CodeBuild 执行计算作业，都不是发现项汇总中心。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-056",
+      "domain": "incident-event-response",
+      "objective": "根据事件实施配置变更。",
+      "type": "single",
+      "prompt": "事件显示沙箱中的模型产物存储桶不符合规定，但运维人员可能已经修正配置。操作手册在尝试写入前应做什么？",
+      "options": [
+        "不检查就重放原始变更",
+        "无限延长规则的重试时间",
+        "确认资源依旧不合规",
+        "修改所有区域中名称匹配的资源"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "过期事件描述的状态可能已不存在。先检查当前状态，可以避免不必要的变更。增加重试或扩大目标范围都无法证明需要采取行动。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-044",
+      "domain": "monitoring-logging",
+      "objective": "配置日志和指标的采集、聚合与存储。",
+      "type": "single",
+      "prompt": "调查人员在启用订阅前，需要确认历史日志的可用性。哪个假设可靠？",
+      "options": [
+        "订阅不会回填之前的日志事件",
+        "创建订阅会延长日志保留期",
+        "订阅会重放日志组的每条事件",
+        "关联可观测性会导出该组的历史记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "订阅只转发新增且匹配的事件，不会转发设置订阅之前的事件。历史日志要趁其仍可用时，通过其他受支持的途径取回。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-003",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "发布经理必须在被测版本进入生产环境前审查预发布测试报告。审批应放在哪个环节？",
+      "options": [
+        "源码产物进入流水线前",
+        "线上应用的健康检查处理程序中",
+        "生产集群完成部署后",
+        "测试结束后、生产晋级前"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "审批应放在已取得测试证据、用户尚未接触新版的节点。过早审批还没有测试结果，事后审批和健康检查代码都不能把住晋级关。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-mock-01-005",
+      "domain": "sdlc-automation",
+      "objective": "将自动化测试集成到 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "RAG 助手的提示词版本在模拟文档的单元测试中通过，但接入预发布索引后检索不到预期证据。晋级前应该运行什么？",
+      "options": [
+        "对行内文档做更多静态检查",
+        "只对镜像仓库做依赖扫描",
+        "使用实际测试依赖的集成测试",
+        "不做冒烟测试就切入生产流量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "针对真实测试依赖进行集成测试，可以发现接口约定发生变化。静态检查和扫描针对其他风险，切入生产流量不是晋级前测试。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "31-cloud-run-deployment",
+  "title": "在 Cloud Run 上部署自定义 agent 和 MCP 服务器",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "交互式 MCP 网关怎样减少从零启动引发的延迟尖峰？",
+      "options": [
+        "移除 max_instances 配置，让所有容器都能不受上限地扩容",
+        "将 OAuth 客户端密钥存在明文环境变量中",
+        "把 min_instances 设为 1 或更高，保留预热容器",
+        "在公网地址启用 allow_unauthenticated"
+      ],
+      "correct": 2,
+      "explanation": "维持至少一个就绪实例，可以减少交互请求等待容器从零启动的时间。"
+    },
+    {
+      "stage": "check",
+      "question": "Agent Runtime 调用内部 Cloud Run MCP 服务时如何认证？",
+      "options": [
+        "在请求查询字符串里明文传递开发者共用的登录密码",
+        "公开 Cloud Run 地址并取消所有 IAM 认证要求",
+        "禁用 HTTPS 并直接调用容器 IP",
+        "授予调用方 roles/run.invoker"
+      ],
+      "correct": 3,
+      "explanation": "IAM 会校验调用者身份，只有获得对应权限的 agent 才能调用服务。"
+    },
+    {
+      "stage": "check",
+      "question": "Cloud Run 上的 MCP 服务运行时应从哪获取 ERP 的 OAuth 客户端密钥？",
+      "options": [
+        "从 Secret Manager 挂载或注入",
+        "写死在 Dockerfile 的 ENV 指令里加快构建",
+        "由用户浏览器通过自定义 HTTP 请求头传递",
+        "在仓库 cloudrun.yaml 中提交明文"
+      ],
+      "correct": 0,
+      "explanation": "Secret Manager 用 IAM 管理访问和版本，避免把明文凭据写入元数据或代码仓库。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么先按 90/10 分流，再全面发布新的 MCP 服务版本？",
+      "options": [
+        "Secret Manager 要求同时运行两个版本才能轮换密钥",
+        "小流量验证服务等级目标，限制故障影响范围",
+        "Cloud Run 禁止把全部流量交给单个版本",
+        "只有两个版本同时运行才支持 VPC 出站"
+      ],
+      "correct": 1,
+      "explanation": "灰度版本只接收一小部分请求，错误率或延迟升高时可快速切回旧版本。"
+    },
+    {
+      "stage": "post",
+      "question": "Cloud Run 容器访问私有 Cloud SQL 和 Memorystore 端点，不另设连接器虚拟机，用什么方案？",
+      "options": [
+        "放开所有入站流量的全球外部 HTTP 负载均衡器",
+        "固定公网 IP 的 NAT，不限制外网访问",
+        "面向私有网段配置 Direct VPC egress",
+        "允许匿名访问的 Cloud CDN 公共边缘缓存"
+      ],
+      "correct": 2,
+      "explanation": "Direct VPC egress 把流量直接送入 VPC 子网，以便访问私有数据库和缓存。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么要限制 Cloud Run MCP 服务的 max_instances？",
+      "options": [
+        "允许匿名调用者跳过服务的 IAM 身份检查",
+        "强制服务在每收到十个请求时都执行一次新的容器冷启动",
+        "让高并发容器停用 Cloud Logging",
+        "防止突发流量耗尽下游数据库连接和 API 配额"
+      ],
+      "correct": 3,
+      "explanation": "扩容上限可防止实例数无限增长，耗尽下游连接池或 LLM 配额。"
+    }
+  ]
+}

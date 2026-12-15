@@ -1,0 +1,430 @@
+{
+  "id": "aws-aip-diagnostic",
+  "version": 1,
+  "track": "aws-aip",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "AIP-C01 路线诊断测验",
+  "timeLimitMinutes": 40,
+  "questions": [
+    {
+      "id": "aip-diag-001",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.1：分析需求并设计生成式 AI 解决方案",
+      "type": "single",
+      "prompt": "理赔团队需要一个助手，根据内部保单 PDF 回答问题，流量不能经过公网。获得经费前，团队还必须证明准确率确有提高。第一项交付物应该是什么？",
+      "options": [
+        "在固定测试集上与基线比对的概念验证",
+        "按每个模型的公开排行榜名次编写的供应商比较报告",
+        "面向所有客服人员上线带反馈按钮的生产版本",
+        "用全部保单 PDF 微调后的模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "能否获得经费取决于实测收益，所以概念验证需要固定评估集、基线和达标阈值。微调、全面上线或查看公开排名，都不能说明模型在本团队的数据上提升了多少。",
+      "references": [
+        "certifications/aws/lessons/10-aip-exam-blueprint-and-route",
+        "certifications/aws/lessons/11-genai-solution-design",
+        "certifications/aws/lessons/38-aip-scenario-strategy-and-review"
+      ]
+    },
+    {
+      "id": "aip-diag-002",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "产品团队要在不重新部署代码的情况下切换 API 背后的 Bedrock 模型，并在质量下降时快速回滚。哪种方法合适？",
+      "options": [
+        "将模型 ID 写入系统 prompt 的文本中",
+        "让各个客户端每次请求时自行选择模型 ID 并缓存，供后续调用",
+        "把模型 ID 写死在代码里，通过流水线重新部署",
+        "用 AWS AppConfig 管理模型 ID，校验后分批发布"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "AppConfig 支持运行时配置校验、逐步部署和回滚，不用发布代码就能更换模型。把 ID 写进 prompt 或交给客户端选择，都不属于受控配置。",
+      "references": [
+        "certifications/aws/lessons/12-dynamic-model-routing-and-switching",
+        "certifications/aws/lessons/07-model-selection"
+      ]
+    },
+    {
+      "id": "aip-diag-003",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.2：选择并配置基础模型",
+      "type": "single",
+      "prompt": "eu-west-1 的应用必须让欧盟个人数据留在欧盟境内，同时能承接超过单个区域容量的流量高峰。哪种配置合适？",
+      "options": [
+        "限定在欧盟的跨区域推理配置文件",
+        "只在一个区域按需调用，失败后重试",
+        "启用加密的美国跨区域推理配置文件",
+        "允许全球路由的跨区域推理配置文件"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按地理范围限定的推理配置可以在该范围内的多个区域之间调度，让数据留在欧盟的同时分担负载。全球配置可能把数据送出欧盟，重试则不能增加容量。",
+      "references": [
+        "certifications/aws/lessons/13-cross-region-resilience",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "aip-diag-004",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.4：设计并实现向量存储方案",
+      "type": "single",
+      "prompt": "知识库必须过滤结果，确保分析师只能看到自己业务部门的文档。怎样支持这一要求最直接？",
+      "options": [
+        "每个业务部门各建一个嵌入模型",
+        "让模型自行忽略其他部门的所有文档",
+        "在文档元数据中标明业务部门，查询时按部门过滤",
+        "先增加检索返回的结果数量，再在浏览器界面中删掉多余内容"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "每份文档都附带部门属性，检索时就能先过滤再排序，不让其他部门的片段进入模型。只在 prompt 中要求忽略或在界面中删减，不能落实访问控制。",
+      "references": [
+        "certifications/aws/lessons/16-vector-store-design"
+      ]
+    },
+    {
+      "id": "aip-diag-005",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.5：为基础模型设计检索增强机制",
+      "type": "single",
+      "prompt": "用户经常在支持知识库中搜索 E-4471 这类精确错误码，纯语义搜索却常常漏掉。怎样改最有用？",
+      "options": [
+        "取消切块之间的重叠，缩小索引",
+        "降低生成模型的采样温度，让回答更精确",
+        "混合检索，结合关键词和向量评分",
+        "提高索引中嵌入向量的维度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "关键词评分能匹配错误码这样的精确词项，混合检索可以同时利用语义相似度。增加向量维度、调节温度或改变片段重叠都不能直接解决精确词项漏检。",
+      "references": [
+        "certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search"
+      ]
+    },
+    {
+      "id": "aip-diag-006",
+      "domain": "fm-integration-data-compliance",
+      "objective": "任务 1.6：实施基础模型交互的 prompt 工程策略与治理",
+      "type": "multiple",
+      "prompt": "使用 Amazon Bedrock Prompt Management 时，哪两项控制能让生产 prompt 的变更可追溯、可回滚？",
+      "options": [
+        "将审批记录与回归测试结果一起保存",
+        "把 prompt 文本复制到团队共享的维基页面",
+        "直接在生产环境中编辑工作草稿",
+        "将 prompt 分别写进各个 Lambda 函数中",
+        "让生产环境引用有编号的 prompt 版本"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "版本是不可变快照，生产环境可以引用某一版，也能切回另一版。审批记录关联回归结果，能解释为什么变更。直接编辑草稿或把 prompt 复制进代码会丢失这条线索。",
+      "references": [
+        "certifications/aws/lessons/19-prompt-management-and-governance"
+      ]
+    },
+    {
+      "id": "aip-diag-007",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "客服助手只有一种角色、三个工具，无需为不同角色隔离上下文。同事提议用五个协作的 agent。你会建议什么？",
+      "options": [
+        "用 Agent Squad 分类器把任务分给五个 agent",
+        "每个工具单独分配一个 agent 以隔离故障",
+        "组成五个 agent 的集群以提高灵活性",
+        "采用一个配备三个工具的 Strands agent"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Strands 建议先从一个 agent 开始，等不同角色确实需要独立的 prompt、上下文或迭代流程时再拆分。没有这种需求却增加 agent，会多付出成本和延迟，还会引入路由错误。",
+      "references": [
+        "certifications/aws/lessons/20-strands-agents-and-agent-squad"
+      ]
+    },
+    {
+      "id": "aip-diag-008",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "agent 可以退款，但超过 500 美元的退款必须等待主管批准。哪种设计最合适？",
+      "options": [
+        "提高迭代次数上限，让 agent 可以多次重试",
+        "在系统 prompt 中规定，模型每笔退款前都必须先找主管确认",
+        "用 Step Functions 任务令牌等待批准，再调用退款工具",
+        "大额退款完成后触发 CloudWatch 告警"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "任务令牌步骤会暂停流程，直到审批人回复，退款工具不会先执行。prompt 里的指令可能不被遵守，而告警只能在事后报告。",
+      "references": [
+        "certifications/aws/lessons/21-safeguarded-agent-workflows",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "aip-diag-009",
+      "domain": "implementation-integration",
+      "objective": "任务 2.1：实现 agent 方案与工具集成",
+      "type": "single",
+      "prompt": "团队要把现有的 Lambda 订单查询功能作为 MCP 工具提供给 agent，入站调用使用 OAuth，定制代码越少越好。该用什么？",
+      "options": [
+        "以 Lambda 为目标的 AgentCore Gateway",
+        "在 S3 存储桶中保存订单查询结果",
+        "在 EC2 上新建 MCP 服务器，再由它调用 Lambda 函数",
+        "没有授权器的公开 API Gateway 端点"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Amazon Bedrock AgentCore Gateway 可把 Lambda 函数变成 MCP 工具并处理入站授权，无需自建服务器。自己部署会增加工作量，开放端点则不满足认证要求。",
+      "references": [
+        "certifications/aws/lessons/23-agentcore-runtime-gateway-memory",
+        "certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs"
+      ]
+    },
+    {
+      "id": "aip-diag-010",
+      "domain": "implementation-integration",
+      "objective": "任务 2.4：集成基础模型 API",
+      "type": "single",
+      "prompt": "聊天界面要显示八秒加载动画才出现文字，但总生成时间尚可接受。应该改什么？",
+      "options": [
+        "切换到批量推理模式",
+        "提高所有请求的 maxTokens",
+        "使用 ConverseStream 流式返回 token",
+        "为 API 后端增加一个死信队列，接收处理失败的请求"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "流式响应能边生成边返回 token，即使总耗时不变，用户也能尽早看到文字。批量推理用于离线任务，其他改动不能缩短看到首段文字的时间。",
+      "references": [
+        "certifications/aws/lessons/24-fm-api-integration-patterns"
+      ]
+    },
+    {
+      "id": "aip-diag-011",
+      "domain": "implementation-integration",
+      "objective": "任务 2.2：实施模型部署策略",
+      "type": "single",
+      "prompt": "某项负载全天稳定在每分钟 2,000 个请求，高峰期也不允许限流。最适合哪种容量方案？",
+      "options": [
+        "使用按需调用，频繁重试被限流的请求",
+        "为模型配置预配吞吐量",
+        "所有流量都使用 Flex 服务层级",
+        "每小时启动一次批量推理任务"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "需求量大、稳定、可预测且不允许限流，适合使用预配吞吐量（Provisioned Throughput）等预留容量。重试无法增加容量，批处理和 Flex 则用延迟换取较低价格。",
+      "references": [
+        "certifications/aws/lessons/25-model-deployment-and-capacity",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ]
+    },
+    {
+      "id": "aip-diag-012",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "single",
+      "prompt": "助手必须拦截咨询投资建议的问题，并在回答中遮蔽客户邮箱。应使用哪组 Bedrock Guardrails 策略？",
+      "options": [
+        "用词语过滤器拦截 invest，再将内容过滤器设置为阻止邮箱",
+        "禁止投资建议这一主题，并用个人信息过滤器遮蔽邮箱",
+        "用上下文依据检查处理投资建议，用 prompt 攻击过滤器处理邮箱",
+        "换更大的模型，并把两条规则都写进系统 prompt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "禁止主题能拦截投资建议这类特定内容，敏感信息过滤器可以遮蔽邮箱等个人身份信息（PII）。单纯过滤词语或检查回答依据，都不能准确满足这两项要求。",
+      "references": [
+        "certifications/aws/lessons/27-bedrock-guardrails"
+      ]
+    },
+    {
+      "id": "aip-diag-013",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.1：实施输入与输出安全控制",
+      "type": "multiple",
+      "prompt": "RAG 助手读取的网页中可能藏有指令，要求模型用邮件把数据发出去。哪两项措施能降低风险？",
+      "options": [
+        "按调用者所需的最低权限限制工具",
+        "为方便使用，授予 agent 广泛的邮件发送权限",
+        "用明确的分隔符将检索文本标记为数据",
+        "提高温度，让回复更加多样",
+        "调高 maxTokens，让回答解释得更多"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "间接注入来自外部内容，因此要把它明确标为数据，同时限制工具能执行的操作。开放宽泛的邮件权限只会扩大影响，采样温度与此无关。",
+      "references": [
+        "certifications/aws/lessons/28-prompt-injection-and-output-validation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "aip-diag-014",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.2：实施数据安全和隐私控制",
+      "type": "single",
+      "prompt": "向量索引由保密的人事文档构建而成。应将索引划分为什么级别？",
+      "options": [
+        "向量无法直接阅读，因此可以公开",
+        "只要加密就不再需要分级",
+        "归为内部资料，比源数据的保密等级低一级",
+        "与源文档同级保密，执行相同控制"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "嵌入向量源自原文，仍可能泄露信息，因此索引应继承源数据的保密级别和访问控制。加密能保护存储，并不改变谁可以读取数据。",
+      "references": [
+        "certifications/aws/lessons/29-data-security-and-privacy"
+      ]
+    },
+    {
+      "id": "aip-diag-015",
+      "domain": "ai-safety-security-governance",
+      "objective": "任务 3.3：落实 AI 治理与合规机制",
+      "type": "single",
+      "prompt": "审计人员想查清上月一条有争议的回答是由哪个模型、prompt 和防护规则版本生成的。什么记录能回答？",
+      "options": [
+        "每次部署和调用时记录相关版本的发布档案",
+        "按模型汇总的月度成本报告",
+        "模型提供方公开的模型卡以及随版本发布的更新说明",
+        "管理控制台配置页面的截图"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "把每次发布和调用与模型、prompt 及防护规则版本关联起来，才能还原回答的生成过程。成本报告、截图和公开的模型卡都缺少这种对应关系。",
+      "references": [
+        "certifications/aws/lessons/30-ai-governance-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "aip-diag-016",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.1：实施降低成本和提高资源利用率的策略",
+      "type": "single",
+      "prompt": "团队每次调用都带上 4,000 个 token 的系统 prompt。怎样在不改变回答的前提下尽可能降低输入成本？",
+      "options": [
+        "将用户消息放到系统 prompt 之前",
+        "为稳定前缀启用 prompt 缓存",
+        "把每个请求都交给 Priority 层级处理",
+        "提高 maxTokens 以减少重试次数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "缓存固定前缀后，后续调用可按更低的缓存读取价格使用这段内容。把每次变化的文字放在前面会破坏缓存命中，Priority 层级还会增加费用。",
+      "references": [
+        "certifications/aws/lessons/32-token-and-cost-optimization"
+      ]
+    },
+    {
+      "id": "aip-diag-017",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.2：优化应用性能",
+      "type": "single",
+      "prompt": "跟踪显示各步串行执行：输入防护检查 250 毫秒、查询改写 300 毫秒、检索 350 毫秒、生成 4 秒。防护检查不依赖查询改写。怎样快速降低延迟？",
+      "options": [
+        "把检索挪到生成之后执行",
+        "并行执行输入防护检查和查询改写",
+        "把向量存储换成 S3 Glacier",
+        "为节省每次请求的时间，彻底移除输出防护检查"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "相互独立的步骤可以并行执行，使防护检查不再额外拉长关键路径。不能为了提速删除安全控制，也不能颠倒相互依赖的步骤。",
+      "references": [
+        "certifications/aws/lessons/33-latency-and-throughput-optimization"
+      ]
+    },
+    {
+      "id": "aip-diag-018",
+      "domain": "operational-efficiency-optimization",
+      "objective": "任务 4.3：实现生成式 AI 应用监控系统",
+      "type": "multiple",
+      "prompt": "每个请求都返回 HTTP 200，但用户投诉回答错误的次数越来越多。看板应增加哪两项信号？",
+      "options": [
+        "可使用的模型目录中的模型 ID 总数",
+        "抽样检查回答依据或忠实度的评分",
+        "按 prompt 版本统计的用户反馈率",
+        "只统计 HTTP 5xx 错误数量",
+        "账号中配置的 IAM 角色总数"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "即使每次调用都成功，生成式 AI 的回答质量仍可能下降。抽样检查回答依据、按版本查看反馈才有助于发现问题，错误计数和 IAM 资源清单都反映不了回答质量。",
+      "references": [
+        "certifications/aws/lessons/31-genai-monitoring-and-observability",
+        "certifications/aws/lessons/08-offline-simulator-harness"
+      ]
+    },
+    {
+      "id": "aip-diag-019",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.1：实现生成式 AI 评测系统",
+      "type": "single",
+      "prompt": "新 prompt 让正确性得分提高了 4 分，但有害性得分已突破强制阈值。发布流程只看一项综合分，结果仍有提高。正确决定是什么？",
+      "options": [
+        "综合分提升了，可以直接发布",
+        "降低有害性要求来适配当前结果",
+        "阻止发布，各项指标必须分别达标",
+        "照常发布，备注以后再处理有害性得分的问题"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "逐项设置阈值，是为了防止一项改进掩盖另一项退化，尤其是安全性退化。综合分会掩盖这个问题，临时放宽要求则让发布检查失去意义。",
+      "references": [
+        "certifications/aws/lessons/35-genai-evaluation-systems"
+      ]
+    },
+    {
+      "id": "aip-diag-020",
+      "domain": "testing-validation-troubleshooting",
+      "objective": "任务 5.2：排查生成式 AI 应用故障",
+      "type": "single",
+      "prompt": "长对话开始出现与输入长度有关的 ValidationException。正确的修复方式是什么？",
+      "options": [
+        "把防护规则的强度调到最高",
+        "采用带随机抖动的指数退避机制重试相同请求",
+        "把调用区域切换到 us-east-1",
+        "裁剪或摘要历史记录，减少检索片段数"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "prompt 已经超过上下文窗口，必须缩小请求。原样重试不会让输入校验通过，更改区域或防护强度也不会让输入内容变短。",
+      "references": [
+        "certifications/aws/lessons/37-troubleshooting-genai-applications",
+        "certifications/aws/lessons/05-teardown-and-evidence",
+        "certifications/aws/lessons/06-bedrock-fundamentals",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    }
+  ]
+}

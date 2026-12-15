@@ -1,0 +1,1113 @@
+{
+  "id": "google-pmle-mock-01",
+  "version": 1,
+  "track": "google-pmle",
+  "kind": "mock",
+  "title": "Professional Machine Learning Engineer 全真模拟考试",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pmle-mock-1-01",
+      "domain": "low-code-ai",
+      "objective": "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+      "type": "single",
+      "prompt": "一家生鲜超市按天记录易腐商品需求。两份原型报告只有数据划分方式不同。哪种划分最能模拟预测下个月需求的场景？",
+      "options": [
+        "留出最近一个完整月作为测试集",
+        "仅从训练特征中剔除最新几行",
+        "所有月份既用于拟合也用于评分",
+        "随机留出十分之一的记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按时间顺序留出最后一段，才能还原真正预测时可用的信息。随机划分或重复使用测试记录，可能让模型提前看到未来规律。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-01",
+      "domain": "data-and-model-collaboration",
+      "objective": "探索、预处理并治理机器学习数据与特征",
+      "type": "single",
+      "prompt": "一个流式特征按事件发生时间分窗口计数，还要大规模处理迟到事件。哪种引擎合适？",
+      "options": [
+        "单个全靠内存运行的 Python 笔记本",
+        "Dataflow 上的 Beam 流水线",
+        "逐行交互调用 Model Garden",
+        "定时复制并覆盖所有时间戳"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Dataflow 上的 Beam 支持基于事件时间的流处理。应明确设置水位线、触发条件和允许迟到的时长，才能确定特征何时更新、反映哪个时段。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-01",
+      "domain": "training-at-scale",
+      "objective": "根据成本、时延、规模和可解释性选择模型与服务架构",
+      "type": "single",
+      "prompt": "受监管的贷款机构希望用一份小型表格数据集生成数值风险评分，首个模型必须便于审核。哪种基线合理？",
+      "options": [
+        "带排名看板的随机采样器",
+        "不保留解释记录的大模型",
+        "可解释且经过分组验证的模型",
+        "把历史记录粘贴进去训练的生成式服务"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "先选符合输入类型和审核要求的可解释预测模型。若要改用更难运维或解释的方案，应先对比两者的质量和公平性证据。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-01",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "候选模型需要自定义分词逻辑和现有推理镜像没有的依赖。应怎样打包？",
+      "options": [
+        "构建锁定版本的自定义预测容器",
+        "任意选择带模型权重的现成镜像",
+        "部署后手动执行未公开的转换",
+        "只在发布说明中写明分词器名称"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "应把实际依赖和预处理约定与模型产物一起打包，方便复现和测试。只说明使用哪个框架，无法固定线上推理的具体行为。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-01",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "数仓把千米改成米却没改字段名，训练程序读到的仍是看似正常的整数。如何尽早发现这次不兼容变更？",
+      "options": [
+        "跨数据快照复用缓存的测试分数",
+        "增加训练轮数，之后画损失曲线",
+        "训练前校验单位和预期取值范围",
+        "只检查列类型是否保持不变"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "检查数据结构时，除了字段类型，还要验证单位、范围等实际含义。训练时若放过异常值，可能悄无声息地损害下游模型。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-01",
+      "domain": "ai-monitoring",
+      "objective": "识别安全、隐私、偏见和可解释性风险",
+      "type": "single",
+      "prompt": "整体误报率没有变化，但新出现的一类人群很少接受复核。要有效评估这个群体的安全风险，需要哪些证据？",
+      "options": [
+        "只看人数最多群体的特征贡献",
+        "各组标注样本量和误报率",
+        "每周一个总体错误百分比",
+        "所有模型请求大小的中位数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "总体比例可能掩盖特定群体受到的伤害。分组估计需要有代表性的标签、足够的样本，还要看错误后果有多严重，不能只看有没有告警。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-02",
+      "domain": "low-code-ai",
+      "objective": "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+      "type": "single",
+      "prompt": "团队要把相似客户分组，却没有目标列。首次实验应避免哪种有监督方案？",
+      "options": [
+        "对标准化后的行为特征做聚类",
+        "对数据做探索性降维",
+        "编造目标标签进行二分类",
+        "用 SQL 建立无标签的客户分群基线"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "编造目标标签就改变了问题，可能让随意划分的群体显得合理。聚类不需要类别标签，可以直接寻找数据中已有的结构。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-02",
+      "domain": "data-and-model-collaboration",
+      "objective": "探索、预处理并治理机器学习数据与特征",
+      "type": "single",
+      "prompt": "医院的训练任务只需年龄段，不需要完整出生日期。怎样设计特征能尽量少暴露信息？",
+      "options": [
+        "把出生日期粘贴到共享实验日志",
+        "先导出身份标识，再测试特征是否有用",
+        "在受管控的数据环境内计算年龄段",
+        "将准确出生日期复制到模型元数据"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "应在数据边界内执行权限检查，只向模型提供必要的信息。即使只提供年龄段这种精简后的派生属性，也仍要管控访问权限。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-02",
+      "domain": "training-at-scale",
+      "objective": "根据成本、时延、规模和可解释性选择模型与服务架构",
+      "type": "single",
+      "prompt": "零售商要按周预测一个季节性明显的数值。尝试深度模型前，用哪条基线作比较最可信？",
+      "options": [
+        "不带时间索引的文本生成器",
+        "用随机打乱的未来周数据训练分类器",
+        "考虑季节性的时间序列基线",
+        "用图表截图训练图像模型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "简单的季节性基线就能利用数据中明显的周期规律。应在相同的未来时间段，用适合业务的误差指标对比它与深度模型。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-02",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "一家机构已使用 GKE，预测服务还需要定制资源调度和网络策略。哪种做法最直接？",
+      "options": [
+        "在 GKE 上自管推理服务",
+        "改用调度规则固定的托管 API",
+        "在笔记本中运行推理服务",
+        "把模型改成每晚批量预测"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GKE 让团队自行控制编排，同时也要求团队承担运维责任。批处理或笔记本方案改变了服务方式，并没有满足原有约束。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-02",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "团队想用托管的有向无环图（DAG）串联训练、评估和注册步骤，让产物依次流转。目前不依赖通用调度器。该选什么？",
+      "options": [
+        "为每个步骤分别发送端点请求",
+        "用 Agent Platform Pipelines 编排机器学习 DAG",
+        "共享笔记本里不记录运行状态的循环",
+        "只对比模型分数的看板"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "面向机器学习的托管 DAG 可以按依赖顺序重复执行任务并传递产物。零散脚本和看板无法保证执行顺序，也无法可靠复现运行状态。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-02",
+      "domain": "ai-monitoring",
+      "objective": "识别安全、隐私、偏见和可解释性风险",
+      "type": "single",
+      "prompt": "一次局部解释为某条预测中的一个特征分配了很高的贡献值。可以稳妥地得出什么结论？",
+      "options": [
+        "该特征对模型的所有决策都同样重要",
+        "这份解释证明模型没有偏见",
+        "改变该输入就会导致现实结果改变",
+        "本次解释将较大贡献归于该特征"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "归因值只反映解释方法在特定背景假设下如何分配模型预测的贡献。它既不代表因果关系或全局规律，也不能单独证明整个系统公平。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-03",
+      "domain": "low-code-ai",
+      "objective": "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+      "type": "single",
+      "prompt": "运维团队想根据当前读数估算电池剩余使用时间，而不是判断故障类别。数据和日常查询都在 BigQuery。该选什么？",
+      "options": [
+        "专门调成简短回复的语言模型",
+        "生成无监督分群的聚类模型",
+        "只预测通过或不通过的分类器",
+        "在 BigQuery ML 中训练的回归模型"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "目标是连续数值，适合用回归预测。直接在 BigQuery ML 里通过 SQL 训练，能沿用现有数据流程；分类则无法给出具体剩余时长。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-03",
+      "domain": "data-and-model-collaboration",
+      "objective": "探索、预处理并治理机器学习数据与特征",
+      "type": "single",
+      "prompt": "分析师在数仓表上反复尝试简单的关联和分组计数。哪种方式能避免无谓的数据复制？",
+      "options": [
+        "用 BigQuery SQL 转换",
+        "调用图像分类服务预处理数据",
+        "把整张表导入笔记本",
+        "每次关联都单独启动一个流处理集群"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "关联、分组等关系运算可以在数据所在的数仓直接执行。导出到笔记本只会增加搬运成本和需要管控的位置，并没有提供所需的新能力。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-03",
+      "domain": "training-at-scale",
+      "objective": "根据成本、时延、规模和可解释性选择模型与服务架构",
+      "type": "single",
+      "prompt": "一个排序模型的离线质量提高了，耗时却变成原来的五倍，无法在请求时限内返回。应如何调整决策？",
+      "options": [
+        "同一 SLO 下比选更快模型",
+        "换更大的模型来提高召回率",
+        "从评估报告中删去时间限制",
+        "选择离线分数最高的模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "即使预测质量更高，不能按时响应的模型也可能无法使用。应把实际运行限制纳入评估，在同一套有代表性的基准上比较候选模型。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-03",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "运维团队想追查历史响应错误由哪个容器和哪个模型产生。应补充什么信息？",
+      "options": [
+        "在所有历史日志中复用 latest 别名",
+        "记录可以修改的训练任务显示名",
+        "每次请求记录模型和容器的版本标识",
+        "记录含敏感信息的完整请求体"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "不可变的发布标识能帮助追溯问题，无需收集机密请求内容。latest 别名或显示名称日后可能指向不同的产物，无法准确定位历史版本。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-03",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "数据团队已用托管 Airflow 向数仓加载数据，想等几个下游批处理任务完成后再触发训练。怎样做合理？",
+      "options": [
+        "用 Airflow DAG 编排依赖",
+        "用预测调用取代数仓加载任务",
+        "从工程师共用的笔记本启动训练",
+        "把 DAG 的所有组件放进同一推理容器"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "现有的通用编排工具适合处理上游调度和跨系统依赖。至于各个机器学习训练或评估任务，仍可交由专门的执行服务运行。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-03",
+      "domain": "ai-monitoring",
+      "objective": "识别安全、隐私、偏见和可解释性风险",
+      "type": "single",
+      "prompt": "团队希望按配置的安全和数据风险规则检查生成式应用的 prompt 与回复。除了权限控制，还应评估哪项 Google Cloud 方案？",
+      "options": [
+        "加速器利用率看板",
+        "Model Armor 配合针对具体任务的安全测试",
+        "只提高最大上下文长度",
+        "每晚不经过滤地导出数据表"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Model Armor 能在多层防护中承担内容筛查。应用有代表性的样例检查检出和误报情况，不能用筛查取代数据授权或数据最小化措施。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-04",
+      "domain": "low-code-ai",
+      "objective": "使用 BigQuery ML 或 Agent Platform AutoML 开发机器学习模型",
+      "type": "single",
+      "prompt": "导出的表格已有标签，分类目标在托管服务的支持范围内。团队没有框架代码，不要求直接用 SQL 提供预测，希望由平台搜索模型。最直接的选择是什么？",
+      "options": [
+        "用于表格数据的 Agent Platform AutoML",
+        "手写 GKE 分布式训练任务",
+        "给基础模型一条带少量示例的 prompt",
+        "让 Document AI 从渲染出的 CSV 图像提取字段"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "有标签的表格分类正适合托管 AutoML。自建训练系统会增加运维负担，而文档字段提取和这里需要的分类预测是不同任务。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-04",
+      "domain": "data-and-model-collaboration",
+      "objective": "使用纳入治理范围的笔记本开发模型原型",
+      "type": "single",
+      "prompt": "笔记本运行依赖一个会修改当前数据框的隐藏单元格。如何让原型实验可重复执行？",
+      "options": [
+        "让协作者按任意顺序重跑单元格",
+        "将转换写入有版本管理的代码",
+        "只保存笔记本最终结果的截图",
+        "只记录软件包名称，不记版本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "明确执行顺序、固定输入并对代码做版本管理，才能重复实验。仅靠截图或笔记本中没有明确记录的状态，无法可靠地重建模型。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-04",
+      "domain": "training-at-scale",
+      "objective": "训练和调优各类模型（包括基础模型）并排查问题",
+      "type": "single",
+      "prompt": "研究模型需要自定义损失函数和一个预构建镜像不支持的私有包。适合用哪种训练方案？",
+      "options": [
+        "按默认设置训练 BigQuery ML 分类器",
+        "调用推理端点代替训练任务",
+        "使用 AutoML，只修改项目名",
+        "采用 Agent Platform 自定义训练和锁定版本的容器"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "自定义训练容器可以带上私有依赖和实现损失函数所需的代码。应记录具体版本，先小规模跑通一次，再扩大训练规模。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-04",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "团队希望在大多数调用方接触新版本之前发现延迟恶化。最直接的方法是什么？",
+      "options": [
+        "部署时重新调优当前主力模型",
+        "随机划分历史标签进行离线评估",
+        "第一个小时就迁移全部流量",
+        "小流量灰度并设停止条件"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "小流量灰度发布能把影响限制在少数人，同时测量真实运行状况。应留足观察时间和样本量，运行指标一旦越界就回滚，不再扩大流量。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout",
+        "certifications/google/lessons/87-ml-release-capstone"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-04",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "一项特征转换用从数据中学到的均值和方差缩放数值。怎样既防止评估偏差，又保持线上处理一致？",
+      "options": [
+        "仅用训练集拟合并复用所得产物",
+        "划分数据前先用测试记录拟合缩放器",
+        "从每个验证批次重新计算参数",
+        "每次在线请求都单独重新拟合缩放器"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "只用训练集拟合能避免泄露留出集的统计量。评估和线上输入都复用同一个已拟合的缩放器，数值转换才会一致。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-04",
+      "domain": "ai-monitoring",
+      "objective": "监控和测试预测式与生成式 AI 系统，排查问题",
+      "type": "single",
+      "prompt": "数仓日志表明，一个新地区上线后，某些输入出现得更频繁，但标签质量尚不清楚。可以确认什么？",
+      "options": [
+        "输入与目标的关系变了",
+        "输入分布发生了漂移",
+        "有证据表明没有漂移",
+        "业务效果肯定下降了"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "输入出现频率的变化表明输入分布已发生变化。若要判断是否存在概念漂移或质量下降，还需要真实标签或其他合适的结果估计。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-05",
+      "domain": "low-code-ai",
+      "objective": "使用 Google Cloud AI API 和基础模型构建 AI 解决方案",
+      "type": "single",
+      "prompt": "一个 Gemini 应用仍在引用昨天已变更的旧价格，但格式和指令遵循都很好。团队应该尝试哪种修复方案？",
+      "options": [
+        "上下文不变，换用更大的模型",
+        "用上个月的完整价目表微调模型",
+        "依据获授权的最新价格回答",
+        "不改变输入，只降低采样温度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "缺少最新事实是上下文的问题。应在每次请求时检索价格依据并评估引用是否准确，不能靠调优模型来保证数据时效。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-05",
+      "domain": "data-and-model-collaboration",
+      "objective": "使用纳入治理范围的笔记本开发模型原型",
+      "type": "single",
+      "prompt": "两位分析师要用权限可控的托管笔记本制作原型，环境里不能嵌入固定的应用密钥。哪种配置合适？",
+      "options": [
+        "用个人笔记本配合共享密钥",
+        "为托管笔记本配置受限运行身份",
+        "用没有锁定版本的副本直接处理生产数据",
+        "发布无需认证的共享笔记本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Workbench 或 Colab Enterprise 可以支持受管控的交互开发。应限定运行时身份和可用数据集，而不是拿到笔记本链接就视为可信。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-05",
+      "domain": "training-at-scale",
+      "objective": "训练和调优各类模型（包括基础模型）并排查问题",
+      "type": "single",
+      "prompt": "训练任务打开启用了版本管理的存储桶时遇到权限错误，还没处理第一批数据就退出。先检查什么？",
+      "options": [
+        "为每个工作节点增加加速器显存",
+        "修改损失函数和验证周期",
+        "核对任务身份的数据读取权限",
+        "改用共享的长期用户密钥重试"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "第一个错误发生在访问数据时，应先检查这一步的身份和权限。调整硬件或优化参数，都不会给训练任务增加存储读取权限。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-05",
+      "domain": "serving-and-scaling",
+      "objective": "打包和发布用于批量及在线推理的模型，提供服务并管理版本",
+      "type": "single",
+      "prompt": "产品团队想知道修改推荐模型是否提高了转化率，而不只是确认推理服务正常。该采用什么实验？",
+      "options": [
+        "仅检查错误率的灰度发布",
+        "替换所有留出标签后回放",
+        "每周报告端点的总请求量",
+        "随机分组的 A/B 测试，预先定义结果指标"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "随机安排用户进入实验组或对照组，再比较预先约定的业务结果。只看系统运行是否正常，无法估计模型变更带来了多少转化提升。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-05",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "修改超参数后，缓存仍返回旧的训练结果。哪种缓存键缺少必要的信息？",
+      "options": [
+        "记录的发布时间加所有不可变输入",
+        "完整快照、参数和代码标识",
+        "包含转换逻辑摘要的完整版本标识",
+        "只有快照和代码标识，不含参数"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只有所有相关输入都一致时，确定性的步骤才能复用原输出。超参数会改变训练行为，因此也必须包含在标识训练内容的缓存键中。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-05",
+      "domain": "ai-monitoring",
+      "objective": "监控和测试预测式与生成式 AI 系统，排查问题",
+      "type": "single",
+      "prompt": "输入分布看起来稳定，预处理没有变化，但延迟到达的标签表明准确率下降。值得调查哪种假设？",
+      "options": [
+        "输入与目标的关系变了",
+        "输入分布必然发生了变化",
+        "缓存的模型产物变成了数据集",
+        "模型从未测过基线表现"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "观测到的输入稳定而效果下降，可能是概念漂移。决定重新训练还是回滚之前，应先确认评估无误、标签已到齐，并核实实际行为是否变化。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-06",
+      "domain": "low-code-ai",
+      "objective": "使用 Google Cloud AI API 和基础模型构建 AI 解决方案",
+      "type": "single",
+      "prompt": "团队要为产品讲解视频选择生成模型。正式采用前，哪种比较最有价值？",
+      "options": [
+        "选择语言覆盖面广的翻译 API",
+        "选择最便宜的纯文本端点",
+        "只在静止画面上比较 Imagen 输出",
+        "按视频需求评估各个 Veo 候选模型"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Veo 面向视频生成。应使用有代表性的任务，衡量画面在时间上的连贯性、任务质量、安全性、延迟和价格，不能用静态图像评测代替。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-06",
+      "domain": "data-and-model-collaboration",
+      "objective": "跟踪、比较和评估机器学习实验及制品",
+      "type": "single",
+      "prompt": "一条回答的引用并不能支撑结论，负责评分的大语言模型却判定回答正确。比较不同方案前，团队应先做什么？",
+      "options": [
+        "增加候选模型的数量",
+        "只要文字流畅就接受评分",
+        "用人工标注校准评分标准",
+        "按评分模型的延迟给候选方案排名"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "评分模型也会犯错。用人审样例对照，既能发现它经常漏掉哪些问题，也能检验评分标准是否真正衡量了回答对证据的使用。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-06",
+      "domain": "training-at-scale",
+      "objective": "训练和调优各类模型（包括基础模型）并排查问题",
+      "type": "single",
+      "prompt": "视觉数据集由大量大文件对象组成。怎样才能精确复现训练时用了哪些图片？",
+      "options": [
+        "只记录当前存储桶名称",
+        "锁定对象版本清单和划分",
+        "每次训练后覆盖输入清单",
+        "每次重试都重新随机抽取对象"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "记录对象引用、具体版本和数据划分，才能在存储桶内容变化后复现训练。单凭桶名无法确定当时的图片内容以及各自属于哪个集合。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-06",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "满足尾延迟目标并预留余量后，每个工作节点每秒可处理 80 个请求。预测峰值为每秒 241 个请求。至少需要几个节点？",
+      "options": [
+        "两个节点",
+        "三个节点",
+        "一个节点",
+        "四个节点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "按已留余量的处理能力，三个节点每秒只能处理 240 个请求，差一个也必须向上取整。还应在真实的请求到达模式和故障场景下验证估算。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-06",
+      "domain": "ml-orchestration",
+      "objective": "构建包含验证和训练步骤的端到端流水线，确保预处理一致",
+      "type": "single",
+      "prompt": "团队在托管流水线中用 Python 运行大量独立的分布式预处理任务。怎样划分职责最适合引入 Ray？",
+      "options": [
+        "让 Ray 负责已编排步骤内部的并行计算",
+        "把部署 API 当作预处理的数据结构定义",
+        "用模型端点调度 Python 工作进程",
+        "只把 Ray 当作不可变数据集目录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "分布式执行和生命周期编排解决的是不同问题。应在流水线中明确产物依赖和发布条件，再用合适的并行运行环境执行步骤内部的计算。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-06",
+      "domain": "ai-monitoring",
+      "objective": "监控和测试预测式与生成式 AI 系统，排查问题",
+      "type": "single",
+      "prompt": "版本发布后，看板显示特征贡献发生了变化，但模型质量没变。下一步怎样比较最有用？",
+      "options": [
+        "认定贡献变化足以证明造成了损害",
+        "立即在线上全面删除该特征",
+        "不对比模型版本，只对比端点 CPU",
+        "用固定的回放集比较特征归因结果"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "固定回放数据有助于区分新模型版本、样本群体和解释配置各自带来的影响。仅凭归因变化，不能断定模型质量好坏。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-1-07",
+      "domain": "low-code-ai",
+      "objective": "使用 Google Cloud AI API 和基础模型构建 AI 解决方案",
+      "type": "single",
+      "prompt": "客服助手用两款 Gemini 模型都能答对，但小模型有时需要再请求一次。应按哪项成本指标取舍？",
+      "options": [
+        "候选回答的字符数",
+        "每款模型的最大上下文长度",
+        "只看每个输入 token 的标价",
+        "总费用除以被采纳的回答数"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应按最终被采纳的回答计费，并把重试和备用模型的费用都算进去。单次请求即使更便宜，反复请求后每条有效回答反而可能更贵。",
+      "references": [
+        "certifications/google/lessons/81-low-code-model-and-api-selection"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-07",
+      "domain": "data-and-model-collaboration",
+      "objective": "跟踪、比较和评估机器学习实验及制品",
+      "type": "single",
+      "prompt": "后一次实验得分更高，作者却说不出用了哪个测试快照。怎样让这次提升可以复现？",
+      "options": [
+        "让优胜模型在训练数据上重跑",
+        "记录血缘，按相同划分对比",
+        "只保存运行环境名，不记录输入版本",
+        "只记录最终准确率"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "分数提高可能只是因为测试数据更容易。应跟踪数据快照、划分、代码和模型产物，并在同一个评估集上比较，才能复现提升。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-07",
+      "domain": "training-at-scale",
+      "objective": "训练和调优各类模型（包括基础模型）并排查问题",
+      "type": "single",
+      "prompt": "团队要批量搜索超参数，又不想为最终报告的分数过度调优。怎样设计合理？",
+      "options": [
+        "用验证集调参，保留独立测试集",
+        "用训练损失作为最终发布的服务目标",
+        "用最终测试集给各次试验排名",
+        "在验证集和测试集上拟合预处理逻辑"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "验证集参与了模型选择，反复比较后就不能再作为独立证据。测试集应一直保留到最终比较时才使用。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-07",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "流量突增时，共享数据库限制了特征读取，预测服务因此变慢。哪种改动能直接缓解瓶颈？",
+      "options": [
+        "不再测试，直接把副本数翻倍",
+        "测量并缓解特征查询限流",
+        "修改最优模型在注册表中的别名",
+        "提高模型精度以占用更多内存"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "增设推理副本并不会提高共享上游的配额，反而可能增加并发压力。应在突发流量下测试查询效率、缓存时效和可用容量。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-07",
+      "domain": "ml-orchestration",
+      "objective": "设定重训练策略，实现集成、交付和训练自动化",
+      "type": "single",
+      "prompt": "CI 任务通过了全部组件测试，也成功构建了训练镜像。发布到生产环境前还需要什么证据？",
+      "options": [
+        "换更多语言环境重复同一批单元测试",
+        "模型完成注册就认定它安全",
+        "以镜像构建成功证明模型质量",
+        "按发布条件评估指定版本的候选模型"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "CI 验证的是代码和打包过程，不能证明候选模型的实际表现。发布还需要经过验证的数据集、相关模型指标和通过部署检查的记录。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-6-07",
+      "domain": "ai-monitoring",
+      "objective": "监控和测试预测式与生成式 AI 系统，排查问题",
+      "type": "multiple",
+      "prompt": "新摘要模型写得流畅，部分说法却没有依据。上线前哪两项检查能直接检验内容是否有据可查？",
+      "options": [
+        "逐条对照原文核实说法",
+        "只比较平均输出长度",
+        "请人工标注员抽样复核",
+        "测量峰值时段的端点内存"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "把每条说法和原文对照，能直接发现事实依据不足的问题。人审还可以检验评分标准和证据匹配是否有效，资源用量和篇幅则说明不了这些。",
+      "references": [
+        "certifications/google/lessons/86-model-monitoring-and-responsible-ai"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-08",
+      "domain": "data-and-model-collaboration",
+      "objective": "跟踪、比较和评估机器学习实验及制品",
+      "type": "single",
+      "prompt": "审计员要查已部署的模型是哪次运行产出的，又用了哪份转换产物。血缘图应关联哪些信息？",
+      "options": [
+        "数据集、执行记录、转换产物和模型的具体版本",
+        "测试准确率、团队名称和看板标签",
+        "结算账号、区域和显示名称",
+        "开发者姓名、笔记本标题和时间戳"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "血缘记录应把每份产物与生成它或用过它的执行记录关联起来。仅靠名称和日期，通常不能确定具体输入和依赖。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-08",
+      "domain": "training-at-scale",
+      "objective": "选择训练硬件和分布式训练策略",
+      "type": "single",
+      "prompt": "即使每批只有一个样本，单个加速器也放不下整个神经网络。哪种做法无法解决这个内存瓶颈？",
+      "options": [
+        "把参数分片存到多个兼容设备",
+        "用数据并行增加完整模型的副本",
+        "测试更低精度并检查能否收敛",
+        "重新计算激活值，降低峰值内存"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据并行仍需要每台设备各放一份完整模型，所以单设备内存不足的问题依旧。参数分片或有针对性地减少内存占用才对症。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-08",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "一个在线特征比训练时约定的最长时限还旧六小时。服务应怎么处理？",
+      "options": [
+        "立即用过期特征重新训练",
+        "悄悄改用最近一次可用的值",
+        "只提高预测并发量",
+        "执行已验证的过期备用方案"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "对于过期输入，服务应执行预先定义并评估过的处理方案。默默把旧值当作当前值，会让模型在未经测试的条件下做预测。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-08",
+      "domain": "ml-orchestration",
+      "objective": "设定重训练策略，实现集成、交付和训练自动化",
+      "type": "single",
+      "prompt": "一次回填从较旧快照训练出新模型，完成时间却晚于使用较新快照的候选模型。怎样避免部署时悄悄退回旧数据版本？",
+      "options": [
+        "每次回填完成后都删除现役模型",
+        "所有发布都按模型注册时间决定",
+        "把最后完成任务的模型改名为主力模型",
+        "上线前核验获批版本和数据新鲜度"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "任务完成得晚，不代表数据更新或模型更适合。明确的发布策略能在回填过程中保留审批依据、快照标识和回滚历史。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-2-09",
+      "domain": "data-and-model-collaboration",
+      "objective": "跟踪、比较和评估机器学习实验及制品",
+      "type": "single",
+      "prompt": "某问题每千条记录只出现一次，团队报告检测准确率为 99%。与基线比较还应补充什么？",
+      "options": [
+        "只补充训练时长和数据量",
+        "处置阈值下的精确率和召回率",
+        "特征平均年龄和样本行长度",
+        "每个笔记本各报一个总体准确率"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "即使漏掉几乎所有正例，准确率仍可能很高。应在实际使用的阈值下查看精确率与召回率，还要考虑目标人群的干预成本和处理能力。",
+      "references": [
+        "certifications/google/lessons/82-data-features-and-experiments"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-09",
+      "domain": "training-at-scale",
+      "objective": "选择训练硬件和分布式训练策略",
+      "type": "single",
+      "prompt": "小型表格数据流水线可以整个放进内存，大部分预处理都是串行的。哪条证据支持继续用 CPU 训练？",
+      "options": [
+        "另一项任务的第二块加速器闲置",
+        "某款 GPU 宣传的显存容量更大",
+        "实测 CPU 耗时和费用达标",
+        "博客中的另一个案例能用 TPU"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "选硬件要看当前任务的实测表现和兼容性。如果关键步骤不能被加速，花更多钱购买算力也不会带来相应收益。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-09",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "在线评分请求时有时无，但必须按时响应。哪项实验能帮助确定最低容量？",
+      "options": [
+        "测量突发流量下冷启动和热实例的延迟",
+        "仅参考全天平均每秒请求数",
+        "只测试一个长期运行的热副本",
+        "看到 CPU 利用率低就不做性能分析"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "即使平均利用率低，零散流量也可能遇到冷启动和突发排队。模拟真实的请求到达模式，有助于选择最少副本数和自动扩缩容策略。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-09",
+      "domain": "ml-orchestration",
+      "objective": "设定重训练策略，实现集成、交付和训练自动化",
+      "type": "single",
+      "prompt": "某候选模型离线平均收益提高了，但有一个必须达标的子群体未达到最低要求。流水线下一步该做什么？",
+      "options": [
+        "看到结果后修改最低要求",
+        "永久停止所有数据接入",
+        "登记评估证据并阻止上线",
+        "隐藏未达标的群体后上线"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "规定了最低要求的分组检查就是硬性发布条件。应保留候选模型和评估证据用于排查，而不是看完一次结果就降低标准。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-10",
+      "domain": "training-at-scale",
+      "objective": "选择训练硬件和分布式训练策略",
+      "type": "single",
+      "prompt": "团队将一个 GPU 训练任务迁到 TPU。比较价格前必须先测试什么？",
+      "options": [
+        "假定 GPU 内核无需修改就能移植",
+        "不运行代码就先核算账单",
+        "验证运行环境、算子和输入的兼容性",
+        "只比较宣传的设备频率，不跑实际任务"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "不同加速器的软件栈支持的运行环境与算子不同。应先验证编译能否通过、结果是否正确、数据吞吐是否达标，再判断成本和扩展性。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-10",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "高吞吐服务考虑动态组批，必须同时测试哪两项影响？",
+      "options": [
+        "注册表大小和模型负责人数量",
+        "吞吐量提升与排队延迟",
+        "笔记本软件包版本和样本量",
+        "旧批处理基线的准确率"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "组批可以分摊计算开销，却会让先到的请求等待其他请求。应测试端到端延迟的各个分位数，不能只看模型执行速度。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    },
+    {
+      "id": "pmle-mock-5-10",
+      "domain": "ml-orchestration",
+      "objective": "设定重训练策略，实现集成、交付和训练自动化",
+      "type": "single",
+      "prompt": "训练策略每晚检查新增样本，但可靠标签要等一周才到。应何时启动训练？",
+      "options": [
+        "最新的无标签记录一到就训练",
+        "云端账单金额上升后",
+        "只在端点副本数翻倍后",
+        "积累了足够多的合格成熟标签时"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "按原始样本到达时间触发会忽略标签延迟，可能用不完整的结果训练。有效评估重新训练的模型，需要结果已确定且有版本记录的标签。",
+      "references": [
+        "certifications/google/lessons/85-ml-pipelines-and-retraining"
+      ]
+    },
+    {
+      "id": "pmle-mock-3-11",
+      "domain": "training-at-scale",
+      "objective": "选择训练硬件和分布式训练策略",
+      "type": "single",
+      "prompt": "分布式训练的设备数翻倍，每步耗时却几乎没降。性能分析显示同步时间变长。接下来做什么最有用？",
+      "options": [
+        "测量通信开销和有效批大小",
+        "让一半工作节点停止更新梯度",
+        "断言验证分数一定会提高",
+        "不再分析，继续增加副本"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "同步开销可能抵消增加设备带来的收益。应结合设备拓扑、批大小和通信成本一起分析，同时检查收敛情况及完整跑一次的费用。",
+      "references": [
+        "certifications/google/lessons/83-training-systems-and-tuning"
+      ]
+    },
+    {
+      "id": "pmle-mock-4-11",
+      "domain": "serving-and-scaling",
+      "objective": "选择合适的端点、特征、硬件和容量，扩展在线推理服务",
+      "type": "single",
+      "prompt": "模型必须在网络连接不可靠的设备上运行。该验证哪种推理方案？",
+      "options": [
+        "无限重试的客户端 HTTP 请求",
+        "每次点击都启动一次大型云端批处理",
+        "在支持的边缘硬件上本地推理",
+        "同步调用远程私有端点"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "离线也要可用，就应在设备上完成推理。发布前需在边缘运行环境验证模型产物大小、资源限制、兼容性、更新机制和推理质量。",
+      "references": [
+        "certifications/google/lessons/84-inference-scaling-and-rollout"
+      ]
+    }
+  ]
+}

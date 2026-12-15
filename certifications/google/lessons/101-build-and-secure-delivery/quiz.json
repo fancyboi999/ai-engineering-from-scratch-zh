@@ -1,0 +1,78 @@
+{
+  "lesson": "101-build-and-secure-delivery",
+  "title": "构建并保护交付流水线",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "通过测试的推理镜像包含模型权重和运行环境。为什么容器摘要可以作为发布证据？",
+      "options": [
+        "它会授予镜像读取者权限",
+        "它能按内容标识具体镜像",
+        "它决定目标使用的网络路由",
+        "它规定镜像请求多少资源"
+      ],
+      "correct": 1,
+      "explanation": "摘要由镜像内容确定，能把测试记录和实际受测的那份镜像对应起来，而不会因标签改动指向别的产物。"
+    },
+    {
+      "stage": "check",
+      "question": "交付流水线应在哪里保存构建出的推理容器镜像？",
+      "options": [
+        "Cloud Workstations",
+        "Cloud Trace",
+        "Artifact Registry",
+        "Cloud Audit Logs"
+      ],
+      "correct": 2,
+      "explanation": "Artifact Registry 托管镜像及相关的产物元数据，供后续验证和部署使用。审计日志、工作站和链路跟踪不是镜像仓库。"
+    },
+    {
+      "stage": "check",
+      "question": "只有运行时才需要的检索凭据应由哪个身份读取？",
+      "options": [
+        "拥有镜像仓库的账号",
+        "提交改动的开发者",
+        "源码触发器中不可信的评审身份",
+        "工作负载的运行时服务账号"
+      ],
+      "correct": 3,
+      "explanation": "只有实际执行检索的工作负载需要读取这项机密。构建节点和人工评审人员不需要，不应给他们这项权限。"
+    },
+    {
+      "stage": "check",
+      "question": "发布时必须满足规定的证明要求。哪项服务能在支持的目标上强制执行这条规则？",
+      "options": [
+        "Binary Authorization",
+        "Provisioned Throughput",
+        "Cloud Certificate Manager",
+        "Cloud Billing 预算"
+      ],
+      "correct": 0,
+      "explanation": "Binary Authorization 会在允许镜像进入目标环境之前评估部署策略，检查是否具有规定的证明。"
+    },
+    {
+      "stage": "post",
+      "question": "预发布环境中的推理镜像已改变，但生产审批记录上仍是原摘要。接下来怎么做？",
+      "options": [
+        "改用 latest 标签，省去比对摘要",
+        "重新验证新产物，再推进发布",
+        "曾经通过测试就复用旧审批",
+        "修改目标设置，接受任何容器"
+      ],
+      "correct": 1,
+      "explanation": "摘要变化意味着当前候选镜像已不是原来获批的产物。新产物需要自己的测试证据和审批，不能沿用旧记录。"
+    },
+    {
+      "stage": "post",
+      "question": "托管构建节点使用受限的外部身份提供方。它应优先使用哪种凭据？",
+      "options": [
+        "多人共用的服务账号密码",
+        "提交到仓库的账号密钥文件",
+        "短期的联合身份凭据",
+        "导出的运维人员会话 Cookie"
+      ],
+      "correct": 2,
+      "explanation": "身份联合让构建节点用可信的外部身份换取临时访问权，不必为它生成并长期保存服务账号密钥。"
+    }
+  ]
+}

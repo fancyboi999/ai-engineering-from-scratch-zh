@@ -1,0 +1,79 @@
+{
+  "lesson": "119-observability-and-budget-guardrails",
+  "answerOrder": "balanced-shuffle",
+  "title": "可观测性与预算护栏",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务适合为已发布的推理错误指标设置告警？",
+      "options": [
+        "AWS CloudTrail",
+        "AWS Organizations",
+        "AWS Cost Explorer",
+        "Amazon CloudWatch"
+      ],
+      "correct": 3,
+      "explanation": "CloudWatch 告警可以按配置的周期评估服务或应用的指标。"
+    },
+    {
+      "stage": "check",
+      "question": "收到 AWS Budgets 的电子邮件证明了什么？",
+      "options": [
+        "所有云端支出都已停止",
+        "通知链路正常工作",
+        "资源清理已经完成",
+        "下一期账单必然降低"
+      ],
+      "correct": 1,
+      "explanation": "收到通知只能证明告警链路正常，并不代表已强制执行实时支出上限。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项措施能独立限制支出？",
+      "options": [
+        "每年只发一次告警",
+        "用量请求失败时无限重试",
+        "无人查看的预测仪表板",
+        "限制工作负载的请求数或有效期"
+      ],
+      "correct": 3,
+      "explanation": "在等待账单数据更新期间，这类限制能减少风险暴露时间或接收的工作量。"
+    },
+    {
+      "stage": "check",
+      "question": "要查看账户的 API 活动，应该用什么信号？",
+      "options": [
+        "归档还原计数器",
+        "应用 p95 延迟指标",
+        "AWS CloudTrail 事件",
+        "NAT 利用率图表"
+      ],
+      "correct": 2,
+      "explanation": "CloudTrail 会记录受支持的 AWS API 事件，用于审计账户活动。"
+    },
+    {
+      "stage": "post",
+      "question": "告警探测测试应该验证什么？",
+      "options": [
+        "收件人和送达路径",
+        "清理是否立即完成",
+        "并发量是否永久增加",
+        "所有费用是否停止产生"
+      ],
+      "correct": 0,
+      "explanation": "安全地模拟触发告警的条件，再到预期的接收端查看是否收到消息。"
+    },
+    {
+      "stage": "post",
+      "question": "生产日志中应避免记录什么？",
+      "options": [
+        "有限的日志保留期",
+        "凭证和敏感的工具载荷",
+        "经批准的延迟和错误计数",
+        "有文档说明的过滤模式"
+      ],
+      "correct": 1,
+      "explanation": "只记录运维必需的最少证据，不应收集凭证和私密的请求内容。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "221-delivery-pipelines",
+  "title": "跨账户交付流水线",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务协调发布流程中的各个阶段？",
+      "options": [
+        "CloudWatch",
+        "CodePipeline",
+        "CodeArtifact",
+        "CodeBuild"
+      ],
+      "correct": 1,
+      "explanation": "CodePipeline 负责编排发布，具体工作则由构建或部署操作执行。"
+    },
+    {
+      "stage": "check",
+      "question": "谁应该持有范围受限的生产更新权限？",
+      "options": [
+        "目标环境的部署角色",
+        "工具账户中的所有用户",
+        "源码仓库的所有读者",
+        "单元测试报告编写人员"
+      ],
+      "correct": 0,
+      "explanation": "修改生产环境的权限应属于范围受限的目标主体，而非所有参与构建的人。"
+    },
+    {
+      "stage": "check",
+      "question": "S3 读取正常，但无法打开 KMS 加密对象。还要做什么？",
+      "options": [
+        "检查密钥使用授权",
+        "用相同角色再加一个阶段",
+        "把审批移到源码阶段之前",
+        "延长流水线操作的超时时间"
+      ],
+      "correct": 0,
+      "explanation": "对受保护的产物而言，S3 读取权和加密密钥使用权是两项不同的授权。"
+    },
+    {
+      "stage": "check",
+      "question": "人工审批产物晋级应安排在哪里？",
+      "options": [
+        "收集构建测试证据前",
+        "验证完成后、进入生产前",
+        "生产流量全部切换后",
+        "构建依赖缓存内部"
+      ],
+      "correct": 1,
+      "explanation": "这样，审批人就可以在生产环境接收流量前审核已收集的证据。"
+    },
+    {
+      "stage": "post",
+      "question": "验证完成后，各个阶段应传递什么？",
+      "options": [
+        "测试作业的安装目录",
+        "从发布分支重新构建的产物",
+        "同一份不可变的发布产物",
+        "运行时仓库的最新标签"
+      ],
+      "correct": 2,
+      "explanation": "重新构建或解析可变引用可能导致后续使用的产物与已验证的产物不一致。"
+    },
+    {
+      "stage": "post",
+      "question": "目标角色有更新权限，但流水线无法扮演该角色。应该检查什么？",
+      "options": [
+        "该产物版本的测试次数",
+        "CodeBuild 报告的保留策略",
+        "生产告警的描述",
+        "目标角色的信任关系"
+      ],
+      "correct": 3,
+      "explanation": "跨账户调用时，目标 API 权限无法代替角色信任关系和扮演角色所需的权限。"
+    }
+  ]
+}

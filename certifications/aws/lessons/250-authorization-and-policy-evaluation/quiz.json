@@ -1,0 +1,79 @@
+{
+  "lesson": "250-authorization-and-policy-evaluation",
+  "title": "授权与策略评估",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "身份策略允许某项操作，存储桶策略显式拒绝。结果是什么？",
+      "options": [
+        "由更新的策略决定",
+        "因显式拒绝而被拒绝",
+        "按身份策略允许执行",
+        "只允许存储桶所有者执行"
+      ],
+      "correct": 1,
+      "explanation": "任何一项适用策略中的显式拒绝都优先于所有允许。"
+    },
+    {
+      "stage": "check",
+      "question": "角色的边界只允许 GetObject，身份策略允许 PutObject。可以上传吗？",
+      "options": [
+        "不行，除非 SCP 授予 PutObject",
+        "不行，边界限制了权限",
+        "可以，身份策略已授权",
+        "启用存储桶版本控制就可以"
+      ],
+      "correct": 1,
+      "explanation": "实际权限取身份策略所授予的权限与权限边界允许范围的交集。"
+    },
+    {
+      "stage": "check",
+      "question": "跨账户读取 S3 需要什么？",
+      "options": [
+        "身份策略和存储桶策略均允许",
+        "给存储桶附加一份权限边界",
+        "只需调用方的 SCP 允许",
+        "只需存储桶策略允许访问"
+      ],
+      "correct": 0,
+      "explanation": "跨账户访问时，调用方的身份策略和资源的资源策略都必须允许该操作。"
+    },
+    {
+      "stage": "check",
+      "question": "哪类策略限制外部主体能对你的资源执行的操作？",
+      "options": [
+        "服务控制策略",
+        "服务关联角色策略",
+        "权限边界",
+        "资源控制策略"
+      ],
+      "correct": 3,
+      "explanation": "RCP 限定成员账户中资源的最大可用权限，包括外部主体的权限。"
+    },
+    {
+      "stage": "post",
+      "question": "ABAC 策略比较项目标签，资源缺少项目标签。会怎样？",
+      "options": [
+        "相等条件不成立，请求被拒绝",
+        "策略允许所有主体访问该资源",
+        "主体标签自动复制到资源上",
+        "改由 SCP 决定请求的最终结果"
+      ],
+      "correct": 0,
+      "explanation": "简单相等判断中，任一方缺少标签都会使判断失败，因此允许语句不生效。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个工具能报告与组织外主体共享的资源？",
+      "options": [
+        "Network Access Analyzer",
+        "Amazon Inspector",
+        "IAM Access Analyzer",
+        "AWS Trusted Advisor"
+      ],
+      "correct": 2,
+      "explanation": "Access Analyzer 对照组织等信任区域评估资源策略，找出外部访问。"
+    }
+  ]
+}

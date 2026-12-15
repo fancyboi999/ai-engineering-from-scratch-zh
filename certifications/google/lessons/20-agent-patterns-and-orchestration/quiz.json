@@ -1,0 +1,78 @@
+{
+  "lesson": "20-agent-patterns-and-orchestration",
+  "title": "Google Cloud 上的 agent 模式与编排",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "何时值得在 Google Cloud 工作流中增加第二个 agent 上下文？",
+      "options": [
+        "两次模型调用之间要运行解析器时",
+        "所有专家共用一个高权限服务账号时",
+        "系统指令超过一千个 token 时",
+        "隔离、并行或独立评审能改善结果时"
+      ],
+      "correct": 3,
+      "explanation": "新上下文会增加延迟和协调开销，必须有相应收益。确定性代码不需要因此换成 agent。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项应该写入工作流代码而非协调者的 prompt？",
+      "options": [
+        "分析完成或标明缺口后才做安全评审",
+        "综合三份意见冲突的架构报告写管理摘要",
+        "判断客户的哪条模糊症状需要追问",
+        "判断内部迁移备忘录的哪种措辞更好"
+      ],
+      "correct": 0,
+      "explanation": "阶段前提不能因上下文拥挤而被跳过。强制顺序由代码执行。"
+    },
+    {
+      "stage": "check",
+      "question": "迁移评估时并行的 IAM 专家超时。归并器应该输出什么？",
+      "options": [
+        "不断自动重试，直到 IAM 服务开始响应",
+        "标明专家超时和 IAM 证据缺失的部分结果",
+        "用成本分析师的历史数据推断 IAM 无风险",
+        "省去 IAM 章节，发布一份状态为完成的报告"
+      ],
+      "correct": 1,
+      "explanation": "超时不代表没有风险。保留已经核实的发现，同时上报缺口。"
+    },
+    {
+      "stage": "check",
+      "question": "Google Cloud 上的多 agent 系统为什么要给专家分配不同的 Agent Identity？",
+      "options": [
+        "省去跨 agent 交接的 Cloud Trace 关联",
+        "让各子 agent 跨租户共用 OAuth 缓存",
+        "按最小权限限制每个角色，避免只读分析员调用写工具",
+        "让内部子 agent 绕过 Agent Registry 审核"
+      ],
+      "correct": 2,
+      "explanation": "独立身份允许按角色分配权限。prompt 不能代替权限边界。"
+    },
+    {
+      "stage": "post",
+      "question": "三位分析员分别读取 BigQuery、Cloud Run 和 IAM 策略，最后综合结果。选哪种 ADK 架构？",
+      "options": [
+        "串行安排，让每个分析员重查上一人的数据",
+        "各分析员直接改动同一份共享部署方案",
+        "让三个角色在无界循环中互传完整会话记录",
+        "并行后用代码归并，交给独立评审者"
+      ],
+      "correct": 3,
+      "explanation": "数据源彼此独立，可以并发。先按规则保留冲突，再由隔离的评审者检查。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么独立评审者需要新上下文，不能直接接收生成者的记录？",
+      "options": [
+        "让评审者在不继承生成者假设的前提下审查草稿",
+        "让评审者直接重写产物而不报告发现",
+        "新上下文可跳过 Model Armor 检查",
+        "Agent Runtime 无法序列化五轮以上记录"
+      ],
+      "correct": 0,
+      "explanation": "评审者应依据标准和原始证据独立验证草稿，而非顺着生成者的推理走。"
+    }
+  ]
+}

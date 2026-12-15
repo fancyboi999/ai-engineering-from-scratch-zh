@@ -1,0 +1,220 @@
+{
+  "id": "aws-aib-c01",
+  "slug": "aib-c01",
+  "examCode": "AIB-C01",
+  "credential": "AWS 认证 AI 商业策略师",
+  "shortName": "AI 商业策略师",
+  "level": "商业类",
+  "accent": "amber",
+  "summary": "评估 AI 投资，制定负责任的应用规范，把验证有效的做法推广到更大范围。路线面向业务人员，使用本地模拟场景，无需访问 AWS。",
+  "audience": "与 AI 团队合作的产品经理、项目群经理、业务部门负责人、顾问、分析师及其他业务人员。",
+  "recommendedExperience": [
+    "AWS 建议有半年在采用 AI 的团队中工作或与之协作的经验。",
+    "具备基本 AI 素养，了解常见的 AI 解决方案类别。无需编程或在 AWS 上动手实施的经验。"
+  ],
+  "exam": {
+    "items": 85,
+    "timeLimitMinutes": 170,
+    "feeUsd": 50,
+    "format": "测试版：单选和多选",
+    "delivery": "Pearson 考试中心或在线监考；英语或日语",
+    "guideVersion": "AIB-C01 公开考试指南",
+    "effective": "测试版于 2026 年 9 月 29 日开考；上游于 2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html"
+  },
+  "domains": [
+    {
+      "id": "ai-literacy",
+      "name": "AI 基础与素养",
+      "weight": 24,
+      "objectives": [
+        "描述核心 AI 概念并定义术语。",
+        "识别和选择合适的 AI 解决方案类型。",
+        "应用生成式 AI 的概念与技术。"
+      ]
+    },
+    {
+      "id": "strategy-value",
+      "name": "AI 战略与业务价值创造",
+      "weight": 28,
+      "objectives": [
+        "制定与业务目标一致的 AI 战略。",
+        "衡量并展示 AI 的业务价值。",
+        "利用 AI 建立竞争优势。"
+      ]
+    },
+    {
+      "id": "governance-responsible-ai",
+      "name": "AI 治理与负责任的 AI 领导力",
+      "weight": 24,
+      "objectives": [
+        "将负责任的 AI 原则用于业务决策。",
+        "建立 AI 治理架构并满足监管合规要求。",
+        "识别企业 AI 风险并指导风险缓解策略。"
+      ]
+    },
+    {
+      "id": "readiness-transformation",
+      "name": "业务准备度、领导力与 AI 转型",
+      "weight": 24,
+      "objectives": [
+        "评估企业采用 AI 的准备程度与成熟度。",
+        "为 AI 建设数据和基础设施底座。",
+        "推动企业范围的变革，培养员工应用 AI 的能力。",
+        "将 AI 从试点扩展至全企业部署。"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/80-aib-exam-and-decision-brief",
+      "domains": [
+        "ai-literacy",
+        "strategy-value",
+        "governance-responsible-ai",
+        "readiness-transformation"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/81-ai-literacy-and-solution-fit",
+      "domains": [
+        "ai-literacy"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/82-genai-adaptation-and-evaluation",
+      "domains": [
+        "ai-literacy"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/83-ai-portfolio-and-sourcing",
+      "domains": [
+        "strategy-value"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/84-ai-business-value-and-roi",
+      "domains": [
+        "strategy-value"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/85-responsible-ai-and-human-oversight",
+      "domains": [
+        "governance-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/86-ai-governance-and-risk",
+      "domains": [
+        "governance-responsible-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/87-ai-readiness-and-data-foundations",
+      "domains": [
+        "readiness-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/88-ai-adoption-and-scaling",
+      "domains": [
+        "readiness-transformation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/89-ai-strategy-capstone",
+      "domains": [
+        "ai-literacy",
+        "strategy-value",
+        "governance-responsible-ai",
+        "readiness-transformation"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/claude/lessons/03-prompting-and-task-decomposition",
+      "label": "编写 prompt 与拆分任务",
+      "reason": "练习起草 prompt 契约；备考 AIB-C01 时忽略针对特定厂商模型的建议。"
+    },
+    {
+      "path": "certifications/claude/lessons/07-workflow-design-and-human-handoffs",
+      "label": "工作流设计与人工交接",
+      "reason": "进一步练习区分助手与复核人员职责的设计模式。"
+    },
+    {
+      "path": "certifications/google/lessons/31-use-case-and-workflow-prioritization",
+      "label": "应用场景与工作流优先级",
+      "reason": "试用另一种优先级排序模型；Google 产品选型不在这门 AWS 考试的范围内。"
+    },
+    {
+      "path": "certifications/google/lessons/33-business-value-and-success-metrics",
+      "label": "业务价值与成功指标",
+      "reason": "换个场景，练习如何权衡基线和运行成本。"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-aib-c01-diagnostic",
+      "path": "certifications/aws/assessments/aib-c01/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "AI 商业策略师诊断测验",
+      "timeLimitMinutes": 24
+    },
+    {
+      "id": "aws-aib-c01-mock-01",
+      "path": "certifications/aws/assessments/aib-c01/mock-01.json",
+      "kind": "mock",
+      "title": "AI 商业策略师测试版全真模拟考试",
+      "timeLimitMinutes": 170
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "aib-c01-7-day",
+      "label": "7 天集中学习",
+      "steps": [
+        "做诊断测验，阅读第 80 课，记录薄弱的学习目标。",
+        "学习第 81–82 课，口头解释方案为什么适用。",
+        "学习第 83–84 课，重新建立基线并计算投资回报率。",
+        "学习第 85–86 课，明确由谁决定是否接受剩余风险。",
+        "学习第 87–88 课，规划可回退的扩展方案。",
+        "完成第 89 课，为综合项目的建议答辩。",
+        "完成计时模拟考试，逐项复习未掌握的目标。"
+      ]
+    },
+    {
+      "id": "aib-c01-14-day",
+      "label": "14 天练习计划",
+      "steps": [
+        "第 1–2 天：做诊断测验，学完入门课和方案匹配。",
+        "第 3–5 天：学完生成式 AI 适配、优先级排序和投资回报率，对比不同场景。",
+        "第 6–8 天：完成负责任的 AI、治理和准备度实验。",
+        "第 9–11 天：学习如何推动采用，起草综合项目的决策备忘录。",
+        "第 12–14 天：完成计时模拟考试，结合解析和关联课程复习错题。"
+      ]
+    }
+  ]
+}

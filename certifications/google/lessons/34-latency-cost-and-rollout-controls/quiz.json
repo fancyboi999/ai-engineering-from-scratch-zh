@@ -1,0 +1,78 @@
+{
+  "lesson": "34-latency-cost-and-rollout-controls",
+  "title": "延迟、成本、上下文缓存与发布控制",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "agent 每次请求都重发 4 万 token 的政策手册，延迟和花费居高不下。如何优化？",
+      "options": [
+        "将 HTTPS 改成不加密的 HTTP，加快握手",
+        "删除政策检查，把 prompt 缩到一句话",
+        "关闭 Cloud Monitoring 告警，避免超支时通知值班人员",
+        "对共用静态前缀启用 Gemini 上下文缓存"
+      ],
+      "correct": 3,
+      "explanation": "缓存稳定的大段前缀，可以减少每次重复处理输入所需的 token 费用和首个 token 延迟。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么轮次、token 和费用上限要由运行时中间件执行，而不能只写进系统 prompt？",
+      "options": [
+        "即使 agent 陷入循环，中间件也能强制终止",
+        "上下文缓存必须等失败二十轮后才会生效",
+        "没有中间件，Cloud Monitoring 就无法统计 HTTP 请求",
+        "Gemini 拒绝系统指令中出现任何数字"
+      ],
+      "correct": 0,
+      "explanation": "模型不一定每次都遵守 prompt，运行时的硬性检查才能在预算用尽时可靠终止循环。"
+    },
+    {
+      "stage": "check",
+      "question": "哪些标签能让财务和平台团队按企业客户追踪 Gemini 与工具的费用？",
+      "options": [
+        "css_theme 和 browser_viewport",
+        "tenant_id 和 agent_id",
+        "git_branch 和 local_hostname",
+        "font_size 和 cookie_banner"
+      ],
+      "correct": 1,
+      "explanation": "按租户与 agent 标记请求，有助于准确展示费用、设定配额并对异常消耗发出告警。"
+    },
+    {
+      "stage": "check",
+      "question": "10% 流量的灰度版让 p95 延迟和单次费用都变成三倍。怎样保护用户？",
+      "options": [
+        "停用 Cloud Trace 记录以节省容器 CPU",
+        "把灰度版的 max_turns_per_request 提到五十",
+        "触发自动回滚，把流量切回上一稳定版本",
+        "灰度版本接管全部流量，让平均值更稳定"
+      ],
+      "correct": 2,
+      "explanation": "把自动回滚与 Cloud Monitoring 的 SLO 告警关联，就不必等人手动切回旧版本。"
+    },
+    {
+      "stage": "post",
+      "question": "agent 调用下游 MCP 工具时，熔断器有什么作用？",
+      "options": [
+        "紧急发布修复时绕过预发布环境评测",
+        "工具返回 HTTP 403 时自动扩大 IAM 授权范围",
+        "清除 Gemini 缓存的政策手册",
+        "工具连续失败时切断连锁重试，避免故障扩大"
+      ],
+      "correct": 3,
+      "explanation": "反复失败后停止调用，既保护依赖服务，也避免耗尽 agent 的延迟预算。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么只监控 HTTP 5xx 发生率不够？",
+      "options": [
+        "循环重试可能已超出费用目标，却仍返回 HTTP 200",
+        "Cloud Run 容器崩溃时绝不返回 HTTP 5xx 状态码",
+        "Gemini 在 token 耗尽时只会返回 HTTP 418",
+        "Cloud Logging 不保留任何 HTTP 200 响应"
+      ],
+      "correct": 0,
+      "explanation": "即使最后状态码表示成功，过多重试也可能让服务又慢又贵。监控 p95 和单次成本才能发现这种退化。"
+    }
+  ]
+}

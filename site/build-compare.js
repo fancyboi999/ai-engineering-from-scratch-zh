@@ -43,11 +43,16 @@ const KINDS = {
     kicker: '对比',
     search: '对比',
     id: slug => slug,
-    indexTitle: 'AI 工程对比：该用哪个、什么时候用',
+    indexTitle: 'AI 工程对比：模型、工具与课程怎么选',
     indexHeading: 'AI 工程对比',
-    indexLede: '针对 AI 工具、技术和课程，并排回答“我该用哪个”。每页都有对比表，并列出讲授该主题的免费课程；概念与工具类对比还附有两边都能运行的代码。',
-    indexDescription: count => `${count} 篇 AI 工具、技术与课程的并排对比。每篇都有对比表和免费课程，概念与工具类对比还附两边的代码。`,
-    groups: [{ id: 'concepts', heading: '概念与工具' }, { id: 'courses', heading: '课程与学习路线' }],
+    indexLede: '把技术、工具和课程放在一起比较。概念与工具类对比还附有两套可运行的代码，换个输入，看看选择会不会跟着变。',
+    indexDescription: count => `${count} 篇 AI 工程对比，涵盖 RAG、微调、agent 和课程。概念与工具类对比还附有双方的示例代码。`,
+    picks: [
+      ['rag-vs-fine-tuning', 'RAG 与微调', '价格每周都变，就检索最新价目表。模型总把格式写错，先给它几个示例。'],
+      ['bm25-vs-vector-search', 'BM25 与向量检索', '先搜错误码，再用自己的话描述同一个错误。哪种方法两次都能找到解决办法？'],
+      ['precision-vs-recall', '精确率与召回率', '有八条告警报对了。除以所有告警数是精确率，除以实际事故总数是召回率。'],
+    ],
+    groups: [{ id: 'concepts', heading: '概念与工具' }, { id: 'courses', heading: '课程与学习路线', jump: '课程' }],
     more: '更多对比',
     all: '全部对比',
   },
@@ -60,10 +65,20 @@ const KINDS = {
     kicker: '实操指南',
     search: '实操指南',
     id: slug => slug.replace(/^how-to-(?=[a-z0-9])/, ''),
-    indexTitle: 'AI 工程实操指南：免费的分步学习路线',
+    indexTitle: 'AI 工程实操指南：RAG、agent 与机器学习',
     indexHeading: 'AI 工程实操指南',
-    indexLede: '每篇指南只回答一个问题，按步骤展开。每一步都标出讲授它的免费课程及其预计用时。',
-    indexDescription: count => `${count} 篇分步 AI 工程实操指南。每一步都标出讲授它的免费课程，附可运行的代码。`,
+    indexLede: '搭建第一个 agent，或排查 RAG 流水线的错误。运行 Python 示例，核对输出，再跟着每一步的免费课程深入学习。',
+    indexDescription: count => `${count} 篇免费 AI 工程指南。跟着 Python 示例和运行结果搭建 RAG 流水线、测试 AI agent、选择分类阈值。`,
+    picks: [
+      ['build-a-rag-pipeline', '根据文档回答问题', '给两种套餐设不同的退款期限。答出正确期限，再给出对应的原文。'],
+      ['evaluate-rag', '排查答错的原因', '给答错的问题换上正确段落，再问一次。先改检索还是先改生成？'],
+      ['test-an-ai-agent', '找出重复操作', '改一次预约。核对日历，再数数 agent 发出了几封邮件。'],
+    ],
+    groups: [
+      { id: 'start', heading: '入门实践', jump: '入门' },
+      { id: 'retrieval', heading: '检索与 RAG', jump: 'RAG' },
+      { id: 'evaluation', heading: '测试与评估', jump: '评估' },
+    ],
     more: '更多实操指南',
     all: '全部实操指南',
   },
@@ -552,6 +567,12 @@ function indexSections(kind, entries) {
   return groups.length > 1 ? groups : [{ id: 'all', heading: kind.all, members }];
 }
 
+function indexPicks(kind, entries) {
+  const hrefs = new Set(entries.map(entry => entry.href));
+  return kind.picks.map(([id, label, example]) => ({ href: `${kind.base}/${id}`, label, example }))
+    .filter(pick => hrefs.has(pick.href));
+}
+
 function indexPage(kind, entries, assets) {
   const sections = indexSections(kind, entries);
   const members = sections.flatMap(section => section.members);
@@ -559,12 +580,17 @@ function indexPage(kind, entries, assets) {
   const url = ORIGIN + kind.base;
   const crumbs = [{ name: '首页', href: '/' }, { name: kind.crumb, href: kind.base }];
   const description = kind.indexDescription(members.length);
+  const picks = indexPicks(kind, members);
+  const examples = picks.map(pick => `<li><a href="${pick.href}">${escapeHtml(pick.label)}</a><p>${escapeHtml(pick.example)}</p></li>`).join('');
+  const jumps = sections.map(section => `<a href="${kind.base}#${section.id}">${escapeHtml(section.jump || section.heading)} (${section.members.length})</a>`).join('');
   const item = entry => `<li><div><a href="${entry.href}">${escapeHtml(entry.data.title)}</a><p>${escapeHtml(entry.data.description)}</p>`
     + `<p class="hub-meta">更新于 <time datetime="${entry.data.updated}">${longDate(entry.data.updated)}</time></p></div></li>`;
   const lists = sections.map(section => `<section class="hub-section" aria-labelledby="${section.id}"><h2 id="${section.id}">${escapeHtml(section.heading)}</h2><ul class="hub-lessons">${section.members.map(item).join('')}</ul></section>`).join('');
   const links = others.map(other => `<a href="${other.base}">${other.all}</a>`).concat(['<a href="/catalog">课程目录</a>', '<a href="/glossary">术语表</a>']);
   const main = `<main id="main" class="hub-page cmp-page"><div class="container hub-wrap">${breadcrumbHtml(crumbs)}`
     + `<header class="hub-hero"><p class="hub-kicker">共 ${members.length} 篇</p><h1>${escapeHtml(kind.indexHeading)}</h1><p class="hub-lede">${escapeHtml(kind.indexLede)}</p></header>`
+    + (sections.length > 1 ? `<nav class="cmp-jumps" aria-label="跳到分组">${jumps}</nav>` : '')
+    + (examples ? `<ul class="cmp-picks" aria-label="实操示例">${examples}</ul>` : '')
     + lists
     + `<section class="hub-section" aria-labelledby="more"><h2 id="more">继续阅读</h2><p>${links.join(' · ')}</p></section></div></main>`;
   const jsonLd = [
@@ -663,6 +689,8 @@ function entryMarkdown(entry, context) {
 function indexMarkdown(kind, entries) {
   const sections = indexSections(kind, entries);
   const lines = [`# ${kind.indexHeading}`, '', `规范页面：${ORIGIN}${kind.base}`, '', kind.indexLede, ''];
+  const picks = indexPicks(kind, entries);
+  if (picks.length) lines.push(...picks.map(pick => `- [${pick.label}](${ORIGIN}${pick.href}) · ${pick.example}`), '');
   sections.forEach((section, index) => {
     if (sections.length > 1) lines.push(...(index ? [''] : []), `## ${section.heading}`, '');
     for (const entry of section.members) lines.push(`- [${entry.data.title}](${ORIGIN}${entry.href})：${entry.data.description} 更新于 ${longDate(entry.data.updated)}。`);

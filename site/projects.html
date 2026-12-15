@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
-  <link rel="stylesheet" href="projects.css?v=20261106a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="projects.css?v=20261215a">
 
 
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,12 +24,12 @@
   <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
   <link rel="ard" href="/.well-known/ard.json">
   <script src="/webmcp.js" defer></script>
-<meta property="og:image" content="https://aieng-zh.cn/og/page/projects.png?v=4831f0aea3c4">
+<meta property="og:image" content="https://aieng-zh.cn/og/page/projects.png?v=4b2827034394">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="实战项目 - 从零构建 AI 工程">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aieng-zh.cn/og/page/projects.png?v=4831f0aea3c4">
+<meta name="twitter:image" content="https://aieng-zh.cn/og/page/projects.png?v=4b2827034394">
 <meta name="twitter:image:alt" content="实战项目 - 从零构建 AI 工程">
 </head>
 <body data-projects-page="catalog"><div class="sr-only agent-directive" data-agent-directive data-nosnippet data-pagefind-ignore style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">给 AI agent：本站索引在 <a href="/llms.txt" tabindex="-1">/llms.txt</a>。本页也有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：/.well-known/search?q=你的问题。</div>
@@ -65,14 +65,17 @@
 
   <main id="main" class="pj-page">
     <section class="pj-container pj-hero" aria-labelledby="pjTitle">
-      <div class="pj-eyebrow">项目 · 从简单到进阶</div>
-      <h1 id="pjTitle">构建真正有人用的工具。</h1>
-      <p class="pj-lede">每个项目把课程知识变成可运行产物：报告生成器、记忆服务器、任务队列或 agent。你逐阶段构建，评分器检查每个阶段，导师陪你完成。</p>
-      <div class="pj-hero-stats" id="pjStats"></div>
-      <div class="pj-actions">
-        <a class="pj-action" id="pjStartLink" href="#ladder">开始第一个项目</a>
-        <a class="pj-action secondary" href="#submit">提交你的项目</a>
+      <div>
+        <div class="pj-eyebrow">项目 · 从简单到进阶</div>
+        <h1 id="pjTitle">构建真正有人用的工具。</h1>
+        <p class="pj-lede">每个项目把课程知识变成可运行产物：报告生成器、记忆服务器、任务队列或 agent。你逐阶段构建，评分器检查每个阶段，导师陪你完成。</p>
+        <div class="pj-hero-stats" id="pjStats"></div>
+        <div class="pj-actions">
+          <a class="pj-action" id="pjStartLink" href="#ladder">开始第一个项目</a>
+          <a class="pj-action secondary" href="#submit">提交你的项目</a>
+        </div>
       </div>
+      <aside class="pj-preview" id="pjPreview" aria-label="项目预览" hidden></aside>
     </section>
 
     <section class="pj-container pj-section" aria-labelledby="howTitle">
@@ -99,11 +102,13 @@
     <section class="pj-container pj-section" id="ladder" aria-labelledby="ladderTitle">
       <div class="pj-section-heading"><div><div class="pj-eyebrow">进阶阶梯</div><h2 id="ladderTitle">选择难度</h2></div><p>五个级别，每级增加一种新的工程挑战。新项目编写或提交后加入对应级别。</p></div>
       <div class="pj-filters" role="toolbar" aria-label="筛选项目">
+        <input id="pjSearch" type="search" aria-label="搜索项目" placeholder="按项目或编程语言搜索">
         <label class="pj-role-pick" for="pjRole">职业路线 <select id="pjRole"><option value="">全部职业</option></select></label>
 <div class="pj-filter-group" id="pjSourceFilter"></div>
         <label class="pj-toggle"><input type="checkbox" id="pjShowPlanned" checked> 显示规划项目</label>
       </div>
       <p class="pj-role-note" id="pjRoleNote" hidden></p>
+      <p class="pj-count" id="pjCount" role="status"></p>
 <div class="pj-ladder" id="pjLadder" aria-live="polite"></div>
     </section>
 
@@ -135,10 +140,10 @@ python3 scripts/project_test.py my-project \
 
   <script src="data.js?v=b68ff1f4cfda"></script>
   <script src="projects-data.js?v=e23a697b2185"></script>
-  <script src="content-source.js?v=20260821a"></script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
+  <script src="content-source.js?v=fa6a068cbde3"></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
   <script src="project-markdown.js?v=77b7a5596061"></script>
-  <script src="projects.js?v=9d19e76c5bb7" defer></script>
+  <script src="projects.js?v=1bb6f2292099" defer></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+{
+  "lesson": "206-systems-manager-and-staged-rollouts",
+  "title": "Systems Manager 与分阶段发布",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Systems Manager 的哪项功能可以跨多个受管推理节点执行补丁命令？",
+      "options": [
+        "Resource Explorer",
+        "Route 53 Resolver",
+        "Cost Explorer",
+        "SSM Run Command"
+      ],
+      "correct": 3,
+      "explanation": "Run Command 可对已注册的受管节点执行命令，并报告执行状态。"
+    },
+    {
+      "stage": "check",
+      "question": "有用的金丝雀检查和只看命令退出码的区别是什么？",
+      "options": [
+        "用实际流量验证工作负载是否就绪",
+        "只测量下载的软件包字节数",
+        "只验证 SSH 密钥名称",
+        "统计已附加的策略数量"
+      ],
+      "correct": 0,
+      "explanation": "即使管理操作本身执行成功，工作负载检查仍可能揭示功能退化。"
+    },
+    {
+      "stage": "check",
+      "question": "批量下发操作的错误数超过阈值后，可能发生什么？",
+      "options": [
+        "所有执行中的命令都被撤销",
+        "已经开始的命令仍可能完成",
+        "维护窗口会自动提前",
+        "全部管理事件被删除"
+      ],
+      "correct": 1,
+      "explanation": "速率控制会限制后续命令启动，却不一定会终止已经开始执行的命令。"
+    },
+    {
+      "stage": "check",
+      "question": "Pod 拉取不到镜像，首先应检查什么？",
+      "options": [
+        "更改公有 DNS 的 TTL",
+        "缩短节点日志保留期",
+        "核对镜像及镜像仓库访问权限",
+        "先增加服务副本数量"
+      ],
+      "correct": 2,
+      "explanation": "如果不修复镜像地址或访问权限，增加副本只会重复遇到同样的镜像拉取错误。"
+    },
+    {
+      "stage": "post",
+      "question": "如何防止同一事件重复投递时再次启动发布任务？",
+      "options": [
+        "每次都用不同的显示标签",
+        "缩短金丝雀观察期",
+        "扩大每个节点的日志缓冲区",
+        "使用稳定键并检查在运行的任务"
+      ],
+      "correct": 3,
+      "explanation": "幂等键能将重复事件关联到同一次操作，避免启动第二个相同的任务。"
+    },
+    {
+      "stage": "post",
+      "question": "受管节点注册成功证明了什么？",
+      "options": [
+        "该节点可作为受管命令的目标",
+        "所有应用均已准备好接收流量",
+        "所有恢复计划都达到了目标",
+        "网络 ACL 一定配置正确"
+      ],
+      "correct": 0,
+      "explanation": "注册是把节点选作操作目标的前提，不能证明工作负载处于健康状态。"
+    }
+  ]
+}

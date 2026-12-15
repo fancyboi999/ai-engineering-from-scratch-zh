@@ -1,0 +1,79 @@
+{
+  "lesson": "116-compute-purchasing",
+  "answerOrder": "balanced-shuffle",
+  "title": "计算资源采购",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "计划运行 GPU 评估任务，EC2 容量预留解决什么问题？",
+      "options": [
+        "单靠预留就获得承诺折扣",
+        "保证始终保留 Spot 容量",
+        "降低所有 AWS 服务的费用",
+        "确保指定规格的容量可用"
+      ],
+      "correct": 3,
+      "explanation": "容量预留让符合条件的容量可用，但预留本身并不保证能获得折扣。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种工作负载适合使用 Spot？",
+      "options": [
+        "必须持续在线的基线容量",
+        "有检查点且能重试的渲染任务",
+        "无法重试的同步请求",
+        "唯一的数据库写入实例"
+      ],
+      "correct": 1,
+      "explanation": "检查点能让工作负载在中断后恢复运行，而不是丢失所有进度。"
+    },
+    {
+      "stage": "check",
+      "question": "Savings Plan 最关键的义务是什么？",
+      "options": [
+        "仅在计划时段运行",
+        "接受所有空闲 Spot 容量",
+        "承诺每小时的支出额度",
+        "所有任务都使用固定实例"
+      ],
+      "correct": 2,
+      "explanation": "Savings Plans 通过对每小时符合条件的用量作出支出承诺来换取折扣。"
+    },
+    {
+      "stage": "check",
+      "question": "作出计算用量承诺前，应该先做什么？",
+      "options": [
+        "测量基线用量和容量余量",
+        "忽略内存和突发性能",
+        "不经测量就购买额外可用区的容量",
+        "先按最高预测值承诺"
+      ],
+      "correct": 0,
+      "explanation": "合理选型并估算常态基线用量，能避免为可能根本不会出现的用量作出承诺。"
+    },
+    {
+      "stage": "post",
+      "question": "哪种定价选项下，实例可能因容量被回收而中断？",
+      "options": [
+        "EC2 Spot Instances",
+        "Compute Savings Plan",
+        "AWS Budgets 通知",
+        "按需容量预留"
+      ],
+      "correct": 0,
+      "explanation": "Spot 容量可能被回收，因此工作负载必须能妥善应对中断。"
+    },
+    {
+      "stage": "post",
+      "question": "购买承诺后迁移工作负载，可能会有什么后果？",
+      "options": [
+        "所有服务都成为符合条件的 SKU",
+        "一部署就会使承诺到期",
+        "符合条件的每小时用量可能下降",
+        "容量自动翻倍且价格更低"
+      ],
+      "correct": 2,
+      "explanation": "工作负载迁移会改变符合条件的需求，让原来合理的支出承诺无法充分利用。"
+    }
+  ]
+}

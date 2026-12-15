@@ -1,0 +1,79 @@
+{
+  "lesson": "240-scs-c03-blueprint-and-study-plan",
+  "title": "SCS-C03 考纲与学习计划",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "当前 AWS 认证安全专项考试的代码是什么？",
+      "options": [
+        "SCS-C01",
+        "SCS-C03",
+        "SAP-C03",
+        "SCS-C02"
+      ],
+      "correct": 1,
+      "explanation": "据指南的版本对照附录，SCS-C03 于 2025 年 12 月 2 日取代 SCS-C02。"
+    },
+    {
+      "stage": "check",
+      "question": "SCS-C03 中哪个领域的权重最高？",
+      "options": [
+        "事件响应中的响应计划",
+        "安全基础与治理",
+        "身份与访问管理",
+        "检测与日志监控"
+      ],
+      "correct": 2,
+      "explanation": "身份与访问管理占计分内容的 20%，在六个领域中权重最高。"
+    },
+    {
+      "stage": "check",
+      "question": "SCS-C03 中有多少道题影响成绩？",
+      "options": [
+        "15",
+        "75",
+        "65",
+        "50"
+      ],
+      "correct": 3,
+      "explanation": "考试共 65 题，其中 50 道计分，15 道不计分且不会标明。"
+    },
+    {
+      "stage": "check",
+      "question": "补偿式评分对学习计划意味着什么？",
+      "options": [
+        "每个领域都要单独达到及格分数才算通过",
+        "不计分题会有标记，可以直接跳过",
+        "只按权重最高的两个领域判断是否通过",
+        "按总分决定是否通过，要覆盖各领域"
+      ],
+      "correct": 3,
+      "explanation": "只需总成绩达到及格线，因此广泛覆盖各领域、减少薄弱环节是更稳妥的策略。"
+    },
+    {
+      "stage": "post",
+      "question": "某题库采用“安全日志与监控”这一领域名。说明什么？",
+      "options": [
+        "沿用了 SCS-C02 的结构",
+        "只覆盖事件响应领域",
+        "采用最新的 SCS-C03 指南",
+        "它是官方样题集"
+      ],
+      "correct": 0,
+      "explanation": "该名称属于 SCS-C02，SCS-C03 已将相关内容重组为检测和事件响应。"
+    },
+    {
+      "stage": "post",
+      "question": "指南中的任务 5.3 属于哪个领域？",
+      "options": [
+        "身份与访问管理",
+        "数据保护",
+        "检测",
+        "基础设施安全"
+      ],
+      "correct": 1,
+      "explanation": "任务编号的第一位代表所属领域，第 5 领域就是数据保护。"
+    }
+  ]
+}

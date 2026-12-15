@@ -1,0 +1,78 @@
+{
+  "lesson": "180-data-store-selection",
+  "title": "按访问模式选择数据存储",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "初选存储时首先看什么？",
+      "options": [
+        "数据集的显示名称",
+        "服务的推出顺序",
+        "计费报表所在时区",
+        "负载的访问模式"
+      ],
+      "correct": 3,
+      "explanation": "实际有哪些读写操作，以及各自受到什么约束，决定了存储是否合适。"
+    },
+    {
+      "stage": "check",
+      "question": "要按可预测的键查找已算好的模型特征，适合选什么？",
+      "options": [
+        "Amazon DynamoDB",
+        "AWS Glue Data Catalog",
+        "Amazon Managed Grafana",
+        "Amazon Redshift Spectrum"
+      ],
+      "correct": 0,
+      "explanation": "DynamoDB 支持针对已知键发起定向读取，不必扫描整个数据集。"
+    },
+    {
+      "stage": "check",
+      "question": "需要跨实体的关系约束时，适合用什么？",
+      "options": [
+        "数据流序列检查点",
+        "关系型数据库引擎",
+        "目录爬网程序的历史",
+        "对象归档清单"
+      ],
+      "correct": 1,
+      "explanation": "如果需要关系型事务语义，应选择能落实这些约束的关系型引擎。"
+    },
+    {
+      "stage": "check",
+      "question": "偶尔对整理好的文件执行 SQL 查询，哪种方式合适？",
+      "options": [
+        "通过 IAM 管理服务角色",
+        "用 CloudTrail 查密钥策略",
+        "用 Athena 查询 S3 对象",
+        "用 SQS 读取事件记录"
+      ],
+      "correct": 2,
+      "explanation": "Athena 可以直接查询保存在 S3 中的结构化数据湖文件。"
+    },
+    {
+      "stage": "post",
+      "question": "这里的向量索引是什么？",
+      "options": [
+        "权威的隐私授权登记表",
+        "源数据的完整备份副本",
+        "不可变的生产者事件日志",
+        "可以根据源数据重建的表示"
+      ],
+      "correct": 3,
+      "explanation": "索引条目由源文本、元数据和相关版本生成，不能代替权威来源。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个存储专门面向分析型 SQL？",
+      "options": [
+        "Amazon Redshift",
+        "AWS Secrets Manager",
+        "AWS Transfer Family",
+        "Amazon EventBridge"
+      ],
+      "correct": 0,
+      "explanation": "Redshift 是专门为分析型 SQL 负载提供服务的托管数据仓库。"
+    }
+  ]
+}

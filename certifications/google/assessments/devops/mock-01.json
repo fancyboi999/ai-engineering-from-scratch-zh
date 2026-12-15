@@ -1,0 +1,1012 @@
+{
+  "id": "google-devops-mock-01",
+  "version": 1,
+  "track": "google-devops",
+  "kind": "mock",
+  "title": "Professional Cloud DevOps Engineer 全真模拟考试",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "devops-mock-001",
+      "domain": "delivery",
+      "objective": "为应用、基础设施和机器学习制品构建带触发和审批机制的流水线",
+      "type": "single",
+      "prompt": "Cloud Build 测试的推理容器打包了分词器和模型权重。流水线应把什么传给发布步骤？",
+      "options": [
+        "仓库的 latest 标签",
+        "构建节点的主机名",
+        "不可变的镜像摘要",
+        "测试时的分支名"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "镜像摘要能精确标识通过测试的那份二进制内容，标签或分支却可能移动。按摘要发布，才能防止标签变更后悄悄换成另一个镜像。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-002",
+      "domain": "observability",
+      "objective": "为服务和智能体埋点并采集遥测数据",
+      "type": "single",
+      "prompt": "内部 RAG 门户夜间无人访问，但运维人员需要在早晨用户开始提问前发现登录故障。哪种信号合适？",
+      "options": [
+        "模拟登录流程的合成监控",
+        "记录编译时长的构建日志指标",
+        "只对真实流量采样的跟踪记录",
+        "每小时部署完成的次数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "即使没有用户发起请求，主动探测也能产生监控信号。若只采样真实请求，在无人尝试登录时就无法发现登录服务中断。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-003",
+      "domain": "governance",
+      "objective": "设计组织的资源层次结构、网络、IAM 和数据驻留方案",
+      "type": "single",
+      "prompt": "各模型服务团队自行发布推理版本，中央团队负责管理推理和检索子网。网络应如何组织？",
+      "options": [
+        "每个应用使用独立的中转网关",
+        "每个应用提供一个公开端点",
+        "让各团队独立管理的网络两两对等互连",
+        "在共享 VPC 宿主项目中建子网"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "共享 VPC 把集中管理子网的职责和服务项目中的部署职责分开。应用团队可以部署服务而不用接管子网，独立网络之间做对等互连仍会分散管理权。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-004",
+      "domain": "reliability",
+      "objective": "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+      "type": "single",
+      "prompt": "RAG 的服务目标要求在规定延迟内给出有依据的答案。一个窗口有 100,000 次符合条件的请求，成功率目标为 99.9%。最多允许多少次失败？",
+      "options": [
+        "100 次",
+        "1,000 次",
+        "5,000 次",
+        "10 次"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "允许失败的比例为 1 − 99.9% = 0.001，乘以 100,000 得到 100 次。计算这个窗口的错误预算时，只计入服务水平指标定义涵盖的请求。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-005",
+      "domain": "optimization",
+      "objective": "收集工作负载利用率、性能和优化建议等证据",
+      "type": "single",
+      "prompt": "候选推理版本花费 60 美元得到 300 条被采纳的回答，稳定版花费 80 美元得到 500 条。哪项判断正确？",
+      "options": [
+        "两者单位成本相同",
+        "这两个窗口缺少可用的成本指标",
+        "候选版每次成功的成本更高",
+        "候选版每次成功的成本更低"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "候选版每条有效回答要 0.20 美元，基线只需 0.16 美元。总支出虽低，单位成本却更高。只看总费用，会误以为完成量更少且单次更贵的版本更好。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-006",
+      "domain": "delivery",
+      "objective": "为应用、基础设施和机器学习制品构建带触发和审批机制的流水线",
+      "type": "single",
+      "prompt": "索引基础设施变更和新版推理容器由不同的人审批。应如何设置触发器？",
+      "options": [
+        "在一个自动批准的任务中执行两项变更",
+        "分开触发基础设施计划和应用构建",
+        "每次提交源码都应用基础设施变更",
+        "等生产变更成功后再开始构建"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "拆分触发器能让不同类型的变更分别走规定的审核流程，避免批准应用代码变更时，连带授权了基础设施变更。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-007",
+      "domain": "observability",
+      "objective": "为服务和智能体埋点并采集遥测数据",
+      "type": "single",
+      "prompt": "运维人员需要从提供向量服务的受支持 Compute Engine 虚拟机采集进程及主机遥测数据。应使用哪个组件？",
+      "options": [
+        "在相关虚拟机群中安装 Ops Agent",
+        "用 Artifact Registry 扫描虚拟机镜像",
+        "用 Cloud KMS 记录应用发布签名",
+        "用 Cloud Deploy 验证应用部署目标"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ops Agent 能采集客户机系统的指标和日志，部署与镜像扫描服务没有这种功能。应在受监控虚拟机上安装采集器，并确认数据到达监控项目。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-008",
+      "domain": "governance",
+      "objective": "使用声明式工具和自动化流程管理基础设施",
+      "type": "single",
+      "prompt": "RAG 文档元数据库只改了 Terraform 资源地址，变更预览却显示要替换数据库。评审人员应先调查什么？",
+      "options": [
+        "账单导出中是否还有旧标识",
+        "能否迁移状态地址保留原库",
+        "能否单独应用标签变更",
+        "新子网是否有空闲容量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "仅仅更改资源地址，也可能让 Terraform 看起来要先销毁再新建。批准替换前，应先检查能否迁移状态中的地址以保留原数据库。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-009",
+      "domain": "reliability",
+      "objective": "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+      "type": "single",
+      "prompt": "使用模型的结账端点必须在 350 毫秒内返回可用的排序结果并完成结账。哪项 SLI 最能反映这个目标？",
+      "options": [
+        "符合条件的请求中，350 毫秒内得到可用排序的比例",
+        "符合条件的请求中，350 毫秒内完成结账的比例",
+        "已完成结账的请求中，350 毫秒内得到可用排序的比例",
+        "符合条件的请求中，350 毫秒内既得到可用排序又完成结账的比例"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只有端到端用时不超过 350 毫秒且同时完成两项任务，才算成功。分母必须包含所有符合条件的请求，包括结账失败的请求。只看一个步骤或排除失败样本都会高估成功率。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-010",
+      "domain": "optimization",
+      "objective": "收集工作负载利用率、性能和优化建议等证据",
+      "type": "single",
+      "prompt": "推荐工具标记了一台很少使用的虚拟机，它原本是为恢复模型推理端点预留的。负责人应先确认什么？",
+      "options": [
+        "能否降低这条告警的严重级别",
+        "磁盘标签是否与常规机群一致",
+        "恢复职责和实测容量需求",
+        "能否缩短资源名称"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "如果故障恢复必须用到这台虚拟机，利用率低并不代表浪费。删除或降低规格之前，应先核实恢复要求和演练中测得的容量需求。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-011",
+      "domain": "delivery",
+      "objective": "为应用、基础设施和机器学习制品构建带触发和审批机制的流水线",
+      "type": "single",
+      "prompt": "模型训练流水线应在获批的数据集到达时运行，而不是每次修改界面都运行。应由什么触发？",
+      "options": [
+        "界面仓库中的常规分支推送",
+        "容器收到第一条线上推理请求",
+        "获批数据集版本到达的事件",
+        "端点流量百分比变化"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "让触发器绑定到指定的不可变输入，训练记录才会明确指向获批的数据版本。端点或界面出现活动，并不意味着有新的数据集通过了审核。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-012",
+      "domain": "observability",
+      "objective": "为服务和智能体埋点并采集遥测数据",
+      "type": "single",
+      "prompt": "agent 负责人要监控工具超时，又不想收集 prompt。应该上报什么？",
+      "options": [
+        "按原始用户标识区分的时间序列",
+        "汇总的工具调用结果和执行延迟",
+        "在导出的审计记录中写入全部 prompt",
+        "每次工具调用的完整输入和回复"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "有限的运行指标就能反映超时情况，无需保留与判断无关的输入。记录 prompt 和逐用户标签既增加隐私风险和时间序列数量，也无助于判断超时。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-013",
+      "domain": "governance",
+      "objective": "为云、混合云和多云环境设计 CI/CD 架构",
+      "type": "single",
+      "prompt": "数据中心的构建节点负责生成重排模型的推理容器，之后要发布到多个云环境。怎样把构建证据与实际部署对应起来？",
+      "options": [
+        "在每个生产节点上从源码重新构建",
+        "按需向各目标导入带标签的镜像",
+        "按同一个已验证的镜像摘要发布",
+        "让各目标自行验证可变标签"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "无论部署系统和目标环境如何不同，统一引用不可变的镜像摘要，才能保证每个目标使用的都是通过测试的同一份产物。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-014",
+      "domain": "reliability",
+      "objective": "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+      "type": "single",
+      "prompt": "RAG 端点的服务目标为 99.9%，允许错误回答率为 0.1%。某短时间窗口内错误回答率达到 1%。错误预算消耗速度是允许速度的几倍？",
+      "options": [
+        "10 倍",
+        "100 倍",
+        "0.1 倍",
+        "2 倍"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "消耗速率倍数等于实际失败率除以允许失败率，即 1% ÷ 0.1% = 10。在流量相近的情况下，预算的消耗速度会达到允许速度的十倍。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-015",
+      "domain": "optimization",
+      "objective": "通过 FinOps、定价方案和针对不同工作负载的调整优化成本",
+      "type": "single",
+      "prompt": "RAG 团队有在线推理池和能保存检查点的批量向量任务队列。哪种工作最适合 Spot 虚拟机？",
+      "options": [
+        "中断后无法继续的定时任务",
+        "每次按需启动都必须成功的备用实例",
+        "能从检查点恢复进度的工作进程",
+        "单个对延迟要求严格的支付端点"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Spot 容量可能被中断，适合能保存进度和重试的任务。应准备重试所需的容量和从持久化检查点重启的办法，不要假定进程会一直运行。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-016",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "生产审批记录明确写了包含模型权重的推理镜像摘要，但后来重建生成了不同的摘要。交付流程该怎么做？",
+      "options": [
+        "源码 SHA 一致就沿用原审批",
+        "重新给新镜像打上已批准的标签",
+        "重新验证并审批新摘要对应的镜像",
+        "只要镜像仓库没变就发布候选版"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "审批针对的是已测试的那份产物。源码版本或镜像仓库相同，不代表字节内容一致。重新打标签只能改名称，不能让旧镜像的测试证据自动适用于新镜像。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-017",
+      "domain": "observability",
+      "objective": "分析、关联、脱敏、路由和保留日志与链路追踪记录",
+      "type": "single",
+      "prompt": "医疗 RAG 服务记录结构化检索事件，政策禁止导出的日志数据集含有患者标识。应在哪个环节落实限制？",
+      "options": [
+        "每月清空一次查询结果缓存",
+        "复制记录前遮蔽禁止导出的字段",
+        "在事故响应看板中隐藏这些列",
+        "关闭涉及隐私日志字段的呼叫告警"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "在采集时或经批准的导出前处理环节脱敏，能避免下游收到患者信息。记录一旦复制到目的地，只在界面过滤就无法去掉已存下的数据。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-018",
+      "domain": "governance",
+      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "type": "single",
+      "prompt": "检索服务的预发布触发器使用了生产部署者身份。怎样降低预发布变更影响生产索引的风险？",
+      "options": [
+        "要求预发布和生产共用项目",
+        "部署身份独立，按目标授权",
+        "给构建节点授予权限更广的自定义角色",
+        "允许两边的部署者相互模拟身份"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "独立身份和限定范围的权限能让预发布触发器即使配置错误，也无法获得生产访问权。扩大角色权限只会加重这种错误的后果，无法形成独立隔离。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-019",
+      "domain": "reliability",
+      "objective": "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+      "type": "single",
+      "prompt": "客服团队需要一份文件，明确可用性低于承诺时应给客户多少服务抵扣额度。该看什么？",
+      "options": [
+        "服务等级协议（SLA）",
+        "内部错误预算策略",
+        "事故响应手册",
+        "服务水平指标（SLI）"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SLA 规定对外承诺和未达标时的补偿方式，SLI 用来衡量是否兑现了承诺。发布冻结等内部响应机制由内部策略管理，不必写进这份协议。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-020",
+      "domain": "optimization",
+      "objective": "通过 FinOps、定价方案和针对不同工作负载的调整优化成本",
+      "type": "single",
+      "prompt": "使用加速器的推理服务已有实测基础负载，但季节性峰值难以确定。哪种成本方案能避免承诺过多用量？",
+      "options": [
+        "只为稳定的基础用量签订用量承诺",
+        "按历史最高峰签订用量承诺",
+        "预测需求前先把最低实例数翻倍",
+        "将整项服务迁到 Spot 虚拟机"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "长期稳定的用量适合做承诺，不确定的峰值则不宜变成长期义务。在确认额外需求会持续之前，超出基础负载的部分应使用灵活容量。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-021",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "模型灰度版接收了 40 个请求，尚无失败。发布条件要求至少 1,000 个请求且推理 p95 达标。应怎样处理？",
+      "options": [
+        "重启稳定版服务以便对比",
+        "仅凭错误数判定 p95 达标",
+        "维持流量占比，继续收集证据",
+        "既然没有错误，就扩大流量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "40 个请求没有失败，既达不到规定的样本量，也不能证明 p95 达标。应保持有限流量，直到证据齐全，不要看了早期结果就修改评审标准。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-022",
+      "domain": "observability",
+      "objective": "分析、关联、脱敏、路由和保留日志与链路追踪记录",
+      "type": "single",
+      "prompt": "一条 RAG 请求经过检索、重排和生成，整体响应很慢。什么证据最能看出这条请求的时间花在哪里？",
+      "options": [
+        "包含关联子片段的分布式跟踪记录",
+        "三个服务汇总后的平均 CPU 利用率",
+        "整个组织的所有警告列表",
+        "各服务本周的部署次数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "同一条链路中的跟踪片段能展示各步骤耗时和父子关系，汇总指标做不到。一定要匹配同一个跟踪标识，避免被其他请求中的慢步骤误导。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-023",
+      "domain": "governance",
+      "objective": "初始化开发环境，规范 AI 辅助工具的使用",
+      "type": "single",
+      "prompt": "工程师希望每台托管工作站都使用相同且获批的 IDE 和云工具。平台团队应分发什么？",
+      "options": [
+        "供所有员工写入的生产镜像",
+        "预装获批工具的固定版工作站镜像",
+        "共享的管理员终端会话",
+        "不锁定版本、总是安装最新版的说明"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "锁定镜像版本能为所有工作站提供可复现的基线，并让团队有计划地审核工具升级。共享可写工作站或不固定版本，都会增加复现和审计环境的难度。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-024",
+      "domain": "reliability",
+      "objective": "管理服务生命周期、容量、配额与自动伸缩",
+      "type": "single",
+      "prompt": "RAG 端点预计每秒收到 1,000 个请求，配额为每秒 2,000 个，检索数据库却在每秒 750 个时达到饱和。运维人员该怎么做？",
+      "options": [
+        "高峰前解决实测发现的瓶颈",
+        "提高配额，跳过再次压测",
+        "把配额调低到预测用量",
+        "提高 SLO 指标来弥补容量缺口"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "实测吞吐量受数据库而非配额限制，应先修复瓶颈并重新压测。等实测上限超过需求后，再核实配额和扩缩容策略仍允许达到该吞吐量。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-025",
+      "domain": "optimization",
+      "objective": "通过 FinOps、定价方案和针对不同工作负载的调整优化成本",
+      "type": "single",
+      "prompt": "agent 输入中反复带上历史内容，导致成本增长。哪项实验保留了有效的质量约束？",
+      "options": [
+        "删减重复上下文并测任务成功率",
+        "不检查质量就删除全部历史记录",
+        "无限次重试以提高准确率",
+        "所有调用都换成可用的最大模型"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "缩短输入可能省钱，但也可能降低任务成功率或增加重试，抵消节省的费用。比较单位成本时应一起记录完成质量，避免把效果下降看成成本优化。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-026",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "索引元数据迁移要删除一列，稳定版检索程序还在读取它。新旧版本并存期间怎样保证回滚安全？",
+      "options": [
+        "删列时提高请求重试次数",
+        "让旧版本使用候选镜像的标签",
+        "让两个版本都连接全新的空数据库",
+        "先扩展表结构，之后再移除旧列"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "先扩展、后收缩的迁移方式，可以让两个版本在回滚窗口内都兼容。只有不再需要回滚到依赖该字段的旧版时，才能删除旧列。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-027",
+      "domain": "observability",
+      "objective": "分析、关联、脱敏、路由和保留日志与链路追踪记录",
+      "type": "single",
+      "prompt": "安全团队要把已批准并脱敏的模型推理审计日志实时发送给外部使用方。哪种路由方式合适？",
+      "options": [
+        "用告警邮件逐条转发匹配的日志内容",
+        "向使用方共享一张 p95 图表",
+        "用过滤接收器导出到 Pub/Sub 主题",
+        "每批日志都启动一次 Cloud Deploy 发布"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "接收器负责筛选符合条件的日志，Pub/Sub 为获授权的订阅者提供实时数据流。应限定可访问的主题和订阅权限，而不是让告警任意转发日志内容。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-028",
+      "domain": "governance",
+      "objective": "设计组织的资源层次结构、网络、IAM 和数据驻留方案",
+      "type": "single",
+      "prompt": "部署身份有权为模型评估数据集创建存储资源，策略却拒绝了指定位置。运维人员应查哪里？",
+      "options": [
+        "继承并生效的组织策略",
+        "结算账号的预算通知收件人",
+        "工作负载的自动扩缩容事件历史",
+        "项目的网络出站用量报告"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "IAM 允许创建资源，并不能绕过从上级继承的位置限制。应核对组织或文件夹策略，改选获批位置，而不是扩大角色权限。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-029",
+      "domain": "reliability",
+      "objective": "管理服务生命周期、容量、配额与自动伸缩",
+      "type": "single",
+      "prompt": "GKE 的 HPA 请求增加推理 Pod，但 Pod 一直处于 Pending 状态，事件显示没有合适的加速器节点容量。应优先关注哪一层？",
+      "options": [
+        "Cloud Billing 账单导出和预算负责人",
+        "容器镜像标签和仓库命名",
+        "应用日志保留时长",
+        "节点资源供应和调度约束"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "HPA 已经请求增加副本，问题在于调度器无法为其找到可用节点。应核查节点约束，以及节点自动扩缩容能否提供所需的加速器容量。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-030",
+      "domain": "optimization",
+      "objective": "通过 FinOps、定价方案和针对不同工作负载的调整优化成本",
+      "type": "single",
+      "prompt": "提高 Cloud Run 的推理并发度后，每条被采纳回答的成本下降，但 p95 超过目标。团队该怎么办？",
+      "options": [
+        "不比较结果，直接提高最小实例数",
+        "暂停推广，测试较低的并发设置",
+        "停用 p95 指标，只关注平均延迟",
+        "账单变小了，直接上线"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "成本降低不能抵消尾延迟不达标的问题。应选择可回退的配置，同时检验两项指标。较小幅度的并发提升可能保留部分成本收益，又不过度增加排队延迟。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-mock-031",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "推理服务的二进制文件已部署，但大多数租户暂时不能启用新的检索策略。什么机制能直接按租户控制启用范围？",
+      "options": [
+        "检查租户级功能开关",
+        "增加服务的最小实例数",
+        "为每个目标租户重建一次镜像",
+        "把所有租户都切到绿色环境"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "功能开关将部署可执行文件与启用新行为分开，还能指定生效群体。即使租户使用同一发布版本，也可以只让部分租户启用新策略。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-032",
+      "domain": "observability",
+      "objective": "管理仪表盘、指标、可采取行动的告警和通知路由",
+      "type": "single",
+      "prompt": "RAG 延迟短时升高触发了值班呼叫，随后自行恢复。怎样减少噪声，同时保留紧急的 SLO 风险告警？",
+      "options": [
+        "保持告警不变，只提高 SLO 目标",
+        "每个失败请求都发一次通知",
+        "结合短长窗口看错误预算消耗速率",
+        "把所有告警汇入每周账单报告"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "多窗口策略同时看眼前的严重程度和持续时间，避免短暂波动反复打扰值班人员。应按响应紧迫性选择窗口，周报不能替代故障告警。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-033",
+      "domain": "governance",
+      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "type": "single",
+      "prompt": "团队在 GKE 上为每次改动创建临时模型评估环境，闲置环境却越来越多。哪项控制能解决资源残留？",
+      "options": [
+        "用共享的生产身份创建所有命名空间",
+        "明确每个环境的到期日和清理人",
+        "专门为临时环境增加一个文件夹",
+        "提高整个机群允许的最大节点数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "明确到期时间、清理负责人和具体回收动作，才能让环境按时销毁并释放容量。整理清单或提高容量上限都不会移除闲置环境。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-034",
+      "domain": "reliability",
+      "objective": "管理服务生命周期、容量、配额与自动伸缩",
+      "type": "single",
+      "prompt": "一台旧工作节点在看板上没有流量，却仍处理每月一次的结算任务。退役前应满足什么条件？",
+      "options": [
+        "立即缩容到零并丢弃日志",
+        "永远保留，但不登记负责人",
+        "下次工作时间检查后就移除",
+        "核实完整任务周期内的依赖"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "退役时要考虑低频使用方。观察窗口若不包含月度任务，很容易误判资源无人使用。移除前要确认结算任务已迁走或能安全完成。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-035",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "推理镜像要在模型副本上滚动更新，不额外维持两套完整基础设施。哪项兼容性检查最重要？",
+      "options": [
+        "两套服务使用毫无关联的数据存储",
+        "所有副本能在同一瞬间更新",
+        "新旧副本可以同时提供服务",
+        "稳定版和候选版标签完全一致"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "滚动更新期间新旧版本会暂时共存，下游接口约定和状态都要兼容。共享数据结构或协议的变更，必须允许两个版本同时接收线上流量。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-036",
+      "domain": "observability",
+      "objective": "管理仪表盘、指标、可采取行动的告警和通知路由",
+      "type": "single",
+      "prompt": "值班人员想判断两次推理服务发布中是否有一次导致检索错误增加。看板怎样分组最有用？",
+      "options": [
+        "每个请求 ID 单独一条指标序列",
+        "汇总所有项目的错误总数",
+        "按源码分支汇总构建耗时",
+        "按部署版本展示错误率和请求量"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "版本标签能区分每次变更，请求量则为错误率提供背景。结合两者，值班人员可以区分单个版本退化与整个服务流量变化。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-037",
+      "domain": "governance",
+      "objective": "初始化开发环境，规范 AI 辅助工具的使用",
+      "type": "single",
+      "prompt": "助手需要查看生产资源清单以起草变更，但写入审批权必须留给运维人员。怎样设计 MCP 访问权限？",
+      "options": [
+        "双方共用一个可写的运维工具",
+        "给助手共享部署令牌",
+        "只要附上差异清单就允许修改",
+        "只开放限定范围的只读工具"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只读工具足以支持规划，又不会赋予助手修改生产环境的能力。提出变更不等于获批执行，不能因为有差异清单就跳过运维人员的审批决定。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-038",
+      "domain": "reliability",
+      "objective": "通过流量控制、容量调整或回滚缓解故障",
+      "type": "single",
+      "prompt": "推理发布后只有候选版表现变差，兼容的稳定版仍正常。怎样最快减小影响？",
+      "options": [
+        "暂时调高延迟告警阈值",
+        "停止放量并将流量切回稳定版",
+        "提高灰度流量以扩大样本量",
+        "用相同 SHA 再触发一次候选构建"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "稳定版是现成的恢复路径。应保留故障证据，切回流量后对比受影响的同一项 SLI，确认用户侧表现确实恢复。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability",
+        "certifications/google/lessons/119-devops-release-capstone"
+      ]
+    },
+    {
+      "id": "devops-mock-039",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "某候选模型的 HTTP 延迟达标，但被采纳的推荐明显减少。哪项信号应阻止继续放量？",
+      "options": [
+        "暂存区保存的产物数量",
+        "灰度用户群体的推荐采纳率",
+        "源码触发器上次运行的时间",
+        "容器在目标环境中成功启动"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "推理进程运行正常不能证明模型表现合格。发布关卡还应纳入可与基线对比的产品质量指标，例如灰度组的推荐采纳率。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-mock-040",
+      "domain": "observability",
+      "objective": "排查基础设施、交付、应用和遥测问题",
+      "type": "single",
+      "prompt": "发布后推理指标看板立即停止显示数据，但请求日志仍在产生。运维人员应检查什么？",
+      "options": [
+        "再部署一次能否清除旧信号",
+        "候选版是否仍在上报预期指标",
+        "目标结算项目是否配置了导出",
+        "能否丢弃之前的错误预算"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "有流量却没指标，可能是埋点或数据接入出现问题，并不代表服务健康。应确认预期指标确实被上报且被监控系统接收，再解释看板上的空白。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-041",
+      "domain": "governance",
+      "objective": "设计组织的资源层次结构、网络、IAM 和数据驻留方案",
+      "type": "single",
+      "prompt": "平台团队想让使用方访问私有推理服务，又不想打通双方的整个网络。哪种方案合适？",
+      "options": [
+        "与每个使用方的网络建立 VPC 对等互连",
+        "把两个应用移到共享的公网子网",
+        "为每个使用方新建一个区域级公网地址",
+        "通过 Private Service Connect 发布服务"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Private Service Connect 可以向私有端点发布服务，不必建立通用网络对等互连。服务提供方能把访问边界限定在具体服务，而不是接入每个客户端的整个网络。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-mock-042",
+      "domain": "reliability",
+      "objective": "通过流量控制、容量调整或回滚缓解故障",
+      "type": "single",
+      "prompt": "两个 RAG 版本同时变慢，共用的检索数据库已饱和。事故负责人应优先考虑什么？",
+      "options": [
+        "立即废弃最近一次部署的产物",
+        "增加候选版的流量以便再次采样",
+        "保持数据库负载不变，重新部署稳定版",
+        "削减非必要数据库负载，验证恢复"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "共享瓶颈不会随版本切换自动消失。应针对实测故障，在受控范围内减少数据库负载。两个版本共用数据库，只在它们之间切流并不能减轻数据库压力。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-mock-043",
+      "domain": "delivery",
+      "objective": "管理流水线配置、机密、密钥和短期凭据",
+      "type": "single",
+      "prompt": "托管 CI 节点要把推理镜像发布到 Google Cloud，又不能下载密钥。该用什么？",
+      "options": [
+        "在节点使用的代码仓库中保存 JSON 账号密钥",
+        "在工作流中使用长期浏览器用户令牌",
+        "所有项目共用不受限制的构建 agent",
+        "配置受限的工作负载身份联合提供方"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "身份联合可以把可信外部身份声明换成短期访问权，并按仓库或工作流限制范围。通过属性条件，即使凭据本身有效，也能拒绝未获批准的工作流。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-044",
+      "domain": "observability",
+      "objective": "排查基础设施、交付、应用和遥测问题",
+      "type": "single",
+      "prompt": "跟踪记录显示，只有文档搜索路由上的向量存储步骤特别慢。怎样判断存储服务是否普遍变慢？",
+      "options": [
+        "比较无关项目中的错误数量",
+        "查询最近一次构建成功的时间",
+        "只提高另一个区域的采样率",
+        "对照同一路由的快慢请求链路"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "固定端点和版本，对比同一路由的跟踪记录，才能判断是特定请求的重试或输入导致延迟，还是更广泛的依赖变慢，并估算存储步骤占了多少时间。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-045",
+      "domain": "delivery",
+      "objective": "管理流水线配置、机密、密钥和短期凭据",
+      "type": "single",
+      "prompt": "推理容器只在启动后才需要检索数据库的密码。流水线应该怎样提供密码？",
+      "options": [
+        "编码后写入镜像中的启动脚本",
+        "写进部署注解，供运维人员查看",
+        "让权限受限的运行时身份读取 Secret Manager",
+        "作为 Docker 构建参数传入，之后再删除"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "运行时读取可以避免密码进入构建日志和镜像历史。只给运行身份授予读取这一项密文的权限，不要让密码值出现在构建上下文中。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-046",
+      "domain": "observability",
+      "objective": "排查基础设施、交付、应用和遥测问题",
+      "type": "single",
+      "prompt": "应用启动探针正常，推理请求却在模型上线后才开始失败。什么证据有助于区分推理服务错误和发布失败？",
+      "options": [
+        "比较目标项目标签与结算名称",
+        "对照版本、发布状态和请求日志",
+        "比较最近五次构建的测试套件数量",
+        "按开发者比较工作站镜像版本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "发布状态说明哪些产物到了目标环境，按版本查看请求日志则能看出哪个版本实际出错。若系统记录了发布但新版尚未接收用户请求，两类证据缺一不可。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-mock-047",
+      "domain": "delivery",
+      "objective": "管理流水线配置、机密、密钥和短期凭据",
+      "type": "single",
+      "prompt": "模型交付团队需要管理用于签名的加密密钥，并非保存检索数据库密码。应使用哪项服务？",
+      "options": [
+        "Artifact Registry 元数据",
+        "Cloud Parameter Manager",
+        "Cloud Certificate Manager",
+        "Cloud Key Management Service"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud KMS 用于管理加密密钥和执行签名。其他服务分别负责制品、配置或证书。运行时密码应作为机密信息管理，不能与签名密钥混用。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-048",
+      "domain": "delivery",
+      "objective": "通过扫描、来源追溯、证明和环境 IAM 保障软件供应链安全",
+      "type": "single",
+      "prompt": "镜像仓库扫描器已报告推理镜像存在漏洞，但发布仍能进入受支持的目标环境。哪项措施能在部署准入时主动阻断？",
+      "options": [
+        "强制执行 Binary Authorization 证明策略",
+        "每晚汇总 Cloud Audit Logs 报告",
+        "启用构建完成通知 webhook",
+        "在看板发布各仓库的漏洞总数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "扫描只提供证据，强制执行的准入策略才决定哪些产物可以部署。告警或报告有助于运维人员排查，却不会在准入时自动执行决定。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-049",
+      "domain": "delivery",
+      "objective": "通过扫描、来源追溯、证明和环境 IAM 保障软件供应链安全",
+      "type": "single",
+      "prompt": "审核人员要查明包含权重的推理镜像由哪些源文件和哪个构建器生成。哪项记录能回答？",
+      "options": [
+        "显示部署次数的图表",
+        "注明发布负责人的审批记录",
+        "列明产物和输入的构建来源证明",
+        "列出构建器 IP 的防火墙流量日志"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "构建来源证明把产物摘要与具体源码和构建过程关联起来。仅有审批记录或网络事件，无法确定镜像从哪些输入构建而来。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-mock-050",
+      "domain": "delivery",
+      "objective": "通过扫描、来源追溯、证明和环境 IAM 保障软件供应链安全",
+      "type": "single",
+      "prompt": "怎样分配权限，才能防止遭入侵的推理构建步骤直接审批或上线生产变更？",
+      "options": [
+        "流水线各环境共用一个所有者角色",
+        "分离构建、证明及生产部署职责",
+        "用源码提交者作为运行时身份",
+        "给构建节点授予生产部署角色"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "职责独立且权限有限，才能限制构建节点可以改什么、能为哪些结果背书。生产审批和验证必须独立完成，不应将对应凭据共享给任意构建步骤。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    }
+  ]
+}

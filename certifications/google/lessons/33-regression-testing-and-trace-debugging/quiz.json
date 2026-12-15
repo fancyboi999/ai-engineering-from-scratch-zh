@@ -1,0 +1,78 @@
+{
+  "lesson": "33-regression-testing-and-trace-debugging",
+  "title": "回归测试、OpenTelemetry 追踪与 CI 门禁",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "agent 的问题解决率一夜之间下降 12%，工程师应先查什么？",
+      "options": [
+        "公开文档门户渲染时使用的 CSS 字体颜色",
+        "笔记本中设置的模型温度",
+        "Cloud Trace 中的分布式追踪记录",
+        "不看日志，直接动手重写全部系统 prompt"
+      ],
+      "correct": 2,
+      "explanation": "端到端追踪可以区分故障来自检索、模型、工具，还是底层运行环境。"
+    },
+    {
+      "stage": "check",
+      "question": "向 Cloud Trace 和 Cloud Logging 导出 prompt 与工具数据前，必须做什么？",
+      "options": [
+        "从全部 span 中删除数值型延迟字段",
+        "把每份客户 PDF 转为 base64 写进 span 标签",
+        "给每一跳随机生成追踪 ID，隐藏调用关系",
+        "在导出器内清理个人身份信息，并移除请求中的认证头"
+      ],
+      "correct": 3,
+      "explanation": "去除敏感个人信息和认证头，可避免把客户数据或访问凭据泄露到可观测性后端。"
+    },
+    {
+      "stage": "check",
+      "question": "如何防止已经确认的生产故障在后续版本中重现？",
+      "options": [
+        "把匿名回归测试加入阻断式 CI 检查",
+        "把完整客户对话原样粘贴进 README",
+        "交付紧张时停用自动检查",
+        "每二十四小时重启一次 Cloud Run 容器"
+      ],
+      "correct": 0,
+      "explanation": "把故障提炼成匿名案例，交给 Cloud Build 在合并前强制验证，既保护隐私又能发现回归。"
+    },
+    {
+      "stage": "check",
+      "question": "用什么标准关联 ADK、Agent Search、Cloud Run MCP 和 A2A 间的同一请求？",
+      "options": [
+        "X-Forwarded-Prompt-Length",
+        "W3C traceparent",
+        "Accept-Language-Agent",
+        "Cache-Control-Max-Turns"
+      ],
+      "correct": 1,
+      "explanation": "传递 W3C traceparent 能延续 OpenTelemetry 的 trace_id，让所有下游 span 出现在同一张瀑布图里。"
+    },
+    {
+      "stage": "post",
+      "question": "追踪显示 ACL 索引过期，Agent Search 返回零个片段，模型说缺少数据。问题在哪一层？",
+      "options": [
+        "开发者电脑上的 Python 单元测试运行器",
+        "负责在聊天界面中渲染消息气泡的前端 CSS 样式表",
+        "检索层没有提供上下文，并非模型或提示出错",
+        "Gemini 模型权重，需要从头训练"
+      ],
+      "correct": 2,
+      "explanation": "检索 span 表明上下文根本没送达，应该修复索引，而不是修改 prompt。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么 Cloud Build 评测失败要阻止合并，而不只是发警告？",
+      "options": [
+        "Agent Runtime 拒绝部署通过单测的代码",
+        "Cloud Trace 在 CI 仅警告时删除追踪记录",
+        "Python 单测在 CI 中无法返回零退出码",
+        "发布压力下，团队很容易继续合并有风险的代码并忽略警告"
+      ],
+      "correct": 3,
+      "explanation": "阻断式检查让安全和质量要求在代码进入预发布或生产环境之前就得到一致执行。"
+    }
+  ]
+}

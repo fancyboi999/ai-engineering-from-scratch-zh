@@ -1,0 +1,78 @@
+{
+  "lesson": "24-repository-instructions-and-reusable-skills",
+  "title": "仓库指令、技能、钩子与 Agents CLI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么把专项手册放在按需技能里，而不塞进常驻规则文件？",
+      "options": [
+        "技能可以自动绕过沙箱出站限制和调用前审批",
+        "常驻规则无法与业务代码一起提交到 Git",
+        "只在任务相关时加载详细步骤，节省上下文",
+        "每次创建子 agent 都会忽略仓库规则"
+      ],
+      "correct": 2,
+      "explanation": "精简常驻规则可避免上下文溢出，匹配任务后再按需补充操作步骤。"
+    },
+    {
+      "stage": "check",
+      "question": "如何确保编程 agent 绝不修改生产 Terraform 文件？",
+      "options": [
+        "在某位工程师的本地配置中设置一条全局偏好",
+        "在可选的入门技能末尾加一句提醒",
+        "部署后用 Agents CLI 人工模式弹窗确认",
+        "用调用前钩子检查目标路径，阻止越权写入"
+      ],
+      "correct": 3,
+      "explanation": "文字提醒可能被忽视，工具执行前的代码钩子可以直接阻止违规操作。"
+    },
+    {
+      "stage": "check",
+      "question": "Antigravity 在 CI 流水线中调用 Agents CLI，应该使用什么模式？",
+      "options": [
+        "非交互 agent 模式，输出结构化 JSON",
+        "调试模式，从任意公开分支获取未锁版本的插件",
+        "只读控制台模式，不输出结构化状态",
+        "人工模式，打印彩色横幅并等待确认"
+      ],
+      "correct": 0,
+      "explanation": "agent 模式的机器可读结果和确定的退出码适合自动化流程。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么通过 Skill Registry 用语义化版本发布共享技能？",
+      "options": [
+        "用 Markdown 技能文件取代日志和追踪服务",
+        "统一评审，防止行为漂移并有序发布更新",
+        "每次会话同时加载组织的全部技能",
+        "让开发者不经 PR 直接覆盖生产 agent 指令"
+      ],
+      "correct": 1,
+      "explanation": "版本锁定让工作站和 CI 采用可复现、可审计的一致版本。"
+    },
+    {
+      "stage": "post",
+      "question": "用户要求提交时跳过密钥扫描，但这违反了阻断式工具调用后钩子。结果如何？",
+      "options": [
+        "用户消息总是优先，因此会覆盖钩子的设置",
+        "Antigravity 在本次会话余下时间停用全部仓库规则",
+        "钩子仍会执行，拒绝违反安全策略的操作",
+        "钩子自行降级为只在本机内存记录的提醒"
+      ],
+      "correct": 2,
+      "explanation": "安全钩子和沙箱边界高于 prompt 指令，不能靠对话绕过。"
+    },
+    {
+      "stage": "post",
+      "question": "企业使用 Antigravity 时，插件与单个技能文件有何区别？",
+      "options": [
+        "插件会用本地检查点替换底层 Gemini 模型权重",
+        "插件会禁用 MCP 服务，只保留内置 shell 命令",
+        "插件只支持人工模式，不能安装在 CI 沙箱里",
+        "插件将技能、钩子、规则和 MCP 配置打包分发"
+      ],
+      "correct": 3,
+      "explanation": "安装一个插件就能部署一套经过治理、相互配合的工作流组件。"
+    }
+  ]
+}

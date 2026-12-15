@@ -1,0 +1,79 @@
+{
+  "lesson": "48-prompt-engineering",
+  "title": "prompt 设计与版本管理",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "少样本 prompt 和零样本 prompt 的区别是什么？",
+      "options": [
+        "服务角色的变更",
+        "prompt 中的示例",
+        "训练中的更新",
+        "外部 token 的计费方式"
+      ],
+      "correct": 1,
+      "explanation": "少样本 prompt 包含示范；零样本只给任务，不给示例。"
+    },
+    {
+      "stage": "check",
+      "question": "契约要求有且仅有一个非空白的 status 字段，哪项响应合格？",
+      "options": [
+        "{'status': ''}",
+        "{'status': None}",
+        "{'status': 2}",
+        "{'status': 'open'}"
+      ],
+      "correct": 3,
+      "explanation": "该对象只包含规定的键，而且键值是非空白字符串。"
+    },
+    {
+      "stage": "check",
+      "question": "哪一步可以确认输出是否符合严格的字段契约？",
+      "options": [
+        "校验数据结构",
+        "添加输入分隔符",
+        "降低温度参数",
+        "选择版本"
+      ],
+      "correct": 0,
+      "explanation": "校验检查的是实际输出，prompt 和参数设置只能影响模型产生什么内容。"
+    },
+    {
+      "stage": "check",
+      "question": "要求必须有 status 时，样例为何拒绝空对象？",
+      "options": [
+        "键重复出现",
+        "字符串为空白",
+        "使用了数值",
+        "缺少必需的键"
+      ],
+      "correct": 3,
+      "explanation": "空对象在检查键时就会失败，还没到校验字符串的步骤。"
+    },
+    {
+      "stage": "post",
+      "question": "prompt 更新导致效果退化时，什么能支持回退？",
+      "options": [
+        "更大的模型目录",
+        "未记录的控制台改动",
+        "保留的旧版本",
+        "更高的输出额度"
+      ],
+      "correct": 2,
+      "explanation": "保存旧版本，就有了稳定的回退目标和对照基准。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么样例拒绝只有一个空格的 status 值？",
+      "options": [
+        "只有空白字符",
+        "多出了一个键",
+        "它是数值类型",
+        "缺少对应的键"
+      ],
+      "correct": 0,
+      "explanation": "这个对象的键和值类型都正确，但仅有空格不符合非空白要求。"
+    }
+  ]
+}

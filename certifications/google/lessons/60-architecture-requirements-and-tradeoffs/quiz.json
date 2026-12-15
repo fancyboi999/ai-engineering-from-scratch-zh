@@ -1,0 +1,79 @@
+{
+  "lesson": "60-architecture-requirements-and-tradeoffs",
+  "title": "把云端需求转化为架构决策",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项属于架构的硬性约束？",
+      "options": [
+        "允许存储数据的区域",
+        "可选的命名模式",
+        "建议的仪表盘配色",
+        "偏好的绘图符号"
+      ],
+      "correct": 0,
+      "explanation": "只要违反存储位置政策，方案就可能在比较实现偏好前被淘汰。"
+    },
+    {
+      "stage": "check",
+      "question": "用什么指标验证 p95 时延要求？",
+      "options": [
+        "空闲时的平均时延",
+        "目标负载下的尾部时延",
+        "整月请求总数",
+        "峰值负载下的存储增长"
+      ],
+      "correct": 1,
+      "explanation": "百分位和测试所用的代表性流量条件都要与要求一致。"
+    },
+    {
+      "stage": "check",
+      "question": "一次还原在 30 分钟内完成，测量的是什么？",
+      "options": [
+        "实际恢复耗时",
+        "预计每月停机时间",
+        "剩余错误预算",
+        "最大数据丢失区间"
+      ],
+      "correct": 0,
+      "explanation": "还原耗时用来检验 RTO。要验证 RPO，还得另看恢复出的数据有多新。"
+    },
+    {
+      "stage": "check",
+      "question": "团队必须控制客户机操作系统，应优先比较哪项？",
+      "options": [
+        "Cloud Run 函数",
+        "BigQuery 预留资源",
+        "Cloud Run 服务",
+        "Compute Engine 虚拟机"
+      ],
+      "correct": 3,
+      "explanation": "Compute Engine 允许控制虚拟机操作系统，其他选项则屏蔽了这一层。"
+    },
+    {
+      "stage": "post",
+      "question": "哪件事值得重新审视由存储位置决定的方案？",
+      "options": [
+        "仪表盘标签变化",
+        "ADR 文件移到另一个目录",
+        "新的数据驻留要求",
+        "会议改期"
+      ],
+      "correct": 2,
+      "explanation": "位置约束改变后，原先的设计假设可能不再成立，应该重审。"
+    },
+    {
+      "stage": "post",
+      "question": "目标端接收写入后，回滚计划应补上什么？",
+      "options": [
+        "设计偏好清单",
+        "数据对账方案",
+        "更新后的月费图表",
+        "扩大的原始子网范围"
+      ],
+      "correct": 1,
+      "explanation": "只把流量切回去，不会自动处理目标端已经变化的数据。"
+    }
+  ]
+}

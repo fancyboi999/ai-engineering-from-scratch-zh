@@ -1,0 +1,79 @@
+{
+  "lesson": "228-telemetry-and-log-analysis",
+  "title": "遥测采集与日志分析",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么适合放入结构化应用日志，而不是用作指标维度？",
+      "options": [
+        "取值有限的服务标识",
+        "每个请求的关联 ID",
+        "少量部署流量组",
+        "枚举的环境名称"
+      ],
+      "correct": 1,
+      "explanation": "每个请求都有独立 ID，会导致指标基数过高，应该保存在请求级的上下文中。"
+    },
+    {
+      "stage": "check",
+      "question": "启用相应的事件采集后，哪个服务会记录 AWS API 访问活动？",
+      "options": [
+        "AWS Backup",
+        "CloudTrail",
+        "CloudWatch Synthetics",
+        "CodeDeploy"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail 可以记录 API 的执行主体、操作和时间，其他工具解决的是不同的问题。"
+    },
+    {
+      "stage": "check",
+      "question": "CloudWatch Logs 订阅会转发什么？",
+      "options": [
+        "符合筛选条件的新日志事件",
+        "全部 AWS 账户的身份和策略",
+        "默认转发所有较早的归档事件",
+        "每项指标但不含维度"
+      ],
+      "correct": 0,
+      "explanation": "订阅持续转发新到达且符合条件的事件，并不会自动补发历史记录。"
+    },
+    {
+      "stage": "check",
+      "question": "候选版本接收 20 个请求，失败 2 个，候选版本错误率是多少？",
+      "options": [
+        "10%",
+        "2%",
+        "20%",
+        "5%"
+      ],
+      "correct": 0,
+      "explanation": "应将候选版本的错误数除以该版本自己的请求数，无关流量不能计入分母。"
+    },
+    {
+      "stage": "post",
+      "question": "建立跨账户可观测性关联后，该功能本身提供什么？",
+      "options": [
+        "为每条日志独立保留持久副本",
+        "永久保留所有指标",
+        "自动对私有载荷脱敏",
+        "查看关联源账户的遥测数据"
+      ],
+      "correct": 3,
+      "explanation": "建立关联让监控账户能查看遥测数据。如需长期保留日志副本，应另行设计转发和保留方案。"
+    },
+    {
+      "stage": "post",
+      "question": "候选版本的某段日志为空，应如何报告？",
+      "options": [
+        "沿用旧版本的错误率",
+        "确认错误率为零",
+        "没有观测到样本",
+        "错误率为 100%"
+      ],
+      "correct": 2,
+      "explanation": "没有流量样本，候选版本的错误率计算就缺少可用的分母。"
+    }
+  ]
+}

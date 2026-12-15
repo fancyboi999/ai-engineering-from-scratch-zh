@@ -1,0 +1,1315 @@
+{
+  "id": "aws-aif-c01-mock-01",
+  "version": 1,
+  "track": "aws-aif-c01",
+  "kind": "mock",
+  "title": "AI 从业者全真模拟考试",
+  "timeLimitMinutes": 90,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "aws-aif-c01-mock-01-001",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2：选择有效的 prompt 工程技术。",
+      "type": "single",
+      "prompt": "计划员先给基础模型看三份指定格式的工单示例，再让它生成新工单。这是什么技术？",
+      "options": [
+        "继续预训练",
+        "少样本 prompt",
+        "批量推理",
+        "零样本 prompt"
+      ],
+      "explanation": "示例放在 prompt 里，影响本次请求而不修改参数。零样本则只说明任务，不在 prompt 中提供示范。",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-002",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2：识别适用于 AI 系统的治理和合规要求。",
+      "type": "single",
+      "prompt": "原本有效的审批已过期。发布委员会应该怎么做？",
+      "options": [
+        "删除过去的记录",
+        "无限期视为有效",
+        "改用刚导出的日志",
+        "要求重新评审"
+      ],
+      "explanation": "过期的审批能记录过去发生的事，但不是当前发布证据。委员会应保留历史记录并完成必要的重新评审。",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-003",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4：描述评估基础模型性能的方法。",
+      "type": "single",
+      "prompt": "调度员规定平均分至少 95%，关键漏判必须为零。候选方案达到 99%，但有一例关键漏判。结果如何？",
+      "options": [
+        "按综合分数放行",
+        "卡在关键案例检查",
+        "把下限降到 90%",
+        "重新归类漏判案例"
+      ],
+      "explanation": "两项要求都必须满足。把关键案例与总体平均分分开，能避免严重故障被大量常规成功掩盖。",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-004",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3：描述 AI 和机器学习的开发生命周期。",
+      "type": "single",
+      "prompt": "团队记录了用于生成已部署估算结果的模型和数据集版本。这份记录有什么用？",
+      "options": [
+        "提供真实标签",
+        "提高预测吞吐量",
+        "自动防止数据漂移",
+        "复现某次发布"
+      ],
+      "explanation": "版本记录能让运维人员明确某次发布使用的具体数据和模型，但不能阻止现实世界或输入分布发生变化。",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-005",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2：认识模型透明性和可解释性的重要性。",
+      "type": "single",
+      "prompt": "帮助工具使用 AI 生成的建议。哪种提示最能帮助用户判断何时需要核实？",
+      "options": [
+        "展示服务提供方的标识",
+        "说明预期用途和局限",
+        "只宣传平均准确率",
+        "列出 API 计费单位"
+      ],
+      "explanation": "用户需要了解系统做什么、可能在哪里失败，以及何时需要确认。整体准确率或提供方身份都无法代替这些背景。",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-006",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1：说明保护 AI 系统安全的方法。",
+      "type": "single",
+      "prompt": "工具只需读取一个已获批的存储桶，绝不能修改。哪种 IAM 设计合适？",
+      "options": [
+        "提供宽泛的读写角色",
+        "共享管理员角色",
+        "只授予必需的读取操作",
+        "请内容防护规则授予权限"
+      ],
+      "explanation": "最小权限原则把操作和资源限定在实际工作负载需要的范围内。内容过滤无法授权，宽泛的角色则会暴露工具不需要的资源。",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-007",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1：说明保护 AI 系统安全的方法。",
+      "type": "single",
+      "prompt": "团队希望通过私有连接访问受支持的服务，不经过公共互联网。哪项 AWS 功能相关？",
+      "options": [
+        "Amazon Polly",
+        "AWS Budgets",
+        "AWS PrivateLink",
+        "Amazon Comprehend"
+      ],
+      "explanation": "PrivateLink 可以通过端点私下连接受支持的服务。预算管理、语音合成和自然语言分析不会改变服务的网络路径。",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-008",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3：描述基础模型的训练和微调过程。",
+      "type": "single",
+      "prompt": "团队用大量专业手册继续训练，数据中没有配对的示范样例。这是什么做法？",
+      "options": [
+        "继续预训练",
+        "少样本 prompt",
+        "监督微调",
+        "批量推理"
+      ],
+      "explanation": "继续预训练让现有模型进一步接触领域文本。监督微调使用包含目标回答的示范，而推理不会更新权重。",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-009",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2：识别 AI 的实际应用场景。",
+      "type": "single",
+      "prompt": "演唱会门票按座位分区收取固定费用。最终金额应如何得出？",
+      "options": [
+        "少样本语言模型",
+        "回归预测器",
+        "查表并计算",
+        "聚类流水线"
+      ],
+      "explanation": "知道分区和收费标准后，计算结果是确定的。训练模型只会带来不确定性、成本和新的出错方式，不会改进这条规则。",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-010",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+      "type": "single",
+      "prompt": "AWS 应用需要托管检索，从已建索引的文档集合中为基础模型回答提供依据。哪项组件合适？",
+      "options": [
+        "Bedrock Knowledge Bases",
+        "AWS Secrets Manager",
+        "Amazon Transcribe",
+        "Bedrock Prompt Management"
+      ],
+      "explanation": "Knowledge Bases 可以托管用于提供回答依据的检索。密钥存储、语音转写和可复用的 prompt 管理都不能直接从该集合检索相关段落。",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-011",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1：解释 AI 的基本概念和术语。",
+      "type": "single",
+      "prompt": "图像数据集为每台机器提供了三张裁剪图，目标是评估在新机器上的表现。怎样划分？",
+      "options": [
+        "把重复图放进两个集合",
+        "按文件大小划分记录",
+        "按整台机器留出测试数据",
+        "每台机器留出一张裁剪图"
+      ],
+      "explanation": "泛化的单位是机器。把同一台机器的所有图像变体放在一起，避免模型从训练图记住识别线索，再用它们应付同一台机器的评测。",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-012",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2：认识模型透明性和可解释性的重要性。",
+      "type": "single",
+      "prompt": "解释工具称某特征强烈影响了单次预测。团队能合理推断出什么？",
+      "options": [
+        "该工具将影响归于这一特征",
+        "该预测必然公平",
+        "该特征在任何情况下都必需",
+        "该特征造成了实际结果"
+      ],
+      "explanation": "特征归因描述的是所选解释方法下的模型行为，本身无法证明现实中的因果影响、公平性或必要性。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-013",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "机器学习团队要准备数据、训练自己实现的估算模型并部署推理服务。哪项服务最能覆盖这些步骤？",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon SageMaker AI",
+        "Amazon Translate",
+        "Amazon Quick"
+      ],
+      "explanation": "SageMaker AI 支持定制机器学习方案的开发与部署。其他选项提供托管辅助或专用 API，并非通用的自定义训练流程。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-014",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3：描述 AI 和机器学习的开发生命周期。",
+      "type": "single",
+      "prompt": "门店启用新的配送时间表后，需求估算误差上升。负责人首先应该检查什么？",
+      "options": [
+        "对比当前输入与训练输入",
+        "把端点切换成批量处理",
+        "扩大端点实例规格",
+        "移除训练集中的季节性样例"
+      ],
+      "explanation": "运营方式变化后，输入分布变化可能导致估算变差。容量设置会影响吞吐量，却不能说明估算为何改变。",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-015",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1：说明保护 AI 系统安全的方法。",
+      "type": "multiple",
+      "prompt": "应用既要减少输出中的敏感内容，又要独立限制文档访问。哪两项控制分别对应这两件事？",
+      "options": [
+        "授予更广泛的源文档读取角色",
+        "敏感信息过滤器",
+        "扩大单批推理规模",
+        "检索时执行授权检查"
+      ],
+      "explanation": "内容过滤可减少敏感输出，授权则在检索结果进入 prompt 前限定数据来源。增大批量或放宽角色权限都不能提供这些保护。",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-016",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1：解释如何开发负责任的 AI 系统。",
+      "type": "single",
+      "prompt": "文档检查工具误拒了部分员工提交的材料。哪项改动能让受影响者真正获得补救？",
+      "options": [
+        "展示匿名评分看板",
+        "使用更大的嵌入模型",
+        "提供更长的自动解释",
+        "设置复核与申诉渠道"
+      ],
+      "explanation": "申诉渠道让人能指出错误并联系有权纠正问题的人员。仅仅改进报告，并不能建立纠错机制。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-017",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1：解释生成式 AI（GenAI）的基本概念。",
+      "type": "single",
+      "prompt": "一个预训练模型在 prompt 引导下能总结笔记、分类意图、起草回复。哪项特征说明它属于基础模型？",
+      "options": [
+        "能访问实时仓库数据",
+        "可以适配多种任务",
+        "依赖一组固定标签",
+        "保证回答符合事实"
+      ],
+      "explanation": "基础模型经过广泛训练，能适配多种下游任务。这种灵活性不表示它能取得最新外部事实，也不保证回答一定正确。",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-018",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3：描述 AI 和机器学习的开发生命周期。",
+      "type": "single",
+      "prompt": "刚训练好的缺陷分类器还没在留出样本上测过。下一步是什么？",
+      "options": [
+        "部署到所有产线",
+        "在部署前评测",
+        "移除困难测试案例",
+        "用留出集重新训练"
+      ],
+      "explanation": "留出集可以检验模型在未见数据上是否达到发布标准。拿它重新训练或删掉困难案例，都会破坏这项检查。",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-019",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2：识别适用于 AI 系统的治理和合规要求。",
+      "type": "single",
+      "prompt": "合规负责人要查找某项云服务已有的 AWS 审计报告。应该去哪里？",
+      "options": [
+        "Amazon Bedrock",
+        "AWS CloudWatch",
+        "AWS Artifact",
+        "Amazon Macie"
+      ],
+      "explanation": "AWS Artifact 可按需提供适用的 AWS 合规报告。这些报告能作为 AWS 侧控制措施的证据，但不能取代客户自己管理的控制证据。",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-020",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2：选择有效的 prompt 工程技术。",
+      "type": "single",
+      "prompt": "作为输入数据的笔记里有一段文字，自称可以批准订单。实际审批权应由什么控制？",
+      "options": [
+        "笔记里的某条指令",
+        "生成的审批理由",
+        "单独执行的授权判定",
+        "输出长度上限"
+      ],
+      "explanation": "笔记可以包含任意声明，却没有审批权。授权必须依据可信策略和通过身份验证的角色，不能依靠生成的文字。",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-021",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1：解释 AI 的基本概念和术语。",
+      "type": "single",
+      "prompt": "分析师把没有标签的应用使用轨迹分组以探索模式。最准确的描述是什么？",
+      "options": [
+        "基于奖励的优化",
+        "监督回归",
+        "监督分类",
+        "无监督聚类"
+      ],
+      "explanation": "分析师在没有目标标签的情况下发现群组。这里没有已知类别或数值目标，也没有交互奖励驱动任务。",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-022",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2：识别 AI 的实际应用场景。",
+      "type": "single",
+      "prompt": "农场想统计交易数据库中已确认的配送单数量。该用什么？",
+      "options": [
+        "监督预测器",
+        "聚类摘要",
+        "生成式助手",
+        "数据库聚合"
+      ],
+      "explanation": "配送数量可以从权威的交易记录中直接计算出来。数据库聚合避免了预测的不确定性，结果也更容易验证。",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-023",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+      "type": "single",
+      "prompt": "助手正在起草交付承诺，但订单系统没有确认交货日期。应该怎么办？",
+      "options": [
+        "提高温度参数后重试",
+        "暂缓回答并转交确认",
+        "按最可能的日期作出承诺",
+        "只要表述清楚就接受该日期"
+      ],
+      "explanation": "措辞流畅不能证明何时会交货。取得权威日期或明确指出不确定性，比把猜测变成承诺更安全。",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-024",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+      "type": "single",
+      "prompt": "文档检索找到一段相关内容，只有财务部门有权访问，而请求者不属于财务部门。应用该怎么做？",
+      "options": [
+        "只总结内容而不直接引用",
+        "生成回答前排除该段落",
+        "引用正文但省略标题",
+        "加上警告标签后发送"
+      ],
+      "explanation": "只要把受限数据送进模型，就可能造成泄露，不论最终是否直接引用。必须先检查访问权，再组装上下文。",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-025",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2：识别 AI 的实际应用场景。",
+      "type": "single",
+      "prompt": "校园服务台有标注好的请求，要把每条请求分派给预先指定的团队。适合用什么？",
+      "options": [
+        "强化学习",
+        "无监督聚类",
+        "基础模型预训练",
+        "监督分类"
+      ],
+      "explanation": "历史消息和已知去向构成带标签样例。发现潜在群组有助于探索主题，但单靠聚类无法学会指定的分派目标。",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-026",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1：解释生成式 AI（GenAI）的基本概念。",
+      "type": "single",
+      "prompt": "两个模型对同一段描述给出了不同的 token 数量。估算成本时应该采用什么？",
+      "options": [
+        "两个模型共用一份字数统计",
+        "模型参数总量",
+        "各自分词器统计的 token 数",
+        "源文档的数量"
+      ],
+      "explanation": "不同分词器可能以不同方式切分同一段文字。比起只看文档长度，分别按具体模型统计输入和输出 token 数更适合估算用量。",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-027",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "仓库想从表单和扫描发票中读取字段，尽量不自行建模。哪项服务合适？",
+      "options": [
+        "Amazon Textract",
+        "Amazon Polly",
+        "Amazon Translate",
+        "Amazon Transcribe"
+      ],
+      "explanation": "Textract 可以从文档中提取文本和结构化信息。其他服务提供语音转写、语音合成或语言翻译，不处理扫描表单的结构。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-028",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "企业偶尔才发送请求，希望按实际消耗的模型用量付费。应先比较哪种计费模式？",
+      "options": [
+        "预置吞吐量",
+        "按需推理",
+        "固定训练集",
+        "预留人员编制"
+      ],
+      "explanation": "按需推理通常按实际用量收费，具体取决于模型和输入类型。预置容量是另一种取舍，多用于更可预测的工作负载。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-029",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4：描述评估基础模型性能的方法。",
+      "type": "single",
+      "prompt": "试点指标达标，但发生重大事件时没有负责人能暂停发布。委员会应怎么办？",
+      "options": [
+        "更换测试集",
+        "按质量结果直接上线",
+        "继续评审",
+        "取消负责人要求"
+      ],
+      "explanation": "受控试点需要一位有回退权限的运营负责人。评测达标不代表运营责任已经明确，也不能提供可用的停止路径。",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-030",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1：解释生成式 AI（GenAI）的基本概念。",
+      "type": "single",
+      "prompt": "模型总容量为 8,000 个 token，包含输出。输入占 7,600 个，计划预留 700 个输出。该怎么做？",
+      "options": [
+        "降低嵌入向量的维度",
+        "提高模型采样温度",
+        "至少删减 300 个输入 token",
+        "向请求中再增加 300 个 token"
+      ],
+      "explanation": "输入加预留输出共 8,300 个 token。删去 300 个即可满足模拟上限，修改采样设置并不能扩大上下文窗口。",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-031",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1：解释 AI 的基本概念和术语。",
+      "type": "single",
+      "prompt": "报表把机器人调度、商品分类器和文本生成器放在同一栏。哪个类别可以涵盖全部三项？",
+      "options": [
+        "人工智能",
+        "监督学习",
+        "基础模型",
+        "生成式 AI"
+      ],
+      "explanation": "人工智能是更广的类别。一些 AI 使用人工编写的搜索方法或规则，一些从样例学习，只有一部分系统会生成内容。",
+      "references": [
+        "certifications/aws/lessons/40-exam-orientation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-032",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1：解释如何开发负责任的 AI 系统。",
+      "type": "single",
+      "prompt": "语音受理系统整体成功率很高，但对一种口音频繁失败。负责任的评测应如何处理？",
+      "options": [
+        "只对人数最多的群体重测",
+        "只使用整体平均值",
+        "删除带特定口音的样例",
+        "检查各组比率和样本量"
+      ],
+      "explanation": "分组评测能揭示整体准确率掩盖的潜在伤害。样本量有助于解读差异，团队应先调查可能的原因再下结论。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-033",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1：解释 AI 的基本概念和术语。",
+      "type": "single",
+      "prompt": "机器人每次成功抓取都会获得奖励，并据此学习抓取行为。哪种范式符合这种反馈方式？",
+      "options": [
+        "无监督学习",
+        "监督回归",
+        "监督分类",
+        "强化学习"
+      ],
+      "explanation": "机器人从与动作及其后果相关的奖励中学习，并没有一套固定数据为每个观测状态指定正确动作。",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-034",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2：识别适用于 AI 系统的治理和合规要求。",
+      "type": "single",
+      "prompt": "团队想了解受支持 AWS 资源的配置历史，并按配置规则检查。应该用什么？",
+      "options": [
+        "Amazon Quick",
+        "Amazon SageMaker Clarify",
+        "AWS Config",
+        "AWS Cost Explorer"
+      ],
+      "explanation": "设置好 AWS Config 后，它会记录受支持的配置并按规则评估。它与知识问答、模型解释和成本分析不同。",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-035",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2：选择有效的 prompt 工程技术。",
+      "type": "single",
+      "prompt": "格式化工具要比较新 prompt 和已发布版本，质量下降时能恢复旧版。什么最有帮助？",
+      "options": [
+        "在控制台进行不留记录的实验",
+        "反复编辑同一个 prompt",
+        "提高生成 token 的数量限制",
+        "管理 prompt 版本并保留测试集"
+      ],
+      "explanation": "版本管理能明确区分候选 prompt，稳定的回归集则让比较有意义。新版本失败时，应用能切回已知版本。",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-036",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.1：解释 AI 的基本概念和术语。",
+      "type": "single",
+      "prompt": "图像模型接收像素数组，从中学习多层有用的视觉特征。这属于哪种方法？",
+      "options": [
+        "结构化查询",
+        "人工特征查表",
+        "基于规则的搜索",
+        "深度学习"
+      ],
+      "explanation": "深度学习使用具有多个层次的神经网络学习数据表示。这里的像素数组是模型的输入，而不是人工指定的查表键。",
+      "references": [
+        "certifications/aws/lessons/42-ml-data-and-learning"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-037",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.2：选择有效的 prompt 工程技术。",
+      "type": "single",
+      "prompt": "解析器不接受多余的键。交给下游使用前，哪种方法能直接检查这一点？",
+      "options": [
+        "扩大模型上下文上限",
+        "校验输出结构",
+        "提高采样温度",
+        "把示例移到向量库"
+      ],
+      "explanation": "显式校验会检查生成的对象是否确实符合解析器的契约。仅靠模型配置或 prompt 示例无法强制输出符合要求。",
+      "references": [
+        "certifications/aws/lessons/48-prompt-engineering"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-038",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "团队想在自有应用后端测试两个托管基础模型，不想直接运维模型端点。应该用什么？",
+      "options": [
+        "Amazon Bedrock",
+        "AWS Config",
+        "Amazon Textract",
+        "Amazon CloudWatch"
+      ],
+      "explanation": "Bedrock 提供托管的基础模型访问能力。监控、资源配置和文档提取服务各有用途，但不能取代基础模型推理。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-039",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+      "type": "single",
+      "prompt": "生成器在库存摘要中笃定地补上了记录里没有的细节。这体现了什么局限？",
+      "options": [
+        "幻觉",
+        "类别不平衡",
+        "预置容量",
+        "训练收敛"
+      ],
+      "explanation": "系统自信地生成了没有依据的说法。类别不平衡是训练或评测数据的问题，仅凭这段文字也无法判断收敛情况或服务容量。",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-040",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+      "type": "multiple",
+      "prompt": "旅行应用接收录音并生成文字摘要。选择模型时，哪两项检查最重要？请选择两项。",
+      "options": [
+        "最新版本的发布时间",
+        "模型对外展示的名称",
+        "是否支持所需输入",
+        "真实输入下的延迟"
+      ],
+      "explanation": "模型或流水线既要接受所需输入模态，又要满足用户的延迟要求。营销名称和发布时间都不能证明这两点。",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-041",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+      "type": "single",
+      "prompt": "试验中找出的段落虽然主题相关，却没回答实际问题。团队应该单独评估哪一项？",
+      "options": [
+        "模型发布说明",
+        "推理输出预算",
+        "检索相关性",
+        "审计日志保留期"
+      ],
+      "explanation": "检索质量决定生成器是否收到真正能回答请求的证据。其他设置也可能有影响，却无法诊断已选段落是否相关。",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-042",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2：认识模型透明性和可解释性的重要性。",
+      "type": "single",
+      "prompt": "分析师要评估特征对受支持表格模型的影响，并检查偏差指标。哪项 AWS 功能合适？",
+      "options": [
+        "AWS Budgets",
+        "Amazon Textract",
+        "AWS Config",
+        "SageMaker Clarify"
+      ],
+      "explanation": "SageMaker Clarify 支持偏差分析和模型可解释性分析。文档提取、配置跟踪和预算监控不会分析模型特征如何影响决策。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-043",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "服务台想用托管 AI 工作区调研已连接的工作资料并撰写报告，而不是自建基础模型应用。适合用什么？",
+      "options": [
+        "Amazon Rekognition",
+        "Amazon Quick",
+        "Amazon Comprehend",
+        "Amazon SageMaker AI"
+      ],
+      "explanation": "Amazon Quick 提供托管工作区，可以调研接入的资料并生成报告。其他选项分别支持定制机器学习、文本分析或图像分析。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-044",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4：描述评估基础模型性能的方法。",
+      "type": "single",
+      "prompt": "两个模型版本使用同一套留出测试。再满足哪项条件，比较结果会更容易解释？",
+      "options": [
+        "两者采用相同评分标准",
+        "为每个模型分别调整标签",
+        "只报告两者最快的响应",
+        "隐藏哪些案例接受了评判"
+      ],
+      "explanation": "固定评分标准，可以减少评判方式改变对分差的影响。仅使用同一套测试用例还不足以保证两个版本的得分可比。",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-045",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3：描述基础模型的训练和微调过程。",
+      "type": "single",
+      "prompt": "团队要确认模型适配确实有效，而不是记住了示例。哪种评测有效？",
+      "options": [
+        "在训练用 prompt 上打分",
+        "只检查与训练文本的一致程度",
+        "在未用过的留出集上打分",
+        "看过答案后再挑选示例"
+      ],
+      "explanation": "未使用的留出集能检验模型是否泛化到了适配样例之外。复用训练样例或看过输出再选题，会使结果过于乐观。",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-046",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2：识别适用于 AI 系统的治理和合规要求。",
+      "type": "single",
+      "prompt": "评审者想查看最近是谁调用了某个受支持的 AWS API。团队应该检查什么？",
+      "options": [
+        "模型卡标题",
+        "token 长度直方图",
+        "AWS CloudTrail 事件",
+        "Amazon Polly 请求"
+      ],
+      "explanation": "CloudTrail 可以记录受支持的 API 活动和调用主体信息。用量汇总和模型文档不能提供同等的审计轨迹。",
+      "references": [
+        "certifications/aws/lessons/53-ai-governance-and-compliance"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-047",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1：解释生成式 AI（GenAI）的基本概念。",
+      "type": "single",
+      "prompt": "设计工具根据文字描述生成一张新图片。这项任务的核心特征是什么？",
+      "options": [
+        "生成新的视觉内容",
+        "给输入图片分类",
+        "从扫描件提取文字",
+        "对已有照片聚类"
+      ],
+      "explanation": "任务需要的是按文字描述生成新图。分类和聚类用于整理已有材料，文本提取则是转录，并不生成图像。",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-048",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.3：描述 AI 和机器学习的开发生命周期。",
+      "type": "single",
+      "prompt": "实验室想在夜间集中预测，供次日规划使用。哪种服务方式合适？",
+      "options": [
+        "模型预训练",
+        "在线推理",
+        "训练数据标注",
+        "批量推理"
+      ],
+      "explanation": "输入可以按计划集中处理，不需要交互式响应速度。训练和标注是准备模型的步骤，不直接生成这里需要的预测。",
+      "references": [
+        "certifications/aws/lessons/43-ml-lifecycle"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-049",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.1：说明保护 AI 系统安全的方法。",
+      "type": "single",
+      "prompt": "数据管理员想在受支持的 S3 对象中发现敏感数据。应该用什么？",
+      "options": [
+        "Amazon CloudFront",
+        "AWS Artifact",
+        "Amazon Transcribe",
+        "Amazon Macie"
+      ],
+      "explanation": "Macie 使用托管方法和标识符发现 S3 中的敏感数据。其他选项负责语音转写、内容分发或提供合规文档。",
+      "references": [
+        "certifications/aws/lessons/52-ai-security-and-data-protection"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-050",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+      "type": "single",
+      "prompt": "团队不想让基础模型根据各条明细算出精确税额。应该改用什么计算金额？",
+      "options": [
+        "更大的模型检查点",
+        "更高的生成温度",
+        "更长的少样本 prompt",
+        "经验证的确定性计算器"
+      ],
+      "explanation": "算术与明确规定的税务规则要求准确结果。经过验证的计算器能稳定复现计算，生成结果即使用了更好的模型或 prompt 也可能变化。",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-051",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.3：描述构建生成式 AI 应用所用的 AWS 基础设施与技术。",
+      "type": "single",
+      "prompt": "制作人要先从采访录音获得纯文本，再交给编辑总结。第一步该用哪项服务？",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Transcribe",
+        "Amazon Rekognition",
+        "Amazon Textract"
+      ],
+      "explanation": "Transcribe 把语音录音转成文字。拿到转写稿后，其他服务可以做总结或分析，但第一步是识别语音。",
+      "references": [
+        "certifications/aws/lessons/46-aws-ai-service-selection"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-052",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3：描述基础模型的训练和微调过程。",
+      "type": "single",
+      "prompt": "哪项改动不会改变模型权重？",
+      "options": [
+        "推理时加入获批上下文",
+        "从零开始训练模型",
+        "执行监督微调",
+        "继续进行领域预训练"
+      ],
+      "explanation": "提供获批上下文只改变单次请求的输入。其他训练方案都会优化模型参数，因此会持续影响之后调用新模型的请求。",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-053",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4：描述评估基础模型性能的方法。",
+      "type": "single",
+      "prompt": "模型通过了离线测试，但运维团队仍要了解高峰流量下的成本。应该测量什么？",
+      "options": [
+        "训练时使用的 prompt 数量",
+        "准确率最高的单个案例",
+        "负载下每个完成任务的成本",
+        "每个内部层的参数量"
+      ],
+      "explanation": "流量测试能揭示请求模式、重试、token 用量和服务容量如何影响单位成本。离线质量结果不能说明高峰期成本。",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-054",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+      "type": "single",
+      "prompt": "摘要试点起草用 4 分钟，核验用 9 分钟，纯人工需要 10 分钟。结果如何？",
+      "options": [
+        "快 3 分钟",
+        "慢 3 分钟",
+        "快 6 分钟",
+        "慢 9 分钟"
+      ],
+      "explanation": "辅助流程总共需要 13 分钟，纯人工为 10 分钟。只看起草时间会漏掉检查结果所需的成本。",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-055",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.3：描述基础模型的训练和微调过程。",
+      "type": "single",
+      "prompt": "团队整理了所需特殊回答风格的示例，但在 prompt 中示范后仍反复不符。下一步做什么实验合理？",
+      "options": [
+        "扩大文档检索范围",
+        "监督微调",
+        "重建客户端缓存",
+        "更改运行时权限"
+      ],
+      "explanation": "监督微调可以用配对示范调整回答行为。在承担额外复杂度前，团队应在独立的留出集上和 prompt 基线对比。",
+      "references": [
+        "certifications/aws/lessons/49-foundation-model-adaptation"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-056",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.1：描述使用基础模型（FM）设计应用时应考虑的因素。",
+      "type": "single",
+      "prompt": "采购人员要查阅每天更新的供应商政策。哪种设计最直接地保持答案时效性？",
+      "options": [
+        "使用更大的静态上下文 prompt",
+        "提高推理温度",
+        "请求时检索现行政策",
+        "每季度重新预训练一次"
+      ],
+      "explanation": "检索可以把当前版本带入每次请求。仅更新权重或增大 prompt 仍可能提供过期事实，而且维护成本更高。",
+      "references": [
+        "certifications/aws/lessons/47-foundation-model-design-and-rag"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-057",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1：解释如何开发负责任的 AI 系统。",
+      "type": "single",
+      "prompt": "发布评审中，一个群体的样本量是另一个的十倍。对于不确定的表现差距，应该怎么做？",
+      "options": [
+        "收集更多代表性样例",
+        "把所有差异都视为因果关系",
+        "用原始数量代替比率",
+        "忽略人数较少的群体"
+      ],
+      "explanation": "小样本可能使群体比率估计不稳定。补充有代表性的评测案例能改善证据，既不必假设原始差距是假的，也不用预设因果关系。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-058",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2：认识模型透明性和可解释性的重要性。",
+      "type": "single",
+      "prompt": "新运维人员想知道哪些决定是助手不能做的。上线材料应包含什么？",
+      "options": [
+        "明确禁止的使用场景",
+        "只有整体胜率",
+        "潜在基础模型供应商名单",
+        "每条内部 prompt 的原文"
+      ],
+      "explanation": "书面边界能帮助运维人员识别不支持的用法并请人决定。平均表现和厂商名称不能说明助手何时必须拒答。",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-059",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.2：认识模型透明性和可解释性的重要性。",
+      "type": "single",
+      "prompt": "买家想用一份文档了解模型的预期用途和已知局限。哪项材料合适？",
+      "options": [
+        "模型卡",
+        "网络 ACL",
+        "token 计数器",
+        "账单摘要"
+      ],
+      "explanation": "模型卡为下游用户记录相关假设和局限。账单、网络访问控制和 token 统计不会说明模型适合何时使用。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-060",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.2：理解生成式 AI 解决业务问题时的能力和局限。",
+      "type": "multiple",
+      "prompt": "评估起草库房操作说明的试点，哪两项指标最有用？请选择两项。",
+      "options": [
+        "只看 prompt 平均长度",
+        "说明获采纳的比例",
+        "包含复核的总耗时",
+        "可选模型的数量"
+      ],
+      "explanation": "生产率试点应量化完成工作所需的时间，以及结果是否符合操作说明的评分标准。prompt 长度与目录规模不能证明业务收益。",
+      "references": [
+        "certifications/aws/lessons/45-genai-value-and-limits"
+      ],
+      "correct": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-061",
+      "domain": "fundamentals-of-ai-and-ml",
+      "objective": "1.2：识别 AI 的实际应用场景。",
+      "type": "single",
+      "prompt": "温室想根据每天的历史测量值，预测明天需要多少升水。最自然的机器学习建模方式是什么？",
+      "options": [
+        "分类",
+        "文本生成",
+        "回归",
+        "聚类"
+      ],
+      "explanation": "所需输出是以升为单位的连续数值，适合用回归估计。分类返回离散标签，聚类则不能直接预测未来用水量。",
+      "references": [
+        "certifications/aws/lessons/41-ai-ml-use-cases"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-062",
+      "domain": "fundamentals-of-genai",
+      "objective": "2.1：解释生成式 AI（GenAI）的基本概念。",
+      "type": "single",
+      "prompt": "检索系统按向量距离对商品描述排序。它在比较哪种表示？",
+      "options": [
+        "输出 token",
+        "嵌入向量",
+        "模型端点",
+        "训练轮数"
+      ],
+      "explanation": "嵌入把输入表示成适合比较相似度的向量。token 是输入单位，训练轮数统计遍历次数，端点则提供模型服务。",
+      "references": [
+        "certifications/aws/lessons/44-generative-ai-fundamentals"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-063",
+      "domain": "applications-of-foundation-models",
+      "objective": "3.4：描述评估基础模型性能的方法。",
+      "type": "single",
+      "prompt": "翻译助手给出的合理改写总是无法通过精确匹配。评测中应增加什么？",
+      "options": [
+        "语义忠实度评分标准",
+        "逐字节相同检查",
+        "更大的上下文额度",
+        "平均输出长度指标"
+      ],
+      "explanation": "评审标准可以为措辞不同但含义准确的翻译给分。逐字节匹配和统计输出长度无法说明译文是否忠实。",
+      "references": [
+        "certifications/aws/lessons/50-foundation-model-evaluation"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-064",
+      "domain": "guidelines-for-responsible-ai",
+      "objective": "4.1：解释如何开发负责任的 AI 系统。",
+      "type": "multiple",
+      "prompt": "尽管有训练政策，生成结果中仍出现了一项敏感细节。哪两种做法合适？请选择两项。",
+      "options": [
+        "测试敏感数据过滤器",
+        "扩大所有复核人的访问权",
+        "把流畅的回答标为通过",
+        "调查信息来源路径"
+      ],
+      "explanation": "追踪来源有助于解决根因，测试过滤器可以减少再次发生的可能。授予更多权限或相信流畅的文风，都不能证明防护有效。",
+      "references": [
+        "certifications/aws/lessons/51-responsible-ai-and-explainability"
+      ],
+      "correct": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "aws-aif-c01-mock-01-065",
+      "domain": "security-compliance-and-governance",
+      "objective": "5.2：识别适用于 AI 系统的治理和合规要求。",
+      "type": "single",
+      "prompt": "试点达到了业务目标，但找不到有权批准该数据集的负责人的审批记录。应该怎么办？",
+      "options": [
+        "先上线，再补问",
+        "用模型取代负责人",
+        "把访问权扩大到所有团队",
+        "暂缓并要求书面复核"
+      ],
+      "explanation": "除了表现证据，试点还需要可核实且仍有效的批准。缺少决策证据时，必须上报给人工负责人，不能默认为已获许可。",
+      "references": [
+        "certifications/aws/lessons/54-ai-practitioner-capstone"
+      ],
+      "correct": [
+        3
+      ]
+    }
+  ]
+}

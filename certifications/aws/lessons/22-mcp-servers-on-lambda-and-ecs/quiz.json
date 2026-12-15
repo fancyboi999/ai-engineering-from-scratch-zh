@@ -1,0 +1,78 @@
+{
+  "lesson": "22-mcp-servers-on-lambda-and-ecs",
+  "title": "在 Lambda 和 Amazon ECS 上托管 MCP 工具",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "MCP 客户端通过哪个方法发现服务器提供的工具？",
+      "options": [
+        "tools/list",
+        "resources/call",
+        "server/info",
+        "tools/describe"
+      ],
+      "correct": 0,
+      "explanation": "客户端先用 tools/list 获取工具清单，确定工具名称和参数契约，再通过 tools/call 调用选中的工具。"
+    },
+    {
+      "stage": "check",
+      "question": "某工具要连续运行 45 分钟，适合部署在哪里？",
+      "options": [
+        "一个 S3 事件",
+        "使用 Fargate 的 Amazon ECS",
+        "Lambda",
+        "CloudFront 边缘函数"
+      ],
+      "correct": 1,
+      "explanation": "本课所用的 Lambda 单次执行上限为 30 分钟，短于所需的 45 分钟。因此这类长期运行的工具应采用容器托管。"
+    },
+    {
+      "stage": "check",
+      "question": "MCP 工具没有找到指定理赔记录。应如何报告？",
+      "options": [
+        "HTTP 500",
+        "JSON-RPC 协议错误",
+        "设置 isError 的结果",
+        "空响应"
+      ],
+      "correct": 2,
+      "explanation": "工具执行失败不等于通信协议出错。在结果中设置 isError，模型就能识别查询失败并调整下一步动作。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种工具最适合用 Lambda 托管？",
+      "options": [
+        "运行 30 分钟的批作业",
+        "依赖 GPU 的图像渲染器",
+        "长期保持浏览器会话的服务",
+        "两秒完成的无状态查询"
+      ],
+      "correct": 3,
+      "explanation": "短暂、无状态的查询很适合 Lambda 按请求执行的模型，在没有调用时还能缩减到零，不需要维护常驻进程。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么工具调用要依据调用方身份授权，而不能相信工具参数？",
+      "options": [
+        "模型可能被诱导填写任意参数",
+        "因为查询身份信息比逐个验证所有参数更便宜",
+        "因为参数太长",
+        "MCP 禁止传入参数"
+      ],
+      "correct": 0,
+      "explanation": "模型给出的参数可能受到注入内容的影响。授权需要建立在由身份验证流程确认的调用方身份上，而不是参数里的自我声明。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项 AgentCore 功能可以把现有 Lambda 函数变成 MCP 工具，无须自己编写服务器？",
+      "options": [
+        "AgentCore Code Interpreter",
+        "AgentCore Gateway",
+        "AgentCore Browser",
+        "AgentCore Memory"
+      ],
+      "correct": 1,
+      "explanation": "AgentCore Gateway 可以把现有 API 和 Lambda 函数转换成兼容 MCP 的工具，免去自行实现协议服务器的工作。"
+    }
+  ]
+}

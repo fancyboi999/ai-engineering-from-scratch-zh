@@ -1,0 +1,359 @@
+{
+  "id": "aws-saa-c03-diagnostic",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "aws-saa-c03",
+  "kind": "diagnostic",
+  "title": "解决方案架构师助理级诊断测验",
+  "timeLimitMinutes": 35,
+  "questions": [
+    {
+      "id": "saa-c03-diagnostic-001",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "一份服务设计达到延迟目标，却违反了数据必须留在同一区域的规定。评审者应怎么办？",
+      "options": [
+        "仅用标签替代数据驻留规则",
+        "偏好评分前就判定方案不可行",
+        "按该设计能达到的最低价格排序",
+        "延迟可量化，因此接受方案"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据驻留边界是可行性的硬性条件。即使实测响应速度很快、成本也低，仍须证明所存数据没有离开获批区域。",
+      "references": [
+        "certifications/aws/lessons/100-architecture-decisions",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-005",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "通知进程第一次执行任务已成功提交，随后又重试。什么能避免重复发送通知？",
+      "options": [
+        "用已提交的业务 ID 去重",
+        "每次重试分配新业务 ID",
+        "缩短正常处理的超时时间",
+        "换成无关的载荷重新入队"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "原业务 ID 可用来识别之前的提交。换新键、使用无关载荷或调整超时时间，都无法确定这次重试是否还需要执行操作。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-009",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的存储方案",
+      "type": "single",
+      "prompt": "EC2 上的数据库需要提供块设备接口的持久化存储。应优先考虑哪项服务？",
+      "options": [
+        "Amazon SQS",
+        "Amazon EBS",
+        "Amazon EFS",
+        "Amazon S3"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EBS 为 EC2 提供持久化块存储。S3 存储对象，EFS 提供文件接口，SQS 保留的是消息，并非数据库的块数据。",
+      "references": [
+        "certifications/aws/lessons/109-storage-access-patterns"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-013",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的存储方案",
+      "type": "single",
+      "prompt": "归档的模型检查点很少访问，但回滚时必须能立即读取。选最低存储单价前，要先评估什么？",
+      "options": [
+        "存储桶名称和区域标签",
+        "无关角色的信任策略",
+        "仪表板的日志配色方案",
+        "还原时间和完整访问成本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "存储类别首先要满足即时访问要求。然后比较预计的数据取回、请求、存储类别转换和保留费用，不能只看存储单价。",
+      "references": [
+        "certifications/aws/lessons/115-storage-lifecycle-economics"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-002",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "single",
+      "prompt": "运维团队希望员工能临时访问各成员账户，又不想为每个账户配置独立的静态密钥。应如何做？",
+      "options": [
+        "为每位工程师分配固定根用户密码",
+        "所有账户共用一个 IAM 用户",
+        "采用身份联合及权限受限的角色会话",
+        "把管理员 token 放进代码仓库"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "身份联合能集中管理身份，并提供临时角色会话。共用密钥和根用户凭证会妨碍最小权限管理、撤权、追责和日常访问审查。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-006",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "推理服务必须在失去任一可用区后仍有至少三个 API 副本。两个可用区目前分别有三个和两个副本。最小改动是什么？",
+      "options": [
+        "把全部副本迁到副本较多的区",
+        "在副本较少的区减少一个副本",
+        "在副本较多的区增加一个副本",
+        "在副本较少的区增加一个副本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "任意一个可用区都可能失效，副本较少的区必须能单独满足全部剩余容量要求。如果失效的是副本较多的区，在那里扩容也无济于事。",
+      "references": [
+        "certifications/aws/lessons/106-multi-az-availability"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-010",
+      "domain": "high-performing",
+      "objective": "设计具备弹性的高性能计算方案",
+      "type": "single",
+      "prompt": "Lambda 元数据查询函数偶尔处理 RAG 请求，空闲后的首批请求很慢。什么能直接预热环境？",
+      "options": [
+        "第二条 S3 存储桶策略",
+        "仅设置预留并发",
+        "调整后的 IAM 信任策略",
+        "设置预置并发"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "预置并发会在请求到来前准备好执行环境。预留并发只是保留并限制并发容量，本身不负责预先初始化环境。",
+      "references": [
+        "certifications/aws/lessons/110-elastic-compute"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-014",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "训练进程会保存检查点，能够安全恢复。哪个选项可以承担中断风险来换取潜在折扣？",
+      "options": [
+        "EC2 Spot Instances",
+        "私有 VPC 网关终端节点",
+        "AWS Budgets 通知",
+        "RDS 自动备份"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spot 使用 AWS 可以回收的闲置容量。只要检查点已持久化，业务也能接受中断和恢复，集群就可以利用这种模式。",
+      "references": [
+        "certifications/aws/lessons/116-compute-purchasing"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-003",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "私有子网中的推理进程要从互联网下载补丁，但不能接受互联网主动发起的入站连接。应选哪条路径？",
+      "options": [
+        "通过公有 DNS 托管区域转发数据包",
+        "通过 S3 生命周期转换传输流量",
+        "通过公有 NAT 网关出站",
+        "通过面向互联网的 ALB 接收入站流量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "NAT 网关支持私有资源主动建立出站 IPv4 连接。入站负载均衡器、DNS 设置和存储配置都不能为实例提供这种出站路径。",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-007",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "推理恢复演练中，模型路由更新丢失了 4 分钟，恢复用了 24 分钟。RPO 上限是 5 分钟，RTO 上限是 20 分钟。结果如何？",
+      "options": [
+        "两个恢复目标均未达标",
+        "RPO 达标，RTO 未达标",
+        "RTO 达标，RPO 未达标",
+        "两个恢复目标均已达标"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据缺口没有超过允许的 5 分钟，因此 RPO 达标。尽管数据丢失窗口很小，恢复耗时仍超过 20 分钟，RTO 未达标。",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-011",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的网络架构",
+      "type": "single",
+      "prompt": "一个全球门户网站向各地提供相同且可缓存的图片。哪项服务能在靠近访问者的位置保存响应？",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "Amazon CloudFront",
+        "Amazon CloudWatch"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFront 在边缘站点缓存符合条件的 HTTP 响应。网络路由中心、监控服务和专线都无法为这些图片提供 HTTP 缓存。",
+      "references": [
+        "certifications/aws/lessons/113-regional-and-global-networking",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-015",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的网络架构",
+      "type": "single",
+      "prompt": "私有训练进程通过 NAT 传输同一区域的 S3 数据集。工程师首先应检查什么？",
+      "options": [
+        "额外的公有负载均衡监听器",
+        "跨区域 DNS 故障转移策略",
+        "S3 网关终端节点路由",
+        "更长的归档还原间隔"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "网关终端节点为受支持的同区域 S3 服务地址提供私有路由，可避免 NAT 处理。还要确认路由关联正确，IAM 和存储桶策略仍允许访问。",
+      "references": [
+        "certifications/aws/lessons/118-network-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-004",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "single",
+      "prompt": "审计人员收到了 RAG 源文档库的加密证据，却发现公众仍可读取。这说明什么？",
+      "options": [
+        "单靠加密无法阻止公有访问",
+        "所有获准的调用方都拥有密钥",
+        "传输路径一定也是私有的",
+        "公众无法对这些对象发起请求"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "加密证据只能说明静态数据的保护属性，不能证明授权策略正确。关闭这项审计问题前，要分别检查资源策略和公有访问控制。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-008",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "每周 09:00 都会出现可预测的评估高峰，推理目标预热需要 6 分钟。如何做好准备？",
+      "options": [
+        "在 09:00 前按计划扩容",
+        "在高峰前减少副本数量",
+        "等目标开始拒绝真实流量",
+        "在 09:00 禁用全部目标健康检查"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "提前规划容量能让新目标在预期需求到来前完成预热。禁用健康检查或等到出现错误才响应，都无法及时提供健康目标。",
+      "references": [
+        "certifications/aws/lessons/108-scaling-and-load-distribution"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-012",
+      "domain": "high-performing",
+      "objective": "确定高性能的数据摄取与转换方案",
+      "type": "single",
+      "prompt": "流消费者必须重新读取昨天的推理遥测数据，重建延迟聚合结果。首先要看哪些设置？",
+      "options": [
+        "归档存储类别的最低存储时长",
+        "DNS TTL 和目标可用区偏好",
+        "告警邮件的语言和主题",
+        "是否支持重放且保留期足够长"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "重放要求数据仍被保留，接口也支持从先前的位置重新读取。通知、DNS 和归档最低存储时长都不能保证消费者可以重放。",
+      "references": [
+        "certifications/aws/lessons/114-ingestion-and-transformation"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-016",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "实验已配置预算告警，但在邮件送达前用量可能持续累积。负责人还应加什么？",
+      "options": [
+        "只在每月处理一次通知的收件人",
+        "独立的请求量上限和到期限制",
+        "不改工作负载，只增加预算",
+        "无限重试，直至请求成功"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "预算通知不能实时强制执行支出上限。限制本地接收的工作量、设置到期时间并定时清理，可以减少等待账单更新期间的资源消耗。",
+      "references": [
+        "certifications/aws/lessons/119-observability-and-budget-guardrails",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ]
+    },
+    {
+      "id": "saa-c03-diagnostic-017",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "multiple",
+      "prompt": "在 AWS 选做实验中试用 RAG 的 MCP 检索工具后，哪两项记录能验证指定调用方获准、未签名请求被拒及资源已清理？请选择两项。",
+      "options": [
+        "事后核对清单，确认实验专属资源已不存在",
+        "消息只确认删除请求已经发出",
+        "浏览器地址栏中出现函数 URL",
+        "指定调用方成功，未签名调用方失败"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "调用测试表明指定调用方能使用工具，未签名请求被拒绝，但不能排除其他已认证调用方也可访问。按范围复查资源清单才能确认清理完成，仅提交删除请求不够。",
+      "references": [
+        "certifications/aws/lessons/121-mcp-service-capstone",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    }
+  ]
+}

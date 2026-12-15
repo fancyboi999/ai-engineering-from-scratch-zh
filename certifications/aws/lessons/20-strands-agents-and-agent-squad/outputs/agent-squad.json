@@ -1,0 +1,70 @@
+{
+  "framework": "agent-squad",
+  "why_multi_agent": "账单和理赔分别由不同团队负责，使用的工具和数据权限也不同。",
+  "storage": "dynamodb",
+  "max_message_pairs_per_agent": 10,
+  "default_agent": "general",
+  "agents": [
+    {
+      "name": "billing",
+      "description": "负责账单相关问题，向客户解释发票明细、不同的付款方式以及保险费的到期日期。",
+      "keywords": [
+        "invoice",
+        "payment",
+        "premium",
+        "bill",
+        "charged"
+      ],
+      "tools": [
+        {
+          "name": "get_invoice",
+          "docstring": "根据指定保单和账单周期，返回对应发票中的各项明细。"
+        }
+      ]
+    },
+    {
+      "name": "claims",
+      "description": "负责处理保险理赔请求，协助客户发起新的理赔申请，并说明已有理赔申请的处理进度。",
+      "keywords": [
+        "claim",
+        "accident",
+        "damage",
+        "status",
+        "adjuster"
+      ],
+      "tools": [
+        {
+          "name": "claim_status",
+          "docstring": "根据提供的理赔编号，返回当前理赔状态及下一步处理安排。"
+        }
+      ]
+    },
+    {
+      "name": "general",
+      "description": "负责回答客户提出的常规问题，包括关于公司基本情况及其提供的各类产品的一般性咨询。",
+      "keywords": [
+        "hours",
+        "office",
+        "products"
+      ],
+      "tools": []
+    }
+  ],
+  "routing_cases": [
+    {
+      "id": "r1",
+      "message": "Why was I charged twice on my invoice?",
+      "expected": "billing"
+    },
+    {
+      "id": "r2",
+      "message": "What is the status of my claim after the accident?",
+      "expected": "claims"
+    },
+    {
+      "id": "r3",
+      "message": "Tell me a joke",
+      "expected": "general"
+    }
+  ]
+}

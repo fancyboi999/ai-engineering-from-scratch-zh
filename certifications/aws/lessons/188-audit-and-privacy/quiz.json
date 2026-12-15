@@ -1,0 +1,78 @@
+{
+  "lesson": "188-audit-and-privacy",
+  "title": "审计证据、隐私与数据保留",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么资源证据可以记录选定的 S3 对象读取操作？",
+      "options": [
+        "Glue 表的分区数量",
+        "账号预算和成本预测",
+        "CloudWatch 内存使用率均值",
+        "CloudTrail 中的 S3 数据事件"
+      ],
+      "correct": 3,
+      "explanation": "要记录某些对象级别的操作，需要选择相应的数据事件类别。"
+    },
+    {
+      "stage": "check",
+      "question": "遮蔽和匿名化通常有何区别？",
+      "options": [
+        "遮蔽后仍可能跨版本关联",
+        "匿名化保留全部源值",
+        "两者的披露风险总是完全相同",
+        "遮蔽总会销毁全部标识符"
+      ],
+      "correct": 0,
+      "explanation": "仅仅隐藏显示值并不一定能消除重新识别数据主体的风险。"
+    },
+    {
+      "stage": "check",
+      "question": "什么服务有助于发现受支持的 S3 训练输入中的敏感值？",
+      "options": [
+        "Amazon Redshift Spectrum",
+        "Amazon Macie 发现作业",
+        "Amazon EventBridge 事件总线规则",
+        "AWS Transfer Family"
+      ],
+      "correct": 1,
+      "explanation": "Macie 支持发现敏感数据，但不会自行修复发现的每一个问题。"
+    },
+    {
+      "stage": "check",
+      "question": "什么不应写入日常审计日志？",
+      "options": [
+        "受限角色的标识符",
+        "做出决策的时间戳",
+        "访问 token 原值",
+        "获批的策略修订号"
+      ],
+      "correct": 2,
+      "explanation": "审计应当保存足够的决策证据，同时避免泄露访问凭据。"
+    },
+    {
+      "stage": "post",
+      "question": "收到有效的数据删除请求后，该做什么？",
+      "options": [
+        "修改数据集的公开显示名称",
+        "用恢复出的最旧备份重新构建",
+        "只报告源表的记录行数",
+        "盘点所有派生和保留的副本"
+      ],
+      "correct": 3,
+      "explanation": "即使源端已经删除记录，索引及其他副本仍可能继续提供这些数据。"
+    },
+    {
+      "stage": "post",
+      "question": "什么有助于复核资源配置变化？",
+      "options": [
+        "AWS Config 资源历史",
+        "Kinesis 消费者检查点数据",
+        "加载清单中的总行数",
+        "Glue Data Catalog 中的某个表分区"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config 可以随时间记录受支持资源的配置及其变化。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "139-application-auth-and-federation",
+  "title": "验证用户身份并授权调用 AWS",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "知识库管理员要在五分钟内从浏览器上传一份手册到 S3，不能给浏览器 AWS 密钥。选什么？",
+      "options": [
+        "把长期访问密钥打包到浏览器代码中",
+        "为每个访问者创建新的 IAM 用户",
+        "用存储桶策略允许所有人执行 PutObject",
+        "后端生成限时上传用的预签名 URL"
+      ],
+      "correct": 3,
+      "explanation": "后端可给指定对象和操作签出短期链接，浏览器不需要持有长期 AWS 凭据。"
+    },
+    {
+      "stage": "check",
+      "question": "与单独使用用户池相比，Cognito 身份池额外提供什么？",
+      "options": [
+        "为应用用户托管登录页面",
+        "与 SAML 身份提供商建立联合登录",
+        "为各 API 方法签发带权限范围的 JSON Web Token",
+        "映射到 IAM 角色的临时 AWS 凭据"
+      ],
+      "correct": 3,
+      "explanation": "身份池把受信任的身份 token 换成 AWS 临时凭据，允许客户端按角色权限直接调用服务。"
+    },
+    {
+      "stage": "check",
+      "question": "访问 token 的签发方、客户端和有效期正确，但上传要 rag/ingest，只有 rag/ask。结果是什么？",
+      "options": [
+        "缺少授权范围",
+        "客户端不匹配",
+        "token 已过期",
+        "签发来源不符"
+      ],
+      "correct": 0,
+      "explanation": "有效身份不等于有权上传。该方法要求 rag/ingest，现有权限只允许提问。"
+    },
+    {
+      "stage": "check",
+      "question": "上传链接设为 3,600 秒有效，签名用的角色会话还剩 900 秒。链接何时失效？",
+      "options": [
+        "900 秒后",
+        "4,500 秒后",
+        "永不过期",
+        "3,600 秒后"
+      ],
+      "correct": 0,
+      "explanation": "预签名 URL 的有效期不超过签名凭据的剩余期限，二者中更早到期的时间生效。"
+    },
+    {
+      "stage": "post",
+      "question": "账户 A 的向量化函数要读账户 B 存储桶中的手册。谁必须允许这次调用？",
+      "options": [
+        "只有账户 B 的 Cognito 用户池组策略",
+        "只需函数设置对应环境变量",
+        "调用者的身份策略和存储桶策略",
+        "只有账户 B 的 S3 生命周期规则"
+      ],
+      "correct": 2,
+      "explanation": "跨账户访问资源时，调用方需要有权限，目标资源一方也要允许来自该主体的请求。"
+    },
+    {
+      "stage": "post",
+      "question": "运行在 Lambda 上的回答函数如何取得调用 bedrock:InvokeModel 的凭据？",
+      "options": [
+        "读取部署包中预置的密钥",
+        "使用函数绑定的执行角色",
+        "使用共享 IAM 用户的长期密钥",
+        "读取公开参数的值"
+      ],
+      "correct": 1,
+      "explanation": "函数执行角色提供临时凭据，按角色授予必要的模型调用权限即可，不应在部署包里保存密钥。"
+    }
+  ]
+}

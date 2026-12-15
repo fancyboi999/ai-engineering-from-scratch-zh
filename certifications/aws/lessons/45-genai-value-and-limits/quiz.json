@@ -1,0 +1,79 @@
+{
+  "lesson": "45-genai-value-and-limits",
+  "title": "生成式 AI 的能力、局限与业务价值",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "流畅却没有事实依据的说法叫什么？",
+      "options": [
+        "加密",
+        "分类",
+        "漂移",
+        "幻觉"
+      ],
+      "correct": 3,
+      "explanation": "模型产生幻觉时，说得再像权威结论也可能毫无事实依据。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（manual = 30; drafting = 5; review = 10; rework = 3），「节省的分钟数」应显示什么？",
+      "options": [
+        "12",
+        "0",
+        "-3",
+        "8"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 12。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "计算辅助处理的时间成本，应包含哪些环节？",
+      "options": [
+        "只算起草",
+        "只算人工基线",
+        "只算起草和返工时间",
+        "起草、复核和返工"
+      ],
+      "correct": 3,
+      "explanation": "要把产出合格结果所需的全部工作计入成本，包括复核和更正。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（manual = 15; drafting = 5; review = 10; rework = 0），「节省的分钟数」应显示什么？",
+      "options": [
+        "0",
+        "12",
+        "8",
+        "-3"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 0。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "无法确定有约束力的日期时，助手应该怎么办？",
+      "options": [
+        "照抄上次已知日期",
+        "升级处理，请人确认",
+        "增加输出长度上限",
+        "生成最可能的日期"
+      ],
+      "correct": 1,
+      "explanation": "有约束力的日期应有权威证据支持，不能靠模型猜测。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（manual = 20; drafting = 4; review = 3; rework = 13），「节省的分钟数」应显示什么？",
+      "options": [
+        "-3",
+        "8",
+        "0",
+        "12"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 0。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

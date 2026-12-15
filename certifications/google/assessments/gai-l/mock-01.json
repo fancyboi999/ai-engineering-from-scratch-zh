@@ -1,0 +1,1019 @@
+{
+  "id": "google-gai-l-mock-01",
+  "version": 1,
+  "track": "google-gai-l",
+  "kind": "mock",
+  "title": "Generative AI Leader 全真模拟考试",
+  "timeLimitMinutes": 90,
+  "questions": [
+    {
+      "id": "gai-l-mock-001",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "解释 AI、机器学习、深度学习和生成式 AI 的核心概念",
+      "type": "single",
+      "prompt": "董事会简报上，一位高管询问生成式 AI、深度学习和传统机器学习的关系。以下哪种描述最准确？",
+      "options": [
+        "传统机器学习完全不属于人工智能",
+        "生成式 AI 取代了所有机器学习",
+        "生成式 AI 属于深度学习，而深度学习属于机器学习",
+        "深度学习是生成式 AI 中只处理文本聊天机器人的小分支"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "人工智能是更广泛的领域。机器学习从数据中学习规律，深度学习使用多层神经网络，这里的生成式 AI 则是利用深度学习创造新内容的分支。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-002",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "解释 AI、机器学习、深度学习和生成式 AI 的核心概念",
+      "type": "single",
+      "prompt": "与从头训练、只完成一种特定任务的机器学习模型相比，基础模型的主要特点是什么？",
+      "options": [
+        "只能处理关系型数仓中结构化的 SQL 列",
+        "保证在所有企业私有数据库上都不会产生幻觉",
+        "完全不需要训练数据",
+        "广泛预训练后，能适配多种下游任务"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "基础模型先在大规模、多样化的语料上预训练，再通过 prompt、引入外部依据或微调适配不同任务，无需为每项任务都从头训练。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-003",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI",
+      "type": "single",
+      "prompt": "电商分析团队准备开展营销活动，想先将 200 万条没有标签的购物路径按自然行为模式分群。最适合哪种方法？",
+      "options": [
+        "用无监督学习发现无标签行为数据中的簇",
+        "给视频生成模型输入应季商品目录的广告语",
+        "用实体仓储机器人碰撞反馈训练强化学习模型",
+        "用带价格标签的数据做监督回归"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "无监督学习不需要预先为每条购物路径指定类别标签，就能从未标注的数据中发现隐藏规律和自然形成的群组。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-004",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI",
+      "type": "single",
+      "prompt": "银行有 50 万笔已标为正常或欺诈的历史信用卡交易，想给新交易评估欺诈风险。哪种方案最合适？",
+      "options": [
+        "在归档的客服电话记录中手动搜索关键词",
+        "用已标注的历史交易训练监督分类模型",
+        "在通用办公文档中用零样本 prompt 创作故事",
+        "无监督图像生成"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "当大量历史交易都有明确的真实标签，能区分欺诈与正常交易时，监督分类通常是兼顾预测准确性和成本效益的首选方案。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-005",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI",
+      "type": "single",
+      "prompt": "自主仓储机器人在模拟环境中反复试验，完成订单获得奖励，发生碰撞受到惩罚，逐渐学会最优拣货路径。这是什么方法？",
+      "options": [
+        "零样本文本摘要",
+        "对扫描的供应商运输标签做无监督文档聚类",
+        "依靠反复行动和奖励反馈的强化学习",
+        "用固定规则设置季度审计表的格式"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "强化学习让 agent 在环境中不断尝试行动，根据奖励和惩罚调整策略，而不是依靠一组固定的带标签输入输出样例来学习。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-006",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI",
+      "type": "single",
+      "prompt": "法务运营团队希望在几秒内从冗长的非结构化 PDF 合同中起草有针对性的供应商摘要初稿。哪种方法最合适？",
+      "options": [
+        "按云防火墙规则配置的网络包检测过滤器",
+        "对数值记录做线性回归",
+        "按地区工资税表设计的固定算术计算器",
+        "能综合长篇文本的生成式 AI"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "生成式 AI 擅长阅读合同等非结构化文本，再根据读者需求写出连贯的摘要。传统表格机器学习和固定规则难以完成这种综合写作。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-007",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "区分基础模型、模态与 AI 技术的五个层级",
+      "type": "single",
+      "prompt": "与纯文本语言模型相比，多模态基础模型的核心能力是什么？",
+      "options": [
+        "跨文本、图像、音视频推理",
+        "无需评估套件或安全访问控制",
+        "只接受单行、逗号分隔的数值表格",
+        "无需云存储就能运行"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gemini 等多模态基础模型能在同一个流程中原生理解并综合推理多种形式的输入和输出，包括文本、代码、图片、音频和视频。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-008",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "区分基础模型、模态与 AI 技术的五个层级",
+      "type": "single",
+      "prompt": "在生成式 AI 五层架构中，Cloud TPU、GPU 和高速云网络属于哪一层？",
+      "options": [
+        "企业法务部门编写的可接受使用政策层",
+        "为模型训练和推理提供算力的基础设施层",
+        "一线营销团队每天管理的 prompt 库层",
+        "面向最终用户的应用层"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cloud TPU、GPU、存储和网络共同组成五层架构最底部的基础设施层，为模型训练和推理提供计算、存储和通信能力。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-009",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "区分基础模型、模态与 AI 技术的五个层级",
+      "type": "single",
+      "prompt": "Google Workspace with Gemini 这类普通员工开箱即用的 SaaS 工具，在生成式 AI 五层架构中属于哪一层？",
+      "options": [
+        "区域数据中心里的底层容器内核层",
+        "定制模型研究中的基础预训练分词器层",
+        "向用户提供成品工具的应用层",
+        "提供原始硬件算力的计算层"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Google Workspace with Gemini 等面向员工的现成 SaaS 产品位于应用层，无需定制开发底层平台，员工就能直接用它们提升日常工作效率。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-010",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "在企业 AI 项目中，哪一项准确区分了结构化和非结构化数据？",
+      "options": [
+        "非结构化数据只能存在关系型 SQL 表的外键中",
+        "结构化数据需要扩散模型，非结构化数据使用 SQL",
+        "结构化数据一定是公开的",
+        "前者遵循固定表结构，后者如 PDF 和音频"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "结构化数据遵循预定义格式，例如关系表和电子表格。非结构化数据则包括自由格式文档、邮件、图片、录音和视频等。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-011",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "即使用顶尖基础模型，为什么企业源数据不一致、不完整或过时仍会降低生成质量？",
+      "options": [
+        "输出依赖输入的完整性与准确性",
+        "数据质量只影响硬件费用，不影响回答准确性",
+        "顶尖模型会忽略所有上下文",
+        "基础模型能靠猜测自动修复数据库中缺失的记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "基础模型会放大输入数据质量的影响。文档缺失、相互矛盾或已经过时，都会直接让摘要失准，使 RAG 给出的回答不可靠。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-012",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "客户询问供应商今天的实时股价，未接入外部依据的聊天机器人给出了看似合理、实则完全虚构的数字。为什么？",
+      "options": [
+        "prompt 中的表情符号太少",
+        "缺少实时依据，对训练截止后的事实产生幻觉",
+        "模型运行在区域 GPU 集群，而不是个人笔记本上",
+        "浏览器在聊天期间禁用了深色模式样式表"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "静态基础模型无法仅靠训练掌握知识截止日期后的实时事实。没有最新依据或工具调用时，它只会预测看似合理的 token，可能生成虚假数字。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-013",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "生成式 AI 模型是怎样生成文本回答的？",
+      "options": [
+        "查询预先写好的 SQL 答案",
+        "逐字复制一本硬编码的企业教材中的段落",
+        "按上下文和已学规律预测下一个 token",
+        "默认逐条查询实时政府档案，核实每个说法"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "生成式语言模型根据预训练学到的规律和当前上下文，按概率预测下一个 token。这解释了为什么它能流畅写作，却仍需要外部事实作为依据。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-mock-014",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "解释 AI、机器学习、深度学习和生成式 AI 的核心概念",
+      "type": "single",
+      "prompt": "企业通常按哪四类主要价值来归纳生成式 AI 的业务场景？",
+      "options": [
+        "打印、覆膜、归档和手工装信封",
+        "编译、布线、冷却和运输",
+        "组网、划分子网、DNS 路由和数据中心设备上架",
+        "内容创作、摘要提炼、信息发现和工作流自动化"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "企业各业务团队使用生成式 AI 的场景，通常可以归纳为四种核心能力：创作新内容、提炼摘要、发现信息，以及自动执行工作流程。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-015",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "团队发现招聘助手总给老牌院校毕业生打更高的分，即使新办项目的毕业生同样胜任。这体现了什么风险？",
+      "options": [
+        "历史训练数据中的偏见延续了不公平的招聘结果",
+        "严格的 JSON 输出格式规则导致 token 截断",
+        "简短简历造成上下文窗口溢出",
+        "不同云可用区之间出现网络丢包"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "无论是训练还是编写 prompt，使用偏斜的历史记录都可能延续并放大院校偏见。需要审计数据集、按群体测试公平性，并明确人工审核责任。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-016",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "市场总监希望员工在 Docs 起草营销简报、在 Meet 总结客户通话、在 Sheets 快速生成公式，不做任何定制开发。哪项产品合适？",
+      "options": [
+        "在 Gemini Enterprise Agent Platform 上定制 REST 微服务",
+        "将 Gemini 嵌入日常办公应用的 Google Workspace with Gemini",
+        "用企业原始视频档案预训练自有语言模型",
+        "定制 Kubernetes GPU 节点池"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Google Workspace with Gemini 将生成式 AI 直接集成到 Docs、Gmail、Sheets、Slides、Meet 和 Vids 中，支持管理员管控，无需定制工程开发。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-017",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "政策研究员上传了 20 份监管文件 PDF，希望只根据这些文件进行问答、编写学习简报并生成音频概览。Google 的哪项产品最合适？",
+      "options": [
+        "实时研判云防火墙威胁的 Security Command Center",
+        "在结构化财务账表上做线性回归的 BigQuery ML",
+        "基于上传资料开展研究的 NotebookLM",
+        "用于图片标签识别的 Cloud Vision API"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "NotebookLM 专门围绕用户上传到笔记本中的指定来源进行综合分析和问答，还能基于同一组资料生成音频概览。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-018",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "企业想让员工跨 Google Drive、Jira、Salesforce 和 Confluence 做多模态搜索，遵守各来源权限，还能启动无代码工作流 agent。哪项产品合适？",
+      "options": [
+        "个人手机上的普通聊天会话",
+        "每周一早晨手动导出 CSV 并跨部门发送邮件",
+        "用内部办公室平面图训练定制扩散模型",
+        "支持按权限搜索和无代码 agent 的 Gemini Enterprise"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Gemini Enterprise 将多种企业 SaaS 系统接入统一搜索，保留文档级访问控制，并支持无代码 agent，省去了大量定制平台开发工作。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-019",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "报关行每月处理 80,000 份标准化货运发票，希望可靠地提取结构化 JSON，不想设计 prompt 或定制训练模型。应选什么？",
+      "options": [
+        "预训练的 Document AI 表单处理器",
+        "用 NotebookLM 共享笔记本供分析师手工阅读",
+        "用多区域专用 TPU 计算集群定制预训练",
+        "Google Workspace 的 Slides 模板"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Document AI 提供专为发票、收据和表单批量提取结构化字段的预训练处理器，能以较少的工程投入获得相对可预期的准确性。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-020",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "软件团队要构建面向客户的多模态 API，需锁定 Gemini 版本、定制 RAG 排序、自动评估，并满足严格的延迟 SLA。该选哪层服务？",
+      "options": [
+        "在公开结账页嵌入个人 NotebookLM 工作区",
+        "提供 Model Garden 和 RAG API 的 Gemini Enterprise Agent Platform",
+        "仅用于静态导航标签的 Cloud Translation API",
+        "只使用 Google Workspace 的 Docs 扩展"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gemini Enterprise Agent Platform（原 Vertex AI Platform）面向生产软件，提供定制 API 端点、Model Garden、Agent Studio、RAG API 及评估流水线。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-021",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "工作室想在 Google Cloud 上根据文字创意分镜生成高清宣传短片。哪个模型系列专为此设计？",
+      "options": [
+        "转写客户通话录音的 Cloud Speech-to-Text",
+        "根据历史媒体支出表做回归的 BigQuery ML",
+        "根据创意 prompt 生成高清视频的 Veo",
+        "用于轻量级边缘文本任务的 Gemma"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Veo 是 Google 专为根据文字和视觉提示生成高清视频设计的基础模型系列。Gemma、BigQuery ML 和 Speech-to-Text 则分别面向文本、表格和语音任务。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-022",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "电商品牌想批量生成逼真的商品背景，并编辑季节性营销素材。Google 哪个基础模型系列最合适？",
+      "options": [
+        "对商品评价做实体情感评分的 Natural Language API",
+        "在边缘仓储设备上生成简短 SQL 查询的 Gemma",
+        "用于长篇音频播客的 Veo",
+        "用于高保真图像生成和视觉编辑的 Imagen"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Imagen 是 Google 面向创意和营销工作的专用图像模型系列，适合生成逼真图片、局部重绘和编辑画面，不同于视频、文本或实体情感分析服务。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-023",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "一家跨国保险公司希望用同一个模型系列在一套流程中分析 PDF、查看事故照片、转写语音备注并总结理赔材料。应选哪个？",
+      "options": [
+        "原生支持跨文档、图像和音频推理的 Gemini",
+        "逐句本地化网站菜单的 Cloud Translation API",
+        "仅能离线标注单个关键词的小型 Gemma 检查点",
+        "只能制作静态横幅的 Imagen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Gemini 是 Google 原生多模态基础模型系列，能结合文本、文档、图像、音频、视频和代码等多种形式的信息进行综合推理。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-024",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "平台团队想在统一的 Google Cloud IAM 和结算体系下，对比 Gemini、开放权重模型和第三方伙伴模型。应使用哪个入口？",
+      "options": [
+        "Cloud Storage 归档存储桶",
+        "Agent Platform 的 Model Garden",
+        "为企业公网域名配置路由的 Cloud DNS 区域",
+        "帮助个人撰写邮件的 Google Workspace Gmail 侧栏"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Gemini Enterprise Agent Platform 的 Model Garden 支持在统一的 IAM 和结算体系下发现、测试、定制及部署 Google 自研模型、开放模型和第三方伙伴模型。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-025",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "去年的架构评审材料提到 Vertex AI Model Garden、Vertex AI Studio 和 Vertex AI Search。这些名称分别对应现在的哪些服务？",
+      "options": [
+        "改成了没有模型 API 的静态 Cloud Storage 存储桶",
+        "三个服务都已永久删除",
+        "Agent Platform 上的 Model Garden、Agent Studio 和 Agent Search",
+        "合并到了没有企业 SLA 的个人 Gmail 账号中"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Google 将 Vertex AI Platform 更名为 Gemini Enterprise Agent Platform。采用新命名后，Model Garden、Agent Studio 和 Agent Search 仍是平台的核心功能。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-026",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "使用 Agent Search、RAG API、借助 Google 搜索提供依据等 Google Cloud 服务，让回答有据可查",
+      "type": "single",
+      "prompt": "企业希望为内部人事手册和内网站点快速部署托管 RAG，尽量少写代码，并内置文档权限控制。哪项方案最合适？",
+      "options": [
+        "以公开网页搜索作为回答依据",
+        "专门生成营销视觉素材的 Imagen 托管端点",
+        "用员工原始邮件往来预训练新的基础模型",
+        "Agent Search 的预构建 RAG"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Agent Search 的预构建 RAG 提供托管的企业文档索引、检索、ACL 权限检查和来源引用，无需从头搭建定制检索系统。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-027",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "使用 Agent Search、RAG API、借助 Google 搜索提供依据等 Google Cloud 服务，让回答有据可查",
+      "type": "single",
+      "prompt": "量化研究公司要处理获许可的财务披露文件，需要按表格结构定制切块、使用领域专用向量并进行混合重排。哪种引入外部依据的方式最合适？",
+      "options": [
+        "通过 Gemini Enterprise Agent Platform 的 RAG API 定制流水线",
+        "通过 Google 搜索查公开社交媒体公告",
+        "手动向个人聊天机器人粘贴资料",
+        "只用零样本 prompt，不用检索库和外部引用"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RAG API 把数据接入、切块、向量化和检索拆成可单独控制的模块，工程团队可以据此为复杂的专业领域文档定制检索流程。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-028",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "使用 Agent Search、RAG API、借助 Google 搜索提供依据等 Google Cloud 服务，让回答有据可查",
+      "type": "single",
+      "prompt": "新闻编辑部的助手必须核实刚发布的公开监管公告，并引用权威网页。应选择哪类数据和哪项服务？",
+      "options": [
+        "每半年用旧新闻剪报离线微调一次",
+        "用 Grounding with Google Search 获取外部世界数据",
+        "地区办事员手动上传的静态本地电子表格",
+        "企业自有的私密工资表"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "公开网络新闻和最新监管公告属于外部世界数据。Grounding with Google Search 能将这类信息直接接入 Gemini，并给出可核实的网页引用。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-029",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "区分开箱即用的 SaaS、无代码构建器、预训练 API 和定制平台工程",
+      "type": "single",
+      "prompt": "连锁零售商希望运营分析师不写 Python 就能快速搭出客户常见问题解答 agent 的原型，同时保留企业治理能力。哪种方案合适？",
+      "options": [
+        "定制开发 GPU 内核",
+        "员工共用一个密码登录个人聊天机器人",
+        "Gemini Enterprise 中的无代码和低代码 agent 构建工具",
+        "从云存储原始数据起步自研 Transformer 架构"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "无代码和低代码构建工具能让业务及运营团队快速组装受管控的 agent，无需先让软件工程团队投入资源搭建专用基础设施。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-030",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "区分开箱即用的 SaaS、无代码构建器、预训练 API 和定制平台工程",
+      "type": "single",
+      "prompt": "呼叫中心每周要把 100,000 通客服录音转成可搜索文本，还要区分不同说话人。哪项 Google Cloud 方案最省力？",
+      "options": [
+        "在区域 TPU 集群上预训练定制多模态视频模型",
+        "在个人浏览器的聊天页里手工听录音并做笔记",
+        "Google Workspace 的 Slides 演示文稿",
+        "预训练的 Cloud Speech-to-Text API"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Speech-to-Text 是针对大批量语音转写和说话人分离优化的预训练专用 API，不需要自行训练模型或设计 prompt。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-031",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "区分开箱即用的 SaaS、无代码构建器、预训练 API 和定制平台工程",
+      "type": "single",
+      "prompt": "数据分析团队把全部客户流失数据表保存在 BigQuery 中，希望分析师直接用 SQL 训练和运行流失预测模型。哪项服务合适？",
+      "options": [
+        "在数仓内用 SQL 做机器学习的 BigQuery ML",
+        "用于生成音频概览的 NotebookLM",
+        "从 Google Workspace Meet 导出到每周邮件简报的会议摘要",
+        "为生成营销横幅而配置的 Imagen 工作室端点"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "BigQuery ML 让分析师直接在 BigQuery 中用 SQL 构建、评估和运行表格机器学习模型，不必将敏感数据导出到独立计算集群。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection",
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-032",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "产品团队用 300 个发票分类样例测试两档 Gemini 模型。更快的 Flash 准确率达到 92%，超过 88% 的门槛，成本只有另一档的三分之一。应选哪一个？",
+      "options": [
+        "跳过基准测试，每周随机轮换不同的预览模型",
+        "选更快且实测达标的 Flash",
+        "选图像生成模型，提升结构化文本召回表现",
+        "默认选择最贵的一档"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "选型时先看实测质量、上下文和治理要求是否全部满足，再从达标模型中优先选择成本低、延迟小的方案，不必盲目为旗舰模型多付费。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-033",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "区分开箱即用的 SaaS、无代码构建器、预训练 API 和定制平台工程",
+      "type": "single",
+      "prompt": "为什么 Google Cloud 强调 Model Garden 的开放生态，同时提供自研、开放权重和合作伙伴模型？",
+      "options": [
+        "因为使用开放模型就不再产生任何云计算费用",
+        "因为 Gemini 不能处理文本",
+        "按任务选模型，避免被单一供应商锁定",
+        "让企业在调用合作伙伴模型时关闭 IAM 认证"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在统一的 Google Cloud 治理下，企业可以比较 Gemini、Gemma 和合作伙伴模型，根据任务需要权衡质量、延迟、成本、数据驻留和专业能力。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection",
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-mock-034",
+      "domain": "improving-genai-output",
+      "objective": "运用零样本、少样本、角色提示、提示链、思维链和 ReAct 等提示模式",
+      "type": "single",
+      "prompt": "客服工单分类器仅凭一句指令，总是把难以判断的退款请求分错类。应先尝试哪种低成本 prompt 改进？",
+      "options": [
+        "还没测试示例就从头定制和微调模型",
+        "把采样温度调到最高",
+        "删除任务说明，完全依赖预训练知识",
+        "用少样本提示展示边界工单的分类"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "少样本提示直接在 prompt 中展示具体的输入输出样例，能说明容易混淆的类别边界和输出格式。先尝试这项低成本改进，再考虑花钱微调。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-035",
+      "domain": "improving-genai-output",
+      "objective": "运用零样本、少样本、角色提示、提示链、思维链和 ReAct 等提示模式",
+      "type": "single",
+      "prompt": "运营分析师希望模型逐条核对五项合规要求，让审核人员在批准前看清每一项的判断依据。哪种提示方法最合适？",
+      "options": [
+        "使用思维链提示，要求逐步列出中间判断依据",
+        "在最高温度和宽松 top-p 下进行零样本头脑风暴",
+        "移除上下文分隔符，让无关政策混在一起",
+        "把回复上限设为 10 个 token"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "思维链提示引导模型把多项约束拆成可核查的中间步骤，有助于提高复杂逻辑核对的准确性，也让审核人员能逐项查验。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-036",
+      "domain": "improving-genai-output",
+      "objective": "运用零样本、少样本、角色提示、提示链、思维链和 ReAct 等提示模式",
+      "type": "single",
+      "prompt": "哪种提示模式交替进行分步推理、外部工具调用和结果观察，让助手在处理任务途中查询最新订单状态？",
+      "options": [
+        "为创意品牌口号配置高温度核采样",
+        "结合推理过程与外部工具操作的 ReAct 提示",
+        "只用零样本角色设定",
+        "只给一个 JSON 格式示例，不查询或观察外部工具"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "ReAct（Reason + Act，即推理与行动）交替安排推理、调用外部工具和观察结果，让模型在给出最终答复前先取得实时事实。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-037",
+      "domain": "improving-genai-output",
+      "objective": "用温度、top-p、词元预算、上下文清理和安全设置控制输出行为",
+      "type": "single",
+      "prompt": "财务流水线把发票字段提取为结构化 JSON，希望相同输入能反复得到一致输出。应怎样设置采样温度？",
+      "options": [
+        "取消输出长度上限，让额外说明填满 JSON",
+        "使用接近 1.2 的高温度",
+        "低温度，约 0.0 至 0.2",
+        "关闭安全过滤，让解析器忽略字段类型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "低温度让采样概率更多集中在最可能的 token 上，降低生成的随机性。对于相同的生产输入，提取到的 JSON 字段就更容易保持一致。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-038",
+      "domain": "improving-genai-output",
+      "objective": "用温度、top-p、词元预算、上下文清理和安全设置控制输出行为",
+      "type": "single",
+      "prompt": "生成回答时，top-p（核采样）参数控制什么？",
+      "options": [
+        "RAG 接入数据时建立索引的存储桶数量",
+        "最大输入上下文长度",
+        "企业安全审计日志的保留期限",
+        "候选 token 的累计概率阈值"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "top-p 将候选 token 按概率从高到低排列，只保留累计概率达到 p 的最小集合，从而去掉概率很低的长尾选项。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-mock-039",
+      "domain": "improving-genai-output",
+      "objective": "比较引入外部依据、检索增强生成（RAG）与微调，改善回答的事实准确性、时效性和引用质量",
+      "type": "single",
+      "prompt": "什么时候微调比单独使用检索增强生成（RAG）更合适？",
+      "options": [
+        "需要学习领域文风、语气或结构时",
+        "回答需要使用实时新闻时",
+        "每条回复都必须链接到最新内部人事政策文件时",
+        "不同区域网店的商品价格每小时都会变化时"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "微调擅长让模型稳定掌握领域文风、术语和专用输出结构。RAG 则更适合在提问时提供随时变化、内部私有且能够注明出处的事实。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-mock-040",
+      "domain": "improving-genai-output",
+      "objective": "比较引入外部依据、检索增强生成（RAG）与微调，改善回答的事实准确性、时效性和引用质量",
+      "type": "single",
+      "prompt": "把人事和财务保密文件夹索引到共享 RAG 存储中，却不落实文档权限控制，首要安全风险是什么？",
+      "options": [
+        "模型自动从文字回复切换到视频短片",
+        "未经授权的员工能从受限文档中查出答案",
+        "公开网页搜索立即索引所有内网私有文件夹",
+        "上下文窗口缩小到零"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "检索流水线若不按每位用户的文档 ACL 检查权限，员工就可能借助 RAG 助手间接看到无权查阅的薪酬、法律或并购信息。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval",
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-041",
+      "domain": "improving-genai-output",
+      "objective": "设计输出评估指标、漂移监控、版本管理和人工复核关卡",
+      "type": "single",
+      "prompt": "客服助手上线四个月后，产品手册改版、客户用语变化，回答准确率悄悄下降。哪种做法能最早发现？",
+      "options": [
+        "在线上提高采样温度",
+        "关闭 prompt 和模型版本管理，节省每月云存储费用",
+        "持续监控数据漂移，并结合自动评估套件",
+        "等年度管理层评审会议时抽查十段对话"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "持续监控漂移并自动执行回归评估，能尽早发现输入变化和输出质量下滑。团队可在用户失去信任前修复 prompt 或检索效果退化的问题。",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-042",
+      "domain": "improving-genai-output",
+      "objective": "设计输出评估指标、漂移监控、版本管理和人工复核关卡",
+      "type": "single",
+      "prompt": "Google Cloud 为团队正在生产使用的端点发布了更新的 Gemini 模型快照。怎样升级最安全？",
+      "options": [
+        "永远冻结旧模型，忽略所有安全公告",
+        "提高核采样阈值，取代自动回归测试",
+        "立即把 100% 的流量切过去",
+        "先用版本化评估集测试候选版"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "把有明确版本的评估套件跑在候选模型快照上，先确认准确性、输出格式、安全性和延迟全部满足要求，再迁移生产流量。",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-043",
+      "domain": "improving-genai-output",
+      "objective": "设计输出评估指标、漂移监控、版本管理和人工复核关卡",
+      "type": "single",
+      "prompt": "为什么工程和产品团队应同时管理 prompt、模型快照、检索索引和评估数据集的版本？",
+      "options": [
+        "质量下降时能精确追溯变更并顺利回滚",
+        "让端点跳过 IAM 检查",
+        "让非结构化的 PDF 手册自动变成 SQL 表",
+        "让用户在生产客户流量上关闭安全设置"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "联动管理版本可以复现每次评估，帮助团队准确判断究竟是哪条 prompt、哪个模型或哪次索引改动导致效果变差，并迅速回滚。",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-mock-044",
+      "domain": "business-strategies-genai",
+      "objective": "按业务影响、数据准备程度、可行性和风险确定生成式 AI 用例的优先级",
+      "type": "single",
+      "prompt": "薪酬团队想用一条生成式 AI prompt 替换原本精确计算法定代扣税款的程序。生成式 AI 负责人应建议什么？",
+      "options": [
+        "部署没有外部事实依据的聊天机器人",
+        "保留代码，确保法定税款计算精确",
+        "提高温度，让薪资计算探索更有创意的抵扣方式",
+        "用扫描的季度税表微调视频生成模型"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "明确规则和法定金额的精确计算应由传统软件完成。用按概率生成内容的模型取代它，反而会引入不必要的幻觉和合规风险。",
+      "references": [
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-mock-045",
+      "domain": "business-strategies-genai",
+      "objective": "应用 Google 安全 AI 框架（SAIF）、IAM 最小权限原则、隐私控制措施和负责任的 AI 原则",
+      "type": "single",
+      "prompt": "哪项 Google Cloud 服务能让安全团队集中查看不同 AI 工作负载中的错误配置、漏洞和活跃威胁？",
+      "options": [
+        "用于总结所上传政策文章的 NotebookLM 笔记本",
+        "Google Workspace 的 Docs 侧栏",
+        "Security Command Center",
+        "用于生成季节性商品横幅的 Imagen 端点"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Security Command Center 可集中管理 Google Cloud 各项 AI 部署的安全状况、检测漏洞并监控活跃威胁，办公或图像工具不具备这些功能。",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-046",
+      "domain": "business-strategies-genai",
+      "objective": "应用 Google 安全 AI 框架（SAIF）、IAM 最小权限原则、隐私控制措施和负责任的 AI 原则",
+      "type": "single",
+      "prompt": "为快速推进试点，项目负责人给每位业务分析师都授予 IAM 项目所有者角色，方便他们上传数据集。这违反了哪项安全原则？",
+      "options": [
+        "为企业创意营销调节核采样参数",
+        "用 prompt 串联拆解任务",
+        "为长篇多模态视频转写分配上下文 token 预算",
+        "IAM 最小权限原则"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "仅为上传数据就给所有试点分析师授予项目所有者权限，违反了最小权限原则。一旦凭据泄露、配置错误或意外暴露数据，影响范围会被无谓放大。",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-047",
+      "domain": "business-strategies-genai",
+      "objective": "应用 Google 安全 AI 框架（SAIF）、IAM 最小权限原则、隐私控制措施和负责任的 AI 原则",
+      "type": "single",
+      "prompt": "面向外部客户的福利咨询助手怎样才能兼顾负责任 AI 所要求的透明度、可解释性和人工问责？",
+      "options": [
+        "告知客户使用了 AI，展示来源，并明确人工负责人",
+        "停用安全过滤，跳过上线前公平性评估",
+        "不设访问规则，将原始客户记录贴进共享 prompt",
+        "隐瞒 AI 的使用并减少日志"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "披露 AI 的参与方式体现透明度，列明出处并清楚解释理由有助于理解回答，指定具体的业务负责人则能落实人工问责。",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-mock-048",
+      "domain": "business-strategies-genai",
+      "objective": "推动组织采用新技术、制定可接受使用政策、按岗位培训，并减少未经批准的 AI 使用",
+      "type": "single",
+      "prompt": "公司部署 Google Workspace with Gemini 一个月后，因员工不会写有效的 prompt，周活跃使用量大幅下降。哪种补救措施最有效？",
+      "options": [
+        "强制员工为日常邮件自行编写 Python API 脚本",
+        "分岗培训，设部门推广骨干，建 prompt 库",
+        "取消所有治理政策",
+        "关闭反馈渠道，让产品负责人收不到投诉"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "要让员工持续使用，就要解决实际操作中的困难。按岗位开展实操培训、让同事示范，并为常见工作流程整理 prompt 库，都能降低初期学习门槛。",
+      "references": [
+        "certifications/google/lessons/32-adoption-and-change-management"
+      ]
+    },
+    {
+      "id": "gai-l-mock-049",
+      "domain": "business-strategies-genai",
+      "objective": "将技术指标与业务 KPI、总拥有成本、FinOps 约束和分阶段发布条件关联起来",
+      "type": "single",
+      "prompt": "客服起草助手在离线测试中有 95% 的回答具备来源依据，但客服人员发送回复前却删除了大多数草稿。哪些指标能揭示这个差距并指导改进？",
+      "options": [
+        "最大上下文窗口和归档存储桶的文件数",
+        "GPU 功耗和幻灯片页数",
+        "草稿采纳率、平均处理时长和 CSAT",
+        "随机种子数量和启动会演示文稿的总行数"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "除了看回答是否有依据，还要看实际工作中的草稿采纳率、平均处理时间和客户满意度，才能判断高离线分数有没有转化为一线效率和客户价值。",
+      "references": [
+        "certifications/google/lessons/33-business-value-and-success-metrics"
+      ]
+    },
+    {
+      "id": "gai-l-mock-050",
+      "domain": "business-strategies-genai",
+      "objective": "将技术指标与业务 KPI、总拥有成本、FinOps 约束和分阶段发布条件关联起来",
+      "type": "single",
+      "prompt": "管理层指导委员会要制定跨多个季度的 Google Cloud 生成式 AI 路线图。哪种推进顺序最能兼顾早期收益、治理和工程复杂度？",
+      "options": [
+        "没有基线指标和明确负责人就买下所有档位的许可证",
+        "还没制定使用规范，就先自动执行高风险信贷决策",
+        "第一天就用定制 TPU 做预训练",
+        "先用 Workspace 快速见效，再上企业 RAG，最后开发定制 API"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "先在受管控的 Workspace 场景取得早期收益，再采用遵守 ACL 的 Gemini Enterprise RAG，最后在 Agent Platform 定制工作流。分阶段建设既能创造价值，也便于控制风险。",
+      "references": [
+        "certifications/google/lessons/34-leader-rollout-strategy-capstone"
+      ]
+    }
+  ]
+}

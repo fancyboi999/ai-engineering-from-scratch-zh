@@ -1,0 +1,79 @@
+{
+  "lesson": "114-ingestion-and-transformation",
+  "answerOrder": "balanced-shuffle",
+  "title": "数据摄取与转换",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务支持流消费者重放近期推理事件？",
+      "options": [
+        "Kinesis Data Streams",
+        "Amazon S3 Glacier Deep Archive",
+        "CloudWatch 告警历史",
+        "Amazon Route 53 Resolver"
+      ],
+      "correct": 0,
+      "explanation": "在数据流配置的保留期内，消费者可以重新读取仍被保留的流记录。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种格式能帮助 Athena 只读取相关列而非整行？",
+      "options": [
+        "未压缩的 JSON Lines",
+        "未压缩的文本日志",
+        "Apache Parquet",
+        "单列 CSV 字符串"
+      ],
+      "correct": 2,
+      "explanation": "Parquet 独立存储各列，因此支持该格式的引擎可以跳过不需要的列。"
+    },
+    {
+      "stage": "check",
+      "question": "Kinesis Data Streams 中单条记录的放置位置由什么决定？",
+      "options": [
+        "生产方账户的存续时间",
+        "S3 目标后缀",
+        "消费者组名称",
+        "分区键的值"
+      ],
+      "correct": 3,
+      "explanation": "分区键影响记录被分配到哪个分片，键分布不均可能导致流量集中。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能先缓冲记录，再将其投递到 S3？",
+      "options": [
+        "Amazon Route 53",
+        "AWS Network Firewall",
+        "AWS Direct Connect",
+        "Amazon Data Firehose"
+      ],
+      "correct": 3,
+      "explanation": "Firehose 是托管投递服务，支持配置缓冲，并支持 S3 等目标。"
+    },
+    {
+      "stage": "post",
+      "question": "合理分区如何减少 Athena 的工作量？",
+      "options": [
+        "跳过无关分区的扫描",
+        "延长每次查询的保留期",
+        "取消存储访问授权",
+        "并行读取所有无用字段"
+      ],
+      "correct": 0,
+      "explanation": "查询的过滤条件可用于裁剪分区，让查询引擎少读一些数据。"
+    },
+    {
+      "stage": "post",
+      "question": "如何防止可重试的转换作业写入重复数据？",
+      "options": [
+        "扩大 DNS 解析器缓存",
+        "明确设置覆盖或去重规则",
+        "调整无关的预算阈值",
+        "延长 IAM 角色信任策略"
+      ],
+      "correct": 1,
+      "explanation": "重复处理相同输入时，仍应保证输出符合原本的业务语义。"
+    }
+  ]
+}

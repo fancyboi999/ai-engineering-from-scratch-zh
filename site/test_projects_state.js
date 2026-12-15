@@ -181,3 +181,20 @@ test('the planned toggle is disabled while a role hides planned projects', () =>
   assert.equal(all.nodes.pjShowPlanned.disabled, false);
   assert.match(all.nodes.pjLadder.innerHTML, /is-planned/);
 });
+
+test('the project preview links to stages and search works within a role', () => {
+  const { nodes } = page('catalog', '?role=builder');
+  assert.match(nodes.pjPreview.innerHTML, /href="\/project\/mini-rag\/ingest\/"/);
+  nodes.pjSearch.value = '  RAG ';
+  nodes.pjSearch.fire('input');
+  assert.match(nodes.pjLadder.innerHTML, /Mini RAG/);
+  assert.equal(nodes.pjCount.textContent, '1 个项目');
+  nodes.pjSearch.value = 'later';
+  nodes.pjSearch.fire('input');
+  assert.equal(nodes.pjCount.textContent, '0 个项目');
+  assert.match(nodes.pjLadder.innerHTML, /没有匹配的项目/);
+  nodes.pjSearch.value = '';
+  nodes.pjSearch.fire('input');
+  assert.match(nodes.pjLadder.innerHTML, /Mini RAG/);
+  assert.doesNotMatch(nodes.pjLadder.innerHTML, /is-planned/);
+});

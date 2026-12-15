@@ -1,0 +1,79 @@
+{
+  "lesson": "61-hybrid-infrastructure-and-ai-workloads",
+  "title": "配置混合基础设施与 AI 工作负载",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "谁管理 Shared VPC 中的集中式网络？",
+      "options": [
+        "工作负载身份",
+        "宿主项目",
+        "服务项目",
+        "结算账号"
+      ],
+      "correct": 1,
+      "explanation": "宿主项目提供共享网络，服务项目可以将符合条件的资源接入网络。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能发布私有端点，却不必让两个网络的整个地址段建立对等互连？",
+      "options": [
+        "Private Service Connect",
+        "Cloud NAT 地址转换",
+        "Cloud DNS 转发",
+        "Cloud CDN 签名网址"
+      ],
+      "correct": 0,
+      "explanation": "Private Service Connect 访问或公开的是特定服务，不会连接整个地址空间。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种负载最适合用 Spot 虚拟机？",
+      "options": [
+        "必须始终在线的主数据库",
+        "时间要求严格的单实例任务",
+        "不能重试的控制循环",
+        "可保存检查点的批处理作业"
+      ],
+      "correct": 3,
+      "explanation": "支持检查点的作业能在中断后重启，并恢复已经取得的进度。"
+    },
+    {
+      "stage": "check",
+      "question": "什么证据最能说明第二条混合连接确实有用？",
+      "options": [
+        "成功列出一次全部动态路由记录",
+        "每月网络账单保持稳定",
+        "资源清单上列出两条链路",
+        "一条路径中断后应用的表现"
+      ],
+      "correct": 3,
+      "explanation": "在受控断路测试中观察应用，能检验收敛、可达性及实际业务影响。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个工具能编排可重复执行的准备、训练和验证步骤？",
+      "options": [
+        "Agent Platform Pipelines",
+        "Cloud DNS 响应政策",
+        "Private Service Connect",
+        "Cloud Storage 对象生命周期管理规则"
+      ],
+      "correct": 0,
+      "explanation": "流水线以明确且有版本的阶段描述工作流，不只是连接或存储政策。"
+    },
+    {
+      "stage": "post",
+      "question": "对于范围明确的 OCR 工作流，先做什么最稳妥？",
+      "options": [
+        "训练新的基础模型",
+        "搭建自定义 GPU 运行时",
+        "实测预建的视觉 API",
+        "预留大型训练集群"
+      ],
+      "correct": 2,
+      "explanation": "先用有代表性的输入测试最简单的候选方案，再决定是否承担训练和部署开销。"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "03-grounding-and-retrieval",
+  "title": "用外部依据和 RAG 让回答有据可查",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "公司每周更新商品定价和退货政策，客服助手需要引用确切的政策页面。哪种办法最合适？",
+      "options": [
+        "用价格手册截图训练扩散模型",
+        "调高模型温度，让回答反映近期季节促销",
+        "每周五微调一个新检查点",
+        "在实时政策库上做检索增强生成（RAG）"
+      ],
+      "correct": 3,
+      "explanation": "RAG 在查询时取回当前政策段落，并支持引用来源，无需每周花高价重训模型。"
+    },
+    {
+      "stage": "check",
+      "question": "企业希望对内部人事手册和内网页面使用即开即用的 RAG，尽量少做定制开发，还要内置访问控制。应选什么？",
+      "options": [
+        "Agent Platform 的 Agent Search 预建 RAG",
+        "用企业原始文本在专用 TPU 集群上自行预训练",
+        "用 Grounding with Google Search 搜索公开网页",
+        "配置 Imagen 托管端点制作内部文档插图"
+      ],
+      "correct": 0,
+      "explanation": "Agent Search 预建 RAG 以较小的工程投入提供托管企业索引、检索、ACL 过滤和引用。"
+    },
+    {
+      "stage": "check",
+      "question": "量化研究团队要对获许可的申报文件定制表格感知分块、专用嵌入和混合排序。哪种方式最合适？",
+      "options": [
+        "用 Grounding with Google Search 搜索私有授权资料",
+        "用 Agent Platform 的 RAG API 定制流水线",
+        "只用零样本 prompt，不做文档检索或索引",
+        "把文件手动粘贴到个人版 Gemini 应用中"
+      ],
+      "correct": 1,
+      "explanation": "RAG API 将采集、分块、嵌入和检索做成可单独控制的模块，适合定制企业 RAG 流水线。"
+    },
+    {
+      "stage": "check",
+      "question": "公开新闻、实时天气提醒和刚发布的政府公告属于哪类来源？",
+      "options": [
+        "专门用于监督学习的带标签表格训练集",
+        "企业网盘中的自有数据",
+        "通过 Google 搜索获取的公开世界数据",
+        "受外部供应商付费合同约束的第三方授权数据集"
+      ],
+      "correct": 2,
+      "explanation": "公开网页事实和全球实时事件属于公开世界数据，Grounding with Google Search 能把这些信息带给 Gemini。"
+    },
+    {
+      "stage": "post",
+      "question": "把机密文档加入共享 RAG 存储却不执行文档访问控制，主要安全风险是什么？",
+      "options": [
+        "模型会缩小上下文窗口上限",
+        "模型会从生成文本改为扩散生成图片",
+        "公开的 Google 搜索会立即索引公司私有内网",
+        "用户可能得到来自无权打开的文件的回答"
+      ],
+      "correct": 3,
+      "explanation": "如果检索时不按用户执行 ACL，助手可能向未获授权的员工展示保密的人事、财务或法律内容。"
+    },
+    {
+      "stage": "post",
+      "question": "什么情况下微调比单用 RAG 更合适？",
+      "options": [
+        "模型必须采用特定行业文风和格式",
+        "每条回答都要直链实时内部政策原文段落",
+        "不同地区电商目录中的价格每小时都变",
+        "回答需要昨天的突发新闻"
+      ],
+      "correct": 0,
+      "explanation": "微调改变的是模型行为、语气和专用格式，RAG 提供的是动态、私有且可以引用的事实。"
+    }
+  ]
+}

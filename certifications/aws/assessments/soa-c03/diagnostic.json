@@ -1,0 +1,316 @@
+{
+  "id": "aws-soa-c03-diagnostic",
+  "version": 1,
+  "track": "aws-soa-c03",
+  "kind": "diagnostic",
+  "answerOrder": "balanced-shuffle",
+  "title": "云运维工程师助理级诊断测验",
+  "timeLimitMinutes": 30,
+  "summary": "Original 15-question baseline with coverage across all five public domains.",
+  "questions": [
+    {
+      "id": "soa-c03-diagnostic-001",
+      "domain": "monitoring-and-performance",
+      "objective": "利用监控和可用性指标识别并修复问题",
+      "type": "single",
+      "prompt": "两个账户都有供 RAG 嵌入任务使用的同名队列，图表只标了队列名称。要将模型发布与文档更新不及时的问题关联起来，还缺什么？",
+      "options": [
+        "受影响指标所属的账户和区域",
+        "受管用户策略的总数量",
+        "每月 DNS 记录的变更上限",
+        "目前 AWS 认证的续期费用"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "跨账户、跨区域时，只看名称相同并不足够。必须在实际的遥测数据范围内做关联，否则可能将问题归咎于无关变更。",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-002",
+      "domain": "reliability-and-continuity",
+      "objective": "实现可扩展性与弹性伸缩",
+      "type": "multiple",
+      "prompt": "GPU 推理集群扩容后，模型权重加载很慢。哪两个实测数量能区分已启动容量和实际服务容量？请选择两项。",
+      "options": [
+        "参与应用部署的人员总数",
+        "通过工作负载检查的就绪目标数",
+        "集群中运行的实例数",
+        "目标组配置的注销延迟",
+        "每日存储桶生命周期转换次数"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "运行中的实例数和就绪目标数衡量不同阶段的容量。将它们与期望容量对比，有助于发现预热、健康检查或目标注册问题。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-003",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "模型服务的资源栈变更集表明，负责将嵌入向量映射到源文档的数据库可能会被替换。团队从未演练过恢复。合理的执行条件是什么？",
+      "options": [
+        "扩大所有部署负责人的访问权限",
+        "删除变更集，直接部署",
+        "暂停执行，先测试恢复",
+        "预览成功，立即批准变更"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "变更预览只展示计划执行的操作，不能证明恢复路径可行。接受替换持久化数据资源的风险前，需要做有代表性的还原演练。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-004",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "S3 训练语料库的负责人想检查存储桶配置是否符合成文策略，而不是查谁修改了配置。什么有帮助？",
+      "options": [
+        "AWS Config 规则评估",
+        "EC2 伸缩活动日志",
+        "搜索 KMS 密钥别名",
+        "只查看 CloudTrail 用户身份上下文"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Config 规则可以评估已记录且受支持的资源配置。CloudTrail 的身份信息有助于查明变更执行人，但本身不能评估合规性。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-005",
+      "domain": "networking-and-delivery",
+      "objective": "排查网络连接问题",
+      "type": "single",
+      "prompt": "私有 RAG API 通过路由和有状态规则访问嵌入服务器，修改 ACL 后却收不到响应。应验证什么？",
+      "options": [
+        "子网标签是否写明正确的组织名称",
+        "回程规则是否匹配客户端端口范围",
+        "KMS 密钥过期时间是否晚于请求时间",
+        "DNS 查询是否使用首选的托管区域"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "无状态 ACL 要有适用于返回数据包的规则。即使发起请求的方向已经放行，回程流量也不会绕过独立的无状态规则。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-006",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "最新可用的检索元数据备份距事故 6 分钟，从事故发生到验证已知文档可检索共用 82 分钟。RPO 为 10 分钟，RTO 为 1 小时。哪项目标未达标？",
+      "options": [
+        "两项都已达标",
+        "仅 RPO",
+        "RPO 和 RTO 均未达标",
+        "仅 RTO"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "6 分钟没有超过允许的数据丢失窗口，而 82 分钟超出了恢复时限。两项目标要独立判定，前提是还原结果通过验证。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-007",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "分阶段安装补丁已经不应再启动新命令，但之前启动的一条命令报告成功。可以推断什么？",
+      "options": [
+        "其他所有任务也必然成功",
+        "工作负载自动通过了应用检查",
+        "一条执行中的命令可能已完成",
+        "补丁工具忽略了所有速率控制"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "阈值可以限制新命令启动，但不一定取消正在执行的任务。应收集各个目标的执行结果，而不是从单次状态推断整个集群的健康情况。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-008",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "multiple",
+      "prompt": "另一账户保存了一份用客户管理的密钥加密的检索元数据库快照。解密路径需要哪两项授权？请选择两项。",
+      "options": [
+        "对所有公开存储桶对象全局放行",
+        "两个账户使用同名的 KMS 别名",
+        "两个账户共享一个 IAM 密码",
+        "密钥所属账户的密钥策略允许相应操作",
+        "调用方的 IAM 策略授予相应权限"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "跨账户使用密钥，双方都要针对预期的操作进行授权。解密既不要求公开对象的访问权限，也不需要共享长期密码。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-009",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "Route 53 刚更新后，客户端仍看到旧 IP。哪项证据最能区分缓存残留和配置错误？",
+      "options": [
+        "只看所选 TLS 证书的签发机构",
+        "只看 CDN 源站的对象元数据",
+        "对比权威和递归 DNS 的解析结果",
+        "对比两组主机的 CPU 使用率"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对比权威和递归解析结果，可以判断源头的 DNS 记录是否已正确更新，只是解析器还在使用尚未过期的旧缓存。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-010",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "「三次中有两次」模型依次收到一次偏高的样本、一次正常样本和一次偏高的样本。如何判定？",
+      "options": [
+        "等待第四个数据点",
+        "要求所有样本都违规",
+        "将首次违规视为过期而忽略",
+        "两次违规触发告警"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "配置的次数针对整个评估窗口，不要求连续发生。两个偏高的样本都会计入，因此满足三次中有两次违规的条件。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-011",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "值班工程师回滚了嵌入进程，本地探测通过，但客户使用的 RAG 端点仍然超时。交接时必须包括什么？",
+      "options": [
+        "要求命令成功后就关闭事故",
+        "客户端检查失败的结果及排查负责人",
+        "声称网络已经完全恢复",
+        "标记状态正常且略去探测结果"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "本地探测可能绕过了发生故障的路径。交接记录应明确尚未消除的影响，并指定负责人继续验证或排查。",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-012",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "一项发现表明资源可被外部访问。事故负责人想知道是否真的有人访问过。应该怎么办？",
+      "options": [
+        "认定这一发现已记录一次成功访问",
+        "在保留相关证据前删除策略",
+        "把策略合规视为数据已传输的证据",
+        "另行收集相关范围内的访问活动记录"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "权限方面的发现只能说明存在可能的路径，不能证明有人使用过。应结合该资源的日志覆盖情况，查找实际的数据或 API 访问记录。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-013",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "团队让 CloudFront 缓存失效后，仍未解决用户访问缓存资源 URL 的问题。怎样让下一次发布更可控？",
+      "options": [
+        "所有版本的资源共用一个缓存键",
+        "等 DNS 维护后再为资源命名",
+        "删除源站路径并复用相同的 URL",
+        "发布并引用带版本号的资源 URL"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "带版本号的 URL 会让客户端使用新的缓存标识。仅让边缘缓存失效既不能清空外部客户端缓存，也不能让旧名称自动指向新内容。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-014",
+      "domain": "monitoring-and-performance",
+      "objective": "为计算、存储和数据库资源实施性能优化策略",
+      "type": "single",
+      "prompt": "嵌入进程要连接数据库写入检索元数据。所有连接槽位都已占用，队列等待时间不断增加。优先验证哪个假设？",
+      "options": [
+        "每个进程的 CPU 都已经满载",
+        "工作进程在等待数据库连接",
+        "DNS 委派尚未传播",
+        "队列中所有等待消息都已过期"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "连接饱和给出了一个具体假设，可以通过连接等待证据来验证。单看任务积压无法判断增加计算资源是否有帮助。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-diagnostic-015",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "single",
+      "prompt": "移除一个可用区后，GPU 推理服务仍在线，但完成时间超过了客户目标。团队应记录什么？",
+      "options": [
+        "服务仍在线，但未达到目标",
+        "可用性结果仅由目标数决定",
+        "仍有部分目标可用，因此演练成功",
+        "测试证明快照计划有效"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "仍有可用目标不代表工作负载的实际表现符合要求。要记录部分成功的结果，并对照客户目标验证故障转移期间的容量和响应时间。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    }
+  ]
+}

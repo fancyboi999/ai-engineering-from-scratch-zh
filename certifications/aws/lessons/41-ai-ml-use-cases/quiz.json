@@ -1,0 +1,79 @@
+{
+  "lesson": "41-ai-ml-use-cases",
+  "title": "为业务任务选择 AI 与机器学习方案",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "企业想根据已标注工单，把新工单分到固定队列。这是什么任务？",
+      "options": [
+        "分类",
+        "聚类",
+        "摘要",
+        "回归"
+      ],
+      "correct": 0,
+      "explanation": "分类根据有标签的样例学习，预测输入属于哪个已知类别。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（rule sufficient = True; output = category; labels = True），「处理方法」应显示什么？",
+      "options": [
+        "已阻止",
+        "未知",
+        "rules",
+        "没有结果"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 rules。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "什么时候简单查表优于训练分类器？",
+      "options": [
+        "答案变化无法预料",
+        "现行规则能直接得出答案",
+        "标签与政策冲突",
+        "没人能定义输出"
+      ],
+      "correct": 1,
+      "explanation": "现行确定性规则能给出可复现的答案，无须训练，也不会引入模型的不确定性。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（rule sufficient = False; output = category; labels = True），「处理方法」应显示什么？",
+      "options": [
+        "classification",
+        "collect labels",
+        "未评估",
+        "regression"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 classification。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "回归模型估计什么？",
+      "options": [
+        "一段文字",
+        "一个数值目标",
+        "一处文档引用",
+        "一个聚类归属"
+      ],
+      "correct": 1,
+      "explanation": "回归估计的是数值目标，例如下周预计发货量。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 6 的输入（rule sufficient = False; output = category; labels = False），「处理方法」应显示什么？",
+      "options": [
+        "classification",
+        "regression",
+        "未评估",
+        "collect labels"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 collect labels。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

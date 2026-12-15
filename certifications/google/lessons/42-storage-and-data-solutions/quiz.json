@@ -1,0 +1,78 @@
+{
+  "lesson": "42-storage-and-data-solutions",
+  "title": "规划并部署存储与数据服务",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "共享 NFS 挂载通常用哪款产品？",
+      "options": [
+        "Cloud SQL",
+        "Firestore",
+        "Filestore",
+        "Cloud Storage"
+      ],
+      "correct": 2,
+      "explanation": "Filestore 是托管文件系统，客户端可通过 NFS 挂载。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种数据库适合不需要关系连接的文档读取？",
+      "options": [
+        "Cloud SQL",
+        "AlloyDB",
+        "Spanner",
+        "Firestore"
+      ],
+      "correct": 3,
+      "explanation": "Firestore 用于存储和查询文档，其余选项都是关系型服务。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务通过 Apache Beam 流水线处理流式事件？",
+      "options": [
+        "Dataflow",
+        "Cloud DNS",
+        "Memorystore",
+        "Bigtable"
+      ],
+      "correct": 0,
+      "explanation": "Dataflow 执行 Apache Beam 流水线。单纯传输事件并不处理事件本身。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种工作负载最适合 BigQuery？",
+      "options": [
+        "为每次 HTTP 请求查询会话",
+        "扫描数据仓库做每周汇总",
+        "在工作虚拟机上挂载 NFS 卷",
+        "低时延更新银行账本"
+      ],
+      "correct": 1,
+      "explanation": "BigQuery 是分析型数据仓库，相比低时延业务请求，更适合大规模扫描和汇总。"
+    },
+    {
+      "stage": "post",
+      "question": "将数据放入 Archive 前，还应估算哪些开销？",
+      "options": [
+        "托管节点池和 Pod 费用",
+        "Cloud DNS 和静态路由费",
+        "检索和提前删除费",
+        "IAM 政策和审计查询费"
+      ],
+      "correct": 2,
+      "explanation": "Archive 设有最低存储时长且检索收费。只看存储单价会低估频繁读取或提前访问的开销。"
+    },
+    {
+      "stage": "post",
+      "question": "如何证明保留的副本能满足恢复目标？",
+      "options": [
+        "设置高于预测开销的预算",
+        "增大主实例规格",
+        "在设计里延长保留期",
+        "给有代表性的恢复测试计时"
+      ],
+      "correct": 3,
+      "explanation": "实际演练能测出恢复耗时，也能发现备份或访问依赖是否缺失。"
+    }
+  ]
+}

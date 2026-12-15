@@ -1,0 +1,237 @@
+{
+  "id": "google-gai-l",
+  "slug": "gai-l",
+  "examCode": "GAI-L",
+  "credential": "Google Cloud Generative AI Leader（生成式 AI 领导者）",
+  "shortName": "生成式 AI 领导者",
+  "level": "基础级",
+  "accent": "blue",
+  "summary": "在 Google Cloud 上推动生成式 AI 落地：为业务流程匹配合适的产品层级，让输出有据可查，管理风险与投资回报。",
+  "audience": "负责制定 Google Cloud 生成式 AI 战略的业务负责人、产品经理、运营主管、顾问和技术相关方。无需编程或云架构背景。",
+  "recommendedExperience": [
+    "熟悉业务流程、关键绩效指标（KPI）和跨部门变革管理",
+    "有使用生成式 AI 助手起草文稿、调研或总结的基本经验",
+    "没有技术或 Google Cloud 方面的先修要求"
+  ],
+  "exam": {
+    "items": 50,
+    "timeLimitMinutes": 90,
+    "feeUsd": 99,
+    "validityMonths": 36,
+    "format": "选择题（50～60 题）",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "2026 年英文版 PDF",
+    "effective": "2026 年 12 月核验",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "fundamentals-of-generative-ai",
+      "name": "生成式 AI 基础",
+      "weight": 30,
+      "objectives": [
+        "解释 AI、机器学习、深度学习和生成式 AI 的核心概念",
+        "区分基础模型、模态与 AI 技术的五个层级",
+        "评估数据类型、数据质量维度和基础模型的局限",
+        "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI"
+      ]
+    },
+    {
+      "id": "google-cloud-genai-offerings",
+      "name": "Google Cloud 的生成式 AI 产品和服务",
+      "weight": 35,
+      "objectives": [
+        "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+        "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+        "使用 Agent Search、RAG API、借助 Google 搜索提供依据等 Google Cloud 服务，让回答有据可查",
+        "区分开箱即用的 SaaS、无代码构建器、预训练 API 和定制平台工程"
+      ]
+    },
+    {
+      "id": "improving-genai-output",
+      "name": "改进生成式 AI 模型输出的技巧",
+      "weight": 20,
+      "objectives": [
+        "运用零样本、少样本、角色提示、提示链、思维链和 ReAct 等提示模式",
+        "用温度、top-p、词元预算、上下文清理和安全设置控制输出行为",
+        "比较引入外部依据、检索增强生成（RAG）与微调，改善回答的事实准确性、时效性和引用质量",
+        "设计输出评估指标、漂移监控、版本管理和人工复核关卡"
+      ]
+    },
+    {
+      "id": "business-strategies-genai",
+      "name": "成功落地生成式 AI 解决方案的业务策略",
+      "weight": 15,
+      "objectives": [
+        "按业务影响、数据准备程度、可行性和风险确定生成式 AI 用例的优先级",
+        "应用 Google 安全 AI 框架（SAIF）、IAM 最小权限原则、隐私控制措施和负责任的 AI 原则",
+        "推动组织采用新技术、制定可接受使用政策、按岗位培训，并减少未经批准的 AI 使用",
+        "将技术指标与业务 KPI、总拥有成本、FinOps 约束和分阶段发布条件关联起来"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/00-generative-ai-and-model-limits",
+      "domains": [
+        "fundamentals-of-generative-ai"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/01-gemini-models-and-model-selection",
+      "domains": [
+        "fundamentals-of-generative-ai",
+        "google-cloud-genai-offerings"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/02-prompts-and-context",
+      "domains": [
+        "improving-genai-output"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/03-grounding-and-retrieval",
+      "domains": [
+        "improving-genai-output",
+        "google-cloud-genai-offerings"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/04-output-evaluation-and-human-review",
+      "domains": [
+        "improving-genai-output",
+        "business-strategies-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "domains": [
+        "business-strategies-genai",
+        "fundamentals-of-generative-ai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/30-google-cloud-product-selection",
+      "domains": [
+        "google-cloud-genai-offerings"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/31-use-case-and-workflow-prioritization",
+      "domains": [
+        "business-strategies-genai",
+        "google-cloud-genai-offerings"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/32-adoption-and-change-management",
+      "domains": [
+        "business-strategies-genai"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/33-business-value-and-success-metrics",
+      "domains": [
+        "business-strategies-genai",
+        "improving-genai-output"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/34-leader-rollout-strategy-capstone",
+      "domains": [
+        "fundamentals-of-generative-ai",
+        "google-cloud-genai-offerings",
+        "improving-genai-output",
+        "business-strategies-genai"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "phases/11-llm-engineering/01-prompt-engineering",
+      "label": "提示工程",
+      "reason": "从第一性原理探究提示设计模式及常见失效方式"
+    },
+    {
+      "path": "phases/11-llm-engineering/06-rag",
+      "label": "检索增强生成（RAG）",
+      "reason": "理解检索、分块和为回答提供依据的底层机制"
+    },
+    {
+      "path": "phases/11-llm-engineering/10-evaluation",
+      "label": "大语言模型评估",
+      "reason": "将输出质量判断转化成自动化回归测试"
+    },
+    {
+      "path": "phases/18-ethics-safety-alignment/20-bias-representational-harm",
+      "label": "偏见与表征伤害",
+      "reason": "考察历史偏见如何进入数据集和评估指标"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-gai-l-diagnostic",
+      "path": "certifications/google/assessments/gai-l/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Generative AI Leader 诊断测验",
+      "timeLimitMinutes": 20
+    },
+    {
+      "id": "google-gai-l-mock-01",
+      "path": "certifications/google/assessments/gai-l/mock-01.json",
+      "kind": "mock",
+      "title": "Generative AI Leader 全真模拟考试",
+      "timeLimitMinutes": 90
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "gai-l-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 6,
+      "milestones": [
+        "第 1–2 天：诊断测验与生成式 AI 基础（第 00～01 课）",
+        "第 3–5 天：提示设计、为回答提供依据与评估（第 02～04 课）",
+        "第 6–9 天：负责任的 AI、Google Cloud 产品层级和优先级排序（第 05、30～31 课）",
+        "第 10–12 天：技术落地、投资回报与推广综合项目（第 32～34 课）",
+        "第 13–14 天：完成 50 题全真模拟考试，复习薄弱考点"
+      ]
+    },
+    {
+      "id": "gai-l-28-day",
+      "label": "28 天稳步学习计划",
+      "durationDays": 28,
+      "hoursPerWeek": 3,
+      "milestones": [
+        "第 1 周：诊断测验、基础知识与 Google 模型系列",
+        "第 2 周：提示设计、外部依据与 RAG、评估和 SAIF 治理",
+        "第 3 周：Google Cloud 产品选型、优先级排序与变革管理",
+        "第 4 周：业务价值、管理层推广综合项目与全真模拟考试"
+      ]
+    }
+  ]
+}

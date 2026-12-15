@@ -1,0 +1,79 @@
+{
+  "lesson": "54-ai-practitioner-capstone",
+  "title": "AI 从业者试点评审",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "即使已经签字，哪项结果仍会阻止试点？",
+      "options": [
+        "已经指定回退负责人",
+        "目标已达成",
+        "所有关键案例通过",
+        "返回未授权数据"
+      ],
+      "correct": 3,
+      "explanation": "即使负责人有权审批，也不能仅凭签字免除练习中的安全限制。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（authorized = True; critical misses = 0; objective met = True; owner signed = True），「试点决策」应显示什么？",
+      "options": [
+        "没有结果",
+        "ship pilot",
+        "未评估",
+        "未知"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 ship pilot。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "评审者应如何处理证据缺失的情况？",
+      "options": [
+        "宣布发布已核实",
+        "继续评审试点",
+        "忽略证据负责人",
+        "把缺失项记为已批准"
+      ],
+      "correct": 1,
+      "explanation": "缺失项需要补充证据并复核，不能自动接受或伪造批准。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（authorized = False; critical misses = 0; objective met = True; owner signed = True），「试点决策」应显示什么？",
+      "options": [
+        "stop",
+        "review",
+        "已阻止",
+        "未知"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 stop。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "评审材料里的哪一项能让发布可回退？",
+      "options": [
+        "模型名称列表",
+        "示例 prompt 标题",
+        "较高的演示平均分",
+        "明确指定的回退负责人"
+      ],
+      "correct": 3,
+      "explanation": "如果线上证据推翻了发布决定，具备回退权限的负责人可以及时干预。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（authorized = True; critical misses = 0; objective met = True; owner signed = False），「试点决策」应显示什么？",
+      "options": [
+        "stop",
+        "已阻止",
+        "review",
+        "未知"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 review。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

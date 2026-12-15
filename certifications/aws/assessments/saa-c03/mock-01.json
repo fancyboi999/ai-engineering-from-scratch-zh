@@ -1,0 +1,1331 @@
+{
+  "id": "aws-saa-c03-mock-01",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "aws-saa-c03",
+  "kind": "mock",
+  "title": "解决方案架构师助理级全真模拟考试",
+  "timeLimitMinutes": 130,
+  "questions": [
+    {
+      "id": "saa-c03-mock-001",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "single",
+      "prompt": "值班的模型评估人员要在当班期间访问推理日志，下班后自动失去访问权，不必清理密钥。哪种方案合适？",
+      "options": [
+        "每个班次发一把长期密钥",
+        "保留上一名员工的会话",
+        "以联合身份扮演权限受限的评估角色",
+        "为所有评估人员创建共享 IAM 用户"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "角色会话具有时效性，权限可以限定为只访问评估日志。分发或共享的长期凭证会持续有效，难以明确归属，也不方便撤销。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-021",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "嵌入进程中断后，队列把同一版本的文档投递了两次。第一个进程在断开连接前已提交索引更新。如何避免重复写入？",
+      "options": [
+        "每次重试生成唯一的业务 ID",
+        "把可见性超时缩短到处理时长以下",
+        "提交时使用稳定的幂等键",
+        "收到消息后立即确认"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "稳定的键能让第二次尝试识别出已提交的业务结果。换用新标识符将无法去重，过早确认消息又有丢失任务的风险。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-037",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的存储方案",
+      "type": "single",
+      "prompt": "分布在不同可用区的多个 Linux 评估进程需要同时访问同一棵数据集目录树，且不能更改文件接口。应选什么？",
+      "options": [
+        "跨所有可用区挂载一个 EBS 卷",
+        "使用 S3 生命周期规则锁定文件",
+        "为每个进程配置实例存储磁盘",
+        "区域级 Amazon EFS 文件系统"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "区域级 EFS 文件系统通过挂载目标提供共享文件访问。独立的本地文件或限定在单个可用区的块设备挂载无法组成跨区共享的目录树。",
+      "references": [
+        "certifications/aws/lessons/109-storage-access-patterns"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-053",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的存储方案",
+      "type": "single",
+      "prompt": "审计文档很少下载，但必须随时能立即访问。以下归档方案中，哪一项满足时限要求？",
+      "options": [
+        "S3 Glacier Instant Retrieval",
+        "S3 Glacier Flexible Retrieval",
+        "S3 Glacier Deep Archive",
+        "可移动介质上的离线备份"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Instant Retrieval 支持立即访问对象，无需先执行还原。其他几个选项都需要先还原或手动取回，因此无法满足即时请求的要求。",
+      "references": [
+        "certifications/aws/lessons/115-storage-lifecycle-economics"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-002",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "single",
+      "prompt": "中央账户的角色能扮演成员账户中的角色，但 SCP 拒绝目标 API。架构师应得出什么结论？",
+      "options": [
+        "资源标签能撤销 SCP 的拒绝规则",
+        "信任策略能覆盖 SCP 的拒绝规则",
+        "延长会话时长就能绕过拒绝规则",
+        "适用的 SCP 仍限制该角色会话"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "成功扮演角色只确定了调用方的身份，并不意味着拥有所有访问权限。在受影响的成员账户内，组织限制仍适用于被拒绝的 API。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-022",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "RAG 上传端点要把文档交给耗时较长的切分和嵌入进程，又不让客户端等待。哪种模式合适？",
+      "options": [
+        "把提交的任务放到 SQS 队列",
+        "将任务保存到 ALB 目标组",
+        "使用同步回调链",
+        "将每个任务写入 Route 53 记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "队列能缓冲待处理任务，把接收延迟与执行延迟分开。同步调用会让生产者依赖消费者的处理路径，而 DNS 和目标组不能暂存任务。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-038",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的存储方案",
+      "type": "single",
+      "prompt": "存放模型检查点分片的块存储卷每秒进行 70 次大块读写，未达到 IOPS 上限，但字节速率已达到预置吞吐量。架构师应怎样调整？",
+      "options": [
+        "把 IAM 会话有效期改成一小时",
+        "延长对象存储生命周期中的过期天数",
+        "缩短 CloudWatch 错误告警的评估周期",
+        "检查主机上限后提高有效吞吐量"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "实测数据表明，瓶颈更可能是字节传输速率上限，而非操作次数。付费提高吞吐量前，要同时检查存储卷和主机的限制。",
+      "references": [
+        "certifications/aws/lessons/109-storage-access-patterns"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-054",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的存储方案",
+      "type": "single",
+      "prompt": "已启用版本控制的检查点存储桶在当前对象过期后仍产生费用。成本评审应查什么？",
+      "options": [
+        "角色信任关系的数量",
+        "非当前版本及保留的删除标记",
+        "只查指向存储桶的 DNS 记录",
+        "只查最新生命周期策略的时间戳"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "当前对象键过期不一定会删除其历史版本。要先核对实际对象清单和版本生命周期规则，才能判断存储费用是否应该归零。",
+      "references": [
+        "certifications/aws/lessons/115-storage-lifecycle-economics"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-003",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "multiple",
+      "prompt": "推理进程的运行角色和模型服务发布角色被合并了。哪两项变更能恢复职责分离？请选择两项。",
+      "options": [
+        "只用一个角色，但缩短会话超时时间",
+        "只给运行角色授予数据面权限",
+        "为发布流程配置权限受限的部署角色",
+        "允许所有运行会话执行部署",
+        "把共享管理员密钥放进镜像"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "运行和发布应使用不同的身份主体，并分别限定权限。共享管理员密钥或让运行角色拥有部署权，都会保留原来的权限耦合问题。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-023",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "某工作流要验证报表，根据验证结果走不同分支，并能单独重试导出步骤而不重复验证。哪种方案合适？",
+      "options": [
+        "一组静态安全组规则",
+        "AWS Step Functions 状态机",
+        "一条定期执行的 S3 生命周期规则",
+        "全局 Route 53 路由策略"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "状态机能记录步骤结构、处理分支决策，并对单个状态应用重试规则。存储、DNS 和网络规则无法协调这些步骤。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-039",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的存储方案",
+      "type": "single",
+      "prompt": "报表 API 通过 HTTPS 按标识符提供不可变的导出文件。公司需要持久存储和对象生命周期管理，又不想维护共享挂载点。应选什么？",
+      "options": [
+        "只使用挂载的 EFS 卷",
+        "挂在单个工作进程所在主机的 EBS 卷",
+        "本地实例存储卷",
+        "Amazon S3 对象存储"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "对象存储可以按键取回文件并托管生命周期，无需挂载文件系统。本地磁盘和需要挂载的其他方案反而给报表 API 增加了不必要的限制。",
+      "references": [
+        "certifications/aws/lessons/109-storage-access-patterns"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-055",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的存储方案",
+      "type": "single",
+      "prompt": "两个存储层都满足取回要求，其中一个存储单价较低，但取回和提前删除费用较高。应依据什么选择？",
+      "options": [
+        "存储层名称的字母顺序",
+        "付款账户中的存储桶总数",
+        "按实际访问和保留情况估算的总费用",
+        "只比较每月的存储单价"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "存储、访问、最低存储时长和类别转换费用共同决定账单。如果只看存储单价，可能会选中实际使用时更贵的那一层。",
+      "references": [
+        "certifications/aws/lessons/115-storage-lifecycle-economics"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-004",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "模型提供方通过 PrivateLink 终端节点服务提供受支持的推理 API。客户需要私网访问，但不希望与对方的 VPC 建立整体互通路由。客户应创建什么？",
+      "options": [
+        "公有 NAT 网关路由",
+        "接口型 VPC 终端节点",
+        "中转网关对等连接",
+        "互联网网关挂载"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "接口终端节点会为指定服务创建提供私有入口的网络接口，不需要打通双方的整个网络，也不必增加公网出口路径。",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-024",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "运维人员要在调查反复解析失败的记录时，让正常订单继续流转。应配置什么？",
+      "options": [
+        "降低 DNS 健康检查的阈值",
+        "延长所有消息的保留时间",
+        "重驱动策略和死信队列",
+        "为公有 ALB 新增第二条监听器规则"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "重驱动策略会在接收次数达到设定值后隔离反复失败的消息。仅延长保留时间会让问题记录继续流转，并没有建立单独的排查通道。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-040",
+      "domain": "high-performing",
+      "objective": "设计具备弹性的高性能计算方案",
+      "type": "single",
+      "prompt": "一项长时间运行的科学模拟任务需要自定义内核模块。哪种主机模式提供所需的控制能力？",
+      "options": [
+        "团队自行管理的 EC2 实例",
+        "采用自定义运行环境的 Lambda 函数",
+        "在 Fargate 上增大 ECS 任务规格",
+        "增加源站数量的 CloudFront 分配"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "EC2 允许团队在客户机操作系统中运行自定义内核模块。更改托管函数的运行环境或容器任务规格，无法获得同等的主机控制能力。",
+      "references": [
+        "certifications/aws/lessons/110-elastic-compute"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-056",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "团队每小时都有稳定的基线计算用量，但计划中的迁移会更换实例类型。作出支出承诺前应评估什么？",
+      "options": [
+        "某归档层是否支持直接读取",
+        "计划迁移后符合条件的支出",
+        "所有 Spot 任务能否共用一个可用区",
+        "IAM 会话 token 的精确长度"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "只有符合条件的用量能够抵扣承诺额度，承诺才有价值。确定计划覆盖范围前，应按迁移后的预期情况重新计算稳定的基线用量。",
+      "references": [
+        "certifications/aws/lessons/116-compute-purchasing"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-005",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "推理服务器的安全组允许内部 API 连接。数据包到达了服务器，响应却被无状态的子网控制规则拒绝。如何调整？",
+      "options": [
+        "重新创建服务器的 IAM 角色",
+        "添加放行返回流量所需的 ACL 规则",
+        "将 HTTPS 换成明文 HTTP",
+        "在主机上启用源地址检查"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "网络 ACL 独立评估两个方向的流量，因此响应也需要匹配的放行规则。安全组的连接状态跟踪不会改变 ACL 的判断。",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-025",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "高峰期可能失去一个可用区。推理 API 在故障全程都需要三个健康副本。哪种双区分配方式无需扩容就能满足要求？",
+      "options": [
+        "两个区各部署三个",
+        "一个区部署五个，另一个区一个",
+        "一个区部署四个，另一个区两个",
+        "两个区各部署两个"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "两个可用区都必须能独立提供三个健康目标。只看副本总数，无法证明容量较大的那一侧失效后服务仍能正常运行。",
+      "references": [
+        "certifications/aws/lessons/106-multi-az-availability"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-041",
+      "domain": "high-performing",
+      "objective": "设计具备弹性的高性能计算方案",
+      "type": "single",
+      "prompt": "RAG 请求中的 Lambda 元数据查询在空闲后的首批请求上未达到延迟目标，原因不是限流。哪项设置能直接解决预初始化问题？",
+      "options": [
+        "增大 S3 存储桶配额",
+        "只配置预留并发",
+        "配置预置并发",
+        "提高 DNS 健康检查频率"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "预置并发能使执行环境保持已初始化状态。预留并发划分容量并设置上限，但本身不会为将要到来的请求准备预热环境。",
+      "references": [
+        "certifications/aws/lessons/110-elastic-compute"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-057",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "GPU 训练作业能从检查点恢复，但面向客户的推理 API 不容许这样的中断。团队应怎样使用 Spot？",
+      "options": [
+        "用 Spot 运行可中断的训练作业",
+        "用户 API 只使用 Spot 容量",
+        "把 Spot 当作绝不会被回收的容量",
+        "把唯一的数据库写入节点放在 Spot 上"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "训练中断后可以从持久化的检查点恢复，而推理 API 不能仅靠可能中断的容量来满足必须保障的基线需求。",
+      "references": [
+        "certifications/aws/lessons/116-compute-purchasing"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-006",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "私有工作进程在启动时要出站访问外部软件包仓库，但不需要来自互联网的入站会话。IPv4 应使用哪条路由？",
+      "options": [
+        "默认路由指向公有 NAT 网关",
+        "默认路由指向私有托管区域",
+        "默认路由指向 EBS 卷终端节点",
+        "默认路由指向 S3 网关终端节点"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "公有 NAT 网关允许私有客户端通过公网出口主动发起互联网连接。服务终端节点和 DNS 方案不能把流量路由到任意互联网目的地。",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-026",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "标准 RDS 多可用区数据库实例存储推理元数据，支持故障转移，但离线评估查询压垮了写入节点。应该怎么做？",
+      "options": [
+        "提高写入节点地址的 DNS TTL",
+        "将报表查询移到 NAT 网关",
+        "将分析流量路由到多可用区备用实例",
+        "为合适的报表增加只读副本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "标准多可用区备用实例用于故障转移，不用于扩展读取能力。可以单独配置可读副本，为能够容忍异步复制延迟的报表提供查询服务。",
+      "references": [
+        "certifications/aws/lessons/106-multi-az-availability"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-042",
+      "domain": "high-performing",
+      "objective": "设计具备弹性的高性能计算方案",
+      "type": "single",
+      "prompt": "团队需要只用 CPU 的文档规范化容器，单次运行数小时，又不想花太多精力管理主机。哪种方案合适？",
+      "options": [
+        "每个进程调用一次 Lambda",
+        "在 Fargate 上运行 ECS 任务",
+        "在 S3 存储桶中并行分段上传",
+        "逐台用手工脚本启动 EC2 实例"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fargate 能运行长时间的容器任务，无需自己给一批主机打补丁。Lambda 的时长限制和手动运维实例都不符合这里的要求。",
+      "references": [
+        "certifications/aws/lessons/110-elastic-compute"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-058",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "团队要确保计划中的评估任务能获得匹配规格的 EC2 GPU 容量，不一定追求更低的单价。哪种方案直接解决容量问题？",
+      "options": [
+        "按需容量预留",
+        "改用 S3 Standard-IA 存储层",
+        "仅购买 Compute Savings Plan",
+        "没有回退方案的 EC2 Spot 请求"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按需容量预留可以在指定可用区保留符合要求的容量。Savings Plan 主要针对符合条件的用量提供折扣，并不保证能获得实际容量。",
+      "references": [
+        "certifications/aws/lessons/116-compute-purchasing"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-007",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "single",
+      "prompt": "安全负责人要取消某团队解密旧对象的能力。哪项措施针对这一要求？",
+      "options": [
+        "撤销该团队适用的解密权限",
+        "为加密对象申请存储分层",
+        "轮换当前 CMK 的密钥材料",
+        "在客户端启用传输加密"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "撤销相应的解密授权可以限制今后使用密钥。轮换密钥仍允许访问符合条件的旧密文，而 TLS 和存储类别管的是其他方面。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-027",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "故障转移期间出现错误，新写入节点可用后错误仍持续，客户端还保持着旧连接。修订后的演练应该证明什么？",
+      "options": [
+        "故障转移前有 DNS 解析结果",
+        "资源清单中出现数据库标识符",
+        "备份作业的告警可以被确认",
+        "客户端重连并提交了新的写入"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应用必须放弃过时的连接，重新建立通往新写入节点的可用写入路径。仅凭资源可用，无法证明客户端操作已经恢复。",
+      "references": [
+        "certifications/aws/lessons/106-multi-az-availability"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-043",
+      "domain": "high-performing",
+      "objective": "确定高性能数据库方案",
+      "type": "single",
+      "prompt": "受支持的 RDS 引擎被连接风暴压垮。客户端停止新建连接后，CPU 压力短暂缓解。哪项措施有帮助？",
+      "options": [
+        "提高 S3 分段上传的阈值",
+        "使用 RDS Proxy 建立连接池",
+        "使用 Route 53 地理位置路由策略",
+        "每天跨区域复制一份备份"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "RDS Proxy 为受支持的引擎提供连接池并复用连接，直接缓解频繁开关连接的问题。备份、DNS 策略和对象存储设置都没有这种效果。",
+      "references": [
+        "certifications/aws/lessons/111-relational-data-performance"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-059",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的数据库方案",
+      "type": "single",
+      "prompt": "存放预测元数据的 DynamoDB 表既有闲置期，也有无法预料的流量峰值。团队希望按请求量为吞吐量付费。应选哪种模式？",
+      "options": [
+        "每晚定时导出数据库模式",
+        "手动放置只读副本模式",
+        "不启用伸缩的预置容量模式",
+        "按需容量模式"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "按需模式根据请求量而非固定的预置吞吐量目标收费。哪种模式最便宜取决于实际需求，选择前还应核实请求规律并比较价格。",
+      "references": [
+        "certifications/aws/lessons/117-database-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-008",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "multiple",
+      "prompt": "合作伙伴的评估账户必须用自己的角色读取私有的 SSE-KMS 加密模型产物。哪两项资源需要适当授权？请选择两项。",
+      "options": [
+        "公有 DNS 域名和托管区域",
+        "每个 VPC 子网的路由表",
+        "源账户的默认 VPC 终端节点",
+        "S3 对象或其所在存储桶的策略",
+        "客户管理的 KMS 密钥及其策略"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "跨账户访问必须同时允许对象请求和加密密钥的使用。路由和 DNS 配置解决的是连通性，无法替代其中任何一项权限检查。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-028",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "推理控制面必须在 40 分钟内恢复，最多丢失 5 分钟的模型路由变更。测试中恢复用了 28 分钟，数据丢失了 8 分钟。结论是什么？",
+      "options": [
+        "RPO 达标，RTO 未达标",
+        "RTO 达标，RPO 未达标",
+        "两项目标均通过测试",
+        "两项目标均未通过测试"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "实测恢复时间少于 40 分钟，但 8 分钟的数据缺口超过了允许的 5 分钟。恢复速度快并不能弥补丢失过多数据的问题。",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-044",
+      "domain": "high-performing",
+      "objective": "确定高性能数据库方案",
+      "type": "single",
+      "prompt": "推理路由器要读取刚写入的一行模型路由记录，绝不能因复制延迟而使用旧状态。应从哪里读取？",
+      "options": [
+        "TTL 为一天的读缓存",
+        "每晚创建的路由表快照",
+        "数据库写入终端节点",
+        "延迟未知的本地副本"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "写入终端节点可以直接提供已提交的路由记录，不受异步副本延迟影响。副本、快照或缓存中的数据可能早于此次更新。",
+      "references": [
+        "certifications/aws/lessons/111-relational-data-performance"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-060",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的数据库方案",
+      "type": "single",
+      "prompt": "某数据库只看计算单价似乎更便宜，却需要更多 I/O、备份和副本。财务工作表应该比较什么？",
+      "options": [
+        "仅比较最小实例的价格",
+        "只比较用户账户数量",
+        "只看首笔免费存储额度",
+        "按相同需求假设估算的总成本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "公平比较要求纳入满足相同工作负载和可用性所需的全部计费项目。宣传中的低计算单价可能掩盖占大头的存储或 I/O 费用。",
+      "references": [
+        "certifications/aws/lessons/117-database-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-009",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "single",
+      "prompt": "客服把还在有效期内的预签名下载链接贴进了公开的事故通报。风险来自链接的哪项特性？",
+      "options": [
+        "它能创建 AWS 控制台会话",
+        "它会永久暴露 KMS 密钥",
+        "它会授予执行已签名请求的权限",
+        "它会直接改写存储桶策略"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只要链接还有效，拿到它的人就能执行签名限定的那次请求，不需要另行登录。链接既不会公开签名密钥，也不会修改存储桶策略。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-029",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "系统采用快速异步复制。运维人员误删了一批记录，删除操作也同步到了副本。还需要哪项保护措施？",
+      "options": [
+        "缩短静态资源在缓存中的存活时间",
+        "换用主区域中规格更大的实例",
+        "保留能独立恢复的历史备份",
+        "为同一个写入节点另设一个 DNS 名称"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "历史备份能把记录恢复到误操作之前。副本会照样传播错误写入，所以单靠复制并不能防止误删等逻辑损坏。",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-045",
+      "domain": "high-performing",
+      "objective": "确定高性能数据库方案",
+      "type": "single",
+      "prompt": "预测元数据存放在 DynamoDB 表中。最热门模型版本对应的一个分区键承接了绝大多数写入。哪项改动能直接分散写入？",
+      "options": [
+        "为每条投票记录设置较长的存活时间",
+        "把仪表盘迁移到另一个区域",
+        "对键分片，按需跨分片聚合读取",
+        "为每个新投票 ID 建立独立缓存"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "将一个逻辑键拆到多个分片，就能把写入分散开。调整记录过期时间、迁移仪表盘，或缓存每次都不同的请求，都无法直接消除存储端的写入热点。",
+      "references": [
+        "certifications/aws/lessons/112-key-value-and-cache"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-061",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的网络架构",
+      "type": "single",
+      "prompt": "同一区域内的训练节点位于私有子网，只在从 S3 下载数据集时使用 NAT。哪项改动可以省掉这段 NAT 处理？",
+      "options": [
+        "改用每个训练节点自己的公网 IP",
+        "让所有 S3 请求都走跨区域路径",
+        "为 S3 再部署一套集中式 NAT",
+        "让 S3 流量走网关终端节点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "只要路由和策略配置正确，S3 网关终端节点就能承载受支持的流量，无需经过 NAT。增加 NAT 或绕行其他区域只会保留或增加网络费用。",
+      "references": [
+        "certifications/aws/lessons/118-network-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-010",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "single",
+      "prompt": "存放模型评估数据集的存储桶已开启静态加密，但桶策略允许公开读取。应优先采取什么措施消除暴露风险？",
+      "options": [
+        "轮换现用加密密钥并修改密钥别名",
+        "要求 TLS 密码套件采用更长的名称",
+        "把频繁读取的文件转入另一种存储类别",
+        "撤销公开授权并开启阻止公共访问"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "静态加密挡不住已经获得授权的对象读取请求。应先纠正公开授权，再开启阻止公共访问功能，防止以后误把数据重新设为公开。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-030",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "推理 API 的恢复时限很严。从备份恢复太慢，但团队又不想让第二个区域全量运行。哪种方案可在灾备区域提前运行能提供服务的缩小版环境？",
+      "options": [
+        "暖备用（Warm standby）",
+        "仅在单个可用区做本地快照",
+        "无状态的冷文件归档",
+        "只保留备份和恢复流程"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "暖备用会持续运行一套功能完备、容量较小的环境，故障切换时再扩容。冷备方案要先完成更多部署和恢复工作，才能接收流量。",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-046",
+      "domain": "high-performing",
+      "objective": "确定高性能数据库方案",
+      "type": "single",
+      "prompt": "一个旁路缓存服务按城市返回完全相同的公开结果，但缓存键里几乎总带有唯一会话 ID。怎样提高缓存复用率？",
+      "options": [
+        "首次填充缓存后删除后端数据源",
+        "所有用户的私密记录共用一个键",
+        "确认可公开共享后按城市设键",
+        "把每个会话的缓存条目保留一年"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "缓存键要对应真正可以复用的数据。先确认访问权限和内容差异允许共享，再按城市设键。合并私密记录可能泄露信息，保留不再访问的键则会浪费容量。",
+      "references": [
+        "certifications/aws/lessons/112-key-value-and-cache"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-062",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的网络架构",
+      "type": "multiple",
+      "prompt": "可用区 A 的 NAT 网关为可用区 B 的大型作业提供出口。改为各区独立出口前，应对比哪两项费用？请选择两项。",
+      "options": [
+        "集中出口产生的跨可用区传输费",
+        "DNS 域名的注册数量",
+        "新增 NAT 网关的固定费用",
+        "IAM 角色会话的每小时单价",
+        "流日志每月占用的存储费用"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "集中出口可能带来跨可用区传输费。新增网关可以减少这段流量，却也会增加固定成本。要结合实际流量和故障隔离要求一起权衡。",
+      "references": [
+        "certifications/aws/lessons/118-network-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-011",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "团队通过 CloudFront 发布经审批的模型卡片，源站是标准 S3 存储桶，且不能允许公众绕过分发服务直接访问桶。应如何设计？",
+      "options": [
+        "为 S3 接入点配置匿名访问策略",
+        "使用网站终端节点并允许公开读取",
+        "配置 OAC 并限定存储桶策略",
+        "把桶放在私有托管区域内"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "源访问控制（OAC）会为发往受支持的 S3 桶源站的请求签名。限定范围的桶策略仅授权指定分发访问，不会留下绕过分发直连源站的公开入口。",
+      "references": [
+        "certifications/aws/lessons/104-ingress-and-edge-protection"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-031",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "multiple",
+      "prompt": "要证明模型推理 API 及其路由数据库在演练中确实达到了恢复目标，需要哪些实测记录？请选择两项。",
+      "options": [
+        "演练开始时快照图标显示的颜色",
+        "直到一笔代表性事务成功所用的时间",
+        "演练开始前配置的数据备份间隔",
+        "已验证恢复的最后一笔事务与中断的时间差",
+        "监控仪表盘上显示的组件总数"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "代表性事务重新成功所用的时间衡量恢复耗时。已验证恢复的最后一笔事务与中断之间的时间差衡量丢失了多长时间的数据。仪表盘外观不能证明其中任何一项。",
+      "references": [
+        "certifications/aws/lessons/107-backup-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-047",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的网络架构",
+      "type": "single",
+      "prompt": "一个 TCP 推理服务需要向全球公布固定 IP，并据此把流量送到符合条件且健康的各区域终端节点。哪项服务适用？",
+      "options": [
+        "Amazon CloudFront 对象缓存",
+        "AWS Global Accelerator",
+        "不提供固定 IP 的 Route 53 别名",
+        "Amazon S3 传输加速"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Global Accelerator 提供固定的任播 IP，并将流量路由到配置中健康的终端节点。缓存 HTTP 对象或修改 DNS 记录都不能提供这种 TCP 入口。",
+      "references": [
+        "certifications/aws/lessons/113-regional-and-global-networking"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-063",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的网络架构",
+      "type": "single",
+      "prompt": "全球 CDN 已经启用，但几乎每个请求都带有一个不同且不必要的缓存键字段值。如果响应确实可以互换，怎样减少回源流量？",
+      "options": [
+        "把所有对象的缓存时长降为零",
+        "增加可同时使用的 IAM 角色会话数",
+        "从缓存键中移除不必要的差异字段",
+        "为每个缓存键配置独立的源站"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "规范化缓存键后，等价请求便能共用同一个缓存响应。修改缓存策略前，要确认移除的字段既不影响授权判断，也不改变响应内容或格式。",
+      "references": [
+        "certifications/aws/lessons/118-network-cost-models"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-012",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "门户通过同一个 HTTP 主机名提供订单 API 和帮助网站。哪种服务可以按请求路径选择后端目标？",
+      "options": [
+        "网关负载均衡器（GWLB）",
+        "应用负载均衡器（ALB）",
+        "公有 NAT 网关",
+        "网络负载均衡器（NLB）"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "应用负载均衡器能匹配 HTTP 请求路径等应用层属性，并据此选择目标。其他选项无法为该工作负载提供这种按路径分流的行为。",
+      "references": [
+        "certifications/aws/lessons/104-ingress-and-edge-protection"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-032",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "向量嵌入任务的工作进程在等待远端模型响应，队列积压不断增加，CPU 利用率却很低。哪个指标最能估计每个在役副本尚未完成的工作量？",
+      "options": [
+        "每个在役工作进程分摊的 SQS 积压量",
+        "EBS 快照的平均保留时长",
+        "路由表已建立的关联数量",
+        "该区域内 KMS 密钥别名的数量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "按工作进程分摊的队列积压量反映当前处理能力相对未完成需求的缺口。工作进程可能在等待 I/O，或下游依赖已经饱和，此时 CPU 利用率仍然很低。",
+      "references": [
+        "certifications/aws/lessons/108-scaling-and-load-distribution"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-048",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的网络架构",
+      "type": "single",
+      "prompt": "公司希望在不断增加的 VPC 之间采用中心辐射式路由。哪种方案能避免逐对建立全互联的对等连接？",
+      "options": [
+        "AWS Transit Gateway",
+        "一个 S3 网关终端节点",
+        "一对 VPC 之间的对等连接",
+        "一条 CloudFront 缓存行为规则"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Transit Gateway 是区域级路由枢纽，可连接受支持的网络。VPC 对等连接不支持传递路由，仅连接一对 VPC 无法让所有分支互通。",
+      "references": [
+        "certifications/aws/lessons/113-regional-and-global-networking"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-064",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "推理 API 能在几分钟内扇出数千次调用，服务团队却要到次日才收到预算告警。哪项措施能即时约束用量失控？",
+      "options": [
+        "遭遇限流时允许无限次重试",
+        "在测试期间关闭资源到期机制",
+        "限制接纳的任务量与调用速率",
+        "扩大预算告警邮件的收件人范围"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "费用告警只能事后反映支出，并不是实时熔断器。另设准入和调用上限，可在团队持续监控费用及技术指标时，直接限制系统接收的工作量。",
+      "references": [
+        "certifications/aws/lessons/119-observability-and-budget-guardrails",
+        "certifications/aws/lessons/04-cost-guardrails"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-013",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "公开的推理 API 突然收到大量 HTTP 请求，且这些请求符合已知特征。哪项配置能在 CloudFront 入口按应用层属性决定是否过滤？",
+      "options": [
+        "AWS WAF 规则配置",
+        "EFS 吞吐量配置",
+        "EC2 容量预留",
+        "AWS Budgets 成本规划"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "WAF 可以在受支持的入口检查 HTTP 请求属性，并对匹配的请求执行规则。容量预留、费用规划和文件系统吞吐量分别解决其他问题。",
+      "references": [
+        "certifications/aws/lessons/104-ingress-and-edge-protection"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-033",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "大型批量推理每天工作日定时启动。新工作进程需要几分钟才能加载模型权重。怎样安排扩容？",
+      "options": [
+        "等工作进程错误增加再响应",
+        "新进程启动时停用健康检查",
+        "在批处理计划开始时缩容",
+        "批处理前按计划备足容量"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "可预见的流量高峰到来之前就预备容量，才能留出预热时间。事后响应或掩盖健康检查失败，都不能保证任务开始时有足够容量可用。",
+      "references": [
+        "certifications/aws/lessons/108-scaling-and-load-distribution"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-049",
+      "domain": "high-performing",
+      "objective": "确定高性能的数据摄取与转换方案",
+      "type": "single",
+      "prompt": "评估团队修复了按模型版本汇总延迟的消费程序，需要重新处理已保留的推理遥测记录。哪个方案提供了重放能力？",
+      "options": [
+        "仅把 Amazon Data Firehose 用作投递缓冲区",
+        "为消费程序设置 Route 53 Resolver 规则",
+        "使用 ALB 的健康检查目标组",
+        "配置足够保留期的 Kinesis Data Streams"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Data Streams 保留记录，允许各消费程序按自己的读取位置重新消费数据。单纯的投递缓冲区并不是可供各处理团队独立重放的数据流。",
+      "references": [
+        "certifications/aws/lessons/114-ingestion-and-transformation"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-065",
+      "domain": "cost-optimized",
+      "objective": "设计成本优化的计算方案",
+      "type": "single",
+      "prompt": "演示今天结束，无限期保留日志会持续产生费用。负责人应当怎么做？",
+      "options": [
+        "关闭账单通知以免收到重复消息",
+        "设置保留期限并核验清理范围",
+        "只清理浏览器本地历史记录",
+        "永久保留全部日志以备后用"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "明确保留期限可以限制日志累积，核验清理范围能确认自己负责的资源已删除或确实需要保留。清除浏览器记录不影响 AWS 的资源计费。",
+      "references": [
+        "certifications/aws/lessons/119-observability-and-budget-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-014",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "multiple",
+      "prompt": "一个 HTTPS 状态页缓存静态响应。哪两项措施分别覆盖访问者的传输安全和私有 S3 源站的授权？请选择两项。",
+      "options": [
+        "仅授予分发所需的源站访问权限",
+        "要求访问者使用 HTTPS",
+        "允许匿名读取源站存储桶",
+        "仅允许访问者通过明文访问",
+        "在访问者入口配置 WAF 规则"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "访问者使用 HTTPS，保护的是到分发服务之间的传输；限定源站访问权限，控制的是谁能从存储桶提取内容。这是两个不同的安全边界。",
+      "references": [
+        "certifications/aws/lessons/104-ingress-and-edge-protection"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-034",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "有 150 批固定的向量嵌入任务，每批耗时 4 秒。期间没有新任务到达，除工作进程外也没有其他瓶颈。理想情况下要在 100 秒内全部处理完，至少需要多少个工作进程？",
+      "options": [
+        "3 个进程",
+        "6 个进程",
+        "4 个进程",
+        "5 个进程"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "总工作量是 150 乘以 4，即 600 个进程秒。理想条件下每个进程在这段时间内可工作 100 秒，因此至少需 6 个进程。",
+      "references": [
+        "certifications/aws/lessons/108-scaling-and-load-distribution"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-050",
+      "domain": "high-performing",
+      "objective": "确定高性能的数据摄取与转换方案",
+      "type": "multiple",
+      "prompt": "团队经常按指定日期查询 S3 上多年预测遥测文件中的模型版本和延迟。哪两项改动能减少无谓扫描？请选择两项。",
+      "options": [
+        "把所有事件打包到一个归档对象",
+        "按查询常用的事件日期给文件分区",
+        "把不用的字段复制到更多 JSON 文件",
+        "先读取全部分区，再按日期过滤",
+        "转为 Parquet 等列式存储格式"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "列裁剪只读取需要的字段，分区裁剪能跳过无关日期，两者都能减少扫描量。先读取全部数据或复制无关字段只会保留或增加无谓工作。",
+      "references": [
+        "certifications/aws/lessons/114-ingestion-and-transformation"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-015",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "图像分类服务必须把全部输入与预测结果存放在同一个区域，团队还希望减少运维工作。应怎样评价跨区域持久化的提案？",
+      "options": [
+        "增加数据驻留标签后批准方案",
+        "在托管运维这一项给满分",
+        "自动选择成本最低的区域",
+        "在比较偏好之前淘汰方案"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "数据驻留是硬性约束，违反它的设计根本不可行。只有方案通过了全部必选条件之后，才有必要用运维便利性等偏好来区分优劣。",
+      "references": [
+        "certifications/aws/lessons/100-architecture-decisions",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-035",
+      "domain": "resilient",
+      "objective": "设计高可用或容错架构",
+      "type": "single",
+      "prompt": "某个便宜方案在一个可用区故障后没有可写节点，而稍贵的方案通过了故障测试。写入能力是硬性要求。评审时应如何排序？",
+      "options": [
+        "排除故障后没有可写节点的方案",
+        "先只比较价格，再考虑故障测试",
+        "给两者相同的韧性评分",
+        "两者都使用 AWS，可以免去测试"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "便宜方案不满足强制性的故障条件，应在比较成本前淘汰。先记录写入失败的证据，再在通过硬性要求的方案之间比较成本等取舍。",
+      "references": [
+        "certifications/aws/lessons/120-architecture-tradeoff-review"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-051",
+      "domain": "high-performing",
+      "objective": "确定高性能的数据摄取与转换方案",
+      "type": "single",
+      "prompt": "作业部分重试后，下游收到了重复的传感器读数。要让聚合结果确定且重试安全，应该采用哪条转换规则？",
+      "options": [
+        "写入任何数据之前就推进检查点",
+        "按稳定的窗口和传感器标识更新或插入",
+        "丢弃近期用过的时间窗口中的全部记录",
+        "每次生成不同的批次 ID 再追加写入"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "稳定的输出标识让同一次重试能够重现期望的聚合结果。使用尝试编号追加记录可能导致重复，提前推进检查点则可能丢失数据。",
+      "references": [
+        "certifications/aws/lessons/114-ingestion-and-transformation"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-016",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "single",
+      "prompt": "账户管理员需要从组织层面限制权限的上限，但这项策略本身不能授予任何服务访问权。该用哪种控制？",
+      "options": [
+        "安全组入站规则",
+        "服务控制策略（SCP）",
+        "EC2 实例配置文件",
+        "CloudFront 签名 URL"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "SCP 限定成员账户中受影响身份可用权限的上限。实际访问服务所需的权限，仍需通过相应的身份策略或资源策略明确授予。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-036",
+      "domain": "resilient",
+      "objective": "设计可扩展、松耦合的架构",
+      "type": "single",
+      "prompt": "多个独立消费程序都需要收到同一计费事件的副本，并分别持久保存自己的积压任务。哪种模式能同时满足两项要求？",
+      "options": [
+        "把所有处理接成一条同步 Lambda 调用链",
+        "让所有消费程序共用一个 SQS 队列",
+        "由 SNS 扇出到各自独立的 SQS 队列",
+        "将文件名写入共享的 DNS TXT 记录"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "SNS 可向每个订阅队列各投递一份事件。分开的队列能独立保存各自的积压量，而多个消费程序共用一个队列时通常会竞争同一批任务。",
+      "references": [
+        "certifications/aws/lessons/105-queues-events-and-workflows"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-052",
+      "domain": "high-performing",
+      "objective": "确定高性能或可扩展的网络架构",
+      "type": "single",
+      "prompt": "按计划切换 Route 53 后，有些客户端短时间内仍访问旧终端节点。测试应该把什么因素考虑进去？",
+      "options": [
+        "归档存储的最短计费时长",
+        "每个数据库索引的读取一致性",
+        "解析器缓存和已经建立的连接",
+        "IAM 角色拥有的默认权限数量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "权威 DNS 记录改变后，解析缓存和既有连接仍可能继续生效。切换期间应保证新旧终端节点彼此兼容且可用，并实测客户端行为，而不只查看权威解析结果。",
+      "references": [
+        "certifications/aws/lessons/113-regional-and-global-networking"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-017",
+      "domain": "secure",
+      "objective": "设计安全的 AWS 资源访问方案",
+      "type": "single",
+      "prompt": "开发人员把应用从笔记本电脑迁移到 EC2，希望应用能自动续期凭证。应配置什么？",
+      "options": [
+        "通过实例配置文件附加 IAM 角色",
+        "从控制台登录页复制来的密码",
+        "第二份长期有效的凭证文件",
+        "预先写入系统镜像的会话令牌"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "实例配置文件向实例提供临时角色凭证，兼容的 SDK 凭证提供程序可以自动续期。复制来的令牌会过期，静态密钥则需要另行轮换。",
+      "references": [
+        "certifications/aws/lessons/101-federation-and-roles"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-018",
+      "domain": "secure",
+      "objective": "确定合适的数据安全控制措施",
+      "type": "multiple",
+      "prompt": "合规评审需要分别证明传输过程受到加密保护，以及解密密钥有独立授权。应验证哪两项？请选择两项。",
+      "options": [
+        "该子网是否拥有多张路由表",
+        "存储桶是否具有可读的 DNS 名称",
+        "客户端是否实际协商了 TLS",
+        "密钥轮换间隔是否符合策略",
+        "读取方是否获准使用该密钥解密"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "实际协商 TLS 才能证明传输路径受到保护。密钥访问授权记录可以确认读取方是否有权请求解密，而 DNS 名称无法证明这两件事中的任何一件。",
+      "references": [
+        "certifications/aws/lessons/103-data-and-key-controls"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-019",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "批处理任务已配置网关终端节点，但仍无法获取对象，存储桶返回 AccessDenied。应该先排查什么？",
+      "options": [
+        "IAM、终端节点策略与存储桶策略",
+        "跨区域 DNS 记录的传播延迟",
+        "负载均衡器上缺失的监听器",
+        "每个工作节点上的公网 IP 地址"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "服务返回拒绝访问，说明请求已经到达，此时应先检查各层授权判断。给节点增加公网地址并不会授予私有工作负载读取内容的权限。",
+      "references": [
+        "certifications/aws/lessons/102-private-network-paths"
+      ]
+    },
+    {
+      "id": "saa-c03-mock-020",
+      "domain": "secure",
+      "objective": "设计安全的工作负载与应用",
+      "type": "single",
+      "prompt": "健康检查只验证能否打开 TCP 套接字，但如果必需的数据存储不可用，应用就会返回错误。怎样提高检查结果的可信度？",
+      "options": [
+        "增加一条子网网络 ACL 回程规则",
+        "延长客户端使用的 DNS 记录缓存时间",
+        "把存储生命周期改为每周处理一次",
+        "探测限时且会检查依赖的就绪端点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "TCP 握手成功只能证明网络可达。设置有时间上限的应用层探测，并纳入关键依赖及其失败行为，才能判断目标现在能否安全地处理请求。",
+      "references": [
+        "certifications/aws/lessons/104-ingress-and-edge-protection"
+      ]
+    }
+  ]
+}

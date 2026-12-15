@@ -1,0 +1,79 @@
+{
+  "lesson": "247-generative-ai-application-guardrails",
+  "title": "生成式 AI 应用防护机制",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "SCS-C03 指南为生成式 AI 防护列出了哪份公开清单？",
+      "options": [
+        "OWASP 大语言模型应用十大风险",
+        "面向容器主机的 CIS 控制措施",
+        "NIST 网络安全框架层级",
+        "MITRE ATT&CK 云矩阵"
+      ],
+      "correct": 0,
+      "explanation": "技能 3.2.7 引用了 OWASP 的生成式 AI 大语言模型应用十大风险。"
+    },
+    {
+      "stage": "check",
+      "question": "恶意指令藏在检索到的工单中传入。这叫什么？",
+      "options": [
+        "日志泄露系统提示词",
+        "模型训练阶段投毒",
+        "无上限消耗令牌",
+        "间接提示词注入"
+      ],
+      "correct": 3,
+      "explanation": "注入文字来自模型读取的数据，而不是用户直接输入，这就是间接注入。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项 Bedrock Guardrails 策略能遮蔽响应中的电子邮件地址？",
+      "options": [
+        "敏感信息过滤器",
+        "上下文依据检查",
+        "词语过滤器",
+        "禁止话题"
+      ],
+      "correct": 0,
+      "explanation": "敏感信息过滤器能发现电子邮件地址等信息，并可拦截或遮蔽这些内容。"
+    },
+    {
+      "stage": "check",
+      "question": "一次注入通过了输入过滤器。什么能限制其危害？",
+      "options": [
+        "延长响应时间上限",
+        "给智能体更大的模型上下文窗口",
+        "提高回答依据阈值",
+        "严格限制工具权限并设置审批"
+      ],
+      "correct": 3,
+      "explanation": "智能体只能执行工具和角色允许的操作，因此缩小权限范围和设置审批关卡能限制影响。"
+    },
+    {
+      "stage": "post",
+      "question": "上下文依据检查评估什么？",
+      "options": [
+        "提示词中是否含有禁止的话题",
+        "用户是否已开启 MFA",
+        "回答是否有来源支持",
+        "模型是否使用最新版本"
+      ],
+      "correct": 2,
+      "explanation": "依据检查会对给定的来源材料能在多大程度上支持回答进行评分。"
+    },
+    {
+      "stage": "post",
+      "question": "检索助手应在哪些地方应用防护机制？",
+      "options": [
+        "只检查模型最终生成的响应",
+        "用户输入、检索内容和输出",
+        "只检查用户键入的消息",
+        "只检查工具调用参数"
+      ],
+      "correct": 1,
+      "explanation": "每处都有风险：输入和检索内容可能含有注入，输出则可能泄露敏感数据。"
+    }
+  ]
+}

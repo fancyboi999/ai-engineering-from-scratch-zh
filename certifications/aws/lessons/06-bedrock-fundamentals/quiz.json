@@ -1,0 +1,78 @@
+{
+  "lesson": "06-bedrock-fundamentals",
+  "title": "Amazon Bedrock 基础",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "向量化应输出什么？",
+      "options": [
+        "策略文档",
+        "生成完毕的消息",
+        "审计事件",
+        "数值向量"
+      ],
+      "correct": 3,
+      "explanation": "嵌入模型把输入编码成向量，可用于检索等任务。"
+    },
+    {
+      "stage": "check",
+      "question": "示例选择器何时优先使用 Converse？",
+      "options": [
+        "模型支持通用消息聊天",
+        "用纯文本模型做向量化",
+        "模型不支持消息的聊天",
+        "关闭消息功能的任意任务"
+      ],
+      "correct": 0,
+      "explanation": "通用消息分支需要模型能聊天，且支持 Converse。"
+    },
+    {
+      "stage": "check",
+      "question": "模型缺少嵌入能力时，应做什么？",
+      "options": [
+        "忽略应用任务",
+        "核查模型对嵌入的支持",
+        "假定模型可以生成向量",
+        "发送通用聊天请求"
+      ],
+      "correct": 1,
+      "explanation": "模型必须先满足任务的能力要求，才能选择推理接口。"
+    },
+    {
+      "stage": "check",
+      "question": "在同一接口背后切换模型，什么可能变化？",
+      "options": [
+        "区域名称",
+        "请求授权所用的凭证",
+        "支持的模态和响应质量",
+        "只有 API 的拼写"
+      ],
+      "correct": 2,
+      "explanation": "通用消息格式并不保证不同模型的行为和功能等价。"
+    },
+    {
+      "stage": "post",
+      "question": "索引和查询之间必须保持哪方面的兼容？",
+      "options": [
+        "消息角色与数量",
+        "审计事件的目的地",
+        "答案生成器的 prompt 风格",
+        "向量模型及维度"
+      ],
+      "correct": 3,
+      "explanation": "要比较查询向量和索引向量，两者的表示方式必须兼容。"
+    },
+    {
+      "stage": "post",
+      "question": "发出真实请求前应核实什么？",
+      "options": [
+        "模型、区域和 API 支持情况",
+        "只查模型宣传价格",
+        "只查 Bedrock 的拼写",
+        "模拟样例的精确预期输出"
+      ],
+      "correct": 0,
+      "explanation": "兼容性取决于具体的模型、接口和运行地点。"
+    }
+  ]
+}

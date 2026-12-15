@@ -59,6 +59,7 @@
         var listItems = [];
         var firstBlockquoteDone = false;
         var firstParaAfterMottoDone = false;
+        var inIntro = !options || options.lessonIntro !== false;
         var inBlockquote = false;
         var blockquoteLines = [];
         var mermaidBlocks = 0;
@@ -252,6 +253,7 @@
 
           var h2 = line.match(/^## (.+)/);
           if (h2) {
+            inIntro = false;
             out += flushList();
             var slug2 = slugify(h2[1]);
             var sectionClass = '';
@@ -294,6 +296,7 @@
 
           var h3 = line.match(/^### (.+)/);
           if (h3) {
+            inIntro = false;
             out += flushList();
             var slug3 = slugify(h3[1]);
             out += '<h3 id="' + uniqueHeadingId(slug3) + '">' + inlineFormat(h3[1]) + '</h3>';
@@ -302,6 +305,7 @@
 
           var h4 = line.match(/^#### (.+)/);
           if (h4) {
+            inIntro = false;
             out += flushList();
             var slug4 = slugify(h4[1]);
             out += '<h4 id="' + uniqueHeadingId(slug4) + '">' + inlineFormat(h4[1]) + '</h4>';
@@ -355,22 +359,18 @@
             continue;
           }
 
-          var paraClass = '';
-          if (firstBlockquoteDone && !firstParaAfterMottoDone) {
-            // 课程头部的「**类型：** Build」冒号在加粗内且是全角，也要算元数据行，首字下沉留给第一段正文。
-            var isMetaLine = line.match(/^\*\*[^*]+?(?:[:：]\*\*|\*\*\s*[:：])/);
-            if (!isMetaLine) {
-              paraClass = ' class="drop-cap"';
-              firstParaAfterMottoDone = true;
-            }
-          }
-
-          var metaMatch = line.match(/^\*\*([^*]+)\*\*:\s*(.+)/);
-          if (metaMatch && !firstParaAfterMottoDone) {
-            out += '<div class="lesson-meta-tag"><strong>' + escapeHtml(metaMatch[1]) + ':</strong> ' + inlineFormat(metaMatch[2]) + '</div>';
+          // 仅在课程引言中识别中英文元数据，冒号可在粗体内外。
+          var metaMatch = line.match(/^\*\*([^*]+?)(?:\*\*\s*[:：]|[:：]\*\*)\s*(.+)/);
+          if (inIntro && metaMatch && !firstParaAfterMottoDone) {
+            out += '<div class="lesson-meta-tag"><strong>' + escapeHtml(metaMatch[1]) + '：</strong> ' + inlineFormat(metaMatch[2]) + '</div>';
             continue;
           }
 
+          var paraClass = '';
+          if (firstBlockquoteDone && !firstParaAfterMottoDone) {
+            paraClass = ' class="drop-cap"';
+            firstParaAfterMottoDone = true;
+          }
           out += '<p' + paraClass + '>' + inlineFormat(line) + '</p>';
         }
 

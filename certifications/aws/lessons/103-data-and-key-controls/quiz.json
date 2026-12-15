@@ -1,0 +1,79 @@
+{
+  "lesson": "103-data-and-key-controls",
+  "answerOrder": "balanced-shuffle",
+  "title": "数据与密钥访问控制",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG 索引程序读取 S3 对象时，TLS 主要保护什么？",
+      "options": [
+        "对象版本的存续时间",
+        "对象存储成本",
+        "KMS 角色信任关系",
+        "传输中的数据"
+      ],
+      "correct": 3,
+      "explanation": "TLS 保护传输链路，密钥配置和访问权限需要分别处理。"
+    },
+    {
+      "stage": "check",
+      "question": "读取方能看到 SSE-KMS 对象的元数据，却无法取回内容。应检查什么？",
+      "options": [
+        "能否进行分段上传",
+        "能否使用加密密钥",
+        "能否轮换密钥",
+        "能否访问其他 S3 区域"
+      ],
+      "correct": 1,
+      "explanation": "读取加密对象的内容时，除 S3 权限外，可能还需要 KMS 解密授权。"
+    },
+    {
+      "stage": "check",
+      "question": "应如何看待共享日志中的 AWS 预签名 URL？",
+      "options": [
+        "视为审计主体 ID",
+        "视为加密密钥 ID",
+        "视为匿名文件键",
+        "视为委托凭证"
+      ],
+      "correct": 3,
+      "explanation": "只要预签名 URL 仍有效，任何拿到它的人都可以尝试发起受委托的请求。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项设置能防止 S3 权限过度向公众开放？",
+      "options": [
+        "S3 生命周期过期规则",
+        "S3 清单计划",
+        "S3 阻止公有访问",
+        "S3 传输加速"
+      ],
+      "correct": 2,
+      "explanation": "在支持的场景下，阻止公有访问功能会覆盖或阻止公有访问授权，加密没有这种作用。"
+    },
+    {
+      "stage": "post",
+      "question": "不应指望轮换密钥材料实现什么？",
+      "options": [
+        "撤销读取方的授权",
+        "更换底层密钥材料",
+        "让旧密文仍可解密",
+        "产生密钥管理记录"
+      ],
+      "correct": 0,
+      "explanation": "轮换改变密钥材料，不会改变谁有权使用这把逻辑密钥。"
+    },
+    {
+      "stage": "post",
+      "question": "在支持跨账户使用的场景下，另一账户需要使用生产方的对称 KMS 密钥。哪种类型让生产方控制策略？",
+      "options": [
+        "AWS 管理的密钥",
+        "客户管理的密钥",
+        "AWS 拥有的密钥",
+        "应用会话 token"
+      ],
+      "correct": 1,
+      "explanation": "客户管理的密钥允许所有者为跨账户使用配置密钥策略。"
+    }
+  ]
+}

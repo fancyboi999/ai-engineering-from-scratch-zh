@@ -1,0 +1,1332 @@
+{
+  "id": "aws-soa-c03-mock-01",
+  "version": 1,
+  "track": "aws-soa-c03",
+  "kind": "mock",
+  "answerOrder": "balanced-shuffle",
+  "title": "云运维工程师助理级全真模拟考试",
+  "timeLimitMinutes": 130,
+  "summary": "Original 65-item timed practice with every item scored for study feedback. Raw AEFS percentages are not AWS scaled scores.",
+  "questions": [
+    {
+      "id": "soa-c03-mock-01-001",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "批量嵌入任务的指标导出程序在队列为空时不会发送错误样本。夜间没有任务，告警却通知了值班人员。对这种只上报错误的数据流，如何处理缺失数据？",
+      "options": [
+        "默认将缺失数据视为违规",
+        "缩短全部历史告警的保留期",
+        "将缺失数据视为未违规",
+        "每逢空闲时段都通知值班人员"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只上报错误的遥测在空闲期无需发送样本。可以单独设置应当持续上报的心跳，检测发送端故障，而不把沉默直接视为错误。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-002",
+      "domain": "reliability-and-continuity",
+      "objective": "实现可扩展性与弹性伸缩",
+      "type": "single",
+      "prompt": "新的 EC2 GPU 推理进程需要两分钟加载权重。伸缩策略在实例能实际处理任务之前就使用了它们的指标。应关注 Auto Scaling 的哪项设置？",
+      "options": [
+        "数据库快照保留期",
+        "默认实例预热时间",
+        "S3 分段上传的分段大小",
+        "Route 53 记录权重"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "设置实例预热时间能避免伸缩策略将新实例立即计入有效容量，但仍须检查目标是否就绪、是否具备实际处理请求的能力。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-003",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "一次模型服务资源栈更新会修改检索数据库的某项属性。执行前要检查什么？",
+      "options": [
+        "对比发布前后的仪表板主题",
+        "重新生成 CloudTrail 事件历史",
+        "在账单标签中搜索资源栈名称",
+        "审查变更集中的资源替换情况"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "变更集可以在更新前揭示替换风险和受影响的资源。运维人员据此评估是否需要保护数据，以及服务中断的风险。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-004",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "训练角色的身份策略允许读取 S3 语料，但组织的 SCP 明确拒绝该操作。会怎样？",
+      "options": [
+        "SCP 反而会授权访问资源",
+        "身份策略覆盖 SCP",
+        "只要扮演任意角色请求就能成功",
+        "显式拒绝优先"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "身份策略的允许规则无法覆盖适用的显式拒绝。SCP 限制成员账户的有效权限，本身并不会授予这项操作权限。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-005",
+      "domain": "networking-and-delivery",
+      "objective": "实施和优化网络功能及连接",
+      "type": "single",
+      "prompt": "嵌入客户端向 10.20.4.7 发送数据包。路由表中 10.20.0.0/16 和 10.20.4.0/24 指向不同目标。哪条目的前缀优先匹配？",
+      "options": [
+        "10.20.8.0/24",
+        "10.20.4.0/24",
+        "10.20.0.0/16",
+        "0.0.0.0/0"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "匹配该地址的最长前缀为 /24，优先于范围更广的 /16。另一条 /24 路由的地址范围并不包含目标地址。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-006",
+      "domain": "reliability-and-continuity",
+      "objective": "实现可扩展性与弹性伸缩",
+      "type": "single",
+      "prompt": "一个 GPU 进程每两秒能为一份文档生成嵌入向量。目标排队时长是 30 秒。按这个简单的恒速模型，每个进程的目标积压量是多少？",
+      "options": [
+        "每个进程 30 项",
+        "每个进程 2 项",
+        "每个进程 15 项",
+        "每个进程 60 项"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "30 秒除以每项 2 秒，结果为 15 项。还要根据实际处理耗时、耗时波动及端到端等待时长验证估算是否合适。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-007",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "资源栈更新要替换一个预装模型产物缓存的 EBS 卷。回滚方案需要保留旧的物理卷。由哪项设置决定替换时如何处理旧卷？",
+      "options": [
+        "账户级别的默认事件总线",
+        "该卷的 UpdateReplacePolicy",
+        "无关实例的 DeletionPolicy",
+        "维护窗口内的任务优先级"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "UpdateReplacePolicy 决定更新引发资源替换时如何处置原资源。DeletionPolicy 用于删除资源栈或移除资源定义，并不控制这里的旧卷。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-008",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "multiple",
+      "prompt": "团队要查明谁修改了训练数据桶的策略，以及该桶是否仍符合策略规则。哪两种来源合适？请选择两项。",
+      "options": [
+        "记录变更的 CloudTrail 管理事件",
+        "AWS Config 对该资源的规则评估",
+        "受影响服务的 AWS Health 事件",
+        "日志桶的 S3 生命周期规则",
+        "网站的 CloudFront 缓存清单"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "CloudTrail 可以显示 API 调用方，AWS Config 则评估资源配置。两者解决不同问题，对象或缓存的生命周期证据都无法代替它们。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-009",
+      "domain": "networking-and-delivery",
+      "objective": "排查网络连接问题",
+      "type": "single",
+      "prompt": "TCP SYN 到达了嵌入服务器的子网，响应却被无状态控制措施拒绝。应从哪里查找相关规则？",
+      "options": [
+        "子网网络 ACL 的出站规则",
+        "安全组为这条流量保存的状态",
+        "负载均衡器的入站监听器",
+        "私有托管区域的 VPC 关联"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "网络 ACL 无状态，需要为两个方向设置规则。应在子网边界核对回程端口范围，而不是把问题归因于 DNS。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-010",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "平均推理时长稳定，部分用户却反馈等待回答的时间很长。哪组对比最有用？",
+      "options": [
+        "尾延迟与请求数",
+        "保留期与服务配额",
+        "延迟总和与存储卷大小",
+        "最短延迟与主机数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "尾部百分位数能揭示少数响应缓慢的请求，这些请求可能被均值掩盖。结合请求量，还能判断估计结果有多可靠。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-011",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "某推理集群的热修复让一个受支持的属性偏离了模板声明值。后续资源栈更新依赖该值之前，应怎么做？",
+      "options": [
+        "将资源栈移至公有子网",
+        "检测漂移并核对期望状态",
+        "删除该账户下的所有变更集",
+        "在所有位置将资源栈标为不可变"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "漂移检测可以发现差异。随后应让已评审的模板与实际部署状态一致，或者在修复之前把差异记录为已批准的例外。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-012",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "内部训练语料存储桶出现了外部访问发现。这能证明什么？",
+      "options": [
+        "受分析的策略允许满足条件的外部访问",
+        "每个对象都已被复制到信任区域之外",
+        "一定有客户使用了暴露的凭证",
+        "某位外部用户已实际下载了这些数据"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Access Analyzer 能识别受支持资源上通向指定信任区域之外的策略路径。在声称有人实际使用了该权限之前，要另行查找访问活动证据。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-013",
+      "domain": "networking-and-delivery",
+      "objective": "排查网络连接问题",
+      "type": "single",
+      "prompt": "修正后的路由通过了静态路径分析，但私网嵌入请求仍然失败。下一步应做什么？",
+      "options": [
+        "检查监听器和应用响应",
+        "授予管理员广泛的 VPC 访问权",
+        "缩短所有 DNS 记录的缓存时长",
+        "假定托管分析器已经测试过 HTTP"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "分析器检查的是受支持的配置，不是应用协议。路径配置有效并不能证明有进程在监听，也不能证明它已经就绪。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-014",
+      "domain": "monitoring-and-performance",
+      "objective": "利用监控和可用性指标识别并修复问题",
+      "type": "multiple",
+      "prompt": "GPU 集群告警应启动受限的审批流程，而不是直接重启工作进程。哪两项可以配合实现？请选择两项。",
+      "options": [
+        "使用 Systems Manager Automation 运维手册",
+        "把 CloudTrail 记录写入 DNS 区域",
+        "为告警配置 CloudWatch 仪表板",
+        "将队列的可见性超时设为零",
+        "通过 EventBridge 路由告警状态变更"
+      ],
+      "correct": [
+        0,
+        4
+      ],
+      "explanation": "EventBridge 可以接收告警状态变化，Automation 可以编排包括审批在内的限定步骤。DNS 记录和消息可见性都不能实现审批流程。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-015",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "single",
+      "prompt": "传统多可用区 RDS 数据库实例需要一个可读取的报表查询目标，现有备用实例无法供应用使用。应怎样做？",
+      "options": [
+        "添加受支持的只读副本",
+        "再连接一次同一台主机",
+        "将快照设为报表终端节点",
+        "用可用区名称查询备用实例"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "传统多可用区备用实例用于故障转移，并非扩展读取能力。只读副本能接收读流量，但要考虑复制延迟。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-016",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "single",
+      "prompt": "两个账户都能找到加密的检索元数据快照。目标角色有解密权限，但密钥所属方的策略未委托使用权。应改什么？",
+      "options": [
+        "将备份作业切换到另一套执行计划",
+        "在所属方的密钥策略中限定范围授权",
+        "允许所有用户列出保管库内容",
+        "延长角色的最长会话时间"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "跨账户使用密钥通常需要所属方和调用方两边都授权。能定位资源并不能证明任一方已经授予了密钥使用权限。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-017",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "同一个私有托管区域中的名称在一个 VPC 中能正确解析，在另一个中却无法解析。首先检查什么？",
+      "options": [
+        "无关负载均衡器是否扮演了应用角色",
+        "公有 CloudFront 缓存键是否包含 Cookie",
+        "解析失败的 VPC 是否与该托管区域关联",
+        "旧边缘对象是否启用存储加密"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "出现问题的客户端所用的解析器必须能访问该私有托管区域。边缘缓存设置要到主机名解析完成后才会起作用。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-018",
+      "domain": "monitoring-and-performance",
+      "objective": "为计算、存储和数据库资源实施性能优化策略",
+      "type": "single",
+      "prompt": "嵌入进程的 CPU 很空闲，但加载模型权重的吞吐量贴近实例级 EBS 上限。提高卷的预置吞吐量没有改善。应检查什么？",
+      "options": [
+        "EC2 实例的 EBS 带宽",
+        "队列对死信的保留时间",
+        "子网剩余的可用地址数",
+        "卷快照的复制计划"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "即使单个卷能够提供更大吞吐量，实例带宽仍可能限制 EBS 总吞吐量。调整规格前还应核对该上限和其他已挂载卷的用量。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-019",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "single",
+      "prompt": "GPU 实例在两个可用区运行，但推理负载均衡器把所有流量都发往一个区的就绪目标。首先要检查什么？",
+      "options": [
+        "每位用户获准拥有的访问密钥总数",
+        "各个账单仪表板的版本",
+        "最新 AMI 关联的 KMS 授权许可",
+        "各可用区目标的健康状态和分布"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "运行中的容量不等于就绪容量。认定负载均衡器在两区都有健康目标可选之前，先逐区检查注册和就绪情况。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-020",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "multiple",
+      "prompt": "GPU 运行环境补丁只应在周日执行，并在错误增多时停止启动新命令。哪两项控制有帮助？请选择两项。",
+      "options": [
+        "提高 DNS 查询硬上限",
+        "缩短 CloudFront 缓存有效期",
+        "设置定时的 Systems Manager 维护窗口",
+        "指定执行时的最大错误数",
+        "注册一个不受限制的 State Manager 关联"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "维护窗口控制执行时间，速率控制限制执行期间的影响范围。边缘缓存和 DNS 查询上限都无法编排集群补丁任务。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-021",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "模型服务根据健康状态完成 DNS 故障转移后，一些客户端仍连接原网关。为什么不是同时恢复？",
+      "options": [
+        "递归解析器可能仍缓存旧的结果",
+        "CloudFront 改写了权威 DNS 区域数据",
+        "CloudTrail 将新响应排队到午夜",
+        "子网 ACL 控制所有 DNS 缓存过期时间"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "在相应 TTL 或缓存策略到期前，解析器或客户端可能复用旧结果。故障转移不会立刻替换每一处缓存中的解析结果。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-022",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "团队希望把今后新日志中结构化的权重加载错误转成告警指标，不扫描历史记录。选什么？",
+      "options": [
+        "CloudTrail 事件数据存储",
+        "CloudWatch Logs 指标筛选条件",
+        "IAM 策略条件键",
+        "仪表板中的文本注释"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "指标筛选条件会为新摄取的匹配事件发布指标数据。查询归档日志适合事后分析，但不同于持续生成这样的信号。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-023",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "15:00 的检索元数据备份已损坏。上一个有效备份在 14:45，摄取在 15:05 失败。RPO 为 10 分钟。实测数据丢失窗口是多少？",
+      "options": [
+        "20 分钟",
+        "10 分钟",
+        "5 分钟",
+        "15 分钟"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "最后一个可用恢复点为 14:45，距故障 20 分钟，超过了 RPO。计算丢失窗口时不能采用已损坏的备份。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-024",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "80 个推理节点中，获准先在两个节点上安装 GPU 运行环境补丁。扩大范围前，哪项检查最有说服力？",
+      "options": [
+        "在两个节点上持续重复同一变更",
+        "检查金丝雀节点上工作负载的实际表现",
+        "观察前先把剩余节点排进发布队列",
+        "只等工具输出显示操作完成"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "关键在于金丝雀节点的工作质量，而不只是管理命令的状态。等待观测到实际就绪结果后再继续，可限制错误变更影响的节点数。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-025",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "multiple",
+      "prompt": "审计要求通过 CloudFront 分发静态模型清单时使用私有 S3 REST 源站。哪两项应配合使用？请选择两项。",
+      "options": [
+        "公开整个 S3 存储桶的读取权限",
+        "仅允许指定的分配读取存储桶内容",
+        "只设置 CloudFront 源站请求策略",
+        "配置 CloudFront 源站访问控制",
+        "另行公开一个无需身份验证的源站主机名"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "源站访问控制负责验证 CloudFront 请求，限定范围的存储桶策略为指定分配授权。允许公众读取会破坏所要求的私有源站边界。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-026",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "两个告警使用同一指标和周期，一个要求三次中有一次违规，另一个要求三次都违规。前者会怎样？",
+      "options": [
+        "改变生产端的采样间隔",
+        "要求更多次连续违规",
+        "更少的违规周期就会触发",
+        "忽略孤立的一次真实违规"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "第一种规则只要有一个周期违规就会触发。它改变了告警灵敏度，但不会改变底层的数据生产端或指标周期。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-027",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "RAG 元数据在 10:00 不可用。10:10 开始还原，10:28 数据库就绪，10:43 验证端到端检索可用。实测恢复时间是多少？",
+      "options": [
+        "43 分钟",
+        "18 分钟",
+        "33 分钟",
+        "28 分钟"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "恢复时间从服务中断算到验证服务能够正常使用为止。开始还原和完成基础设施配置，都只是这一过程中的中间节点。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-028",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "变更集有效，但执行时因地址资源耗尽而失败。预览实际上证明了什么？",
+      "options": [
+        "获批容量一定会被预留",
+        "执行前拟进行的资源操作",
+        "所有执行都会获得授权",
+        "该区域有空闲地址空间"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "预览描述的是计划中的变更，服务配额、IAM 和运行时限制仍可能阻碍执行。应排查服务返回的错误，不能认为预览成功就保证执行成功。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-029",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "训练数据团队要发现 S3 中的客户敏感数据，而不是分析 EC2 漏洞风险。哪项服务合适？",
+      "options": [
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Route 53",
+        "AWS Config"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Macie 能发现 S3 中的敏感数据；Inspector 评估受支持工作负载的漏洞。合规规则引擎不能替代数据分类服务。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-030",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "网页资源的内容取决于语言查询参数，但两种语言却共用了一个缓存结果。怎样直接解决以后缓存不分语言的问题？",
+      "options": [
+        "将语言参数值纳入缓存键",
+        "所有语言都使用同一个缓存条目",
+        "同时缩短两种语言的数据库备份保留期",
+        "更改与源站关联的子网"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "缓存键必须能区分需要不同响应的请求。更改部署位置或保留期限，无法让边缘节点为不同语言的版本分别缓存。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-031",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "multiple",
+      "prompt": "公司将备份复制到审计账户。哪两项检查能证明目标环境无需源账户运维人员介入即可使用？请选择两项。",
+      "options": [
+        "统计源账户中的 IAM 组数量",
+        "比较两边账单告警的阈值标签",
+        "确认源账户控制台显示复制任务",
+        "验证能否访问目标端的加密密钥",
+        "以目标端恢复主体的身份执行还原"
+      ],
+      "correct": [
+        3,
+        4
+      ],
+      "explanation": "在目标环境验证授权并实际还原，才能证明在预期边界内具备恢复能力。源端清单和账单标签都不能测试恢复所需的访问权。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-032",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "嵌入服务的一次 ECS 部署未通过就绪检查。运维人员想要自动回滚，还需要具备什么？",
+      "options": [
+        "一个有无关目标组的新区域",
+        "配置为始终通过的健康检查",
+        "一份没有任务执行角色的重复定义",
+        "可供回滚的上一次已完成部署"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "配置好失败检测后，可以回滚到先前已完成的部署。但仍须存在先前的健康部署，健康检查也必须能反映服务的真实就绪情况。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-033",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "single",
+      "prompt": "某服务在负载均衡器终止 TLS，再把明文发送到目标。以下哪项描述正确？",
+      "options": [
+        "到每个目标的连接都受同一会话保护",
+        "静态加密能保护发往目标的明文连接",
+        "ACM 签发证书后会加密后续所有链路",
+        "该 TLS 会话只保护入站的这一段链路"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "TLS 的保护范围是具体连接。无论是否启用了存储加密或证书自动化，后续需要加密的每一段链路仍须单独配置。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-034",
+      "domain": "networking-and-delivery",
+      "objective": "实施和优化网络功能及连接",
+      "type": "multiple",
+      "prompt": "私有 IPv4 工作负载要主动从互联网下载内容，又不能暴露公网监听器。需要哪两项配置？请选择两项。",
+      "options": [
+        "在 NAT 网关所在子网设置通往互联网网关的路由",
+        "只为 S3 设置私有服务终端节点",
+        "直接为每个工作进程所在主机分配公网地址",
+        "在私有子网设置指向公有 NAT 网关的路由",
+        "向公网开放工作进程的全部临时端口，允许入站"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "私有子网的路由将出站流量导向 NAT 网关，网关所在的公有子网再通往互联网网关。工作节点无需公网地址，也不需要无限制的入站规则。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-035",
+      "domain": "monitoring-and-performance",
+      "objective": "为计算、存储和数据库资源实施性能优化策略",
+      "type": "multiple",
+      "prompt": "嵌入进程会集中建立大量短连接写入 RDS 元数据，而数据库 CPU 大部分时间都空闲。哪两项测量或缓解措施合适？请选择两项。",
+      "options": [
+        "导出每日 EBS 快照的标签供评审",
+        "检查数据库快照保留计划",
+        "评估使用 Amazon RDS Proxy 连接池",
+        "提高主要 DNS 记录的 TTL",
+        "记录连接数和连接等待情况"
+      ],
+      "correct": [
+        2,
+        4
+      ],
+      "explanation": "观察连接情况可以验证瓶颈是否在频繁开关连接。选用合适的代理可为受支持的连接提供连接池。DNS TTL 和快照标签都无法解决这个问题。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-036",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "一个推理 Pod 始终未就绪，事件显示拉取不到模型服务容器镜像。首先应该怎么做？",
+      "options": [
+        "重置集群中所有子网的路由",
+        "核对镜像路径和镜像仓库访问权限",
+        "更换服务面向客户端的证书",
+        "立即扩展该 Pod 所在的部署"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "增加副本不能修正镜像引用或仓库授权问题。应对照事件记录，核实预期镜像以及运行环境访问镜像仓库的路径。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-037",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "一次与安全威胁无关的合规审计期间出现了威胁发现。哪项服务专门用于发现 AWS 账户中的可疑行为？",
+      "options": [
+        "Amazon GuardDuty",
+        "AWS Cost Explorer",
+        "AWS Backup",
+        "EC2 Image Builder"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GuardDuty 会生成威胁检测结果。备份、镜像构建和成本分析都是有价值的运维功能，但不能替代威胁检测信号。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-038",
+      "domain": "networking-and-delivery",
+      "objective": "排查网络连接问题",
+      "type": "single",
+      "prompt": "运维人员想查看获准和被拒的流量，不获取数据包内容。应选择哪项遥测数据？",
+      "options": [
+        "Route 53 记录及其 TTL 清单",
+        "已配置的证书续期计划",
+        "账户的 CloudTrail 管理事件",
+        "相关网络接口的 VPC Flow Logs"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "流日志能记录流量元数据以及接受或拒绝的结果，不包含载荷。管理事件反映的是配置活动，不是实际观测到的数据包流量。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-039",
+      "domain": "monitoring-and-performance",
+      "objective": "利用监控和可用性指标识别并修复问题",
+      "type": "single",
+      "prompt": "09:05 出现延迟尖峰。09:06 运维人员修改容量。仅凭这两个时间戳能得出什么结论？",
+      "options": [
+        "这次变更彻底解决了延迟问题",
+        "这次变更引发了最早的客户端异常",
+        "这次变更并非尖峰的起因",
+        "服务一定需要更多主机"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "观测到延迟尖峰的时间早于这次容量修改，可以排除它是起因。但这次修改仍可能影响后续的故障程度或恢复进度。",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-040",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "团队能够长期支付小规模恢复环境的运行费用，且要求主环境失效时应用已经在恢复环境中运行。哪种策略合适？",
+      "options": [
+        "仅保留不配基础设施的冷备份",
+        "维持温备用并计划按需扩容",
+        "中断后才重建全部资源",
+        "只运行一个站点并每日创建快照"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "温备用让应用以较低容量保持可用。发生故障转移时，可以在已有环境上扩容，而不是等事故发生后从头构建整套环境。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-041",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "single",
+      "prompt": "密钥轮换成功，但 RAG 进程会将检索数据库的凭证缓存一周。应验证哪项修复？",
+      "options": [
+        "轮换后调高负载均衡器空闲超时",
+        "在执行日志中公开最新数据库机密",
+        "刷新缓存值并停用旧凭证",
+        "每次轮换成功后都冻结轮换流程"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在源头轮换只是流程的一部分。旧凭证可能仍在使用，因此停用前要确认工作进程能刷新缓存，并用新凭证通过身份验证。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-042",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "边缘缓存已完成失效处理，但老用户要在本地刷新才能看到新文件。这可能是哪一层独立缓存造成的？",
+      "options": [
+        "过期的 IAM 权限边界",
+        "阻塞的 EBS 快照队列",
+        "浏览器中尚未过期的副本",
+        "已禁用的密钥轮换计时器"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudFront 的失效操作不会清空浏览器缓存。采用带版本号的名称及适当的客户端缓存头，有助于让回访用户获取最新资源。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-043",
+      "domain": "monitoring-and-performance",
+      "objective": "为计算、存储和数据库资源实施性能优化策略",
+      "type": "single",
+      "prompt": "规格优化建议将服务集群换成更小的实例，但今天的图表未覆盖每周模型评估高峰。采纳前应该怎么做？",
+      "options": [
+        "查看高峰遥测数据前立即应用",
+        "只接受针对新子网的建议",
+        "按完整需求周期验证实例规格",
+        "丢弃所有较早的需求观测数据"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "建议只是决策依据，并不构成保证。运维人员必须验证推荐的实例能否应对相关工作负载高峰并满足服务目标。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-044",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "single",
+      "prompt": "负载均衡器将某 GPU 目标标为健康，但 HTTP 就绪路径报告模型权重尚未加载。如何改进健康检查？",
+      "options": [
+        "缩短公有 DNS 缓存时间",
+        "测试对应的 HTTP 就绪路径",
+        "用账单告警替换健康检查",
+        "把所有目标迁到同一个公有子网"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "健康检查应能反映处理请求所需的真实就绪状态。通用传输层检查可能会遗漏阻碍真实流量的应用配置故障。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-045",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "删除资源栈时，需要保留持久存储的 S3 训练语料。模板中的哪项设置有关？",
+      "options": [
+        "资源栈角色的 UpdateReplacePolicy",
+        "存储桶别名路由权重",
+        "补丁任务的最大错误数",
+        "存储桶的 DeletionPolicy"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "DeletionPolicy 控制删除资源栈中资源时的处置方式。保留存储桶意味着该物理资源仍在，仍需明确归属和后续清理责任。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-046",
+      "domain": "networking-and-delivery",
+      "objective": "排查网络连接问题",
+      "type": "multiple",
+      "prompt": "嵌入服务器的安全组允许某项请求。还有哪两道独立检查可能让请求失败？请选择两项。",
+      "options": [
+        "没有进程监听目标端口",
+        "另一个 VPC 防火墙的出站规则",
+        "网络 ACL 拒绝返回流量",
+        "所有子网均有健康的双向路径",
+        "允许读取一个无关的 S3 存储桶"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "有状态的安全组规则不能覆盖子网 ACL 的判定，也不能保证应用就绪。应同时验证网络回程路径和目标端口上的服务。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-047",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "区域级服务告警显示正常，但一个目标组却返回错误。选择什么指标能减小范围不匹配的问题？",
+      "options": [
+        "以该目标组为维度的错误数",
+        "该组关联的角色数量",
+        "每月 CloudWatch 摄取总量",
+        "账户中 API 操作事件的频率"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "要选择与故障范围维度一致的信号。聚合指标可能稀释局部错误，让某个目标组的真实事故在区域汇总中难以察觉。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-048",
+      "domain": "reliability-and-continuity",
+      "objective": "实现可扩展性与弹性伸缩",
+      "type": "single",
+      "prompt": "GPU 目标的最大容量与期望容量都是 10。压力测试中推理进程健康，但积压持续上升。什么决定继续扩容的空间？",
+      "options": [
+        "保持上限不变，调低扩容目标值",
+        "保持上限不变，延长实例预热时间",
+        "不改最大值，只降低最小值",
+        "结合配额和预算评估最大容量"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "修改伸缩目标并不能突破最大容量。在受控条件下提高上限前，要评估容量需求、预算、服务配额及下游限制。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-049",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "multiple",
+      "prompt": "Systems Manager 的资源清单中有一个节点，但它收不到命令。应做哪两项检查？请选择两项。",
+      "options": [
+        "核查 CloudTrail 日志桶生命周期",
+        "核实受管节点角色的权限",
+        "检查 SSM Agent 的健康状态和连通性",
+        "更改全部 EBS 快照的保留期",
+        "延长负载均衡器监听器的超时时间"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "安装 agent 后，还要满足能够连接服务、拥有适当角色等条件。负载均衡器的监听器和快照设置不参与 SSM 命令投递。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-050",
+      "domain": "security-and-compliance",
+      "objective": "实施保护数据和基础设施的策略",
+      "type": "single",
+      "prompt": "嵌入产物解密失败，错误指向一把已禁用的密钥，而密钥策略已经允许恢复角色访问。失败的是哪项检查？",
+      "options": [
+        "TLS 证书身份",
+        "对象列举权限",
+        "密钥的运行状态",
+        "仅调用方角色的信任关系"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "即使有权限也无法使用禁用状态的 KMS 密钥。需要查明禁用原因，再依据适用的密钥管理策略执行恢复。",
+      "references": [
+        "certifications/aws/lessons/208-data-protection-and-key-operations"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-051",
+      "domain": "monitoring-and-performance",
+      "objective": "利用监控和可用性指标识别并修复问题",
+      "type": "single",
+      "prompt": "事件处理器能够重放消息，修复逻辑每次都给资源池增加两个进程。如何减少重复变更？",
+      "options": [
+        "在两个位置都执行相同的增量操作",
+        "检查状态后设置目标容量",
+        "提高告警动作的并发量",
+        "要求每次重试使用新的请求 ID"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "先检查状态，再设定目标容量，多次重试也会收敛到预期结果。若不经检查就增加容量，每次重复事件都会继续扩容。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-052",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "团队将检索元数据库还原到误删发生前的时间点，为什么 RAG 客户端可能仍然无法立即使用？",
+      "options": [
+        "恢复后的实例共用原来的套接字",
+        "还原时自动删除了所有 VPC 路由",
+        "快照的持久性会禁止新的读取",
+        "客户端还在用旧终端节点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "时间点还原会创建新实例。客户端需要连接经过授权且可达的终端节点，切换流量前还要完成应用和数据验证。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-053",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "回滚后，推理进程的 CPU 指标恢复正常，仍使用旧网关的客户端却继续失败。关闭事故前应该怎么做？",
+      "options": [
+        "根据全系统的平均值关闭事故",
+        "验证前就安排新一轮部署",
+        "沿受影响的路径核实客户端结果",
+        "删除失败探测的证据"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "当客户端仍遇到故障时，基础设施指标不足以证明恢复。端到端验证应涵盖相应的解析器、边缘节点、路由和依赖项行为。",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-054",
+      "domain": "security-and-compliance",
+      "objective": "实施和管理安全与合规工具及策略",
+      "type": "single",
+      "prompt": "修复后，Config 评估结果变为合规。什么能证明是预期的主体修改了资源？",
+      "options": [
+        "受影响区域的预算告警",
+        "GuardDuty 仪表板没有新发现",
+        "只看当前的 Config 合规标识",
+        "对应的 CloudTrail 事件及调用方身份"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config 反映评估时的资源状态，单独看它无法确认责任主体。将同一范围的 API 事件与资源、时间和主体匹配，才能追溯变更操作。",
+      "references": [
+        "certifications/aws/lessons/207-identity-and-compliance-evidence"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-055",
+      "domain": "networking-and-delivery",
+      "objective": "配置域名、DNS 服务与内容分发",
+      "type": "single",
+      "prompt": "故障转移记录正确，所有解析器采样结果一致，只有边缘请求仍返回旧内容。怎样进一步定位问题？",
+      "options": [
+        "对比边缘缓存头和最新的源站响应",
+        "比较响应前重新创建私有托管区域",
+        "为收到旧响应的客户端更换 EC2 角色",
+        "延长全部带健康检查的 DNS 记录的 TTL"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "在名称解析一致的前提下，对比边缘和源站所返回内容的新旧程度，可以区分问题在边缘缓存还是源站。",
+      "references": [
+        "certifications/aws/lessons/210-dns-and-content-delivery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-056",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "multiple",
+      "prompt": "哪两项观测结果最能证明 GPU 推理服务可以承受可用区中断？请选择两项。",
+      "options": [
+        "当前账单中列出多个负载均衡器",
+        "另一个可用区仍有健康目标",
+        "演练前的子网清单包含两个区",
+        "控制面报告该可用区可用",
+        "有代表性的客户端请求仍满足目标"
+      ],
+      "correct": [
+        1,
+        4
+      ],
+      "explanation": "目标分布和端到端结果可以检验工作负载是否仍然可用。容量分布图和账单清单不能证明故障转移在实际中断时有效。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-057",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "作业已进入下一批次，EventBridge 的重试事件才到达。如何避免重复执行同一操作？",
+      "options": [
+        "读取状态前先重放全部命令",
+        "重试后提高允许的错误数",
+        "每次投递都生成新的随机运行 ID",
+        "检查该操作和批次的持久化键"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "稳定的键和已记录的决策能让启动器识别重复任务。每次使用新的标识符会破坏去重机制，还可能增加副作用。",
+      "references": [
+        "certifications/aws/lessons/206-systems-manager-and-staged-rollouts"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-058",
+      "domain": "networking-and-delivery",
+      "objective": "实施和优化网络功能及连接",
+      "type": "single",
+      "prompt": "需要通过私网使用一项受支持的服务，但不想为服务提供方的整个 VPC 配置路由。应评估什么？",
+      "options": [
+        "为每个服务客户端分配公网 IP",
+        "在每个工作节点上直接挂接互联网网关",
+        "通过 VPC 对等连接放开整个 CIDR 的路由",
+        "采用 AWS PrivateLink 接口终端节点"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "PrivateLink 接口终端节点支持私下访问特定服务，无需让整个网络对等互通。还要核实服务支持情况、终端节点策略、DNS 和安全组。",
+      "references": [
+        "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-059",
+      "domain": "monitoring-and-performance",
+      "objective": "利用监控和可用性指标识别并修复问题",
+      "type": "single",
+      "prompt": "客户使用的端点请求失败，但没人知道受影响用户的请求由哪个区域提供服务。如何开始诊断？",
+      "options": [
+        "给所有运行中的集群扩容",
+        "把账单变化作为最终依据",
+        "抽查失败请求并确定影响范围",
+        "删除最近一次区域部署"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "实际观测到的访问路径决定了排查范围。尚未定位失败请求就对所有环境操作，可能引入额外风险，还会掩盖有用证据。",
+      "references": [
+        "certifications/aws/lessons/200-cloudops-operator-workflow"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-060",
+      "domain": "deployment-and-automation",
+      "objective": "配置并维护云资源",
+      "type": "single",
+      "prompt": "工程师认为未检测到漂移就意味着未声明的属性从未更改。应考虑什么限制？",
+      "options": [
+        "漂移检测会重新执行历次部署操作",
+        "漂移检测会清点服务提供的全部默认值",
+        "漂移检测比较受支持且显式定义的属性",
+        "漂移检测自动阻止所有手工更新"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "漂移检测并不检查每个资源或全部默认属性。要得出没有变更的结论，必须先确认检测支持情况和已显式声明的期望值。",
+      "references": [
+        "certifications/aws/lessons/205-cloudformation-and-safe-provisioning"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-061",
+      "domain": "monitoring-and-performance",
+      "objective": "为计算、存储和数据库资源实施性能优化策略",
+      "type": "single",
+      "prompt": "需求稳定，但下游 API 限流增多，完成量下降。哪项结果支持一次限定范围的重试调整？",
+      "options": [
+        "工作进程容量增加，限流频率不变",
+        "客户端流量下降，最老消息等待时长不变",
+        "排队时间下降，有效完成量恢复",
+        "每条消息的尝试次数增加，完成速率不变"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "完成量恢复且排队时间缩短，才说明真正完成了更多有用工作。增加尝试次数或工作进程反而可能加剧下游瓶颈，无法改善用户体验。",
+      "references": [
+        "certifications/aws/lessons/202-incident-remediation-and-performance"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-062",
+      "domain": "reliability-and-continuity",
+      "objective": "实施备份与还原策略",
+      "type": "single",
+      "prompt": "备份生命周期规则将副本保留 30 天。合规审计问一次错误写入可能造成多少数据损失。什么证据能回答？",
+      "options": [
+        "保管库中存储的总字节数",
+        "距离备份副本过期还有几天",
+        "创建密钥所需的时间",
+        "可用恢复点距故障的时长"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "保留期只说明副本能保存多久。针对这次故障测试恢复点，才能知道为恢复到可用副本需要回退多长时间。",
+      "references": [
+        "certifications/aws/lessons/204-backup-restore-and-disaster-recovery"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-063",
+      "domain": "monitoring-and-performance",
+      "objective": "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+      "type": "single",
+      "prompt": "发布后，权重加载错误的日志格式发生变化，模型服务日志筛选条件不再输出数据。改告警前要先检查什么？",
+      "options": [
+        "所在区域是否增加了 VPC 终端节点",
+        "告警主题是否有对应的邮件负责人",
+        "新事件是否匹配筛选模式",
+        "无关存储桶是否配置了生命周期规则"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "告警只能评估实际收到的指标。先检查新摄取的事件是否包含生产端筛选模式要求的字段，以及字段值能否匹配。",
+      "references": [
+        "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-064",
+      "domain": "reliability-and-continuity",
+      "objective": "构建高可用、有韧性的环境",
+      "type": "single",
+      "prompt": "数据库故障转移完成后，应用仍保留旧连接。如何改进下次演练？",
+      "options": [
+        "在故障前预留更多数据库存储空间",
+        "验证重新连接和客户端请求恢复情况",
+        "只检查新主节点何时出现",
+        "不做测试，直接修改维护时间"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "数据库侧故障转移与应用恢复不是一回事。应验证客户端能丢弃失效连接、重新连到预期端点，并完成有代表性的实际请求。",
+      "references": [
+        "certifications/aws/lessons/203-elasticity-and-high-availability"
+      ]
+    },
+    {
+      "id": "soa-c03-mock-01-065",
+      "domain": "deployment-and-automation",
+      "objective": "自动化管理现有资源",
+      "type": "single",
+      "prompt": "补丁任务达到错误数上限时，还有两个任务正在执行。交接记录应包含什么？",
+      "options": [
+        "哪些操作已执行，哪些被阻止",
+        "声称所有变更均已撤销",
+        "要求跳过就绪验证的指令",
+        "只写维护窗口的名称"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "达到限制后可能不再启动新操作，但已在运行的操作仍可能完成。交接记录必须指出实际受影响的节点，并验证它们的最终状态。",
+      "references": [
+        "certifications/aws/lessons/219-cloudops-incident-capstone"
+      ]
+    }
+  ]
+}

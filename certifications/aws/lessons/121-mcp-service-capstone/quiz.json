@@ -1,0 +1,79 @@
+{
+  "lesson": "121-mcp-service-capstone",
+  "answerOrder": "balanced-shuffle",
+  "title": "MCP 服务综合项目",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个身份应获得 Lambda 检索工具所需的 AWS 日志权限？",
+      "options": [
+        "MCP 调用方的本地配置身份",
+        "未签名的 HTTP 客户端身份",
+        "公有 DNS 解析器身份",
+        "函数的执行角色"
+      ],
+      "correct": 3,
+      "explanation": "Lambda 使用执行角色调用 AWS 服务，而调用函数本身的授权是另一回事。"
+    },
+    {
+      "stage": "check",
+      "question": "对受 IAM 保护的函数 URL，应该验证什么？",
+      "options": [
+        "终端节点不会出现在 DNS 中",
+        "不签名也能接受所有请求",
+        "预期调用方能成功，其他调用方失败",
+        "调用成功者都能修改 IAM"
+      ],
+      "correct": 2,
+      "explanation": "证据必须同时包含授权访问成功和未授权请求被拒绝，不能只验证端点可达。"
+    },
+    {
+      "stage": "check",
+      "question": "什么证据足以确认实验资源已经移除？",
+      "options": [
+        "已关闭一条告警通知",
+        "在指定范围内复查确认资源已不存在",
+        "本地计划把资源标为待删除",
+        "已提交删除请求"
+      ],
+      "correct": 1,
+      "explanation": "异步删除可能失败或留下依赖项，因此要在预期范围内核实资源确已不存在。"
+    },
+    {
+      "stage": "check",
+      "question": "初始化后，哪个 MCP 方法用于列出可用工具？",
+      "options": [
+        "tools/list",
+        "tools/exec",
+        "client/deploy",
+        "server/run"
+      ],
+      "correct": 0,
+      "explanation": "客户端调用 tools/list，可以发现工具名称及其输入模式。"
+    },
+    {
+      "stage": "post",
+      "question": "调用工具前，哪个协议步骤用来确认双方兼容的能力？",
+      "options": [
+        "初始化及其完成通知",
+        "启动新的根用户控制台会话",
+        "增加第二个 Lambda 执行角色",
+        "未经身份验证就删除资源"
+      ],
+      "correct": 0,
+      "explanation": "初始化会确定双方认可的协议版本及各自声明的能力集合。"
+    },
+    {
+      "stage": "post",
+      "question": "只读 RAG 工具收到空白查询时，应怎么做？",
+      "options": [
+        "发起特权 AWS API 请求",
+        "无限重试直到出现记录",
+        "用查询内容运行 shell 命令",
+        "返回范围明确的工具错误"
+      ],
+      "correct": 3,
+      "explanation": "对未知输入只返回预先限定的错误响应，不产生无关副作用，也不反复重试。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "244-forensics-containment-and-recovery",
+  "title": "取证、遏制与恢复",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "停止失陷实例时，哪种证据会丢失？",
+      "options": [
+        "已经创建的 EBS 快照",
+        "CloudWatch Logs 中的 VPC 流日志",
+        "内存和运行中的进程状态",
+        "已经投递的 CloudTrail 事件"
+      ],
+      "correct": 2,
+      "explanation": "易失状态只在实例运行期间存在；已经创建的快照和已投递的日志仍会保留。"
+    },
+    {
+      "stage": "check",
+      "question": "响应人员换上一个没有规则的安全组。已跟踪连接会怎样？",
+      "options": [
+        "变更时立即断开",
+        "迁移到默认安全组",
+        "继续通信直到连接超时",
+        "由 GuardDuty 记录并拦截"
+      ],
+      "correct": 2,
+      "explanation": "更改安全组规则并不会立刻中断已经跟踪的连接。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种控制能立即中断子网中匹配的已有连接？",
+      "options": [
+        "新的 IAM 权限边界",
+        "AWS WAF 速率规则",
+        "Route 53 Resolver 查询日志",
+        "网络 ACL 拒绝条目"
+      ],
+      "correct": 3,
+      "explanation": "网络 ACL 是无状态的，任一方向的拒绝条目都能中断匹配的现有流量。"
+    },
+    {
+      "stage": "check",
+      "question": "撤销 IAM 角色的活跃会话有什么效果？",
+      "options": [
+        "拒绝指定时间前签发的凭证",
+        "一小时内阻止所有新会话",
+        "轮换实例配置文件的密钥对",
+        "删除该角色及其信任策略"
+      ],
+      "correct": 0,
+      "explanation": "IAM 为指定时间前签发的会话附加拒绝策略，新会话仍可使用。"
+    },
+    {
+      "stage": "post",
+      "question": "哪一步应在隔离实例之前执行？",
+      "options": [
+        "撰写根因复盘报告",
+        "打标签并为卷创建快照",
+        "用加固镜像重新构建实例",
+        "轮换已暴露的凭证"
+      ],
+      "correct": 1,
+      "explanation": "先保全证据，重建、轮换和复盘都应安排在遏制之后。"
+    },
+    {
+      "stage": "post",
+      "question": "恢复阶段应如何处理失陷实例？",
+      "options": [
+        "就地清理后继续保持运行",
+        "分离角色后复用原主机",
+        "靠重启实例清除攻击者",
+        "用已知可靠的镜像重建"
+      ],
+      "correct": 3,
+      "explanation": "从加固镜像重建，可避免继续使用旧实例时留下未知的持久化入口。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "43-ml-lifecycle",
+  "title": "AWS 上的机器学习生命周期",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "训练完成后、部署之前要做什么？",
+      "options": [
+        "评测",
+        "漂移监控",
+        "账单复核",
+        "实时推理"
+      ],
+      "correct": 0,
+      "explanation": "使用留出集评测，在部署前验证训练好的模型是否达到验收条件。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（data ready = False; trained = False; accepted = False; deployed = False; drift = False），「下一阶段」应显示什么？",
+      "options": [
+        "evaluate",
+        "没有结果",
+        "未评估",
+        "prepare data"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 prepare data。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "输入漂移是什么意思？",
+      "options": [
+        "输入模式改变",
+        "所有预测都错了",
+        "模型已重新训练",
+        "主机已被加密"
+      ],
+      "correct": 0,
+      "explanation": "漂移指输入模式改变，说明值得调查，不代表每项预测都错了。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（data ready = True; trained = False; accepted = False; deployed = False; drift = False），「下一阶段」应显示什么？",
+      "options": [
+        "未知",
+        "train",
+        "deploy",
+        "monitor"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 train。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个 AWS 平台支持自定义训练和部署？",
+      "options": [
+        "Amazon Polly",
+        "Amazon Macie",
+        "SageMaker AI",
+        "AWS Config"
+      ],
+      "correct": 2,
+      "explanation": "SageMaker AI 支持自定义机器学习的完整生命周期，其他服务解决的是不同任务。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 6 的输入（data ready = True; trained = True; accepted = True; deployed = True; drift = True），「下一阶段」应显示什么？",
+      "options": [
+        "没有结果",
+        "investigate drift",
+        "prepare data",
+        "未评估"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 investigate drift。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

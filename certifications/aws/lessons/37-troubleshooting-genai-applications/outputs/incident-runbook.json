@@ -1,0 +1,39 @@
+{
+  "incidents": [
+    {
+      "id": "i1",
+      "symptom": "高峰时出现错误",
+      "signal": "ThrottlingException",
+      "fix": "backoff-and-capacity",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i2",
+      "symptom": "长对话调用失败",
+      "signal": "ValidationException:input-too-long",
+      "fix": "trim-context",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i3",
+      "symptom": "回答在句子中间被截断",
+      "signal": "stop_reason:max_tokens",
+      "fix": "raise-max-tokens",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i4",
+      "symptom": "保单限额有误",
+      "signal": "retrieval:miss",
+      "fix": "fix-retrieval",
+      "added_to_eval_suite": true
+    },
+    {
+      "id": "i5",
+      "symptom": "agent 一直不结束",
+      "signal": "agent:repeated-tool",
+      "fix": "fix-tool-contract",
+      "added_to_eval_suite": true
+    }
+  ]
+}

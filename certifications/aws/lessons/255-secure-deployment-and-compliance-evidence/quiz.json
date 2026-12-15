@@ -1,0 +1,79 @@
+{
+  "lesson": "255-secure-deployment-and-compliance-evidence",
+  "title": "安全部署与合规证据",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么工具能根据策略即代码规则评估 CloudFormation 模板？",
+      "options": [
+        "AWS Artifact",
+        "Amazon Detective",
+        "AWS Resource Access Manager",
+        "AWS CloudFormation Guard"
+      ],
+      "correct": 3,
+      "explanation": "CloudFormation Guard 按你编写的规则检查模板，违规时可让流水线失败。"
+    },
+    {
+      "stage": "check",
+      "question": "如何把同一个基线堆栈部署到 OU 中的每个账户？",
+      "options": [
+        "IAM Access Analyzer",
+        "跨账户 Amazon Macie 发现作业",
+        "CloudFormation StackSets",
+        "AWS Artifact 协议"
+      ],
+      "correct": 2,
+      "explanation": "StackSets 能将堆栈部署到多个账户和区域，包括目标 OU 中新增的账户。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能集中跨账户应用 WAF 和安全组策略？",
+      "options": [
+        "AWS Firewall Manager",
+        "AWS Audit Manager",
+        "AWS Service Catalog",
+        "AWS Config 记录器"
+      ],
+      "correct": 0,
+      "explanation": "Firewall Manager 可集中应用 WAF、安全组及 Network Firewall 策略。"
+    },
+    {
+      "stage": "check",
+      "question": "Config 规则发现 SSH 对外开放。什么能自动修复？",
+      "options": [
+        "为账户增加一份新标签策略",
+        "AWS Artifact 合规报告",
+        "仓库中的 CloudFormation Guard 规则文件",
+        "调用 Automation 手册的修复操作"
+      ],
+      "correct": 3,
+      "explanation": "Config 修复操作可以运行 Systems Manager Automation 手册，纠正不合规的资源配置。"
+    },
+    {
+      "stage": "post",
+      "question": "从哪里获取 AWS 自身的合规报告交给审计人员？",
+      "options": [
+        "AWS Security Hub",
+        "AWS Trusted Advisor",
+        "AWS Artifact",
+        "AWS Audit Manager"
+      ],
+      "correct": 2,
+      "explanation": "Artifact 提供 AWS 的合规报告和协议，Audit Manager 则收集你自己的证据。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么三个月前的截图不是有力的合规证据？",
+      "options": [
+        "缺少 AWS Artifact 的签名",
+        "不能反映当前的状态",
+        "不能存放在 Amazon S3 中",
+        "超出了 Config 规则的限制"
+      ],
+      "correct": 1,
+      "explanation": "证据必须反映当前配置，持续采集才能让证据保持有效。"
+    }
+  ]
+}

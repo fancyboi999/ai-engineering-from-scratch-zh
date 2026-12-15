@@ -1,0 +1,79 @@
+{
+  "lesson": "51-responsible-ai-and-explainability",
+  "title": "负责任的 AI、公平性与可解释性",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么材料记录预期用途和已知局限？",
+      "options": [
+        "网络 ACL",
+        "预算告警",
+        "模型卡",
+        "API 事件"
+      ],
+      "correct": 2,
+      "explanation": "模型卡说明模型适合用在什么场合，还存在哪些风险和局限。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（a success = 90; a total = 100; b success = 6; b total = 10），「比率差的绝对值」应显示什么？",
+      "options": [
+        "1.0",
+        "0.2",
+        "0.3",
+        "0.0"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 0.3。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么报告群体表现时应附上分母？",
+      "options": [
+        "数量能自动证明公平",
+        "分母能揭示模型权重",
+        "比率无法代表结果",
+        "小样本的波动可能很大"
+      ],
+      "correct": 3,
+      "explanation": "用少数观测值算出的比率有较大不确定性，附上数量能让人看到这一局限。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（a success = 8; a total = 10; b success = 80; b total = 100），「比率差的绝对值」应显示什么？",
+      "options": [
+        "0.2",
+        "0.0",
+        "0.3",
+        "1.0"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 0.0。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "特征归因描述的是什么？",
+      "options": [
+        "预测结果公平的证明",
+        "某种方法估算的特征影响",
+        "自动做决定的授权",
+        "特征导致某结果的证明"
+      ],
+      "correct": 1,
+      "explanation": "归因提供的是关于模型行为的证据，不能证明现实中的因果关系或决策公平性。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（a success = 3; a total = 5; b success = 2; b total = 5），「比率差的绝对值」应显示什么？",
+      "options": [
+        "0.2",
+        "1.0",
+        "0.3",
+        "0.0"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 0.2。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

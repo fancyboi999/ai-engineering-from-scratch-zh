@@ -1,0 +1,78 @@
+{
+  "lesson": "175-dea-exam-blueprint",
+  "title": "DEA-C01 考试大纲与服务术语表",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为受治理的 RAG 数据流水线制定备考计划，主要依据是什么？",
+      "options": [
+        "薪酬调查摘要",
+        "考试预约回执",
+        "官方考试指南",
+        "服务价格页面"
+      ],
+      "correct": 2,
+      "explanation": "官方发布的考试指南明确规定了各个领域及其中的任务范围。"
+    },
+    {
+      "stage": "check",
+      "question": "正式考试一共会给出多少道题？",
+      "options": [
+        "共 75 题",
+        "共 55 题",
+        "共 50 题",
+        "共 65 题"
+      ],
+      "correct": 3,
+      "explanation": "65 道题中有 50 道计入分数，另有 15 道不计分。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个领域占计分内容的 34%？",
+      "options": [
+        "数据摄取与转换",
+        "数据存储管理",
+        "数据安全与治理",
+        "数据运维与支持"
+      ],
+      "correct": 0,
+      "explanation": "数据摄取与转换的权重达到 34%，是四个领域中占比最高的。"
+    },
+    {
+      "stage": "check",
+      "question": "审计时通过什么查看 API 活动记录？",
+      "options": [
+        "Athena 查询结果",
+        "CloudTrail 事件",
+        "CloudWatch 告警",
+        "Glue 作业书签"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail 根据配置的事件类别追踪相应账号的 API 活动。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样确定官方英文指南的具体版本？",
+      "options": [
+        "本地模拟考试的编号",
+        "所选考试中心的名称",
+        "DEA-C01 和指南修订号",
+        "预约地区使用的结算货币"
+      ],
+      "correct": 2,
+      "explanation": "考试代码与公开的修订编号共同标明引用的是哪一版指南。"
+    },
+    {
+      "stage": "post",
+      "question": "AEFS 模拟考试的 72% 应如何理解？",
+      "options": [
+        "已确定准备充分",
+        "公布的最低得分线",
+        "通过考试的换算分数",
+        "本次练习的原始正确率"
+      ],
+      "correct": 3,
+      "explanation": "本地练习给出的是原始正确率，不能直接换算成 AWS 的考试分数。"
+    }
+  ]
+}

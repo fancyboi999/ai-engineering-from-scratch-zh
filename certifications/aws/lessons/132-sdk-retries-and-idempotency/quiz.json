@@ -1,0 +1,79 @@
+{
+  "lesson": "132-sdk-retries-and-idempotency",
+  "title": "用退避和幂等机制安全重试 SDK 调用",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "角色无权调用模型，Bedrock InvokeModel 返回 AccessDeniedException。应如何处理？",
+      "options": [
+        "将 SDK 重试模式切换为自适应",
+        "立即换个客户端重发完全相同的请求",
+        "上报错误，先修复模型访问权限",
+        "采用指数退避和完全抖动重试"
+      ],
+      "correct": 2,
+      "explanation": "权限错误会在相同条件下重复出现，修正授权策略才可能成功，重试只会延误修复。"
+    },
+    {
+      "stage": "check",
+      "question": "数百个聊天函数同时被模型配额限流，退避时为什么要加抖动？",
+      "options": [
+        "每次重试都自动缩短模型收到的 prompt",
+        "不用再设置最大等待时间",
+        "让服务对新客户端免除限流检查",
+        "让同时失败的客户端错开重试时间"
+      ],
+      "correct": 3,
+      "explanation": "完全抖动把重试分散到整个等待窗口，避免所有客户端再次同时争抢同一配额。"
+    },
+    {
+      "stage": "check",
+      "question": "初始值 100 毫秒，上限 800 毫秒，取样比例 1.0。第五次尝试（下标 4）的等待上限是多少？",
+      "options": [
+        "400 毫秒",
+        "1,600 毫秒",
+        "800 毫秒",
+        "100 毫秒"
+      ],
+      "correct": 2,
+      "explanation": "基础值翻四次倍得到 1,600 毫秒，仍要受封顶值约束，最后只等 800 毫秒。"
+    },
+    {
+      "stage": "check",
+      "question": "模型请求超时，答案可能已保存，且没有幂等键。为何不能盲目重试？",
+      "options": [
+        "第一次调用可能已经成功保存了答案",
+        "重试一定会解除模型限流",
+        "超时会使原有幂等键立即失效",
+        "SDK 不允许重新发送任何已经超时的请求"
+      ],
+      "correct": 0,
+      "explanation": "上次结果未知，再试可能重复存储并多付一次 token 费用。请求 ID 可以帮助服务端去重。"
+    },
+    {
+      "stage": "post",
+      "question": "prompt 超过上下文窗口并返回 ValidationException。应如何处理？",
+      "options": [
+        "切换为旧版重试模式并重发相同请求",
+        "先停止重试，缩短输入或分块",
+        "启用自适应模式再试一次",
+        "用指数退避继续重试三次"
+      ],
+      "correct": 1,
+      "explanation": "相同的过长输入会一再失败，必须先缩短检索上下文等输入内容，再次请求。"
+    },
+    {
+      "stage": "post",
+      "question": "Python SDK 资源层从 DynamoDB 读出 token 数，为什么 json.dumps 可能失败？",
+      "options": [
+        "数值会以 Decimal 对象返回",
+        "映射会以不可变元组形式返回",
+        "布尔值会以整数 0 和 1 返回",
+        "字符串会以原始字节返回"
+      ],
+      "correct": 0,
+      "explanation": "DynamoDB 数值在资源层是 Decimal 对象，默认 JSON 编码器无法直接序列化这种类型。"
+    }
+  ]
+}

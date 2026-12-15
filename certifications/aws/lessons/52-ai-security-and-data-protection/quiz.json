@@ -1,0 +1,79 @@
+{
+  "lesson": "52-ai-security-and-data-protection",
+  "title": "保护 AI 数据与权限",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪一层限制 AWS 角色可以执行的操作和访问的资源？",
+      "options": [
+        "输出格式",
+        "IAM 权限",
+        "内容评分标准",
+        "prompt 措辞"
+      ],
+      "correct": 1,
+      "explanation": "权限检查决定了一个角色可以对哪些资源执行哪些操作。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（requested action = read; resource = public; grants = {('read', 'public')}; data allowed = True），「请求是否获准」应显示什么？",
+      "options": [
+        "True",
+        "Error",
+        "未评估",
+        "False"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 True。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "传输加密保护什么？",
+      "options": [
+        "使用全部存储数据的权利",
+        "此前审批的有效性",
+        "通过连接传输的数据",
+        "模型的预期使用场景"
+      ],
+      "correct": 2,
+      "explanation": "传输加密保护传送过程中的数据，并不负责给接收方授权。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（requested action = write; resource = public; grants = {('read', 'public')}; data allowed = True），「请求是否获准」应显示什么？",
+      "options": [
+        "Error",
+        "未评估",
+        "True",
+        "False"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 False。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "Bedrock 敏感信息过滤器可以做什么？",
+      "options": [
+        "验证每份文档的所有权",
+        "代替所有合规审查",
+        "授予数据读取权限",
+        "减少敏感内容暴露"
+      ],
+      "correct": 3,
+      "explanation": "敏感信息过滤是补充性的内容控制，不是授权系统或合规系统。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（requested action = read; resource = public; grants = {}; data allowed = True），「请求是否获准」应显示什么？",
+      "options": [
+        "未评估",
+        "Error",
+        "False",
+        "True"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 False。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

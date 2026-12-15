@@ -1,0 +1,79 @@
+{
+  "lesson": "242-threat-detection-and-findings",
+  "title": "威胁检测与发现项",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项服务能发现 S3 存储桶中的个人信息等敏感数据？",
+      "options": [
+        "AWS Shield Advanced",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Detective"
+      ],
+      "correct": 2,
+      "explanation": "Macie 会查找并报告 S3 中的敏感数据，其他服务侧重漏洞、DDoS 防护或调查。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么只匹配发现项类型的抑制规则有风险？",
+      "options": [
+        "它会删除所有成员账户中的发现项",
+        "它会阻止 GuardDuty 读取流日志",
+        "它会降低每条匹配发现项的严重性",
+        "它会归档所有资源上的该类发现项"
+      ],
+      "correct": 3,
+      "explanation": "如果不限定资源范围，这种行为会在所有地方被静默，包括原本不想排除的资源。"
+    },
+    {
+      "stage": "check",
+      "question": "应在哪里按严重性将发现项分发到 SNS、工单或 Lambda？",
+      "options": [
+        "Amazon EventBridge 规则",
+        "CloudTrail 事件选择器",
+        "IAM Access Analyzer",
+        "AWS Config 规则"
+      ],
+      "correct": 0,
+      "explanation": "检测服务以事件形式发出发现项，EventBridge 规则匹配严重性等字段，再将事件发给目标。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种账户模式能让整个组织的检测保持一致？",
+      "options": [
+        "用管理账户进行日常初步研判",
+        "每个成员账户单独建立跟踪",
+        "由安全账户担任委派管理员",
+        "各工作负载团队自己手动开启"
+      ],
+      "correct": 2,
+      "explanation": "委派管理员负责接入成员并集中管理发现项，避免在管理账户内执行日常运维工作。"
+    },
+    {
+      "stage": "post",
+      "question": "两个实例报告相同类型的发现项。去重时如何处理？",
+      "options": [
+        "第三条出现前先抑制这两条",
+        "资源不同，两条都保留",
+        "仅按类型合为一条发现项",
+        "只保留两条中较早的一条"
+      ],
+      "correct": 1,
+      "explanation": "去重按类型和资源分组。两个资源上的同类发现项代表两个不同的问题。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项服务能帮分析人员探索与 GuardDuty 发现项相关的实体？",
+      "options": [
+        "AWS Firewall Manager",
+        "Amazon Detective",
+        "Amazon Macie",
+        "AWS Audit Manager"
+      ],
+      "correct": 1,
+      "explanation": "Detective 关联相关活动和实体，帮助分析人员调查发现项。"
+    }
+  ]
+}

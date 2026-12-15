@@ -86,6 +86,16 @@ function call(handler, url, headers = {}, method = 'GET') {
   });
 }
 
+test('MLA-C02 在服务端 HTML 与 Markdown 同时标明测试版预约代码与正式版公告时间', { skip: !BUILT }, async () => {
+  for (const url of ['/certification?id=aws-mla-c02', '/certification.md?id=aws-mla-c02&format=md']) {
+    const page = await call(certification, url);
+    assert.equal(page.status, 200);
+    const body = url.includes('.md?') ? page.body : searchableBody(page.body);
+    assert.match(body, /英文测试版预约代码为 ME1-C02/);
+    assert.match(body, /2026 年 9 月的培训与认证博客中公布，正式版计划于 2027 年 1 月 14 日开考/);
+  }
+});
+
 test('HTML 提示是 <body> 之后的一句隐藏说明，没有 Markdown 版本的页面不提 .md', () => {
   const html = '<!DOCTYPE html><html><head><title>T</title></head><body class="x" style="margin:0"><a class="skip-link" href="#main">跳到正文</a><main><h1>T</h1></main></body></html>';
   const tagged = withAgentDirective(html);

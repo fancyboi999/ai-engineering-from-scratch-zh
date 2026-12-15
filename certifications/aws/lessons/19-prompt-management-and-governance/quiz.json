@@ -1,0 +1,78 @@
+{
+  "lesson": "19-prompt-management-and-governance",
+  "title": "为 prompt 建立版本、测试与治理机制",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么生产环境应该调用有编号的 prompt 版本而不是草稿？",
+      "options": [
+        "草稿不能包含变量或模型设置",
+        "正式版本可以跳过护栏",
+        "草稿消耗更多 token",
+        "草稿一改，线上就跟着变"
+      ],
+      "correct": 3,
+      "explanation": "带编号的版本是一份不可变快照。生产环境使用这份快照后，编辑草稿就不会直接改变线上行为。"
+    },
+    {
+      "stage": "check",
+      "question": "Bedrock Prompt Management 模板中的变量怎么写？",
+      "options": [
+        "{{variable}}",
+        "<variable/>",
+        "$variable",
+        "%variable%"
+      ],
+      "correct": 0,
+      "explanation": "Prompt Management 用两层花括号包住变量名，标记模板中需要替换的位置，例如 {{variable}}。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个服务可以查到是谁在什么时候更新了 prompt？",
+      "options": [
+        "Amazon Kendra",
+        "AWS CloudTrail",
+        "AWS Backup",
+        "Amazon Inspector"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail 记录管理类 API 调用，包括创建和更新 prompt 的操作、调用者以及发生时间。"
+    },
+    {
+      "stage": "check",
+      "question": "禁止有害内容是一条硬性规则，应该在哪里强制执行？",
+      "options": [
+        "在模型 ID 及其版本号中",
+        "仅在 prompt 措辞中",
+        "用 Bedrock 护栏",
+        "在界面 CSS 中"
+      ],
+      "correct": 2,
+      "explanation": "注入文本可能让模型不再遵循原来的 prompt。护栏能独立于 prompt 检查输入和输出，执行这条硬性规则。"
+    },
+    {
+      "stage": "post",
+      "question": "已知执行顺序是先分类请求，再按分类选择三个 prompt 中的一个。该用什么？",
+      "options": [
+        "自主 agent",
+        "Glue 爬网程序",
+        "SageMaker 端点",
+        "Bedrock Prompt Flows"
+      ],
+      "correct": 3,
+      "explanation": "如果处理顺序事先已知，Prompt Flows 可以将 prompt 与条件节点连接起来，按分类结果走不同分支。"
+    },
+    {
+      "stage": "post",
+      "question": "用户反馈回答有误。在修改 prompt 前应该先做什么？",
+      "options": [
+        "把用户输入加入回归测试集",
+        "关闭日志记录",
+        "提高温度参数",
+        "从目录里删除旧版 prompt"
+      ],
+      "correct": 0,
+      "explanation": "把这次出错的输入加入回归测试集，既能验证本次修复是否生效，又能在以后发现同一问题是否重现。"
+    }
+  ]
+}

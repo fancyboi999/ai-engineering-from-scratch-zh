@@ -1,0 +1,78 @@
+{
+  "lesson": "41-compute-and-deployment",
+  "title": "选择并部署 Google Cloud 计算资源",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "无状态 HTTP 容器不依赖 Kubernetes API。哪项服务直接适用？",
+      "options": [
+        "Compute Engine",
+        "Cloud Composer",
+        "Cloud Workstations",
+        "Cloud Run"
+      ],
+      "correct": 3,
+      "explanation": "Cloud Run 可以直接运行提供 HTTP 服务的容器，无需 Kubernetes 控制平面。"
+    },
+    {
+      "stage": "check",
+      "question": "选择 Spot 资源前，虚拟机工作负载必须能容忍什么？",
+      "options": [
+        "任务完成前被中断",
+        "实例模板网址变更",
+        "结算账号负责人变动",
+        "IAM 审计记录导出延迟"
+      ],
+      "correct": 0,
+      "explanation": "Spot 资源随时可能被收回。应选择能保存检查点、断点续跑或安全重启的任务。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种 GKE 模式默认替受支持的工作负载管理节点，无需另行开启节点自动预配？",
+      "options": [
+        "开启节点自动预配的 GKE Standard",
+        "GKE Autopilot",
+        "GKE Standard",
+        "使用私有控制平面的 GKE Standard"
+      ],
+      "correct": 1,
+      "explanation": "Autopilot 负责为符合条件的工作负载管理节点与容量，同时保留 Kubernetes API。"
+    },
+    {
+      "stage": "check",
+      "question": "托管实例组从哪里读取配置来创建完全一致的副本？",
+      "options": [
+        "部署日志",
+        "预算阈值",
+        "实例模板",
+        "IAM 条件"
+      ],
+      "correct": 2,
+      "explanation": "托管实例组根据实例模板创建和替换虚拟机副本。"
+    },
+    {
+      "stage": "post",
+      "question": "Eventarc 消费者收到同一业务事件的两次投递。用什么防止重复写入？",
+      "options": [
+        "区域虚拟机镜像",
+        "合成告警规则",
+        "新的 Pub/Sub 主题",
+        "稳定的事件幂等键"
+      ],
+      "correct": 3,
+      "explanation": "稳定的幂等键能帮助处理程序识别重试，避免重复写入。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个平台为兼容的 agent 提供托管部署与会话？",
+      "options": [
+        "Agent Runtime",
+        "使用私有托管区域的 Cloud DNS",
+        "使用区域仓库的 Artifact Registry",
+        "组织级的 Cloud Asset Inventory"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime 为兼容的 agent 提供托管执行和会话管理功能。"
+    }
+  ]
+}

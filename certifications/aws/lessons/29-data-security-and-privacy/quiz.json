@@ -1,0 +1,78 @@
+{
+  "lesson": "29-data-security-and-privacy",
+  "title": "保护生成式 AI 工作负载中的数据与隐私",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么向量索引的敏感级别应与源文档一致？",
+      "options": [
+        "分类标签可以让向量检索在每次查询时都运行得更快",
+        "嵌入源自原文，可能泄露其中的信息",
+        "索引总是公开的",
+        "索引不能加密"
+      ],
+      "correct": 1,
+      "explanation": "嵌入是从源文档提取出来的表示，仍然带有原文的信息。不能只因为它已经变成数字，就降低对索引的保护等级。"
+    },
+    {
+      "stage": "check",
+      "question": "什么服务能在 S3 存储桶中扫描个人身份信息等敏感数据？",
+      "options": [
+        "AWS Glue DataBrew",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Kendra"
+      ],
+      "correct": 2,
+      "explanation": "Amazon Macie 面向 S3 中存储的数据，可以发现个人身份信息等敏感内容，并生成报告供安全团队复核。"
+    },
+    {
+      "stage": "check",
+      "question": "开启 Bedrock 调用日志后，还必须配置什么？",
+      "options": [
+        "换更大的模型",
+        "允许公众读取相关资源以便排查索引问题",
+        "增加拒绝主题",
+        "加密、限制读取人员并设定保留期"
+      ],
+      "correct": 3,
+      "explanation": "调用日志可能包含完整的提示和回答，因此除了加密和严格限制访问，还要明确数据保存多久，避免不必要地长期留存。"
+    },
+    {
+      "stage": "check",
+      "question": "什么时候需要客户管理的 KMS 密钥，而不能使用 AWS 自有密钥？",
+      "options": [
+        "必须控制密钥策略并审计密钥使用时",
+        "任何时候都不需要",
+        "仅在使用 Lambda 时",
+        "只有数据公开且永远不必审计密钥时才需要"
+      ],
+      "correct": 0,
+      "explanation": "客户管理的密钥允许团队自行设定密钥策略和轮换方式，并对解密活动进行审计，适合需要直接掌控这些设置的场景。"
+    },
+    {
+      "stage": "post",
+      "question": "助手回答已经遮盖个人身份信息，但用户主动输入的信息仍保存在智能体记忆中。缺少什么？",
+      "options": [
+        "给智能体保留的每一条记忆单独配置提示缓存",
+        "为记忆设置个人信息处理和到期机制",
+        "更大的索引",
+        "流式传输"
+      ],
+      "correct": 1,
+      "explanation": "每个可能保存个人身份信息的位置都需要自己的处理规则和保留期限。输出脱敏无法替代对已保存记忆的保护和过期清理。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项工具可以在 Lambda 流水线步骤中检测并遮盖文本中的个人身份信息？",
+      "options": [
+        "Amazon Route 53",
+        "AWS Backup 保管库",
+        "Amazon Comprehend",
+        "AWS Budgets"
+      ],
+      "correct": 2,
+      "explanation": "Amazon Comprehend 提供文本中的个人身份信息检测与脱敏 API，可在流水线处理文字时识别并遮盖这些敏感内容。"
+    }
+  ]
+}

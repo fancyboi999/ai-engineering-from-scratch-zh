@@ -1,0 +1,340 @@
+{
+  "id": "aws-scs-c03",
+  "slug": "scs-c03",
+  "examCode": "SCS-C03",
+  "credential": "AWS 认证安全专项",
+  "shortName": "安全专项",
+  "level": "专项",
+  "accent": "red",
+  "summary": "围绕跨账户的 Amazon Bedrock 助手，练习检测、响应和预防安全事件。课程包含离线实验、诊断测验、全真模拟考试，以及要求整理安全证据包的综合项目。",
+  "audience": "负责保障 AWS 工作负载和组织安全的安全工程师、云架构师与平台工程师。",
+  "recommendedExperience": [
+    "AWS 建议报考者具备 3 至 5 年在云中设计与实施安全解决方案的经验。",
+    "没有硬性报考条件。"
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 170,
+    "feeUsd": 300,
+    "passingScaledScore": 750,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "单选、多选、排序和匹配（50 道计分，15 道不计分）",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "SCS-C03",
+    "effective": "上游于 2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+  },
+  "domains": [
+    {
+      "id": "detection",
+      "name": "检测",
+      "weight": 16,
+      "objectives": [
+        "为 AWS 账户或组织设计并实施监控与告警方案",
+        "设计并实施日志记录方案",
+        "排查安全监控、日志记录与告警方案中的问题"
+      ]
+    },
+    {
+      "id": "incident-response",
+      "name": "事件响应",
+      "weight": 14,
+      "objectives": [
+        "设计并测试事件响应计划",
+        "响应安全事件"
+      ]
+    },
+    {
+      "id": "infrastructure-security",
+      "name": "基础设施安全",
+      "weight": 18,
+      "objectives": [
+        "设计、实施网络边缘服务的安全控制并排查问题",
+        "设计、实施计算工作负载的安全控制并排查问题",
+        "设计网络安全控制并排查问题"
+      ]
+    },
+    {
+      "id": "identity-and-access-management",
+      "name": "身份与访问管理",
+      "weight": 20,
+      "objectives": [
+        "设计、实施身份验证策略并排查问题",
+        "设计、实施授权策略并排查问题"
+      ]
+    },
+    {
+      "id": "data-protection",
+      "name": "数据保护",
+      "weight": 18,
+      "objectives": [
+        "设计并实施传输中数据的保护措施",
+        "设计并实施静态数据的保护措施",
+        "设计并实施保护机密数据、凭证、秘密值和加密密钥材料的控制措施"
+      ]
+    },
+    {
+      "id": "security-foundations-and-governance",
+      "name": "安全基础与治理",
+      "weight": 14,
+      "objectives": [
+        "制定集中部署和管理 AWS 账户的策略",
+        "为云资源实施安全且一致的部署策略",
+        "评估 AWS 资源的合规性"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/240-scs-c03-blueprint-and-study-plan",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/241-organization-logging-and-log-troubleshooting",
+      "domains": [
+        "detection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/242-threat-detection-and-findings",
+      "domains": [
+        "detection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/243-incident-response-readiness",
+      "domains": [
+        "incident-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/244-forensics-containment-and-recovery",
+      "domains": [
+        "incident-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/245-edge-protection-and-waf",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/246-compute-hardening-and-vulnerability-management",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/247-generative-ai-application-guardrails",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/248-network-security-controls",
+      "domains": [
+        "infrastructure-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/249-authentication-and-temporary-credentials",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/250-authorization-and-policy-evaluation",
+      "domains": [
+        "identity-and-access-management"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/251-data-in-transit-and-private-access",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/252-kms-keys-and-encryption-at-rest",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/253-secrets-integrity-and-retention",
+      "domains": [
+        "data-protection"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/254-multi-account-governance",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/255-secure-deployment-and-compliance-evidence",
+      "domains": [
+        "security-foundations-and-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/256-security-specialty-capstone",
+      "domains": [
+        "detection",
+        "incident-response",
+        "infrastructure-security",
+        "identity-and-access-management",
+        "data-protection",
+        "security-foundations-and-governance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-scs-c03-diagnostic",
+      "path": "certifications/aws/assessments/scs-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "安全专项诊断测验",
+      "timeLimitMinutes": 45
+    },
+    {
+      "id": "aws-scs-c03-mock-01",
+      "path": "certifications/aws/assessments/scs-c03/mock-01.json",
+      "kind": "mock",
+      "title": "安全专项全真模拟考试",
+      "timeLimitMinutes": 170
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "scs-c03-21-day",
+      "label": "21 天集中学习",
+      "durationDays": 21,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "第 1–2 天：完成诊断测验，复习基础与 SCS-C03 考纲（00–03、06、09、240）",
+        "第 3–6 天：日志记录、检测、事件响应与取证（241–244）",
+        "第 7–10 天：边缘、计算、生成式 AI 和网络控制（245–248）",
+        "第 11–14 天：身份验证、授权与数据保护（249–253）",
+        "第 15–17 天：治理与合规证据（254–255）",
+        "第 18–21 天：完成证据包综合项目（256）和 65 题限时模拟考试，按领域复习"
+      ]
+    },
+    {
+      "id": "scs-c03-42-day",
+      "label": "42 天稳步学习",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "第 1 周：完成诊断测验，复习基础与考纲（00–03、06、09、240）",
+        "第 2 周：检测与事件响应（241–244）",
+        "第 3 周：基础设施安全（245–248）",
+        "第 4 周：身份与访问管理（249–250）",
+        "第 5 周：数据保护（251–253）",
+        "第 6 周：学习治理，完成综合项目和限时全真模拟考试，再回顾错题（254–256）"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "62-cloud-trust-boundaries-and-compliance",
+  "title": "设计云端信任边界并证明合规",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "什么机制限制可以采用的资源配置？",
+      "options": [
+        "账单导出标签",
+        "Cloud Load Balancing",
+        "Cloud CDN 缓存键",
+        "Organization Policy"
+      ],
+      "correct": 3,
+      "explanation": "Organization Policy 管理允许的配置，而不负责网络、结算元数据或缓存。"
+    },
+    {
+      "stage": "check",
+      "question": "继承的授权仍允许访问项目。应从哪里开始审核？",
+      "options": [
+        "授予权限的上级范围",
+        "服务端点的健康检查",
+        "DNS 转发区域",
+        "项目结算提醒"
+      ],
+      "correct": 0,
+      "explanation": "删除项目里的本地绑定不会撤销从上级文件夹继承的授权。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样避免在外部 CI 保存下载的服务账号密钥？",
+      "options": [
+        "配置专用的云结算账号",
+        "为工作负载配置一个私有的 Cloud DNS 托管区域",
+        "放宽子网的防火墙规则",
+        "Workload Identity Federation"
+      ],
+      "correct": 3,
+      "explanation": "身份联合能为获批的外部身份提供短期访问，不用分发长期服务账号密钥。"
+    },
+    {
+      "stage": "check",
+      "question": "验证哪项主张时必须明确检查备份位置？",
+      "options": [
+        "虚拟机启动时延",
+        "告警送达时间",
+        "数据驻留合规性",
+        "前端缓存命中率"
+      ],
+      "correct": 2,
+      "explanation": "副本和恢复后的数据可能与主数据受相同的数据驻留要求约束。"
+    },
+    {
+      "stage": "post",
+      "question": "在检索设计中，Model Armor 不能替代什么？",
+      "options": [
+        "输出内容的风险检查",
+        "对源文档的访问授权",
+        "对模型流量实施政策",
+        "生成前检查内容"
+      ],
+      "correct": 1,
+      "explanation": "把来源交给模型之前，先确认调用方有权读取。"
+    },
+    {
+      "stage": "post",
+      "question": "什么最能证明信任边界确实拦住了不应放行的访问？",
+      "options": [
+        "每月安全例会",
+        "实测越权请求被拒",
+        "项目显示名称列表",
+        "拓扑图上的私有标签"
+      ],
+      "correct": 1,
+      "explanation": "除了测试获准路径，还应以真实场景中的外部身份进行测试并保留证据。"
+    }
+  ]
+}

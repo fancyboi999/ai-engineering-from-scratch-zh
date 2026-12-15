@@ -1,0 +1,79 @@
+{
+  "lesson": "47-foundation-model-design-and-rag",
+  "title": "基础模型选型与 RAG",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "检索在生成之前加入了什么？",
+      "options": [
+        "训练检查点",
+        "额外的 IAM 授权",
+        "新的模型权重",
+        "外部来源的资料"
+      ],
+      "correct": 3,
+      "explanation": "RAG 在当前请求中提供证据，而不是用这些证据训练模型。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'staff'}），「可用证据」应显示什么？",
+      "options": [
+        "['policy']",
+        "未知",
+        "['current']",
+        "没有结果"
+      ],
+      "correct": 0,
+      "explanation": "按实验规则，这组输入会返回 ['policy']。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "组装上下文前，应排除哪项结果？",
+      "options": [
+        "匹配且已获批准的段落",
+        "相关但未获授权的段落",
+        "相关且仍然有效的公开段落",
+        "获准访问且能回答问题的段落"
+      ],
+      "correct": 1,
+      "explanation": "无论内容多么相关，服务都不能通过上下文泄露受限资料。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（records = [('policy', 'Return window', 'staff')]; query = return; allowed = {'guest'}），「可用证据」应显示什么？",
+      "options": [
+        "已阻止",
+        "未知",
+        "['policy']",
+        "[]"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 []。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "没有合格来源时，哪种做法合适？",
+      "options": [
+        "给出笃定的政策文本",
+        "编造看似可信的来源",
+        "说明当前限制",
+        "忽略用户访问权限"
+      ],
+      "correct": 2,
+      "explanation": "证据缺失或不可访问时，系统应拒答或转给能核实答案的人。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（records = [('draft', 'return', 'private'), ('current', 'return', 'staff')]; query = return; allowed = {'staff'}），「可用证据」应显示什么？",
+      "options": [
+        "没有结果",
+        "['current']",
+        "未评估",
+        "['policy']"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 ['current']。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

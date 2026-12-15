@@ -1,0 +1,78 @@
+{
+  "lesson": "29-a2a-delegation",
+  "title": "Agent2Agent（A2A）委派与发现",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "两项服务之间何时应选 A2A 而非 MCP？",
+      "options": [
+        "对 BigQuery 执行参数化只读查询",
+        "读取 Cloud Storage 中的静态 JSON 配置",
+        "把任务交给另一个不公开内部实现的自主 agent",
+        "在本地给固定的 REST API 做 JSON Schema 校验"
+      ],
+      "correct": 2,
+      "explanation": "A2A 让自主 agent 通过能力卡和异步任务协作，MCP 则用于接入工具与数据。"
+    },
+    {
+      "stage": "check",
+      "question": "A2A 的 input-required 状态告诉调用方什么？",
+      "options": [
+        "远端已永久崩溃，必须从注册中心移除",
+        "远端已完成全部工作并返回最终二进制产物",
+        "调用者的 OAuth token 拥有全局无限管理权限",
+        "远端需要用户补充上下文或取得批准才能继续"
+      ],
+      "correct": 3,
+      "explanation": "暂停任务给调用者留下补充信息或申请人工批准的机会，避免无谓超时。"
+    },
+    {
+      "stage": "check",
+      "question": "企业编排器应如何发现远程 A2A agent 并核实能力？",
+      "options": [
+        "查询注册中心发布并审核过的 Agent Card",
+        "把内部 IP 地址直接写进 prompt 模板",
+        "让 LLM 根据自然语言内容猜测协作方的主机名",
+        "请求时抓取任意公开 GitHub 仓库的信息"
+      ],
+      "correct": 0,
+      "explanation": "注册中心提供经过审批的能力卡，调用方可以据此确认协作方的技能和认证要求。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么需要 max_delegation_depth？",
+      "options": [
+        "Cloud Storage 拒绝第二跳请求的写入",
+        "协作方无限制地相互转交任务可能形成环路和死锁",
+        "每个远程服务的能力卡只能声明一项技能",
+        "OAuth 2.0 token 每小时只能通过 HTTPS 一次"
+      ],
+      "correct": 1,
+      "explanation": "协作方的技能描述有重叠时，限定转交深度能防止它们来回委派同一任务。"
+    },
+    {
+      "stage": "post",
+      "question": "跨 agent 的 A2A 调用怎样兼顾可审计性和最小权限？",
+      "options": [
+        "在扁平 VPC 子网内发起匿名 HTTPS 请求",
+        "把同一静态 API 密钥复制到每个协作方的容器里",
+        "独立身份配合按技能限定的 OAuth 授权",
+        "把最终用户的明文密码写进任务 prompt"
+      ],
+      "correct": 2,
+      "explanation": "Agent Identity 与限定范围的 OAuth 授权让每次调用都能认证、授权并追溯来源。"
+    },
+    {
+      "stage": "post",
+      "question": "Agent Card 向调用方公布哪些信息？",
+      "options": [
+        "调试远程主机的无限制 shell 访问命令",
+        "远端的原始系统 prompt 和私有训练权重",
+        "远程团队在内部使用的所有数据库密码",
+        "端点 URL、技能、支持的能力和认证要求"
+      ],
+      "correct": 3,
+      "explanation": "能力卡对外公布端点、技能和认证要求等契约元数据，不必暴露内部实现。"
+    }
+  ]
+}

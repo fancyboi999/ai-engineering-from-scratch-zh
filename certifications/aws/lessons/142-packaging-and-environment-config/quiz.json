@@ -1,0 +1,79 @@
+{
+  "lesson": "142-packaging-and-environment-config",
+  "title": "打包函数，按环境管理配置",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么要让同一个 RAG 函数产物依次经过开发、预发布和生产环境，而不是每个环境重建一次？",
+      "options": [
+        "这样每个环境运行的都是已测试的代码",
+        "Lambda 拒绝构建过多次的产物",
+        "CodePipeline 只允许一次构建操作",
+        "重新构建总比存储镜像更贵"
+      ],
+      "correct": 0,
+      "explanation": "按摘要晋级同一份产物，能确保生产环境的分词器、依赖和代码与前面各阶段测试通过的版本完全一致。"
+    },
+    {
+      "stage": "check",
+      "question": "函数打包了一个本地小型重排模型，其运行时和权重解压后共 600 MB。哪种打包方式合适？",
+      "options": [
+        "包含五个层的 .zip 压缩包",
+        "直接上传的 .zip 压缩包",
+        "存放在 ECR 中的容器镜像",
+        "通过 S3 上传的 .zip 压缩包"
+      ],
+      "correct": 2,
+      "explanation": ".zip 压缩包加上各层，解压后上限是 250 MB，容器镜像则允许最大 10 GB。"
+    },
+    {
+      "stage": "check",
+      "question": "团队更新了共享的分词器层，运行中的函数却还在用旧库。为什么？",
+      "options": [
+        "层只能用于容器镜像",
+        "层超出 50 MB 的上传限制",
+        "只有冷启动后层才会更新",
+        "每个函数都锁定了层版本 ARN"
+      ],
+      "correct": 3,
+      "explanation": "函数引用特定版本的层，除非使用新 ARN 重新部署，否则会继续使用旧版。"
+    },
+    {
+      "stage": "check",
+      "question": "新提示词版本必须逐步发布，并在回答质量告警触发时回滚。哪项服务合适？",
+      "options": [
+        "API Gateway 阶段变量",
+        "Parameter Store 的 String 类型",
+        "Lambda 环境变量",
+        "AWS AppConfig"
+      ],
+      "correct": 3,
+      "explanation": "AppConfig 配合验证器逐步部署配置，并能在 CloudWatch 告警时回滚。"
+    },
+    {
+      "stage": "post",
+      "question": "构建时需要从团队控制的仓库拉取私有包和代理的公开包，例如嵌入客户端。哪项合适？",
+      "options": [
+        "Amazon SQS FIFO",
+        "AWS CodeArtifact",
+        "AWS AppConfig",
+        "Amazon S3 Glacier"
+      ],
+      "correct": 1,
+      "explanation": "CodeArtifact 既可以托管私有包，也能代理公共软件包注册表。"
+    },
+    {
+      "stage": "post",
+      "question": "开发环境的函数找不到自己的模型 ID，解析器可能回退到生产模型。应该怎么做？",
+      "options": [
+        "从函数名称猜测使用哪个模型",
+        "采用生产值以确保调用成功",
+        "明确报错，指出缺少配置键",
+        "重试直到开发环境出现所需值"
+      ],
+      "correct": 2,
+      "explanation": "明确报错可以防止开发流量悄悄调用生产模型，并按生产价格产生费用。"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "143-tests-events-and-ai-assisted-development",
+  "title": "用事件、模拟接口和 AI 辅助工具做测试",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG 摄取处理函数通过了单元测试，但向 S3 上传第一份手册就失败了。最可能缺了什么？",
+      "options": [
+        "为测试设置的函数内存太小",
+        "测试样本与真实事件结构不符",
+        "单元测试在错误的区域运行",
+        "S3 存储桶没有启用版本控制"
+      ],
+      "correct": 1,
+      "explanation": "如果测试样本不符合文档规定的 S3 事件结构，处理函数就可能测试通过却在生产环境失败。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个命令可以在本地用保存的 S3 JSON 事件运行摄取处理函数？",
+      "options": [
+        "sam build --use-container --cached",
+        "sam logs --tail",
+        "sam local invoke -e event.json",
+        "sam deploy --guided"
+      ],
+      "correct": 2,
+      "explanation": "sam local invoke 会在本地容器中运行函数，并传入你指定的事件文件。"
+    },
+    {
+      "stage": "check",
+      "question": "新提示词版本部署后、生产流量切换前，应该怎样测试？",
+      "options": [
+        "直接在生产别名上测试",
+        "只做单元测试，所有调用都用桩替代",
+        "让测试别名指向新版本",
+        "在控制台修改 $LATEST 并直接测试"
+      ],
+      "correct": 2,
+      "explanation": "将测试别名指向新版本，即可在生产别名切换之前验证部署后的实际行为。"
+    },
+    {
+      "stage": "check",
+      "question": "AI 生成的上下文裁剪测试，既能在真实函数上通过，也能在从不裁剪的错误版本上通过。这说明什么？",
+      "options": [
+        "变异版本和原代码完全相同",
+        "测试发现不了这个缺陷",
+        "函数需要更长的超时时间",
+        "测试很可靠，可以直接交付"
+      ],
+      "correct": 1,
+      "explanation": "引入这个缺陷后测试依然通过，说明它无法检出该问题，测试力度不够。"
+    },
+    {
+      "stage": "post",
+      "question": "Kiro 的规格驱动流程会在实现前生成什么？",
+      "options": [
+        "需求、设计和任务清单",
+        "只有签名的发布标签",
+        "只有 CloudFormation 变更集",
+        "完整的部署流水线及各阶段"
+      ],
+      "correct": 0,
+      "explanation": "Kiro 的规格说明包括需求、设计方案及实现任务列表。"
+    },
+    {
+      "stage": "post",
+      "question": "模型每次回答的措辞都不同，导致回答函数的单元测试随机失败。怎样修复？",
+      "options": [
+        "调高模型温度",
+        "删除全部断言，只保留模型调用",
+        "失败时反复重试，直到措辞相同",
+        "用桩替代模型，断言代码负责的行为"
+      ],
+      "correct": 3,
+      "explanation": "确定性的测试桩可以消除成本和随机性，此后单元测试就能检查代码负责的提示词、裁剪和解析行为。"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "id": "google-gai-l-diagnostic",
+  "version": 1,
+  "track": "google-gai-l",
+  "kind": "diagnostic",
+  "title": "Generative AI Leader 诊断测验",
+  "timeLimitMinutes": 20,
+  "questions": [
+    {
+      "id": "gai-l-diag-001",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "根据业务需求选择监督学习、无监督学习、强化学习或生成式 AI",
+      "type": "single",
+      "prompt": "一家区域电力公司有五年的逐小时天气和用电量数据，想按兆瓦预测下月电力需求。最适合作为主方案的是哪种机器学习方法？",
+      "options": [
+        "零样本图像扩散模型",
+        "用未经历史数据训练的通用聊天机器人串联 prompt",
+        "对未经整理的客服录音做无监督聚类",
+        "用带标签的历史表格记录做监督学习"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "从带标签的历史表格预测连续数值，是典型的监督回归任务。这类场景下，表格机器学习模型通常比通用文本或图像生成模型更准确、成本更低。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-diag-002",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "评估数据类型、数据质量维度和基础模型的局限",
+      "type": "single",
+      "prompt": "内部助手的基础权重早于上月的政策更新，它却很肯定地编造了一条不存在的员工报销规定。哪两项基础模型局限能解释这种行为？",
+      "options": [
+        "训练知识有截止时间，缺乏外部证据时可能产生幻觉",
+        "结构化 SQL 表结构被锁定，且电子表格缺少数据透视表",
+        "GPU 过热和网络延迟",
+        "视频帧率限制和压缩图片的分辨率上限"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "基础模型的训练知识有截止日期，之后的政策变化不会自动写入权重。没有最新且经核实的企业政策作为依据，它就可能生成听起来可信却不真实的内容，即“幻觉”。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits"
+      ]
+    },
+    {
+      "id": "gai-l-diag-003",
+      "domain": "fundamentals-of-generative-ai",
+      "objective": "区分基础模型、模态与 AI 技术的五个层级",
+      "type": "single",
+      "prompt": "在 Google Cloud 的生成式 AI 五层架构中，哪一层为开发定制应用的工程团队提供托管模型部署、prompt 工具、评估流水线和 RAG API？",
+      "options": [
+        "仅有物理设施的基础设施层",
+        "以 Gemini Enterprise Agent Platform 为代表的平台层",
+        "面向普通用户的邮件客户端里的办公应用层",
+        "区域光缆中的底层网络硬件层"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "这五层分别是基础设施、模型、平台、agent 和应用。Gemini Enterprise Agent Platform 位于平台层，为构建和治理定制 AI 应用提供托管工具。",
+      "references": [
+        "certifications/google/lessons/00-generative-ai-and-model-limits",
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-004",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "比较 Google 基础模型系列（Gemini、Gemma、Imagen、Veo）及 Model Garden",
+      "type": "single",
+      "prompt": "一家国防承包商需要轻量级开放权重模型，希望团队完全掌控权重，自行微调并在隔离的区域环境内部署。Google 的哪个模型系列最合适？",
+      "options": [
+        "Google Workspace Vids，可制作带解说的管理层演示文稿",
+        "Veo，可生成宣传短片",
+        "Gemma，支持轻量级开放权重定制和隔离部署",
+        "Imagen，擅长编辑逼真的产品照片"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Gemma 是 Google 的轻量级开放权重模型系列，适合需要自行掌控权重、在本地或隔离区域内部署并针对特定领域定制的团队。",
+      "references": [
+        "certifications/google/lessons/01-gemini-models-and-model-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-005",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "按场景选择集成 Gemini 的 Google Workspace、NotebookLM、Gemini Enterprise、预训练 API 和 Gemini Enterprise Agent Platform",
+      "type": "single",
+      "prompt": "人力资源部门希望员工能跨 Google Drive、SharePoint 和 ServiceNow 搜索，仍遵守原有权限，还能运行简单的无代码 agent，不必定制开发软件。该选什么？",
+      "options": [
+        "自行构建 TPU 训练流水线",
+        "基于内部邮件备份自研 Transformer 模型",
+        "用于合规冷存储的 Cloud Storage 归档桶",
+        "用 Gemini Enterprise 实现按访问权限搜索和无代码 agent"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Gemini Enterprise 通过 SaaS 连接器提供开箱即用的多模态企业搜索，保留文档的访问控制规则，还能创建无代码 agent，无需专门开发软件。",
+      "references": [
+        "certifications/google/lessons/30-google-cloud-product-selection"
+      ]
+    },
+    {
+      "id": "gai-l-diag-006",
+      "domain": "google-cloud-genai-offerings",
+      "objective": "使用 Agent Search、RAG API、借助 Google 搜索提供依据等 Google Cloud 服务，让回答有据可查",
+      "type": "single",
+      "prompt": "旅行助手要回答机场当前因天气造成的延误及航空公司最新公开通知，并提供可核实的网页链接。哪项 Google Cloud 方案适合这一类数据？",
+      "options": [
+        "用 Google 搜索获取实时公开信息作为回答依据",
+        "每年离线微调一次",
+        "为内网私有文件夹中的静态人事手册建立索引",
+        "每季度初手动上传本地 CSV 查询表"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "公开网络中的实时事件属于外部世界数据。Grounding with Google Search 让 Gemini 获取最新的公开网页搜索结果，同时提供可核实的引用。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-diag-007",
+      "domain": "improving-genai-output",
+      "objective": "运用零样本、少样本、角色提示、提示链、思维链和 ReAct 等提示模式",
+      "type": "single",
+      "prompt": "一条很长的 prompt 要模型同时提取合同条款、核对五条合规规则并起草管理层摘要，结果总是漏查规则。哪种方法最可靠？",
+      "options": [
+        "将采样温度调高到 1.2",
+        "串联多条 prompt，按顺序分别提取和审核",
+        "把多阶段流程压缩成一句模糊指令",
+        "删除所有格式指令，让模型自由发挥"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "prompt 串联将复杂流程拆成多个目标明确、依次执行的小步骤。每一步先验证结果，再传给下一步，可以显著减少漏执行指令的情况。",
+      "references": [
+        "certifications/google/lessons/02-prompts-and-context"
+      ]
+    },
+    {
+      "id": "gai-l-diag-008",
+      "domain": "improving-genai-output",
+      "objective": "比较引入外部依据、检索增强生成（RAG）与微调，改善回答的事实准确性、时效性和引用质量",
+      "type": "single",
+      "prompt": "零售商每两周更改一次退货规则，要求客服机器人准确引用当前政策的原文段落。为什么优先用 RAG 而不是只靠微调？",
+      "options": [
+        "微调会自动实时索引私有 Google Drive 文件夹",
+        "RAG 每次收到问题都会永久改写基础模型权重",
+        "RAG 在提问时检索最新政策原文，可直接注明出处",
+        "微调能免去所有 token 费用"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "检索增强生成（RAG）将事实保存在可更新的外部存储中，回答时再检索并引入最新段落和出处，不必每次政策变动都花钱重新微调。",
+      "references": [
+        "certifications/google/lessons/03-grounding-and-retrieval"
+      ]
+    },
+    {
+      "id": "gai-l-diag-009",
+      "domain": "improving-genai-output",
+      "objective": "设计输出评估指标、漂移监控、版本管理和人工复核关卡",
+      "type": "single",
+      "prompt": "银行用生成式 AI 助手起草受监管的贷款核保备忘录，其中包括具有法律约束力的风险比率。需要哪一级人工介入？",
+      "options": [
+        "删除引用，让核保人员只需阅读简短摘要",
+        "全自动批准，不经审核",
+        "贷款办结后每年随机抽查三份备忘录",
+        "必须由具备相应资质的核保人员人工审批"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "对于影响重大、受到监管或不可逆的输出，在采取任何下游行动之前，都必须由具备相应专业能力、能够承担责任的人员审核并签字批准。",
+      "references": [
+        "certifications/google/lessons/04-output-evaluation-and-human-review"
+      ]
+    },
+    {
+      "id": "gai-l-diag-010",
+      "domain": "business-strategies-genai",
+      "objective": "按业务影响、数据准备程度、可行性和风险确定生成式 AI 用例的优先级",
+      "type": "single",
+      "prompt": "管理层评估四份提案，其中一份有高管大力支持，但源文档过时、重复，且缺少访问权限设置。应先做什么？",
+      "options": [
+        "开发前先清理数据，明确归属并完善访问控制",
+        "立即向全体员工上线",
+        "隐藏来源链接，避免员工发现过时的政策片段",
+        "选择更大的前沿模型，让它猜哪些政策仍有效"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "RAG 系统使用过时或缺乏治理的数据，容易生成不实回答或泄露信息。投入资金开发助手前，应先确认数据可用并整理好访问控制列表（ACL）。",
+      "references": [
+        "certifications/google/lessons/31-use-case-and-workflow-prioritization"
+      ]
+    },
+    {
+      "id": "gai-l-diag-011",
+      "domain": "business-strategies-genai",
+      "objective": "应用 Google 安全 AI 框架（SAIF）、IAM 最小权限原则、隐私控制措施和负责任的 AI 原则",
+      "type": "single",
+      "prompt": "医疗分析团队要处理患者记录用于 AI 评估，同时允许获授权的合规审计人员通过单独保护的密钥追溯原始记录。哪种方法合适？",
+      "options": [
+        "不可逆地匿名化，永久销毁所有关联线索",
+        "用受保护密钥支持的可逆代号进行假名化处理",
+        "公开发布患者真实姓名",
+        "试点期间给每名分析师授予 IAM 项目所有者角色"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "假名化用可逆代号替换直接身份标识，并将对应密钥单独保存，用严格的 IAM 权限管控。匿名化则不可逆，不适合需授权追溯的场景。",
+      "references": [
+        "certifications/google/lessons/05-responsible-ai-and-data-governance"
+      ]
+    },
+    {
+      "id": "gai-l-diag-012",
+      "domain": "business-strategies-genai",
+      "objective": "推动组织采用新技术、制定可接受使用政策、按岗位培训，并减少未经批准的 AI 使用",
+      "type": "single",
+      "prompt": "企业发现，由于缺少获批的工具，员工把敏感客户记录粘贴到个人聊天机器人中。管理层最有效的应对是什么？",
+      "options": [
+        "停用所有公司邮箱",
+        "忽略私用 AI，因为个人账号会执行企业 IAM 策略",
+        "提供获批的企业 AI 工具，明确可接受的使用范围",
+        "要求每个业务部门从头训练自己的开放权重模型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "员工缺少安全便利的企业工具时，容易私下使用未经批准的 AI。提供获批的 Google Cloud 工具，明确使用规则并按岗位培训，能从源头降低这种风险。",
+      "references": [
+        "certifications/google/lessons/32-adoption-and-change-management",
+        "certifications/google/lessons/33-business-value-and-success-metrics",
+        "certifications/google/lessons/34-leader-rollout-strategy-capstone"
+      ]
+    }
+  ]
+}

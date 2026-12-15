@@ -1,0 +1,321 @@
+{
+  "id": "aws-dop-c02",
+  "slug": "dop-c02",
+  "examCode": "DOP-C02",
+  "credential": "AWS 认证 DevOps 工程师（专业级）",
+  "shortName": "DevOps 工程师专业级",
+  "level": "专业级",
+  "accent": "orange",
+  "summary": "学习发布和运维 RAG 服务：把关模型变更，规划 GPU 集群规模，排查推理故障，在无需凭证的模拟环境中演练回滚。",
+  "audience": "准备在 AWS 上配置、运行和恢复分布式系统的 DevOps 工程师与平台运维人员。",
+  "recommendedExperience": [
+    "至少两年的 AWS 环境配置、运维和管理经验",
+    "熟悉软件开发生命周期，具有编程或编写脚本的经验"
+  ],
+  "exam": {
+    "items": 75,
+    "scoredItems": 65,
+    "unscoredItems": 10,
+    "timeLimitMinutes": 180,
+    "feeUsd": 300,
+    "passingScaledScore": 750,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "单选与多选",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "1.6",
+    "lastVerified": "2026-12-13",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html",
+    "officialExamUrl": "https://aws.amazon.com/certification/certified-devops-engineer-professional/"
+  },
+  "domains": [
+    {
+      "id": "sdlc-automation",
+      "name": "软件开发生命周期（SDLC）自动化",
+      "weight": 22,
+      "objectives": [
+        "实施 CI/CD 流水线。",
+        "将自动化测试集成到 CI/CD 流水线。",
+        "构建和管理产物。",
+        "在实例、容器和无服务器环境中实施部署策略。"
+      ]
+    },
+    {
+      "id": "configuration-management-iac",
+      "name": "配置管理与基础设施即代码（IaC）",
+      "weight": 17,
+      "objectives": [
+        "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+        "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+        "为复杂任务和大规模环境设计并构建自动化解决方案。"
+      ]
+    },
+    {
+      "id": "resilient-cloud-solutions",
+      "name": "具备韧性的云解决方案",
+      "weight": 15,
+      "objectives": [
+        "实施满足韧性和业务要求的高可用方案。",
+        "实施可扩展的解决方案以满足业务要求。",
+        "实施自动化恢复流程，满足 RTO 和 RPO 要求。"
+      ]
+    },
+    {
+      "id": "monitoring-logging",
+      "name": "监控与日志",
+      "weight": 15,
+      "objectives": [
+        "配置日志和指标的采集、聚合与存储。",
+        "审计、监控和分析日志及指标，以发现问题。",
+        "实现复杂环境中监控与事件管理的自动化。"
+      ]
+    },
+    {
+      "id": "incident-event-response",
+      "name": "事故与事件响应",
+      "weight": 14,
+      "objectives": [
+        "管理事件源，以处理事件、发送通知并采取相应行动。",
+        "根据事件实施配置变更。",
+        "排查系统和应用故障。"
+      ]
+    },
+    {
+      "id": "security-compliance",
+      "name": "安全与合规",
+      "weight": 17,
+      "objectives": [
+        "实施大规模身份与访问管理。",
+        "将自动化应用于安全控制与数据保护。",
+        "实施安全监控和审计解决方案。"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "sdlc-automation",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "configuration-management-iac",
+        "resilient-cloud-solutions"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "sdlc-automation",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "resilient-cloud-solutions",
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/220-dop-orientation-and-glossary",
+      "domains": [
+        "sdlc-automation",
+        "configuration-management-iac",
+        "resilient-cloud-solutions",
+        "monitoring-logging",
+        "incident-event-response",
+        "security-compliance"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/221-delivery-pipelines",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/222-test-gates-and-artifacts",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/223-progressive-deployments",
+      "domains": [
+        "sdlc-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/224-infrastructure-lifecycle",
+      "domains": [
+        "configuration-management-iac"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+      "domains": [
+        "configuration-management-iac"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/226-availability-and-scaling",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/227-disaster-recovery",
+      "domains": [
+        "resilient-cloud-solutions"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/228-telemetry-and-log-analysis",
+      "domains": [
+        "monitoring-logging"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/229-alarms-and-observability",
+      "domains": [
+        "monitoring-logging"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/230-event-driven-remediation",
+      "domains": [
+        "incident-event-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/231-incident-triage",
+      "domains": [
+        "incident-event-response"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/232-security-and-compliance-automation",
+      "domains": [
+        "security-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/233-devops-release-capstone",
+      "domains": [
+        "sdlc-automation",
+        "configuration-management-iac",
+        "resilient-cloud-solutions",
+        "monitoring-logging",
+        "incident-event-response",
+        "security-compliance"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-dop-c02-diagnostic",
+      "path": "certifications/aws/assessments/dop-c02/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "DevOps 工程师专业级诊断测验",
+      "timeLimitMinutes": 45
+    },
+    {
+      "id": "aws-dop-c02-mock-01",
+      "path": "certifications/aws/assessments/dop-c02/mock-01.json",
+      "kind": "mock",
+      "title": "DevOps 工程师专业级全真模拟考试",
+      "timeLimitMinutes": 180
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dop-c02-14-day",
+      "label": "14 天集中学习",
+      "durationDays": 14,
+      "hoursPerWeek": 11,
+      "milestones": [
+        "第 1–3 天：完成诊断测验，复习 AWS 基础，将错题对应到指南任务",
+        "第 4–6 天：编写交付、IaC 和集群运维决策记录",
+        "第 7–9 天：验证恢复能力、遥测、告警与事故响应",
+        "第 10–11 天：进行安全评审和综合项目的两次演练",
+        "第 12–14 天：完成限时模拟考试，针对错题涉及的任务重新收集证据"
+      ]
+    },
+    {
+      "id": "dop-c02-28-day",
+      "label": "28 天稳步学习",
+      "durationDays": 28,
+      "hoursPerWeek": 6,
+      "milestones": [
+        "第 1 周：完成诊断测验，复习 AWS 基础和产物晋级流程",
+        "第 2 周：规划 IaC 变更、账户接入及 RTO/RPO 演练",
+        "第 3 周：测量发布效果，分派事故并评审部署安全",
+        "第 4 周：完成综合项目和限时模拟考试，复习答错的任务"
+      ]
+    }
+  ]
+}

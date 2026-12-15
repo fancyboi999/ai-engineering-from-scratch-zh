@@ -1,0 +1,79 @@
+{
+  "lesson": "111-relational-data-performance",
+  "answerOrder": "balanced-shuffle",
+  "title": "关系型数据库性能",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "写入推理元数据时，哪个工具能为受支持的 RDS 引擎提供连接池？",
+      "options": [
+        "AWS Backup",
+        "AWS Transit Gateway",
+        "Amazon Athena",
+        "RDS Proxy"
+      ],
+      "correct": 3,
+      "explanation": "RDS Proxy 可以为受支持的引擎复用连接，减少数据库连接频繁建立和断开的开销。"
+    },
+    {
+      "stage": "check",
+      "question": "读取时必须立即看到刚提交的写入，该把请求发到哪里？",
+      "options": [
+        "S3 中的消费者快照",
+        "每天更新一次的缓存",
+        "异步副本终端节点",
+        "关系型数据库写入终端节点"
+      ],
+      "correct": 3,
+      "explanation": "如果没有额外的一致性保证，异步复制的数据可能还没有反映最新写入。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个信号最直接地表明可能存在锁争用？",
+      "options": [
+        "数据库锁等待上升",
+        "NAT 流量达到告警阈值",
+        "数据库平均行大小减小",
+        "更多对象到期转入归档"
+      ],
+      "correct": 0,
+      "explanation": "锁等待指向数据库内部的协调问题，连接池无法直接解决事务冲突。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个现象最能说明应增加连接池？",
+      "options": [
+        "重试时连接激增且频繁开关",
+        "写锁让所有事务串行执行",
+        "全表扫描产生大量临时文件",
+        "查询需要新的覆盖索引"
+      ],
+      "correct": 0,
+      "explanation": "连接池能够缓解数据库连接频繁开关的问题，并不能解决所有数据库瓶颈。"
+    },
+    {
+      "stage": "post",
+      "question": "决定报表能否使用副本时，主要看什么？",
+      "options": [
+        "构建日志的存放位置",
+        "S3 上传接口",
+        "对复制延迟的容忍度",
+        "选择的 IAM 用户名"
+      ],
+      "correct": 2,
+      "explanation": "异步副本的进度可能落后于写入节点，工作负载必须能接受这段延迟。"
+    },
+    {
+      "stage": "post",
+      "question": "优化报表查询应从哪里开始？",
+      "options": [
+        "重命名数据库终端节点",
+        "查看查询计划并测量耗时",
+        "启用全部备份选项",
+        "更改 CloudFront 源站"
+      ],
+      "correct": 1,
+      "explanation": "查询计划和实际耗时能帮助判断主要瓶颈在索引、扫描、表连接还是其他环节。"
+    }
+  ]
+}

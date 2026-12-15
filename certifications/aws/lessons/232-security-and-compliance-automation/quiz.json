@@ -1,0 +1,79 @@
+{
+  "lesson": "232-security-and-compliance-automation",
+  "title": "安全与合规自动化",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个组件管理加密密钥的使用？",
+      "options": [
+        "AWS Key Management Service",
+        "AWS Config",
+        "AWS CloudTrail",
+        "AWS CodePipeline"
+      ],
+      "correct": 0,
+      "explanation": "KMS 负责管理密钥的使用和授权，不管理工作负载事件或发布编排。"
+    },
+    {
+      "stage": "check",
+      "question": "在目标端，什么规定了哪些 IAM 主体可以代入某个目标角色？",
+      "options": [
+        "制品保留配置",
+        "KMS 密钥说明",
+        "流水线的告警操作集合",
+        "目标角色的信任策略"
+      ],
+      "correct": 3,
+      "explanation": "角色信任策略规定谁可以代入该角色；必要时，调用方也要具备相应权限。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个控制项可以轮换受支持的应用程序密钥值？",
+      "options": [
+        "IAM 角色会话时长",
+        "指标告警操作",
+        "Secrets Manager 轮换",
+        "CloudFormation 漂移状态"
+      ],
+      "correct": 2,
+      "explanation": "Secrets Manager 可协调受支持的凭证轮换，并存储当前的秘密值。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务根据规则检查受支持的配置状态？",
+      "options": [
+        "AWS Config",
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "Amazon EventBridge"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config 评估受支持的资源配置，CloudTrail 则记录捕获到的 API 活动。"
+    },
+    {
+      "stage": "post",
+      "question": "独立的审计跟踪应由谁管理？",
+      "options": [
+        "任何能拉取镜像的工作进程",
+        "从日志中推断出的身份",
+        "所有生产构建角色共同管理",
+        "与部署权限分离的角色"
+      ],
+      "correct": 3,
+      "explanation": "职责分离可以防止日常修改工作负载的主体改动审计证据。"
+    },
+    {
+      "stage": "post",
+      "question": "清单全部通过，但角色使用共享的永久凭证。关卡该如何处理？",
+      "options": [
+        "测试分数提高就忽略缺口",
+        "阻止发布，直到凭证检查通过",
+        "放行，因为仅靠加密就够了",
+        "把凭证写入发布工单备查"
+      ],
+      "correct": 1,
+      "explanation": "功能检查和加密不能代替权限范围受限的短期访问凭证。"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "id": "aws-sap-c03",
+  "slug": "sap-c03",
+  "examCode": "SAP-C03",
+  "credential": "AWS Certified Solutions Architect - Professional（解决方案架构师专业级）",
+  "shortName": "解决方案架构师专业级",
+  "level": "专业级",
+  "accent": "orange",
+  "summary": "通过模型服务、RAG、agent 工具和加速器成本分析练习 AWS 多账户架构设计，交付一份有验证证据的 AI 架构方案。",
+  "audience": "已在 AWS 上设计和实施解决方案的架构师与资深工程师。",
+  "recommendedExperience": [
+    "AWS 面向具有至少两年 AWS 云解决方案设计和实施经验的考生。"
+  ],
+  "exam": {
+    "items": 75,
+    "timeLimitMinutes": 180,
+    "feeUsd": 300,
+    "validityMonths": 36,
+    "format": "单选题和多选题，65 道计分，10 道不计分",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "SAP-C03",
+    "effective": "2026 年 11 月 17 日生效，2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+  },
+  "domains": [
+    {
+      "id": "cloud-architecture",
+      "name": "面向云的架构设计与实施",
+      "weight": 25,
+      "objectives": [
+        "1.1 设计面向云的架构",
+        "1.2 在架构中集成 AI 与机器学习服务",
+        "1.3 设计混合云集成模式",
+        "1.4 设计网络架构",
+        "1.5 设计数据、存储和数据库架构"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "安全、合规与治理",
+      "weight": 25,
+      "objectives": [
+        "2.1 设计身份安全架构",
+        "2.2 设计落实加密和密钥管理策略的方案",
+        "2.3 设计多账户治理与合规方案",
+        "2.4 设计满足合规要求的架构",
+        "2.5 设计安全和负责任的 AI 控制措施"
+      ]
+    },
+    {
+      "id": "cost-optimized-design",
+      "name": "成本优化架构设计",
+      "weight": 15,
+      "objectives": [
+        "3.1 按 AWS 定价模式设计架构",
+        "3.2 优化数据传输与网络成本",
+        "3.3 设计成本分摊与费用可视化方案",
+        "3.4 优化存储与数据库成本"
+      ]
+    },
+    {
+      "id": "resilience-migration",
+      "name": "韧性、迁移和业务连续性",
+      "weight": 15,
+      "objectives": [
+        "4.1 使用 AWS 框架设计迁移策略",
+        "4.2 设计灾难恢复架构",
+        "4.3 设计满足业务连续性和韧性要求的方案"
+      ]
+    },
+    {
+      "id": "operations-automation",
+      "name": "卓越运营和自动化",
+      "weight": 20,
+      "objectives": [
+        "5.1 设计基础设施即代码方案",
+        "5.2 设计 CI/CD 与 DevSecOps 流水线",
+        "5.3 设计可观测性与监控方案",
+        "5.4 设计运维自动化方案和高韧性系统"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/07-model-selection",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/150-sap-c03-architecture-review",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/151-event-driven-and-container-platforms",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/152-bedrock-rag-and-inference",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/153-agentcore-and-human-approval",
+      "domains": [
+        "security-governance",
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/154-hybrid-connectivity-and-transit",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/155-storage-data-and-database-boundaries",
+      "domains": [
+        "cloud-architecture"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/156-identity-and-key-separation",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/157-organization-governance-and-audit",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/158-compliance-and-protection-controls",
+      "domains": [
+        "security-governance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/159-compute-and-inference-unit-economics",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/160-network-and-storage-economics",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/161-cost-allocation-and-lifecycle",
+      "domains": [
+        "cost-optimized-design"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/162-migration-waves-and-cutover",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/163-disaster-recovery-and-backup",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/164-continuity-and-failure-experiments",
+      "domains": [
+        "resilience-migration"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/165-infrastructure-delivery-and-rollback",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/166-observability-evaluation-and-remediation",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/167-solution-architecture-packet",
+      "domains": [
+        "operations-automation"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-sap-c03-diagnostic",
+      "kind": "diagnostic",
+      "title": "SAP-C03 诊断测验",
+      "timeLimitMinutes": 35,
+      "path": "certifications/aws/assessments/sap-c03/diagnostic.json"
+    },
+    {
+      "id": "aws-sap-c03-mock-01",
+      "kind": "mock",
+      "title": "SAP-C03 全真模拟考试",
+      "timeLimitMinutes": 180,
+      "path": "certifications/aws/assessments/sap-c03/mock-01.json"
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "sap-c03-four-week",
+      "label": "四周复习与实战计划",
+      "durationDays": 28,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "第 1 周：参加诊断测验，完成 AWS 公共基础课（00–09），记录最薄弱的领域。",
+        "第 2 周：复习架构、网络、数据、身份和治理（150–158），写下此前忽略的取舍。",
+        "第 3 周：评估成本，演练迁移与恢复，练习交付和可观测性决策（159–166）。",
+        "第 4 周：交付解决方案架构材料（167），完成限时模拟考试，按错题链接复习对应课程。"
+      ]
+    }
+  ]
+}

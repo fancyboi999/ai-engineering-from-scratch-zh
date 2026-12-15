@@ -1,0 +1,50 @@
+{
+  "tool": {
+    "name": "search_policies",
+    "description": "针对一个明确、具体的问题，在获批的保单文档中搜索并返回能够回答该问题的相关原文段落。",
+    "inputSchema": {
+      "json": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "region": {
+            "type": "string",
+            "enum": [
+              "eu",
+              "us"
+            ]
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "c1",
+      "question": "What is the EU refund window and what is the US refund window?",
+      "expected": [
+        "What is the EU refund window",
+        "what is the US refund window"
+      ]
+    },
+    {
+      "id": "c2",
+      "question": "How do I file a travel claim?",
+      "expected": [
+        "How do I file a travel claim"
+      ]
+    }
+  ]
+}

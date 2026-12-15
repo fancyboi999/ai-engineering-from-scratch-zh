@@ -1,0 +1,78 @@
+{
+  "lesson": "30-agent-runtime-deployment",
+  "title": "在 Agent Runtime 上部署 agent",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "ADK agent 使用 Gemini、托管 Sessions 和 Memory Bank。希望尽量少维护基础设施，选哪个运行时？",
+      "options": [
+        "平台托管的 Agent Runtime",
+        "自管 Compute Engine 虚拟机组和运维脚本",
+        "用静态存储桶提供客户端 HTML",
+        "自定义 GPU 节点池的多区域 GKE 集群"
+      ],
+      "correct": 0,
+      "explanation": "Agent Runtime 原生支持 ADK 部署、托管扩缩容、会话、记忆和追踪。"
+    },
+    {
+      "stage": "check",
+      "question": "什么需求值得选 GKE 而非 Agent Runtime？",
+      "options": [
+        "向 Cloud Logging 和 Cloud Trace 写入结构化 JSON 事件",
+        "用专用 GPU 节点池自托管开放模型，或定制 K8s 沙箱",
+        "通过 HTTPS 调用 Gemini Flash，使用托管记忆",
+        "把 Python agent 端点注册到 Agent Registry"
+      ],
+      "correct": 1,
+      "explanation": "GPU 节点池、gVisor 沙箱和自定义 Kubernetes 网络都能发挥 GKE 的底层控制优势。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么生产部署不宜用默认 Compute Engine 服务账号？",
+      "options": [
+        "默认服务账号无法向 Cloud Trace 写入记录",
+        "Memory Bank 只接受开发者个人账号",
+        "默认账号可能被授予远超当前 agent 所需的访问权限",
+        "Agent Runtime 拒绝为使用 IAM 的容器扩容"
+      ],
+      "correct": 2,
+      "explanation": "独立的最小权限身份既缩小误操作的影响，也能按 agent 追溯访问记录。"
+    },
+    {
+      "stage": "check",
+      "question": "将新的 Agent Runtime 版本上线前，怎样保护生产用户？",
+      "options": [
+        "关闭 Cloud Trace 以降低发布期间的请求开销",
+        "解除全部 Python 依赖锁定，现场安装最新 SDK",
+        "在部署之前立刻删除上一稳定版本",
+        "通过预发布自动评测，并准备已验证的回滚目标"
+      ],
+      "correct": 3,
+      "explanation": "先评测能及早发现回归，保留稳定版本则让流量切换后仍可快速恢复。"
+    },
+    {
+      "stage": "post",
+      "question": "Google Cloud 文档中 Agent Runtime 的旧名是什么？",
+      "options": [
+        "Vertex AI Agent Engine",
+        "BigQuery Agent Warehouse",
+        "Cloud Build Agent Runner",
+        "Cloud SQL Session Engine"
+      ],
+      "correct": 0,
+      "explanation": "Google Cloud 的名称变更对照表中，Vertex AI Agent Engine 对应 Agent Runtime。"
+    },
+    {
+      "stage": "post",
+      "question": "为何要锁定精确的依赖版本，并记录构建产物不变的 sha256 摘要？",
+      "options": [
+        "免去单元测试和预发布评测",
+        "确保预发布与生产运行相同的代码",
+        "让未认证的调用者可以公开访问 agent",
+        "调用外部 API 时绕过 VPC Service Controls"
+      ],
+      "correct": 1,
+      "explanation": "固定版本和摘要能防止预发布已测产物与生产实际部署代码之间出现 SDK 版本漂移。"
+    }
+  ]
+}

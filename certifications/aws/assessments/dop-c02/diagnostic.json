@@ -1,0 +1,419 @@
+{
+  "id": "aws-dop-c02-diagnostic",
+  "version": 6,
+  "track": "aws-dop-c02",
+  "kind": "diagnostic",
+  "title": "DevOps 工程师专业级诊断测验",
+  "timeLimitMinutes": 45,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "dop-c02-diagnostic-001",
+      "domain": "sdlc-automation",
+      "objective": "实施 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "模型服务团队既要在隔离环境中构建、测试容器，又要协调同一镜像从预发布环境晋级到生产环境。哪种搭配合适？",
+      "options": [
+        "CodeBuild 执行，CodePipeline 编排",
+        "CodeDeploy 执行，Config 编排",
+        "CodePipeline 执行，CodeBuild 编排",
+        "CloudTrail 执行，CodeDeploy 编排"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CodeBuild 提供构建环境并运行构建命令。CodePipeline 协调各项操作和阶段；CloudTrail 和 Config 都不执行构建。",
+      "references": [
+        "certifications/aws/lessons/221-delivery-pipelines",
+        "certifications/aws/lessons/220-dop-orientation-and-glossary",
+        "certifications/aws/lessons/00-exam-guides-and-versions",
+        "certifications/aws/lessons/01-aws-service-glossary",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-002",
+      "domain": "sdlc-automation",
+      "objective": "将自动化测试集成到 CI/CD 流水线。",
+      "type": "single",
+      "prompt": "RAG 流水线已归档 JUnit 报告。报告表明，预先填充索引的检索测试失败，但查询服务仍然部署到了生产环境。缺了什么？",
+      "options": [
+        "在生产环境另存一份报告",
+        "为生产账户创建构建角色",
+        "让流水线接收并处理测试失败状态",
+        "报告保留期要更长"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "保存报告不等于设置关卡。流水线必须收到并遵守测试失败的状态，不能让未通过测试的产物晋级。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-003",
+      "domain": "sdlc-automation",
+      "objective": "构建和管理产物。",
+      "type": "single",
+      "prompt": "两个推理版本都使用标签 `image:release`，但只有一个模型服务容器通过了安全检查。发布工单应记录什么，才能识别经过测试的容器？",
+      "options": [
+        "不带摘要的镜像标签",
+        "镜像仓库的显示名称",
+        "经过验证的内容摘要",
+        "构建执行器的主机名"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "摘要直接标识镜像内容。可变标签或仓库名称可能指向多个版本，而构建主机名无法说明具体的镜像内容。",
+      "references": [
+        "certifications/aws/lessons/222-test-gates-and-artifacts"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-004",
+      "domain": "sdlc-automation",
+      "objective": "在实例、容器和无服务器环境中实施部署策略。",
+      "type": "single",
+      "prompt": "RAG 应用的 Lambda 前端有两个已发布的版本，分别使用不同的检索过滤器。如何先将少量调用分配给候选版？",
+      "options": [
+        "加权函数别名",
+        "未限定版本的函数 ARN",
+        "ECR 生命周期规则",
+        "CloudFormation 输出"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "加权别名可以在已发布的版本间分配调用流量。未限定版本的调用不会选中该别名，生命周期规则和输出都不负责路由。",
+      "references": [
+        "certifications/aws/lessons/223-progressive-deployments"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-005",
+      "domain": "configuration-management-iac",
+      "objective": "定义云基础设施和可复用组件，在整个系统生命周期内配置并管理系统。",
+      "type": "single",
+      "prompt": "一次 CloudFormation 更新可能替换存放 RAG 服务向量索引的共享 OpenSearch 域。审批人应在执行前检查什么？",
+      "options": [
+        "CloudTrail 跟踪的保留设置",
+        "变更集和替换策略",
+        "应用告警的评估时段",
+        "已部署堆栈的输出名称"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "变更集可预览替换动作，UpdateReplacePolicy 决定替换时如何处理旧资源。其他设置既不能预览替换，也不能保留旧资源。",
+      "references": [
+        "certifications/aws/lessons/224-infrastructure-lifecycle"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-006",
+      "domain": "configuration-management-iac",
+      "objective": "在多账户或多区域环境中部署自动化流程，创建、接入和保护 AWS 账户。",
+      "type": "single",
+      "prompt": "新的项目账户需要受治理的登陆区和标准化的预置流程。哪项 AWS 功能合适？",
+      "options": [
+        "CloudFormation 嵌套堆栈",
+        "Control Tower Account Factory",
+        "Systems Manager Patch Manager",
+        "CloudWatch 跨账户可观测性"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Account Factory 在 Control Tower 登陆区内预置账户。嵌套堆栈管理资源，Patch Manager 给节点打补丁，CloudWatch 共享可观测性数据。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation",
+        "certifications/aws/lessons/02-accounts-and-regions"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-007",
+      "domain": "configuration-management-iac",
+      "objective": "为复杂任务和大规模环境设计并构建自动化解决方案。",
+      "type": "single",
+      "prompt": "一个 GPU 节点尚未重新加载模型，就在安装驱动补丁时失败了。服务集群的发布策略不允许试点出现任何错误。自动化系统应该怎么做？",
+      "options": [
+        "将下一批任务发给所有节点",
+        "将没有上报的节点计为健康",
+        "替换失败节点上的标签",
+        "停止安排下一批任务"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "零容错策略下，一次失败就足以叫停扩大发布范围。应审查结果，更换标签或排除缺少证据的节点都不能证明安全。",
+      "references": [
+        "certifications/aws/lessons/225-multi-account-and-fleet-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-008",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施满足韧性和业务要求的高可用方案。",
+      "type": "single",
+      "prompt": "GPU 推理集群只运行在两个可用区中，加载模型后每区可持续处理每秒 40 个请求。峰值需求为每秒 70 个请求。失去一个可用区会暴露什么问题？",
+      "options": [
+        "剩余容量每秒差 30 个请求",
+        "只要两区均已注册就没有容量风险",
+        "剩余容量每秒富余 10 个请求",
+        "只要健康检查成功，就没有容量风险"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "故障后只剩每秒 40 个请求的处理能力，与需求相差每秒 30 个请求。健康检查通过和注册成功都不能增加服务容量。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-009",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施可扩展的解决方案以满足业务要求。",
+      "type": "single",
+      "prompt": "嵌入任务总在中午激增，但 GPU 节点启动并加载模型需要几分钟。依赖被动扩容前，团队应先尝试什么？",
+      "options": [
+        "缩短负载均衡器的 DNS 记录名称",
+        "在周期性高峰到来前定时扩容",
+        "提高部署回滚的错误上限",
+        "在高峰前延长日志保留期"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "定时调整容量能让节点在已知的高峰前提前启动。更改回滚条件、保留时间或名称都不能让节点更早就绪。",
+      "references": [
+        "certifications/aws/lessons/226-availability-and-scaling"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-010",
+      "domain": "resilient-cloud-solutions",
+      "objective": "实施自动化恢复流程，满足 RTO 和 RPO 要求。",
+      "type": "single",
+      "prompt": "一次演练中，RAG 在中断开始 18 分钟后恢复了有依据的回答，但最新能找回的源数据变更发生在中断前 7 分钟。目标 RTO 是 20 分钟，RPO 是 5 分钟。哪项达标？",
+      "options": [
+        "均未达标",
+        "仅 RPO",
+        "仅 RTO",
+        "两项都达标"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "RTO 要把中断时长与 20 分钟比较，RPO 要把丢失的数据时长与 5 分钟比较。恢复够快，但恢复点太旧。",
+      "references": [
+        "certifications/aws/lessons/227-disaster-recovery",
+        "certifications/aws/lessons/04-cost-guardrails",
+        "certifications/aws/lessons/05-teardown-and-evidence"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-011",
+      "domain": "monitoring-logging",
+      "objective": "配置日志和指标的采集、聚合与存储。",
+      "type": "single",
+      "prompt": "运维团队只想在另一套系统保留新产生且满足条件的 CloudWatch 日志事件。哪项功能可转发这些记录？",
+      "options": [
+        "CloudWatch Logs 订阅筛选器",
+        "CloudWatch 复合告警规则",
+        "CloudTrail 管理事件历史",
+        "CloudWatch 指标数学表达式"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "订阅会把匹配的新日志事件转发到支持的目标。指标数学运算和告警处理信号，CloudTrail 事件历史则另行记录 AWS API 活动。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-012",
+      "domain": "monitoring-logging",
+      "objective": "审计、监控和分析日志及指标，以发现问题。",
+      "type": "single",
+      "prompt": "一次 RAG 请求检索到错误文档。分析人员知道请求 ID，需要查明该请求的结构化检索字段，而非区域平均延迟。哪项工具合适？",
+      "options": [
+        "AWS Backup 恢复测试",
+        "CloudFormation 变更集",
+        "Amazon ECR 标签不可变性",
+        "CloudWatch Logs Insights"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Logs Insights 可按请求 ID 过滤结构化日志，返回单个事件的上下文。其他服务分别管理备份、基础设施和镜像标识，不负责查询日志。",
+      "references": [
+        "certifications/aws/lessons/228-telemetry-and-log-analysis"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-013",
+      "domain": "monitoring-logging",
+      "objective": "实现复杂环境中监控与事件管理的自动化。",
+      "type": "single",
+      "prompt": "定时运行的 RAG 模拟探针每分钟发布一次心跳。即使没上报推理错误，只要漏报两个周期就应告警。该如何处理缺失的数据点？",
+      "options": [
+        "自动用上周平均值替代",
+        "对该心跳信号按越界处理",
+        "对所有指标一律视为健康",
+        "在告警的整个生命周期内忽略"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "对这种心跳来说，缺少样本本身就是故障症状。将其视为越界可以触发告警，但不应把这套策略照搬到稀疏指标上。",
+      "references": [
+        "certifications/aws/lessons/229-alarms-and-observability"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-014",
+      "domain": "incident-event-response",
+      "objective": "管理事件源，以处理事件、发送通知并采取相应行动。",
+      "type": "single",
+      "prompt": "某个基础设施事件匹配规则后，需要给运维人员发邮件，又不能额外编写邮件代码。适合使用哪种目标？",
+      "options": [
+        "带订阅的 SNS 主题",
+        "没有告警的 CloudWatch 看板",
+        "没有规则的 Config 记录器",
+        "没有消费者的备用 SQS 队列"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "SNS 主题可以向订阅的运维人员发送通知。队列可以缓冲任务，但在没有消费者的情况下，队列本身不会给任何人发邮件。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-015",
+      "domain": "incident-event-response",
+      "objective": "根据事件实施配置变更。",
+      "type": "single",
+      "prompt": "某项变更已执行，又收到了重复事件。修复流程应该怎么做？",
+      "options": [
+        "重试前重写事件标识",
+        "识别已完成的工作并跳过",
+        "永久禁用这条规则",
+        "在每个账户再次应用变更"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "通过稳定的操作标识和完成状态识别之前的成功记录。重放不应扩大范围、创建新标识或永久停止无关的工作。",
+      "references": [
+        "certifications/aws/lessons/230-event-driven-remediation"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-016",
+      "domain": "incident-event-response",
+      "objective": "排查系统和应用故障。",
+      "type": "single",
+      "prompt": "新模型上线后，新旧两组 RAG 请求在获取上下文时都超时。事故负责人下一步应检查什么？",
+      "options": [
+        "只查候选镜像的构建平台",
+        "只查源代码提交的语法",
+        "无关堆栈的变更集名称",
+        "两组共同使用的依赖"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "两组都失败，说明仅由候选版导致故障的解释不太有力。应检查共享依赖和影响范围，不能只看时间就认定最后一次部署是根因。",
+      "references": [
+        "certifications/aws/lessons/231-incident-triage"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-017",
+      "domain": "security-compliance",
+      "objective": "实施大规模身份与访问管理。",
+      "type": "single",
+      "prompt": "团队想限制角色最多能获授哪些权限，但不想为其增加新权限。角色级别有什么合适的控制？",
+      "options": [
+        "IAM 角色会话名称",
+        "Secrets Manager 轮换计划",
+        "流水线手动审批",
+        "IAM 权限边界"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "权限边界为角色基于身份的权限设置上限，本身不会授予权限。其他功能都不能充当策略权限的上限。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation",
+        "certifications/aws/lessons/09-shared-responsibility"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-018",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "轮换后的数据库密码不应该复制进部署清单。更好的做法是什么？",
+      "options": [
+        "所有环境共用一个静态密码",
+        "将解密后的密码作为堆栈输出发布",
+        "通过权限范围严格受限的角色读取密码",
+        "把新密码存为可变镜像标签"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "在运行时读取秘密值，可让它不出现在部署证据中，还能按角色撤销访问。标签、输出和共享凭证会把敏感信息扩散到不安全的位置。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-019",
+      "domain": "security-compliance",
+      "objective": "实施安全监控和审计解决方案。",
+      "type": "single",
+      "prompt": "审计人员要查明昨天哪个主体修改了资源。团队应优先检查哪项证据？",
+      "options": [
+        "资源当前的告警状态",
+        "最新的漏洞严重性统计",
+        "匹配的 CloudTrail API 事件",
+        "部署产物的保留截止日期"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CloudTrail 捕获的 API 事件可以标明操作人、操作和时间。告警状态和发现项统计反映其他信号，产物保留期与此无关。",
+      "references": [
+        "certifications/aws/lessons/232-security-and-compliance-automation"
+      ]
+    },
+    {
+      "id": "dop-c02-diagnostic-020",
+      "domain": "security-compliance",
+      "objective": "将自动化应用于安全控制与数据保护。",
+      "type": "single",
+      "prompt": "某模型发布通过了回答依据评测、金丝雀测试和索引恢复演练，但没人记录对生产环境文档访问权限的评审。该如何处理？",
+      "options": [
+        "恢复成功，继续推进",
+        "按已知安全事件控制影响并升级",
+        "分组表现健康，继续推进",
+        "缺少证据，暂停晋级"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "安全评审独立于恢复和发布效果的测量。证据缺失应暂停晋级，既不说明已确认发生安全事件，也不能视为发布成功。",
+      "references": [
+        "certifications/aws/lessons/233-devops-release-capstone"
+      ]
+    }
+  ]
+}

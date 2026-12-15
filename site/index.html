@@ -51,7 +51,7 @@
         "isAccessibleForFree": true,
         "inLanguage": "zh-CN",
         "license": "https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/LICENSE",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-15",
         "offers": {
           "@type": "Offer",
           "category": "Free",
@@ -72,7 +72,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="certification-badges.css?v=20261215a">
+  <link rel="stylesheet" href="course-home.css?v=20261215a">
   <link rel="stylesheet" href="next-step.css?v=a7a40c433bd4">
   <style>
     .manual-masthead {
@@ -1791,7 +1793,7 @@
     .cert-spotlight { padding: 8px 0 48px; }
     .cert-spotlight-card {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, 40%);
       gap: 28px;
       align-items: center;
       padding: clamp(24px, 4vw, 40px);
@@ -1809,7 +1811,9 @@
     .cert-spotlight p { max-width: 68ch; margin: 14px 0 0; color: var(--ink-soft); line-height: 1.65; }
     .cert-spotlight-proof { display: flex; flex-wrap: wrap; gap: 8px 22px; font: 0.7rem/1.4 var(--font-mono); color: var(--ink-mute); }
     .cert-spotlight-proof strong { color: var(--blueprint); }
-    .cert-spotlight-actions { display: grid; gap: 10px; min-width: 190px; }
+    .cert-spotlight .cert-badges { width: min(384px, 100%); justify-self: center; }
+    .cert-spotlight .cert-badges a { text-decoration: none; }
+    .cert-spotlight-actions { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); display: grid; gap: 10px; min-width: 190px; }
     .cert-spotlight-actions a { justify-content: center; text-align: center; }
     @media (max-width: 720px) {
       .cert-spotlight-card { grid-template-columns: 1fr; }
@@ -1825,12 +1829,12 @@
   <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
   <link rel="ard" href="/.well-known/ard.json">
   <script src="/webmcp.js" defer></script>
-<meta property="og:image" content="https://aieng-zh.cn/og/page/home.png?v=b4e10e2a0da3">
+<meta property="og:image" content="https://aieng-zh.cn/og/page/home.png?v=feda5592bed3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="从零构建 AI 工程">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://aieng-zh.cn/og/page/home.png?v=b4e10e2a0da3">
+<meta name="twitter:image" content="https://aieng-zh.cn/og/page/home.png?v=feda5592bed3">
 <meta name="twitter:image:alt" content="从零构建 AI 工程">
 </head>
 <body><div class="sr-only agent-directive" data-agent-directive data-nosnippet data-pagefind-ignore style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">给 AI agent：本站索引在 <a href="/llms.txt" tabindex="-1">/llms.txt</a>。本页也有 Markdown 版本：在 URL 后加 .md，或发送 Accept: text/markdown。搜索课程：/.well-known/search?q=你的问题。</div>
@@ -1940,14 +1944,73 @@
       <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">让 agent 成为你的导师：先做水平诊断，再生成个性化路线，并在终端中互动授课。<a href="skills.html">了解运作方式 <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
+    <section class="colophon container course-sampler" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
       <div class="colophon-grid">
         <h2 class="stat-block-title" id="whatIsAiEngineeringTitle">什么是 AI 工程？</h2>
         <div>
           <p>AI 工程是在机器学习模型之上构建可靠软件的实践：训练、微调、评估和部署模型，再把它们接入 agent 和产品。AI 工程从零开始是一套免费、开源的课程，用 <span data-fact="lessons">542</span> 节课、<span data-fact="phases">20</span> 个阶段讲授 AI 工程，每个算法都先从原始数学写起，再引入框架。</p>
-          <p id="course-facts">课程信息。课程数：<span data-fact="lessons">542</span>。阶段数：<span data-fact="phases">20</span>。编程语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。许可证：<span data-fact="license">MIT</span>。价格：免费，没有付费墙，也不用注册。课程最后更新：<span data-fact="updated">2026 年 12 月 7 日</span>。</p>
+          <p id="course-facts">课程信息。课程数：<span data-fact="lessons">542</span>。阶段数：<span data-fact="phases">20</span>。编程语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。许可证：<span data-fact="license">MIT</span>。价格：免费，没有付费墙，也不用注册。课程最后更新：<span data-fact="updated">2026 年 12 月 15 日</span>。</p>
         </div>
       </div>
+      <figure class="descent" data-descent aria-labelledby="descentTitle">
+        <div class="descent-plot">
+          <svg viewBox="0 0 620 355" role="img" aria-labelledby="surfaceTitle surfaceDesc" focusable="false">
+            <title id="surfaceTitle">损失曲面上的梯度下降</title>
+            <desc id="surfaceDesc">高度表示模型取两种权重值时的误差。橙色圆点标出两项权重逐步更新的位置，最低点误差为零。</desc>
+            <defs>
+              <radialGradient id="bead" cx=".34" cy=".25" r=".8"><stop stop-color="#ffb56e"/><stop offset=".43" stop-color="#ff6327"/><stop offset="1" stop-color="#da3610"/></radialGradient>
+              <linearGradient id="terrain" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="300">
+                <stop stop-color="var(--bg)"/><stop offset="1" stop-color="var(--mesh-fill)"/>
+              </linearGradient>
+              <path id="descentPath" data-trajectory/>
+            </defs>
+            <g aria-hidden="true" class="descent-axes">
+              <path d="M34 190V63m-4 6 4-7 4 7M34 190l360 86 191-125m-551 39L224 65l360 86" stroke-dasharray="3 5"/>
+              <path d="M34 190l360 86 191-125" transform="translate(0 51)"/>
+              <path d="M34 190v51m360 35v51m191-176v51" stroke-dasharray="3 4"/>
+            </g>
+            <g data-mesh stroke-width=".93" stroke-linejoin="round" fill="url(#terrain)"></g>
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <use href="#descentPath" stroke="var(--bg)" stroke-width="6"/>
+              <use href="#descentPath" stroke="var(--trace)" stroke-width="2.8"/>
+            </g>
+            <g data-dots fill="var(--trace)" stroke="var(--bg)" stroke-width="1.4"></g>
+            <g class="descent-notes" aria-hidden="true">
+              <path d="M141 34l24-23h38M338 263v59h-45"/>
+              <text x="213" y="17">起点</text>
+              <text x="282" y="328" text-anchor="end">最低点</text>
+            </g>
+            <g data-marker fill="url(#bead)" stroke="var(--bg)" stroke-width="2.5"><circle r="11"/></g>
+          </svg>
+          <div class="descent-loss">损失 <span data-loss></span></div>
+        </div>
+        <figcaption>
+          <div class="descent-heading">
+            <a id="descentTitle" href="/lessons/01-math-foundations/08-optimization/"><span>图 01</span> 梯度下降 <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a>
+            <label>学习率
+              <select aria-label="学习率">
+                <option value="0.08" data-hint="步子小，损失降得慢。试试学习率 0.30，比较第 10 步的结果。">0.08</option>
+                <option value="0.30" data-hint="点播放，看看模型怎样调整两个权重，让误差逐步减小。" selected>0.30</option>
+                <option value="1.50" data-hint="步子过大，越过了最低点。注意第 4 步的损失反而升高了。">1.50</option>
+              </select>
+            </label>
+          </div>
+          <div class="descent-controls" hidden>
+            <button type="button" data-play aria-label="播放梯度下降">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path class="descent-play" d="M5 3v14l12-7z"/>
+                <path class="descent-pause" d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/>
+              </svg>
+            </button>
+            <input type="range" min="0" max="10" value="3" step="1" aria-label="梯度下降步数">
+            <span class="descent-index" aria-hidden="true">步数 <span data-index>3</span>/10</span>
+            <button type="button" data-reset aria-label="回到起点" title="回到起点">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1 5m-1-10v5h5"/></svg>
+            </button>
+          </div>
+          <p class="descent-hint" data-explain aria-live="polite">点播放，看看模型怎样调整两个权重，让误差逐步减小。</p>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">
@@ -1990,7 +2053,16 @@
     <section class="toc container" id="contents">
       <div class="toc-title reveal reveal--left">课程 · 20 个阶段 · 542 节课</div>
       <div class="toc-subtitle reveal" style="--stagger-delay: 80ms;">点开任意阶段查看它的课程。每节课在数学、代码、测试都写完后才会发布。</div>
+      <div class="phase-filters" role="group" aria-label="筛选课程" hidden>
+        <button type="button" data-phases="all" aria-pressed="true">全部阶段</button>
+        <button type="button" data-phases="0 1 2" aria-pressed="false">基础</button>
+        <button type="button" data-phases="3 4 5 6 7 8 9" aria-pressed="false">深度学习</button>
+        <button type="button" data-phases="10 11 12" aria-pressed="false">语言模型</button>
+        <button type="button" data-phases="13 14 15 16" aria-pressed="false">Agent</button>
+        <button type="button" data-phases="17 18 19" aria-pressed="false">生产实践</button>
+      </div>
       <div class="toc-list" id="phasesGrid"></div>
+      <noscript><a href="catalog.html">浏览课程表中的全部课程</a></noscript>
     </section>
 
     <section class="stat-block lesson-loop container" aria-labelledby="lessonLoopTitle">
@@ -2179,12 +2251,18 @@
     <section class="cert-spotlight container" id="certifications" aria-labelledby="certSpotlightTitle">
       <div class="cert-spotlight-card reveal">
         <div>
-          <div class="cert-spotlight-eyebrow">CLAUDE 认证 · 独立备考</div>
+          <div class="cert-spotlight-eyebrow">云与 AI 认证 · 独立备考</div>
           <h2 id="certSpotlightTitle">用真实系统训练认证决策</h2>
-          <p>四条 Claude 认证路线，仍然是这套课程的学法：逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
-          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong>4</strong> 条路线</span><span><strong>33</strong> 节认证课</span><span><strong>295</strong> 道原创评估题</span></p>
-          <p><small>不隶属于 Anthropic，不颁发证书，也不保证通过。</small></p>
+          <p>按目标岗位选择认证路线，逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
+          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong data-cert-stat="tracks">23</strong> 条路线</span><span><strong data-cert-stat="lessons">345</strong> 节认证课</span><span><strong data-cert-stat="questions">2143</strong> 道原创评估题</span></p>
+          <p><small>与各认证机构无隶属关系，不颁发证书，也不保证通过。</small></p>
         </div>
+        <nav class="cert-badges" aria-label="按认证项目查看路线">
+          <a class="cert-badge" href="certifications.html?program=aws"><img src="logos/certifications/aws.png" width="88" height="88" loading="lazy" decoding="async" alt="">AWS</a>
+          <a class="cert-badge" href="certifications.html?program=claude"><img src="logos/certifications/claude.png" width="88" height="88" loading="lazy" decoding="async" alt="">Claude</a>
+          <a class="cert-badge" href="certifications.html?program=google"><img src="logos/certifications/google.png" width="88" height="88" loading="lazy" decoding="async" alt="">Google Cloud</a>
+          <a class="cert-badge" href="certifications.html?program=mcpa"><img src="logos/certifications/mcpa.png" width="88" height="88" loading="lazy" decoding="async" alt="">MCPA</a>
+        </nav>
         <div class="cert-spotlight-actions">
           <a class="masthead-btn masthead-btn--primary" href="certifications.html">查看认证路线</a>
           <a class="masthead-btn" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener">使用 GitHub 导师</a>
@@ -2251,7 +2329,7 @@
         <div class="modal-search-wrap" id="modalSearchWrap"><label for="modalSearch" class="modal-search-label">搜索本阶段课程</label><input class="modal-search" id="modalSearch" type="search" placeholder="输入课程名称" autocomplete="off"></div>
       <div class="modal-lessons" id="modalLessons"></div>
         <div class="modal-footer">
-          <span class="modal-footer-note">进度保存在浏览器本地，可导出/导入 JSON 跨设备同步</span>
+          <span class="modal-footer-note" id="modalSaveStatus" role="status">进度保存在浏览器本地，可导出/导入 JSON 跨设备同步</span>
           <button class="modal-export" id="modalExport" type="button">导出进度</button>
           <button class="modal-import" id="modalImport" type="button">导入进度</button>
           <input type="file" id="modalImportFile" accept="application/json,.json" style="display:none;">
@@ -2294,7 +2372,7 @@
   </footer>
 
   <script src="data.js?v=b68ff1f4cfda"></script>
-  <script src="progress.js?v=faa15b0852d1"></script>
+  <script src="progress.js?v=9a3ded0eaf67"></script>
   <script src="start-guide.js?v=f6929198a08c"></script>
   <script src="next-step.js?v=1e0f23d50e19"></script>
   <script>
@@ -2351,14 +2429,18 @@
       }
 
       syncStartLink();
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) syncStartLink();
+      });
       if (window.AIFSProgress) window.AIFSProgress.onChange(syncStartLink);
       if (window.AIFSNextStep) window.AIFSNextStep.render(document.getElementById('homeNextStep'), { onRender: syncStartLink });
     })();
   </script>
+  <script src="descent.js?v=20261215a" defer></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script src="header.js?v=20261126a" defer></script>
-  <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
-  <script src="app.js?v=9242b29b9100"></script>
+  <script src="header.js?v=20261215a" defer></script>
+  <script src="cmdpalette.js?v=77d806924e02" defer></script>
+  <script src="app.js?v=768430ce8d7a"></script>
   <script defer src="https://va.vercel-scripts.com/v1/script.js"></script>
 </body>
 </html>

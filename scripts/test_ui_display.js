@@ -148,7 +148,11 @@ async function main() {
       assert.equal(row.listStyle, 'none');
       console.log('header/glossary layout:', JSON.stringify({width,columns:row.columns,headingGap:row.headingGap,overlap:false}));
     }
-    const menu = ['学习方法', 'Agent 技能', '课程表', '学习路径', '课程目录', '路线图', '实战项目', '编程练习', '面试题库', '技术手册', '速查表', 'Agent 内部机制', '我的高亮', '术语表', '工具全景', '免费额度', '认证', '关于'];
+    const menu = [
+      '学习方法', '课程表', '学习路径', '课程目录', '路线图', '实战项目', '编程练习', '面试题库', '认证',
+      'Agent 技能', '技术手册', '速查表', 'Agent 内部机制', '术语表', '工具全景', '免费额度',
+      '我的高亮', '关于',
+    ];
     const priorities = ['课程表', '学习路径', '实战项目', '编程练习', '面试题库'];
     const contexts = [
       ['index.html#contents', null, false], ['prereqs.html', '路线图', true],
@@ -186,7 +190,8 @@ async function main() {
         assert.ok(ready, page + ' header did not initialize');
         await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
         const state = await evaluate(`({
-          links:[...document.querySelectorAll('.header-nav>a:not(.header-github)')].map(a=>a.textContent.trim()),
+          groups:[...document.querySelectorAll('.header-nav > div[role="group"]:not(.header-mobile-tools)')].map(el=>el.getAttribute('aria-label')),
+          links:[...document.querySelectorAll('.header-nav a:not(.header-github)')].map(a=>a.textContent.trim()),
           priority:[...document.querySelectorAll('.header-priority-nav>a')].map(a=>a.textContent.trim()),
           active:document.querySelector('.header-nav a[aria-current="page"],.header-priority-nav a[aria-current="page"]')?.textContent.trim()||null,
           home:document.querySelector('.logo')?.getAttribute('aria-current'),
@@ -201,6 +206,7 @@ async function main() {
           tabbarVisible:!!document.querySelector('.site-tabbar') && getComputedStyle(document.querySelector('.site-tabbar')).display!=='none',
           isLesson:!!document.querySelector('.lesson-layout')
         })`);
+        assert.deepEqual(state.groups, ['学习', '查阅', '我的学习', '更多'], page);
         assert.deepEqual(state.links, menu.filter(label => !expectedPriorities.includes(label)), page);
         assert.deepEqual(state.priority, expectedPriorities, page);
         assert.equal(state.active, active, page);

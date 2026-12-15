@@ -1,0 +1,79 @@
+{
+  "lesson": "140-encryption-and-sensitive-data",
+  "title": "加密数据，保护密钥和个人信息",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "索引函数处理 2 MB 的政策文档时，为什么调用 GenerateDataKey 而不是 Encrypt？",
+      "options": [
+        "Encrypt 最多接受 4 KB 明文",
+        "GenerateDataKey 从不需要调用 Decrypt",
+        "Encrypt 无法使用客户管理的密钥",
+        "GenerateDataKey 能跳过密钥策略检查"
+      ],
+      "correct": 0,
+      "explanation": "KMS Encrypt 最多接受 4 KB 明文，因此较大的数据应使用数据密钥在本地加密。"
+    },
+    {
+      "stage": "check",
+      "question": "使用信封加密的分块记录中，密文旁边应该存放什么？",
+      "options": [
+        "明文数据密钥",
+        "KMS 密钥材料",
+        "IAM 用户密码",
+        "加密后的数据密钥"
+      ],
+      "correct": 3,
+      "explanation": "加密后的数据密钥与密文一起存放，需要时再由 KMS 解密。"
+    },
+    {
+      "stage": "check",
+      "question": "要求向量存储主机绝不能持有明文文档块。哪种做法合适？",
+      "options": [
+        "使用客户密钥的 SSE-KMS",
+        "先在客户端加密",
+        "使用 S3 管理密钥的 SSE-S3",
+        "用存储桶策略强制使用 TLS"
+      ],
+      "correct": 1,
+      "explanation": "只有先在客户端加密，才能让明文在整个过程中都不抵达存储层。"
+    },
+    {
+      "stage": "check",
+      "question": "第三方模型供应商的 API 密钥必须自动轮换。哪项服务最合适？",
+      "options": [
+        "Lambda 环境变量",
+        "AWS Secrets Manager",
+        "AWS Certificate Manager",
+        "Parameter Store 的 String 类型"
+      ],
+      "correct": 1,
+      "explanation": "Secrets Manager 会加密存储秘密值，并且支持托管轮换。"
+    },
+    {
+      "stage": "post",
+      "question": "内部嵌入服务需要浏览器不会公开信任的私有 TLS 证书。应由谁签发？",
+      "options": [
+        "ACM 公有证书",
+        "磁盘上的 SSH 密钥对",
+        "AWS Private CA",
+        "KMS 非对称密钥"
+      ],
+      "correct": 2,
+      "explanation": "AWS Private CA 负责签发私有证书，可以通过 ACM 管理这些证书。"
+    },
+    {
+      "stage": "post",
+      "question": "用户将电子邮件地址粘贴到问题中，地址也出现在提示词日志事件里。怎样保留日志，又能减少暴露？",
+      "options": [
+        "延长日志组的日志保留期",
+        "为记录日志的 Lambda 配置更多内存",
+        "用存储桶策略要求导出日志时使用 TLS",
+        "用 CloudWatch Logs 数据保护策略遮蔽地址"
+      ],
+      "correct": 3,
+      "explanation": "数据保护策略能检测并遮蔽日志事件中的敏感数据，只有获准的主体才能查看未遮蔽的内容。"
+    }
+  ]
+}

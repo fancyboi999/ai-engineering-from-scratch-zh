@@ -1,0 +1,78 @@
+{
+  "lesson": "208-data-protection-and-key-operations",
+  "title": "数据保护与密钥运维",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "恢复角色能看到加密嵌入对象的元数据，却读不到内容。还需要什么？",
+      "options": [
+        "相应 KMS 操作的权限",
+        "创建 VPC 终端节点的权限",
+        "更长的 CloudFront 缓存 TTL",
+        "更高的单桶请求配额"
+      ],
+      "correct": 0,
+      "explanation": "在许多加密工作流中，访问资源和使用密钥需要分别通过授权检查。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项措施能保护一段链路上的传输流量？",
+      "options": [
+        "CloudWatch 日志保留策略",
+        "该连接上的 TLS",
+        "EBS 快照复制规则",
+        "S3 对象生命周期转换"
+      ],
+      "correct": 1,
+      "explanation": "静态加密可以保护存储的数据，却无法保护网络连接上传输的数据包。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样让 CloudFront 能访问私有 S3 REST 源站？",
+      "options": [
+        "为私有托管区域配置路由策略",
+        "允许公开读取桶内全部对象",
+        "使用 OAC 并限制存储桶策略的范围",
+        "设置一条全局安全组入站规则"
+      ],
+      "correct": 2,
+      "explanation": "CloudFront 可以为回源请求进行身份验证，无需允许公众直接读取源站内容。"
+    },
+    {
+      "stage": "check",
+      "question": "机密已经轮换，请求却仍在使用旧值。应该检查什么？",
+      "options": [
+        "归档保管库的保留期",
+        "子网的默认路由",
+        "托管区域的委派集",
+        "客户端缓存刷新机制"
+      ],
+      "correct": 3,
+      "explanation": "轮换只更新源头保存的机密值，使用方仍须主动获取并使用新的版本。"
+    },
+    {
+      "stage": "post",
+      "question": "什么证据有助于区分密钥状态异常和授权失败？",
+      "options": [
+        "检查密钥是否已启用",
+        "统计 KMS 别名数量",
+        "读取资源描述字段",
+        "测量 DNS 传播时间"
+      ],
+      "correct": 0,
+      "explanation": "即使操作已获授权，密钥被禁用时仍会失败，因此要分开检查状态和策略。"
+    },
+    {
+      "stage": "post",
+      "question": "在这个模型中，跨账户解密需要哪两个方面的授权相互配合？",
+      "options": [
+        "CloudWatch 与 CloudTrail 的保留期",
+        "调用方 IAM 策略与所属账户的密钥策略",
+        "两个账户的账单告警",
+        "实例配置文件与公有子网"
+      ],
+      "correct": 1,
+      "explanation": "密钥所有方的授权与调用方的权限需要相互配合，仅在一方授权并不足够。"
+    }
+  ]
+}

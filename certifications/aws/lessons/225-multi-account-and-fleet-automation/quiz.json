@@ -1,0 +1,79 @@
+{
+  "lesson": "225-multi-account-and-fleet-automation",
+  "title": "多账户与集群自动化",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "组织单元有什么用途？",
+      "options": [
+        "将指标分组用于告警",
+        "将账户分组治理",
+        "将镜像打包以便在仓库中过期",
+        "保存数据库副本"
+      ],
+      "correct": 1,
+      "explanation": "Organizations 通过 OU 将账户分组，并向组内账户应用继承的治理策略。"
+    },
+    {
+      "stage": "check",
+      "question": "服务控制策略在成员账户中起什么作用？",
+      "options": [
+        "部署执行轮换的 Lambda 函数",
+        "替代权限集分配",
+        "限定可用权限上限",
+        "创建角色的身份权限"
+      ],
+      "correct": 2,
+      "explanation": "SCP 为成员账户设置权限上限，并不会授予额外的权限。"
+    },
+    {
+      "stage": "check",
+      "question": "用什么向多个账户部署共同的 CloudFormation 基线？",
+      "options": [
+        "指标筛选条件",
+        "仅用 Config 规则",
+        "仅用嵌套栈",
+        "StackSets"
+      ],
+      "correct": 3,
+      "explanation": "StackSets 能对不同的 AWS 账户和区域分别部署同一套模板。"
+    },
+    {
+      "stage": "check",
+      "question": "什么能按计划将期望配置应用到受管节点？",
+      "options": [
+        "一次人工发起的 SSH 会话",
+        "镜像生命周期策略",
+        "一次性 Run Command 命令",
+        "State Manager 关联"
+      ],
+      "correct": 3,
+      "explanation": "与只执行一次的操作相比，定期运行的 State Manager 关联更适合持续应用配置。"
+    },
+    {
+      "stage": "post",
+      "question": "集群更新为什么要限制并发数？",
+      "options": [
+        "限制同时发生的变更",
+        "逐步提高权限",
+        "自动合并组织单元",
+        "移除全部审计证据"
+      ],
+      "correct": 0,
+      "explanation": "并发数上限限制了同一时刻可以对多少个目标执行变更。"
+    },
+    {
+      "stage": "post",
+      "question": "试点选了三个节点，没有报错，却只收到了两份结果。最安全的做法是什么？",
+      "options": [
+        "启动整个集群的更新",
+        "提高试点允许的错误数",
+        "等待剩余的验证证据",
+        "宣布第三个节点成功"
+      ],
+      "correct": 2,
+      "explanation": "有证据缺失意味着尚不能证明试点选中的每个节点都已成功。"
+    }
+  ]
+}

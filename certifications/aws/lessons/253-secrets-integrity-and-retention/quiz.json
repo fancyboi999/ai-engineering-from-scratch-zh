@@ -1,0 +1,79 @@
+{
+  "lesson": "253-secrets-integrity-and-retention",
+  "title": "秘密值、完整性与保留策略",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "要让 S3 对象锁定生效，存储桶必须启用什么？",
+      "options": [
+        "S3 传输加速",
+        "S3 事件通知",
+        "S3 请求者付费",
+        "S3 版本控制"
+      ],
+      "correct": 3,
+      "explanation": "对象锁定只适用于已经启用 S3 版本控制的存储桶。"
+    },
+    {
+      "stage": "check",
+      "question": "任何人都不能提前删除记录，包括根用户。哪种模式合适？",
+      "options": [
+        "只启用版本控制，不启用对象锁定",
+        "合规模式",
+        "治理模式",
+        "生命周期过期规则"
+      ],
+      "correct": 1,
+      "explanation": "保留期届满之前，合规模式不允许任何用户删除受保护的版本或缩短保留期。"
+    },
+    {
+      "stage": "check",
+      "question": "治理模式保留期间，谁可以删除受保护的版本？",
+      "options": [
+        "有绕过权限并发送相应请求头的用户",
+        "任何拥有 s3:DeleteObject 权限的用户",
+        "只有该账户的根用户",
+        "保留期结束前任何人都不行"
+      ],
+      "correct": 0,
+      "explanation": "治理模式允许拥有 s3:BypassGovernanceRetention 权限并显式请求绕过限制的用户执行删除。"
+    },
+    {
+      "stage": "check",
+      "question": "法律保留能保护对象版本多久？",
+      "options": [
+        "默认保护七天",
+        "直到有人解除保留",
+        "直到下次执行生命周期规则",
+        "直到存储桶被清空"
+      ],
+      "correct": 1,
+      "explanation": "法律保留没有到期时间，一直持续到有 s3:PutObjectLegalHold 权限的用户将其解除。"
+    },
+    {
+      "stage": "post",
+      "question": "应用从环境变量读取数据库密码。更好的方案是什么？",
+      "options": [
+        "在环境变量中对它做 Base64 编码",
+        "存入 CloudFormation 模板",
+        "写入实例本地的文件中",
+        "运行时从 Secrets Manager 获取"
+      ],
+      "correct": 3,
+      "explanation": "Secrets Manager 加密存储秘密值，支持轮换，并避免明文出现在配置中。"
+    },
+    {
+      "stage": "post",
+      "question": "什么功能可以遮蔽 CloudWatch Logs 日志组里发现的凭证？",
+      "options": [
+        "日志保留设置",
+        "转发至 Firehose 的订阅筛选器",
+        "数据保护策略",
+        "指标筛选器"
+      ],
+      "correct": 2,
+      "explanation": "CloudWatch Logs 数据保护策略可以检测并遮蔽日志事件中的敏感数据。"
+    }
+  ]
+}

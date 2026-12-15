@@ -1,0 +1,78 @@
+{
+  "lesson": "182-data-lifecycle-and-warehouse-loading",
+  "title": "数据生命周期与仓库加载",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Redshift 用什么命令从 S3 批量加载推理评估文件？",
+      "options": [
+        "COPY",
+        "EXPLAIN",
+        "GRANT",
+        "UNLOAD"
+      ],
+      "correct": 0,
+      "explanation": "COPY 从文件载入记录，而 UNLOAD 用于把查询结果导出。"
+    },
+    {
+      "stage": "check",
+      "question": "什么证据能证明导出的数据集可以使用？",
+      "options": [
+        "未经读取测试的快照",
+        "成功恢复数据并通过校验",
+        "历史账单的复核结果",
+        "刚创建的存储生命周期规则"
+      ],
+      "correct": 1,
+      "explanation": "应该在预定的数据模式和访问策略下执行一次恢复和验证。"
+    },
+    {
+      "stage": "check",
+      "question": "S3 中出现删除标记后，还有什么可能继续存在？",
+      "options": [
+        "尚未调度的 Glue 爬网任务",
+        "新分配的 CloudWatch 告警",
+        "底层的非当前对象版本",
+        "没有保存的 Redshift 会话变量"
+      ],
+      "correct": 2,
+      "explanation": "删除标记会改变当前可见的内容，但不会自行擦除以前的对象版本。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样检查一次多文件发布是否完整？",
+      "options": [
+        "相信最早的来源时间戳",
+        "假设所有可见文件都属于本次",
+        "只统计暂存表的标识符",
+        "与本次加载清单逐项比对"
+      ],
+      "correct": 3,
+      "explanation": "加载清单明确列出了本次修订版应该包含的文件集合。"
+    },
+    {
+      "stage": "post",
+      "question": "选择归档存储类别主要依据什么？",
+      "options": [
+        "取回要求与成本",
+        "Glue 爬网程序的调度计划",
+        "发布账号的别名",
+        "仓库的显示名称"
+      ],
+      "correct": 0,
+      "explanation": "不同归档类别的取回时间和取回成本不同，需要匹配恢复要求。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么要单独追踪派生导出？",
+      "options": [
+        "它们一定会销毁原始数据",
+        "它们有各自的数据保留要求",
+        "它们会替代生产者的模式契约",
+        "CDC 会自动保护所有副本"
+      ],
+      "correct": 1,
+      "explanation": "如果不单独管理，源记录被清理以后，导出的副本仍可能长期存在。"
+    }
+  ]
+}

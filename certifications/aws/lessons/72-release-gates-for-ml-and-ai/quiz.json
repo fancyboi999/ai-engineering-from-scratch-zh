@@ -1,0 +1,78 @@
+{
+  "lesson": "72-release-gates-for-ml-and-ai",
+  "title": "安全发布模型、prompt、agent 与检索变更",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "如何把测试时的模型、prompt、工具和索引版本关联起来？",
+      "options": [
+        "用清单锁定各个受测版本",
+        "只保存部署时间戳字符串",
+        "一次端点健康检查读数",
+        "仅保留模型训练损失"
+      ],
+      "correct": 0,
+      "explanation": "清单记录受测组合，为运维人员提供兼容的回滚目标。分散的组件版本无法说明最终哪些组合进入了生产环境。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项 AWS 功能可以存储 prompt 配置并管理版本？",
+      "options": [
+        "Glue 爬网",
+        "Bedrock Prompt Management",
+        "Amazon Data Firehose 缓冲",
+        "Amazon SageMaker Batch Transform"
+      ],
+      "correct": 1,
+      "explanation": "Prompt Management 提供 prompt 的版本和变体。还要结合实际模型测试，并记录使用方调用的版本。"
+    },
+    {
+      "stage": "check",
+      "question": "知识刷新只完成了一部分。哪项部署测试最关键？",
+      "options": [
+        "增加 token 数并忽略来源",
+        "只确认对象是否上传成功",
+        "检查修订后的来源能否检索",
+        "不改知识内容，重新构建界面"
+      ],
+      "correct": 2,
+      "explanation": "源文件到达后仍可能解析或建索引失败。依赖这些资料的版本晋级前，要确认关键修订文档可以检索。"
+    },
+    {
+      "stage": "check",
+      "question": "工具和 prompt 变更后不兼容，回滚应该恢复什么？",
+      "options": [
+        "上次查看的账单报告",
+        "仅恢复最新工具结构",
+        "仅恢复旧模型的显示名称",
+        "上一套相互兼容的版本"
+      ],
+      "correct": 3,
+      "explanation": "回滚要恢复已知兼容的整套版本。如果其他依赖仍用新版，只回退一个组件可能让运行时契约继续失效。"
+    },
+    {
+      "stage": "post",
+      "question": "17 分钟的发布检查最多能容纳几个分片？",
+      "options": [
+        "6",
+        "8",
+        "5",
+        "7"
+      ],
+      "correct": 0,
+      "explanation": "扣除固定的 5 分钟后还剩 12 分钟。串行练习中每个分片耗时 2 分钟，恰好容纳 6 个。"
+    },
+    {
+      "stage": "post",
+      "question": "结构化输出的 CI 检查最有力的信号是什么？",
+      "options": [
+        "注册表中对象的存续时长",
+        "用抽样请求验证输出结构",
+        "部署日志是否存在",
+        "prompt 文件大小"
+      ],
+      "correct": 1,
+      "explanation": "结构化输出测试直接检查使用方所依赖的契约。日志或文件大小无法说明回答能否解析、是否包含预期字段。"
+    }
+  ]
+}

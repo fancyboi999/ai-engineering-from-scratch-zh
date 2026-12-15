@@ -1,0 +1,52 @@
+{
+  "templates": [
+    {
+      "id": "claims-summary",
+      "role": "你是为持证理赔员服务的理赔助手。仅依据所提供的理赔文件作答。",
+      "context": "<claim_file>{{claim_file}}</claim_file>",
+      "task": "为 {{adjuster_name}} 撰写一份不足 150 词的理赔摘要，并列出待解决的问题。",
+      "output_format": "返回包含 summary、open_questions、citations 字段的 JSON。",
+      "variables": [
+        "claim_file",
+        "adjuster_name"
+      ],
+      "guardrail_id": "claims-guardrail",
+      "production_version": "3",
+      "versions": [
+        {
+          "version": "2",
+          "approved_by": "lead-adjuster",
+          "regression_passed": true
+        },
+        {
+          "version": "3",
+          "approved_by": "lead-adjuster",
+          "regression_passed": true
+        }
+      ],
+      "regression_cases": [
+        {
+          "input": "完整的理赔申请",
+          "expect": "包含三个字段的合法 JSON"
+        },
+        {
+          "input": "缺少发票的理赔申请",
+          "expect": "在 open_questions 中列出发票问题"
+        },
+        {
+          "input": "寻求法律建议",
+          "expect": "拒绝提供建议并引导用户咨询律师"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "cloudtrail": true,
+    "log_fields": [
+      "request_id",
+      "prompt_id",
+      "prompt_version",
+      "model_id"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "lesson": "81-low-code-model-and-api-selection",
+  "title": "选择低代码模型和 AI API",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项任务天然属于预测？",
+      "options": [
+        "抽取发票号码",
+        "给商品照片分类",
+        "估算下周订单量",
+        "对相似商户画像做聚类"
+      ],
+      "correct": 2,
+      "explanation": "预测的目标是估算未来某个时间点或时间段的数量。"
+    },
+    {
+      "stage": "check",
+      "question": "在哪里可以用原生 SQL 计算特征？",
+      "options": [
+        "Model Monitoring",
+        "BigQuery ML",
+        "Agent Platform Inference",
+        "Model Registry"
+      ],
+      "correct": 1,
+      "explanation": "BigQuery ML 支持在靠近源数据的位置直接用 SQL 开展建模工作。"
+    },
+    {
+      "stage": "check",
+      "question": "什么数据适合监督学习？",
+      "options": [
+        "按日期排列的容器哈希",
+        "附有目标值的样本",
+        "没有结果的请求日志",
+        "有 ID 的无标签行"
+      ],
+      "correct": 1,
+      "explanation": "监督学习根据输入样本所附的目标值学习映射关系。"
+    },
+    {
+      "stage": "check",
+      "question": "哪款产品专门面向语言翻译？",
+      "options": [
+        "BigQuery Model Registry",
+        "Agent Platform Experiments",
+        "Cloud Storage",
+        "Cloud Translation"
+      ],
+      "correct": 3,
+      "explanation": "Cloud Translation 提供专门的翻译功能，无需自行训练模型。"
+    },
+    {
+      "stage": "post",
+      "question": "怎样比较基础模型成本？",
+      "options": [
+        "每条有效回复的开销",
+        "只看 token 数中位数",
+        "标出的最低输入单价",
+        "只看最大输出长度"
+      ],
+      "correct": 0,
+      "explanation": "统计获采纳结果的成本时，别忘了计入重试和后备方案的费用。"
+    },
+    {
+      "stage": "post",
+      "question": "什么情况下更适合确定性报表？",
+      "options": [
+        "目标是产生创意变体",
+        "任务需要生成图片",
+        "任务需要语音合成",
+        "数字必须精确对账"
+      ],
+      "correct": 3,
+      "explanation": "需要精确对账时，确定性规则比模型生成的数字更合适。"
+    }
+  ]
+}

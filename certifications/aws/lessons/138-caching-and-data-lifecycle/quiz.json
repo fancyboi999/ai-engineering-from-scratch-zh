@@ -1,0 +1,79 @@
+{
+  "lesson": "138-caching-and-data-lifecycle",
+  "title": "缓存读取结果，规划数据过期时间",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG 答案使用旁路缓存，未命中时会发生什么？",
+      "options": [
+        "由缓存服务自主调用模型，再把生成的答案主动推送给客户端",
+        "应用检索并生成答案，设置 TTL 写入缓存后返回",
+        "等模型下次更新时自动把答案写回缓存",
+        "请求失败，直到写穿任务填好对应的缓存键"
+      ],
+      "correct": 1,
+      "explanation": "旁路缓存由应用控制。只有缓存未命中才走完整的检索与模型生成路径，再把结果按期限保存。"
+    },
+    {
+      "stage": "check",
+      "question": "现有 DynamoDB 对话表需要微秒级读取，还要尽量少改代码。用哪种缓存？",
+      "options": [
+        "Amazon SQS FIFO",
+        "Amazon S3 Glacier Deep Archive",
+        "DynamoDB Accelerator",
+        "Amazon CloudFront"
+      ],
+      "correct": 2,
+      "explanation": "DAX 与 DynamoDB 的读取接口兼容，适合在原有表上增加低延迟读取缓存。"
+    },
+    {
+      "stage": "check",
+      "question": "一轮对话十分钟前已经过期，查询仍能返回它。构建模型上下文时应该怎么做？",
+      "options": [
+        "当作服务缺陷，向技术支持提交工单",
+        "把表的所有读取操作切换为强一致读取",
+        "提高预置写入容量，加快后台删除",
+        "读取时排除 TTL 时间戳已过的记录"
+      ],
+      "correct": 3,
+      "explanation": "TTL 在后台删除，过期和真正消失之间可能有延迟。读取方要主动过滤过期项。"
+    },
+    {
+      "stage": "check",
+      "question": "日志第 30 天转到 Standard-IA，第 90 天转到 Glacier，第 365 天过期。第 120 天对象在哪？",
+      "options": [
+        "已被删除",
+        "Glacier 灵活检索层",
+        "S3 Standard 标准存储层",
+        "S3 Standard-IA 低频访问层"
+      ],
+      "correct": 1,
+      "explanation": "第 120 天已超过 90 天的转换点，但还没有到 365 天的删除日期，因此仍在归档层。"
+    },
+    {
+      "stage": "post",
+      "question": "手册重建索引后，缓存仍返回基于旧索引的答案。应该怎样改？",
+      "options": [
+        "扩大缓存节点以容纳更多回答",
+        "读取时把模型的温度参数降到零",
+        "将索引版本号加入答案缓存键",
+        "把缓存从 Valkey 改为 Memcached"
+      ],
+      "correct": 2,
+      "explanation": "索引版本改变后查询会命中不同的键，从而避免新问题复用基于旧内容生成的答案。"
+    },
+    {
+      "stage": "post",
+      "question": "与旁路缓存相比，写穿缓存为什么可能浪费内存？",
+      "options": [
+        "写进缓存的数据可能没人读取",
+        "它只在读取未命中之后缓存数据",
+        "它完全跳过数据库写入",
+        "它永远不会让任何缓存项过期"
+      ],
+      "correct": 0,
+      "explanation": "写穿策略在写数据库时就更新缓存，并不等待真实读取需求，因此可能占用空间保存冷数据。"
+    }
+  ]
+}

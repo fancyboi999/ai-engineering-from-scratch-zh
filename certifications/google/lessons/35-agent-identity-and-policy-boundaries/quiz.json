@@ -1,0 +1,78 @@
+{
+  "lesson": "35-agent-identity-and-policy-boundaries",
+  "title": "Agent Identity、IAM 最小权限与策略边界",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "即使管理员误在其他项目授予角色，什么机制仍能限定 Agent Identity 可访问的项目？",
+      "options": [
+        "Cloud CDN 公共边缘缓存",
+        "Gemini 的 prompt 温度上限",
+        "Cloud Build 构建产物保留策略",
+        "主体访问边界（PAB）策略"
+      ],
+      "correct": 3,
+      "explanation": "PAB 规定身份可以访问的资源上限，范围以外的误授权不会扩大受该策略约束的访问范围。"
+    },
+    {
+      "stage": "check",
+      "question": "低权限用户委托 agent 查询 BigQuery 时，如何防止代理混淆？",
+      "options": [
+        "只允许调用者与 agent 授权范围的交集",
+        "关闭交互式查询的 BigQuery 审计日志",
+        "所有查询统一使用项目所有者共享账号",
+        "在 prompt 中让模型别透露受限数据行"
+      ],
+      "correct": 0,
+      "explanation": "取交集后，即使 agent 自己有更高权限，也不能代替用户读取未经授权的数据。"
+    },
+    {
+      "stage": "check",
+      "question": "什么能阻止 BigQuery 和 Cloud Storage API 中的数据违规流入外部项目？",
+      "options": [
+        "允许匿名访问的公开负载均衡器",
+        "VPC Service Controls 服务边界",
+        "提高 Cloud Run 的 max_instances 上限",
+        "README.md 中的 Markdown 免责声明"
+      ],
+      "correct": 1,
+      "explanation": "VPC Service Controls 在托管服务的 API 层建立数据边界，阻止未经授权的外传。"
+    },
+    {
+      "stage": "check",
+      "question": "生产 agent 为什么要避免 roles/owner 和 roles/editor 这类基本角色？",
+      "options": [
+        "Agent Registry 只支持个人 Gmail 账号",
+        "Cloud Trace 会忽略这些角色",
+        "权限覆盖范围太广，失误会波及大量项目资源",
+        "基本角色不能调用 Gemini Flash 端点"
+      ],
+      "correct": 2,
+      "explanation": "基本角色提供宽泛的项目级权限，往往远超某个 agent 完成任务所需的最小范围。"
+    },
+    {
+      "stage": "post",
+      "question": "VPC 防火墙和 VPC Service Controls 的关键区别是什么？",
+      "options": [
+        "防火墙加密 BigQuery 表，VPC-SC 编译 Python 代码",
+        "防火墙替代 IAM 角色，VPC-SC 管理 OAuth 刷新 token",
+        "防火墙运行在 Cloud Run 上，VPC-SC 仅适用于本机",
+        "防火墙过滤网络包，VPC-SC 管理 API 层的数据边界"
+      ],
+      "correct": 3,
+      "explanation": "前者处理虚拟机或 Pod 的 IP 流量，后者约束托管服务 API 间的数据流动。"
+    },
+    {
+      "stage": "post",
+      "question": "企业为何要给每个 agent 单独的 Agent Identity？",
+      "options": [
+        "独立配置最小权限角色，分别追溯各自的访问记录",
+        "让无关业务部门自由共享 OAuth token",
+        "紧急情况下绕过主体访问边界的资源限制",
+        "关闭只读检索调用的 Cloud Audit Logs 记录"
+      ],
+      "correct": 0,
+      "explanation": "专用身份把风险限制到单个 agent，安全团队也可以从审计日志判断每次 API 调用来自谁。"
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "id": "aws-mla-c02",
+  "slug": "mla-c02",
+  "examCode": "MLA-C02",
+  "credential": "AWS 认证机器学习工程师助理级",
+  "shortName": "机器学习工程师助理级",
+  "level": "助理级",
+  "accent": "orange",
+  "summary": "通过无须凭证的 SageMaker AI 和 Bedrock 实验备考 MLA-C02。两套模拟卷各 85 题，长度与英文测试版一致。课程多选题有四个选项，AWS 则有五个或更多。英文测试版预约代码为 ME1-C02。AWS 在 2026 年 9 月的培训与认证博客中公布，正式版计划于 2027 年 1 月 14 日开考，预约前请核实最新安排。",
+  "audience": "在 AWS 上构建和运维传统机器学习、基础模型、检索及 agent 工作流的机器学习、MLOps、LLMOps 和数据工程师。",
+  "recommendedExperience": [
+    "AWS 建议至少有一年使用 SageMaker AI、Amazon Bedrock 和其他 AWS 机器学习工程服务的经验。",
+    "AWS 还建议至少有一年后端开发、数据工程、DevOps 或数据科学等相关岗位的经验。"
+  ],
+  "exam": {
+    "items": 85,
+    "timeLimitMinutes": 170,
+    "feeUsd": 75,
+    "validityMonths": 36,
+    "bookingCode": "ME1-C02",
+    "edition": "英文测试版",
+    "format": "英文测试版，含单选与多选（AWS 多选题至少有五个选项）",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "MLA-C02",
+    "effective": "2026 年 9 月 29 日（测试版）",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+    "bookingUrl": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+    "standard": {
+      "feeUsd": 150,
+      "scoredItems": 50,
+      "unscoredItems": 15,
+      "passingScaledScore": 720,
+      "scoreScale": "100-1000",
+      "announcedDelivery": "2027 年 1 月 14 日（来自 AWS 2026 年 9 月公告；核验时预约页仍显示正式版日期待定）",
+      "announcementUrl": "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/"
+    }
+  },
+  "domains": [
+    {
+      "id": "data-preparation",
+      "name": "机器学习与 AI 的数据准备",
+      "weight": 28,
+      "objectives": [
+        "收集和存储数据。",
+        "执行数据转换、特征工程和预处理。",
+        "验证数据质量并管理偏差。"
+      ]
+    },
+    {
+      "id": "model-development",
+      "name": "机器学习模型与基础模型开发",
+      "weight": 24,
+      "objectives": [
+        "为机器学习与 AI 方案选择合适的建模方法。",
+        "为机器学习与 AI 方案训练、微调和定制模型。",
+        "分析和评估机器学习与 AI 系统的表现。"
+      ]
+    },
+    {
+      "id": "deployment-and-orchestration",
+      "name": "机器学习与 AI 工作流的部署和编排",
+      "weight": 24,
+      "objectives": [
+        "管理不同机器学习与 AI 模型的部署基础设施。",
+        "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+        "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。"
+      ]
+    },
+    {
+      "id": "monitoring-operations-security",
+      "name": "机器学习与 AI 解决方案的运维、监控和安全",
+      "weight": 24,
+      "objectives": [
+        "监控机器学习与 AI 模型的推理和表现。",
+        "优化并管理机器学习与 AI 基础设施的成本与性能。",
+        "保护机器学习与 AI 工作负载和模型端点。"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "data-preparation",
+        "model-development",
+        "deployment-and-orchestration",
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "deployment-and-orchestration",
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "deployment-and-orchestration",
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "model-development",
+        "deployment-and-orchestration"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/07-model-selection",
+      "domains": [
+        "model-development"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/55-batch-and-stream-ingestion",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/56-data-layout-and-vector-stores",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/57-feature-transforms-and-parity",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/58-prepare-documents-and-embeddings",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/59-foundation-model-training-data",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/60-data-quality-leakage-and-bias",
+      "domains": [
+        "data-preparation"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/61-choose-modeling-approaches",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/62-training-and-hyperparameter-tuning",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/63-prompting-and-model-customization",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/64-retrieval-and-embedding-optimization",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/65-model-evaluation-and-registry",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/66-human-and-rag-evaluation",
+      "domains": [
+        "model-development"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/67-inference-modes-and-rollouts",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/68-foundation-model-hosting-and-capacity",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/70-agent-deployment-and-state",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/72-release-gates-for-ml-and-ai",
+      "domains": [
+        "deployment-and-orchestration"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/73-drift-alerts-and-response",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/74-agent-and-foundation-model-observability",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/75-endpoint-scaling-and-training-cost",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/76-agent-token-and-vector-cost",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/77-workload-identity-and-networking",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence",
+      "domains": [
+        "monitoring-operations-security"
+      ],
+      "role": "practice",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/79-operate-an-existing-ml-workflow",
+      "domains": [
+        "data-preparation",
+        "model-development",
+        "deployment-and-orchestration",
+        "monitoring-operations-security"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "phases/02-ml-fundamentals/08-feature-engineering",
+      "label": "特征工程",
+      "reason": "练习只用训练集拟合参数并执行特征转换。"
+    },
+    {
+      "path": "phases/02-ml-fundamentals/09-model-evaluation",
+      "label": "模型评估",
+      "reason": "在设置准入阈值前，先实现分类指标。"
+    },
+    {
+      "path": "phases/11-llm-engineering/10-evaluation",
+      "label": "LLM 评测",
+      "reason": "判断生成回答的质量前，先比较各类评估器。"
+    },
+    {
+      "path": "phases/14-agent-engineering/24-agent-observability-platforms",
+      "label": "agent 可观测性",
+      "reason": "深入查看追踪片段及其关联。"
+    },
+    {
+      "path": "phases/17-infrastructure-and-production/25-security-secrets-audit",
+      "label": "安全、密钥与审计",
+      "reason": "练习管理凭证和审计事件。"
+    },
+    {
+      "path": "phases/18-ethics-safety-alignment/20-bias-representational-harm",
+      "label": "偏差与表征伤害",
+      "reason": "调查总体平均指标可能掩盖的伤害。"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-mla-c02-diagnostic",
+      "kind": "diagnostic",
+      "title": "MLA-C02 路线诊断测验",
+      "timeLimitMinutes": 48,
+      "path": "certifications/aws/assessments/mla-c02/diagnostic.json"
+    },
+    {
+      "id": "aws-mla-c02-mock-01",
+      "kind": "mock",
+      "title": "MLA-C02 测试版等时模拟考试 1",
+      "timeLimitMinutes": 170,
+      "path": "certifications/aws/assessments/mla-c02/mock-01.json"
+    },
+    {
+      "id": "aws-mla-c02-mock-02",
+      "kind": "mock",
+      "title": "MLA-C02 测试版等时模拟考试 2",
+      "timeLimitMinutes": 170,
+      "path": "certifications/aws/assessments/mla-c02/mock-02.json"
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "mla-c02-28-day",
+      "label": "28 天集中复习",
+      "durationDays": 28,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "第 1 周：完成诊断测验，学习 AWS 共享基础课和数据准备。",
+        "第 2 周：训练、调优和评估机器学习模型与基础模型，并记录证据。",
+        "第 3 周：配置部署、编排、运维与安全，开始整理就绪材料。",
+        "第 4 周：完成综合项目，参加测试版等时模拟考试 1，查漏补缺后闭卷完成模拟考试 2。"
+      ]
+    },
+    {
+      "id": "mla-c02-42-day",
+      "label": "42 天稳步练习",
+      "durationDays": 42,
+      "hoursPerWeek": 7,
+      "milestones": [
+        "第 1 周：参加诊断测验，完成 AWS 共享基础课。",
+        "第 2–3 周：准备数据，训练候选模型，评估机器学习模型与基础模型。",
+        "第 4–5 周：部署、编排、监控并落实安全措施，完成综合项目。",
+        "第 6 周：分两天参加两次计时模拟考试，两次考试之间核验补习产物。"
+      ]
+    }
+  ]
+}

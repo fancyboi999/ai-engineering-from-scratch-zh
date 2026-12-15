@@ -1,0 +1,78 @@
+{
+  "lesson": "01-aws-service-glossary",
+  "title": "AWS 服务速查",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "把有名称的评测快照作为对象保存，适合用哪项服务？",
+      "options": [
+        "Amazon ECS",
+        "AWS Lambda",
+        "AWS CloudTrail",
+        "Amazon S3"
+      ],
+      "correct": 3,
+      "explanation": "S3 存储对象；计算和审计服务的职责不同。"
+    },
+    {
+      "stage": "check",
+      "question": "需要针对延迟发出告警，应该用哪项服务？",
+      "options": [
+        "Amazon CloudWatch",
+        "AWS Identity and Access Management",
+        "AWS Security Token Service",
+        "AWS CloudTrail"
+      ],
+      "correct": 0,
+      "explanation": "CloudWatch 提供延迟等运行指标和相应告警。"
+    },
+    {
+      "stage": "check",
+      "question": "要查 API 活动记录，应先了解哪项服务？",
+      "options": [
+        "Amazon Simple Storage Service",
+        "AWS CloudTrail",
+        "Amazon CloudWatch",
+        "Amazon ECS"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail 记录支持的 AWS 活动，但还需核实事件采集配置。"
+    },
+    {
+      "stage": "check",
+      "question": "要编排容器化的后台程序，首选哪项服务？",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon CloudWatch",
+        "Amazon ECS",
+        "Amazon S3"
+      ],
+      "correct": 2,
+      "explanation": "ECS 编排容器任务，其他选项负责存储或提供观测、审计证据。"
+    },
+    {
+      "stage": "post",
+      "question": "需求只写了“存储数据”，你应该怎么做？",
+      "options": [
+        "默认选对象存储",
+        "马上配置存储",
+        "选择容器",
+        "澄清读写模式"
+      ],
+      "correct": 3,
+      "explanation": "存储设计取决于应用将以什么方式读取和写入数据。"
+    },
+    {
+      "stage": "post",
+      "question": "应用既要把数据转成向量，也要运行文本推理，先查哪里？",
+      "options": [
+        "Amazon Bedrock 模型目录",
+        "AWS CloudTrail 事件目录",
+        "Amazon CloudWatch 日志组",
+        "AWS Lambda 事件源"
+      ],
+      "correct": 0,
+      "explanation": "Bedrock 提供托管的基础模型访问能力；仍需核对具体模型支持的能力。"
+    }
+  ]
+}

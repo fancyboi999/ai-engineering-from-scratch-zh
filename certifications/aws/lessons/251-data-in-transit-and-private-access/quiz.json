@@ -1,0 +1,79 @@
+{
+  "lesson": "251-data-in-transit-and-private-access",
+  "title": "传输中的数据与私有访问",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "用哪个条件键拒绝未使用 TLS 的 S3 请求？",
+      "options": [
+        "aws:PrincipalIsAWSService",
+        "aws:SecureTransport",
+        "aws:SourceVpce",
+        "s3:x-amz-acl"
+      ],
+      "correct": 1,
+      "explanation": "在 aws:SecureTransport 为 false 时拒绝请求，就能拒绝明文 HTTP。"
+    },
+    {
+      "stage": "check",
+      "question": "存储桶只能接受经一个指定 VPC 端点发来的请求。如何强制执行？",
+      "options": [
+        "在网关端点上配置安全组",
+        "用存储桶策略拒绝 aws:SourceVpce 不匹配的请求",
+        "为 S3 前缀列表添加路由表条目",
+        "用端点策略允许访问该存储桶"
+      ],
+      "correct": 1,
+      "explanation": "只有存储桶策略能拒绝其他路径发来的请求，单有端点无法做到这一点。"
+    },
+    {
+      "stage": "check",
+      "question": "仅允许访问自有存储桶的端点策略能降低哪种风险？",
+      "options": [
+        "数据被复制到外部存储桶",
+        "未开启 MFA 的用户登录",
+        "请求未使用 TLS 加密",
+        "删除操作期间发生对象丢失"
+      ],
+      "correct": 0,
+      "explanation": "没有这项限制时，端点可能通向任意存储桶，包括由攻击者控制的存储桶。"
+    },
+    {
+      "stage": "check",
+      "question": "在哪里设置应用型负载均衡器侦听器的最低 TLS 版本？",
+      "options": [
+        "VPC 网络 ACL",
+        "日志存储桶的策略",
+        "目标组的健康检查",
+        "侦听器的安全策略"
+      ],
+      "correct": 3,
+      "explanation": "ELB 安全策略规定侦听器允许使用的协议版本和密码套件。"
+    },
+    {
+      "stage": "post",
+      "question": "要求流量一直到后端目标都保持加密，需要改什么？",
+      "options": [
+        "侦听器必须使用端口 80",
+        "ALB 必须面向互联网",
+        "目标组必须使用 HTTPS",
+        "目标必须放在公有子网中"
+      ],
+      "correct": 2,
+      "explanation": "如果目标组不使用加密协议，TLS 连接就会在侦听器处终止。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项服务无需 VPN 即可让用户访问应用，并逐个请求检查设备安全状态？",
+      "options": [
+        "AWS Verified Access",
+        "AWS Site-to-Site VPN 隧道",
+        "AWS Client VPN",
+        "AWS PrivateLink"
+      ],
+      "correct": 0,
+      "explanation": "Verified Access 会对每个应用访问请求评估身份和设备的安全状态。"
+    }
+  ]
+}

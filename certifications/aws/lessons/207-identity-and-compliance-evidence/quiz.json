@@ -1,0 +1,78 @@
+{
+  "lesson": "207-identity-and-compliance-evidence",
+  "title": "身份与合规证据",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪项记录可以显示谁调用受支持的 API 修改了训练数据存储桶的策略？",
+      "options": [
+        "Amazon Inspector 覆盖范围",
+        "AWS CloudTrail 事件历史",
+        "AWS Config 规则状态",
+        "Security Hub 控制项评分"
+      ],
+      "correct": 1,
+      "explanation": "CloudTrail 会为受支持的事件记录 API 活动及其相关上下文。"
+    },
+    {
+      "stage": "check",
+      "question": "服务控制策略的作用是什么？",
+      "options": [
+        "默认授予应用访问权限",
+        "给工作负载角色签发凭证",
+        "限制成员账户内的权限",
+        "跨区域复制所有 IAM 用户"
+      ],
+      "correct": 2,
+      "explanation": "SCP 给适用的成员账户主体设定权限上限，本身不授予访问权。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务能对照配置规则评估资源？",
+      "options": [
+        "AWS Backup",
+        "AWS Health Dashboard",
+        "AWS Step Functions",
+        "AWS Config"
+      ],
+      "correct": 3,
+      "explanation": "Config 规则会将记录的资源配置与预期的控制策略进行对照。"
+    },
+    {
+      "stage": "check",
+      "question": "哪项服务可以针对受支持的资源发现外部访问权限？",
+      "options": [
+        "IAM Access Analyzer",
+        "EC2 Image Builder",
+        "Amazon CloudFront",
+        "AWS Cost Explorer"
+      ],
+      "correct": 0,
+      "explanation": "已配置的信任区域决定了受支持的外部访问是否会触发相应的发现。"
+    },
+    {
+      "stage": "post",
+      "question": "哪项服务能在 S3 中查找敏感数据？",
+      "options": [
+        "AWS Systems Manager",
+        "Amazon Macie",
+        "AWS CloudTrail",
+        "Amazon Inspector"
+      ],
+      "correct": 1,
+      "explanation": "Macie 能对 S3 中的数据分类；Inspector 主要评估受支持工作负载的漏洞。"
+    },
+    {
+      "stage": "post",
+      "question": "一条规则在 15:00 首次报告不合规。能稳妥得出什么结论？",
+      "options": [
+        "执行主体是外部攻击者",
+        "账户中的全部资源都受到影响",
+        "该控制项被报告为不合规",
+        "事故恰好在 15:00 开始"
+      ],
+      "correct": 2,
+      "explanation": "这一发现只能说明评估时的合规状态，不能确定因果关系、执行主体或完整影响范围。"
+    }
+  ]
+}

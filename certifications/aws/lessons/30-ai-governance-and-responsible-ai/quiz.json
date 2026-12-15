@@ -1,0 +1,78 @@
+{
+  "lesson": "30-ai-governance-and-responsible-ai",
+  "title": "治理生成式 AI 系统，践行负责任的 AI",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "AWS 在哪里介绍自家 AI 服务的预期用途和局限性？",
+      "options": [
+        "AWS Pricing Calculator",
+        "Service Quotas",
+        "Trusted Advisor",
+        "AI 服务卡（AI Service Cards）"
+      ],
+      "correct": 3,
+      "explanation": "AI 服务卡会说明服务的预期用途、使用局限，以及 AWS 在负责任 AI 方面做出的具体设计选择。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个服务能持续记录资源配置变化，并根据合规规则进行评估？",
+      "options": [
+        "AWS Config",
+        "AWS Amplify",
+        "Amazon SQS",
+        "Amazon Bedrock Flows"
+      ],
+      "correct": 0,
+      "explanation": "AWS Config 能追踪资源配置的历史变化，并依据设定的规则检查资源配置是否符合要求。"
+    },
+    {
+      "stage": "check",
+      "question": "总分通过了门槛，某个客户群体的得分却低得多。这暴露了什么问题？",
+      "options": [
+        "限流问题",
+        "公平性差距",
+        "缓存缺陷",
+        "KMS 密钥错误"
+      ],
+      "correct": 1,
+      "explanation": "只看汇总分数可能掩盖不同客户群体间的表现差异。按群体分别评估，可以揭示潜在的公平性问题。"
+    },
+    {
+      "stage": "check",
+      "question": "SageMaker 的哪项功能可以记录模型的预期用途、风险评级和评估结果？",
+      "options": [
+        "Data Wrangler",
+        "Ground Truth",
+        "Model Cards",
+        "Feature Store"
+      ],
+      "correct": 2,
+      "explanation": "SageMaker Model Cards 用模型卡记录模型的用途、风险评级和评估结果，便于后续审查。"
+    },
+    {
+      "stage": "post",
+      "question": "对于依据资料回答问题的助手，哪种做法有助于提升透明度？",
+      "options": [
+        "为节约 token 而删除所有资料引用",
+        "隐藏模型名称",
+        "关闭日志记录",
+        "展示来源并说明使用了 AI"
+      ],
+      "correct": 3,
+      "explanation": "列出引用来源并说明哪些内容由 AI 生成，用户就能自行核查依据，判断是否应该信任这份回答。"
+    },
+    {
+      "stage": "post",
+      "question": "对于一条过去的请求，哪种记录能解释当时的回答是如何产生的？",
+      "options": [
+        "包含版本号的沿袭记录",
+        "S3 清单报告",
+        "导出的 VPC 流日志",
+        "月度成本报告"
+      ],
+      "correct": 0,
+      "explanation": "沿袭记录能将每个回答与生成它时所使用的版本和数据关联起来，方便日后追溯具体的生成过程。"
+    }
+  ]
+}

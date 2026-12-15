@@ -1,0 +1,79 @@
+{
+  "lesson": "44-generative-ai-fundamentals",
+  "title": "token、上下文与基础模型",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪种表示支持向量相似度搜索？",
+      "options": [
+        "嵌入向量",
+        "账单记录",
+        "审计事件",
+        "真实标签"
+      ],
+      "correct": 0,
+      "explanation": "嵌入把输入转成数值向量，便于计算不同输入之间的相似程度。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 1 的输入（window = 8000; instructions = 500; evidence = 6000; output = 1000），「剩余 token 数」应显示什么？",
+      "options": [
+        "-200",
+        "400",
+        "500",
+        "-500"
+      ],
+      "correct": 2,
+      "explanation": "按实验规则，这组输入会返回 500。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "check",
+      "question": "什么是 token？",
+      "options": [
+        "实测推理时间的平均值",
+        "访问资源所需的权限",
+        "AWS 发布的服务角色",
+        "模型输入或输出的单位"
+      ],
+      "correct": 3,
+      "explanation": "分词器把文本等材料拆成模型处理的单位，每个单位并不一定对应一个词。"
+    },
+    {
+      "stage": "check",
+      "question": "按样例 2 的输入（window = 8000; instructions = 500; evidence = 6500; output = 1000），「剩余 token 数」应显示什么？",
+      "options": [
+        "-500",
+        "400",
+        "500",
+        "0"
+      ],
+      "correct": 3,
+      "explanation": "按实验规则，这组输入会返回 0。与表中其他样例对比，找出哪个输入改变了决策。"
+    },
+    {
+      "stage": "post",
+      "question": "发送很长的 prompt 前，应该预留什么？",
+      "options": [
+        "第二个访问角色",
+        "所需输出的空间",
+        "新的治理负责人",
+        "更大的训练集"
+      ],
+      "correct": 1,
+      "explanation": "简单的共享预算扣除所有输入后，仍须为预计生成的输出留足空间。"
+    },
+    {
+      "stage": "post",
+      "question": "按样例 5 的输入（window = 2000; instructions = 900; evidence = 800; output = 500），「剩余 token 数」应显示什么？",
+      "options": [
+        "400",
+        "-200",
+        "-500",
+        "500"
+      ],
+      "correct": 1,
+      "explanation": "按实验规则，这组输入会返回 -200。与表中其他样例对比，找出哪个输入改变了决策。"
+    }
+  ]
+}

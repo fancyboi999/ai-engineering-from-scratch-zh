@@ -1,0 +1,1020 @@
+{
+  "id": "google-pde-mock-01",
+  "version": 1,
+  "track": "google-pde",
+  "kind": "mock",
+  "title": "Professional Data Engineer 全真模拟考试",
+  "timeLimitMinutes": 120,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pde-mock-001",
+      "domain": "design",
+      "objective": "确保安全与合规",
+      "type": "single",
+      "prompt": "临床模型评估人员只需查看一家诊所的质量指标，不得看到患者姓名或查询源记录。哪种设计合适？",
+      "options": [
+        "授予数据集查看者权限，在 Looker 中隐藏字段",
+        "把源记录复制到广泛共享的项目",
+        "用授权视图限定可见的行和列",
+        "换第二把密钥加密同一批原始数据"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "授权视图能限制评估人员可读的数据范围，但不能同时给他们源表权限。仅在看板中隐藏字段，挡不住有数据集权限的人直接查询。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-002",
+      "domain": "design",
+      "objective": "确保安全与合规",
+      "type": "single",
+      "prompt": "反欺诈训练合同要求可识别个人身份的记录仅存放在欧盟。训练数仓在欧盟，但工作节点把重试副本导出到了区外。应怎样整改？",
+      "options": [
+        "用平台管理的密钥加密重试文件",
+        "为分析师单独预留 BI 容量",
+        "只把最终报表迁到获批区域",
+        "暂存和重试副本也要限制地域"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "数据驻留要求既适用于最终表，也适用于中间副本，加密或增加容量不能改变存放地点。应盘点正常流程与异常流程的所有写入位置，包括工作节点的输出和临时导出文件。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-003",
+      "domain": "design",
+      "objective": "确保安全与合规",
+      "type": "multiple",
+      "prompt": "标注团队和模型评估团队共用数仓数据集，但允许访问的范围不同。审批前应要求做哪两项检查？",
+      "options": [
+        "检查实际权限，包括继承角色",
+        "用各方身份分别测试允许和禁止的读取",
+        "检查数据接入清单里的文件大小",
+        "测量转换任务的冷启动时间"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "既要检查实际生效的权限，也要模拟各身份发起应被拒绝的读取。只看纸面配置或直接授权，会漏掉通过群组或上级策略继承的权限。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-004",
+      "domain": "design",
+      "objective": "保障可靠性和数据保真度",
+      "type": "single",
+      "prompt": "错误的特征转换很快破坏了训练表和跨区域副本。哪项演练能帮助应对此类故障？",
+      "options": [
+        "为生产环境再做一份同步副本",
+        "在备用库上重试这次错误转换",
+        "提高现有副本的并发度",
+        "还原并核对较早的隔离备份"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "复制也会传播错误。应从隔离保存、已知正确的历史版本做恢复演练。切换到恢复副本前，既要核对总量，也要确认下游能正常查询。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-005",
+      "domain": "design",
+      "objective": "保障可靠性和数据保真度",
+      "type": "single",
+      "prompt": "推荐特征的隔离恢复耗时 25 分钟，丢失了 20 分钟的变更。恢复时间目标（RTO）为 30 分钟，恢复点目标（RPO）为 10 分钟。结果如何？",
+      "options": [
+        "恢复时间达标，恢复点不达标",
+        "因为用了还原操作，两个目标都未达标",
+        "服务可用，两个目标都达标",
+        "恢复点达标，恢复时间不达标"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "25 分钟的恢复耗时没有超限，但丢失的 20 分钟数据超过允许的 10 分钟。应按事故发生时刻和恢复数据的截止时间计算损失，不能用恢复耗时代替。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-006",
+      "domain": "design",
+      "objective": "保障可靠性和数据保真度",
+      "type": "single",
+      "prompt": "结账时要一起提交购买记录并扣减库存，数仓可以延迟一小时更新。哪种约定符合要求？",
+      "options": [
+        "结账允许延迟一致，报表不允许延迟",
+        "两条路径都只要求最终一致",
+        "结账写入必须原子完成，报表允许延迟",
+        "要求看板立即更新，结账只完成一部分也可以"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "购买记录和库存变化要么一起成功，要么一起失败，才能保持业务一致。分析报表允许延迟接入数据，它的可见时限与结账事务的原子性是两回事。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-007",
+      "domain": "design",
+      "objective": "兼顾灵活性和可移植性",
+      "type": "single",
+      "prompt": "团队可能在另一家云服务商处重新训练模型，需要在那里复现数仓特征快照。哪项准备能降低迁移风险？",
+      "options": [
+        "只保存界面截图和最新的数据结构图",
+        "用通用格式导出并记录语义依赖",
+        "要求目标环境共用生产 IAM 角色",
+        "把已有文件格式改成私有编码"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "通用数据格式配合 SQL、元数据和策略依赖说明，能帮助其他团队复现结果。除了表结构，还需记录指标定义和数据血缘，单拷文件无法还原业务含义。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-mock-008",
+      "domain": "design",
+      "objective": "设计数据迁移方案",
+      "type": "single",
+      "prompt": "迁移事务数据库时，要尽量缩短停止写入的时间。操作顺序该怎样安排？",
+      "options": [
+        "停止 CDC，追平文件后再记录偏移量",
+        "先切换读写，再比较旧日志",
+        "导出最新记录，切换后再启动 CDC",
+        "建立快照、应用增量、阻断旧端写入、对账、切换"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "一致性快照配合增量重放，可以补齐复制期间的写入。应明确快照的日志位点，最后阻止旧端继续写入，确认目标端追到最后一笔已确认的写入，对账后再切换。",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-009",
+      "domain": "design",
+      "objective": "设计数据迁移方案",
+      "type": "single",
+      "prompt": "迁移后的目标系统已经接受了客户写入，现在必须回滚。最需要补充哪项证据？",
+      "options": [
+        "原 DNS 记录的 TTL 保持不变",
+        "此前从源端导出的数据经过压缩和加密",
+        "新旧系统都没换更大的数据库实例",
+        "新系统已确认的写入能逐笔核对并补回"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "回到旧系统前，必须处理切换后新系统已经接受的提交。只还原先前的基线或改回 DNS，会丢失客户在新系统提交的订单。",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-010",
+      "domain": "design",
+      "objective": "设计数据迁移方案",
+      "type": "multiple",
+      "prompt": "需要迁移一批不可变的已标注音频，以及一张持续更新的标注状态表。哪两种方式能分别满足需求？",
+      "options": [
+        "对不可变的归档数据采用批量迁移",
+        "把报表摘录当作两类数据的权威来源",
+        "在快照基础上按顺序应用变更流",
+        "复制期间始终停止两类工作负载"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "不再变化的历史音频适合批量搬迁，不必实时捕获变更。持续写入的状态表则需按顺序重放每次变化，并明确最后切换的边界。",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-011",
+      "domain": "design",
+      "objective": "设计数据迁移方案",
+      "type": "single",
+      "prompt": "在同一个复制位点，客户数和总金额都相符。按键逐项核对还能发现哪种缺陷？",
+      "options": [
+        "导出文件的压缩率降低",
+        "工作节点日志的保留期延长",
+        "目标项目的计费方式变化",
+        "两位客户的余额错误恰好相互抵消"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "一位客户多记、另一位少记，总额仍可能正确，但两人的余额都错了。还应核对完整的键集合，防止多出一条记录恰好抵消缺失的一条。",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-mock-012",
+      "domain": "ingest",
+      "objective": "规划数据流水线",
+      "type": "single",
+      "prompt": "分类器训练数据中，每个标注团队各提供一个对象。有团队重新提交后，怎样让重跑仍使用原来的输入？",
+      "options": [
+        "读取上次重跑后修改过的所有对象",
+        "向报表任务索取最新的表 ID",
+        "按清单读取已锁定的对象代次",
+        "读取每个同名对象的最新版"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对象代次（generation）能确定训练实际使用的版本，同名文件可能已经换了内容。主动更正数据时应另建清单，而不是改写上次训练的输入定义。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-013",
+      "domain": "ingest",
+      "objective": "规划数据流水线",
+      "type": "multiple",
+      "prompt": "加载训练数据集时，无法解密包含标签的暂存对象。应优先核实哪两件事？",
+      "options": [
+        "数仓分析师使用的报表主题",
+        "实际执行加载操作的身份",
+        "执行身份是否有权使用对应的密钥",
+        "该批次是否分配了较长的分区名"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "应针对失败操作实际使用的服务身份和密钥检查权限。要找准源对象使用的那把 KMS 密钥，其他密钥的使用权限不能授权这次读取。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-014",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "模型团队偶尔构建训练语料，希望复用现有的 Spark 分词器和依赖。应先评估哪项方案？",
+      "options": [
+        "用 Dataproc 运行合适的 Spark 模式",
+        "使用 BigQuery BI Engine 加速看板",
+        "延长 Pub/Sub 消息保留时间",
+        "给 Cloud Storage 设置生命周期转换规则"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dataproc 支持 Spark，应先验证依赖是否兼容，不必默认重写。任务无需常驻工作节点时，可比较兼容的无服务器批处理和临时集群方案。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-015",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "分析师用 BigQuery SQL 构建有依赖关系的特征表和评估表，还需要托管的数据断言检查。哪项合适？",
+      "options": [
+        "用 Dataform 管理 BigQuery 转换",
+        "用 Transfer Appliance 编排模型",
+        "用 Cloud Logging 发布维度模型",
+        "用 Cloud NAT 调度相互依赖的查询"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Dataform 可托管 BigQuery 中的 SQL 转换和断言检查。日志或网络路由服务既不能管理数仓任务依赖图，也无法验证输出是否符合要求。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-016",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "上游给推理日志新增了字段，有时还把 token 数写成字符串。怎样既保留修复机会，又不发布错误值？",
+      "options": [
+        "立即把有变化的字段填成零",
+        "丢掉所有元数据不符合预期的记录",
+        "入仓前取消数据结构检查",
+        "隔离类型错误并保留来源版本"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "保留原版本并明确标出类型错误，方便审核结构变更或修正数据。若把无效值悄悄补成零，即使行数看似正常，收入等汇总指标也可能出错。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-017",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "接入数据时，负责补充信息的模型偶尔返回格式错误的属性。怎样保护下游的权威字段？",
+      "options": [
+        "只要 prompt 有版本号就接受全部回答",
+        "把生成字段直接保存为已核实的事实",
+        "发布前校验结构化输出",
+        "重复推理，直到返回足够长的回答"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "管理 prompt 版本还不够，应校验回复是否符合约定，将未解决的结果隔离或转交处理。记录输入和模型版本，便于追溯并在审核后重新处理。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-018",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "一次推荐交互发生在 UTC 23:59，次日 00:02 才进入流水线。流水线按 UTC 自然日划窗，前一天的窗口仍允许迟到数据进入。应怎样处理？",
+      "options": [
+        "按事件时间更新前一天的窗口",
+        "把所有历史观测都移到报表日期",
+        "按接收时间增加当天计数",
+        "丢弃从新连接发送的全部记录"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "该事件在 UTC 前一天发生，仍处在允许迟到的期限内，应更新前一天的窗口。按接收时间统计会把它错算到第二天。",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-019",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "构建推荐特征时，某个热门商品键拖慢了一个流式工作节点。计数可以合并，值得评估哪种改动？",
+      "options": [
+        "把其他客户数据也写到这个键下",
+        "最终分组前分散执行可合并的计算",
+        "只延长订阅的消息保留期限",
+        "将输出表的生命周期策略设为 Archive"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "在业务含义允许时，先把热点键拆开做局部聚合，再合并计数，可以缓解负载倾斜。延长保留期也许能减少延迟期间的数据损失，却分摊不了热点键上的工作量。",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-020",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "multiple",
+      "prompt": "推荐特征的写入端多次保存了同一窗口的累计总数，离线训练把这些值重复相加。应配合采取哪两项修改？",
+      "options": [
+        "把旧事件重新分配到最近的处理日",
+        "只保留或查询最新修订版",
+        "用时间窗口和稳定的分组标识作为输出键",
+        "按接入数据的工作节点身份分组"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "以窗口和业务分组唯一定位记录，再只取最新版本，能避免多次累加同一窗口的累计值。工作节点是重试时可能变化的实现细节，不能代替业务键。",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-021",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "向量嵌入服务商可能在外部写入已经提交后重试请求。怎样保证重复调用安全？",
+      "options": [
+        "关闭工作节点对重复记录 ID 的日志",
+        "在该端点使用幂等键",
+        "清空最近一个窗口的所有事件",
+        "给上游传输代理增加 CPU"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "幂等性要在实际写入的端点落实，单靠工作节点或传输层的保证不够。即使调用方超时重试，端点也必须把相同的键识别为同一次操作。",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-022",
+      "domain": "ingest",
+      "objective": "部署数据流水线并投入运行",
+      "type": "single",
+      "prompt": "检查失败，暂存区留下了部分评估记录。怎样重试才不会影响模型评估人员？",
+      "options": [
+        "重试前公开暂存记录以便排查",
+        "让使用方改查只加载了一部分的暂存表",
+        "按当前本地日期追加缺失的记录",
+        "整个分区通过校验后再发布"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "暂存能让未完成的结果与正式查询入口隔离，只有校验通过后才提交目标分区。重试可以替换同一个分区，但不能把失败尝试的残留数据暴露给使用方。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-023",
+      "domain": "ingest",
+      "objective": "部署数据流水线并投入运行",
+      "type": "single",
+      "prompt": "离线模型评估的数据任务要依次调用一个传输 API 和几项托管查询服务。团队想用无服务器编排，应选哪项？",
+      "options": [
+        "用 Transfer Appliance 重试各步骤",
+        "用 Bigtable 调度流水线",
+        "用 Workflows 编排托管 API 调用",
+        "用 Dataflow 加密传输内容"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Workflows 能协调多项服务调用，但不能取代计算引擎、数仓或存储系统。实际的数据转换仍应交给合适的处理系统，不要塞进编排步骤。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-024",
+      "domain": "ingest",
+      "objective": "部署数据流水线并投入运行",
+      "type": "single",
+      "prompt": "某流水线模板要在共享推理日志输出表中新增一列，多个评估任务都要读取这张表。哪项发布控制能保护下游？",
+      "options": [
+        "查看工作节点在线时长后批准发布",
+        "部署时选择最新的模板依赖",
+        "给 CI 身份授予生产项目所有者角色",
+        "先用固定测试样本检查接口约定是否兼容"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "发布修改后的模板前，应验证表结构兼容性和预期输出。工作节点运行得再久，也不能说明现有读取程序仍能按原来的约定使用新输出。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-mock-025",
+      "domain": "store",
+      "objective": "选择存储系统",
+      "type": "single",
+      "prompt": "在线推理要按账户键高吞吐地读取特征，不需要关系表关联。团队应对哪项服务做基准测试？",
+      "options": [
+        "记录接入元数据的 Dataplex 目录",
+        "配置 Archive 生命周期规则的 Cloud Storage",
+        "用行键分散负载的 Bigtable",
+        "采用每日批量查询优先级的 BigQuery"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Bigtable 适合低延迟、大量按键读取，但行键设计需经真实负载验证。要测试有代表性的键分布和峰值并发，不能只测均匀间隔的请求。",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-026",
+      "domain": "store",
+      "objective": "选择存储系统",
+      "type": "single",
+      "prompt": "全球订单系统需要在多条相关记录之间执行关系型更新，并且大规模运行时仍要保持强一致。哪项服务最合适？",
+      "options": [
+        "设有淘汰阈值的 Memorystore",
+        "提供授权数据集视图的 BigQuery",
+        "使用单调有序键的 Bigtable",
+        "配置适当的 Spanner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Spanner 专为可扩展的关系型事务设计。缓存不能作为权威的关系型事务写入点，分析视图也无法承担订单事务，其他方案对应不同的访问模式。",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-027",
+      "domain": "store",
+      "objective": "选择存储系统",
+      "type": "multiple",
+      "prompt": "语音模型评估用的原始音频在前 15 天每天读取，之后仍要保留但很少访问。决定何时转换存储类别时，应看哪两项？",
+      "options": [
+        "目录所有者资料中的字段数",
+        "转换前后的实际读取规律",
+        "所有报表查询的平均任务标签数",
+        "最短存储期限和数据取回费用"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "存储成本取决于实际访问和保留情况，不能只看冷存储每字节价格低。前期频繁读取时可能更适合热存储，等进入长期保留阶段再转冷。",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-028",
+      "domain": "store",
+      "objective": "选择存储系统",
+      "type": "single",
+      "prompt": "一个兼容 PostgreSQL 的应用只需常规关系查询，读写负载适中。最简单、值得先做基准测试的托管方案是什么？",
+      "options": [
+        "Cloud SQL for PostgreSQL",
+        "用 Memorystore 保存持久账本",
+        "用于集群分析的 BigQuery",
+        "运行 Hadoop 工作负载的 Dataproc"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cloud SQL 可托管常规 PostgreSQL，这个场景不需要更换数据模型。决定托管实例规格前，还应核实所需扩展和恢复要求。",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-mock-029",
+      "domain": "store",
+      "objective": "规划数据仓库的使用",
+      "type": "single",
+      "prompt": "数仓规定每一行表示一条订单明细。哪种唯一性断言符合这一粒度？",
+      "options": [
+        "订单号与明细行号的组合",
+        "接入任务和分区大小的组合",
+        "全数仓仅按商品类别判断",
+        "配送日期和市场的组合"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "组合业务键可以定位订单中的一条明细，只用订单号会误拒有多条明细的正常订单。补充维度信息后应再次检查粒度，避免关联操作悄悄增加行数。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-030",
+      "domain": "store",
+      "objective": "规划数据仓库的使用",
+      "type": "single",
+      "prompt": "分析师经常先筛选最近几天的交易，再按某个只占少量记录的商户过滤。首先应测试哪种设计？",
+      "options": [
+        "按日期分区，按商户聚簇",
+        "按商户分区，随机聚簇",
+        "更改暂存前缀，表布局不变",
+        "按日期聚簇，给视图加新标签"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "应在典型负载下测试按日期裁剪分区、按商户过滤条件跳过无关数据块的效果。按商户实际出现的频率测量扫描字节数和延迟，再判断布局是否有效。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-031",
+      "domain": "store",
+      "objective": "规划数据仓库的使用",
+      "type": "single",
+      "prompt": "商品名称会变化，历史报表要显示下单时的名称。应如何关联商品维度表？",
+      "options": [
+        "匹配商品键和最新接入时间戳",
+        "仅按商品类别关联全部历史记录",
+        "按商品键和下单时有效期匹配",
+        "匹配同一键的全部历史记录"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "按下单时点关联，能选中当时有效的维度版本，避免同一事实匹配多个版本。还要检查有效区间是否重叠，否则仍可能匹配两行。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-032",
+      "domain": "store",
+      "objective": "使用数据湖",
+      "type": "single",
+      "prompt": "多个引擎要在统一管控下访问训练和评估数据湖中的文件。团队应评估哪种方案？",
+      "options": [
+        "公开存储桶，省去读取权限管理",
+        "使用支持相应数据格式且限定权限的 BigLake 表",
+        "用常驻数据库实例保存唯一副本",
+        "用报表缓存保存完整的原始数据集"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "BigLake 能管控受支持的外部数据湖访问，无需将数据公开。应先确认所用引擎、文件格式和连接身份是否支持，再决定能否共用访问策略。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-033",
+      "domain": "store",
+      "objective": "设计数据平台方案",
+      "type": "single",
+      "prompt": "每个产品域各自负责一项训练数据产品，但模型团队找不到负责人，也查不清输入来源。平台应改进什么？",
+      "options": [
+        "给每个报表使用者各建一份术语表",
+        "只把血缘信息存在各个工作节点的本地磁盘",
+        "统一要求在目录中登记负责人和数据血缘",
+        "赋予所有域对每个原始存储桶的广泛权限"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "各域可以分别负责数据，同时遵循统一的发现和治理标准，不必开放全局写权限。资产或负责人应当可搜索，但数据位置管理和访问审批仍应独立进行。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-034",
+      "domain": "store",
+      "objective": "设计数据平台方案",
+      "type": "single",
+      "prompt": "团队把受限制的 prompt 档案登记到目录中。评估人员能看到元数据，却不能读取 prompt。这说明什么？",
+      "options": [
+        "目录元数据总能反映行级访问策略",
+        "每个目录条目都必须附带表访问权",
+        "分析师应该借用服务所有者的密钥",
+        "发现数据和获准访问数据是两回事"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "能看见元数据不代表有权读取底层记录。分析师可通过目录找到负责人，按数据授权流程申请访问，不会因此自动取得原始数据。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-mock-035",
+      "domain": "analyze",
+      "objective": "为可视化准备数据",
+      "type": "single",
+      "prompt": "模型质量看板只筛选一天的数据，却扫描了推理日志的所有分区。第一步该查什么？",
+      "options": [
+        "查看过滤条件和实际处理的字节数",
+        "先修改数据保留期，再看 SQL",
+        "更换图表主题和导出格式",
+        "不比较查询计划，直接增加槽位"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "扩容前应先确认过滤条件是否支持分区裁剪，并测量处理字节数。若问题出在分区条件，增加槽位也不会减少扫描量。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-036",
+      "domain": "analyze",
+      "objective": "为可视化准备数据",
+      "type": "single",
+      "prompt": "一项满足条件的评估汇总被反复查询，只有源数据更新时结果才变化。如何减少重复计算？",
+      "options": [
+        "评估 BigQuery 物化视图",
+        "每天复制一次报表界面",
+        "延长原始日志对象的保留期",
+        "扩大源数据的开放范围"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "物化视图可复用计算结果，但要核实支持条件、刷新方式和成本。若 SQL 特性或更新周期不适合物化视图，可对比定时生成的派生表。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-037",
+      "domain": "analyze",
+      "objective": "为可视化准备数据",
+      "type": "multiple",
+      "prompt": "区域评估人员即使知道源表名，也不应通过推理质量看板或其他路径看到原始 prompt。哪两项控制能做到？",
+      "options": [
+        "高峰时段扩大看板缓存",
+        "测试报表使用者确实无法读取源表",
+        "为旧流水线日志设置存储桶生命周期规则",
+        "只通过受管控的接口开放获批字段"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "既要限制查询接口能返回的字段，也要确认无法直接读取源表。仅在界面隐藏字段不够，直接授权和继承权限都可能另外开出读取原始数据的路径。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-038",
+      "domain": "analyze",
+      "objective": "为 AI 与机器学习准备数据",
+      "type": "single",
+      "prompt": "一个欺诈检测数据集把预测后才记录的拒付变更用作特征。应怎样纠正？",
+      "options": [
+        "只要训练前收到变更就纳入",
+        "只关联预测时已经可用的值",
+        "增加结果发生后的训练数据量",
+        "导出特征表前将各类别配平"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "线上模型预测时不可能知道后来的拒付变更。即便训练时字段已经入库，也应按历史预测时点重建输入，避免泄露未来信息。",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-mock-039",
+      "domain": "analyze",
+      "objective": "为 AI 与机器学习准备数据",
+      "type": "single",
+      "prompt": "文档转成向量后，访问权限发生了变化。发布检索服务时有什么要求？",
+      "options": [
+        "先重建所有看板再检查权限",
+        "对这个来源提高向量相似度门槛",
+        "返回片段前核验当前访问权限",
+        "沿用旧权限，直到下一轮训练"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "相似度不等于访问授权。检索时必须按最新权限过滤，包括已经撤销的授权，不能让旧权限仍然生效，使已撤权的文本在过滤前就进入模型。",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-mock-040",
+      "domain": "analyze",
+      "objective": "共享数据",
+      "type": "single",
+      "prompt": "评估数据集发布方希望获批订阅者能查询目录中发布的数据，不必向各团队手动发送导出文件。该用什么？",
+      "options": [
+        "BigQuery 共享和关联数据集",
+        "数仓读者共用一个密码",
+        "每天用邮件附件发送原始表",
+        "不加限制地导出到公开存储桶"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "受管控的发布条目和关联数据集可让订阅者直接查询，而不产生无人管理的副本。应检查订阅者权限和地域限制，而不是公开导出数据。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-041",
+      "domain": "analyze",
+      "objective": "共享数据",
+      "type": "single",
+      "prompt": "团队已能按条件查询受管控的评估视图，现计划每月发送 CSV 导出文件用于训练。还要做什么决定？",
+      "options": [
+        "把数仓查询优先级延伸到 CSV",
+        "为副本单独设置访问和保留规则",
+        "增加原数据集的列数",
+        "仅修改现有视图的列别名"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "下载的副本不再受实时查询策略约束，需要单独管控。应明确接收方离开数仓后可以保留多久、如何再分发，以及何时删除副本。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-mock-042",
+      "domain": "operate",
+      "objective": "优化资源使用",
+      "type": "single",
+      "prompt": "一个兼容的 Spark 任务每天构建训练数据集，允许一定的启动延迟，其他时间集群都闲置。应优先比较哪种方案？",
+      "options": [
+        "为每个流水线阶段配置常驻集群",
+        "按原计划运行更大的常驻集群",
+        "按任务建临时集群或用无服务器批处理",
+        "在每个使用方所在区域部署备用集群"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "闲置时间占大头时，临时或无服务器 Spark 值得评估。应把资源准备时间和减少的闲置时长都算进去，对比经常性总费用与任务完成时间。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-043",
+      "domain": "operate",
+      "objective": "优化资源使用",
+      "type": "single",
+      "prompt": "模型数据团队因为一次评估查询很慢就考虑购买容量。最有帮助的补充证据是什么？",
+      "options": [
+        "今天的备份是否在中午前完成",
+        "典型用量、排队时间及费用",
+        "编辑偏好的看板主题",
+        "源存储桶上的标签数量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "容量决策要依据典型负载和实际资源竞争，不能只看一次慢查询。检查代表性时段的利用率和处理字节数，才能判断容量是否真是瓶颈。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-044",
+      "domain": "operate",
+      "objective": "设计可自动执行和重复执行的流程",
+      "type": "single",
+      "prompt": "回填训练数据时，任务写入了今天的特征分区，而不是原先缺失的分区。应怎样修改？",
+      "options": [
+        "不带输入时间戳，再安排一次复制",
+        "把原任务的逻辑时间区间传给写入步骤",
+        "查找输出表中的最新日期",
+        "每次重试都按工作节点的当前时钟写入"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "显式传入原任务的逻辑时间区间，重放才会写到同一目标，不影响其他分区。日后排查时也能据此追溯修复日期所使用的源数据版本。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-045",
+      "domain": "operate",
+      "objective": "设计可自动执行和重复执行的流程",
+      "type": "single",
+      "prompt": "质量检查没有通过，流水线却仍把评估集发布给模型上线任务。需要怎样设计？",
+      "options": [
+        "并行执行所有任务，减少调度延迟",
+        "把输出改到更适合频繁读取的存储类别",
+        "把校验成功设为发布的前置依赖",
+        "反复重试发布，直到上游检查结束"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "DAG 应明确数据何时就绪：相关校验通过前，发布任务不得运行。重试适用于暂时性错误，不能成为上游业务检查仍失败时提前发布的理由。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-046",
+      "domain": "operate",
+      "objective": "按业务需求组织工作负载",
+      "type": "multiple",
+      "prompt": "训练数据回填占用了数仓槽位，时限严格的模型质量报表只能排队。哪两项改动能保护报表？",
+      "options": [
+        "安排回填避开关键高峰，或限制其用量",
+        "把所有分析查询都替换成单点查找",
+        "延长历史数据归档对象的保留期",
+        "视需要为报表分配专用容量"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "隔离容量和有计划地限制回填可以缓解争用，无需改变报表定义。仅仅设置批处理优先级并不意味着容量隔离，还要核实实际分配和运行时段。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-047",
+      "domain": "operate",
+      "objective": "监控流程并排查问题",
+      "type": "single",
+      "prompt": "特征源数据正常到达，但数仓排队时间和槽位用量上升，随后模型未达到数据时效 SLA。下一步最值得查什么？",
+      "options": [
+        "关闭告警并重放所有分区",
+        "对照任务排队和预留容量分配",
+        "给数据读者授予目标表写权限",
+        "重新从源端发起大规模迁移"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "把任务队列和预留容量分配对照，能检验延迟是否来自争用或任务分配。还应核对上游到达时间戳，避免把数据缺失误判为数仓资源竞争。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-048",
+      "domain": "operate",
+      "objective": "监控流程并排查问题",
+      "type": "single",
+      "prompt": "每个推理遥测任务都报告成功，评估表却缺了一个预期市场的数据。缺少什么告警？",
+      "options": [
+        "数仓项目的活跃标签占比",
+        "下游可见的各市场分区覆盖率",
+        "项目中通过身份验证的工作节点数",
+        "基础设施日志的总存储量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "任务成功不能证明业务数据齐全。应监控预期市场和时间范围，并单独发布各分组应有的覆盖范围，才能及时识别只填了一部分的表。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-mock-049",
+      "domain": "operate",
+      "objective": "及时发现故障并减轻影响",
+      "type": "multiple",
+      "prompt": "运维人员修复了两天内损坏的模型训练特征。批准恢复前必须看到哪两项结果？",
+      "options": [
+        "统计下个月计划预留的容量",
+        "确认原损坏表仍有标签",
+        "重放后确认数据时效达标且获授权的用户能读取",
+        "将修复分区与干净的输入数据核对"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "指定范围的数据正确，且目标使用方能按时读到，才算修复成功。还应保存对比时的输入和输出版本，便于审核人员复现发布决定。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations",
+        "certifications/google/lessons/139-data-platform-capstone"
+      ]
+    },
+    {
+      "id": "pde-mock-050",
+      "domain": "operate",
+      "objective": "及时发现故障并减轻影响",
+      "type": "single",
+      "prompt": "系统支持区域故障切换，但推理日志数据集已损坏，错误写入也已复制到其他区域。此时最重要的恢复路径是什么？",
+      "options": [
+        "扩大看板容量，掩盖下游问题",
+        "恢复干净版本，验证后再切换",
+        "立即切换到已同步错误的副本",
+        "恢复前丢弃所有较旧版本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "故障切换解决不可用问题，不能修复已经传播的逻辑错误。应恢复经独立验证的干净版本，完成对账并实际用下游身份读取。跨区域可用不代表数据完整。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    }
+  ]
+}

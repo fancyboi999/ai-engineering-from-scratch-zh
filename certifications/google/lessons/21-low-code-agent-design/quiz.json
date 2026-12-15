@@ -1,0 +1,78 @@
+{
+  "lesson": "21-low-code-agent-design",
+  "title": "用 Workflow Builder 和 CX Agent Studio 设计低代码 agent",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "低代码客服 agent 为什么要用页面和转移路由，而不只用一段系统 prompt？",
+      "options": [
+        "单条 prompt 无法连接企业数据存储区",
+        "有路由就无需系统指令或引用约束",
+        "页面会给后端 webhook 授予项目编辑权限",
+        "由流程而非模型强制检查顺序和必填参数"
+      ],
+      "correct": 3,
+      "explanation": "页面和路由让验单等先决条件成为硬约束，用户再怎么引导对话也不能跳过。"
+    },
+    {
+      "stage": "check",
+      "question": "哪种低代码工具适合支持语音、聊天和转人工的退货流程？",
+      "options": [
+        "Customer Experience Agent Studio（CX Agent Studio）",
+        "Memorystore for Redis 手动配置会话键的过期时间",
+        "Cloud Trace 搭配自定义 OpenTelemetry span 追踪 webhook",
+        "BigQuery 定时查询和 SQL 存储过程"
+      ],
+      "correct": 0,
+      "explanation": "CX Agent Studio 面向客户对话，支持逐轮换页、参数收集、事件处理和人工接手。"
+    },
+    {
+      "stage": "check",
+      "question": "CX Agent Studio 的资格检查 webhook 连续超时两次。怎样防止死循环？",
+      "options": [
+        "把控制台模板从少样本改为零样本",
+        "给工具错误设重试上限，超限转人工",
+        "加长系统指令，提示模型遇错耐心等待",
+        "调用工具前取消验证页上的必填参数要求"
+      ],
+      "correct": 1,
+      "explanation": "工具错误或意图未匹配时，有限重试加人工兜底能确保流程退出。"
+    },
+    {
+      "stage": "check",
+      "question": "何时应给 Workflow Builder 控制台中的 prompt 模板添加少样本示例？",
+      "options": [
+        "准备把确定的路由条件改成自然语言指令",
+        "当前页没有必填参数，也不涉及后续分流",
+        "边界案例的分流类别或输出格式不稳定",
+        "想跳过内部 API 的身份权限检查"
+      ],
+      "correct": 2,
+      "explanation": "示例能稳定分类边界和输出结构，状态转移仍由流程图负责。"
+    },
+    {
+      "stage": "post",
+      "question": "Gemini Enterprise Workflow Builder 原来叫什么？",
+      "options": [
+        "Model Garden Studio",
+        "Vertex AI Pipelines",
+        "Cloud Endpoints",
+        "Agent Designer"
+      ],
+      "correct": 3,
+      "explanation": "Professional Agentic Architect 考试指南将 Agent Designer 列为它的旧名。"
+    },
+    {
+      "stage": "post",
+      "question": "团队需要用 Python 自定义多 agent A2A 协商，并动态发现工具。应如何设计？",
+      "options": [
+        "用 ADK 代替低代码工具，编写自定义编排逻辑",
+        "停用事件处理器，无限重试子 agent 调用",
+        "在 Workflow Builder 里不断嵌套页面",
+        "把协商规则全写进一段少样本 prompt"
+      ],
+      "correct": 0,
+      "explanation": "托管连接器和标准状态适合低代码，自定义 A2A 协议和复杂 Python 循环更适合 ADK。"
+    }
+  ]
+}

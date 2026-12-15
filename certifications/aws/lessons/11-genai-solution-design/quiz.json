@@ -1,0 +1,78 @@
+{
+  "lesson": "11-genai-solution-design",
+  "title": "从需求出发设计生成式 AI 解决方案",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "专业级场景题里，几种设计本来都可行，往往是哪类要求决定最终选择？",
+      "options": [
+        "运行约束",
+        "偏好的 SDK 编程语言",
+        "回答的输出格式",
+        "界面开发框架"
+      ],
+      "correct": 0,
+      "explanation": "有些设计虽然功能上可行，但无法满足延迟、成本、数据分类或数据驻留方面的运行约束，因此会被排除。"
+    },
+    {
+      "stage": "check",
+      "question": "一份设计加入了向量存储，却没有任何需求用得上它。合适的评审意见是什么？",
+      "options": [
+        "所有 Bedrock 应用都必须配备它",
+        "这是没有需求依据的复杂度，应移除",
+        "它可以提高可持续性",
+        "它可以满足数据驻留要求"
+      ],
+      "correct": 1,
+      "explanation": "如果一项决定对应不上任何需求或约束，它就会增加成本和运维工作，却没有明确说明能带来什么好处。"
+    },
+    {
+      "stage": "check",
+      "question": "怎样才能让概念验证提供证据，而不只是一次演示？",
+      "options": [
+        "使用当前可用的最大模型",
+        "保存一份屏幕录像",
+        "固定评估集、对照基线和通过门槛",
+        "由专家挑出几个表现出色的示例回答"
+      ],
+      "correct": 2,
+      "explanation": "在固定评估集上与基线比较，再依照事先设定的门槛判断是否达标，才能客观地决定方案是否可行。"
+    },
+    {
+      "stage": "check",
+      "question": "理赔数据需要保密，传至 Bedrock 时不得经过公网。应采取哪种措施？",
+      "options": [
+        "CloudFront 分配",
+        "公开的 API 密钥",
+        "S3 静态网站",
+        "接口型 VPC 端点"
+      ],
+      "correct": 3,
+      "explanation": "接口型 VPC 端点通过 AWS PrivateLink 将从 VPC 发往 Bedrock 的流量留在 AWS 网络内，不必经过公网。"
+    },
+    {
+      "stage": "post",
+      "question": "哪个框架能针对生成式 AI 工作负载逐项审查架构支柱？",
+      "options": [
+        "Generative AI Lens",
+        "AWS Organizations 服务控制策略",
+        "AWS Pricing Calculator",
+        "AWS Cloud Adoption Framework"
+      ],
+      "correct": 0,
+      "explanation": "Well-Architected 框架的 Generative AI Lens 将六大架构支柱应用到生成式 AI 工作负载，支持逐项评审。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么要用 Converse API 进行概念验证？",
+      "options": [
+        "无需支付 token 费用",
+        "更换模型时无需修改代码",
+        "它是 Bedrock 唯一支持流式传输的 API",
+        "可以关闭限流"
+      ],
+      "correct": 1,
+      "explanation": "Converse API 为不同模型提供一致的请求结构。因此在支持的候选模型之间切换时，改配置就够了。"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ phases/
 certifications/<program>/
   program.json                # 项目声明、核验日期、官方链接
   tracks/*.json               # 考试蓝图、路线和学习计划
-  lessons/NN-slug/            # 认证课程
+  lessons/NN-slug/            # 认证课程，也允许三位数字编号
   assessments/<exam-code>/    # 诊断和完整模拟题
 glossary/terms.md              # 术语表唯一数据源
 site/                          # 静态页面与构建器
@@ -48,7 +48,7 @@ scripts/                       # 审计和构建工具
 5. 不使用外部 LLM API 做翻译；不提交考题泄露内容、机密题目或包过承诺。
 6. 代码保持 stdlib-first，不为满足形式而伪造 provider API 集成。
 7. 不直接 push `main`；所有更改走 PR。
-8. 不提交构建产物 `site/sitemap.xml`、`site/llms.txt`、`site/build-meta.js`、`site/certification-data.js`、`site/lessons/`。
+8. 不提交构建产物 `site/sitemap.xml`、`site/llms.txt`、`site/build-meta.js`、`site/certification-data.js`、`site/certification-catalog.js`、`site/lessons/`。
 9. 项目、手册、Hub、OG 数据与目录从中文源构建；不提交 `site/projects-data.js`、`site/project-content/`、`site/manuals-data.js`、`site/manuals.html`、`site/manual-*.html`、`site/hubs/`、`site/lesson-terms.json` 或 `site/og-cards.json`。
 10. `site/data.js` 是中文仓跟踪的构建产物；课程、术语或站点数据变动后必须重建并与源文件一起提交。
 11. `site/practice/`、`site/practice-map.json` 和 `site/manual/` 由中文源生成，部署时重建，不提交。
@@ -109,6 +109,10 @@ scripts/                       # 审计和构建工具
 - 公开页面和课程必须明确声明：这是独立社区课程，不隶属于 Anthropic，不颁发证书，不保证通过。
 
 ## AI-native 认证学习模式
+
+准备 Google Cloud 认证时，先读 `skills/google-certification/SKILL.md`，按已发布的路线逐课练习并记录进度。
+
+准备 AWS 认证时，先读 `skills/aws-certification/SKILL.md`。只教授共享离线基础课和已发布的考试路线；筹备中的路线请查阅 AWS 官方指南。
 
 当用户要求选择、开始、继续、学习、练习或评估 Claude 认证时，先阅读 `skills/claude-certification/SKILL.md`。
 

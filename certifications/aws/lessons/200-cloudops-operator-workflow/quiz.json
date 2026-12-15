@@ -1,0 +1,78 @@
+{
+  "lesson": "200-cloudops-operator-workflow",
+  "title": "CloudOps 运维工作流",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "模型发布后，新文档需要更久才能检索到。事故时间线应以什么为基准？",
+      "options": [
+        "上次服务配额评审",
+        "用户最早受到影响的时间",
+        "最新可用的 AMI",
+        "最近一次预算重置时间"
+      ],
+      "correct": 1,
+      "explanation": "用户实际受到影响的时间和范围，决定了应该对比哪个时段、哪些资源的遥测和变更记录。"
+    },
+    {
+      "stage": "check",
+      "question": "报考 CloudOps 认证时应使用哪个版本？",
+      "options": [
+        "DOP-C02",
+        "SOA-C02",
+        "SOA-C03",
+        "SAA-C03"
+      ],
+      "correct": 2,
+      "explanation": "更名后的 CloudOps 认证使用 SOA-C03 版指南，而非较早的 SysOps 指南。"
+    },
+    {
+      "stage": "check",
+      "question": "什么能记录受支持的 API 变更操作？",
+      "options": [
+        "CloudFront 访问日志",
+        "EC2 实例状态检查",
+        "CloudWatch 指标统计",
+        "CloudTrail 事件历史"
+      ],
+      "correct": 3,
+      "explanation": "对受支持的 API 操作，事件记录可以帮助确定发生时间、执行主体和涉及的资源。"
+    },
+    {
+      "stage": "check",
+      "question": "部署后出现了告警，下一步应该做什么？",
+      "options": [
+        "对比正常和故障路径",
+        "回滚本周的全部部署",
+        "调高所有告警阈值",
+        "关闭触发告警的指标流"
+      ],
+      "correct": 0,
+      "explanation": "比较两条路径，可以检验部署变更和性能下降影响的是否是同一范围。"
+    },
+    {
+      "stage": "post",
+      "question": "以下哪项考试数据是换算后的分值？",
+      "options": [
+        "考试基础费用 150 美元",
+        "及格换算分数 720 分",
+        "考试时长 130 分钟",
+        "试卷共 65 道题"
+      ],
+      "correct": 1,
+      "explanation": "及格换算分数并不等于原始的正确率或答对的题目数量。"
+    },
+    {
+      "stage": "post",
+      "question": "回滚后凭什么可以关闭事故？",
+      "options": [
+        "记录响应人员是事故起因",
+        "删除原始告警",
+        "对照基线证明已经恢复",
+        "只保存回滚命令"
+      ],
+      "correct": 2,
+      "explanation": "执行过操作还不够，必须有证据表明对用户的影响已经降至可接受水平。"
+    }
+  ]
+}

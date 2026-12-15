@@ -1,0 +1,228 @@
+{
+  "id": "aws-soa-c03",
+  "slug": "soa-c03",
+  "examCode": "SOA-C03",
+  "credential": "AWS 认证云运维工程师（助理级）",
+  "shortName": "云运维工程师助理级",
+  "level": "助理级",
+  "accent": "orange",
+  "summary": "通过 GPU 推理、RAG 恢复和训练数据安全的离线实验练习 SOA-C03 运维技能，再在综合项目中处理一次模型服务事故。",
+  "audience": "负责部署和维护 AWS 工作负载的云运维人员、系统管理员和平台工程师。",
+  "recommendedExperience": [
+    "AWS 指南面向具有一年 AWS 工作负载部署、管理、网络配置与安全防护经验，同时具备一年相关运维经验的考生。"
+  ],
+  "exam": {
+    "items": 65,
+    "scoredItems": 50,
+    "unscoredItems": 15,
+    "timeLimitMinutes": 130,
+    "passingScaledScore": 720,
+    "feeUsd": 150,
+    "validityMonths": 36,
+    "format": "单选与多选",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "SOA-C03",
+    "effective": "上游于 2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html",
+    "officialExamUrl": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+    "officialServiceScopeUrl": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-in-scope-services.html"
+  },
+  "domains": [
+    {
+      "id": "monitoring-and-performance",
+      "name": "监控、日志、分析、修复与性能优化",
+      "weight": 22,
+      "objectives": [
+        "使用 AWS 监控和日志服务配置指标、告警与筛选条件",
+        "利用监控和可用性指标识别并修复问题",
+        "为计算、存储和数据库资源实施性能优化策略"
+      ]
+    },
+    {
+      "id": "reliability-and-continuity",
+      "name": "可靠性与业务连续性",
+      "weight": 22,
+      "objectives": [
+        "实现可扩展性与弹性伸缩",
+        "构建高可用、有韧性的环境",
+        "实施备份与还原策略"
+      ]
+    },
+    {
+      "id": "deployment-and-automation",
+      "name": "部署、资源配置与自动化",
+      "weight": 22,
+      "objectives": [
+        "配置并维护云资源",
+        "自动化管理现有资源"
+      ]
+    },
+    {
+      "id": "security-and-compliance",
+      "name": "安全与合规",
+      "weight": 16,
+      "objectives": [
+        "实施和管理安全与合规工具及策略",
+        "实施保护数据和基础设施的策略"
+      ]
+    },
+    {
+      "id": "networking-and-delivery",
+      "name": "网络与内容分发",
+      "weight": 18,
+      "objectives": [
+        "实施和优化网络功能及连接",
+        "配置域名、DNS 服务与内容分发",
+        "排查网络连接问题"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/200-cloudops-operator-workflow",
+      "domains": [
+        "monitoring-and-performance",
+        "reliability-and-continuity",
+        "deployment-and-automation",
+        "security-and-compliance",
+        "networking-and-delivery"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/201-cloudwatch-metrics-logs-and-alarms",
+      "domains": [
+        "monitoring-and-performance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/202-incident-remediation-and-performance",
+      "domains": [
+        "monitoring-and-performance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/203-elasticity-and-high-availability",
+      "domains": [
+        "reliability-and-continuity"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/204-backup-restore-and-disaster-recovery",
+      "domains": [
+        "reliability-and-continuity"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/205-cloudformation-and-safe-provisioning",
+      "domains": [
+        "deployment-and-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/206-systems-manager-and-staged-rollouts",
+      "domains": [
+        "deployment-and-automation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/207-identity-and-compliance-evidence",
+      "domains": [
+        "security-and-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/208-data-protection-and-key-operations",
+      "domains": [
+        "security-and-compliance"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/209-vpc-connectivity-and-troubleshooting",
+      "domains": [
+        "networking-and-delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/210-dns-and-content-delivery",
+      "domains": [
+        "networking-and-delivery"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/219-cloudops-incident-capstone",
+      "domains": [
+        "monitoring-and-performance",
+        "reliability-and-continuity",
+        "deployment-and-automation",
+        "security-and-compliance",
+        "networking-and-delivery"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-soa-c03-diagnostic",
+      "path": "certifications/aws/assessments/soa-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "云运维工程师助理级诊断测验",
+      "timeLimitMinutes": 30
+    },
+    {
+      "id": "aws-soa-c03-mock-01",
+      "path": "certifications/aws/assessments/soa-c03/mock-01.json",
+      "kind": "mock",
+      "title": "云运维工程师助理级全真模拟考试",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "soa-c03-14-day",
+      "label": "14 天集中学习",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "第 1–3 天：完成诊断测验，阅读考试指南，练习遥测分析和事故修复（200 至 202）",
+        "第 4–6 天：练习伸缩、还原、资源配置和分阶段部署（203 至 206）",
+        "第 7–10 天：排查身份和网络故障（207 至 210）",
+        "第 11–14 天：完成事故处理综合项目（219），进行限时模拟考试并查漏补缺"
+      ]
+    },
+    {
+      "id": "soa-c03-28-day",
+      "label": "28 天稳步学习",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：完成诊断测验，练习监控、修复和韧性设计（200 至 203）",
+        "第 2 周：练习还原、资源配置和发布（204 至 206）",
+        "第 3 周：练习排查安全和网络问题（207 至 210）",
+        "第 4 周：编写事故交接记录（219），完成并复盘限时模拟考试"
+      ]
+    }
+  ]
+}

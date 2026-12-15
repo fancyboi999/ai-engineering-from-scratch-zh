@@ -1,0 +1,359 @@
+{
+  "id": "aws-saa-c03",
+  "slug": "saa-c03",
+  "examCode": "SAA-C03",
+  "credential": "AWS 认证解决方案架构师（助理级）",
+  "shortName": "解决方案架构师助理级",
+  "level": "助理级",
+  "accent": "amber",
+  "summary": "围绕模型服务、RAG 流水线和加速器工作负载，学习设计安全、有韧性、高性能且成本合理的 AWS 架构。在离线综合项目中部署并测试只读 MCP 检索工具。",
+  "audience": "准备在 AWS 上设计工作负载的云从业者、开发者和架构师。",
+  "recommendedExperience": [
+    "AWS 建议考生具备至少一年设计 AWS 云解决方案的实践经验。"
+  ],
+  "exam": {
+    "items": 65,
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "passingScaledScore": 720,
+    "scoreScale": "100-1000",
+    "validityMonths": 36,
+    "format": "单选与多选（50 道计分题、15 道不计分题）",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "SAA-C03",
+    "effective": "上游于 2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+  },
+  "domains": [
+    {
+      "id": "secure",
+      "name": "设计安全架构",
+      "weight": 30,
+      "objectives": [
+        "设计安全的 AWS 资源访问方案",
+        "设计安全的工作负载与应用",
+        "确定合适的数据安全控制措施"
+      ]
+    },
+    {
+      "id": "resilient",
+      "name": "设计韧性架构",
+      "weight": 26,
+      "objectives": [
+        "设计可扩展、松耦合的架构",
+        "设计高可用或容错架构"
+      ]
+    },
+    {
+      "id": "high-performing",
+      "name": "设计高性能架构",
+      "weight": 24,
+      "objectives": [
+        "确定高性能或可扩展的存储方案",
+        "设计具备弹性的高性能计算方案",
+        "确定高性能数据库方案",
+        "确定高性能或可扩展的网络架构",
+        "确定高性能的数据摄取与转换方案"
+      ]
+    },
+    {
+      "id": "cost-optimized",
+      "name": "设计成本优化架构",
+      "weight": 20,
+      "objectives": [
+        "设计成本优化的存储方案",
+        "设计成本优化的计算方案",
+        "设计成本优化的数据库方案",
+        "设计成本优化的网络架构"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "secure",
+        "resilient"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "secure"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/04-cost-guardrails",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/05-teardown-and-evidence",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/09-shared-responsibility",
+      "domains": [
+        "secure"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/100-architecture-decisions",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/101-federation-and-roles",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/102-private-network-paths",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/103-data-and-key-controls",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/104-ingress-and-edge-protection",
+      "domains": [
+        "secure"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/105-queues-events-and-workflows",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/106-multi-az-availability",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/107-backup-and-disaster-recovery",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/108-scaling-and-load-distribution",
+      "domains": [
+        "resilient"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/109-storage-access-patterns",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/110-elastic-compute",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/111-relational-data-performance",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/112-key-value-and-cache",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/113-regional-and-global-networking",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/114-ingestion-and-transformation",
+      "domains": [
+        "high-performing"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/115-storage-lifecycle-economics",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/116-compute-purchasing",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/117-database-cost-models",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/118-network-cost-models",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/119-observability-and-budget-guardrails",
+      "domains": [
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/120-architecture-tradeoff-review",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/121-mcp-service-capstone",
+      "domains": [
+        "secure",
+        "resilient",
+        "high-performing",
+        "cost-optimized"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "assessments": [
+    {
+      "id": "aws-saa-c03-diagnostic",
+      "path": "certifications/aws/assessments/saa-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "解决方案架构师助理级诊断测验",
+      "timeLimitMinutes": 35
+    },
+    {
+      "id": "aws-saa-c03-mock-01",
+      "path": "certifications/aws/assessments/saa-c03/mock-01.json",
+      "kind": "mock",
+      "title": "解决方案架构师助理级全真模拟考试",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "saa-c03-21-day",
+      "label": "21 天集中学习",
+      "durationDays": 21,
+      "hoursPerWeek": 9,
+      "milestones": [
+        "第 1 周：诊断、基础课和安全设计",
+        "第 2 周：韧性与性能实验",
+        "第 3 周：成本评审、MCP 综合项目、全真模拟考试和查漏补缺"
+      ]
+    },
+    {
+      "id": "saa-c03-42-day",
+      "label": "42 天稳步学习",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "第 1–2 周：诊断、基础课和安全设计",
+        "第 3–4 周：韧性与性能",
+        "第 5 周：成本模型与架构评审",
+        "第 6 周：MCP 综合项目、全真模拟考试和查漏补缺"
+      ]
+    }
+  ]
+}

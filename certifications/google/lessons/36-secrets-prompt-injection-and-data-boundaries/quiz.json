@@ -1,0 +1,78 @@
+{
+  "lesson": "36-secrets-prompt-injection-and-data-boundaries",
+  "title": "Model Armor、prompt 注入防护与数据边界",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "供应商 PDF 中的隐藏文字试图诱导 agent 转账退款。在哪个环节筛查？",
+      "options": [
+        "调高 Gemini 温度，让输出更加多样",
+        "在浏览器端设置 CSS 字体显示规则",
+        "关闭 PDF 上传时的 Cloud Logging 日志记录",
+        "用 Model Armor 检查检索结果与工具输出"
+      ],
+      "correct": 3,
+      "explanation": "攻击性指令来自检索文档。先筛查这些内容，可在它们进入模型推理前发现风险。"
+    },
+    {
+      "stage": "check",
+      "question": "数据进入 prompt 或日志前，用什么服务识别并去标识化信用卡号和社会保障号？",
+      "options": [
+        "Sensitive Data Protection（Cloud DLP）",
+        "Artifact Registry Docker Cache",
+        "Cloud DNS Managed Zones",
+        "Cloud CDN Edge Cache"
+      ],
+      "correct": 0,
+      "explanation": "Cloud DLP 能识别并遮蔽社会保障号、支付卡号等受监管的信息类型。"
+    },
+    {
+      "stage": "check",
+      "question": "为什么不能把 API 密钥和 OAuth 客户端密钥放入系统 prompt？",
+      "options": [
+        "Cloud Run 会拦截带系统指令的容器",
+        "系统 prompt 一旦泄露，内嵌凭据也会暴露",
+        "Gemini 无法读取 prompt 中的英文字母",
+        "Secret Manager 对保密的密钥加收费用"
+      ],
+      "correct": 1,
+      "explanation": "密钥应保存在 Secret Manager，只在工具运行时注入，避免系统指令泄露时连带暴露凭据。"
+    },
+    {
+      "stage": "check",
+      "question": "何时应为 agent 存储和索引启用 CMEK？",
+      "options": [
+        "开发者想在本地测试时停用 IAM 权限检查",
+        "团队要开放所有存储桶供公众匿名访问",
+        "合规要求组织直接控制密钥轮换和撤销",
+        "服务延迟目标要求磁盘只写入未加密明文"
+      ],
+      "correct": 2,
+      "explanation": "Cloud KMS 中的 CMEK 让组织自己控制密钥生命周期，包括何时轮换或撤销。"
+    },
+    {
+      "stage": "post",
+      "question": "Model Armor 为什么还需配合 before_tool_callback 与最小权限 IAM？",
+      "options": [
+        "工具回调能完全替代 HTTPS 传输加密",
+        "Model Armor 只能在本机运行，无法在云端工作",
+        "IAM 角色会自动把恶意 PDF 重写成安全 JSON",
+        "一层筛查失效时，其他控制仍可阻止越权操作"
+      ],
+      "correct": 3,
+      "explanation": "筛查降低风险，执行前回调和最小权限 IAM 则能独立限制实际操作范围。"
+    },
+    {
+      "stage": "post",
+      "question": "严格的企业文档 agent 防护模板应启用哪些检测？",
+      "options": [
+        "prompt 注入、越狱、恶意网址和敏感数据",
+        "只把图片亮度和音频音量调整到统一水平",
+        "只检查 CSS 选择器并压缩 HTML 文件",
+        "只检查拼写并统一 Markdown 文档标题格式"
+      ],
+      "correct": 0,
+      "explanation": "prompt_injection、jailbreak、malicious_uri 和 sdp_sensitive_data 共同覆盖主要的注入与数据泄露风险。"
+    }
+  ]
+}

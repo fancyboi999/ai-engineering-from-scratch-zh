@@ -1,0 +1,79 @@
+{
+  "lesson": "145-iac-and-pipelines",
+  "title": "用基础设施即代码与 CodePipeline 发布应用",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "在控制台修改回答函数的提示词后，下一次流水线部署又把改动覆盖了。根因是什么？",
+      "options": [
+        "流水线部署的模板不含这次修改",
+        "CodeBuild 缓存了较旧的 buildspec",
+        "Lambda 别名指向 $LATEST 版本",
+        "CloudFormation 回滚了函数内存配置"
+      ],
+      "correct": 0,
+      "explanation": "模板才是部署依据。只在控制台中修改、没有写回模板的内容，下一次部署就会被覆盖。"
+    },
+    {
+      "stage": "check",
+      "question": "更新 RAG 堆栈前，怎样查看 CloudFormation 是否会替换存放向量索引的域？",
+      "options": [
+        "打开 X-Ray 地图",
+        "为这个堆栈创建一份变更集",
+        "在 Git 中给发布打标签",
+        "运行 sam local invoke"
+      ],
+      "correct": 1,
+      "explanation": "变更集可在更新执行前预览哪些资源将新增、修改或被替换。"
+    },
+    {
+      "stage": "check",
+      "question": "哪一行将模板标识为 AWS SAM 模板？",
+      "options": [
+        "Resources: 中含有 AWS::Lambda::Function",
+        "Transform: AWS::Serverless-2016-10-31",
+        "Globals 部分包含 Runtime: python3",
+        "Parameters: 中设置 Stage 默认值"
+      ],
+      "correct": 1,
+      "explanation": "SAM 的 Transform 声明告诉 CloudFormation 要展开无服务器资源类型。"
+    },
+    {
+      "stage": "check",
+      "question": "生产环境只能从 v1.4.0 这样的发布标签部署。怎样强制执行？",
+      "options": [
+        "用 ECR 生命周期规则处理无标签镜像",
+        "给旧发布记录设置 DynamoDB TTL",
+        "在流水线触发器中按发布标签的模式筛选",
+        "将 Lambda 层锁定到发布标签"
+      ],
+      "correct": 2,
+      "explanation": "CodePipeline 的触发器可以根据分支和标签的匹配模式执行筛选。"
+    },
+    {
+      "stage": "post",
+      "question": "AI 助手总结了一份将替换 OpenSearch 向量索引域的变更集。下一步应该怎么做？",
+      "options": [
+        "流水线为节省时间跳过测试阶段",
+        "直接在生产环境中编辑模板",
+        "由评审人员审核并批准此次替换",
+        "让 AI 摘要自行批准这项变更"
+      ],
+      "correct": 2,
+      "explanation": "AI 可帮助审批人理解变更，但替换有状态的存储需要记录人工做出的决定。"
+    },
+    {
+      "stage": "post",
+      "question": "为什么生产阶段应部署构建阶段提供的产物和提示词版本，而不重新构建？",
+      "options": [
+        "CodePipeline 禁止重新构建",
+        "产物经过一个阶段就会过期",
+        "重新构建无法读取 buildspec",
+        "让生产运行经过评测的版本"
+      ],
+      "correct": 3,
+      "explanation": "让同一份产物晋级，可确保生产环境中的代码、提示词和依赖与通过评测的版本一致。"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "id": "google-pde-diagnostic",
+  "version": 1,
+  "track": "google-pde",
+  "kind": "diagnostic",
+  "title": "Professional Data Engineer 诊断测验",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "pde-diagnostic-001",
+      "domain": "design",
+      "objective": "保障可靠性和数据保真度",
+      "type": "single",
+      "prompt": "特征快照已备份成功，但推荐团队不知道多久才能恢复到数据可用。演练报告应记录什么？",
+      "options": [
+        "隔离恢复耗时及特征访问结果",
+        "服务的默认数据存放位置名称",
+        "最近一次观测到的副本槽位分配",
+        "备份开始日期和原数仓大小"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "复制成功并不能证明恢复耗时。应在隔离环境里从事故发生时开始计时，按下游实际使用的权限运行一份真实报表，确认数据可用。",
+      "references": [
+        "certifications/google/lessons/120-data-system-design"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-002",
+      "domain": "design",
+      "objective": "设计数据迁移方案",
+      "type": "single",
+      "prompt": "执行变更数据捕获（CDC）时，新旧计费数据库的合计金额不同。排查转换逻辑前，应先对齐什么？",
+      "options": [
+        "两端的变更日志位点",
+        "可用的工作进程数",
+        "看板用户所在的区域",
+        "数据库管理员账号名称"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "双方必须对齐到同一个源日志位点，否则正常的复制延迟也会像数据错误。应先让目标端追上，或选取较早的共同检查点，再比对业务记录。",
+      "references": [
+        "certifications/google/lessons/121-data-migration-validation"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-003",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "一批训练数据有时包含重复样本。怎样区分正确的重放与重复计数？",
+      "options": [
+        "每次重试文件都写一条日志",
+        "新任务比上次完成得晚",
+        "新任务用了更多处理槽位",
+        "发布后的业务键集合不变"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "重放相同的逻辑输入，不应新增业务记录。除了核对业务键，还要比较对应的值，防止重复记录悄悄覆盖有效数据。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-004",
+      "domain": "ingest",
+      "objective": "构建数据流水线",
+      "type": "single",
+      "prompt": "一条交互事件到达时，已经超过推荐特征允许迟到的期限，但离线训练仍需要它。应该怎么处理？",
+      "options": [
+        "保存在专门的更正数据流或表中",
+        "把收到事件的时间当成事件发生时间",
+        "丢掉该值，只保留服务器运行时长",
+        "把重复记录当作新的业务事件发布"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "单独保留更正记录，既能保持事件原有的历史含义，也便于按流程补算。应保留发生时间和来源标识，方便确定要修正哪个历史窗口。",
+      "references": [
+        "certifications/google/lessons/123-streaming-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-005",
+      "domain": "ingest",
+      "objective": "部署数据流水线并投入运行",
+      "type": "single",
+      "prompt": "重建过去 90 天的训练数据集时，不能让训练程序看到未完成的结果。第一次运行应写到哪里？",
+      "options": [
+        "原路径下的源对象",
+        "不对使用方开放的暂存位置",
+        "使用方生产表里的新日期分区",
+        "线上看板依赖的共享表"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "先把整批结果写到暂存区，通过全部检查再对外发布。只要有一个历史分区未通过发布检查，就应继续提供当前版本。",
+      "references": [
+        "certifications/google/lessons/122-batch-data-pipelines"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-006",
+      "domain": "store",
+      "objective": "选择存储系统",
+      "type": "single",
+      "prompt": "团队要保留模型二进制文件以便回滚，按精确的对象键取回文件。哪类服务合适？",
+      "options": [
+        "用于频繁单点读取的数据仓库",
+        "每个文件存成一行的 OLTP 数据库",
+        "只缓存最新文件的内存服务",
+        "配置了适当生命周期管理的对象存储"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Storage 适合持久保存原始对象，生命周期策略可按访问和保留需求制定。缓存或数仓都不符合这里按对象键持久存取的要求。",
+      "references": [
+        "certifications/google/lessons/124-data-storage-selection"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-007",
+      "domain": "store",
+      "objective": "规划数据仓库的使用",
+      "type": "single",
+      "prompt": "订单表关联品类表后，没有新增订单，收入总额却增加了。应先验证哪个猜想？",
+      "options": [
+        "查询使用了不同的账单告警阈值",
+        "部分订单匹配了多条维度记录",
+        "SQL 工作节点收到了新的服务密钥",
+        "上次目录同步改了数据域名称"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "如果原以为的多对一关系不成立，关联后金额可能被重复计算。应先核对每张订单匹配的记录数并对账，再考虑优化关联操作。",
+      "references": [
+        "certifications/google/lessons/125-warehouse-and-lake-design"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-008",
+      "domain": "analyze",
+      "objective": "共享数据",
+      "type": "multiple",
+      "prompt": "合作方可以查询模型评估汇总结果，但不能读取原始 prompt。验收测试应记录哪两项结果？",
+      "options": [
+        "合作方能查询获批的汇总结果",
+        "看板提供深色主题",
+        "以合作方身份直接读取原始数据时被拒绝",
+        "所有者每周都能成功导出维护数据"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "必须同时验证允许的查询能成功、直接查源数据会被拒。用合作方的真实身份测试，还能发现从上级角色继承的意外读取权限。",
+      "references": [
+        "certifications/google/lessons/126-analytics-and-data-sharing"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-009",
+      "domain": "analyze",
+      "objective": "为 AI 与机器学习准备数据",
+      "type": "single",
+      "prompt": "客服索引任务把政策 PDF 拆成段落。文档修订后，怎样保证引用仍可追溯？",
+      "options": [
+        "为每个段落记录看板配额",
+        "用段落长度作为唯一来源标识",
+        "为片段设置稳定 ID，记录文档版本和位置",
+        "用最新标题覆盖全部旧版文档"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "引用应绑定到特定文档版本和具体位置，便于独立核查原文。只记当前标题，无法唯一定位过去某条回答实际引用的段落。",
+      "references": [
+        "certifications/google/lessons/127-data-for-ml-and-rag"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-010",
+      "domain": "operate",
+      "objective": "监控流程并排查问题",
+      "type": "single",
+      "prompt": "上游任务根本没运行，导致推理监控表没有按时更新。事故排查应先看哪些证据？",
+      "options": [
+        "多少分析师能打开昨天的报表",
+        "已完成任务的 SQL 字符串长度",
+        "源数据到达情况和调度器运行历史",
+        "加载成功时的日均存储成本"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "先检查源数据和调度任务是否缺失，不要急着花钱扩容下游。沿着数据到达、计划启动、发布各环节的时间戳，找出最先没按时完成的一步。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-011",
+      "domain": "operate",
+      "objective": "及时发现故障并减轻影响",
+      "type": "multiple",
+      "prompt": "一条迟到的更正记录只应修复一个训练特征分区。哪两项检查能验证修复范围受控？",
+      "options": [
+        "重放使用了指定日期和输入版本",
+        "运维人员从头重跑所有历史日期",
+        "新临时表的名字足够长",
+        "对账确认目标分区已修复"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "限定修复范围就要锁定目标分区并核实其输出，而不是扩大重跑范围。还可另查本应不受影响的分区，确认没有误写其他数据。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    },
+    {
+      "id": "pde-diagnostic-012",
+      "domain": "operate",
+      "objective": "按业务需求组织工作负载",
+      "type": "single",
+      "prompt": "临时训练分析和有严格时限的特征准备任务共用数仓容量。什么证据支持将预留容量隔离？",
+      "options": [
+        "月度导出文件的列标题更短",
+        "不同报表使用了不同的看板配色",
+        "关键查询在某款浏览器渲染较慢",
+        "临时需求高峰时关键任务排队"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "需求高峰与关键任务排队同步出现，才提示容量争用。对比空闲期与高峰期的排队时间和利用率，可区分资源竞争与查询计划本身过慢。",
+      "references": [
+        "certifications/google/lessons/128-data-workload-operations"
+      ]
+    }
+  ]
+}

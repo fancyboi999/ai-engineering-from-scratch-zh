@@ -1,0 +1,79 @@
+{
+  "lesson": "220-dop-orientation-and-glossary",
+  "title": "DOP-C02 备考导引与服务速查",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "哪个代码标识本学习路线使用的考试指南版本？",
+      "options": [
+        "SAP-C03",
+        "SOA-C03",
+        "DOP-C02",
+        "DOP-C01"
+      ],
+      "correct": 2,
+      "explanation": "要用完整准确的考试代码 DOP-C02，将官方指南与预约的考试对应起来。"
+    },
+    {
+      "stage": "check",
+      "question": "模拟考试成绩为 80%，说明什么？",
+      "options": [
+        "AWS 的换算成绩",
+        "AWS 官方百分位排名",
+        "练习中的原始成绩",
+        "保证通过正式考试"
+      ],
+      "correct": 2,
+      "explanation": "模拟考试只反映练习表现，不会计算 AWS 正式考试的换算分数。"
+    },
+    {
+      "stage": "check",
+      "question": "每题 2 分 24 秒的时间预算是怎么算出的？",
+      "options": [
+        "65 题共 75 分钟",
+        "75 题共 180 分钟",
+        "100 题共 180 分钟",
+        "65 题共 150 分钟"
+      ],
+      "correct": 1,
+      "explanation": "用 180 分钟除以全部 75 题，未标记的不计分题也要算在内。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个简称指托管的容器镜像仓库？",
+      "options": [
+        "EC2",
+        "EKS",
+        "ECS",
+        "ECR"
+      ],
+      "correct": 3,
+      "explanation": "ECR 存储镜像；ECS 和 EKS 运行容器工作负载，EC2 提供计算资源。"
+    },
+    {
+      "stage": "post",
+      "question": "认证名称相同，指南代码却不同，应该怎么做？",
+      "options": [
+        "换成预约考试对应的版本",
+        "转而比较考试费用",
+        "名称相近就忽略代码差异",
+        "使用编号较大的指南"
+      ],
+      "correct": 0,
+      "explanation": "要依据考试代码核对预约和学习范围是否一致，不能只看认证名称。"
+    },
+    {
+      "stage": "post",
+      "question": "应从哪里确认当前支持哪些考试语言？",
+      "options": [
+        "已归档的发布仪表板",
+        "官方认证详情页",
+        "课程练习成绩",
+        "通用服务术语表"
+      ],
+      "correct": 1,
+      "explanation": "应通过最新的官方认证页面核实预约细节及可选的考试语言。"
+    }
+  ]
+}

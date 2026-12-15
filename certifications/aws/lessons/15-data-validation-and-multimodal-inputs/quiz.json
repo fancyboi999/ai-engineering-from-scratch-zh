@@ -1,0 +1,78 @@
+{
+  "lesson": "15-data-validation-and-multimodal-inputs",
+  "title": "验证并准备基础模型的输入数据",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "为什么要在文档进入知识库前校验它们？",
+      "options": [
+        "省去为流水线编写 IAM 策略的工作",
+        "缩短系统 prompt",
+        "劣质输入会让模型信心十足地答错",
+        "降低模型的温度参数"
+      ],
+      "correct": 2,
+      "explanation": "文档如果被截断或格式有误，模型可能给出看似可信却实际错误的答案。因此要先衡量输入数据的质量。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个服务能批量对数据目录中的表执行 DQDL 规则？",
+      "options": [
+        "Amazon Translate 批处理作业",
+        "AWS Shield",
+        "Amazon Polly",
+        "AWS Glue Data Quality"
+      ],
+      "correct": 3,
+      "explanation": "Glue Data Quality 会执行用 DQDL 编写的规则集，返回质量分数以及每条规则各自的检查结果。"
+    },
+    {
+      "stage": "check",
+      "question": "流水线收到一批需要生成摘要的通话录音。送入文本模型之前应先用什么？",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon Rekognition",
+        "Amazon Macie",
+        "AWS Glue 爬网程序"
+      ],
+      "correct": 0,
+      "explanation": "Amazon Transcribe 会将录音中的语音转写为文本。文本模型拿到转写内容后，才能据此生成通话摘要。"
+    },
+    {
+      "stage": "check",
+      "question": "没有通过校验的记录应该如何处理？",
+      "options": [
+        "静默丢弃",
+        "隔离并注明原因",
+        "不管结果，照常发给模型",
+        "改名后不断重试"
+      ],
+      "correct": 1,
+      "explanation": "隔离区会保留问题记录和校验失败的具体原因，方便后续复核，也让团队能够统计校验失败率。"
+    },
+    {
+      "stage": "post",
+      "question": "Converse API 要求用哪种结构传入历史对话？",
+      "options": [
+        "XML 格式的对话记录",
+        "把每一轮都拼接成一个 prompt 字符串",
+        "用户和助手消息交替排列的列表",
+        "按轮次组织的 CSV 文件"
+      ],
+      "correct": 2,
+      "explanation": "Converse 接收一个 messages 列表。列表中的用户和助手角色交替出现，每条消息都包含相应的内容块。"
+    },
+    {
+      "stage": "post",
+      "question": "某个数据源开始发送空白 PDF。哪项控制措施能率先发现这个问题？",
+      "options": [
+        "使用规则更严格、篇幅更长的系统 prompt",
+        "提高温度参数",
+        "换用更大的模型",
+        "监测校验通过率并设置告警"
+      ],
+      "correct": 3,
+      "explanation": "把校验通过率作为指标发布到 CloudWatch 并设置告警，便可在空白文档增多、数据源质量下降时及时发现。"
+    }
+  ]
+}

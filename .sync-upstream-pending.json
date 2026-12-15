@@ -1,7 +1,11 @@
 {
-  "base": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
-  "target": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
-  "pending": [],
+  "base": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
+  "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
+  "pending": [
+    "ac53ac798-pr-ci",
+    "ac53ac798-merge-production-verification",
+    "ac53ac798-kimchi-landscape-min-stars"
+  ],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -511,6 +515,52 @@
       "decision": "连锁 PR #189（站点，squash a8dcaca）、#190（对比，539d472）、#191（模板，584b2c6）、#192（免费额度，a54269c）依次合并，main 顶为 a54269c，Vercel 生产部署完成。CI 修复：对比页 Agent Markdown 的 /lessons/ 课程链接同步中文标题（entryMarkdown 与 HTML realTitles 对齐）；免费额度路由接入速查表链接检查、导航契约与 Markdown URL 契约；squash 合并后逐批合入 main 解决 data.js/build.yml 冲突并去除重复 ARD/WebMCP 注入。#189 site integration 两次超时（lesson-screen 浏览器启动、spawnSync python3 ETIMEDOUT）重跑后通过，属 infra 抖动。生产实测：/free-credits HTTP 200、中文标题与 canonical 指向 aieng-zh.cn/free-credits；/.well-known/ard.json HTTP 200 JSON、3 条 aieng-zh.cn URN 记录；/compare/ai-engineer-interview-prep-resources HTTP 200 且 canonical 正确；首页导航含「免费额度」、ARD link 与 WebMCP script 各 1 份；/lessons/03-deep-learning-core/03-backpropagation/ HTTP 200、标题与 canonical 正常；/llms.txt HTTP 200 且含 free-credits。关闭 site-ard-webmcp-862-877、compare-872-873、github-templates-866、free-credits-864-865 四个 pending 批次，pending 清空。",
       "paths": [
         ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "认证扩展、学习入口与导航（01eb60d → ac53ac798，2026-12-15）",
+      "decision": "以上一批已验收基准为起点。上游 46 个提交中跳过 21 次 data.js 重建，按中文站构建链生成。同步首页演示与学习进度、全景、指南、对比页、分组导航及认证筛选。保留中文站域名、分析脚本、简体中文默认语言和本地渲染链，不接入上游机器翻译和语言选择器。",
+      "paths": [
+        "site/",
+        "lib/",
+        "api/",
+        "compare/",
+        "landscape/",
+        "scripts/",
+        "phases/"
+      ]
+    },
+    {
+      "scope": "AWS 与 Google Cloud 认证分批接入（ac53ac798）",
+      "decision": "完整接入 AWS 11 条与 Google Cloud 7 条认证路线、278 节课、39 份测评。中文课程保留考试版本、来源、题义和正确选项，按中文题库规范均衡答案位置。既有 Claude 审核尺度不变，新增云认证课程依据上游约 800 英文词的篇幅采用 1600 个中文非空白字符的下限，避免堆砌内容。完成双审后的修正涵盖来源白名单、作业模板、相对链接与界面术语。此处基准仅指已审阅；仍待 PR、远端 CI、合并与生产验收。",
+      "paths": [
+        "certifications/",
+        "skills/",
+        "site/figures-aws.js",
+        "site/figures-google-certifications.js",
+        "scripts/audit_certifications.py",
+        ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "中文站差异与验证边界（ac53ac798）",
+      "decision": "保留简体中文站单语言、既有赞助、首页起始按钮和学习路径；不引入上游博客、邮件订阅、语言切换和自动翻译。沿用本仓构建器从中文课程清单输出唯一标题、规范链接与项目导航，复用本地浏览器布局检查，补充本地化课程、测验锚点和跨认证引用的回归测试。",
+      "paths": [
+        "site/build-agents.js",
+        "site/build-projects.js",
+        "site/lesson.html",
+        "site/header.js",
+        "site/test_lesson_markdown_links.js",
+        "site/test_quiz_placement.js",
+        "scripts/test_seo_routes.js"
+      ]
+    },
+    {
+      "scope": "工具全景：Kimchi 暂缓纳入（2026-12-15）",
+      "decision": "PR #196 首轮 Landscape 检查（49449076995）核得 getkimchi/kimchi 为 2,293 星，未达到中文仓 2,500 星门槛。保留本地规则并暂缓新增工具及图标，待后续维护重新核实满足条件再纳入。",
+      "paths": [
+        "landscape/entries/kimchi.json",
+        "site/logos/landscape/kimchi.svg"
       ]
     }
   ]

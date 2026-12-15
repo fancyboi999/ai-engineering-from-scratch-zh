@@ -68,6 +68,8 @@ mlruns/
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/claude-certification/
+!.claude/skills/google-certification/
+!.claude/skills/aws-certification/
 !.claude/skills/find-your-level/
 !.claude/skills/find-your-level/**
 !.claude/skills/learn-agent-skills/
@@ -90,6 +92,7 @@ site/49a6364fc480b87b36dc4f2b76058626.txt
 site/build-meta.js
 # 认证课程数据也由 build.js 在部署时生成，不提交。
 site/certification-data.js
+site/certification-catalog.js
 site/figure-manifest.js
 site/lesson-seo.json
 site/certification-seo.json

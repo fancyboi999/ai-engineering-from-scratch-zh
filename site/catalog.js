@@ -44,9 +44,8 @@
   }
 
   function setLessonDone(progress, path, done) {
-    if (!progress || !path) return;
-    if (done) progress.markLessonComplete(path, 'learner');
-    else progress.unmarkLessonComplete(path);
+    if (!progress || !path) return false;
+    return done ? progress.markLessonComplete(path, 'learner') : progress.unmarkLessonComplete(path);
   }
 
   function languagesOf(lang) {

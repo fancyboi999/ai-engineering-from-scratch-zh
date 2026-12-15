@@ -1,0 +1,344 @@
+{
+  "id": "aws-dva-c03",
+  "slug": "dva-c03",
+  "examCode": "DVA-C03",
+  "credential": "AWS Certified Developer - Associate（开发者助理级）",
+  "shortName": "开发者助理级",
+  "level": "助理级",
+  "accent": "orange",
+  "summary": "构建、保护、测试、部署和排查 AWS 应用，涵盖 Lambda、API Gateway、DynamoDB、消息传递、CI/CD 和托管 AI 服务的安全集成。",
+  "audience": "适合有约一年 AWS 应用开发和维护经验的开发者。所有实验都可以离线运行，无需 AWS 账号。",
+  "recommendedExperience": [
+    "至少一年使用 AWS 服务构建和维护应用的经验",
+    "熟练掌握至少一门高级编程语言",
+    "熟悉 IAM、AWS SDK 与应用部署"
+  ],
+  "exam": {
+    "items": 65,
+    "scoredItems": 50,
+    "unscoredItems": 15,
+    "questionCount": "65 题（50 题计分，15 题不计分）",
+    "timeLimitMinutes": 130,
+    "feeUsd": 150,
+    "validityMonths": 36,
+    "passingScaledScore": 720,
+    "format": "单选与多选",
+    "delivery": "Pearson VUE 考试中心或在线监考",
+    "guideVersion": "DVA-C03 考试指南",
+    "effective": "2026 年 12 月 1 日开考；上游于 2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+  },
+  "domains": [
+    {
+      "id": "development-with-aws-services",
+      "name": "使用 AWS 服务开发应用",
+      "weight": 30,
+      "objectives": [
+        "为托管在 AWS 上的应用编写代码",
+        "开发 AWS Lambda 函数",
+        "在应用开发中使用数据存储"
+      ]
+    },
+    {
+      "id": "security",
+      "name": "安全",
+      "weight": 26,
+      "objectives": [
+        "为应用和 AWS 服务实现身份验证与授权",
+        "使用 AWS 服务实现加密并管理敏感数据",
+        "识别并降低应用开发中使用和接入 AI 服务的安全风险"
+      ]
+    },
+    {
+      "id": "testing-and-deployment",
+      "name": "测试与部署",
+      "weight": 22,
+      "objectives": [
+        "准备部署到 AWS 的应用产物",
+        "在 AWS 环境中实施应用测试并实现自动化",
+        "使用 AWS 持续集成与持续交付（CI/CD）服务部署代码"
+      ]
+    },
+    {
+      "id": "troubleshooting-and-optimization",
+      "name": "故障排查与优化",
+      "weight": 22,
+      "objectives": [
+        "协助分析故障根因",
+        "落实日志、监控和可观测性最佳实践",
+        "利用 AWS 服务与功能优化应用"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/aws/lessons/00-exam-guides-and-versions",
+      "domains": [
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/01-aws-service-glossary",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/02-accounts-and-regions",
+      "domains": [
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/03-iam-and-temporary-credentials",
+      "domains": [
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/06-bedrock-fundamentals",
+      "domains": [
+        "development-with-aws-services",
+        "security"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/08-offline-simulator-harness",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "foundation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/130-dva-c03-exam-map",
+      "domains": [
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/131-decoupling-and-event-patterns",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/132-sdk-retries-and-idempotency",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/133-api-gateway-validation-and-stages",
+      "domains": [
+        "development-with-aws-services",
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/134-streaming-data-with-kinesis",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/135-lambda-configuration-and-vpc",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/136-lambda-event-sources-and-failures",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns",
+      "domains": [
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/138-caching-and-data-lifecycle",
+      "domains": [
+        "development-with-aws-services",
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/139-application-auth-and-federation",
+      "domains": [
+        "security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/140-encryption-and-sensitive-data",
+      "domains": [
+        "security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/141-securing-ai-service-integrations",
+      "domains": [
+        "security",
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/142-packaging-and-environment-config",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/143-tests-events-and-ai-assisted-development",
+      "domains": [
+        "testing-and-deployment",
+        "development-with-aws-services"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/144-container-images-and-orchestration",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/145-iac-and-pipelines",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/146-deployment-strategies-and-rollback",
+      "domains": [
+        "testing-and-deployment"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/147-root-cause-analysis",
+      "domains": [
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/148-observability-and-alerts",
+      "domains": [
+        "troubleshooting-and-optimization"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/aws/lessons/149-performance-and-readiness-capstone",
+      "domains": [
+        "troubleshooting-and-optimization",
+        "development-with-aws-services",
+        "security",
+        "testing-and-deployment"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [],
+  "assessments": [
+    {
+      "id": "aws-dva-c03-diagnostic",
+      "path": "certifications/aws/assessments/dva-c03/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "开发者助理级诊断测验",
+      "timeLimitMinutes": 30
+    },
+    {
+      "id": "aws-dva-c03-mock-01",
+      "path": "certifications/aws/assessments/dva-c03/mock-01.json",
+      "kind": "mock",
+      "title": "开发者助理级全真模拟考试",
+      "timeLimitMinutes": 130
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "dva-c03-21-day",
+      "label": "21 天集中学习",
+      "durationDays": 21,
+      "hoursPerWeek": 10,
+      "milestones": [
+        "第 1–2 天：做诊断测验，读考试大纲，学习公共基础（00 至 03、06、08、130）",
+        "第 3–8 天：练习集成、Lambda、数据存储和缓存（131 至 138）",
+        "第 9–11 天：掌握认证、加密与 AI 服务安全（139 至 141）",
+        "第 12–16 天：练习打包、测试、容器、流水线和发布（142 至 146）",
+        "第 17–19 天：定位根因，掌握可观测性与调优（147 至 149）",
+        "第 20–21 天：完成 65 题模拟考试，按错题回顾课程"
+      ]
+    },
+    {
+      "id": "dva-c03-42-day",
+      "label": "42 天稳步学习",
+      "durationDays": 42,
+      "hoursPerWeek": 5,
+      "milestones": [
+        "第 1 周：诊断测验、公共基础与考试大纲（00 至 03、06、08、130）",
+        "第 2 周：集成模式、重试、API 与数据流（131 至 134）",
+        "第 3 周：Lambda 配置、故障和数据存储（135 至 138）",
+        "第 4 周：用户安全、数据安全与 AI 集成安全（139 至 141）",
+        "第 5 周：部署产物、测试、容器、流水线和发布（142 至 146）",
+        "第 6 周：故障排查、可观测性、调优与全套模拟考试（147 至 149）"
+      ]
+    }
+  ]
+}

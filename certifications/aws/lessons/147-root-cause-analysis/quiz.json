@@ -1,0 +1,79 @@
+{
+  "lesson": "147-root-cause-analysis",
+  "title": "从日志、追踪和部署输出定位根因",
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "RAG 堆栈更新显示五个失败事件。哪一个最可能是根因？",
+      "options": [
+        "堆栈资源本身对应的事件",
+        "原因中提及 IAM 的任一事件",
+        "最早一条不是取消操作的失败事件",
+        "回滚列表中的最后一个事件"
+      ],
+      "correct": 2,
+      "explanation": "后续失败通常是由第一次真正的失败引起的取消操作，所以要先看最早的非取消失败事件。"
+    },
+    {
+      "stage": "check",
+      "question": "X-Ray 如何归类下游模型端点返回的 HTTP 503 响应？",
+      "options": [
+        "限流（throttle）",
+        "错误（error）",
+        "故障（fault）",
+        "成功（success）"
+      ],
+      "correct": 2,
+      "explanation": "X-Ray 将 5xx 记为故障、4xx 记为错误，其中 429 则记为限流。"
+    },
+    {
+      "stage": "check",
+      "question": "哪个 Logs Insights 子句会按类型统计回答函数的错误数量？",
+      "options": [
+        "parse @message by errorType pattern",
+        "stats count(*) by errorType",
+        "sort @timestamp desc",
+        "display errorType only"
+      ],
+      "correct": 1,
+      "explanation": "stats count(*) by field 会按字段的各个取值对匹配记录进行分组计数。"
+    },
+    {
+      "stage": "check",
+      "question": "一条 /ask 追踪共耗时 2.4 秒，其中 2.1 秒在 Bedrock InvokeModel 子段中，且出现限流。应先怀疑什么？",
+      "options": [
+        "Lambda 处理函数字符串有误",
+        "模型配额限流和调用重试",
+        "缺少 Cognito 授权器的范围声明",
+        "JSON 序列化代码存在缺陷"
+      ],
+      "correct": 1,
+      "explanation": "限流现象加上耗时集中在模型调用环节，说明应优先排查模型配额和 SDK 重试，而不是处理函数代码。"
+    },
+    {
+      "stage": "post",
+      "question": "切换模型后，AI 工具认为根因是缺少新模型的 IAM 权限。接下来应该怎么做？",
+      "options": [
+        "记为已确定的根因",
+        "立即回滚最近的三个发布版本",
+        "授予角色完整管理员权限",
+        "寻找能证实这个判断的日志"
+      ],
+      "correct": 3,
+      "explanation": "AI 的建议只是一个假设。若日志中出现指明新模型 ARN 的 AccessDeniedException，就能证实该假设。"
+    },
+    {
+      "stage": "post",
+      "question": "回答函数的 CodeBuild 构建失败。先看构建日志中的什么信息能缩小排查范围？",
+      "options": [
+        "失败阶段及其退出码",
+        "产物存储桶所在区域",
+        "构建项目标签的名称",
+        "源代码压缩包的大小（MB）"
+      ],
+      "correct": 0,
+      "explanation": "失败的阶段和退出码能帮助你确定接下来要检查哪一条命令。"
+    }
+  ]
+}
