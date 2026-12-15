@@ -1,7 +1,24 @@
 {
-  "base": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
-  "target": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
-  "pending": [],
+  "base": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
+  "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
+  "pending": [
+    "aws-aif-c01",
+    "aws-aip",
+    "aws-mla-c02",
+    "aws-scs-c03",
+    "aws-dva-c03",
+    "aws-sap-c03",
+    "aws-dea-c01",
+    "aws-dop-c02",
+    "google-gai-l",
+    "google-ace",
+    "google-pca",
+    "google-pde",
+    "google-pmle",
+    "google-devops",
+    "google-paa",
+    "ac53ac798-review-ci-production"
+  ],
   "decisions": [
     {
       "scope": "README 结构与文案（2026-10-27）",
@@ -510,6 +527,31 @@
       "scope": "站点、对比、模板与免费额度四批（01eb60d）线上验收并关闭（2026-12-12）",
       "decision": "连锁 PR #189（站点，squash a8dcaca）、#190（对比，539d472）、#191（模板，584b2c6）、#192（免费额度，a54269c）依次合并，main 顶为 a54269c，Vercel 生产部署完成。CI 修复：对比页 Agent Markdown 的 /lessons/ 课程链接同步中文标题（entryMarkdown 与 HTML realTitles 对齐）；免费额度路由接入速查表链接检查、导航契约与 Markdown URL 契约；squash 合并后逐批合入 main 解决 data.js/build.yml 冲突并去除重复 ARD/WebMCP 注入。#189 site integration 两次超时（lesson-screen 浏览器启动、spawnSync python3 ETIMEDOUT）重跑后通过，属 infra 抖动。生产实测：/free-credits HTTP 200、中文标题与 canonical 指向 aieng-zh.cn/free-credits；/.well-known/ard.json HTTP 200 JSON、3 条 aieng-zh.cn URN 记录；/compare/ai-engineer-interview-prep-resources HTTP 200 且 canonical 正确；首页导航含「免费额度」、ARD link 与 WebMCP script 各 1 份；/lessons/03-deep-learning-core/03-backpropagation/ HTTP 200、标题与 canonical 正常；/llms.txt HTTP 200 且含 free-credits。关闭 site-ard-webmcp-862-877、compare-872-873、github-templates-866、free-credits-864-865 四个 pending 批次，pending 清空。",
       "paths": [
+        ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "认证扩展、学习入口与导航（01eb60d → ac53ac798，2026-12-15）",
+      "decision": "以上一批已验收基准为起点。上游 46 个提交中跳过 21 次 data.js 重建，按中文站构建链生成。同步首页演示与学习进度、全景、指南、对比页、分组导航及认证筛选。保留中文站域名、分析脚本、简体中文默认语言和本地渲染链，不接入上游机器翻译和语言选择器。",
+      "paths": [
+        "site/",
+        "lib/",
+        "api/",
+        "compare/",
+        "landscape/",
+        "scripts/",
+        "phases/"
+      ]
+    },
+    {
+      "scope": "AWS 与 Google Cloud 认证分批接入（ac53ac798）",
+      "decision": "仅在课程、题库、交互和路线清单配套时开放入口。pending 中的路线尚未接入；其余路线仍待独立审查、CI 和生产验收。翻译保留考试版本、来源、题义和正确选项，按中文题库规范均衡答案位置。既有 Claude 审核尺度不变，新云认证课程依据上游约 800 英文词的篇幅采用 1600 个中文非空白字符的下限，避免堆砌内容。未完成线上验收前不前移基准。",
+      "paths": [
+        "certifications/",
+        "skills/",
+        "site/figures-aws.js",
+        "site/figures-google-certifications.js",
+        "scripts/audit_certifications.py",
         ".sync-upstream-pending.json"
       ]
     }
