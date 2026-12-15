@@ -38,13 +38,13 @@ flowchart LR
     R2 --> VPC
 ```
 
-生产部署要满足五项条件：
+这份练习规格有五项要求。它描述的是这个内部服务的设计选择，并非所有 Cloud Run 服务的默认值：
 
 1. **身份验证与最小权限**：设置 `allow_unauthenticated: false`。给调用方的 Agent Identity 授予 Cloud Run 调用角色（`roles/run.invoker`），服务本身绑定专用的最小权限账号。
 2. **调节冷启动与并发**：交互式 agent 和 MCP 网关对延迟敏感，设置 `min_instances >= 1`。用 `max_instances` 保护下游数据库与 LLM 配额。按流式连接占用和 CPU 负载调整 `concurrency`，不要照搬较高的默认值。
 3. **用 Secret Manager 取代明文环境变量**：API 密钥、OAuth 客户端密钥和数据库凭据都从 **Secret Manager** 挂载，锁定或统一管理密钥版本。不把明文写进 YAML 或环境变量配置。
 4. **通过 VPC 私网出站**：用 **Direct VPC egress** 访问 Cloud SQL、Memorystore for Redis 或内部 ERP，将出站范围限定为私有网段或批准的网关。
-5. **按版本分流**：新的 prompt、工具契约或容器镜像先接收 5% 到 10% 流量。通过 Cloud Monitoring 检查延迟和错误指标。一旦违反 SLO，立即把全部流量切回上一版。
+5. **按版本分流**：新的 prompt、工具契约或容器镜像先接收 5% 到 10% 流量。通过 Cloud Monitoring 检查延迟和错误指标。若触发约定的回滚条件，立即把上一稳定版的目标流量设为 100%，再核对各版本实际接收的流量和错误率。Cloud Run 的路由变更需要时间。过渡期间两个版本都可能收到请求，已在执行的请求会继续处理。
 
 ## 交互实验
 
@@ -52,7 +52,11 @@ flowchart LR
 google-31-cloud-run-scale
 ```
 
-调节上方的并发量、最小实例数和分流比例，观察冷启动、尾部延迟和故障影响范围如何变化。
+假设 100 个请求同时到达，实际分流恰好符合目标比例。为方便手算，假设新版只有预热的实例，数量等于为该版本设置的最小实例数。每个实例都能用满并发上限。这个简化模型不模拟 Cloud Run 的扩缩容算法。
+
+按样例把「单实例并发上限」设为 16，「新版最小实例数」设为 2，「新版流量比例（%）」设为 10%。新版接到 10 个请求，预热容量是 32 个，缺口为 0。只把新版流量调到 50%，缺口变成 18 个。保持 50% 不变，把最小实例数调到 4，缺口又降到 0。
+
+缺口表示有多少请求超出预热容量，不代表失败数。它提示你检查扩容速度和冷启动开销；实际尾部延迟要看压测或线上 p95（95% 的请求耗时不超过这个值）。预热更多实例也会增加费用。
 
 ## 实践实验
 
@@ -72,7 +76,9 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-把 `allow_unauthenticated` 改为 `true`，或为延迟敏感的服务设置 `min_instances` 为 `0`，确认校验器拒绝这份清单。
+默认样例应输出 `"status": "approved"`。在 `outputs/cloud-run-service-spec.json` 中只把 `scaling.min_instances` 从 2 改成 0，重跑 `python3 code/main.py`，应看到 `"status": "blocked"`。恢复到 2 后再试 `auth.allow_unauthenticated: true`，确认同样被拒绝，最后还原文件。
+
+校验器只检查本地 JSON 是否满足本课的发布规则，不会创建资源、测量延迟或切换流量。它要求灰度阶段至少有两个版本接收流量；回滚后的单版本配置不适用这项检查。
 
 ## 综合项目关联
 
@@ -113,4 +119,7 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.2 节）
 - [Cloud Run 文档](https://cloud.google.com/run/docs)
+- [流量迁移、逐步发布与回滚](https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration)：路由生效时间和在途请求的处理方式。
+- [最小实例数](https://docs.cloud.google.com/run/docs/configuring/min-instances)：服务级和版本级配置的区别。通常优先采用服务级设置。
+- [单实例并发上限](https://docs.cloud.google.com/run/docs/about-concurrency)：并发上限与实际处理能力的区别。
 - 选读：`certifications/mcpa/lessons/19-transports-and-http-headers`

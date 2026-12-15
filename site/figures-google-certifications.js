@@ -330,9 +330,8 @@
 
   var thresholds = {
     'google-23-coding-sandbox': ['编程沙箱风险', '接触不可信代码的程度', '凭据敏感性', ['Antigravity 沙箱', '云工作站（Cloud Workstations）', 'GKE 隔离 Pod'], ['用本地工作区沙箱执行有限的编辑，不接触生产机密。', '用 VPC 隔离的 Cloud Workstations 运行企业交互会话。', '在禁止出站访问的临时 GKE 沙箱中执行无界面的构建和补丁任务。']],
-    'google-31-cloud-run-scale': ['Cloud Run 金丝雀风险', '并发负载', '变更影响范围', ['直接发布', '分配 10% 流量', '暂停并回滚'], ['低负载且配置变化很小时，预发布检查通过后可直接发布。', '将 10% 流量分给新版本，观察时延与错误率 SLO。', '负载高或模式不兼容时，暂停发布，流量留在原版本。']],
-    'google-34-cost-rollout': ['成本与发布风险', 'token 消耗激增', '金丝雀错误率差值', ['扩大发布', '维持 10% 并启用缓存', '自动回滚'], ['时延和开销均满足 SLO，可逐步增加流量。', '启用上下文缓存，维持金丝雀流量并观察预算消耗速率。', '突破 SLO 或支出上限，立即回滚至上一稳定版。']],
-    'google-35-identity-pab': ['身份影响范围', '角色权限广度', '跨项目访问范围', ['符合最小权限要求', '设置 PAB 上限', '阻断并启用 VPC-SC'], ['使用专用 Agent Identity，缩小数据集角色权限，并与调用方权限取交集。', '增加主体访问边界（PAB），限定最多可访问哪些项目。', '发现过宽角色或数据外泄路径，强制使用 PAB 和 VPC Service Controls。']],
+    'google-34-cost-rollout': ['成本与发布风险', 'token 消耗激增', '金丝雀错误率差值', ['扩大发布', '维持 10% 并启用缓存', '自动回滚'], ['先确认时延、错误率和开销达标，再逐步增加流量。', '启用上下文缓存，维持金丝雀流量并观察预算消耗速率。', '若已触发回滚条件，立即启动回滚并监控各版本流量。']],
+    'google-35-identity-pab': ['身份影响范围', '角色权限广度', '跨项目访问范围', ['复核最小权限', '限制可访问的资源', '阻断并启用 VPC-SC'], ['使用专用 Agent Identity，缩小数据集角色权限，并与调用方权限取交集。', '增加主体访问边界（PAB），限定最多可访问哪些项目。', '发现过宽角色或数据外泄路径，强制使用 PAB 和 VPC Service Controls。']],
     'google-36-model-armor': ['注入和个人信息风险', '不可信检索输入', '个人信息或机密暴露', ['标准模板', '模型防护与数据防泄漏（Model Armor + DLP）', '阻断并交由人工审批'], ['不可信输入较少，仍在入口执行基础 Model Armor 筛查。', '用 Model Armor 和 Cloud DLP 筛查用户 prompt 与检索片段。', '注入或个人信息暴露风险高，阻止写操作并要求确定性回调与人工审核。']]
   };
 
@@ -347,16 +346,42 @@
     'google-38-capstone-adk-mcp': ['综合项目上线关卡', '考点关卡', ['数据与 ACL', '技能与 CI', '开发工具包 ADK 与 MCP 协议', '评估与运行', '安全与治理'], ['Agent Search 查询时 ACL、GCS URI 和 Agent Registry 条目。', '锁定 Skill Registry 版本、沙箱 CI 与阻断式钩子。', 'ADK 回调、分层模型、租户记忆、严格 MCP 契约和 A2A。', 'Agent Runtime、需认证的 Cloud Run MCP、Cloud Trace 与评估。', 'Agent Identity、PAB、VPC-SC、Model Armor、DLP、人工审批和紧急停用。']]
   };
 
-  var figures = {};
+  // 固定 100 个并发请求，按目标比例分配。此处只计算预热容量缺口。
+  function cloudRunCapacity(host) {
+    var config = {
+      title: 'Cloud Run 灰度容量',
+      hint: '假设有 100 个并发请求',
+      caption: '练习假设新版恰有最小实例数所对应的预热实例。缺口表示需要额外容量，不等于失败数、冷启动次数或实测延迟。'
+    };
+    var state = { concurrency: 16, minInstances: 2, canary: 10 };
+    lab(host, config, state, [
+      ['concurrency', '单实例并发上限', 1, 40, 1],
+      ['minInstances', '新版最小实例数', 0, 5, 1],
+      ['canary', '新版流量比例（%）', 0, 100, 5]
+    ], [], function (svg, out) {
+      var warm = state.concurrency * state.minInstances;
+      var demand = state.canary; // 本例中 100 × 百分比恰为新版请求数
+      var gap = Math.max(0, demand - warm);
+      flowIn(svg, ['新版 ' + demand, '预热 ' + warm], 36);
+      gauge(svg, '缺口占全部请求', gap, gap ? WARN : BP, []);
+      out.say('预热容量缺口：' + gap + ' 个请求',
+        demand === 0 ? '新版未分配流量，不能据此判断上线后的表现。' :
+        gap ? '检查扩容余量，再用压测验证冷启动和尾部延迟。' : '预热容量可覆盖这批请求，仍需验证实际延迟和错误率。');
+      out.meta.textContent = '旧版 ' + (100 - demand) + ' 个 · 新版 ' + demand + ' 个 · 新版预热容量 ' + warm + ' 个';
+      out.formula.textContent = '缺口 = max(0, ' + demand + ' − ' + state.concurrency + ' × ' + state.minInstances + ')';
+    }, 68);
+  }
+
+  var figures = { 'google-31-cloud-run-scale': cloudRunCapacity };
   Object.keys(decisions).forEach(function (id) { figures[id] = makeDecision(decisions[id]); });
   Object.keys(thresholds).forEach(function (id) {
     var t = thresholds[id];
     figures[id] = makeThreshold({
-      title: t[0], hint: '调整暴露程度、敏感性和阈值', scoreLabel: '风险分数',
+      title: t[0], hint: '调整两项风险和分级阈值', scoreLabel: '风险分数',
       signal: { label: t[1], defaultValue: 55 }, impact: { label: t[2], defaultValue: 60 },
-      thresholdLabel: '隔离阈值', cut: 45, signalWeight: 0.5, escalationBand: 25,
-      decisions: t[3], reasons: t[4], formula: '风险 = 0.5 × 暴露程度 + 0.5 × 敏感性',
-      caption: '应在运行时沙箱中落实边界控制，不能只写进 prompt。'
+      thresholdLabel: '分级阈值', cut: 45, signalWeight: 0.5, escalationBand: 25,
+      decisions: t[3], reasons: t[4], formula: '风险分数 = (' + t[1] + ' + ' + t[2] + ') ÷ 2，四舍五入',
+      caption: '练习用 0–100 分表示风险。达到阈值进入第二档，再高 25 分（最高 100 分）进入第三档。分数仅供比较，不替代实际检查。'
     });
   });
   Object.keys(pipelines).forEach(function (id) {

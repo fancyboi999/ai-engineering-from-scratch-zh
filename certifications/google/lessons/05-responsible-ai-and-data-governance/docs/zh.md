@@ -86,7 +86,7 @@ flowchart TB
 
 ## 交互实验
 
-调整数据敏感程度和决策影响，观察哪些隐私技术（匿名化或假名化）、IAM 严格程度和 SAIF 监控措施成为强制要求。
+保持「隐私阈值」为 30，将「个人信息敏感性」和「监管影响」同时设为 20、45、80，比较基础 IAM、掩码和审计、完整 SAIF 关卡三档建议。实际有个人信息时仍须落实隐私保护，不要把低分当作豁免。
 
 ```figure
 google-05-saif-governance
@@ -110,7 +110,9 @@ python3 main.py
 python3 -m unittest discover tests -v
 ```
 
-以下情况会被拒绝：IAM 权限过大、原始个人信息未脱敏、SAIF 控制缺失、Security Command Center 或工作负载监控被禁用、没有公平性审计，或者没有具体人员承担责任。
+每次只停用一项控制，重跑 `python3 main.py`。先记下哪条规则触发了 `ValueError`，再恢复这项控制。
+
+默认输出为 `status: compliant`，隐私措施为 `pseudonymization`。将 `iam.usesBroadOwnerRole` 设为 `true` 后重跑，程序应报错。它还会拒绝个人信息缺少保护、SAIF 控制缺失、监控未启用、缺少公平性审计或负责人字段为空的记录。通过只表示这份样例符合本地规则。
 
 ## 综合项目关联
 
