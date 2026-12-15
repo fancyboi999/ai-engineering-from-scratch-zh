@@ -130,6 +130,15 @@
 - 安装： `npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill mcpa-certification`
 - 源文件： https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md
 
+### aws-certification (v1.0.0)
+
+识别 AWS 考试版本，逐节完成无需云账号的本地基础实验。
+
+- 你可以说： "准备 AWS 认证", "从 AWS 基础课开始"
+- 写入产物： AWS-CERTIFICATION.md
+- 安装： `npx skills add fancyboi999/ai-engineering-from-scratch-zh --skill aws-certification`
+- 源文件： https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/aws-certification/SKILL.md
+
 ## 05 面试实战
 
 逐题或逐场景准备 AI 工程技术面试。
