@@ -3,7 +3,8 @@
   "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
   "pending": [
     "ac53ac798-pr-ci",
-    "ac53ac798-merge-production-verification"
+    "ac53ac798-merge-production-verification",
+    "ac53ac798-kimchi-landscape-min-stars"
   ],
   "decisions": [
     {
@@ -552,6 +553,14 @@
         "site/test_lesson_markdown_links.js",
         "site/test_quiz_placement.js",
         "scripts/test_seo_routes.js"
+      ]
+    },
+    {
+      "scope": "工具全景：Kimchi 暂缓纳入（2026-12-15）",
+      "decision": "PR #196 首轮 Landscape 检查（49449076995）核得 getkimchi/kimchi 为 2,293 星，未达到中文仓 2,500 星门槛。保留本地规则并暂缓新增工具及图标，待后续维护重新核实满足条件再纳入。",
+      "paths": [
+        "landscape/entries/kimchi.json",
+        "site/logos/landscape/kimchi.svg"
       ]
     }
   ]
