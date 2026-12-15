@@ -683,15 +683,27 @@ test('build-time SEO manifests cover every readable lesson and expose canonical 
       expectedLearningPathIds.set(lesson.path, ids);
     }
   }
+  // Cross-track supplements may originate in either a deep dive or a
+  // remediation reference. Same-track certification lessons use track only.
   const expectedFromTrackIds = new Map();
   for (const track of certifications.tracks) {
-    for (const lesson of track.lessons) {
-      if (lesson.path.startsWith('certifications/')) continue;
-      const ids = expectedFromTrackIds.get(lesson.path) || [];
+    const pathOf = ref => typeof ref === 'string' ? ref : ref?.path;
+    const enrolled = track.lessons.map(pathOf);
+    const references = (track.assessments || []).flatMap(meta =>
+      (certifications.assessmentsById[meta.id]?.questions || []).flatMap(question => question.references || [])
+    );
+    const supplemental = [...(track.deepDives || []), ...references].map(pathOf);
+    for (const lessonPath of new Set([...enrolled, ...supplemental])) {
+      if (!Object.hasOwn(lessonManifest.lessons, lessonPath)) continue;
+      if (lessonPath.startsWith('certifications/') && enrolled.includes(lessonPath)) continue;
+      const ids = expectedFromTrackIds.get(lessonPath) || [];
       ids.push(track.id);
-      expectedFromTrackIds.set(lesson.path, ids);
+      expectedFromTrackIds.set(lessonPath, ids);
     }
   }
+  const supplement = lessonManifest.lessons['certifications/google/lessons/31-use-case-and-workflow-prioritization'];
+  assert.ok(supplement.fromTrackIds.includes('aws-aib-c01'));
+  assert.ok(!supplement.fromTrackIds.includes('google-gai-l'));
 
   for (const [lessonPath, entry] of Object.entries(lessonManifest.lessons)) {
     assert.equal(entry.path, lessonPath);
