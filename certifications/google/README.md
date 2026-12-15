@@ -8,6 +8,8 @@
 
 **Professional Cloud Architect（`PCA`）**：7 课、12 题诊断测验、56 题全真模拟考试，另有[两个原创练习案例](PCA_CASEBOOK.md)和架构决策材料。
 
+**Professional Machine Learning Engineer（`PMLE`）**：8 课、12 题诊断测验、55 题全真模拟考试，另有带监控的离线机器学习发布综合项目，依据 2026 年 6 月 1 日英文指南。
+
 **Professional Cloud DevOps Engineer（`DEVOPS`）**：7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练。
 
 本课程不隶属于 Google，未获 Google 的认可、赞助或授权。课程不颁发认证，也不保证通过考试。
@@ -19,6 +21,7 @@
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | 12 题诊断测验、50 题全真模拟考试（每套 90 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 课 |
 | ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 课 |
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | 12 题诊断测验、56 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 课 |
+| PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | 12 题诊断测验、55 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 课 |
 | DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 课 |
 
 ## 课程索引
@@ -58,6 +61,17 @@
 - [64 · 用证据把关，完成云迁移](lessons/64-migration-and-implementation-gates/)
 - [65 · 用 SLO 和恢复演练运维云服务](lessons/65-reliability-and-operations/)
 - [66 · 用一套完整材料论证云架构方案](lessons/66-cloud-architecture-packet-capstone/)
+
+### Professional Machine Learning Engineer
+
+- [80 · 规划生产级机器学习项目](lessons/80-ml-lifecycle-and-exam-orientation/)
+- [81 · 选择低代码模型和 AI API](lessons/81-low-code-model-and-api-selection/)
+- [82 · 准备机器学习数据并追踪实验](lessons/82-data-features-and-experiments/)
+- [83 · 扩展训练规模并调优模型](lessons/83-training-systems-and-tuning/)
+- [84 · 提供模型服务、扩缩容与回滚](lessons/84-inference-scaling-and-rollout/)
+- [85 · 编排机器学习流水线和再训练](lessons/85-ml-pipelines-and-retraining/)
+- [86 · 监控并保护 AI 解决方案](lessons/86-model-monitoring-and-responsible-ai/)
+- [87 · 综合项目：发布受监控的机器学习模型](lessons/87-ml-release-capstone/)
 
 ### Professional Cloud DevOps Engineer
 
