@@ -5,6 +5,8 @@
 3. 把本课的输出模板复制到 `learning-artifacts/aws/`，用自己的模拟场景填写。记下下一课和未解决的问题。
 4. 需要 AI 辅导时，可以对 agent 说：“请阅读 `skills/aws-certification/SKILL.md`，带我学习 AWS 共享基础课。我的目标考试是［名称和代码］。”Claude Code 会自动发现镜像 skill。
 
+备考 [SAA-C03](https://aieng-zh.cn/certification?id=aws-saa-c03) 时，先做诊断测验，再通过模型服务、RAG 流水线和加速器成本决策学习架构设计。最后完成离线 MCP 检索综合项目和计时模拟考试。
+
 若目标考试还没有中文路线，请结合共享基础课和对应的官方指南学习。
 
 本课程由社区独立编写，不隶属于 AWS，也未获 AWS 认可、赞助或授权，不颁发 AWS 证书。

@@ -22,3 +22,15 @@
 | 09 | [责任共担](lessons/09-shared-responsibility/docs/zh.md) |
 
 首次学习建议按表格顺序进行。程序可读取的课程依赖见 [prerequisites.json](prerequisites.json)。
+
+## 备考路线
+
+| 考试代码 | 认证 | 评测 | 官方指南 | 必修课程 |
+|---|---|---|---|---|
+| SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
+
+### 解决方案架构师助理级
+
+[SAA-C03 路线](tracks/saa-c03.json)包括七节共享基础课和 22 节架构课（100–121），涵盖模型服务、RAG 数据摄取与检索、加速器成本决策。先完成[诊断测验](assessments/saa-c03/diagnostic.json)，对照[服务术语表](saa-c03-glossary.md)学习，再部署和移除本地 [MCP 检索服务](lessons/121-mcp-service-capstone/docs/zh.md)，最后参加[全真模拟考试](assessments/saa-c03/mock-01.json)。
+
+模拟考试包含 20 道安全题、16 道韧性题、16 道性能题和 13 道成本优化题，近似对应官方大纲权重。模拟题全部计入原始练习分，正式考试则有 15 道不计分题。
