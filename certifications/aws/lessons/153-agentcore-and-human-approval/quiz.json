@@ -19,8 +19,8 @@
       "question": "agent 要发现已获准的业务工具，又不想由每个 agent 单独维护一份不同的静态注册表。哪项 AWS 功能合适？",
       "options": [
         "Amazon Bedrock AgentCore Gateway",
-        "Amazon SageMaker AI 模型注册表",
         "Amazon Bedrock 模型调用",
+        "Amazon SageMaker AI 模型注册表",
         "Amazon API Gateway WebSocket API"
       ],
       "correct": 0,
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "人工审批了 agent 提出的 12 美元退款，但 agent 在调用工具前把金额改为 15 美元。现在怎么办？",
       "options": [
-        "新金额在预算内就允许执行",
-        "拒绝执行，要求重新审批变更",
         "理赔单相同，因此允许执行",
+        "拒绝执行，要求重新审批变更",
+        "新金额在预算内就允许执行",
         "仅在文本含私密数据时才拦截"
       ],
       "correct": 1,
@@ -68,8 +68,8 @@
       "options": [
         "拦下退款，记录过期并要求重批",
         "将签名未变的过期申请视为特批",
-        "按另一份审批的有效期执行退款",
-        "从复核清单中移除过期的申请"
+        "从复核清单中移除过期的申请",
+        "按另一份审批的有效期执行退款"
       ],
       "correct": 0,
       "explanation": "执行时剩余有效期必须大于零。审批绑定到具体申请，不能借用其他申请的时间，也不能靠签名延长有效期。"
