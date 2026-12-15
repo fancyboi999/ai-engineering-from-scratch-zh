@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "新 Pod 拉不到镜像时，该检查什么？",
       "options": [
-        "公网前端的 DNS 记录",
-        "Cloud Run 最大实例数",
+        "服务对外公开的前端域名所对应的 DNS 记录",
+        "Cloud Run 服务配置中的最大可用实例数量",
         "Artifact Registry 权限和 Pod 事件",
         "账单导出保留期与查询费"
       ],

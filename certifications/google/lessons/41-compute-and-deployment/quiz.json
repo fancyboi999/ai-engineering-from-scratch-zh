@@ -66,7 +66,7 @@
       "stage": "post",
       "question": "哪个平台为兼容的 agent 提供托管部署与会话？",
       "options": [
-        "Gemini Enterprise Agent Platform 的 Agent Runtime",
+        "Agent Runtime",
         "组织级的 Cloud Asset Inventory",
         "使用私有托管区域的 Cloud DNS",
         "使用区域仓库的 Artifact Registry"
