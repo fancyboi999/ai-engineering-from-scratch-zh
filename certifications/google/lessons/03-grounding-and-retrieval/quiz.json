@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "公司每周更新商品定价和退货政策，客服助手需要引用确切的政策页面。哪种办法最合适？",
       "options": [
-        "每周五微调一个新检查点",
         "用价格手册截图训练扩散模型",
         "调高模型温度，让回答反映近期季节促销",
+        "每周五微调一个新检查点",
         "在实时政策库上做检索增强生成（RAG）"
       ],
       "correct": 3,
@@ -20,8 +20,8 @@
       "options": [
         "Agent Platform 的 Agent Search 预建 RAG",
         "用企业原始文本在专用 TPU 集群上自行预训练",
-        "配置 Imagen 托管端点制作内部文档插图",
-        "用 Grounding with Google Search 搜索公开网页"
+        "用 Grounding with Google Search 搜索公开网页",
+        "配置 Imagen 托管端点制作内部文档插图"
       ],
       "correct": 0,
       "explanation": "Agent Search 预建 RAG 以较小的工程投入提供托管企业索引、检索、ACL 过滤和引用。"
@@ -32,8 +32,8 @@
       "options": [
         "用 Grounding with Google Search 搜索私有授权资料",
         "用 Agent Platform 的 RAG API 定制流水线",
-        "把文件手动粘贴到个人版 Gemini 应用中",
-        "只用零样本 prompt，不做文档检索或索引"
+        "只用零样本 prompt，不做文档检索或索引",
+        "把文件手动粘贴到个人版 Gemini 应用中"
       ],
       "correct": 1,
       "explanation": "RAG API 将采集、分块、嵌入和检索做成可单独控制的模块，适合定制企业 RAG 流水线。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "公开新闻、实时天气提醒和刚发布的政府公告属于哪类来源？",
       "options": [
+        "专门用于监督学习的带标签表格训练集",
         "企业网盘中的自有数据",
-        "受外部供应商付费合同约束的第三方授权数据集",
         "通过 Google 搜索获取的公开世界数据",
-        "专门用于监督学习的带标签表格训练集"
+        "受外部供应商付费合同约束的第三方授权数据集"
       ],
       "correct": 2,
       "explanation": "公开网页事实和全球实时事件属于公开世界数据，Grounding with Google Search 能把这些信息带给 Gemini。"

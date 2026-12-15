@@ -19,9 +19,9 @@
       "question": "哪个 GKE 控制器能改变 Pod 副本数量？",
       "options": [
         "Vertical Pod Autoscaler",
-        "Cloud NAT 自动伸缩器",
+        "Cloud Run 的修订版本流量管理器",
         "Horizontal Pod Autoscaler",
-        "Cloud Run 的修订版本流量管理器"
+        "Cloud NAT 自动伸缩器"
       ],
       "correct": 2,
       "explanation": "水平伸缩改变副本数，垂直伸缩调整每个 Pod 的资源请求量或给出调整建议。"
@@ -30,9 +30,9 @@
       "stage": "check",
       "question": "要查看正在影响本项目的云服务商事件，运维人员应查哪里？",
       "options": [
-        "Cloud DNS 公开区域导出",
-        "Cloud IAM 角色定义",
         "Cloud Billing 结算账号的预算设置与通知策略",
+        "Cloud IAM 角色定义",
+        "Cloud DNS 公开区域导出",
         "Personalized Service Health"
       ],
       "correct": 3,
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "哪项操作测试的是实际数据库恢复，而不只是备份创建？",
       "options": [
-        "增大生产磁盘容量",
+        "添加快照清单标签",
         "还原到隔离的数据库",
-        "重新运行原备份计划",
-        "添加快照清单标签"
+        "增大生产磁盘容量",
+        "重新运行原备份计划"
       ],
       "correct": 1,
       "explanation": "在隔离环境还原数据既能验证恢复流程，又不会覆盖生产数据。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "新 Pod 拉不到镜像时，该检查什么？",
       "options": [
-        "公网前端的 DNS 记录及其解析结果",
+        "账单导出保留期与查询费",
         "Cloud Run 服务配置中的最大可用实例数量",
         "Artifact Registry 权限和 Pod 事件",
-        "账单导出保留期与查询费"
+        "公网前端的 DNS 记录及其解析结果"
       ],
       "correct": 2,
       "explanation": "Pod 事件能揭示拉取错误，拉取私有镜像则需要相应的仓库访问权限。"

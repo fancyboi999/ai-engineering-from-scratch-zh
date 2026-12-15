@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "如何让宿主项目统一管理多个服务项目的网络？",
       "options": [
+        "Cloud VPN",
         "Cloud DNS",
-        "Cloud NAT",
         "Shared VPC",
-        "Cloud VPN"
+        "Cloud NAT"
       ],
       "correct": 2,
       "explanation": "Shared VPC 把子网放在宿主项目中，允许获得授权的服务项目使用。"
@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "一台没有外部 IPv4 地址的虚拟机需要访问互联网。该用什么组件？",
       "options": [
-        "Cloud CDN",
         "Cloud Armor",
+        "Cloud CDN",
         "Cloud DNS",
         "Cloud NAT"
       ],
@@ -43,9 +43,9 @@
       "question": "A 与 B、B 与 C 分别建立对等连接后，A 自动获得了什么？",
       "options": [
         "不会获得通往 C 的中转路由",
+        "通往 C 的完整数据包中转能力",
         "通往 C 的加密隧道",
-        "与 C 共享的项目",
-        "通往 C 的完整数据包中转能力"
+        "与 C 共享的项目"
       ],
       "correct": 0,
       "explanation": "对等连接不具传递性。B 与 C 建立连接，并不会让 A 共享这条连接。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "Terraform 计划删除仍在使用的子网。下一步怎么办？",
       "options": [
-        "以项目 Owner 权限重新执行",
+        "把 VPC 换成默认层级",
         "停下来核实拟议变更",
         "先执行再处理故障",
-        "把 VPC 换成默认层级"
+        "以项目 Owner 权限重新执行"
       ],
       "correct": 1,
       "explanation": "审核要核实目标和计划操作。此时执行计划就会删除子网。"
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "哪个参数能避免防火墙规则作用于范围内的全部虚拟机？",
       "options": [
-        "更长的日志保留期",
         "第二组 DNS 记录",
+        "更长的日志保留期",
         "明确指定受支持的目标",
         "预算通知渠道"
       ],

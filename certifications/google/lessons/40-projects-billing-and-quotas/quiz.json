@@ -44,8 +44,8 @@
       "options": [
         "Cloud Storage Transfer",
         "Cloud Asset Inventory",
-        "Cloud Billing Budgets",
-        "Cloud Network Service Tiers"
+        "Cloud Network Service Tiers",
+        "Cloud Billing Budgets"
       ],
       "correct": 1,
       "explanation": "Cloud Asset Inventory 可以列出指定层级范围内受支持的资源与政策。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "某区域支持所需产品，但项目配额已用尽。应该评估什么方案？",
       "options": [
+        "导出账单或新建仪表盘",
         "新建文件夹或 Cloud Identity 群组",
-        "调整预算或添加告警渠道",
         "提高配额或缩小请求规模",
-        "导出账单或新建仪表盘"
+        "调整预算或添加告警渠道"
       ],
       "correct": 2,
       "explanation": "某地是否支持产品与配额是否充足是两回事。可以申请增加配额，也可以缩小部署规模。"
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "怎样让外部员工在没有 Cloud Identity 用户账号的情况下访问 Google Cloud？",
       "options": [
-        "Cloud Storage 统一访问",
         "Workload Identity Federation",
+        "Cloud Storage 统一访问",
         "服务账号身份模拟",
         "Workforce Identity Federation"
       ],

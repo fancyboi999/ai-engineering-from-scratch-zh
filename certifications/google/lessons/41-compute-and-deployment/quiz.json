@@ -19,8 +19,8 @@
       "question": "选择 Spot 资源前，虚拟机工作负载必须能容忍什么？",
       "options": [
         "任务完成前被中断",
-        "结算账号负责人变动",
         "实例模板网址变更",
+        "结算账号负责人变动",
         "IAM 审计记录导出延迟"
       ],
       "correct": 0,
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "托管实例组从哪里读取配置来创建完全一致的副本？",
       "options": [
-        "IAM 条件",
         "部署日志",
+        "预算阈值",
         "实例模板",
-        "预算阈值"
+        "IAM 条件"
       ],
       "correct": 2,
       "explanation": "托管实例组根据实例模板创建和替换虚拟机副本。"
@@ -67,9 +67,9 @@
       "question": "哪个平台为兼容的 agent 提供托管部署与会话？",
       "options": [
         "Agent Runtime",
-        "组织级的 Cloud Asset Inventory",
         "使用私有托管区域的 Cloud DNS",
-        "使用区域仓库的 Artifact Registry"
+        "使用区域仓库的 Artifact Registry",
+        "组织级的 Cloud Asset Inventory"
       ],
       "correct": 0,
       "explanation": "Agent Runtime 为兼容的 agent 提供托管执行和会话管理功能。"

@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "父文件夹授予了允许角色。该角色还可能在哪里生效？",
       "options": [
-        "任意同名项目",
-        "该文件夹下的项目",
         "组织外的项目",
-        "仅文件夹元数据本身"
+        "该文件夹下的项目",
+        "仅文件夹元数据本身",
+        "任意同名项目"
       ],
       "correct": 1,
       "explanation": "项目继承父文件夹或组织中适用的允许绑定。"
@@ -18,8 +18,8 @@
       "stage": "check",
       "question": "哪个角色允许可信调用方调用私有 Cloud Run 服务？",
       "options": [
-        "Service Account User",
         "Cloud Run Developer",
+        "Service Account User",
         "Cloud Run Invoker",
         "Storage Object Viewer"
       ],
@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "外部 CI 应用什么代替下载的服务账号密钥？",
       "options": [
-        "自定义 Cloud Billing 角色",
         "第二个默认服务账号",
+        "自定义 Cloud Billing 角色",
         "Cloud Logging 排除过滤器",
         "Workload Identity Federation"
       ],
@@ -43,9 +43,9 @@
       "question": "怎样让部署者绑定指定的运行时服务账号？",
       "options": [
         "在该账号上授予 Service Account User",
-        "在存储桶上授予 Storage Object Viewer",
         "在文件夹上授予 Artifact Registry Reader",
-        "在项目上授予 Cloud Run Invoker"
+        "在项目上授予 Cloud Run Invoker",
+        "在存储桶上授予 Storage Object Viewer"
       ],
       "correct": 0,
       "explanation": "Service Account User 支持绑定账号并以该账号的身份执行操作，应只在指定的运行时账号上授予。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "运行时只需读取一个存储桶，应在哪个范围授权？",
       "options": [
-        "结算账号",
-        "指定存储桶",
         "整个组织",
-        "组织文件夹"
+        "指定存储桶",
+        "组织文件夹",
+        "结算账号"
       ],
       "correct": 1,
       "explanation": "存储桶级角色能授予所需的对象访问权限，不会一并授权更大范围内的所有存储桶。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "哪项身份功能能让 GKE 工作负载发起无密钥请求？",
       "options": [
-        "Compute Engine 虚拟机的 OS Login",
+        "Cloud Identity 群组同步",
         "员工使用的 Workforce Identity Federation",
         "Workload Identity Federation for GKE",
-        "Cloud Identity 群组同步"
+        "Compute Engine 虚拟机的 OS Login"
       ],
       "correct": 2,
       "explanation": "Workload Identity Federation for GKE 为 Kubernetes 工作负载提供无密钥访问，不面向人员。"
