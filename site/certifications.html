@@ -6,7 +6,7 @@
   <title>AI 认证备考 - AI 工程从零开始 · 简体中文版</title>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
-  <meta name="description" content="免费、独立、开源的 AI 工程认证备考路线。">
+  <meta name="description" content="按考试代码、课程长度和题量比较 AI 工程认证备考路线，免费完成实验和限时模拟考试。">
   <link rel="canonical" href="https://aieng-zh.cn/certifications.html">
   <meta property="og:title" content="AI 认证备考 · AI 工程从零开始 · 简体中文版">
   <meta property="og:description" content="学习系统、练习决策，用原创开源材料检验备考水平。">
@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="certification-badges.css?v=20261106a">
   <link rel="stylesheet" href="certifications.css?v=20261106a">
   <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
   <meta name="agent:endpoint" content="https://aieng-zh.cn/.well-known/search?q={query}">
@@ -63,21 +64,35 @@
 
   <main id="main" class="cert-page">
     <section class="cert-hero cert-container" aria-labelledby="certProgramTitle">
-      <div class="cert-eyebrow" id="certProgramKicker">AI 认证备考</div>
-      <h1 id="certProgramTitle">AI 认证课程</h1>
-      <p class="cert-lede" id="certProgramSummary">免费、独立的学习路线，面向正在影响 AI 工程实践的认证。</p>
-      <div class="cert-meta-row" id="certProgramMeta"></div>
-      <div class="cert-track-hero-actions" aria-label="认证学习方式">
-        <a class="cert-action" href="#certProgramSections">选择认证项目</a>
-        <a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/README.md" target="_blank" rel="noopener" aria-label="在 GitHub 上浏览全部认证课程（新标签页）">浏览认证课程源码</a>
+      <div class="cert-intro">
+        <div class="cert-eyebrow">免费 · 独立备考</div>
+        <h1 id="certProgramTitle">AI 认证备考</h1>
+        <p class="cert-lede">按考试代码、课程长度和题量比较备考路线。动手做实验，限时做模拟题，再从错题回到对应的课程。</p>
+        <div class="cert-track-hero-actions">
+          <a class="cert-action" href="#certDirectory">选择路线 <span aria-hidden="true">↓</span></a>
+          <a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/README.md" target="_blank" rel="noopener">GitHub 指南 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <div id="certTrackIndex" role="group" aria-label="按认证项目筛选路线" hidden></div>
     </section>
 
-    <div class="cert-program-sections" id="certProgramSections" aria-live="polite">
+    <div id="certDirectory" tabindex="-1" class="cert-container">
+      <div id="certFilters" class="cert-filters" role="search" aria-label="查找认证路线" hidden>
+        <label class="cert-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="certTrackSearch" type="search" placeholder="按考试名称或代码搜索" aria-label="按考试名称或代码搜索" autocapitalize="none" spellcheck="false" autocomplete="off">
+        </label>
+        <span id="certResultCount" role="status" aria-atomic="true"></span>
+        <button type="button" id="certReset" hidden>清除筛选</button>
+      </div>
+      <p class="cert-empty" id="certNoResults" hidden>没有匹配的路线。试试更短的关键词，或清除筛选查看全部项目。</p>
+    </div>
+
+    <div class="cert-program-sections" id="certProgramSections">
           <!-- GENERATED:CERTIFICATION-DISCOVERY:START -->
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-claude-certifications">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Anthropic</div><h2 id="certProgram-claude-certifications">Claude 认证课程</h2></div><p>一条免费、开源的学习路线，从第一个 Claude 工作流程一直到生产架构，对齐四份公开的 Claude 认证考试蓝图。</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 Claude 认证课程 AI 导师学习（新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="在 GitHub 上阅读 Claude 认证课程 导师 Skill（新标签页）">阅读导师 Skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/claude/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：Claude 认证课程（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/claude-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：Claude 认证课程（GitHub，新标签页）">阅读导师 Skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=claude-ccao-f">Claude 认证助理 - 基础级</a></h3>
@@ -177,7 +192,7 @@
         </section>
         <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="certProgram-mcpa-certification">
           <div class="cert-section-heading"><div><div class="cert-eyebrow">Agentic AI Foundation</div><h2 id="certProgram-mcpa-certification">MCPA 认证课程</h2></div><p>一条免费开源的 Model Context Protocol Associate 备考路线：依据 2026-07-28 规范，亲手实现 MCP 宿主、客户端、服务端与工具。</p></div>
-          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 MCPA AI 导师学习（新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="在 GitHub 上阅读 MCPA 导师 Skill（新标签页）">阅读导师 Skill</a></div>
+          <div class="cert-track-hero-actions cert-program-actions"><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/mcpa/GETTING_STARTED.md" target="_blank" rel="noopener" aria-label="跟随 AI 导师学习：MCPA（GitHub，新标签页）">跟随 AI 导师学习</a><a class="cert-action secondary" href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/skills/mcpa-certification/SKILL.md" target="_blank" rel="noopener" aria-label="阅读导师 Skill：MCPA（GitHub，新标签页）">阅读导师 Skill</a></div>
           <div class="cert-track-grid">
             <article class="cert-track-card" data-generated-discovery="certification">
               <h3><a href="certification?id=mcpa-f">Model Context Protocol Associate</a></h3>
@@ -226,12 +241,13 @@
 
     <section class="cert-container cert-section cert-method" aria-labelledby="methodTitle">
       <div class="cert-eyebrow">学习方法</div>
-      <h2 id="methodTitle">学习。动手。在压力下做决策。</h2>
+      <h2 id="methodTitle">如何备考</h2>
       <div class="cert-method-grid">
-        <article><span>01</span><h3>理解机制</h3><p>理解考试蓝图背后的概念，而不是死记产品术语。</p></article>
-        <article><span>02</span><h3>构建系统</h3><p>用实验和产物把架构、工具、评估与安全决策落到实处。</p></article>
-        <article><span>03</span><h3>练习判断</h3><p>通过原创场景题、限时模拟和分域反馈，找到自己的决策薄弱点。</p></article>
+        <article><span>01</span><h3>做一组诊断题</h3><p>先用一组小测定位弱项，从错题最多的主题开始。</p></article>
+        <article><span>02</span><h3>动手做实验</h3><p>打开错题关联的课程，运行示例，换一个输入，再解释结果为什么改变。</p></article>
+        <article><span>03</span><h3>限时模拟考试</h3><p>在规定时间内完成整套题，读懂解析，再回到暴露出短板的实验。</p></article>
       </div>
+      <div class="cert-meta-row" id="certProgramMeta"></div>
     </section>
 
     <aside class="cert-container cert-notice" id="certProgramNotice" aria-label="重要认证声明">
@@ -243,12 +259,12 @@
   <footer class="site-footer"><div class="container footer-inner"><p>AI Engineering from Scratch 简体中文版 · 开源 · 永久免费。</p><div class="footer-links"><a href="index.html">首页</a><a href="catalog.html">课程表</a><a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh" target="_blank" rel="noopener">GitHub</a></div></div></footer>
 
   <script src="data.js?v=b68ff1f4cfda"></script>
-  <script src="certification-data.js?v=4c4decc5401b"></script>
-  <script src="progress.js?v=faa15b0852d1"></script>
+  <script src="certification-catalog.js?v=09a126ed425b"></script>
+  <script src="progress.js?v=9a3ded0eaf67"></script>
   <script src="certification-progress.js?v=20260831a"></script>
   <script src="header.js?v=20261126a" defer></script>
   <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>
-  <script src="certifications.js?v=ec8de9d8feef" defer></script>
+  <script src="certifications.js?v=cdf10512c770" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

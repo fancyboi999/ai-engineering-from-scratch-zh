@@ -1,3 +1,4 @@
+const recoveryPage = require('../lib/recovery-page');
 const fs = require('fs');
 const path = require('path');
 const { pageError, representation } = require('../lib/agent-http');
@@ -264,11 +265,7 @@ function certificationFallback(entry, trackId) {
 
 // 404、405、500 按 Accept 返回 HTML 错误页、Markdown 或 problem details。
 function sendError(req, res, status, code, title, detail) {
-  pageError(req, res, { status, code, title, detail, html: errorPage(title, detail), type: markdownSuffix(req) ? 'text/markdown' : undefined });
-}
-
-function errorPage(title, message) {
-  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>${escapeHtml(title)} - AI Engineering from Scratch 中文版</title></head><body><main><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><nav aria-label="恢复导航"><ul><li><a href="/certifications.html">认证路线</a></li><li><a href="/catalog.html">课程目录</a></li><li><a href="/sitemap.xml">站点地图</a></li><li><a href="/llms.txt">Agent 课程索引</a></li></ul></nav></main></body></html>`;
+  pageError(req, res, { status, code, title, detail, html: recoveryPage(title, detail, { certification: true }), type: markdownSuffix(req) ? 'text/markdown' : undefined });
 }
 
 function send(res, method, status, body, cacheControl, type = 'text/html') {

@@ -941,6 +941,17 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
     certificationEntryByPath.set(entry.path, entry);
   }
   const certificationRouteAssigned = new Set();
+  for (const program of programsById.values()) {
+    const route = (Array.isArray(program.sharedLessons) ? program.sharedLessons : [])
+      .map(lessonPath => certificationEntryByPath.get(lessonPath))
+      .filter(entry => entry && entry.context.programId === program.id);
+    for (let index = 0; index < route.length; index++) {
+      const entry = route[index];
+      entry.previous = lessonLink(route[index - 1]);
+      entry.next = lessonLink(route[index + 1]);
+      certificationRouteAssigned.add(entry.path);
+    }
+  }
   for (const track of certifications.tracks || []) {
     const route = (track.lessons || [])
       .map(ref => certificationEntryByPath.get(ref && ref.path))
@@ -1111,11 +1122,12 @@ function renderCatalogDiscovery(phases, lessonManifest) {
   return rows.join('\n');
 }
 
-function renderCertificationTrackDiscovery(track, certificationManifest) {
+function renderCertificationTrackDiscovery(track, certificationManifest, hasSharedRoute) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
+  const trackQuery = hasSharedRoute ? '&track=' + encodeURIComponent(track.id) : '';
   const links = seo.lessons.map(lesson =>
-    `                <li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.title)}</a></li>`
+    `                <li><a href="${htmlEscape(lessonHref(lesson.path) + trackQuery)}">${htmlEscape(lesson.title)}</a></li>`
   ).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
@@ -1128,29 +1140,73 @@ function renderCertificationProgramLinks(program) {
   const label = program.shortName || program.name || program.id;
   const links = [];
   if (program.learnerGuidePath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`在 GitHub 上跟随 ${label} AI 导师学习（新标签页）`)}">跟随 AI 导师学习</a>`);
+    const action = program.status === 'planned' ? '阅读入门指南' : '跟随 AI 导师学习';
+    const accessLabel = `${action}：${label}（GitHub，新标签页）`;
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.learnerGuidePath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(accessLabel)}">${action}</a>`);
   }
   if (program.tutorSkillPath) {
-    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`在 GitHub 上阅读 ${label} 导师 Skill（新标签页）`)}">阅读导师 Skill</a>`);
+    links.push(`<a class="cert-action secondary" href="${htmlEscape(GITHUB_BLOB_BASE + program.tutorSkillPath)}" target="_blank" rel="noopener" aria-label="${htmlEscape(`阅读导师 Skill：${label}（GitHub，新标签页）`)}">阅读导师 Skill</a>`);
   }
   return links.length ? `          <div class="cert-track-hero-actions cert-program-actions">${links.join('')}</div>\n` : '';
 }
 
 function renderCertificationDiscovery(certifications, certificationManifest) {
   return (certifications.programs || []).map(program => {
+    const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons.length > 0))
       .filter(Boolean)
       .join('\n');
-    if (!cards) return '';
+    if (!cards && program.status !== 'planned') return '';
     const headingId = `certProgram-${program.id}`;
+    const sourceLinks = (program.status === 'planned' || Array.isArray(program.sharedLessons)) && Array.isArray(program.officialLinks)
+      ? program.officialLinks.filter(link => link && link.url).map(link =>
+        `<a href="${htmlEscape(link.url)}" target="_blank" rel="noopener">${htmlEscape(link.label || '官方资料')} ↗</a>`
+      ).join('')
+      : '';
+    const sources = program.accessNotice && sourceLinks
+      ? `          <aside class="cert-access-notice" aria-label="${htmlEscape((program.shortName || program.name || '认证') + ' 官方考试资格')}"><div><strong>${htmlEscape(program.accessNoticeTitle || '官方考试资格')}</strong><p>${htmlEscape(program.accessNotice)}</p></div><div class="cert-source-links" aria-label="官方认证来源">${sourceLinks}</div></aside>\n`
+      : '';
+    const foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+    const foundations = Array.isArray(foundationPaths)
+      ? foundationPaths.map(lessonPath => (certifications.lessonsByPath || {})[lessonPath])
+        .filter(lesson => lesson && lesson.programId === program.id)
+        .map(lesson => `<li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.name)}</a></li>`).join('')
+      : '';
     return `        <section class="cert-container cert-section cert-program-section" data-generated-discovery="certification-program" aria-labelledby="${htmlEscape(headingId)}">\n` +
       `          <div class="cert-section-heading"><div><div class="cert-eyebrow">${htmlEscape(program.provider || '认证项目')}</div><h2 id="${htmlEscape(headingId)}">${htmlEscape(program.name || program.id)}</h2></div><p>${htmlEscape(program.summary || '')}</p></div>\n` +
+      sources +
       renderCertificationProgramLinks(program) +
-      `          <div class="cert-track-grid">\n${cards}\n          </div>\n` +
+      (foundations ? `          <h3>共享基础课</h3><ol>${foundations}</ol>\n` : '') +
+      (cards ? `          <div class="cert-track-grid">\n${cards}\n          </div>\n` : '') +
       `        </section>`;
   }).filter(Boolean).join('\n');
+}
+
+function certificationStats(certifications) {
+  const assessments = Object.values(certifications.assessmentsById || {});
+  return {
+    programs: (certifications.programs || []).length,
+    tracks: (certifications.tracks || []).length,
+    lessons: Object.keys(certifications.lessonsByPath || {}).length,
+    questions: assessments.reduce((sum, assessment) => sum + (Array.isArray(assessment.questions) ? assessment.questions.length : 0), 0),
+  };
+}
+
+function syncCertificationStats(certifications) {
+  const stats = certificationStats(certifications);
+  const indexPath = path.join(__dirname, 'index.html');
+  const before = fs.readFileSync(indexPath, 'utf8');
+  const after = before.replace(
+    /(<strong data-cert-stat="(programs|tracks|lessons|questions)">)\d+(<\/strong>)/g,
+    (match, open, name, close) => `${open}${stats[name]}${close}`
+  );
+  if (after !== before) {
+    fs.writeFileSync(indexPath, after, 'utf8');
+    console.log('   synced certification counts in index.html');
+  }
+  return stats;
 }
 
 function replaceGeneratedDiscovery(filePath, startMarker, endMarker, content) {
@@ -1561,11 +1617,21 @@ function parseCertificationProgram(programDir) {
   return { program, tracks, lessonsByPath, assessmentsById };
 }
 
+function certificationCatalog({ programs, tracks, lessonsByPath }) {
+  const lessons = Object.entries(lessonsByPath).map(([path, lesson]) => {
+    const { programId, name, summary, keywords, type, languages } = lesson;
+    return [path, { path, programId, name, summary, keywords, type, languages }];
+  });
+  return { programs, tracks, lessonsByPath: Object.fromEntries(lessons) };
+}
+
 function writeCertificationData(certifications) {
   const output = `// Auto-generated by build.js from certifications/ — do not edit manually.\n` +
     `// Last built: ${new Date().toISOString()}\n\n` +
     `const CERTIFICATIONS = ${JSON.stringify(certifications, null, 2)};\n`;
   fs.writeFileSync(CERTIFICATION_OUTPUT_PATH, output, 'utf8');
+  const catalog = certificationCatalog(certifications);
+  fs.writeFileSync(path.join(__dirname, 'certification-catalog.js'), `const CERTIFICATIONS = ${JSON.stringify(catalog)};\n`);
   console.log(`   wrote certification-data.js (${certifications.tracks.length} tracks)`);
 }
 
@@ -2141,14 +2207,14 @@ function sharedScriptVersion(name, siteDir = __dirname) {
 
 // src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
 function versionSharedAssets(html, siteDir = __dirname) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|certification-catalog|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
     (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     // 起步路径的三张样式表按内容取缓存键，改动后无需手工升级 SHARED_STYLE_VERSION。
     .replace(/((?<![\w-])href=["']\/?((?:learning-paths|next-step|placement)\.css))(?:\?[^"']*)?(["'])/g,
       (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
-    .replace(/((?<![\w-])href=["']\/?(?:roadmap|intelligence-check|certifications|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
+    .replace(/((?<![\w-])href=["']\/?(?:roadmap|intelligence-check|certifications|certification-badges|projects|hubs|skills|landscape)\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + SHARED_STYLE_VERSION + '$2')
     .replace(/(\bsrc=["']\/?roadmap\.js)(?:\?[^"']*)?(["'])/g, '$1?v=20261026a$2');
 }
 
@@ -2369,7 +2435,12 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
     phases: phases.length,
     updated: Object.values(seoManifests.lessonManifest.lessons).map(entry => entry.dateModified || '').sort().pop() || '',
   });
-  syncCourseFacts(facts);
+  syncCourseFacts({
+    ...facts,
+    'glossary-terms': String(glossaryTerms.length),
+    'glossary-categories': String(new Set(glossaryTerms.map(term => term.category)).size),
+  });
+  syncCertificationStats(certifications);
   writeHubSitemaps(hubs, __dirname, pathDates());
   writeSitemap(phases, glossaryTerms.length, certifications, learningPaths, { projects, manuals, hubs }, seoManifests.lessonManifest);
   writeLlms(phases, glossaryTerms.length, artifacts.length, certifications, learningPaths, { projects, manuals, hubs }, facts);
@@ -3107,7 +3178,7 @@ function projectsMarkdown(projects) {
 // ─── 自动同步站点文案里的课程数 / 产出数 ─────
 // 课程事实（语言、许可证、最后更新日期）写回首页、关于页和课程目录里带 data-fact 的元素。
 function syncCourseFacts(facts, siteDir = __dirname) {
-  for (const name of ['index.html', 'about.html', 'catalog.html']) {
+  for (const name of ['index.html', 'about.html', 'catalog.html', 'glossary.html']) {
     const file = path.join(siteDir, name);
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file, 'utf8');
@@ -3303,6 +3374,8 @@ module.exports = {
   urlsetXml,
   canonicalCertificationUrl,
   canonicalLessonUrl,
+  certificationCatalog,
+  certificationStats,
   githubSourceUrl,
   lessonDirectoryEntries,
   lessonDocumentSeo,

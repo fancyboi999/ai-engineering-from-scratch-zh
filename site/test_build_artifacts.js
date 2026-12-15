@@ -205,6 +205,14 @@ function createMcpTestDom() {
   return { document, el, findAll };
 }
 
+test('课程元数据只在引言中生效，兼容中英文标点且不吞掉正文首段', () => {
+  const { parseMd } = require('./md-render');
+  const html = parseMd('# 标题\n\n> 题记\n\n**类型：** Learn\n**语言**: Python\n\n## 实验\n**警告：** 不要跳过验证');
+  assert.equal((html.match(/lesson-meta-tag/g) || []).length, 2);
+  assert.match(html, /<strong>类型：<\/strong> Learn/);
+  assert.match(html, /<p class="drop-cap"><strong>警告：<\/strong> 不要跳过验证<\/p>/);
+});
+
 function loadMcpLabLogic() {
   const file = path.join(__dirname, 'figures-mcp.js');
   const source = fs.readFileSync(file, 'utf8');
@@ -1973,7 +1981,7 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
   assert.match(lessonHtml, /@media \(max-width: 480px\) \{[\s\S]*?\.code-card-actions,[\s\S]*?\.output-actions \{[\s\S]*?grid-template-columns: 1fr;/);
   assert.match(lessonHtml, /仓库根目录（包含 README\.md 和 phases\/ 的目录）运行/);
   assert.doesNotMatch(lessonHtml, /shell is anywhere inside the repository/);
-  assert.match(lessonHtml, /learningPath = !certificationMode && !certificationSupplementalMode\s*\? findLearningPath\(requestedLearningPathId\)\s*:\s*null/);
+  assert.match(lessonHtml, /learningPath = !certificationMode && !certificationSupplementalMode && !certificationFoundation\s*\? findLearningPath\(requestedLearningPathId\)\s*:\s*null/);
   assert.doesNotMatch(lessonHtml, /inferLearningPath\(lessonPath\)/);
   assert.doesNotMatch(lessonHtml, /preferredIds = \['agent-skills', 'model-context-protocol'\]/);
   assert.match(lessonHtml, /代码围栏不自动等于可运行程序/);
@@ -2269,6 +2277,15 @@ test('figure manifest deterministically routes only providers needed by lesson f
   assert.ok(usedIds.length > 500);
   assert.ok(Object.keys(first.providersByFigure).length < usedIds.length, 'runtime-local figures should not load a provider');
   assert.deepEqual(first.providersByFigure['tokenizer-bpe'], ['figures.js']);
+  const cloudLessons = Object.values(parseCertifications().lessonsByPath)
+    .filter(lesson => /^certifications\/(google|aws)\//.test(lesson.path));
+  for (const lesson of cloudLessons) {
+    const ids = Array.from(lesson.markdown.matchAll(/```figure\s*\n\s*([a-z0-9-]+)/g), match => match[1]);
+    assert.ok(ids.length > 0, lesson.path);
+    const provider = lesson.path.startsWith('certifications/google/') ? 'figures-google-certifications.js'
+      : /\/(4[0-9]|5[0-4])-/.test(lesson.path) ? 'figures-aws-ai-practitioner.js' : 'figures-aws.js';
+    for (const id of ids) assert.deepEqual(first.providersByFigure[id], [provider], id);
+  }
   for (const providers of Object.values(first.providersByFigure)) {
     const indexes = providers.map(provider => first.providerOrder.indexOf(provider));
     assert.deepEqual(indexes, [...indexes].sort((a, b) => a - b));
@@ -2489,6 +2506,66 @@ test('new figure provider modules are appended deterministically without disturb
     'figures-agent-skills.js',
     'figures-zeta.js',
   ]);
+});
+
+test('completion listeners see only saved work and can retry after a failed write', () => {
+  const { api, storage } = loadProgressRuntime();
+  const lesson = 'phases/00-setup-and-tooling/01-dev-environment';
+  const snapshots = [];
+  api.onChange(state => snapshots.push([...api.completedLessonPaths(state)]));
+  const fail = () => { throw new Error('Storage unavailable'); };
+  storage.set = fail;
+  api.markLessonComplete(lesson);
+  delete storage.set;
+  api.markLessonComplete(lesson);
+  storage.set = fail;
+  api.unmarkLessonComplete(lesson);
+  storage.delete = fail;
+  api.reset();
+  delete storage.set;
+  api.unmarkLessonComplete(lesson);
+  assert.deepEqual(snapshots, [[], [lesson], [lesson], [lesson], []]);
+});
+
+test('a completion already saved in another tab refreshes listeners without writing over it', () => {
+  const key = 'aifs:progress:v2';
+  const { api, storage } = loadProgressRuntime();
+  const lesson = 'phases/00-setup-and-tooling/01-dev-environment';
+  const updates = [];
+  api.onChange(state => updates.push([...api.completedLessonPaths(state)]));
+  const otherTab = JSON.stringify({ schemaVersion: 2, lessons: { [lesson]: { completedAt: 100 } } });
+  storage.set(key, otherTab);
+  assert.equal(api.markLessonComplete(lesson), true);
+  assert.equal(storage.get(key), otherTab);
+  storage.delete(key);
+  assert.equal(api.unmarkLessonComplete(lesson), true);
+  assert.equal(storage.has(key), false);
+  assert.deepEqual(updates, [[lesson], []]);
+});
+
+test('a temporary read error keeps the last good progress without overwriting newer work', () => {
+  const { api, storage } = loadProgressRuntime();
+  const key = 'aifs:progress:v2';
+  const first = 'phases/00-setup-and-tooling/01-dev-environment';
+  const next = 'phases/00-setup-and-tooling/02-terminal';
+  api.recordVisit(first);
+  assert.equal(api.markLessonComplete(first), true);
+  const otherTab = JSON.parse(storage.get(key));
+  otherTab.lessons[first].quizPassedAt = 123;
+  storage.set(key, JSON.stringify(otherTab));
+  const updates = [];
+  api.onChange(state => updates.push([...api.completedLessonPaths(state)]));
+  storage.get = () => { throw new Error('Read blocked'); };
+  assert.equal(api.markLessonComplete(next), false);
+  assert.equal(api.unmarkLessonComplete(first), false);
+  assert.deepEqual(updates, [[first], [first]]);
+  assert.equal(api.lastVisited('phases/'), first);
+  delete storage.get;
+  assert.equal(api.markLessonComplete(next), true);
+  assert.equal(api.getLessonProgress(first).quizPassedAt, 123);
+  assert.deepEqual([...api.completedLessonPaths()], [first, next]);
+  storage.delete(key);
+  assert.deepEqual([...api.completedLessonPaths()], []);
 });
 
 test('progress v2 migrates quiz completion and keeps workflow checkpoints distinct', () => {

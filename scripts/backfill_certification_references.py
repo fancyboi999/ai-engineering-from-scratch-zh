@@ -14,8 +14,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-TRACKS = ROOT / "certifications" / "claude" / "tracks"
-LESSON_PREFIX = "certifications/claude/lessons/"
+CERTIFICATIONS = ROOT / "certifications"
 
 
 def load(path: Path) -> dict:
@@ -43,35 +42,37 @@ def lesson_candidates(track: dict) -> dict[str, list[str]]:
     return by_domain
 
 
-def assessment_paths(track: dict) -> list[Path]:
+def assessment_paths(track: dict, program: Path) -> list[Path]:
     paths = []
-    assessment_root = (ROOT / "certifications" / "claude" / "assessments").resolve()
+    assessment_root = (program / "assessments").resolve()
     for declaration in track.get("assessments", []):
         relative = declaration.get("path")
         if isinstance(relative, str):
             candidate = (ROOT / relative).resolve()
-            if not candidate.is_relative_to(assessment_root):
-                raise ValueError(f"assessment path escapes certifications/claude/assessments: {relative}")
+            if not assessment_root.is_relative_to(program) or not candidate.is_relative_to(assessment_root):
+                raise ValueError(f"assessment path escapes certifications/{program.name}/assessments: {relative}")
             paths.append(candidate)
     return paths
 
 
-def internal_references(question: dict) -> list[str]:
+def internal_references(question: dict, prefix: str) -> list[str]:
     return [
         reference for reference in question.get("references", [])
-        if isinstance(reference, str) and reference.startswith(LESSON_PREFIX)
+        if isinstance(reference, str) and reference.startswith(prefix)
     ]
 
 
 def update_track(track_path: Path, *, write: bool) -> tuple[int, int]:
+    program = track_path.parent.parent
+    prefix = f"certifications/{program.name}/lessons/"
     track = load(track_path)
     candidates = lesson_candidates(track)
-    documents = [(path, load(path)) for path in assessment_paths(track)]
+    documents = [(path, load(path)) for path in assessment_paths(track, program)]
     added = 0
 
     for _, assessment in documents:
         for question in assessment.get("questions", []):
-            if internal_references(question):
+            if internal_references(question, prefix):
                 continue
             domain_paths = candidates.get(question.get("domain"), [])
             if not domain_paths:
@@ -83,7 +84,7 @@ def update_track(track_path: Path, *, write: bool) -> tuple[int, int]:
         reference
         for _, assessment in documents
         for question in assessment.get("questions", [])
-        for reference in internal_references(question)
+        for reference in internal_references(question, prefix)
     }
     route_lessons = [
         lesson.get("path") for lesson in track.get("lessons", [])
@@ -114,7 +115,7 @@ def update_track(track_path: Path, *, write: bool) -> tuple[int, int]:
     for path, assessment in documents:
         before = path.read_text(encoding="utf-8")
         after = json.dumps(assessment, indent=2, ensure_ascii=False) + "\n"
-        if before != after:
+        if json.loads(before) != assessment:
             if write:
                 path.write_text(after, encoding="utf-8")
             changed_files += 1
@@ -127,7 +128,7 @@ def main() -> int:
     args = parser.parse_args()
     total_added = 0
     total_files = 0
-    for track_path in sorted(TRACKS.glob("*.json")):
+    for track_path in sorted(CERTIFICATIONS.glob("*/tracks/*.json")):
         added, changed = update_track(track_path, write=not args.check)
         total_added += added
         total_files += changed

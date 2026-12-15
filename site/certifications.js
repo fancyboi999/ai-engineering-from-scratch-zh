@@ -248,21 +248,16 @@
     ];
   }
 
-  function renderCardFacts(track, limit) {
-    return examFacts(track).filter(function (fact) { return !fact.unpublished; }).slice(0, limit || 3).map(function (fact) {
-      var value = fact.value;
-      if (fact.label === '有效期' && typeof value === 'number') value += ' 个月';
-      return '<div class="cert-card-fact"><strong>' + esc(value) + '</strong><span class="cert-fact-label">' + esc(fact.label) + '</span></div>';
-    }).join('');
-  }
+  var programBadges = { 'aws-aif-c01': 'aws', 'claude-ccdv-f': 'claude', 'google-paa': 'google', 'mcpa-f': 'mcpa' };
 
   function renderTrackBadge(track) {
-    var badge = track && track.badge;
+    var local = programBadges[track.id];
+    if (local) return '<img class="cert-track-badge" src="logos/certifications/' + local + '.png" width="92" height="92" alt="">';
+    var badge = track.badge;
     if (!badge || !badge.imageUrl) return '';
     var width = Number(badge.width) || 600;
     var height = Number(badge.height) || width;
-    var shapeClass = badge.shape === 'square' ? ' cert-track-badge--square' : '';
-    return '<img class="cert-track-badge' + shapeClass + '" src="' + attr(badge.imageUrl) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" aria-hidden="true">';
+    return '<img class="cert-track-badge" src="' + attr(badge.imageUrl) + '" width="' + width + '" height="' + height + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" aria-hidden="true">';
   }
 
   function accessNoticeHtml(program, includeAllLinks) {
@@ -301,37 +296,130 @@
     var label = program.shortName || program.name || '该认证';
     var links = [];
     if (program.learnerGuidePath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 ' + attr(label) + ' AI 导师学习（新标签页）">跟随 AI 导师学习 ↗</a>');
+      var action = program.status === 'planned' ? '阅读入门指南' : '跟随 AI 导师学习';
+      var accessLabel = action + '：' + label + '（新标签页）';
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.learnerGuidePath)) + '" target="_blank" rel="noopener" aria-label="' + attr(accessLabel) + '">' + action + ' ↗</a>');
     }
     if (program.tutorSkillPath) {
-      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="在 GitHub 上阅读 ' + attr(label) + ' 导师 Skill（新标签页）">阅读导师 Skill ↗</a>');
+      links.push('<a class="cert-action secondary" href="' + attr(githubBlobUrl(program.tutorSkillPath)) + '" target="_blank" rel="noopener" aria-label="' + attr('阅读导师 Skill：' + label + '（GitHub，新标签页）') + '">阅读导师 Skill ↗</a>');
     }
     return links.length ? '<div class="cert-track-hero-actions cert-program-actions">' + links.join('') + '</div>' : '';
   }
 
+  function countLabel(value, unit) {
+    return (Number(value) || 0).toLocaleString('zh-CN') + ' ' + unit;
+  }
+
   function latestVerified(list) {
     return list.map(function (program) {
-      return program.verifiedAt || program.lastVerified || program.updatedAt || '';
+      return program.verifiedAt || program.last核验于 || program.updatedAt || '';
     }).filter(Boolean).sort().pop() || '';
   }
 
-  function renderTrackCard(track, index) {
-    var domains = Array.isArray(track.domains) ? track.domains.length : 0;
-    var lessonCount = Array.isArray(track.lessons) ? track.lessons.length : 0;
-    var delay = Math.min(index * 30, 80);
-    var badge = renderTrackBadge(track);
-    return '<a class="cert-track-card cert-catalog-arrival" style="--cert-arrival-delay:' + delay + 'ms" href="certification.html?id=' + encodeURIComponent(track.id) + '">' +
-      '<div class="cert-card-top"><span class="cert-card-code">' + esc(track.examCode || track.shortName || track.slug) + '</span><span class="cert-status">' + esc(track.level || '学习路线') + '</span></div>' +
-      '<div class="cert-card-identity' + (badge ? ' has-badge' : '') + '"><h3>' + esc(track.credential || track.title || track.shortName || track.id) + '</h3>' + badge + '</div>' +
-      '<p>' + esc(track.summary || track.audience || '沿着这份认证蓝图学习和实践的路线。') + '</p>' +
-      '<div class="cert-card-facts">' + renderCardFacts(track, 3) + '</div>' +
-      '<div class="cert-card-footer"><span>' + lessonCount + ' 节课 · ' + domains + ' 个知识域</span><span>打开路线 →</span></div>' +
-    '</a>';
+  function programKey(program) {
+    return program.id.replace(/-certifications?$/, '');
+  }
+
+  function renderProgramButton(program) {
+    var key = programKey(program);
+    var count = tracks().filter(function (track) { return track.programId === program.id; }).length;
+    var name = program.shortName || program.name || program.id;
+    var label = name === 'Google Cloud' ? 'Google<span class="cert-cloud"> Cloud</span>' : esc(name);
+    var image = Object.values(programBadges).includes(key)
+      ? '<img src="logos/certifications/' + key + '.png" width="88" height="88" alt="">'
+      : '';
+    return '<button type="button" class="cert-badge" data-program="' + attr(key) + '" aria-pressed="false">' +
+      image + '<span>' + label + '</span>' +
+      '<small>' + countLabel(count, '条路线') + '</small></button>';
+  }
+
+  function searchable(text) {
+    return text.toLowerCase().normalize('NFKC').replace(/[^a-z0-9\u3400-\u9fff]+/g, ' ').trim();
+  }
+
+  function renderTrackRow(track, program) {
+    var title = track.credential || track.title || track.shortName || track.id;
+    var code = track.examCode || track.shortName || track.slug || '';
+    var words = searchable([
+      program.shortName, program.name, program.provider, title, code, code.replace(/-/g, ''), track.shortName, track.level,
+    ].join(' '));
+    var facts = [{ value: (track.lessons || []).length, label: '课程' }].concat(examFacts(track).slice(0, 2));
+    return '<a class="cert-track-row" data-search="' + words + '" href="/certification?id=' + encodeURIComponent(track.id) + '">' +
+      '<div><span class="cert-card-code">' + esc(code) + '</span>' +
+      (track.level ? '<span class="cert-level">' + esc(track.level) + '</span>' : '') +
+      '<h3>' + esc(title) + '</h3></div>' +
+      '<div class="cert-card-facts">' + facts.filter(function (fact) { return !fact.unpublished; }).map(function (fact) {
+        var value = String(fact.value).replace(/^(\d+) \(.*\)$/, '$1');
+        return '<div><strong>' + esc(value) + '</strong><span class="cert-fact-label">' + esc(fact.label) + '</span></div>';
+      }).join('') + '</div>' +
+      '<span class="cert-open">查看路线 <span aria-hidden="true">→</span></span></a>';
+  }
+
+  function bindCatalogFilters(index, mount, available) {
+    var search = document.getElementById('certTrackSearch');
+    var reset = document.getElementById('certReset');
+    var buttons = index.querySelectorAll('[data-program]');
+    var sections = mount.querySelectorAll('[data-program]');
+    var total = countLabel(tracks().length, '条路线');
+    var selected = query('program');
+    if (!available.some(function (program) { return programKey(program) === selected; })) selected = '';
+    search.value = query('q');
+
+    function applyFilters() {
+      var terms = searchable(search.value).split(' ');
+      var hasQuery = !!search.value.trim();
+      var count = 0;
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.dataset.program === selected);
+      });
+      sections.forEach(function (section) {
+        var inProgram = !selected || section.dataset.program === selected;
+        var matches = 0;
+        section.querySelectorAll('[data-search]').forEach(function (row) {
+          row.hidden = !inProgram || !terms.every(function (term) {
+            return /[\u3400-\u9fff]/.test(term) ? row.dataset.search.includes(term) : (' ' + row.dataset.search).includes(' ' + term);
+          });
+          if (!row.hidden) matches++;
+        });
+        section.hidden = !inProgram || (!matches && hasQuery);
+        count += matches;
+      });
+      reset.hidden = !selected && !hasQuery;
+      document.getElementById('certNoResults').hidden = count !== 0;
+      document.getElementById('certResultCount').textContent = reset.hidden ? total : count + ' / ' + total;
+    }
+
+    function update() {
+      applyFilters();
+      var params = new URLSearchParams(window.location.search);
+      if (selected) params.set('program', selected);
+      else params.delete('program');
+      if (search.value.trim()) params.set('q', search.value.trim());
+      else params.delete('q');
+      var suffix = params.toString();
+      try {
+        window.history.replaceState(window.history.state, '', window.location.pathname + (suffix ? '?' + suffix : '') + window.location.hash);
+      } catch (_) {}
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        selected = selected === button.dataset.program ? '' : button.dataset.program;
+        update();
+      });
+    });
+    search.addEventListener('input', update);
+    reset.addEventListener('click', function () {
+      selected = '';
+      search.value = '';
+      update();
+      focusWithoutScrolling(search);
+    });
+    document.getElementById('certFilters').hidden = false;
+    applyFilters();
   }
 
   function renderCatalog() {
-    var certs = data();
-    var summary = document.getElementById('certProgramSummary');
     var meta = document.getElementById('certProgramMeta');
     var mount = document.getElementById('certProgramSections');
     if (!mount) return;
@@ -339,40 +427,57 @@
     var available = programs().filter(function (program) {
       return tracks().some(function (track) { return track.programId === program.id; });
     });
-    if (!available.length) {
-      mount.innerHTML = '<div class="cert-container cert-section"><div class="cert-empty">认证路线正在整理中。添加项目清单后请运行 <code>node site/build.js</code>。</div></div>';
-      if (summary) summary.textContent = '本地认证课程表尚未生成。';
-      return;
-    }
-
-    if (summary) summary.textContent = '免费、独立、开源的 AI 工程认证备考课程。当前已开放 ' + available.map(function (program) { return program.shortName || program.name || program.id; }).join('、') + ' 路线。';
+    if (!available.length) return;
+    var visiblePrograms = programs().filter(function (program) {
+      return program.status === 'planned' || available.indexOf(program) !== -1;
+    });
+    var labels = available.map(function (program) { return program.shortName || program.name || program.id; }).join('、');
     if (meta) {
       var verified = latestVerified(available);
-      meta.innerHTML = metaChip(available.length + ' 个认证项目') +
-        metaChip(tracks().length + ' 条学习路线') +
-        metaChip(Object.keys(certs.lessonsByPath || {}).length + ' 节认证课程') +
-        metaChip(verified ? '核验于 ' + formatDate(verified) : '版本化来源材料');
+      meta.innerHTML = metaChip(labels + ' 已开放') +
+        metaChip(countLabel(tracks().length, '条学习路线')) +
+        metaChip(countLabel(Object.keys(data().lessonsByPath || {}).length, '节认证课程')) +
+        metaChip(verified ? '核验于 ' + formatDate(verified) : '来源已记录版本');
     }
     var notice = document.getElementById('certProgramNotice');
-    var disclaimed = available.filter(function (program) { return program.disclaimer; });
+    var disclaimed = visiblePrograms.filter(function (program) { return program.disclaimer; });
     if (notice && disclaimed.length) {
-      notice.innerHTML = '<strong>独立备考材料</strong>' + disclaimed.map(disclaimerParagraphsHtml).join('');
+      notice.innerHTML += disclaimed.map(function (program) {
+        return '<details><summary>' + esc(program.shortName || program.name) + ' 考试与评分说明</summary>' +
+          disclaimerParagraphsHtml(program) + '</details>';
+      }).join('');
     }
-
-    var cardIndex = 0;
-    mount.innerHTML = available.map(function (program) {
+    mount.innerHTML = visiblePrograms.map(function (program) {
       var headingId = 'certProgram-' + program.id;
       var access = accessNoticeHtml(program, true);
-      var cards = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
-        return renderTrackCard(track, cardIndex++);
+      var rows = tracks().filter(function (track) { return track.programId === program.id; }).map(function (track) {
+        return renderTrackRow(track, program);
       }).join('');
-      return '<section class="cert-container cert-section cert-program-section" aria-labelledby="' + attr(headingId) + '">' +
-        '<div class="cert-section-heading"><div><div class="cert-eyebrow">' + esc(program.provider || '认证项目') + '</div><h2 id="' + attr(headingId) + '">' + esc(program.name || program.id) + '</h2></div><p>' + esc(program.summary || '') + '</p></div>' +
-        (access ? '<aside class="cert-access-notice" aria-label="' + attr((program.shortName || program.name || '认证') + '官方考试信息') + '">' + access + '</aside>' : '') +
-        programLinksHtml(program) +
-        '<div class="cert-track-grid">' + cards + '</div>' +
+      var foundationPaths = program.sharedLessons || (program.status === 'planned' ? program.plannedLessons : null);
+      var foundations = Array.isArray(foundationPaths)
+        ? foundationPaths.map(findKnownLesson).filter(function (lesson) {
+          return lesson && lesson.programId === program.id;
+        }).map(function (lesson) {
+          return '<li><a href="/lesson?path=' + encodeURIComponent(lesson.path) + '">' + esc(lesson.name) + '</a></li>';
+        }).join('') : '';
+      return '<section class="cert-container cert-program" data-program="' + attr(programKey(program)) + '" aria-labelledby="' + attr(headingId) + '">' +
+        '<h2 id="' + attr(headingId) + '">' + esc(program.shortName || program.name || program.id) + '</h2>' +
+        '<details class="cert-resources"' + (rows ? '' : ' open') + '><summary>' +
+          (foundations ? '共享基础课、指南与导师' : '考试指南与导师') + '</summary>' +
+          '<div class="cert-resource-body"><p>' + esc(program.summary || '') + '</p>' + programLinksHtml(program) +
+          (foundations ? '<h3>共享基础课</h3><ol>' + foundations + '</ol>' : '') +
+          (access ? '<aside class="cert-access-notice">' + access + '</aside>' : '') +
+          '</div></details>' + rows +
       '</section>';
     }).join('');
+
+    var index = document.getElementById('certTrackIndex');
+    if (index) {
+      index.innerHTML = '<div class="cert-eyebrow">按认证项目筛选</div><div class="cert-badges">' +
+        available.map(renderProgramButton).join('') + '</div>';
+      index.hidden = false;
+      bindCatalogFilters(index, mount, available);
+    }
   }
 
   function completedLessons(track) {
@@ -426,7 +531,7 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', description);
     var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', 'https://aieng-zh.cn/certification.html?id=' + encodeURIComponent(track.id));
+    if (canonical) canonical.setAttribute('href', 'https://aieng-zh.cn/certification?id=' + encodeURIComponent(track.id));
   }
 
   function renderTrackNotFound(hero) {
@@ -470,20 +575,20 @@
     }) || refs[0];
     var firstPath = lessonRefPath(firstIncomplete);
 
-    hero.innerHTML = '<div class="cert-eyebrow">' + esc(track.examCode || track.shortName || '认证路线') + '</div>' +
+    hero.innerHTML = renderTrackBadge(track) + '<div class="cert-eyebrow">' + esc(track.level || track.examCode || track.shortName || '认证路线') + '</div>' +
       '<h1>' + esc(track.credential || track.title || track.shortName || track.id) + '</h1>' +
       '<p class="cert-track-summary">' + esc(track.summary || track.audience || '') + '</p>' +
-      '<div class="cert-meta-row">' + examFacts(track).map(function (fact) {
-        var value = fact.value;
-        if (fact.label === '有效期' && typeof value === 'number') value += ' 个月';
-        return metaChip(fact.label + ': ' + value);
-      }).join('') + '</div>' +
       '<div class="cert-track-hero-actions">' +
         (firstPath ? '<a class="cert-action" href="/lesson?path=' + encodeURIComponent(firstPath) + '&track=' + encodeURIComponent(track.id) + '">' + (complete ? '继续学习' : '开始学习') + '</a>' : '') +
         '<a class="cert-action secondary" href="#trackAssessments">练习与评估</a>' +
         (tutorUrl ? '<a class="cert-action secondary" href="' + attr(tutorUrl) + '" target="_blank" rel="noopener" aria-label="在 GitHub 上跟随 AI 导师学习（新标签页）">在 GitHub 上跟随 AI 导师学习 ↗</a>' : '') +
         (track.exam && track.exam.officialGuideUrl ? '<a class="cert-action secondary" href="' + attr(track.exam.officialGuideUrl) + '" target="_blank" rel="noopener">官方考试指南</a>' : '') +
-      '</div>';
+      '</div>' +
+      '<div class="cert-exam-facts">' + examFacts(track).map(function (fact) {
+        var value = fact.value;
+        if (fact.label === '有效期' && typeof value === 'number') value += ' 个月';
+        return '<span>' + esc(fact.label + '：' + value) + '</span>';
+      }).join('') + '</div>';
 
     renderAccessNotice('trackAccessNotice', program, false);
     renderProgramNotice('trackProgramNotice', program, '独立备考材料');
