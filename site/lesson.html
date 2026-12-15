@@ -4266,7 +4266,7 @@
         var el = document.getElementById('lessonContent');
         disposeRenderedLesson(el);
         var contextTrack = certificationContextTrack();
-        var backHref = contextTrack ? 'certification.html?id=' + encodeURIComponent(contextTrack.id) : 'index.html';
+        var backHref = contextTrack ? '/certification?id=' + encodeURIComponent(contextTrack.id) : '/';
         var backText = contextTrack ? '返回认证路线' : '返回首页';
         el.innerHTML = '<div class="lesson-error"><h2>' + title + '</h2><p>' + msg + '</p><a href="' + backHref + '" class="btn btn-primary">' + backText + '</a></div>';
       }
@@ -4855,7 +4855,7 @@
         nav.setAttribute('data-markdown-ignore', '');
         if (entry && entry.phaseId != null) {
           var phase = document.createElement('a');
-          phase.href = 'catalog.html?phase=' + encodeURIComponent(entry.phaseId);
+          phase.href = '/catalog.html?phase=' + encodeURIComponent(entry.phaseId);
           phase.textContent = '阶段 ' + String(entry.phaseId).padStart(2, '0') + ' / ' + entry.phaseName;
           nav.appendChild(phase);
         }
@@ -7142,7 +7142,7 @@
 
         html += '<div class="continue-links">';
 
-        html += '<a class="continue-link" href="catalog.html?phase=' + encodeURIComponent(phase.id) + '">浏览阶段 ' + String(phase.id).padStart(2, '0') + ' 的全部课程</a>';
+        html += '<a class="continue-link" href="/catalog.html?phase=' + encodeURIComponent(phase.id) + '">浏览阶段 ' + String(phase.id).padStart(2, '0') + ' 的全部课程</a>';
         html += '<a class="continue-link" href="catalog.html">完整课程表</a>';
         html += '</div>';
 

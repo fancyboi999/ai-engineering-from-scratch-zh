@@ -94,3 +94,12 @@ test('walkthrough is mounted on both rendering paths and disposed before replace
   assert.match(source, /function enhanceLesson\(\)/);
   assert.match(source, /function renderLesson\(md(?:, codeBlocks)?\)/);
 });
+
+test('the workflow and agent definitions follow the pre-lesson check', () => {
+  const lesson = LESSONS.find(item => item.name === '14-agent-engineering/12-anthropic-workflow-patterns');
+  const headings = MDRender.sectionHeadings(lesson.markdown);
+  const concept = headings.findIndex(heading => heading.text === '核心概念');
+  assert.ok(concept > 0);
+  assert.equal(MDRender.quizPlacement(headings).pre, concept);
+  assert.match(lesson.markdown, /## 核心概念\r?\n\s*### 工作流 vs agent\r?\n/);
+});

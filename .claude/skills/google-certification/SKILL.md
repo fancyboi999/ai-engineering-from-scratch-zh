@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/fancyboi999/ai-engineering-from-scratch-zh/mai
    - `google-paa`：`google-paa-diagnostic`、`google-paa-mock-01`、`google-paa-mock-02`，位于 `certifications/google/assessments/google-paa/`。
    - 将答错的考点映射回题目引用的课程，在 `GOOGLE-CERTIFICATION.md` 中记录分数。
 4. 学习者作答前，只展示题目，不透露答案。多选题必须与正确选项集合完全一致才得分。只报告原始练习得分百分比，按每题的引用建议复习内容。
-5. 宿主能运行 Node.js 20 或更高版本且可打开本地浏览器时，每次会话为受支持的课程提议一次使用 `lesson-screen`。屏幕交互绝不能算作测验答案。
+5. 宿主能运行 Node.js 20 或更高版本且可打开本地浏览器时，每次会话为受支持的课程提议一次使用 `lesson-screen`。屏幕交互绝不计作测验答案。
 6. 默认使用本地、无需凭据的学习材料。不要配置云资源、索要凭据或启动付费实验。学习者自愿选择线上实验前，提醒其检查费用和清理说明。
 
 AEFS 不隶属于 Google，不颁发认证，也不保证通过考试。
