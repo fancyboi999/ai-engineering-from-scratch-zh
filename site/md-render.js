@@ -59,7 +59,7 @@
         var listItems = [];
         var firstBlockquoteDone = false;
         var firstParaAfterMottoDone = false;
-        var inIntro = true;
+        var inIntro = !options || options.lessonIntro !== false;
         var inBlockquote = false;
         var blockquoteLines = [];
         var mermaidBlocks = 0;
@@ -296,6 +296,7 @@
 
           var h3 = line.match(/^### (.+)/);
           if (h3) {
+            inIntro = false;
             out += flushList();
             var slug3 = slugify(h3[1]);
             out += '<h3 id="' + uniqueHeadingId(slug3) + '">' + inlineFormat(h3[1]) + '</h3>';
@@ -304,6 +305,7 @@
 
           var h4 = line.match(/^#### (.+)/);
           if (h4) {
+            inIntro = false;
             out += flushList();
             var slug4 = slugify(h4[1]);
             out += '<h4 id="' + uniqueHeadingId(slug4) + '">' + inlineFormat(h4[1]) + '</h4>';

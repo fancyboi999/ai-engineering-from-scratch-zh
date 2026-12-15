@@ -89,7 +89,7 @@ function localizeLinks(html) {
 }
 
 function renderMarkdown(md, file, root) {
-  return localizeLinks(markdown.parseMd(rewriteLinks(md, file, root), { renderCode }));
+  return localizeLinks(markdown.parseMd(rewriteLinks(md, file, root), { renderCode, lessonIntro: false }));
 }
 
 function inline(md, file, root) {

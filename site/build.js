@@ -1012,6 +1012,8 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
       seoTitle: seoTitleFor(title),
       description,
       excerpt,
+      // 页面正文不能使用会按元标签长度截断的 SEO 摘要，否则可能遗漏考试版本提醒。
+      summary: normalizeWhitespace(track.summary || ''),
       canonicalUrl: canonicalCertificationUrl(track.id),
       sourceUrl: githubSourceUrl(track.sourcePath, 'blob'),
       lessons: trackLessons,

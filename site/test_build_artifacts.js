@@ -208,6 +208,8 @@ function createMcpTestDom() {
 test('课程元数据只在引言中生效，兼容中英文标点且不吞掉正文首段', () => {
   const { parseMd } = require('./md-render');
   const html = parseMd('# 标题\n\n> 题记\n\n**类型：** Learn\n**语言**: Python\n\n## 实验\n**警告：** 不要跳过验证');
+  assert.doesNotMatch(parseMd('### 步骤\n**指标**：内容'), /lesson-meta-tag/);
+  assert.doesNotMatch(parseMd('**配置基准**：仅正文', { lessonIntro: false }), /lesson-meta-tag/);
   assert.equal((html.match(/lesson-meta-tag/g) || []).length, 2);
   assert.match(html, /<strong>类型：<\/strong> Learn/);
   assert.match(html, /<p class="drop-cap"><strong>警告：<\/strong> 不要跳过验证<\/p>/);
