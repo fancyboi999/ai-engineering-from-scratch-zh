@@ -12,7 +12,7 @@
 - 跟踪网络和存储路径上的各项计费点
 - 比较突发流量下取回与分发的综合费率
 - 在模型权重分发案例中，以美分为单位计算每 GB 的模拟成本
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Flint Publishing
 
@@ -24,7 +24,7 @@ Flint Publishing 向边缘推理集群分发带版本号的公开模型权重，
 
 选择 S3 生命周期转换策略要看访问和恢复模式，不能只按文件年龄决定。取回费、最短存储时长和恢复等待时间，可能抵消更低的存储单价。选用 EBS 时，依据实测负载分别评估吞吐量、IOPS 和存储容量，不要凭直觉一起升级。对 Aurora 或 DynamoDB，要将需求变化规律与容量计价方式对照，并评估用量的不确定性，再决定是否承诺用量。根据恢复点目标（RPO）设定复制策略和备份保留期，验证接收区域能解密恢复出的数据。恢复速度不达标的低价备份不能算等效替代。
 
-本课评审对应的考试任务是：3.2 优化数据传输与网络成本；3.4 优化存储与数据库成本。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：3.2 优化数据传输与网络成本；3.4 优化存储与数据库成本。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Flint Publishing 向边缘推理集群分发带版本号的公开模型权重，
 aws-160-network-and-storage-economics
 ```
 
-按选择器上方的顺序读取各字段：源站费用 / 缓存费用 / 交付 GB 数 / 每 GB 成本上限（美分）。选择“冷模型流量导致预算超支”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：源站费用 / 缓存费用 / 交付 GB 数 / 每 GB 成本上限（美分）。选择“冷模型流量导致预算超支”前，先预测结果。
+
+三次都分发了 100 GB 的模型权重。缓存命中后，源站费用减少了多少？再看冷缓存的那次发布：如果只检查边缘缓存费用，能不能发现总费率超标？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-160-network-and-storage-economics
 python3 code/main.py
 ```
 
-函数依次接收 `origin_cents`、`cache_cents`、`delivered_gb`、`cents_per_gb`。源站和缓存的分发费用要一起计算，即便它们在账单上分列两行。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：模型分发符合综合预算、缓存吸收模型发布流量、冷模型流量导致预算超支。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 1, 0, 18)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `origin_cents`、`cache_cents`、`delivered_gb`、`cents_per_gb`。源站和缓存的分发费用要一起计算，即便它们在账单上分列两行。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：模型分发符合综合预算、缓存吸收模型发布流量、冷模型流量导致预算超支。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Flint Publishing 写一项仅凭本地函数无法完成的业务验证。比较冷启动发布和缓存预热后的分发成本，核算制品传输费用，并单独验证受限训练快照能否恢复。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+用一次有请求费用却没有成功交付数据的发布做对照。用 `(1, 1, 0, 18)` 验证。能把这次的每 GB 成本记为零吗？先看分母。
+
+为 Flint Publishing 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《模型制品传输与恢复核算表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md)）。填写**源站、边缘和模型权重的数据量**、**训练快照的取回与恢复时间**和**满足要求且成本最低的分发路径**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《模型制品传输与恢复核算表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/160-network-and-storage-economics/outputs/review-sheet.md)）。填写**源站、边缘和模型权重的数据量**、**训练快照的取回与恢复时间**和**满足要求且成本最低的分发路径**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

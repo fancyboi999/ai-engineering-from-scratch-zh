@@ -24,7 +24,7 @@ Aspen Claims 在一个账户中训练模型，使用另一个账户中的加密�
 
 读取 S3 对象和通过 KMS 解密是两项不同的授权。跨账户调用 KMS 时要检查双方权限，明确密钥所有者和获准操作。轮换密钥不等于重新加密全部对象，也不能追溯撤销过去的授权。TLS 保护传输过程，SSE-KMS 提供静态加密和密钥策略控制。按需使用加密上下文或服务条件，确保灾备账户能使用既定的恢复密钥，又不扩大生产解密权限。分离审计员、管理员和密钥使用者的职责。
 
-本课评审对应的考试任务是：2.1 设计身份安全架构；2.2 设计落实加密和密钥管理策略的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：2.1 设计身份安全架构；2.2 设计落实加密和密钥管理策略的方案。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Aspen Claims 在一个账户中训练模型，使用另一个账户中的加密�
 aws-156-identity-and-key-separation
 ```
 
-按选择器上方的顺序读取各字段：会话年龄 / 有效期（分钟）/ 数据集授权 / 密钥授权 / 显式拒绝。选择“训练会话到期”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：会话已用时间 / 有效期（分钟）/ 数据集授权 / 密钥授权 / 显式拒绝。选择“训练会话到期”前，先预测结果。
+
+一份凭据已经用了 19 分钟，另一份刚签发。两份的权限范围相同，哪一份更可能在训练开始前过期？第三组里，对象和密钥都允许访问，为什么第 20 分钟还是会被拒绝？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-156-identity-and-key-separation
 python3 code/main.py
 ```
 
-函数依次接收 `session_age`、`session_ttl`、`object_allow`、`key_allow`、`explicit_deny`。每个 0 或 1 的授权字段都代表已经算好的策略评估结果。本地函数不会解析 IAM 策略的 JSON。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：训练角色可以解密获准数据、新建训练会话、训练会话到期。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 20, 1, 0, 0)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `session_age`、`session_ttl`、`object_allow`、`key_allow`、`explicit_deny`。每个 0 或 1 的授权字段都代表已经算好的策略评估结果。本地函数不会解析 IAM 策略的 JSON。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：训练角色可以解密获准数据、新建训练会话、训练会话到期。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Aspen Claims 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+让训练任务改用刚签发 1 分钟、只获准访问对象的凭据。用 `(1, 20, 1, 0, 0)` 验证。缩短会话已用时间能补上缺失的解密权限吗？要查哪一方的授权记录？
+
+为 Aspen Claims 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《训练主体与密钥访问矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md)）。填写**训练角色的信任关系和数据集策略**、**拒绝审计员读取与恢复身份读取数据集的权限设计**和**审计员被拒和恢复身份读取成功的实测证据**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《训练主体与密钥访问矩阵》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/156-identity-and-key-separation/outputs/review-sheet.md)）。填写**训练角色的信任关系和数据集策略**、**拒绝审计员读取与恢复身份读取数据集的权限设计**和**审计员被拒和恢复身份读取成功的实测证据**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

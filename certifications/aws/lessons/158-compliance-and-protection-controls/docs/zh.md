@@ -24,7 +24,7 @@ Tern Research 想让合作伙伴在获批的一部分标注样本上测量模型
 
 根据所需证据，分别利用 GuardDuty 的检测结果、Inspector 发现的工作负载漏洞、Macie 识别的敏感数据和 Security Hub 的关联分析。任何一项服务都不能单独证明分离后的账户没有跨境数据路径。也要设计事件响应流程：隔离受影响的工作负载，把日志留在另一个账户，证明恢复角色可以在有限的例外范围内执行操作。服务清单不能替代证据计划。写明范围、责任人、测试频率，以及如何防止发现问题却无人处理。
 
-本课评审对应的考试任务是：2.4 设计满足合规要求的架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：2.4 设计满足合规要求的架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Tern Research 想让合作伙伴在获批的一部分标注样本上测量模型
 aws-158-compliance-and-protection-controls
 ```
 
-按选择器上方的顺序读取各字段：例外已生效天数 / 最长期限 / 原始评测行数 / 区域获批。选择“模型评测例外过期”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：例外已生效天数 / 最长期限 / 原始评测行数 / 区域获批。选择“模型评测例外过期”前，先预测结果。
+
+在第 7 天和第 14 天提交同一条汇总查询，哪次更接近授权截止日？第 21 天没有人索取原始数据，区域也正确，为什么仍要拒绝这次请求？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-158-compliance-and-protection-controls
 python3 code/main.py
 ```
 
-函数依次接收 `exception_age`、`max_age`、`raw_rows`、`matched_region`。本地样例在规定的最后一天仍视为有效，次日起拒绝。另行核实汇总输出的限制，不能只看有效期。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：批准汇总评测、新批的评测例外、模型评测例外过期。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(7, 14, 1, 1)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `exception_age`、`max_age`、`raw_rows`、`matched_region`。本地样例在规定的最后一天仍视为有效，次日起拒绝。另行核实汇总输出的限制，不能只看有效期。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：批准汇总评测、新批的评测例外、模型评测例外过期。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Tern Research 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+在授权生效的第 7 天，让评测结果多返回一行源数据。用 `(7, 14, 1, 1)` 验证。这次该检查查询输出还是授权期限？说明两道检查分别保护了什么。
+
+为 Tern Research 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《合作伙伴模型评测控制工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md)）。填写**评测输出和披露限制**、**数据驻留与限时数据例外**和**责任人、到期时间和检测信号**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《合作伙伴模型评测控制工作表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/158-compliance-and-protection-controls/outputs/review-sheet.md)）。填写**评测输出和披露限制**、**数据驻留与限时数据例外**和**责任人、到期时间和检测信号**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

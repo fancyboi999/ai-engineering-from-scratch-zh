@@ -12,7 +12,7 @@
 - 分开估算稳定用量和突发用量，分别采用对应费率
 - 按成功交付的预报而不是尝试次数计算单位成本
 - 在加速器推理成本案例中，以美分为单位计算每份预报的模拟成本
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Grove Weather
 
@@ -24,7 +24,7 @@ Grove Weather 用一小组常驻实例生成时效要求高的天气预报，风
 
 测试 GPU 和 Inferentia 时，先确认模型兼容性，再使用相同的质量目标、延迟预算和批大小。如果任务也适合托管模型，可以将 SageMaker AI 端点容量的费用与托管模型的价格进行比较。注意，Bedrock 按 token 计费与 GPU 按实例小时计费的口径并不相同。训练则要另做测试，对比 Trainium 和 GPU 达到同一评估目标的成本。如果单次尝试便宜，却带来更多重试或达不到最低质量要求，这个方案就不划算。
 
-本课评审对应的考试任务是：3.1 按 AWS 定价模式设计架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：3.1 按 AWS 定价模式设计架构。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain3.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Grove Weather 用一小组常驻实例生成时效要求高的天气预报，风
 aws-159-compute-and-inference-unit-economics
 ```
 
-按选择器上方的顺序读取各字段：首次费用 / 重试费用 / 有效完成数 / 成本上限（金额单位：美分）。选择“加速器重试导致成本超限”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：首次费用 / 重试费用 / 有效完成数 / 成本上限（金额单位：美分）。选择“加速器重试导致成本超限”前，先预测结果。
+
+先把首次费用和重试费用相加，再除以有效预报数。第二组采用批处理后，每份有效预报省了多少？第三组的首次费用和基准相同，哪一笔额外支出让它超出预算？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-159-compute-and-inference-unit-economics
 python3 code/main.py
 ```
 
-函数依次接收 `attempt_spend`、`retry_spend`、`completions`、`unit_ceiling`。未成功的预报不计入分母，但为它们支付的费用仍要算在分子里。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：质量合格的基准、批处理降低每次预测成本、加速器重试导致成本超限。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(100, 0, 0, 40)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `attempt_spend`、`retry_spend`、`completions`、`unit_ceiling`。未成功的预报不计入分母，但为它们支付的费用仍要算在分子里。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：质量合格的基准、批处理降低每次预测成本、加速器重试导致成本超限。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Grove Weather 写一项仅凭本地函数无法完成的业务验证。重放一批曾中断的加速器任务，把重新计算的费用也计入每份有效预报的成本。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+假设这次尝试花了 100 美分，一份有效预报也没生成。用 `(100, 0, 0, 40)` 验证。钱已经花掉，单位成本却算不出来。怎样把这次失败记进账本？
+
+为 Grove Weather 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《每份有效预报的加速器成本核算表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/159-compute-and-inference-unit-economics/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/159-compute-and-inference-unit-economics/outputs/review-sheet.md)）。填写**GPU 和 Inferentia 的质量与吞吐量**、**基准、重试费用与容量假设**和**消费承诺选型与容量风险**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《每份有效预报的加速器成本核算表》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/159-compute-and-inference-unit-economics/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/159-compute-and-inference-unit-economics/outputs/review-sheet.md)）。填写**GPU 和 Inferentia 的质量与吞吐量**、**基准、重试费用与容量假设**和**消费承诺选型与容量风险**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

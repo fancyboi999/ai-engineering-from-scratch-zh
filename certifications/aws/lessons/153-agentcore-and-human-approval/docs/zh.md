@@ -24,7 +24,7 @@
 
 Bedrock Guardrails 可以执行内容策略，却不能在业务流程中批准或拒绝付款。应在服务端保存审批状态，例如使用带有效期的 Step Functions 回调工作流。把审批绑定到理赔单、金额、币种、收款方和版本。提案被修改或已过期时拒绝执行，由最终执行器确保同一笔业务只生效一次。日志保留关联 ID 和脱敏后的决定，大多数审批证据不需要完整卷宗。要分清同一提案的重试与提交了新金额的另一份提案。
 
-本课评审对应的考试任务是：2.5 设计安全和负责任的 AI 控制措施；1.2 在架构中集成 AI 与机器学习服务。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：2.5 设计安全和负责任的 AI 控制措施；1.2 在架构中集成 AI 与机器学习服务。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain2.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
@@ -38,7 +38,9 @@ Bedrock Guardrails 可以执行内容策略，却不能在业务流程中批准�
 aws-153-agentcore-and-human-approval
 ```
 
-按选择器上方的顺序读取各字段：剩余分钟 / 批准金额与申请金额（美分）/ 既往执行次数。选择“授权已到期”前，先预测结果。这个场景里，哪些信号看起来仍然健康，实际阻止批准的又是哪条硬性要求？再比较第二组输入与基准，找出影响安全余量的字段。综合项目应告诉值班人员下一步需要补充哪些证据，而不只是提示系统异常。
+按选择器上方的顺序读取各字段：剩余分钟 / 批准金额与申请金额（美分）/ 既往执行次数。选择“授权已到期”前，先预测结果。
+
+两笔退款的审批还分别剩 5 分钟和 15 分钟，哪一笔能承受更长的队列延迟？第三笔的金额完全符合审批记录，为什么执行器仍要拒绝？
 
 ## 实践实验
 
@@ -48,13 +50,15 @@ aws-153-agentcore-and-human-approval
 python3 code/main.py
 ```
 
-函数依次接收 `ttl_minutes`、`approved_cents`、`proposed_cents`、`prior_executions`。样例把租户、理赔单和币种固定不变。生产系统必须将它们全部绑定到审批上并原子校验。还要核对批准金额与申请金额相等，且没有已执行的记录。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：批准有效、剩余时间更长、授权已到期。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(15, 1200, 1300, 0)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `ttl_minutes`、`approved_cents`、`proposed_cents`、`prior_executions`。样例把租户、理赔单和币种固定不变。生产系统必须将它们全部绑定到审批上并原子校验。还要核对批准金额与申请金额相等，且没有已执行的记录。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：批准有效、剩余时间更长、授权已到期。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Meadow Mutual 写一项仅凭本地函数无法完成的业务验证。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+保留 15 分钟有效期，把退款从 12 美元改为 13 美元。用 `(15, 1200, 1300, 0)` 验证。先前的批准还能用吗？找出要重新核准的字段。
+
+为 Meadow Mutual 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《退款执行器的审批绑定与重试约定》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/153-agentcore-and-human-approval/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/153-agentcore-and-human-approval/outputs/review-sheet.md)）。填写**租户、操作和资源**、**审批绑定的具体字段与有效期**和**重复请求与金额变更的处理方式**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《退款执行器的审批绑定与重试约定》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/153-agentcore-and-human-approval/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/153-agentcore-and-human-approval/outputs/review-sheet.md)）。填写**租户、操作和资源**、**审批绑定的具体字段与有效期**和**重复请求与金额变更的处理方式**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 

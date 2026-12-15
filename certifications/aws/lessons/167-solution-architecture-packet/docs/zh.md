@@ -12,7 +12,7 @@
 - 将各项架构决策汇总成评审材料
 - 只要有一条硬性要求缺少证据，就阻止发布
 - 在区域级 RAG 与 agent 架构评审案例中统计尚未通过的强制检查项
-- 在提出改动前，分别验证正常和不利条件下的证据
+- 在提出改动前，分别验证正常和异常场景下的证据
 
 ## 案例分析：Northbank Response
 
@@ -24,11 +24,11 @@ Northbank Response 正在迁移一款区域级 RAG 助手。它可以检索调�
 
 比较获准使用的托管推理方案与在加速器集群上加载固定权重的方案。为模型请求、重试和索引恢复分别编制预算。切换演练中加入一个过时的政策分块，并模拟模型依赖发生故障，证明恢复出的引用仍遵守调用者的权限。发布必须分别通过架构、安全、成本、连续性和运维五项检查。即使四项达标，也不能抵消第五项失败。
 
-本课评审对应的考试任务是：5.4 设计运维自动化方案和高韧性系统。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html)，本课的情境、实验和练习题均由课程作者原创。对照公开考纲，问问自己：一旦原本的假设不再成立，哪种方案还能满足业务约定？仅凭服务名称相似，不能证明它能满足要求。
+本课评审对应的考试任务是：5.4 设计运维自动化方案和高韧性系统。任务描述来自 [SAP-C03 领域指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03-domain5.html)，本课的情境、实验和练习题均由课程作者原创。
 
 ### 审查边界
 
-比较方案前，逐项写明谁负责签核，以及每位负责人认可什么样的证据。样例要求**未通过的强制检查项为零**。基准组的材料已经获批。第二组代表补交新证据后再次通过五项检查的材料。失败组的安全、成本和运维尚未获批。逐个回查其中的 0：agent 工具审批过期、推理成本估算漏算重试、模型与索引切换演练失败，分别要找不同的决策人处理。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。只要有一项强制检查尚无结论，架构评审就不能放行。记录原始观察值、采集时间，以及你如何判断这些数据可信。
+比较方案前，逐项写明谁负责签核，以及每位负责人认可什么样的证据。样例要求**未通过的强制检查项为零**。基准组的材料已经获批。第二组代表补交新证据后再次通过五项检查的材料。失败组的安全、成本和运维尚未获批。逐个回查其中的 0：agent 工具审批过期、推理成本估算漏算重试、模型与索引切换演练失败，分别要找不同的决策人处理。这些都是模拟数据，不是 AWS 的报价、默认值或实测保证。记录原始观察值、采集时间，以及你如何判断这些数据可信。
 
 分开审查正常运行和故障两种情况。请一名评审者重现因工具审批过期、重试风暴超出预算和模型切换未经验证而被阻止的发布，然后分别补齐能够重新放行的证据。如果证据不足，明确哪些操作可以继续，哪些必须暂停。评审者应能独立复盘你的判断。交互图显示通过，并不代表已经获准创建云资源。
 
@@ -48,13 +48,15 @@ aws-167-solution-architecture-packet
 python3 code/main.py
 ```
 
-函数依次接收 `architecture`、`security`、`cost`、`continuity`、`operations`。每个字段都代表需要由负责人独立认可的证据。1 表示已认可，0 表示尚未解决。注意保留每个输入的原始单位，数值不对应真实账户。三个场景依次是：“RAG 发布证据获批”“补齐审批、预算和发布证据”和“工具审批、重试费用和切换未经证实”。在样例副本中每次只改一个字段，才能把结果变化归因到具体的判断规则。另测一条不利记录 `(1, 1, 0, 1, 1)`，说明它比原有的失败样例多揭示了什么问题。
+函数依次接收 `architecture`、`security`、`cost`、`continuity`、`operations`。每个字段都代表需要由负责人独立认可的证据。1 表示已认可，0 表示尚未解决。注意保留每个输入的原始单位，数值不对应真实账户。三组输入分别对应：“RAG 发布证据获批”“补齐审批、预算和发布证据”和“工具审批、重试费用和切换未经证实”。复制样例后，每次只改一个字段，观察结果何时改变。
 
-再为 Northbank Response 写一项仅凭本地函数无法完成的业务验证。请一名评审者重现因工具审批过期、重试风暴超出预算和模型切换未经验证而被阻止的发布，然后分别补齐能够重新放行的证据。区分能用一组输入值模拟的结论，以及必须靠端到端验证才能取得的架构证据。保留两类记录，不要把本地模拟当作云上行为的证明。
+把五项检查中尚无结论的项目缩减到成本这一项。用 `(1, 1, 0, 1, 1)` 验证。还有哪位负责人需要补材料？说明为什么另外四项的签字不能代替这份核算。
+
+为 Northbank Response 设计一次端到端验证。把这份验证计划与本地结果分开保存，写明还需要哪些证据，值班人员才能判断能否继续。
 
 ## 交付产物
 
-将本课 [《RAG 与 agent 的五领域架构评审材料》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md)）。填写**RAG 流程、模型版本和推理隔离**、**各领域的架构决策记录（ADR）、被否决的方案和证据负责人**和**重试预算、引用恢复和切换结果**，记录观察时间及额外不利案例的预期结果。请另一名评审者从记录的输入重做一次决策，并指出改变哪项假设会让他改选其他方案。
+将本课 [《RAG 与 agent 的五领域架构评审材料》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md) 复制到 `learning-artifacts/aws/`（[上游原表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/167-solution-architecture-packet/outputs/review-sheet.md)）。填写**RAG 流程、模型版本和推理隔离**、**各领域的架构决策记录（ADR）、被否决的方案和证据负责人**和**重试预算、引用恢复和切换结果**，记录观察时间及新增测试的预期结果。请同伴用表里的数据复核你的结论，再指出哪项假设一变，原方案就不再适用。
 
 ## 验证
 
