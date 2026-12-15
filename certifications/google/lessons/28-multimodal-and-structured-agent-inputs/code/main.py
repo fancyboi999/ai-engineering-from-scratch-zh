@@ -1,6 +1,7 @@
 """多模态数据接入与结构化 agent 输入：本地校验器。
 
 配套课程：certifications/google/lessons/28-multimodal-and-structured-agent-inputs/docs/zh.md。
+检查Cloud Storage URI、各类媒体的处理预算、来源坐标和修复重试上限。
 """
 
 from __future__ import annotations

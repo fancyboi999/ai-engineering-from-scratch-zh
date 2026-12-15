@@ -1,6 +1,7 @@
 """Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱：本地校验器。
 
 配套课程：certifications/google/lessons/23-coding-agents-on-google-cloud/docs/zh.md。
+检查沙箱隔离、出站限制、生产凭据禁用、MCP 授权和合并前的强制检查。
 """
 
 from __future__ import annotations

@@ -120,4 +120,4 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.1、4.2 节）
 - [Cloud Trace 文档](https://cloud.google.com/trace/docs)
-- 选读：`certifications/claude/lessons/23-regression-testing-and-trace-debugging`
+- 选读：`certifications/claude/lessons/14-evals-testing-debugging-and-observability`

@@ -112,4 +112,4 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.1 节）
 - [Gen AI Evaluation Service 概览](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
-- 选读：`certifications/claude/lessons/22-evaluation-datasets-and-rubrics`
+- 选读：`certifications/claude/lessons/14-evals-testing-debugging-and-observability`

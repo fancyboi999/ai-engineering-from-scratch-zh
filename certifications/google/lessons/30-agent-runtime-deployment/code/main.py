@@ -1,6 +1,7 @@
 """在 Agent Runtime 上部署 agent：本地校验器。
 
 配套课程：certifications/google/lessons/30-agent-runtime-deployment/docs/zh.md。
+检查运行时选型、依赖锁定、专用身份、Cloud Trace、预发布评测和回滚目标。
 """
 
 from __future__ import annotations

@@ -1,6 +1,7 @@
 """agent 评估数据集、执行轨迹与评分标准：本地校验器。
 
 配套课程：certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics/docs/zh.md。
+检查基准集与留出集的划分、对抗案例、工具轨迹、评分校准和安全阈值。
 """
 
 from __future__ import annotations

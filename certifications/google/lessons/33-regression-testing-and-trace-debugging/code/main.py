@@ -1,6 +1,7 @@
 """回归测试、OpenTelemetry 追踪与 CI 门禁：本地校验器。
 
 配套课程：certifications/google/lessons/33-regression-testing-and-trace-debugging/docs/zh.md。
+检查ADK、MCP 和 A2A 之间的追踪传递、遥测脱敏、故障分层和阻断式回归检查。
 """
 
 from __future__ import annotations

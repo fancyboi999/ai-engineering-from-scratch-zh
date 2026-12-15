@@ -113,4 +113,4 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.2 节）
 - [Cloud Run 文档](https://cloud.google.com/run/docs)
-- 选读：`certifications/mcpa/lessons/10-transport-security-and-deployment`
+- 选读：`certifications/mcpa/lessons/19-transports-and-http-headers`

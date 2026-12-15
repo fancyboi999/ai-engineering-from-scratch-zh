@@ -1,6 +1,7 @@
 """延迟、成本、上下文缓存与发布控制：本地校验器。
 
 配套课程：certifications/google/lessons/34-latency-cost-and-rollout-controls/docs/zh.md。
+检查大型前缀的缓存、单次请求预算、Cloud Monitoring 服务目标、费用归属和自动回滚。
 """
 
 from __future__ import annotations

@@ -1,6 +1,7 @@
 """仓库指令、技能、钩子与 Agents CLI：本地校验器。
 
 配套课程：certifications/google/lessons/24-repository-instructions-and-reusable-skills/docs/zh.md。
+检查常驻规则篇幅、按需技能的版本锁定、安全钩子和 Agents CLI 的人工及 agent 模式。
 """
 
 from __future__ import annotations

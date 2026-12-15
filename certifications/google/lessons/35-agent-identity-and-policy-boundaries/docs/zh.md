@@ -109,4 +109,4 @@ VPC 防火墙规则控制虚拟机或 Pod 的网络包；**VPC Service Controls*
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 5.1 节）
 - [Principal Access Boundary 概览](https://cloud.google.com/iam/docs/principal-access-boundary-policies)
 - [VPC Service Controls 概览](https://cloud.google.com/vpc-service-controls/docs/overview)
-- 选读：`certifications/claude/lessons/25-security-and-least-privilege`
+- 选读：`certifications/claude/lessons/25-integration-protocols-identity-and-least-privilege`

@@ -1,6 +1,7 @@
 """用 Workflow Builder 和 CX Agent Studio 设计低代码 agent：本地校验器。
 
 配套课程：certifications/google/lessons/21-low-code-agent-design/docs/zh.md。
+检查页面可达性、转移目标、异常重试上限和执行操作前的验证条件。
 """
 
 from __future__ import annotations

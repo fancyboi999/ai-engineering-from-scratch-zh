@@ -1,6 +1,7 @@
 """在 Google Cloud 上集成企业数据与工作流：本地校验器。
 
 配套课程：certifications/google/lessons/22-enterprise-data-and-workflow-integrations/docs/zh.md。
+检查查询时的 ACL、Agent Registry 注册、时效要求、参数化查询与来源字段。
 """
 
 from __future__ import annotations

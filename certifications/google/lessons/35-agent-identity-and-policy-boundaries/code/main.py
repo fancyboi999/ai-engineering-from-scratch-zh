@@ -1,6 +1,7 @@
 """Agent Identity、IAM 最小权限与策略边界：本地校验器。
 
 配套课程：certifications/google/lessons/35-agent-identity-and-policy-boundaries/docs/zh.md。
+检查专用身份、禁用的宽泛角色、调用者与 agent 权限交集、主体访问边界和服务边界。
 """
 
 from __future__ import annotations

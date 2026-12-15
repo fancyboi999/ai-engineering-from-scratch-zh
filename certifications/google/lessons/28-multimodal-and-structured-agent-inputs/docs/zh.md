@@ -33,7 +33,7 @@ flowchart LR
     B --> G["Gemini 多模态处理<br/>（结构化输出约束）"]
     G --> V["校验结构<br/>并核对来源"]
     V -->|有效| A["下游 agent<br/>（JSON 和引用）"]
-    V -->|无效，重试 <= 2 次| G
+    V -->|无效，最多重试两次| G
     V -->|次数耗尽| E["转人工审核"]
 ```
 
@@ -114,4 +114,4 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 1.2、3.1 节）
 - [Cloud Storage 文档](https://cloud.google.com/storage/docs)
-- 选读：`certifications/claude/lessons/17-structured-outputs-and-defensive-parsing`
+- 选读：`certifications/claude/lessons/09-structured-output-and-defensive-parsing`

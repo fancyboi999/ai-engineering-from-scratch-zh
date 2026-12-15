@@ -1,6 +1,7 @@
 """用 ADK 开发自定义 agent 与选择模型：本地校验器。
 
 配套课程：certifications/google/lessons/26-adk-agent-development/docs/zh.md。
+检查模型分档路由、ADK 回调、循环次数上限和延迟预算。
 """
 
 from __future__ import annotations

@@ -1,6 +1,7 @@
 """在 Cloud Run 上部署自定义 agent 和 MCP 服务器：本地校验器。
 
 配套课程：certifications/google/lessons/31-cloud-run-deployment/docs/zh.md。
+检查IAM 身份认证、实例上下限、Secret Manager、直连 VPC 出站和版本分流。
 """
 
 from __future__ import annotations

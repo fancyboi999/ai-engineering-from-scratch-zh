@@ -1,6 +1,7 @@
 """Agent2Agent（A2A）委派与发现：本地校验器。
 
 配套课程：certifications/google/lessons/29-a2a-delegation/docs/zh.md。
+检查Agent Registry 发现、任务状态覆盖、OAuth 2.0 认证、能力卡网址和委派深度。
 """
 
 from __future__ import annotations

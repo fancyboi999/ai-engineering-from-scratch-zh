@@ -116,5 +116,5 @@ python3 -m unittest discover -s code/tests -v
 ## 延伸阅读
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.2 节）
-- [Vertex AI 名称变更](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes) (Agent Engine -> Agent Runtime)
-- 选读：`certifications/claude/lessons/27-production-deployment-and-scaling`
+- [Vertex AI 名称变更](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)（Agent Engine 更名为 Agent Runtime）
+- 选读：`certifications/claude/lessons/26-production-observability-latency-and-cost`

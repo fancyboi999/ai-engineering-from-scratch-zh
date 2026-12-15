@@ -119,4 +119,4 @@ python3 -m unittest discover -s code/tests -v
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 3.1 节）
 - [Vertex AI 名称变更](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
-- 选读：`certifications/claude/lessons/19-context-engineering-and-compaction`
+- 选读：`certifications/claude/lessons/04-context-knowledge-memory-and-caching`

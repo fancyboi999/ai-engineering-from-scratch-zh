@@ -1,6 +1,7 @@
 """MCP 工具契约、模式与渐进式发现：本地校验器。
 
 配套课程：certifications/google/lessons/25-mcp-tool-contracts/docs/zh.md。
+检查JSON 结构、渐进发现的工具数量上限、错误类型、OAuth 2.0 范围和写操作幂等键。
 """
 
 from __future__ import annotations

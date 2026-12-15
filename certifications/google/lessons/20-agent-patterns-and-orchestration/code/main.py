@@ -1,6 +1,7 @@
 """Google Cloud 上的 agent 模式与编排：本地校验器。
 
 配套课程：certifications/google/lessons/20-agent-patterns-and-orchestration/docs/zh.md。
+检查依赖是否成环、轮次预算、最小权限身份、部分结果传递与独立评审隔离。
 """
 
 from __future__ import annotations

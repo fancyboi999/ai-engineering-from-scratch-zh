@@ -105,5 +105,5 @@ python3 -m unittest discover -s code/tests -v
 ## 延伸阅读
 
 - [Professional Agentic Architect 考试指南](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf)（第 4.2 节）
-- [Cloud Monitoring SLOs](https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring)
-- 选读：`certifications/claude/lessons/26-latency-cost-and-caching`
+- [Cloud Monitoring 服务等级目标](https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring)
+- 选读：`certifications/claude/lessons/26-production-observability-latency-and-cost`

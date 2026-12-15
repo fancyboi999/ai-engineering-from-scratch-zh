@@ -1,6 +1,7 @@
 """会话、Memory Bank 与上下文管理：本地校验器。
 
 配套课程：certifications/google/lessons/27-state-and-sessions/docs/zh.md。
+检查各记忆层的租户隔离、上下文压缩、长期保存前的个人信息清理和存活时间。
 """
 
 from __future__ import annotations
