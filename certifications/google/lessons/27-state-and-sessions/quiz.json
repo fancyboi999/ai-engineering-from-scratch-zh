@@ -9,7 +9,7 @@
         "Cloud Load Balancing 区域健康检查缓存",
         "Artifact Registry 容器漏洞扫描器",
         "Cloud Build 工作区的临时磁盘",
-        "Gemini Enterprise Agent Platform 上的 Memory Bank"
+        "平台托管的 Memory Bank 服务"
       ],
       "correct": 3,
       "explanation": "Memory Bank 无需回放原始对话，就能提取、合并和检索长期事实。"
