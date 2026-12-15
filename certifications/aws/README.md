@@ -31,6 +31,7 @@
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
+| DOP-C02 | [DevOps 工程师专业级](https://aieng-zh.cn/certification?id=aws-dop-c02) | [诊断测验（20 题）](assessments/dop-c02/diagnostic.json)和[全真模拟考试（75 题，180 分钟）](assessments/dop-c02/mock-01.json) | [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html) | 21 课 |
 
 ### AI 从业者
 
@@ -52,3 +53,7 @@ AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2
 ### 云运维工程师助理级
 
 准备 SOA-C03 时，先读[云运维工作流](lessons/200-cloudops-operator-workflow/docs/zh.md)，再结合[考试大纲](tracks/soa-c03.json)和[服务术语表](tracks/soa-c03-service-glossary.md)学习。
+
+### DevOps 工程师专业级
+
+[DOP-C02 路线](tracks/dop-c02.json)包括七节共享基础课和十四节专门课程（220–233），以 RAG 工作负载的发布与运维为主线。先读[服务速查](lessons/220-dop-orientation-and-glossary/docs/zh.md)，最后[演练推理服务的发布和恢复](lessons/233-devops-release-capstone/docs/zh.md)。

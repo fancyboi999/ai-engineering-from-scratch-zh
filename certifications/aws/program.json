@@ -74,7 +74,8 @@
     "aws-aif-c01",
     "aws-aib-c01",
     "aws-saa-c03",
-    "aws-soa-c03"
+    "aws-soa-c03",
+    "aws-dop-c02"
   ],
   "sharedLessons": [
     "certifications/aws/lessons/00-exam-guides-and-versions",
