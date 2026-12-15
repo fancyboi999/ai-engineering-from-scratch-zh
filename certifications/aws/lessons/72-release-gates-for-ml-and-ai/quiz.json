@@ -7,9 +7,9 @@
       "question": "如何把测试时的模型、prompt、工具和索引版本关联起来？",
       "options": [
         "用清单锁定各个受测版本",
-        "仅保留模型训练损失",
         "只保存部署时间戳字符串",
-        "一次端点健康检查读数"
+        "一次端点健康检查读数",
+        "仅保留模型训练损失"
       ],
       "correct": 0,
       "explanation": "清单记录受测组合，为运维人员提供兼容的回滚目标。分散的组件版本无法说明最终哪些组合进入了生产环境。"
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "哪项 AWS 功能可以存储 prompt 配置并管理版本？",
       "options": [
-        "Amazon SageMaker Batch Transform",
+        "Glue 爬网",
         "Bedrock Prompt Management",
         "Amazon Data Firehose 缓冲",
-        "Glue 爬网"
+        "Amazon SageMaker Batch Transform"
       ],
       "correct": 1,
       "explanation": "Prompt Management 提供 prompt 的版本和变体。还要结合实际模型测试，并记录使用方调用的版本。"
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "知识刷新只完成了一部分。哪项部署测试最关键？",
       "options": [
+        "增加 token 数并忽略来源",
         "只确认对象是否上传成功",
-        "不改知识内容，重新构建界面",
         "检查修订后的来源能否检索",
-        "增加 token 数并忽略来源"
+        "不改知识内容，重新构建界面"
       ],
       "correct": 2,
       "explanation": "源文件到达后仍可能解析或建索引失败。依赖这些资料的版本晋级前，要确认关键修订文档可以检索。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "结构化输出的 CI 检查最有力的信号是什么？",
       "options": [
-        "prompt 文件大小",
+        "注册表中对象的存续时长",
         "用抽样请求验证输出结构",
         "部署日志是否存在",
-        "注册表中对象的存续时长"
+        "prompt 文件大小"
       ],
       "correct": 1,
       "explanation": "结构化输出测试直接检查使用方所依赖的契约。日志或文件大小无法说明回答能否解析、是否包含预期字段。"

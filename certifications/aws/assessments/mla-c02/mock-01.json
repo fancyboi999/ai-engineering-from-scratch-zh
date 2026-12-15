@@ -1,0 +1,1725 @@
+{
+  "id": "aws-mla-c02-mock-01",
+  "kind": "mock",
+  "title": "MLA-C02 测试版等时模拟考试 1",
+  "timeLimitMinutes": 170,
+  "track": "aws-mla-c02",
+  "version": 1,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "扫描不同切块重叠量后总是返回重复段落，覆盖并未改善。应该测什么？",
+      "options": [
+        "去重后的相关段落覆盖率",
+        "模型包在注册表中的存放天数",
+        "只计算向量索引的写入次数",
+        "生成端的输出上限"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "去重后再看覆盖率，才能区分召回真的改善还是同一段文字反复出现。重复内容可能只增加候选数和输入词元消耗。",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-01-001"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "特征变换的单位从分钟改成了小时。怎样发现这次部署不兼容？",
+      "options": [
+        "只比较两种编程语言的名称",
+        "只比较模型文件的时间戳",
+        "检查单位和已知样本的值",
+        "逐周比较当前的目标值"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "改单位后，类型和长度可能都没变，数值量级却变了。用版本化的特征契约约定单位，再回放结果已知的输入。",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-01-002"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "指令和文档共占 900 个词元，每个示例再占 100 个。输入上限为 1,250 个，最多放几个示例？",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "9"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "三个示例会把输入总量增加到 1,200 个词元，仍在预算内。放入第四个就会达到 1,300 个，超出给定限制。",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-01-003"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "一张表每天新增数千个 10 KB 的分区，查询规划很慢。值得测试什么？",
+      "options": [
+        "关闭模型端点的数据保留",
+        "为每个记录 ID 单独建分区",
+        "放粗分区粒度并合并小文件",
+        "按属性拆成每个属性一个文件"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "分区粒度变粗并合并小文件，可以降低文件和元数据开销；选对分区键，仍能根据最常见的过滤条件排除无关分区。",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-01-004"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "第一种实例每小时 2 个单位，要跑 4 小时；第二种每小时 3 个单位，只跑 2 小时。哪种更便宜？",
+      "options": [
+        "第一种，2 对 3 个单位",
+        "一样贵，每次都要 8 个单位",
+        "第二种，6 对 8 个单位",
+        "第一种，4 对 6 个单位"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "每个作业都要用小时单价乘以运行时长。这里第二种实例虽然每小时更贵，但更早完成，所以总成本反而更低。",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-01-005"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "同时改提示示例和检索后，基准分数上升。如何分别估计两项改动的效果？",
+      "options": [
+        "丢掉固定示例，改用未追踪的反馈",
+        "固定其他条件，每次只改变一个因素",
+        "拿新曲线和过去的主观印象比较",
+        "只给其中一版提高测试温度"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "在同一套测试设置下逐个控制变量，可以区分提示与检索各自的贡献。如果改动会增加成本或延迟，这一点尤其重要。",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-01-006"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "multiple",
+      "prompt": "要复现一次调参结果，应记录哪两项？（选两项）",
+      "options": [
+        "目标指标的定义和方向",
+        "端点最新的展示标签",
+        "客服队列里登记的时间戳",
+        "数据集版本和划分标识"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "数据版本和目标定义能让复核者知道哪些数据行、哪种度量决定了最终选择，而不只是某人何时看到了结果。",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-01-007"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案选择合适的建模方法。",
+      "type": "single",
+      "prompt": "没有经过验证的异常标签，检查员想先找出可疑的离群点。从什么方法开始？",
+      "options": [
+        "只比较客服答复的长度",
+        "直接拿案例 ID 当正确标签",
+        "用根本不存在的结果训练监督模型",
+        "先无监督评分，再人工复核"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "无监督异常评分可以把不寻常的样本优先送去复核。不过离群不等于缺陷，仍需检查员确认业务上是否真的有问题。",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-01-008"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "multiple",
+      "prompt": "候选版本的影子测试和线上金丝雀发布有什么区别？（选两项）",
+      "options": [
+        "两者都立即接管全部流量",
+        "影子结果不会返回给调用方",
+        "两者都不处理有代表性的真实线上输入",
+        "金丝雀结果会返回给部分用户"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "影子版本可以处理请求副本，不把结果展示给用户。金丝雀版本处理的是选中的正式请求，因此会直接影响部分调用方。",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-01-009"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "查询手册需要关键词匹配、向量检索和元数据过滤。哪种搜索服务值得考虑？",
+      "options": [
+        "Amazon OpenSearch Service",
+        "Amazon Kinesis Video Streams",
+        "AWS CodeBuild",
+        "Amazon CloudWatch Logs"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "OpenSearch Service 面向搜索场景，值得纳入候选。但要核实具体的向量配置能否满足工作流需要的过滤方式和延迟要求。",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-01-010"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "multiple",
+      "prompt": "哪两项评估能分开衡量检索覆盖和生成答案的质量？（选两项）",
+      "options": [
+        "只看模型端点的响应时间",
+        "检查回答中的主张有没有依据",
+        "把注册表审批状态当成答案正确性",
+        "检查能否检索到参考证据"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "单独记录是否召回目标证据、答案主张是否得到支持，才能判断故障出在哪个阶段。服务可用或审批通过都区分不了两者。",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-01-011"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "第三方连接器需要定期轮换凭证。应该通过什么机制授予访问权限？",
+      "options": [
+        "Secrets Manager 与连接器 IAM 角色",
+        "所有开发者都可读取的共享训练笔记本",
+        "专门用来提供公开检索的向量索引",
+        "每次推理都发送给模型的上下文字段"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "专用安全存储配合限权角色，可以按授权获取和轮换凭证，而不必把凭证泄露到代码、提示或不相关的工具里。",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-01-012"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "较便宜的模型满足延迟要求，却没通过客服安全任务。怎么决定是否发布？",
+      "options": [
+        "把失败案例从报告中剔除，让成本数据好看",
+        "删除安全测试用例，再重新进行评估",
+        "不接入未通过安全门槛的任务",
+        "只因便宜就替换当前模型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "成本优化必须满足所有硬约束。可考虑只把通过评估、能够维持质量和安全性的任务路由给更便宜的模型。",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-01-013"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "multiple",
+      "prompt": "小模型要从更强模型的预测中学习。哪两项防护最重要？（选两项）",
+      "options": [
+        "删除教学指令的版本信息",
+        "检查教师模型输出的错误",
+        "留出独立的评估样本",
+        "直接用训练样本定义整个测试集"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "蒸馏有可能复制教师模型的错误。单独留出评估数据，也能防止学生模型在学习教师行为时提前见过测试案例。",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-01-014"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "multiple",
+      "prompt": "哪两个字段能帮助核实对已建立索引的技术手册的引用？（选两项）",
+      "options": [
+        "已获批准的来源版本",
+        "输入请求的延迟",
+        "原文的章节或页码",
+        "负责摄取任务的实例标签"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "有效引用需要同时定位到手册版本和该版本中的具体段落。运行时性能指标和实例标签并不能确定回答所用的证据。",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-01-015"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "single",
+      "prompt": "团队要找出更多真实缺陷。哪个指标直接衡量这一目标？",
+      "options": [
+        "预测时间戳绝对值的均值",
+        "模型注册表里的版本数量",
+        "真实缺陷中被标记出的比例，即召回率",
+        "所有未标记样本中的精确率"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "召回率衡量真实缺陷中有多少被成功标记。应按计划上线的判定阈值报告这个比例，并附上对应的样本数量。",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-01-016"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "团队反复查看最终测试集的结果，才决定哪个模型胜出。应该怎么改？",
+      "options": [
+        "每轮结束后多看一些测试查询",
+        "最终结论只报告训练集准确率",
+        "先拿测试样本重训，再做评估",
+        "用验证集调参，另留新测试集"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "反复参考过的测试集已不能独立估计泛化效果。应在验证集上做选择，把另一份独立数据留给已冻结的候选版本。",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-01-017"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "预测服务接收稀疏的同步请求，中间常常空闲。若能满足启动要求，可以评估什么？",
+      "options": [
+        "只考虑常驻的大容量 GPU 集群",
+        "SageMaker 无服务器推理",
+        "从归档对象中恢复数据的作业",
+        "每晚人工导出一次笔记本"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "间歇性同步流量适合评估无服务器推理，但要确认文档中的资源规格、支持的功能和实测启动延迟都能满足请求要求。",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-01-018"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "single",
+      "prompt": "工具反复返回明确的策略拒绝，而非临时错误。应该如何分类？",
+      "options": [
+        "候选文档格式不兼容",
+        "按明确的授权拒绝来处理",
+        "生成词元吞吐量不足",
+        "没有更多细节的可重试超时"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "策略拒绝需要检查授权，而不是继续重试。诊断信息应让运维人员知道发生了什么，同时避免把敏感凭证写进日志。",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-01-019"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "single",
+      "prompt": "对较短的回答，模型裁判的标签和人工复核不一致。下一步做什么？",
+      "options": [
+        "只要求裁判输出篇幅更长的解释",
+        "认定裁判永远是对的",
+        "从报告里删掉所有有分歧的案例",
+        "按分组检查分歧并校准裁判"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "分组看一致率可能揭示风格偏好或评分标准的歧义。保留独立的人工标签，必要时修改评分规则或升级复核流程。",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-01-020"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "两条流水线输出的向量长度相同，一个可空特征却导致预测不一致。怎样检查？",
+      "options": [
+        "只调整线上端点的重试策略",
+        "先增加副本数，再调查原因",
+        "只断言向量长度，不比较实际值",
+        "让两条流水线回放同样的空值输入"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "用相同的空值和边界样本做回放，可以暴露预处理结果的实际差异。结构校验和调整副本数都诊断不了这种问题。",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-01-021"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "验证数据质量并管理偏差。",
+      "type": "multiple",
+      "prompt": "如何避免确定性的无监督预处理流程泄漏评估数据？（选两项）",
+      "options": [
+        "在预留集上调参直到分数升高",
+        "用当前能拿到的全部记录重新计算归一化参数",
+        "仅用训练分区拟合缺失值填充参数",
+        "将冻结的变换用于预留集"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "只从训练集学习统计量，可以保持评估集独立。对预留集应用冻结的变换，也能让训练和评估时的特征表示保持一致。",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-01-022"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "规则要求使用刚发布的正文，但摄取失败。最安全的做法是什么？",
+      "options": [
+        "把已上传的文件都标成随时可以查询",
+        "让模型猜测最新改动",
+        "不向用户说明，直接返回上一个版本",
+        "暂停作答，报告时效要求未满足"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "如果时效性是硬性条件，旧文本就不符合要求。应明确报告缺失的证据，并采用事先获准的替代方案。",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-01-023"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "不同销售团队查询数据湖时必须隔离。哪项说法正确？",
+      "options": [
+        "分区条件不负责授予或限制访问权",
+        "缩小索引会自动隐藏受保护的行",
+        "每种文件格式都会强制校验所属账户的身份",
+        "按月份过滤即可保证底层每个对象都安全"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "分区裁剪只是读取优化，不是权限控制。即使正常查询都会带上过滤条件，也要对身份和资源设置恰当的访问控制。",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-01-024"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "答案能成功解析，却无理由地拒绝允许执行的任务。哪项数据检查能发现？",
+      "options": [
+        "只匹配 JSON 花括号并检查语法是否正确",
+        "对照预期行为做语义审查",
+        "统计模型端点的历次部署事件数量",
+        "核对对象名是否相同"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "结构校验能发现格式错误，却不能判断对于允许的任务，示例是否教会模型做出适合实际场景和目标受众的行为。",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-01-025"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "智能体写入后丢失了工具响应。重试前必须检查什么？",
+      "options": [
+        "上一名用户开始会话的时间",
+        "语言模型保存的最后一句话",
+        "权威系统中的操作状态或回执",
+        "昨天缓存的全部词元数量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "即使响应丢失，写入也可能已经提交。先向权威系统核实操作状态，才能决定是否可以安全地重试。",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-01-026"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "请求量持平，平均交互轮次翻倍，智能体成本增加。应该分析什么？",
+      "options": [
+        "只统计部署区域标签的数量",
+        "每个已完成任务的轮次和词元数",
+        "仅统计系统中已经注册的用户数量",
+        "仅统计静态文件占用的总字节数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "每个任务的轮次和词元用量可以把开销增长关联到重复调用。只看请求总量，分不清必要的调用和失控的循环。",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-01-027"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "样本中 99% 都是负类。评估正类排序效果时，应考虑哪个指标？",
+      "options": [
+        "精确率与召回率曲线下面积",
+        "训练时的 GPU 平均温度",
+        "不单独报告正类表现的整体准确率",
+        "这次训练作业中包含的特征数量"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "精确率与召回率分析聚焦稀有正类的识别效果。若只看准确率，即使始终预测负类，也可能得到很高的分数。",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-01-028"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "数仓每天凌晨两点导出一个已签名文件。哪种接入计划符合约定？",
+      "options": [
+        "单独搭建用于文件验证的端点",
+        "长期维护一套常驻流处理系统",
+        "借助会话智能体逐行转发数据",
+        "收到文件后核对校验和并保存到 S3"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "来源按完整文件交付，最直接的做法是在文件到达时验证完整性并妥善保存。持续运行流处理并不能让数据更新鲜。",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion",
+        "certifications/aws/lessons/00-exam-guides-and-versions"
+      ],
+      "id": "mla-c02-mock-01-029"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "手册可能把一套流程分到两页，但检索时必须保留相邻的操作步骤。优先试哪种切块方式？",
+      "options": [
+        "每十个原始字符切一次",
+        "遇到每个分页符就固定切开",
+        "按章节结构解析和切块",
+        "每个输出词表符号各占一个块"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "按章节结构切块，可以把同一流程中的步骤按顺序保留在一起，避免误把纸面分页当作检索内容的语义边界。",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-01-030"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "服务大部分时间空闲，活跃用户又要求冷启动延迟低。应比较什么？",
+      "options": [
+        "模型注册表中软件包描述的字节数",
+        "历史训练数据集使用过的输入文件格式",
+        "笔记本的最低注释数",
+        "预热容量成本和实测启动延迟"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "待命的实例会增加成本，却能减少冷启动。先测量能否满足延迟要求，再决定最小副本数或是否使用无服务器方案。",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-01-031"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "文档已建索引，但很多表格解析成了空文本。应改什么？",
+      "options": [
+        "缩短助手的日志保留期",
+        "测试兼容的解析和切块配置",
+        "只依赖延迟告警判断内容是不是正确",
+        "仅调高模型允许输出的最大词元数量"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "解析失败会在检索之前就丢掉源内容。应修复摄取环节并用典型表格验证，不能指望在下游调生成参数补回来。",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-01-032"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案选择合适的建模方法。",
+      "type": "single",
+      "prompt": "调度系统要从大量有标签的数据行预测需求数量。哪个基线最便于按数值目标评估？",
+      "options": [
+        "用历史特征训练监督式回归模型",
+        "为每条记录都生成一段补全文本",
+        "在产品手册中进行语义近邻搜索",
+        "在没有目标值的情况下聚类"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "回归基线可以直接预测需求这个数值目标，也便于用未参与拟合的历史观测数据衡量实际预测误差。",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches",
+        "certifications/aws/lessons/07-model-selection"
+      ],
+      "id": "mla-c02-mock-01-033"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "已获批准的防护规则拦截了助手输出。应用该返回什么？",
+      "options": [
+        "如实采用获准的兜底方案或拒答",
+        "把已拦截的正文藏到响应元数据中",
+        "不做任何检查，重试后返回同样的内容",
+        "标记为成功并宣称任务已经完成"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "不能绕过拦截，也不能把没有完成的任务报成成功。应该采用符合规定的替代响应，并如实说明实际结果。",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-01-034"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "multiple",
+      "prompt": "哪两项控制能保护可访问敏感信息的助手？（选两项）",
+      "options": [
+        "少把敏感数据送入上下文",
+        "默认提示内容能够授予其他工具的权限",
+        "每条跟踪事件都写入密钥",
+        "测试已配置的防护与兜底行为"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "尽量少用敏感数据并验证防护措施，可以减少暴露。这些措施要和授权、审计配合，也不能从遥测数据泄露密钥。",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-01-035"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "基线表现尚可，大范围搜索的试验很贵。什么计划能得到有用的比较结果？",
+      "options": [
+        "停止记录参与比较的候选模型配置",
+        "把所有可用的试验都花在一个测试样本上",
+        "允许每个超参数在任意范围内取值",
+        "围绕可信的参数取值限定搜索范围和试验预算"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "限定搜索范围，固定比较目标，能在预算内获得有效证据，避免无边界地搜索超参数耗光所有可用时间。",
+      "references": [
+        "certifications/aws/lessons/62-training-and-hyperparameter-tuning"
+      ],
+      "id": "mla-c02-mock-01-036"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "single",
+      "prompt": "同一个 S3 事件投递了两次。编排器应如何避免重复晋级？",
+      "options": [
+        "每次重试都创建一个新的数据标识",
+        "按输入快照的不可变标识去重",
+        "按当前的系统时间来区分事件",
+        "第二次通知间隔很短时直接跳过评估"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "把重复通知指向同一个输入标识，模型晋级仍需独立通过门禁。这样，消息重新投递就不会改变模型的生命周期。",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-01-037"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "single",
+      "prompt": "哪项托管功能可以追踪已保存的提示变体和版本？",
+      "options": [
+        "Amazon EBS 快照",
+        "Amazon Bedrock Prompt Management",
+        "Amazon SageMaker 批量转换",
+        "AWS Glue Data Quality"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "提示管理能保存提示并维护版本。还应把记录下来的配置关联到测试过的调用方，以及与该配置兼容的模型版本。",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-01-038"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "需求长期维持在高位，承诺固定吞吐量也许更划算。应先查什么？",
+      "options": [
+        "更长的上下文在一般情况下是否更好",
+        "只看此前每次试验的输出目录名称",
+        "过去模型在注册表中获批的次数",
+        "模型支持情况、实际负载和价格"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "实测流量和模型支持的吞吐量选项，决定方案能否实施、需要多少钱。不能因为宣传的上下文很长就承诺固定用量。",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-01-039"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "团队希望精细选择推理容器和加速器。可以考虑什么服务？",
+      "options": [
+        "只建一个供查询政策正文的检索索引",
+        "用 Athena 查询训练用的 CSV 文件",
+        "使用 Data Firehose 压缩并摄取数据",
+        "用兼容容器在 SageMaker AI 托管"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "SageMaker 托管支持选择兼容的推理资源与容器。分析查询和数据接入服务并不能替你提供任意模型的推理 API。",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-01-040"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "一条记录在 3 月 3 日被打分，3 月 6 日才更正特征。忠实回放时用哪个值？",
+      "options": [
+        "3 月 6 日修正的值",
+        "两个值的平均数",
+        "3 月 3 日当时已知的最后值",
+        "这一行最近一次被处理的时间"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "历史回放必须还原做出预测时实际能获得的信息。若使用后来的修正结果，就会把未来状态泄漏到评估或回测里。",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-01-041"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "并发数相同时，长输入会导致崩溃，短输入却不会。应该调查什么？",
+      "options": [
+        "只检查已经归档的训练作业数量",
+        "与序列长度有关的内存分配和显存",
+        "检查 IAM 策略中是否包含版本字符串",
+        "只看最近一段时间每秒平均 HTTP 响应数"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "序列长度会影响每次请求占用的内存。回放真实场景下最长的序列，再查看内存指标，才能区分资源耗尽和限流。",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-01-042"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "验证数据质量并管理偏差。",
+      "type": "single",
+      "prompt": "多模态数据集里图像标签均衡，但一个站点的文本记录缺失。什么分析有帮助？",
+      "options": [
+        "按模态和来源审查覆盖与偏差",
+        "对图像重新采样，把文本缺口掩盖起来",
+        "只看标签的全局均值",
+        "剔除记录量最低的站点，不再展示其计数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "分别按模态和来源切分，才能暴露被总体比例掩盖的不均衡，并有针对性地改进采集流程或复核环节。",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-01-043"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "检索候选从十条增至二十条，新增的全是重复段落。什么最能说明实际效果？",
+      "options": [
+        "只数原始返回行数",
+        "不看上下文，只统计平均词元长度",
+        "去重的相关来源和任务成功率",
+        "不区分来源，只数索引里的文档数量"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "有用的检索应增加相关证据，而非只增加行数。要看去重后的覆盖和下游任务表现，不应假设候选越多越好。",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-01-044"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "GPU 利用率上升，同时请求延迟超标，队列也在增长。团队应测试什么？",
+      "options": [
+        "只检查用于读取旧账单文件的查询语句",
+        "峰值流量下的容量和扩缩容行为",
+        "取消部署端点现有的运维告警",
+        "减少训练标签的数量，但不测量推理表现"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "这组信号共同指向负载下推理容量不足或扩容迟缓。应复现实际流量构成，比较各种改动对关键指标的影响。",
+      "references": [
+        "certifications/aws/lessons/75-endpoint-scaling-and-training-cost"
+      ],
+      "id": "mla-c02-mock-01-045"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "应用有严格的数据驻留要求。切换推理路由前要核实什么？",
+      "options": [
+        "所选推理配置允许的区域和策略",
+        "对象名称中标点符号的使用是否统一",
+        "在 S3 中已经保存的嵌入向量总数",
+        "只看当前端点面向公众展示的标题"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "跨区域路由可能把处理任务交给推理配置覆盖的其他目的地。启用前要逐一对照工作负载的驻留要求核实。",
+      "references": [
+        "certifications/aws/lessons/68-foundation-model-hosting-and-capacity"
+      ],
+      "id": "mla-c02-mock-01-046"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "哪份发布产物能帮助确认已部署的智能体、模型和索引与测试时一致？",
+      "options": [
+        "一张没有附带证据的聊天回复截图",
+        "最新检查点，但没有测试过的依赖记录",
+        "经过审批且逐项固定依赖版本的发布清单",
+        "只含端点健康状态和部署时间的记录"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "清单能固定相互兼容的版本，并把它们关联到测试证据。部署和回退都可依据清单，不必从可变的名称猜测依赖关系。",
+      "references": [
+        "certifications/aws/lessons/79-operate-an-existing-ml-workflow"
+      ],
+      "id": "mla-c02-mock-01-047"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "微调后的助手还记着过时的产品保修期。不重训时用什么架构更新事实？",
+      "options": [
+        "对每次请求都提高采样温度",
+        "用过期条款重新训练",
+        "推理时检索最新保修条款",
+        "修改输出检查器，让它接受旧事实"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "检索把当前事实和已经学到的行为分开，还能提供可引用的证据。增加采样或反复训练旧数据都不会带来新事实。",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-01-048"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "团队需要托管服务把数据缓冲后投递至 S3，不需要多个独立的流读取器。适合用什么？",
+      "options": [
+        "Amazon SageMaker Feature Store",
+        "Amazon Data Firehose",
+        "AWS Step Functions 状态机",
+        "AWS Glue Data Quality"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Data Firehose 能缓冲数据并投递到指定目的地。用来检查表质量或协调工作流的服务并不能提供同样的托管投递能力。",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-01-049"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案选择合适的建模方法。",
+      "type": "single",
+      "prompt": "一次请求里必须同时读取商品图片。比较价格前先确定什么？",
+      "options": [
+        "标签是否已经全部放入模型注册表",
+        "候选模型支持所需的输入模态",
+        "当前配置是否使用了最小规模的词表",
+        "检索索引是否恰好在去年构建完成"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "支持图片输入是硬条件。纯文本方案即使词元价格比多模态方案便宜，也不会因此获得读取图像的能力。",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-01-050"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "single",
+      "prompt": "回答把关键指令说反了，其他词却和参考答案几乎完全重合。什么能发现问题？",
+      "options": [
+        "核对关键事实的任务评分规则",
+        "唯一的评分依据是文本后缀重合度",
+        "将训练产物的时间戳按大小排序",
+        "计算答案中出现的单词总数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "词项重合与语义相似度有时会漏掉否定、数字或动作方向的变化。针对任务的评分规则应核对足以改变决策的含义。",
+      "references": [
+        "certifications/aws/lessons/66-human-and-rag-evaluation"
+      ],
+      "id": "mla-c02-mock-01-051"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "multiple",
+      "prompt": "智能体调用会修改状态的工具时，哪两项控制有帮助？（选两项）",
+      "options": [
+        "在支持时使用稳定的幂等键",
+        "在语言模型外部做动作授权",
+        "允许历史聊天内容授予本次操作权限",
+        "给所有工具提供同一把管理员密钥"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "独立授权负责核实当前是否允许操作；同一个获准操作被重复提交时，真正生效的幂等机制可以防止再次产生副作用。",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-01-052"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "语言模型需要从未分类的手册中熟悉专业产品术语。哪种训练路线适合这种信号？",
+      "options": [
+        "使用线上端点的流量镜像策略",
+        "用筛选过的无标签文本继续预训练",
+        "仅用结构化指标训练一个分类模型",
+        "只使用格式错误的目标示例来微调"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "继续预训练可以利用无标签文本学习领域语言习惯，但它本身既不能保证按指定模板回答，也不能保证引用的资料最新。",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-01-053"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "流量突增时，消费者把同一项写入了两次。哪种写入设计有帮助？",
+      "options": [
+        "每次失败后重新生成事件标识",
+        "每次重试都打乱来源顺序",
+        "按不可变事件 ID 插入或更新",
+        "追加时取进程启动时刻为准"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "使用稳定的写入键，同一条消息多次投递也只会更新同一条逻辑记录。重试和故障恢复回放时都能减少重复数据。",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-01-054"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "测试集混入了训练集中同一批会话的后续消息。应如何重新划分？",
+      "options": [
+        "从每个会话随机抽取一条消息",
+        "把所有短消息都移到训练集",
+        "以完整会话为单位划分数据集",
+        "用回答的长度替换回答正文"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "同一段对话完整留在同一个分区内，能避免近似重复内容和对话上下文让预留集得分虚高，掩盖新会话上的真实表现。",
+      "references": [
+        "certifications/aws/lessons/59-foundation-model-training-data"
+      ],
+      "id": "mla-c02-mock-01-055"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "计算类别出现频率时包含了验证折。应该改什么？",
+      "options": [
+        "测试时再分别在每个折上独立学习频率",
+        "合并类别标签，让所有折达到相同的平衡度",
+        "扩充端点可用的 CPU 资源后重新部署",
+        "只在训练分区内根据训练记录计算各类别频率"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "验证样本不应影响学习得来的预处理状态。把训练记录算出的频率按版本保存，并在后续评估和推理时一致使用。",
+      "references": [
+        "certifications/aws/lessons/57-feature-transforms-and-parity"
+      ],
+      "id": "mla-c02-mock-01-056"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "multiple",
+      "prompt": "哪两个信号能区分流式请求已经启动和内容已经成功交付？（选两项）",
+      "options": [
+        "已打开的流数",
+        "确认完整输出后关闭的流数",
+        "各区域支持的最大上下文长度",
+        "当前一共能选择多少个模型名称"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "只有对照已打开和确认完整结束的流数，才能识别哪些流已经开始却没交付全部内容，即使端点最初返回了成功。",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-01-057"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "single",
+      "prompt": "候选模型的排序更好，但预测置信度不可靠。哪项检查能回答这个问题？",
+      "options": [
+        "只比较推理服务能够达到的峰值吞吐量",
+        "比较原始快照文件的数量",
+        "比较各训练作业生成的软件包总数",
+        "按预测概率分段，对照实际发生率"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "置信度校准要求预测概率与实际观察到的频率吻合。即使在同一批样本上的排序持续改善，概率仍可能不准。",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-01-058"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "投递作业重启后，日报漏掉了迟到的包裹记录。什么策略有帮助？",
+      "options": [
+        "只保留从最新检查点开始到达的事件",
+        "导入数据后立即删除所有投递归档",
+        "定义窗口，单独收集迟到事件",
+        "把上传时刻当作最初扫描包裹的时间"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "明确规定如何处理迟到事件，才能保留延迟记录以便事后核账，同时不会悄悄改掉原报表中事件日期的含义。",
+      "references": [
+        "certifications/aws/lessons/55-batch-and-stream-ingestion"
+      ],
+      "id": "mla-c02-mock-01-059"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "客户提交的请求体较大，可以等待，之后再取结果。哪种模式合适？",
+      "options": [
+        "SageMaker 异步推理",
+        "每小时轮换一次凭证的任务",
+        "通过外部 CDN 提供静态结果",
+        "只支持立即返回结果的低延迟端点"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "异步推理把提交请求和获取结果分成两步，适合体积较大或执行时间较长、并不要求立即给出答案的任务。",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-01-060"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案选择合适的建模方法。",
+      "type": "single",
+      "prompt": "一个语言模型延迟低，另一个多语言任务成绩好。依据什么选型？",
+      "options": [
+        "更早发布的那个模型的说明卡有多旧",
+        "只用一句英语提示做一次实验",
+        "需求和代表性分组的基准结果",
+        "只看两款模型允许的最大上下文长度"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "要在真实工作负载上比较质量、延迟和成本，特别要覆盖用户实际使用的语言，并逐项对照明确的验收门槛。",
+      "references": [
+        "certifications/aws/lessons/61-choose-modeling-approaches"
+      ],
+      "id": "mla-c02-mock-01-061"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "single",
+      "prompt": "如何把推理记录和数周后才到达的真实结果关联起来？",
+      "options": [
+        "稳定的预测 ID 或实体事件 ID",
+        "只保留最近使用的推理端点 URL",
+        "只保存匿名日汇总值的共享日志",
+        "每轮重新训练时新生成的特征嵌入"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "稳定的关联键能够把正确的结果对应到原始预测上，避免配错样本，进而帮助团队准确地衡量模型的实际表现。",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-01-062"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "托管推理服务通过私有端点访问。除此之外还需要什么？",
+      "options": [
+        "允许来自该 VPC 的任意请求调用服务",
+        "取消对所有调用方的服务访问策略",
+        "把所有角色权限都附到模型日志中",
+        "核验调用方身份并执行资源权限控制"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "私有连接限制的是网络路径，并不能决定谁有权执行某项操作。仍需在相关边界上通过策略控制实际访问权限。",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-01-063"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "新手册上线后，什么证据能区分索引是否及时更新和排序好不好？",
+      "options": [
+        "核实已知段落和索引中的来源版本",
+        "完全不比较不同环境采用的修订版标识",
+        "只检查所有回答的长度分布是否改变",
+        "只查看模型当前已经被调用多少次"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "核实版本和具体段落可以证明新来源已具备参与检索的条件。只有先确认这一点，才适合继续诊断排序效果。",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-01-064"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "发布时，一项已复核的扫描发现需要临时豁免。怎么保证责任可追溯？",
+      "options": [
+        "自动关闭每个代码分支上的全部扫描检查",
+        "记录适用范围、理由、责任人和到期日",
+        "永久豁免整个账户中现在和未来的所有镜像",
+        "只把聊天里的一枚表情当作审批证据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "限定责任人和有效期，可以把豁免约束在已复核的产物或风险上，使接受剩余风险的决定既可审计，又能实际执行。",
+      "references": [
+        "certifications/aws/lessons/78-guardrails-scans-and-audit-evidence"
+      ],
+      "id": "mla-c02-mock-01-065"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "验证数据质量并管理偏差。",
+      "type": "single",
+      "prompt": "只有操作员知道最终结果后，记录中才会出现某个标记。为什么不能把它当特征？",
+      "options": [
+        "爬网器不能给这个字段建立索引",
+        "它会导致所有记录都无法按实体分组",
+        "它在 Parquet 文件里占用的空间过大",
+        "它会泄漏得知结果后才有的信息"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "模型特征应与实际预测时能获得的信息一致。拿事后的处置结果做输入，会让预留集表现虚高，线上却无法复现。",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-01-066"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "候选模型生成了合法 JSON，却在字段里写入了禁止执行的操作。哪种检查应该拦住？",
+      "options": [
+        "下游语义检查和授权校验",
+        "比较各次作业训练耗时的差异",
+        "只对回答包含的词元总数做测试",
+        "只断言输出中的花括号是否完全配对"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "语法正确不等于行为合规，更不代表调用方已经获得许可。应用必须在执行前核对允许的操作，并校验当前授权。",
+      "references": [
+        "certifications/aws/lessons/63-prompting-and-model-customization"
+      ],
+      "id": "mla-c02-mock-01-067"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "single",
+      "prompt": "节假日端点输入量翻倍。真实标签到达前，能得出什么结论？",
+      "options": [
+        "当前召回率一定比过去降低了一半",
+        "所有新训练的模型都应该立即部署",
+        "各类的预测概率都已完全校准",
+        "流量变了，质量影响仍需证据"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "观察到的变化属于流量或输入分布。模型预测结果是否变差，应依据相关的真实标签判断，不能用流量猜准确率。",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-01-068"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "single",
+      "prompt": "什么能把提示、模型、工具和语料库的确切版本关联到同一次发布？",
+      "options": [
+        "开发者为仪表板选择的配色方案",
+        "不可变且经过验证的发布清单",
+        "一个原地更新且未记录版本的对象",
+        "只看端点报告的可用性数据"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "清单记录了已经一起测试过的整组依赖。团队既能确认晋级了什么，也能复现或回退到一套彼此兼容的版本。",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-01-069"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "multiple",
+      "prompt": "下列哪两组工具和编排场景匹配？（选两项）",
+      "options": [
+        "用 Cost Explorer 执行每次训练作业",
+        "用 Step Functions 协调外围 AWS 工作流",
+        "用 SageMaker Pipelines 编排处理和训练依赖",
+        "用 CloudTrail 自动批准每个模型的上线"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "SageMaker Pipelines 处理机器学习工作流步骤，Step Functions 可协调更广泛的服务操作。账单和审计服务不负责执行这类工作流。",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-01-070"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "single",
+      "prompt": "检索器反复返回相同上下文，平白增加数百词元。第一项有用的实验是什么？",
+      "options": [
+        "在审核成本的整个过程中暂停所有评估",
+        "提高所有模型可以输出的最大词元数",
+        "段落去重后复测回答的证据支持度",
+        "从已经命中的源页面中追加更多文本块"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "去重能减少冗余输入造成的开销。之后仍要复测检索和回答的依据是否充分，确认没有误删唯一能支持结论的证据。",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-01-071"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "验证数据质量并管理偏差。",
+      "type": "single",
+      "prompt": "重复事件其实是第二次真实检查，而不是同一次投递的副本。去重该用什么？",
+      "options": [
+        "只看移动文件的日期",
+        "能区分各次检查的业务键",
+        "检查结果标签按字母排序后的形式",
+        "只要此前出现过同一个实体就算重复"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "要先从业务上定义什么算同一次事件。否则可能误删确实发生过的重复观察，进而改变数据的实际分布。",
+      "references": [
+        "certifications/aws/lessons/60-data-quality-leakage-and-bias"
+      ],
+      "id": "mla-c02-mock-01-072"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "收集和存储数据。",
+      "type": "single",
+      "prompt": "关系型商品目录已经管理产品权限，查询还须把向量结果与产品记录关联。可测试哪个方案？",
+      "options": [
+        "带 pgvector 的 RDS PostgreSQL",
+        "从 S3 Glacier 还原的一份历史归档",
+        "启用了压缩的 Data Firehose",
+        "不带存储的 Lambda 函数"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "在受支持的 PostgreSQL 上使用扩展，可让向量检索靠近关系数据。再根据实际联表需求和索引限制做基准测试。",
+      "references": [
+        "certifications/aws/lessons/56-data-layout-and-vector-stores"
+      ],
+      "id": "mla-c02-mock-01-073"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "single",
+      "prompt": "先处理 3 分钟，再训练 11 分钟。独立的遥测分支耗时 10 分钟，两个分支结束后再评估 2 分钟。总耗时是多少？",
+      "options": [
+        "26 分钟",
+        "14 分钟",
+        "24 分钟",
+        "16 分钟"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "主分支耗时 3 加 11，即 14 分钟，比并行的 10 分钟遥测分支更长。等待两者汇合后再加 2 分钟评估，共 16 分钟。",
+      "references": [
+        "certifications/aws/lessons/71-sagemaker-pipelines-and-orchestration"
+      ],
+      "id": "mla-c02-mock-01-074"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "single",
+      "prompt": "已发布的特征意外更换了单位，真实标签又有延迟。第一步应该做什么？",
+      "options": [
+        "立即静默覆盖已有的参考分布",
+        "先接受变化，一直等到召回率报告出来",
+        "排查上游违反约定的原因并控制影响",
+        "只使用训练分区再跑一次模型评估"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "即使真实标签尚未到达，特征契约遭到破坏也足以采取行动。先保留参考基线，再确认应该修复来源还是处理流水线。",
+      "references": [
+        "certifications/aws/lessons/73-drift-alerts-and-response"
+      ],
+      "id": "mla-c02-mock-01-075"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "管理不同机器学习与 AI 模型的部署基础设施。",
+      "type": "single",
+      "prompt": "12,000 次请求中有 5% 被路由到线上金丝雀版本。实际暴露量是多少？",
+      "options": [
+        "600 次请求",
+        "240 次请求",
+        "1,200 次请求",
+        "2,400 次请求"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "用总请求量 12,000 乘以 0.05，得到 600 次请求。评估实际风险时，除数量外还应考虑故障严重性和流量构成。",
+      "references": [
+        "certifications/aws/lessons/67-inference-modes-and-rollouts"
+      ],
+      "id": "mla-c02-mock-01-076"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "优化并管理机器学习与 AI 基础设施的成本与性能。",
+      "type": "multiple",
+      "prompt": "不能假设所有来源都公开。哪些做法能降低检索成本？（选两项）",
+      "options": [
+        "允许所有身份共用含有私有文本的同一份缓存",
+        "每次调用都为所有未变化的对象重新计算向量",
+        "模型和来源版本都未变时复用嵌入",
+        "把缓存键限定在获准的租户范围内"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "按版本复用可以避免重复计算；缓存再按租户隔离，优化检索开销的同时，也不会把受保护的材料泄露给其他身份。",
+      "references": [
+        "certifications/aws/lessons/76-agent-token-and-vector-cost"
+      ],
+      "id": "mla-c02-mock-01-077"
+    },
+    {
+      "domain": "model-development",
+      "objective": "为机器学习与 AI 方案训练、微调和定制模型。",
+      "type": "single",
+      "prompt": "相关段落根本没进入重排器的候选集。应该先调整哪个环节？",
+      "options": [
+        "只改重排器的排序方式",
+        "最终界面的显示长度",
+        "重排之前的候选召回环节",
+        "生成模型的停止条件"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "重排器只能调整现有候选的顺序。必须先修正候选过滤条件、检索查询或索引，重排才有机会改善这个案例的结果。",
+      "references": [
+        "certifications/aws/lessons/64-retrieval-and-embedding-optimization"
+      ],
+      "id": "mla-c02-mock-01-078"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "保护机器学习与 AI 工作负载和模型端点。",
+      "type": "single",
+      "prompt": "哪种测试可以确认推理服务角色不能读取其他租户的对象？",
+      "options": [
+        "使用目标角色测试明确禁止的读取操作",
+        "只证明角色可以成功读取自己有权访问的前缀",
+        "统计系统中由客户自行管理的加密密钥数量",
+        "仅查看 VPC 端点返回的 DNS 查询结果"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "用实际角色做反向授权测试，才能验证被禁止访问的资源边界。获准的读取能够成功很重要，但不能单独证明租户隔离生效。",
+      "references": [
+        "certifications/aws/lessons/77-workload-identity-and-networking"
+      ],
+      "id": "mla-c02-mock-01-079"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "数据库仅凭一个容易复用的会话标签加载用户偏好。这里缺了什么？",
+      "options": [
+        "每次读取前允许更多次重试",
+        "一份说明用户偏好的更长指令",
+        "上下文窗口更大的语言模型",
+        "查询时强制限定用户或租户的访问范围"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "读取持久状态时必须验证身份范围。即使扩大上下文窗口，也不能靠复用的会话标签阻止一个调用方读到另一个人的数据。",
+      "references": [
+        "certifications/aws/lessons/70-agent-deployment-and-state"
+      ],
+      "id": "mla-c02-mock-01-080"
+    },
+    {
+      "domain": "model-development",
+      "objective": "分析和评估机器学习与 AI 系统的表现。",
+      "type": "multiple",
+      "prompt": "注册表的审批记录应附带哪两项？（选两项）",
+      "options": [
+        "候选产物的确切标识",
+        "不含版本、指向最新版的可变链接",
+        "有版本记录的评估证据",
+        "某位开发人员的笔记本电脑名称"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "只有把经过独立复核的指标绑定到一个不可变产物，审批才真正有用，运维人员也才知道具体哪个候选可以安全晋级。",
+      "references": [
+        "certifications/aws/lessons/65-model-evaluation-and-registry"
+      ],
+      "id": "mla-c02-mock-01-081"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "根据现有架构和需求，为机器学习与 AI 工作负载配置资源。",
+      "type": "single",
+      "prompt": "刷新流程固定耗时 7 分钟，每批文本块另需 2 分钟。25 分钟最多处理几批？",
+      "options": [
+        "7 批",
+        "9 批",
+        "12 批",
+        "10 批"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "扣除固定环节的 7 分钟后，还能用 18 分钟处理批次。按每批 2 分钟计算，9 批恰好用完给定时间。",
+      "references": [
+        "certifications/aws/lessons/69-knowledge-base-indexing-and-refresh"
+      ],
+      "id": "mla-c02-mock-01-082"
+    },
+    {
+      "domain": "monitoring-operations-security",
+      "objective": "监控机器学习与 AI 模型的推理和表现。",
+      "type": "single",
+      "prompt": "所有链路跟踪都正常结束，回答却引用了根本不存在的政策章节。什么能发现问题？",
+      "options": [
+        "只查看云基础设施的正常运行时间占比",
+        "只看当前运行时的工作进程数量",
+        "再添加一张显示平均响应时间的图表",
+        "评估任务完成情况并核对引用的政策来源"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "传输过程正常并不能证明语义正确。必须结合用户的实际任务和获准的证据，评估回答中的主张与引用是否属实。",
+      "references": [
+        "certifications/aws/lessons/74-agent-and-foundation-model-observability"
+      ],
+      "id": "mla-c02-mock-01-083"
+    },
+    {
+      "domain": "data-preparation",
+      "objective": "执行数据转换、特征工程和预处理。",
+      "type": "single",
+      "prompt": "检索时用一个模型嵌入查询文本，却用无关模型嵌入库存照片。问题在哪里？",
+      "options": [
+        "对象存储不再对数据进行加密",
+        "系统必须使用偶数个分区",
+        "两个向量空间可能不具可比性",
+        "模型一定会生成重复记录"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "跨模态检索要求两种表示能按预期方式相互比较。即使同样是数组、长度也完全相同，也不能保证它们处于兼容的向量空间。",
+      "references": [
+        "certifications/aws/lessons/58-prepare-documents-and-embeddings"
+      ],
+      "id": "mla-c02-mock-01-084"
+    },
+    {
+      "domain": "deployment-and-orchestration",
+      "objective": "为 MLOps 与 AI 工作负载实现自动化编排和持续集成与持续交付（CI/CD）流水线。",
+      "type": "single",
+      "prompt": "一次不兼容的发布同时改了工具结构和提示。应该恢复什么？",
+      "options": [
+        "整体恢复上个兼容版本的清单",
+        "仅恢复到最早的用户界面样式表",
+        "把另一份提示和当前工具结构组合使用",
+        "仅恢复到过去获批的模型名称"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "回退依赖时应恢复经过联合测试的整套版本。孤立回退某个组件，仍可能与留在生产环境中的其他版本发生契约冲突。",
+      "references": [
+        "certifications/aws/lessons/72-release-gates-for-ml-and-ai"
+      ],
+      "id": "mla-c02-mock-01-085"
+    }
+  ]
+}
