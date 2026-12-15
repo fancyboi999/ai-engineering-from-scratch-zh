@@ -8,6 +8,8 @@
 
 **Professional Cloud Architect（`PCA`）**：7 课、12 题诊断测验、56 题全真模拟考试，另有[两个原创练习案例](PCA_CASEBOOK.md)和架构决策材料。
 
+**Professional Data Engineer（`PDE`）**：10 课、12 题诊断测验、50 题全真模拟考试，另有离线数据平台发布演练。
+
 **Professional Machine Learning Engineer（`PMLE`）**：8 课、12 题诊断测验、55 题全真模拟考试，另有带监控的离线机器学习发布综合项目，依据 2026 年 6 月 1 日英文指南。
 
 **Professional Cloud DevOps Engineer（`DEVOPS`）**：7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练。
@@ -23,6 +25,7 @@
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | 12 题诊断测验、50 题全真模拟考试（每套 90 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 课 |
 | ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 课 |
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | 12 题诊断测验、56 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 课 |
+| PDE | [Google Cloud Professional Data Engineer](tracks/pde.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_data_engineer_exam_guide_english.pdf) | 10 课 |
 | PMLE | [Google Cloud Professional Machine Learning Engineer](tracks/pmle.json) | 12 题诊断测验、55 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) | 8 课 |
 | DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 课 |
 | PAA | [Google Cloud Certified - Professional Agentic Architect](tracks/google-paa.json) | 15 题诊断测验、两套各 55 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf) | 25 课 |
@@ -64,6 +67,19 @@
 - [64 · 用证据把关，完成云迁移](lessons/64-migration-and-implementation-gates/)
 - [65 · 用 SLO 和恢复演练运维云服务](lessons/65-reliability-and-operations/)
 - [66 · 用一套完整材料论证云架构方案](lessons/66-cloud-architecture-packet-capstone/)
+
+### Professional Data Engineer
+
+- [120 · 设计具备治理能力的数据平台](lessons/120-data-system-design/)
+- [121 · 验证数据迁移与切换](lessons/121-data-migration-validation/)
+- [122 · 构建可重放的批处理流水线](lessons/122-batch-data-pipelines/)
+- [123 · 处理迟到事件和重复事件](lessons/123-streaming-data-pipelines/)
+- [124 · 根据访问模式选择存储](lessons/124-data-storage-selection/)
+- [125 · 设计数据仓库和受治理的数据湖](lessons/125-warehouse-and-lake-design/)
+- [126 · 安全提供和共享分析结果](lessons/126-analytics-and-data-sharing/)
+- [127 · 准备符合预测时点的特征和 RAG 文档](lessons/127-data-for-ml-and-rag/)
+- [128 · 运维和恢复数据工作负载](lessons/128-data-workload-operations/)
+- [139 · 验证数据平台发布](lessons/139-data-platform-capstone/)
 
 ### Professional Machine Learning Engineer
 

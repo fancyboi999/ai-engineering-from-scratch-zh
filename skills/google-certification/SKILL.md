@@ -3,7 +3,7 @@ name: google-certification
 version: 1.1.0
 description: >
   《从零开始学 AI 工程》独立编写的 Google Cloud 认证课程 AI 辅导与入门流程。
-  适用于生成式 AI 负责人、助理云工程师、专业云架构师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师的课程、实验、诊断和全真模拟考试。
+  适用于生成式 AI 负责人、助理云工程师、专业云架构师、专业数据工程师、专业机器学习工程师、专业云 DevOps 工程师、专业 agent 架构师的课程、实验、诊断和全真模拟考试。
 ---
 
 # Google 认证辅导
@@ -22,6 +22,7 @@ https://raw.githubusercontent.com/fancyboi999/ai-engineering-from-scratch-zh/mai
    - `google-gai-l`：`google-gai-l-diagnostic`、`google-gai-l-mock-01`，位于 `certifications/google/assessments/gai-l/`。
    - `google-ace`：`google-ace-diagnostic`、`google-ace-mock-01`，位于 `certifications/google/assessments/ace/`。
    - `google-pca`：`google-pca-diagnostic`、`google-pca-mock-01`，位于 `certifications/google/assessments/pca/`。
+   - `google-pde`：`google-pde-diagnostic`、`google-pde-mock-01`，位于 `certifications/google/assessments/pde/`。
    - `google-pmle`：`google-pmle-diagnostic`、`google-pmle-mock-01`，位于 `certifications/google/assessments/pmle/`。
    - `google-devops`：`google-devops-diagnostic`、`google-devops-mock-01`，位于 `certifications/google/assessments/devops/`。
    - `google-paa`：`google-paa-diagnostic`、`google-paa-mock-01`、`google-paa-mock-02`，位于 `certifications/google/assessments/google-paa/`。
