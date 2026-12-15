@@ -270,8 +270,8 @@
       title: '回答依据的来源选型', hint: '调整时效性和查询结构',
       a: { label: '自定义 RAG 调优', defaultValue: 45 }, b: { label: '事务或 SQL 需求', defaultValue: 50 },
       choices: [
-        { name: 'Agent Search', base: 76, a: -24, b: -20, why: '文档索引和访问控制列表（ACL）满足要求时，使用托管企业搜索。' },
-        { name: 'Agent Retrieval', base: 68, a: 34, b: -8, why: '需要自定义嵌入和重排序时，使用 Vector Search 或 Agent Retrieval。' },
+        { name: '智能体搜索（Agent Search）', base: 76, a: -24, b: -20, why: '文档索引和访问控制列表（ACL）满足要求时，使用托管企业搜索。' },
+        { name: '智能体检索（Agent Retrieval）', base: 68, a: 34, b: -8, why: '需要自定义嵌入和重排序时，使用 Vector Search 或 Agent Retrieval。' },
         { name: '参数化 MCP', base: 60, a: -10, b: 36, why: '用类型明确、有边界的 MCP 工具封装 BigQuery、Cloud SQL 或 Firestore。' }
       ],
       formula: '根据数据形态、ACL 过滤和查询确定性选取依据来源',
@@ -292,9 +292,9 @@
       title: '状态存储分层', hint: '调整持久性和时延敏感度',
       a: { label: '跨会话回忆', defaultValue: 55 }, b: { label: '低时延缓存需求', defaultValue: 45 },
       choices: [
-        { name: 'Sessions + Firestore', base: 72, a: -12, b: -18, why: '用托管 Sessions 处理当前对话，用 Firestore 保存可审计的检查点。' },
-        { name: 'Memory Bank', base: 68, a: 34, b: -14, why: '用 Memory Bank 跨会话提取和检索长期有效的用户信息。' },
-        { name: 'Memorystore Redis', base: 60, a: -22, b: 36, why: '用 Redis 保存要求亚毫秒访问的幂等键和短期 TTL 锁。' }
+        { name: '会话与 Firestore', base: 72, a: -12, b: -18, why: '用托管 Sessions 处理当前对话，用 Firestore 保存可审计的检查点。' },
+        { name: '记忆库（Memory Bank）', base: 68, a: 34, b: -14, why: '用 Memory Bank 跨会话提取和检索长期有效的用户信息。' },
+        { name: '托管 Redis（Memorystore）', base: 60, a: -22, b: 36, why: '用 Redis 保存要求亚毫秒访问的幂等键和短期 TTL 锁。' }
       ],
       formula: '按记忆跨度、一致性和时延预算选择状态存储层',
       caption: '将临时对话状态、跨会话的 Memory Bank 信息和高速 TTL 缓存分开，并验证租户键。'
@@ -303,9 +303,9 @@
       title: 'Google Cloud 运行时选型', hint: '调整自定义容器和 GPU 需求',
       a: { label: '自定义容器或 MCP', defaultValue: 45 }, b: { label: 'GPU 或沙箱控制', defaultValue: 35 },
       choices: [
-        { name: 'Agent Runtime', base: 78, a: -22, b: -28, why: 'ADK agent 需要托管伸缩、Sessions、Memory Bank 及链路追踪时的默认选择。' },
-        { name: 'Cloud Run', base: 68, a: 32, b: -16, why: '适合独立 MCP 服务器、多语言容器和金丝雀流量拆分。' },
-        { name: 'GKE', base: 56, a: 12, b: 40, why: '需要 GPU 运行开源模型或用 gVisor 隔离编程沙箱时选 GKE。' }
+        { name: '智能体运行时（Agent Runtime）', base: 78, a: -22, b: -28, why: 'ADK agent 需要托管伸缩、Sessions、Memory Bank 及链路追踪时的默认选择。' },
+        { name: '容器托管（Cloud Run）', base: 68, a: 32, b: -16, why: '适合独立 MCP 服务器、多语言容器和金丝雀流量拆分。' },
+        { name: '托管集群（GKE）', base: 56, a: 12, b: 40, why: '需要 GPU 运行开源模型或用 gVisor 隔离编程沙箱时选 GKE。' }
       ],
       formula: '在 agent 托管功能和容器、GPU 控制权之间权衡',
       caption: '托管 ADK 选 Agent Runtime，MCP 网关选 Cloud Run，GPU 或定制沙箱选 GKE。'
@@ -324,22 +324,22 @@
   };
 
   var thresholds = {
-    'google-23-coding-sandbox': ['编程沙箱风险', '接触不可信代码的程度', '凭据敏感性', ['Antigravity 沙箱', 'Cloud Workstations', 'GKE 隔离 Pod'], ['用本地工作区沙箱执行有限的编辑，不接触生产机密。', '用 VPC 隔离的 Cloud Workstations 运行企业交互会话。', '在禁止出站访问的临时 GKE 沙箱中执行无界面的构建和补丁任务。']],
+    'google-23-coding-sandbox': ['编程沙箱风险', '接触不可信代码的程度', '凭据敏感性', ['Antigravity 沙箱', '云工作站（Cloud Workstations）', 'GKE 隔离 Pod'], ['用本地工作区沙箱执行有限的编辑，不接触生产机密。', '用 VPC 隔离的 Cloud Workstations 运行企业交互会话。', '在禁止出站访问的临时 GKE 沙箱中执行无界面的构建和补丁任务。']],
     'google-31-cloud-run-scale': ['Cloud Run 金丝雀风险', '并发负载', '变更影响范围', ['直接发布', '分配 10% 流量', '暂停并回滚'], ['低负载且配置变化很小时，预发布检查通过后可直接发布。', '将 10% 流量分给新版本，观察时延与错误率 SLO。', '负载高或模式不兼容时，暂停发布，流量留在原版本。']],
     'google-34-cost-rollout': ['成本与发布风险', 'token 消耗激增', '金丝雀错误率差值', ['扩大发布', '维持 10% 并启用缓存', '自动回滚'], ['时延和开销均满足 SLO，可逐步增加流量。', '启用上下文缓存，维持金丝雀流量并观察预算消耗速率。', '突破 SLO 或支出上限，立即回滚至上一稳定版。']],
     'google-35-identity-pab': ['身份影响范围', '角色权限广度', '跨项目访问范围', ['符合最小权限要求', '设置 PAB 上限', '阻断并启用 VPC-SC'], ['使用专用 Agent Identity，缩小数据集角色权限，并与调用方权限取交集。', '增加主体访问边界（PAB），限定最多可访问哪些项目。', '发现过宽角色或数据外泄路径，强制使用 PAB 和 VPC Service Controls。']],
-    'google-36-model-armor': ['注入和个人信息风险', '不可信检索输入', '个人信息或机密暴露', ['标准模板', 'Model Armor + DLP', '阻断并交由人工审批'], ['不可信输入较少，仍在入口执行基础 Model Armor 筛查。', '用 Model Armor 和 Cloud DLP 筛查用户 prompt 与检索片段。', '注入或个人信息暴露风险高，阻止写操作并要求确定性回调与人工审核。']]
+    'google-36-model-armor': ['注入和个人信息风险', '不可信检索输入', '个人信息或机密暴露', ['标准模板', '模型防护与数据防泄漏（Model Armor + DLP）', '阻断并交由人工审批'], ['不可信输入较少，仍在入口执行基础 Model Armor 筛查。', '用 Model Armor 和 Cloud DLP 筛查用户 prompt 与检索片段。', '注入或个人信息暴露风险高，阻止写操作并要求确定性回调与人工审核。']]
   };
 
   var pipelines = {
     'google-21-low-code-workflow': ['低代码状态图', '工作流阶段', ['问候', '验证', '政策', '执行', '后备'], ['匹配意图，初始化会话参数。', '离开当前页面前，收集验证所需的全部槽位。', '根据工具输出判断确定性的状态转移路径。', '验证通过后才执行范围受限的操作。', '匹配失败或工具出错时，将需要重试的问题升级给人工处理。']],
     'google-24-skills-precedence': ['定制指令优先级', '权限层级', ['钩子', '任务', '仓库规则', '技能', '默认值'], ['工具调用前后的阻断式钩子强制执行硬性规则。', '获授权的明确任务指令限定本次工作范围。', '始终生效的简短仓库规则定义项目不变量。', '按需从 Skill Registry 加载版本化技能中的操作流程。', '仅当更高层级没有覆盖时，才使用全局用户偏好。']],
-    'google-26-adk-lifecycle': ['ADK 回调流程', '生命周期钩子', ['before_model', 'LlmAgent', 'before_tool', '工具或 MCP', 'after_tool'], ['检查 prompt 上下文，对个人信息脱敏，执行输入政策。', '运行路由选出的模型层级：SLM 或 Flash 用于分诊，LLM 用于规划。', '以确定的逻辑执行支出上限、OAuth 范围和审批关卡。', '按严格模式调用限定范围的后端工具或 MCP 服务器。', '验证工具响应模式，清理字段后再放入模型上下文。']],
-    'google-28-multimodal-pipeline': ['多模态输入流程', '流水线阶段', ['GCS URI', '预算检查', 'Gemini', '模式检查', '来源'], ['传入 Cloud Storage 的 gs:// URI，不内嵌 base64 数据。', '限制 MIME 类型、文件大小、视频帧率和 PDF 分页块大小。', '严格按 response_schema 用 Gemini 提取多模态内容。', '用代码校验语义不变量，限制修复重试次数。', '交给下游前附上 page_number 或 timestamp_range_sec。']],
-    'google-29-a2a-handoff': ['A2A 任务生命周期', '委派阶段', ['注册表', 'Agent Card', 'working', 'input-required', 'completed'], ['通过 Agent Registry 发现获批的其他 agent。', '核实 HTTPS 端点、声明的技能和 OAuth 2.0 范围。', '用 Agent Identity 提交任务，限定委派深度。', '远端 agent 要求补充上下文或审批时，安全暂停。', '接收带类型的产物，或处理带类型的失败，不让任务一直挂起。']],
+    'google-26-adk-lifecycle': ['ADK 回调流程', '生命周期钩子', ['before_model', '模型智能体（LlmAgent）', 'before_tool', '工具或 MCP', 'after_tool'], ['检查 prompt 上下文，对个人信息脱敏，执行输入政策。', '运行路由选出的模型层级：SLM 或 Flash 用于分诊，LLM 用于规划。', '以确定的逻辑执行支出上限、OAuth 范围和审批关卡。', '按严格模式调用限定范围的后端工具或 MCP 服务器。', '验证工具响应模式，清理字段后再放入模型上下文。']],
+    'google-28-multimodal-pipeline': ['多模态输入流程', '流水线阶段', ['云存储地址（GCS URI）', '预算检查', 'Gemini 模型', '模式检查', '来源'], ['传入 Cloud Storage 的 gs:// URI，不内嵌 base64 数据。', '限制 MIME 类型、文件大小、视频帧率和 PDF 分页块大小。', '严格按 response_schema 用 Gemini 提取多模态内容。', '用代码校验语义不变量，限制修复重试次数。', '交给下游前附上 page_number 或 timestamp_range_sec。']],
+    'google-29-a2a-handoff': ['A2A 任务生命周期', '委派阶段', ['注册表', '能力卡（Agent Card）', '处理中（working）', '等待输入（input-required）', '已完成（completed）'], ['通过 Agent Registry 发现获批的其他 agent。', '核实 HTTPS 端点、声明的技能和 OAuth 2.0 范围。', '用 Agent Identity 提交任务，限定委派深度。', '远端 agent 要求补充上下文或审批时，安全暂停。', '接收带类型的产物，或处理带类型的失败，不让任务一直挂起。']],
     'google-33-trace-debug': ['从追踪到回归测试', '调试阶段', ['追踪 ID', '区段树', '定位', '匿名化', 'CI 关卡'], ['在 ADK、Agent Search、MCP 和 A2A 间传递 W3C traceparent。', '查看 Cloud Trace 区段，导出前先对个人信息脱敏。', '区分检索、模型、工具和基础设施故障。', '把事件转成最小化的匿名回归用例。', '在 Cloud Build 中将单元测试和轨迹评估设为阻断式检查。']],
     'google-37-governance-audit': ['治理与人工审批流程', '控制阶段', ['分类', '载荷哈希', '人工签字', '审计锁', '紧急停用'], ['按只读、可逆和不可逆评估操作影响范围。', '审批请求绑定确切的工具载荷哈希，并设置较短的有效期。', '执行高影响变更前，要求身份经过验证的审批人签字。', '将管理员活动和数据访问轨迹写入保留期已锁定的存储。', '准备好通过 Agent Registry 或 IAM 拒绝政策在 60 秒内紧急停用。']],
-    'google-38-capstone-adk-mcp': ['综合项目上线关卡', '考点关卡', ['数据与 ACL', '技能与 CI', 'ADK/MCP', '评估与运行', '安全与治理'], ['Agent Search 查询时 ACL、GCS URI 和 Agent Registry 条目。', '锁定 Skill Registry 版本、沙箱 CI 与阻断式钩子。', 'ADK 回调、分层模型、租户记忆、严格 MCP 契约和 A2A。', 'Agent Runtime、需认证的 Cloud Run MCP、Cloud Trace 与评估。', 'Agent Identity、PAB、VPC-SC、Model Armor、DLP、人工审批和紧急停用。']]
+    'google-38-capstone-adk-mcp': ['综合项目上线关卡', '考点关卡', ['数据与 ACL', '技能与 CI', '开发工具包 ADK 与 MCP 协议', '评估与运行', '安全与治理'], ['Agent Search 查询时 ACL、GCS URI 和 Agent Registry 条目。', '锁定 Skill Registry 版本、沙箱 CI 与阻断式钩子。', 'ADK 回调、分层模型、租户记忆、严格 MCP 契约和 A2A。', 'Agent Runtime、需认证的 Cloud Run MCP、Cloud Trace 与评估。', 'Agent Identity、PAB、VPC-SC、Model Armor、DLP、人工审批和紧急停用。']]
   };
 
   var figures = {};
@@ -415,9 +415,9 @@
       a: { label: '视觉与媒体需求', defaultValue: 30 },
       b: { label: '开放权重控制', defaultValue: 35 },
       choices: [
-        { name: 'Gemini', base: 72, a: -25, b: -30, why: '对文本、代码、文档、音频和视频进行多模态推理。' },
-        { name: 'Gemma', base: 52, a: -20, b: 42, why: '轻量级开放权重，适合定制、边缘或隔离部署。' },
-        { name: 'Imagen / Veo', base: 46, a: 46, b: -45, why: '分别专注于生成高保真图像（Imagen）和视频（Veo）。' }
+        { name: 'Gemini 模型', base: 72, a: -25, b: -30, why: '对文本、代码、文档、音频和视频进行多模态推理。' },
+        { name: 'Gemma 模型', base: 52, a: -20, b: 42, why: '轻量级开放权重，适合定制、边缘或隔离部署。' },
+        { name: '图像与视频（Imagen / Veo）', base: 46, a: 46, b: -45, why: '分别专注于生成高保真图像（Imagen）和视频（Veo）。' }
       ],
       formula: '模型系列 = argmax(模态匹配度, 托管控制权)'
     }),
@@ -441,8 +441,8 @@
       a: { label: '企业私有数据', defaultValue: 75 },
       b: { label: '定制流水线需求', defaultValue: 35 },
       choices: [
-        { name: 'Agent Search RAG', base: 64, a: 28, b: -28, why: '开箱即用的托管企业 RAG，内置索引和 ACL。' },
-        { name: 'RAG API', base: 54, a: 24, b: 38, why: '自定义分块、嵌入和检索编排。' },
+        { name: '用 Agent Search 做 RAG', base: 64, a: 28, b: -28, why: '开箱即用的托管企业 RAG，内置索引和 ACL。' },
+        { name: 'RAG 接口', base: 54, a: 24, b: 38, why: '自定义分块、嵌入和检索编排。' },
         { name: 'Google 搜索', base: 56, a: -42, b: -12, why: '用附带可核实网页引用的实时信息支撑答案。' }
       ],
       formula: '产品 = argmax(数据层级, 流水线定制程度)'
@@ -492,9 +492,9 @@
       a: { label: '定制需求', defaultValue: 40 },
       b: { label: '工程能力', defaultValue: 45 },
       choices: [
-        { name: 'Workspace / NotebookLM', base: 74, a: -42, b: -26, why: '无需自写代码即可完成日常办公和有来源依据的调研。' },
+        { name: '协作工具（Workspace / NotebookLM）', base: 74, a: -42, b: -26, why: '无需自写代码即可完成日常办公和有来源依据的调研。' },
         { name: '企业搜索或 API', base: 62, a: 8, b: 6, why: 'Gemini Enterprise 或预训练 API 只需少量工程投入，适合企业搜索、无代码 agent 或直接调用模型。' },
-        { name: 'Agent Platform', base: 44, a: 44, b: 36, why: '适合定制多模态应用、专用 RAG API 和受治理的生产端点。' }
+        { name: '智能体平台（Agent Platform）', base: 44, a: 44, b: 36, why: '适合定制多模态应用、专用 RAG API 和受治理的生产端点。' }
       ],
       formula: '层级 = argmax(定制匹配度, 工程能力)'
     }),

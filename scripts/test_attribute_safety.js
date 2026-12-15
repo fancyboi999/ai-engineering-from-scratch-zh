@@ -23,7 +23,7 @@ async function main() {
   const extracted = [
     extract('site/app.js', ['escapeHtml', 'typeLabel', 'renderModalLessons']),
     extract('site/cmdpalette.js', ['escHtml', 'typeLabel', 'artifactKindLabel', 'highlight', 'truncate', 'renderResults']),
-    extract('site/certifications.js', ['esc', 'attr', 'renderQuestion']),
+    extract('site/certifications.js', ['esc', 'attr', 'domainLabel', 'renderQuestion']),
   ];
   const inputs = ['中文 "双引号" \'单引号\' & < >', 'x" onmouseover="window.__injected=1', '"><img src=x onerror="window.__injected=1">中文'];
   const script = `
@@ -48,7 +48,8 @@ for(const value of inputs){
   paletteCaller.render([{kind:'certification-track',name:value,url:value,examCode:'TEST'}]);
   const palette=_listEl(); check(palette.querySelector('li').getAttribute('data-href')===value,'palette data-href value');
   check(palette.querySelector('.cp-item-name').textContent===value,'palette visible text'); safe(palette,'palette');
-  const cert=document.getElementById('cert'); cert.innerHTML=certCaller.render({id:value,type:'single',domain:'测试',prompt:value,options:[value]},0,[]);
+  const cert=document.getElementById('cert'); cert.innerHTML=certCaller.render({id:value,type:'single',domain:'测试',prompt:value,options:[value]},0,[],{domains:[{id:'测试',name:value}]});
+  check(cert.querySelector('.cert-question-kicker').textContent.endsWith(value),'cert domain label');
   check(cert.querySelector('input').getAttribute('data-question')===value,'cert data-question value');
   check(cert.querySelector('input').getAttribute('name')==='question-'+value,'cert name value');
   check(cert.querySelector('.cert-question-prompt').textContent===value,'cert visible text'); safe(cert,'cert');
