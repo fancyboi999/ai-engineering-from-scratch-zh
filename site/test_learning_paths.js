@@ -234,6 +234,22 @@ test('learning paths stays navigable on narrow screens and uses a neutral root',
   }
 });
 
+test('placement deep links reveal and focus the test on entry and on hash changes', () => {
+  assert.match(learningPaths, /href="#placementCheck"/);
+  for (const hash of ['#placementCheck', '#door-new']) {
+    const page = loadCareerPage(hash);
+    if (hash === '#door-new') {
+      assert.equal(page.placement.scrolled, 0);
+      page.location.hash = '#placementCheck';
+      page.listeners.window.hashchange();
+    }
+    assert.equal(page.documentElement.getAttribute('data-lp-door'), 'builder');
+    assert.equal(page.placement.scrolled, 1);
+    assert.ok(page.placement.focused);
+    assert.deepEqual(page.history.calls, []);
+  }
+});
+
 test('career chooser hash navigation reveals and focuses a guide', () => {
   assert.match(learningPathsJs, /function careerGuideFromHash\(hash\)/);
   assert.match(learningPathsJs, /guide\.matches\('details\.career-guide'\)/);
@@ -271,6 +287,11 @@ function loadCareerPage(initialHash) {
     querySelector: () => null,
     scrollIntoView() {},
   };
+  const placement = {
+    focused: false, scrolled: 0,
+    querySelector() { return { focus: () => { this.focused = true; } }; },
+    scrollIntoView() { this.scrolled++; },
+  };
   const location = { pathname: '/learning-paths.html', search: '', hash: initialHash };
   const history = { state: null, length: 1, calls: [], replaceState(state, title, url) { this.calls.push(url); location.hash = url.includes('#') ? url.slice(url.indexOf('#')) : ''; } };
   const documentElement = { attributes: {} };
@@ -278,19 +299,19 @@ function loadCareerPage(initialHash) {
   const document = {
     documentElement,
     addEventListener: (type, fn) => { listeners.document[type] = fn; },
-    getElementById: id => (id === guide.id ? guide : null),
+    getElementById: id => (id === guide.id ? guide : id === 'placementCheck' ? placement : null),
     querySelectorAll: selector => (selector === 'details.career-guide' ? [guide] : []),
   };
   const window = {
     location,
     history,
     matchMedia: () => ({ matches: false }),
-    requestAnimationFrame: () => 0,
+    requestAnimationFrame: fn => fn(),
     addEventListener: (type, fn) => { listeners.window[type] = fn; },
   };
   vm.runInContext(learningPathsJs, vm.createContext({ window, document, localStorage: { getItem: () => null, setItem() {} } }));
   listeners.document.DOMContentLoaded();
-  return { guide, location, history, documentElement };
+  return { guide, location, history, documentElement, placement, listeners };
 }
 
 test('opening and closing a career guide keeps the hash in step without new history entries', () => {

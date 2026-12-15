@@ -114,6 +114,13 @@
     return resolve(startApi(), root.AIFSProgress || null, opts && opts.phases);
   }
 
+  function placementLink(doc) {
+    var link = node(doc, 'a', 'next-step-new next-step-placement', '做水平测试（约 10 分钟）');
+    link.href = START_PAGE + '#placementCheck';
+    link.appendChild(node(doc, 'span', 'next-step-arrow', '→')).setAttribute('aria-hidden', 'true');
+    return link;
+  }
+
   function draw(el, opts) {
     var doc = el.ownerDocument;
     var start = startApi();
@@ -133,6 +140,7 @@
       newLink.appendChild(node(doc, 'span', '', '第一次来？先选从哪里开始'));
       newLink.appendChild(node(doc, 'span', 'next-step-arrow', '→')).setAttribute('aria-hidden', 'true');
       el.appendChild(newLink);
+      el.appendChild(placementLink(doc));
       return null;
     }
     var result = step(opts);
@@ -154,6 +162,7 @@
     go.appendChild(node(doc, 'span', '', '→')).setAttribute('aria-hidden', 'true');
     main.appendChild(go);
     el.appendChild(main);
+    if (result.level === 'builder' && !result.path) el.appendChild(placementLink(doc));
     var change = node(doc, 'a', 'next-step-change', '更改起点');
     change.href = START_PAGE;
     el.appendChild(change);

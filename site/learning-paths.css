@@ -130,6 +130,15 @@
   box-shadow: inset 0 0 0 1px var(--blueprint);
 }
 
+.lp-test-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--blueprint);
+  text-underline-offset: 3px;
+}
+
 .lp-search {
   display: flex;
   align-items: center;
@@ -179,6 +188,7 @@ html:not([data-lp-js]) .lp-question,
 html:not([data-lp-js]) #door-new,
 html:not([data-lp-js]) #door-advanced,
 html:not([data-lp-js]) .lp-panel-bar,
+html:not([data-lp-js]) .lp-test-link,
 html:not([data-lp-js]) .lp-placement,
 html:not([data-lp-js]) [data-door-render] {
   display: none;
@@ -492,6 +502,8 @@ html:not([data-lp-js]) [data-door-render] {
 
 .lp-placement #placementCheck {
   max-width: 760px;
+  /* The document already reserves 96px above fragment targets. */
+  scroll-margin-top: 12px;
 }
 
 .lp-links {

@@ -422,11 +422,24 @@
     });
   }
 
+  function revealPlacement() {
+    // The deferred quiz mounts on DOMContentLoaded, after the doors render.
+    window.requestAnimationFrame(function () {
+      if (hashId(window.location.hash) !== 'placementCheck') return;
+      var panel = document.getElementById('placementCheck');
+      if (!panel) return;
+      var heading = panel.querySelector('.placement-title');
+      if (heading) heading.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }
+
   function routeHash(moveFocus) {
     var hash = window.location.hash;
     if (revealCareerGuide(hash, moveFocus)) return;
     var door = doorFromHash(hash);
     if (door) showDoor(door, false);
+    if (hashId(hash) === 'placementCheck') revealPlacement();
     var domain = domainFromHash(hash);
     if (domain) openDomain(domain, moveFocus);
   }
@@ -454,6 +467,17 @@
     bindDomains();
     document.querySelectorAll('details.career-guide').forEach(trackCareerGuide);
     revealCareerGuide(window.location.hash, false);
+    if (hashId(window.location.hash) === 'placementCheck') revealPlacement();
+    document.querySelectorAll('.lp-test-link').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        // Repeating the same fragment does not fire hashchange.
+        if (window.location.hash === link.hash) {
+          event.preventDefault();
+          routeHash(true);
+        }
+      });
+    });
   });
 
   window.addEventListener('hashchange', function () {
