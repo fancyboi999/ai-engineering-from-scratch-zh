@@ -2,7 +2,6 @@
   "base": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
   "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
   "pending": [
-    "aws-aip",
     "aws-sap-c03",
     "ac53ac798-review-ci-production"
   ],

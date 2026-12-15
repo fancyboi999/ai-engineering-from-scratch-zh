@@ -8,8 +8,8 @@
       "options": [
         "解析、分块、嵌入和写入",
         "创建 IAM 用户",
-        "建立 VPC 对等连接",
-        "根据摄取的文档微调模型"
+        "根据摄取的文档微调模型",
+        "建立 VPC 对等连接"
       ],
       "correct": 0,
       "explanation": "Knowledge Bases 会运行摄取流水线，解析文档、切分文本并生成嵌入，最后将结果写入向量存储。"
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "怎样为知识库中的 S3 文档添加可用于过滤的元数据？",
       "options": [
-        "添加 Route 53 TXT 记录",
-        "附带一个 .metadata.json 文件",
         "上传时添加 CloudFront 请求头",
+        "附带一个 .metadata.json 文件",
+        "添加 Route 53 TXT 记录",
         "添加 IAM 角色标签"
       ],
       "correct": 1,
@@ -30,10 +30,10 @@
       "stage": "check",
       "question": "向量必须与事务型关系数据存放在一起。应选择哪种存储？",
       "options": [
+        "使用磁性存储的 Amazon Timestream",
         "AWS Snowball",
-        "Amazon S3 Glacier",
         "启用 pgvector 的 Aurora PostgreSQL",
-        "使用磁性存储的 Amazon Timestream"
+        "Amazon S3 Glacier"
       ],
       "correct": 2,
       "explanation": "pgvector 为 PostgreSQL 增加向量搜索能力，因此可以把向量与关系数据放在同一个数据库中。"
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "源文档发生变更。用哪种方式可以最低成本让知识库保持最新？",
       "options": [
+        "换用更大的嵌入模型",
         "每晚为整个语料库重新生成嵌入",
         "新建向量索引",
-        "换用更大的嵌入模型",
         "运行增量摄取作业"
       ],
       "correct": 3,
@@ -55,9 +55,9 @@
       "question": "为什么要在查询时按访问标签过滤？",
       "options": [
         "在排序前执行权限检查",
-        "加快每次查询时生成嵌入的速度",
         "减少分片数量",
-        "提高 token 限额"
+        "提高 token 限额",
+        "加快每次查询时生成嵌入的速度"
       ],
       "correct": 0,
       "explanation": "访问过滤器能在检索结果进入 prompt 之前，剔除调用者无权查看的文档，避免把越权内容发给模型。"

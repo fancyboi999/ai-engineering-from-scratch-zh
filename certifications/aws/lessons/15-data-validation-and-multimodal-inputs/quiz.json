@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "哪个服务能批量对数据目录中的表执行 DQDL 规则？",
       "options": [
+        "Amazon Translate 批处理作业",
         "AWS Shield",
         "Amazon Polly",
-        "Amazon Translate 批处理作业",
         "AWS Glue Data Quality"
       ],
       "correct": 3,
@@ -31,8 +31,8 @@
       "question": "流水线收到一批需要生成摘要的通话录音。送入文本模型之前应先用什么？",
       "options": [
         "Amazon Transcribe",
-        "Amazon Macie",
         "Amazon Rekognition",
+        "Amazon Macie",
         "AWS Glue 爬网程序"
       ],
       "correct": 0,
@@ -42,9 +42,9 @@
       "stage": "check",
       "question": "没有通过校验的记录应该如何处理？",
       "options": [
-        "不管结果，照常发给模型",
-        "隔离并注明原因",
         "静默丢弃",
+        "隔离并注明原因",
+        "不管结果，照常发给模型",
         "改名后不断重试"
       ],
       "correct": 1,
@@ -54,8 +54,8 @@
       "stage": "post",
       "question": "Converse API 要求用哪种结构传入历史对话？",
       "options": [
-        "把每一轮都拼接成一个 prompt 字符串",
         "XML 格式的对话记录",
+        "把每一轮都拼接成一个 prompt 字符串",
         "用户和助手消息交替排列的列表",
         "按轮次组织的 CSV 文件"
       ],
@@ -66,8 +66,8 @@
       "stage": "post",
       "question": "某个数据源开始发送空白 PDF。哪项控制措施能率先发现这个问题？",
       "options": [
-        "提高温度参数",
         "使用规则更严格、篇幅更长的系统 prompt",
+        "提高温度参数",
         "换用更大的模型",
         "监测校验通过率并设置告警"
       ],

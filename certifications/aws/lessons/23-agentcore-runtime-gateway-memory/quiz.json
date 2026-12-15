@@ -6,10 +6,10 @@
       "stage": "pre",
       "question": "AgentCore Runtime 为每个会话提供哪种隔离？",
       "options": [
-        "各自独立的区域",
         "每个账户共用一个容器",
+        "独立的 AWS 账户",
         "专属的微虚拟机",
-        "独立的 AWS 账户"
+        "各自独立的区域"
       ],
       "correct": 2,
       "explanation": "Runtime 给每个会话分配自己的微虚拟机，将计算资源、内存和文件系统隔开，防止不同会话共用运行状态。"
@@ -18,9 +18,9 @@
       "stage": "check",
       "question": "AgentCore Runtime 会话的默认空闲超时是多少？",
       "options": [
+        "30 分钟",
         "14 天",
         "8 小时",
-        "30 分钟",
         "15 分钟"
       ],
       "correct": 3,
@@ -32,8 +32,8 @@
       "options": [
         "Gateway",
         "Code Interpreter",
-        "Memory",
-        "Browser"
+        "Browser",
+        "Memory"
       ],
       "correct": 0,
       "explanation": "Gateway 能将已有的 API、Lambda 函数和后端服务包装为兼容 MCP 的工具，供智能体发现和调用。"
@@ -42,10 +42,10 @@
       "stage": "check",
       "question": "Gateway 调用 Lambda 目标时，怎样完成身份验证？",
       "options": [
-        "无需授权",
+        "使用静态 API 密钥",
         "使用网关服务角色",
         "使用终端用户登录时输入的密码",
-        "使用静态 API 密钥"
+        "无需授权"
       ],
       "correct": 1,
       "explanation": "当目标是 Lambda 函数时，Gateway 使用网关的 IAM 服务角色执行调用，而不需要把用户密码交给目标。"
@@ -54,10 +54,10 @@
       "stage": "post",
       "question": "为什么长期记忆的命名空间中要包含 {actorId}？",
       "options": [
-        "开启流式输出",
+        "加快记忆提取速度",
         "统一缩短每个使用者的事件过期时间",
         "隔离不同用户的记忆记录",
-        "加快记忆提取速度"
+        "开启流式输出"
       ],
       "correct": 2,
       "explanation": "将记忆命名空间限定到具体用户，可以防止系统在为一个用户检索时，把属于其他用户的记忆带入当前会话。"
@@ -66,9 +66,9 @@
       "stage": "post",
       "question": "哪种长期记忆策略适合记录用户在会话中明确表示的设置？",
       "options": [
-        "SEMANTIC",
-        "SUMMARIZATION",
         "EPISODIC",
+        "SUMMARIZATION",
+        "SEMANTIC",
         "USER_PREFERENCE"
       ],
       "correct": 3,

@@ -19,8 +19,8 @@
       "question": "Bedrock Prompt Management 模板中的变量怎么写？",
       "options": [
         "{{variable}}",
-        "$variable",
         "<variable/>",
+        "$variable",
         "%variable%"
       ],
       "correct": 0,
@@ -32,8 +32,8 @@
       "options": [
         "Amazon Kendra",
         "AWS CloudTrail",
-        "Amazon Inspector",
-        "AWS Backup"
+        "AWS Backup",
+        "Amazon Inspector"
       ],
       "correct": 1,
       "explanation": "CloudTrail 记录管理类 API 调用，包括创建和更新 prompt 的操作、调用者以及发生时间。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "已知执行顺序是先分类请求，再按分类选择三个 prompt 中的一个。该用什么？",
       "options": [
+        "自主 agent",
         "Glue 爬网程序",
         "SageMaker 端点",
-        "自主 agent",
         "Bedrock Prompt Flows"
       ],
       "correct": 3,
@@ -67,9 +67,9 @@
       "question": "用户反馈回答有误。在修改 prompt 前应该先做什么？",
       "options": [
         "把用户输入加入回归测试集",
-        "从目录里删除旧版 prompt",
         "关闭日志记录",
-        "提高温度参数"
+        "提高温度参数",
+        "从目录里删除旧版 prompt"
       ],
       "correct": 0,
       "explanation": "把这次出错的输入加入回归测试集，既能验证本次修复是否生效，又能在以后发现同一问题是否重现。"

@@ -7,8 +7,8 @@
       "question": "MCP 客户端通过哪个方法发现服务器提供的工具？",
       "options": [
         "tools/list",
-        "server/info",
         "resources/call",
+        "server/info",
         "tools/describe"
       ],
       "correct": 0,
@@ -18,10 +18,10 @@
       "stage": "check",
       "question": "某工具要连续运行 45 分钟，适合部署在哪里？",
       "options": [
-        "CloudFront 边缘函数",
-        "使用 Fargate 的 Amazon ECS",
         "一个 S3 事件",
-        "Lambda"
+        "使用 Fargate 的 Amazon ECS",
+        "Lambda",
+        "CloudFront 边缘函数"
       ],
       "correct": 1,
       "explanation": "本课所用的 Lambda 单次执行上限为 30 分钟，短于所需的 45 分钟。因此这类长期运行的工具应采用容器托管。"
@@ -30,8 +30,8 @@
       "stage": "check",
       "question": "MCP 工具没有找到指定理赔记录。应如何报告？",
       "options": [
-        "JSON-RPC 协议错误",
         "HTTP 500",
+        "JSON-RPC 协议错误",
         "设置 isError 的结果",
         "空响应"
       ],
@@ -43,8 +43,8 @@
       "question": "哪种工具最适合用 Lambda 托管？",
       "options": [
         "运行 30 分钟的批作业",
-        "长期保持浏览器会话的服务",
         "依赖 GPU 的图像渲染器",
+        "长期保持浏览器会话的服务",
         "两秒完成的无状态查询"
       ],
       "correct": 3,
@@ -55,9 +55,9 @@
       "question": "为什么工具调用要依据调用方身份授权，而不能相信工具参数？",
       "options": [
         "模型可能被诱导填写任意参数",
+        "因为查询身份信息比逐个验证所有参数更便宜",
         "因为参数太长",
-        "MCP 禁止传入参数",
-        "因为查询身份信息比逐个验证所有参数更便宜"
+        "MCP 禁止传入参数"
       ],
       "correct": 0,
       "explanation": "模型给出的参数可能受到注入内容的影响。授权需要建立在由身份验证流程确认的调用方身份上，而不是参数里的自我声明。"
@@ -66,10 +66,10 @@
       "stage": "post",
       "question": "哪项 AgentCore 功能可以把现有 Lambda 函数变成 MCP 工具，无须自己编写服务器？",
       "options": [
-        "AgentCore Memory",
+        "AgentCore Code Interpreter",
         "AgentCore Gateway",
         "AgentCore Browser",
-        "AgentCore Code Interpreter"
+        "AgentCore Memory"
       ],
       "correct": 1,
       "explanation": "AgentCore Gateway 可以把现有 API 和 Lambda 函数转换成兼容 MCP 的工具，免去自行实现协议服务器的工作。"

@@ -4,7 +4,7 @@
   "examCode": "AIP-C01",
   "credential": "AWS 认证生成式 AI 开发者专业级",
   "shortName": "生成式 AI 开发者专业级",
-  "level": "Professional",
+  "level": "专业级",
   "accent": "orange",
   "summary": "在 AWS 上设计、构建、保护、优化并评测生产级生成式 AI 应用，最后在 Amazon Bedrock AgentCore 上交付一个配有 MCP 工具和防护机制的 Strands agent。",
   "audience": "使用 Amazon Bedrock 及相关 AWS 服务构建生产级生成式 AI 应用的开发者和工程师。",
