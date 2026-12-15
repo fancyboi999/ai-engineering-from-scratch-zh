@@ -27,6 +27,7 @@
 
 | 考试代码 | 认证 | 评测 | 官方指南 | 必修课程 |
 |---|---|---|---|---|
+| AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
 
 ### 解决方案架构师助理级

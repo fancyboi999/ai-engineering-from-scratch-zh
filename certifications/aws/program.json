@@ -71,6 +71,7 @@
     }
   ],
   "tracks": [
+    "aws-aib-c01",
     "aws-saa-c03"
   ],
   "sharedLessons": [

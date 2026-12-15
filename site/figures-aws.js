@@ -6,6 +6,35 @@
   if (!LF) return;
   var el = LF.el;
 
+  function decisionLab(title, fields, decide) {
+    return function (host) {
+      var state = {};
+      var result = el('p', { role: 'status' });
+      state._render = function () {
+        result.textContent = decide.apply(null, fields.map(function (field) {
+          return state[field[0]];
+        }));
+      };
+      var controls = fields.map(function (field) {
+        var key = field[0];
+        state[key] = field[4];
+        if (field[2] === 0 && field[3] === 1) {
+          state[key] = String(state[key]);
+          return LF.select(state, key, field[1], [['否', '0'], ['是', '1']]);
+        }
+        return LF.slider(state, key, field[1], field[2], field[3], 1);
+      });
+      host.appendChild(el('div', { class: 'lf' }, [
+        el('div', { class: 'lf-head' }, [el('span', { class: 'lf-label' }, [title])]),
+        el('div', { class: 'lf-body' }, [
+          el('div', { class: 'lf-controls' }, controls),
+          el('div', { class: 'lf-out' }, [el('strong', {}, ['建议']), result])
+        ])
+      ]));
+      state._render();
+    };
+  }
+
   function scenarios(title, label, rows) {
     return function (host) {
       var state = { scenario: '0', _render: render };
@@ -191,6 +220,98 @@
       ["iam=True, errors_alarm=True, budget=True, tool_ok=True, deleted=True", "通过", "工具响应成功，不能证明整个生命周期都执行成功。"],
       ["iam=False, errors_alarm=True, budget=True, tool_ok=True, deleted=True", "拒绝", "工具响应成功，不能证明整个生命周期都执行成功。"],
       ["iam=True, errors_alarm=False, budget=True, tool_ok=True, deleted=True", "拒绝", "工具响应成功，不能证明整个生命周期都执行成功。"]
-    ])
+    ]),
+    'aws-80-aib-exam-and-decision-brief': decisionLab('实验评审', [
+      ['baseline', '可比基线案例数', 0, 100, 30],
+      ['owners', '已明确的政策与流程负责人数', 0, 2, 2]
+    ], function (baseline, owners) {
+      return baseline >= 30 && owners === 2 ? '可以进入实验评审' : '补齐缺少的证据';
+    }),
+    'aws-81-ai-literacy-and-solution-fit': decisionLab('方案匹配', [
+      ['ambiguous', '需要解释判断的案例占比（%）', 0, 100, 20],
+      ['writes', '可自行提交采购吗？', 0, 1, 0]
+    ], function (ambiguous, writes) {
+      if (ambiguous === 0) return '执行固定规则';
+      return writes === '1' ? '暂停自主写入' : '评估只读助手';
+    }),
+    'aws-82-genai-adaptation-and-evaluation': decisionLab('上下文和证据检查', [
+      ['context', '上下文预算（百个 token）', 1, 100, 25],
+      ['required', '证据与预留输出（百个 token）', 1, 100, 20],
+      ['fresh', '找到获准使用的现行来源了吗？', 0, 1, 1]
+    ], function (context, required, fresh) {
+      if (fresh === '0') return '拒答：没有获准使用的现行来源';
+      if (required > context) return '缩小检索范围或拒答';
+      return '附上引文，起草答案供复核';
+    }),
+    'aws-83-ai-portfolio-and-sourcing': decisionLab('候选项目筛选', [
+      ['impact', '预期影响评分', 0, 5, 4],
+      ['feasibility', '交付可行性评分', 0, 5, 3],
+      ['gates', '符合强制约束吗？', 0, 1, 1]
+    ], function (impact, feasibility, gates) {
+      if (gates === '0') return '暂缓：未满足强制约束';
+      if (impact < 3) return '优先考虑更简单的替代方案';
+      if (feasibility < 3) return '验证交付假设';
+      return '列入受控试点候选名单';
+    }),
+    'aws-84-ai-business-value-and-roi': decisionLab('价值评估', [
+      ['benefits', '可实现收益（百美元）', 0, 120, 70],
+      ['costs', '总成本（百美元）', 1, 120, 50],
+      ['quality', '满足质量约束吗？', 0, 1, 1]
+    ], function (benefits, costs, quality) {
+      var roi = Math.round((benefits - costs) / costs * 1000) / 10;
+      if (quality === '0') return '暂停：突破质量限制（预计 ROI：' + roi + '%）';
+      if (benefits === costs) return '盈亏平衡：核实假设（ROI 为 0%）';
+      if (benefits < costs) return '重新设计或停止（ROI：' + roi + '%）';
+      return '评估能否扩大范围（ROI：' + roi + '%）';
+    }),
+    'aws-85-responsible-ai-and-human-oversight': decisionLab('复核分流', [
+      ['impact', '是否为高影响决策？', 0, 1, 1],
+      ['unsupported', '建议缺乏依据吗？', 0, 1, 0],
+      ['reviewers', '可用复核人数', 0, 4, 1]
+    ], function (impact, unsupported, reviewers) {
+      if (impact === '1' || unsupported === '1') {
+        return reviewers > 0 ? '行动前由人工复核' : '启用人工兜底';
+      }
+      return '允许为低影响队列起草意见';
+    }),
+    'aws-86-ai-governance-and-risk': decisionLab('风险受理审批', [
+      ['legal', '法务和数据审批均已通过吗？', 0, 1, 1],
+      ['impact', '影响级别（1 低，3 高）', 1, 3, 3],
+      ['signoff', '风险授权人签字了吗？', 0, 1, 1]
+    ], function (legal, impact, signoff) {
+      if (legal === '0') return '阻止：先解决法律和数据问题';
+      if (impact === 3 && signoff === '0') return '暂缓，等待风险授权人审批';
+      return '可评审是否开展受监控的试点';
+    }),
+    'aws-87-ai-readiness-and-data-foundations': decisionLab('数据准备度', [
+      ['coverage', '符合约定标签的记录比例（%）', 0, 100, 92],
+      ['owner', '数据源有明确责任人吗？', 0, 1, 1],
+      ['approved', '用途和访问均已获批吗？', 0, 1, 1]
+    ], function (coverage, owner, approved) {
+      if (owner === '0' || approved === '0') return '暂缓：缺少责任明确且获授权的数据源';
+      if (coverage < 90) return '预测前先补足标签覆盖率';
+      return '可以开展限定范围的数据验证';
+    }),
+    'aws-88-ai-adoption-and-scaling': decisionLab('下一批推广', [
+      ['trained', '符合条件的人员中已完成培训的比例（%）', 0, 100, 86],
+      ['available', '演练过人工兜底吗？', 0, 1, 1],
+      ['stable', '试点持续满足约束吗？', 0, 1, 1]
+    ], function (trained, available, stable) {
+      if (stable === '0') return '暂缓：调查试点约束';
+      if (available === '0') return '暂缓：演练兜底流程';
+      if (trained < 80) return '扩大范围前先培训下一批人员';
+      return '批准一批受监控的推广';
+    }),
+    'aws-89-ai-strategy-capstone': decisionLab('指导委员会决策', [
+      ['approved', '已通过政策和风险审批吗？', 0, 1, 1],
+      ['baseline', '已确认基线可比吗？', 0, 1, 1],
+      ['fallback', '演练过人工复核和兜底吗？', 0, 1, 1],
+      ['margin', '保守估计的净收益（百美元）', -20, 20, 3]
+    ], function (approved, baseline, fallback, margin) {
+      if (approved === '0' || fallback === '0') return '暂缓：先解决治理和连续性问题';
+      if (baseline === '0') return '暂缓：建立可比基线';
+      if (margin <= 0) return '重新设计或停止：保守估算下无正净收益';
+      return '资助一个限定范围且受监控的试点';
+    })
   });
 })();

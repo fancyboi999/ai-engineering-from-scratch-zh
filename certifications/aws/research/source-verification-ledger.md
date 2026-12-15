@@ -2,6 +2,8 @@
 
 上游于 **2026-12-13** 通过 Exa（`exa-67e1`）核验以下公开资料。日期记录上游核验时间，不代表中文站再次核验。发布备考路线前应复查指南和预约详情。美元金额是美国标价，不是其他币种的估算，也不含当地税费估算。不使用考生回忆、泄题题库或非公开考试材料。
 
+分路线核验：[AI 商业策略师（AIB-C01）](aib-c01-source-verification.md)。
+
 | 核验日期 | 来源 | 采用的依据 |
 |---|---|---|
 | 2026-12-13 | [AWS 指南目录](https://docs.aws.amazon.com/aws-certification/latest/examguides/Welcome.html)、[考试政策](https://aws.amazon.com/certification/policies/before-testing/) | 根据考试代码识别指南版本。指南和预约详情的用途不同。 |
