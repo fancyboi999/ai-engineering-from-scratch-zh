@@ -60,7 +60,7 @@ python3 main.py
 
 ## 交付产物
 
-[`outputs/scenario.json`](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/88-ai-adoption-and-scaling/outputs/scenario.json) 是练习的参考输入。复制文件，改用另一场景的证据，再把新文件路径传给运行程序。交付一份可复用的简短决策记录，写明选取的输入值、相应建议和仍缺少的证据。
+[`outputs/scenario.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/88-ai-adoption-and-scaling/outputs/scenario.json) 是练习的参考输入。复制文件，改用另一场景的证据，再把新文件路径传给运行程序。交付一份可复用的简短决策记录，写明选取的输入值、相应建议和仍缺少的证据。
 
 ## 验证
 

@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[cost-plan 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/04-cost-guardrails/outputs/cost-plan.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[cost-plan 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/04-cost-guardrails/outputs/cost-plan.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 工作单元、单价假设、计划尝试次数和预计总额
 - 上限、允许重试次数和独立的停止条件

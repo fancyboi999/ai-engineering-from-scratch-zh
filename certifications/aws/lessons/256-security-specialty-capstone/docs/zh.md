@@ -66,7 +66,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[安全专项证据包](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/256-security-specialty-capstone/outputs/security-evidence-bundle.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[安全专项证据包](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/256-security-specialty-capstone/outputs/security-evidence-bundle.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 每个领域一条针对工作负载的记录，包含控制措施、反向测试、证据、负责人和产物来源
 - 全真模拟考试原始成绩和最薄弱的两个领域

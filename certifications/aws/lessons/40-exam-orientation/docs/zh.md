@@ -20,7 +20,7 @@
 
 - [1.1：解释 AI 的基本概念和术语。](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html)
 
-第一次接触 AWS？建议先读[云从业者衔接指南](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/CLOUD_PRACTITIONER_BRIDGE.md)。CLF-C02 是选修内容，并非前置要求。备考时把[服务术语表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/SERVICE_GLOSSARY.md)放在手边，方便随时查阅简称。
+第一次接触 AWS？建议先读[云从业者衔接指南](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/CLOUD_PRACTITIONER_BRIDGE.md)。CLF-C02 是选修内容，并非前置要求。备考时把[服务术语表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/SERVICE_GLOSSARY.md)放在手边，方便随时查阅简称。
 
 本课程由社区独立编写，不隶属于 Amazon Web Services，也未获其认可、赞助或授权。课程不颁发 AWS 证书，练习题均为原创。练习正确率既不是 AWS 量表分数，也不能用来预测是否通过考试。
 
@@ -70,7 +70,7 @@ python3 main.py
 
 ## 交付产物
 
-将[《复习计划》](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/40-exam-orientation/outputs/worksheet.md)复制到自己的学习目录。记录新样例的输入证据和预期结果，以及一个被否决的备选方案和否决理由。不要只写选中的服务或函数输出。评审者还要知道哪些变化会改变决策、谁能核实输入、假设何时失效。遇到未知值就标明未知，并注明可向谁或哪个来源求证。
+将[《复习计划》](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/40-exam-orientation/outputs/worksheet.md)复制到自己的学习目录。记录新样例的输入证据和预期结果，以及一个被否决的备选方案和否决理由。不要只写选中的服务或函数输出。评审者还要知道哪些变化会改变决策、谁能核实输入、假设何时失效。遇到未知值就标明未知，并注明可向谁或哪个来源求证。
 
 ## 验证
 

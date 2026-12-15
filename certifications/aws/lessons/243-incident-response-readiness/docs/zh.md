@@ -70,7 +70,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[事件操作手册模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/243-incident-response-readiness/outputs/runbook-template.md)复制到 `learning-artifacts/aws/`，选择一种模拟发现项填写完整。
+将[事件操作手册模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/243-incident-response-readiness/outputs/runbook-template.md)复制到 `learning-artifacts/aws/`，选择一种模拟发现项填写完整。
 
 - 触发条件、严重性、上次演练和应急访问测试日期
 - 至少三个步骤，每步写明负责人、角色、证据和自动化选择

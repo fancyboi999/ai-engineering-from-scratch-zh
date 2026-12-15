@@ -57,7 +57,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[生成式 AI 防护计划](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/247-generative-ai-application-guardrails/outputs/genai-guardrail-plan.md)复制到 `learning-artifacts/aws/`，选择一个模拟助手填写完整。
+将[生成式 AI 防护计划](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/247-generative-ai-application-guardrails/outputs/genai-guardrail-plan.md)复制到 `learning-artifacts/aws/`，选择一个模拟助手填写完整。
 
 - 至少五项 OWASP LLM 风险各自的控制措施、实施位置、测试用例和预期结果
 - 每件工具的可用范围、审批要求和角色

@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[安全证据记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/232-security-and-compliance-automation/outputs/decision-record.md)复制到 `learning-artifacts/aws/232-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[安全证据记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/232-security-and-compliance-automation/outputs/decision-record.md)复制到 `learning-artifacts/aws/232-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 范围受限的模型产物访问、加密文档存储和脱敏评审证据
 - 工作负载角色的范围与权限限制

@@ -54,7 +54,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[placement-review 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/02-accounts-and-regions/outputs/placement-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[placement-review 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/02-accounts-and-regions/outputs/placement-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 模拟账户的别名和负责人
 - 获准使用的区域及相关可用区

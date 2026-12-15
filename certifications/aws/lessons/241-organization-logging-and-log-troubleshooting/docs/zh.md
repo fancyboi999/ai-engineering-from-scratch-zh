@@ -69,7 +69,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[日志覆盖检查表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/241-organization-logging-and-log-troubleshooting/outputs/logging-coverage-checklist.md)复制到 `learning-artifacts/aws/`，以一个模拟组织为例填写完整。
+将[日志覆盖检查表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/241-organization-logging-and-log-troubleshooting/outputs/logging-coverage-checklist.md)复制到 `learning-artifacts/aws/`，以一个模拟组织为例填写完整。
 
 - 各来源的覆盖范围、目标、加密、保留期和完整性证据
 - 批准各日志路径变更的负责人

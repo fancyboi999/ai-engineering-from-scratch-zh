@@ -56,7 +56,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[permission-review 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/03-iam-and-temporary-credentials/outputs/permission-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[permission-review 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/03-iam-and-temporary-credentials/outputs/permission-review.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 模拟主体与临时凭证有效期
 - 一个获准的操作和资源组合

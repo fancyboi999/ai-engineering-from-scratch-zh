@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[可用性预算](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/226-availability-and-scaling/outputs/decision-record.md)复制到 `learning-artifacts/aws/226-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[可用性预算](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/226-availability-and-scaling/outputs/decision-record.md)复制到 `learning-artifacts/aws/226-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 已就绪 GPU 的吞吐量、可用区失效后的排队延迟及加速器成本
 - 高峰期每个可用区的健康容量

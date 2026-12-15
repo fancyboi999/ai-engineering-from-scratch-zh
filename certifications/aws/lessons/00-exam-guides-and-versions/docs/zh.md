@@ -28,7 +28,7 @@
 | 系统运维管理员助理级 | SOA-C03 使用新名称“云运维工程师助理级”，已颁发的旧证书不追溯改名。 |
 | 机器学习专项 | 最后一个考试日为 2026 年 3 月 31 日。 |
 
-以上信息核验于 2026-12-13，官方出处见[核验记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/research/source-verification-ledger.md)。测试版公告和正式开放是两件事，各有日期。考试停办也不一定意味着已取得的证书失效。把这些差别写进计划，不要全局替换旧名称。
+以上信息核验于 2026-12-13，官方出处见[核验记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/research/source-verification-ledger.md)。测试版公告和正式开放是两件事，各有日期。考试停办也不一定意味着已取得的证书失效。把这些差别写进计划，不要全局替换旧名称。
 
 ### 考试机制
 
@@ -58,7 +58,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[exam-evidence 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/00-exam-guides-and-versions/outputs/exam-evidence.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[exam-evidence 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/00-exam-guides-and-versions/outputs/exam-evidence.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 认证名称、考试语言和预约代码
 - 指南网址与版本，认证页或预约页网址

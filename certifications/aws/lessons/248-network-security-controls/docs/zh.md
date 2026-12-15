@@ -65,7 +65,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[网络流量评审表](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/248-network-security-controls/outputs/network-flow-review.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[网络流量评审表](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/248-network-security-controls/outputs/network-flow-review.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 各条必需流量在每层的判定
 - 各层的分段表

@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[集群发布记录](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/225-multi-account-and-fleet-automation/outputs/decision-record.md)复制到 `learning-artifacts/aws/225-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[集群发布记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/225-multi-account-and-fleet-automation/outputs/decision-record.md)复制到 `learning-artifacts/aws/225-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 各账户和区域的 GPU 配额、预估加速器费用与试点失败情况
 - OU 和账户基线

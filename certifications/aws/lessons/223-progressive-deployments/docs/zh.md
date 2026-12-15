@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[发布决策](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/223-progressive-deployments/outputs/decision-record.md)复制到 `learning-artifacts/aws/223-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[发布决策](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/223-progressive-deployments/outputs/decision-record.md)复制到 `learning-artifacts/aws/223-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 候选模型版本、各流量组的错误及加速器并行运行预算
 - 部署目标与兼容版本

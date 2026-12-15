@@ -97,7 +97,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[考试预约决策](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/220-dop-orientation-and-glossary/outputs/decision-record.md)复制到 `learning-artifacts/aws/220-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[考试预约决策](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/220-dop-orientation-and-glossary/outputs/decision-record.md)复制到 `learning-artifacts/aws/220-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - RAG 工作负载与各领域的一项 DevOps 决策
 - 预约代码和匹配的指南版本

@@ -65,7 +65,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[保留、完整性与秘密值管理计划](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/253-secrets-integrity-and-retention/outputs/retention-and-secrets-plan.md)复制到 `learning-artifacts/aws/`，填写完整。
+将[保留、完整性与秘密值管理计划](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/253-secrets-integrity-and-retention/outputs/retention-and-secrets-plan.md)复制到 `learning-artifacts/aws/`，填写完整。
 
 - 保留控制的模式、期限及谁能缩短期限
 - 完整性证据、备份副本位置和一次恢复测试

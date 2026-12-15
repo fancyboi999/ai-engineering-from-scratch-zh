@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[基础设施变更评审](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/224-infrastructure-lifecycle/outputs/decision-record.md)复制到 `learning-artifacts/aws/224-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
+将[基础设施变更评审](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/224-infrastructure-lifecycle/outputs/decision-record.md)复制到 `learning-artifacts/aws/224-decision-record.md`。构造一个与随课用例不同的模拟案例，填写以下内容：
 
 - 索引或文档存储的替换、恢复计划与检索检查
 - 资源栈和期望配置

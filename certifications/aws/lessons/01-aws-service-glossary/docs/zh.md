@@ -62,7 +62,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[service-decision 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/01-aws-service-glossary/outputs/service-decision.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
+将[service-decision 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/01-aws-service-glossary/outputs/service-decision.md)复制到 `learning-artifacts/aws/`，另选一个模拟场景填写，不要照抄示例的默认用例。写明以下内容：
 
 - 需求与服务全称
 - 服务能提供和不能提供的能力
