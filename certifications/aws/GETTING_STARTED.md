@@ -9,6 +9,8 @@
 
 备考 [AI 商业策略师（AIB-C01）](tracks/aib-c01.json)时，可以从[第 80 课](lessons/80-aib-exam-and-decision-brief/docs/zh.md)开始，共享基础课为选修。先做诊断测验，完成策略备忘录，再用测试版计时模拟考试找出薄弱的目标。
 
+备考机器学习工程师助理级（MLA-C02）时，先完成[诊断测验](assessments/mla-c02/diagnostic.json)，再按[路线清单](tracks/mla-c02.json)从共享基础课学到第 79 课，随时查阅[服务名称速查表](mla-c02-service-glossary.md)。综合项目之后，分两天完成两套与测试版等长的模拟卷，对照答错的考纲目标复习关联课程。
+
 备考 [SAA-C03](https://aieng-zh.cn/certification?id=aws-saa-c03) 时，先做诊断测验，再通过模型服务、RAG 流水线和加速器成本决策学习架构设计。最后完成离线 MCP 检索综合项目和计时模拟考试。
 
 若目标考试还没有中文路线，请结合共享基础课和对应的官方指南学习。

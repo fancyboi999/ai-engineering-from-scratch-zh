@@ -33,3 +33,20 @@
 | 2026-12-13 | [AWS 官方服务范围](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/soa-03-in-scope-services.html)、[SOA-C02 / SOA-C03 对比](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-对比.html) | 清单不保证涵盖全部服务。请按对应考试代码查阅新版指南和路线术语表，不要用 SysOps SOA-C02 题库确认服务名称。 |
 
 专题核验记录：[DevOps 工程师专业级（DOP-C02）](dop-c02.md)。
+
+## MLA-C02
+
+上游于 2026 年 12 月 13 日通过 Exa 核验机器学习工程师助理级认证。指南未另列修订号，采用 **MLA-C02** 版[公开指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html)和 [PDF](https://docs.aws.amazon.com/pdfs/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.pdf)。路线中的十二项任务来自[版本对比](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html)，范围和命名依据[考试范围内的服务](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-in-scope-services.html)与[服务名称说明](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-service-mentions.html)。
+
+| 官方考试领域 | 计分权重 |
+|---|---:|
+| 机器学习与 AI 的数据准备 | 28% |
+| 机器学习模型与基础模型开发 | 24% |
+| 机器学习与 AI 工作流的部署和编排 | 24% |
+| 机器学习与 AI 解决方案的运维、监控和安全 | 24% |
+
+英文测试版于 2026 年 9 月 1 日开放报名，9 月 29 日开考。9 月 28 日为英文 MLA-C01 最后考试日。[预约页](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/)显示代码 **ME1-C02**，85 题，170 分钟，75 美元，可在 Pearson VUE 考试中心或在线监考下参加，证书有效期三年。AWS [9 月培训更新](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)宣布正式版计划于 2027 年 1 月 14 日开考，日语、韩语和简体中文 MLA-C01 同日停考。核验时预约页仍将正式版日期列为待定，[发布公告](https://aws.amazon.com/blogs/training-and-certification/updates-to-aws-certified-machine-learning-engineer-associate-mla-c02/)则表示在 2027 年初。预约前请核实最新排期和语种。
+
+AWS [考试政策](https://aws.amazon.com/certification/policies/before-testing/)列出的助理级标准费用是 150 美元。指南列明 50 道计分题和 15 道不计分题，量表分数范围为 100–1,000 分，720 分及格。不要据此推算测试版的计分题分布，也不能从测试版推断正式版时长。课程模拟卷明确按测试版题量和时长编写。受课程数据结构限制，多选题均为四个选项，AWS 指南则要求五个或更多。练习成绩为原始得分。
+
+每课都链接到对应决策的产品官方文档。实验使用模拟测量值，不代表服务配额、可用性或当前价格。使用线上资源前，查阅所链接的文档，核实所选模型、区域、部署模式和权限要求。

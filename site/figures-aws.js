@@ -471,3 +471,69 @@
     })
   });
 })();
+
+/* AWS MLA-C02 课程交互决策模型。 */
+(function () {
+  'use strict';
+  var LF = window.LF;
+  if (!LF) return;
+
+  var config = {
+    'aws-mla-55-batch-and-stream-ingestion': [{title: "选择批量或流式摄取路径", label: "缓冲时间（秒）", unit: "数据可用前的耗时（秒）", min: 0, start: 15, max: 30, limit: 30}, function (x) { return x + 12; }],
+    'aws-mla-56-data-layout-and-vector-stores': [{title: "规划数据湖布局并选择向量存储", label: "匹配的分区数", unit: "扫描量（MB）", min: 1, start: 6, max: 24, limit: 32}, function (x) { return x * 4; }],
+    'aws-mla-57-feature-transforms-and-parity': [{title: "保持训练和在线服务的特征转换一致", label: "线上回退值", unit: "特征偏差值", min: 0, start: 10, max: 24, limit: 1}, function (x) { return Math.abs(x - 12); }],
+    'aws-mla-58-prepare-documents-and-embeddings': [{title: "为检索和向量化准备文档", label: "相邻块之间重叠的 token 数", unit: "重复的 token 数", min: 0, start: 12, max: 48, limit: 160}, function (x) { return 8 * x; }],
+    'aws-mla-59-foundation-model-training-data': [{title: "为模型适配、预训练与蒸馏准备数据", label: "缺陷率（整数百分比）", unit: "预期缺陷记录数", min: 0, start: 4, max: 15, limit: 20}, function (x) { return 4 * x; }],
+    'aws-mla-60-data-quality-leakage-and-bias': [{title: "把关训练数据质量、泄漏与偏差", label: "切片缺失率（整数百分比）", unit: "差距（百分点）", min: 0, start: 6, max: 20, limit: 4}, function (x) { return Math.abs(x - 3); }],
+    'aws-mla-61-choose-modeling-approaches': [{title: "选择传统模型、基础模型或检索方案", label: "模型执行时间（毫秒）", unit: "总耗时（毫秒）", min: 10, start: 50, max: 120, limit: 100}, function (x) { return 35 + x; }],
+    'aws-mla-62-training-and-hyperparameter-tuning': [{title: "设定可衡量的目标，训练模型并调参", label: "试验次数", unit: "试验全部完成所需的分钟数", min: 1, start: 10, max: 24, limit: 12}, function (x) { return 3 * ((x + 3) - (x + 3) % 4) / 4; }],
+    'aws-mla-63-prompting-and-model-customization': [{title: "选择 prompt 设计或基础模型定制", label: "示范样例数", unit: "输入 token 数", min: 0, start: 3, max: 10, limit: 1200}, function (x) { return 600 + 140 * x; }],
+    'aws-mla-64-retrieval-and-embedding-optimization': [{title: "优化检索，识别各环节的失败原因", label: "候选数", unit: "检索与重排耗时（毫秒）", min: 1, start: 8, max: 30, limit: 70}, function (x) { return 30 + 2 * x; }],
+    'aws-mla-65-model-evaluation-and-registry': [{title: "评估模型并记录发布证据", label: "漏检缺陷数", unit: "按复核代价加权的成本单位数", min: 0, start: 4, max: 16, limit: 38}, function (x) { return 8 + 5 * x; }],
+    'aws-mla-66-human-and-rag-evaluation': [{title: "分开评估基础模型与检索效果", label: "40 个案例中缺乏依据的回答数", unit: "缺乏依据的回答占比（%）", min: 0, start: 3, max: 40, limit: 10}, function (x) { return 2.5 * x; }],
+    'aws-mla-67-inference-modes-and-rollouts': [{title: "选择 SageMaker AI 推理模式与安全发布方式", label: "切换的流量占比（整数百分比）", unit: "调用方实际收到金丝雀响应的请求数", min: 0, start: 5, max: 30, limit: 700}, function (x) { return 100 * x; }],
+    'aws-mla-68-foundation-model-hosting-and-capacity': [{title: "选择基础模型托管方式并规划容量", label: "活跃请求数", unit: "估算显存（GB）", min: 0, start: 8, max: 24, limit: 16}, function (x) { return 8 + 0.75 * x; }],
+    'aws-mla-69-knowledge-base-indexing-and-refresh': [{title: "配置和刷新 Bedrock 知识库", label: "变更文档的批次数", unit: "刷新完成所需的分钟数", min: 0, start: 6, max: 30, limit: 20}, function (x) { return 6 + x; }],
+    'aws-mla-70-agent-deployment-and-state': [{title: "部署 agent，明确状态与工具的边界", label: "重试等待时间（秒）", unit: "重试前的总耗时（秒）", min: 0, start: 5, max: 25, limit: 15}, function (x) { return 7 + x; }],
+    'aws-mla-71-sagemaker-pipelines-and-orchestration': [{title: "用 SageMaker Pipelines 编排可复现的机器学习流程", label: "训练时间（分钟）", unit: "关键路径耗时（分钟）", min: 1, start: 7, max: 20, limit: 15}, function (x) { return Math.max(4 + x, 6) + 2; }],
+    'aws-mla-72-release-gates-for-ml-and-ai': [{title: "安全发布模型、prompt、agent 与检索变更", label: "评测分片数", unit: "发布检查耗时（分钟）", min: 1, start: 3, max: 15, limit: 17}, function (x) { return 5 + 2 * x; }],
+    'aws-mla-73-drift-alerts-and-response': [{title: "发现数据和模型漂移并依据证据响应", label: "近期标记率（整数百分比）", unit: "变化量（百分点）", min: 0, start: 10, max: 30, limit: 5}, function (x) { return Math.abs(x - 8); }],
+    'aws-mla-74-agent-and-foundation-model-observability': [{title: "追踪基础模型与 agent 故障", label: "工具耗时（毫秒）", unit: "完成耗时（毫秒）", min: 0, start: 800, max: 5000, limit: 4500}, function (x) { return 3000 + x; }],
+    'aws-mla-75-endpoint-scaling-and-training-cost': [{title: "管理端点容量、弹性伸缩与训练成本", label: "活跃实例小时数", unit: "样例成本单位数", min: 0, start: 5, max: 25, limit: 22}, function (x) { return 4 + 1.8 * x; }],
+    'aws-mla-76-agent-token-and-vector-cost': [{title: "控制 token、agent 和向量工作负载成本", label: "agent 额外调用模型的轮数", unit: "每项任务的样例成本单位数", min: 0, start: 3, max: 18, limit: 22}, function (x) { return 4 + 3 * x; }],
+    'aws-mla-77-workload-identity-and-networking': [{title: "保护工作负载身份、密钥与网络路径", label: "获准操作数（含必需的两项）", unit: "额外获准的操作数", min: 2, start: 3, max: 16, limit: 0}, function (x) { return x - 2; }],
+    'aws-mla-78-guardrails-scans-and-audit-evidence': [{title: "应用防护措施并收集安全发布证据", label: "未解决的阻断性问题数", unit: "发布阻断项数", min: 0, start: 1, max: 12, limit: 0}, function (x) { return x; }],
+    'aws-mla-79-operate-an-existing-ml-workflow': [{title: "综合项目：发布和运维已有的机器学习与 AI 工作流", label: "未通过的必选检查数", unit: "待通过的发布检查数", min: 0, start: 2, max: 8, limit: 0}, function (x) { return x; }]
+  };
+
+  function factory(spec, measure) {
+    return function (host) {
+      var el = LF.el;
+      var state = {x: spec.start, _render: render};
+      var value = el('strong', {}, []);
+      var outcome = el('p', {role: 'status', 'aria-live': 'polite'}, [value]);
+      var control = LF.slider(state, 'x', spec.label, spec.min, spec.max, 1);
+      host.appendChild(el('div', {class: 'lf'}, [
+        el('div', {class: 'lf-head'}, [el('span', {class: 'lf-label'}, [spec.title])]),
+        el('div', {class: 'lf-body'}, [
+          el('div', {class: 'lf-ctrls'}, [control]),
+          el('div', {class: 'lf-out'}, [outcome])
+        ]),
+        el('div', {class: 'lf-cap'}, ['练习上限：' + spec.limit + ' ' + spec.unit])
+      ]));
+      render();
+
+      function render() {
+        var measured = measure(state.x);
+        value.textContent = Number(measured.toFixed(2)) + ' ' + spec.unit +
+          (measured <= spec.limit ? '（未超限）' : '（需要复核）');
+      }
+    };
+  }
+
+  var figures = {};
+  Object.keys(config).forEach(function (id) {
+    figures[id] = factory(config[id][0], config[id][1]);
+  });
+  LF.register(figures);
+}());

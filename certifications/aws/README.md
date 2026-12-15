@@ -28,6 +28,7 @@
 | 考试代码 | 认证 | 评测 | 官方指南 | 必修课程 |
 |---|---|---|---|---|
 | AIF-C01 | [AI 从业者](tracks/aif-c01.json) | 诊断测验（15 题）和全真模拟考试（65 题，90 分钟） | [AIF-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html) | 15 课 |
+| MLA-C02 | [机器学习工程师助理级](tracks/mla-c02.json) · [在线学习](https://aieng-zh.cn/certification?id=aws-mla-c02) | [诊断测验（24 题）](assessments/mla-c02/diagnostic.json) 和两套模拟考试（[卷一](assessments/mla-c02/mock-01.json)、[卷二](assessments/mla-c02/mock-02.json)，各 85 题，170 分钟） | [MLA-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html) | 35 课 |
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
@@ -43,6 +44,14 @@
 AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2026 年 12 月 13 日整理的[核验记录](research/aif-c01.md)。模拟考试时长 90 分钟，每题四个选项，65 道题都计分。正式考试则有 15 道未标明的不计分题，多选题至少有五个选项。练习正确率不能换算为官方量表分数，也不能用来预测能否通过。
 
 所有实验均离线运行。如需在真实环境中验证某项决策，请先获得沙箱使用许可，选择区域，估算并审批总成本，设置支出告警。告警不会自动限制花费。只使用不敏感的样例数据，指定清理负责人，结束后核实已删除创建的资源、索引、日志存储，并撤销了临时授权。
+
+### 机器学习工程师助理级（MLA-C02）
+
+十节共享基础课之后，25 节专属课程（55–79）覆盖数据准备、模型开发、部署与编排，以及运维与安全。最后验证已有 SageMaker AI 与 Bedrock 工作流的发布和回滚证据。配合[服务名称速查表](mla-c02-service-glossary.md)阅读[官方指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html)。
+
+英文测试版为 **85 题，170 分钟，75 美元**。指南使用 **MLA-C02**，预约表显示 **ME1-C02**。[AWS 9 月公告](https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/)称正式版计划于 **2027 年 1 月 14 日**开考，但上游核验时[预约页](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/)仍显示日期待定。预约前核实语言、日期和形式。AWS 助理级考试标准标价为 **150 美元**。
+
+先做 **24 题的诊断测验**，综合项目完成后再做**两套各 85 题、170 分钟的模拟卷**。题量和时长对应测试版，不代表正式版安排。课程多选题有**四个选项**，AWS 则有**五个或更多**。练习成绩是原始得分百分比，并非 AWS 量表分数。详见[来源与范围核验记录](research/source-verification-ledger.md#mla-c02)。
 
 ### 解决方案架构师助理级
 
