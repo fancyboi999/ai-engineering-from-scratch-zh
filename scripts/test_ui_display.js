@@ -112,6 +112,29 @@ async function main() {
       }
     }
     fixture = 'real';
+    // 浏览器真实入口：预渲染补充课只取目录；路线页不取题库，单课和测验各取一片。
+    await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: false });
+    for (const [route, selector, chunks] of [
+      ['/lessons/11-llm-engineering/14-model-context-protocol/?fromTrack=google-paa', '.sidebar-phase-nav a[href*="id=google-paa"]', 0],
+      ['/certification?id=google-paa', '#trackLessons a.cert-lesson-open', 0],
+      ['/lesson?path=certifications%2Fgoogle%2Flessons%2F31-cloud-run-deployment&track=google-paa', '.lesson-jump option', 1],
+      ['/assessment.html?id=aws-mla-c02-diagnostic', '#assessmentForm fieldset.cert-question', 1],
+    ]) {
+      const url = 'http://127.0.0.1:' + server.address().port + route;
+      await command('Page.navigate', { url });
+      let result;
+      for (let attempt = 0; attempt < 120; attempt++) {
+        result = await evaluate(`location.href === ${JSON.stringify(url)} && document.querySelector(${JSON.stringify(selector)}) &&
+          performance.getEntriesByType('resource').map(r => new URL(r.name).pathname)
+            .filter(path => /certification-(content|catalog|data)/.test(path))`);
+        if (result) break;
+        await delay(50);
+      }
+      assert.ok(result, '认证页面未加载：' + route);
+      assert.equal(result.filter(p => p === '/certification-catalog.js').length, 1, route);
+      assert.equal(result.filter(p => p.startsWith('/certification-content/')).length, chunks, route);
+      assert.equal(result.length, 1 + chunks, route);
+    }
     // Real shared header and generated glossary index, with external fonts blocked.
     for (const width of [1920, 1600, 1561, 1560, 1481, 1480, 1401, 1400, 820, 390, 320]) {
       await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });

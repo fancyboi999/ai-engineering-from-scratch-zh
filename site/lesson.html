@@ -3179,16 +3179,19 @@
         path = lessonParams.get('path') || '';
         hasTrackContext = !!(lessonParams.get('track') || lessonParams.get('fromTrack'));
       } catch (_) {}
-      if (!/^certifications\/[a-z0-9-]+\/lessons\/[a-z0-9-]+$/.test(path) && !hasTrackContext) return;
+      var needsLesson = /^certifications\/[a-z0-9-]+\/lessons\/[a-z0-9-]+$/.test(path);
+      if (!needsLesson && !hasTrackContext) return;
 
       window.__AIFS_CERTIFICATION_DATA_READY = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
         // 正式站和从仓库根目录启动的 /site/ 预览共用同一个版本键。
-        var src = '/certification-data.js?v=d054d7a59024';
+        var src = '/certification-catalog.js?v=565ceb9150c8';
         script.src = (window.location.pathname.indexOf('/site/') === 0 ? '/site' : '') + src;
         script.onload = resolve;
-        script.onerror = function () { reject(new Error('certification-data.js 加载失败')); };
+        script.onerror = function () { reject(new Error('certification-catalog.js 加载失败')); };
         document.head.appendChild(script);
+      }).then(function () {
+        if (needsLesson) return CERTIFICATIONS.loadLesson(path);
       });
     }());
   </script>
@@ -7166,7 +7169,7 @@
       }
 
       // 所有函数与模块级缓存完成初始化后再启动。只有认证课程或带认证
-      // 路线上下文的请求才加载较大的 certification-data.js。
+      // 路线上下文的请求才加载路线目录，认证课程另外只取当前一课。
       function startLesson() {
         initializeLessonData();
         buildSidebar();
