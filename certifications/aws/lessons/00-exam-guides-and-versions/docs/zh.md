@@ -52,7 +52,7 @@ aws-00-exam-guides-and-versions
 python3 code/main.py
 ```
 
-把示例中的预约代码改成 DVA-C02。恢复原值，从样例支持的语言里去掉英语。最后恢复英语，并将它标为测试版，观察哪条警告优先出现。
+在 `code/main.py` 的最后一行把预约代码改成 `DVA-C02`，保持 `record["code"]` 不变。恢复预约代码，把 `record["languages"]` 改成空列表。第三次还原英语，把指南的 `stage` 字段改成 `beta`。每次都重新运行，再同时指定旧预约代码和测试版指南，观察先出现哪条提示。
 
 实验只在本地运行。除了现有示例，再设计一个反例。动手前写下输入、预期结果和理由。对照运行结果，判断差异究竟来自自己的推理错误，还是简化模型漏掉了一种情况。
 
@@ -73,7 +73,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-示例输出 `edition and language match`。旧版本会得到 `wrong guide edition`，它比测试版提示优先。样例中的语言列表不代表 DVA-C03 实际提供的全部语言。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
+示例输出 `edition and language match`。版本不符时返回 `wrong guide edition`，语言不在列表中时返回 `check language availability`。两者都匹配后，测试版才会提示 `confirm beta booking details`。样例中的语言列表不代表 DVA-C03 实际提供的全部语言。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
 
 ## 综合项目关联
 

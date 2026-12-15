@@ -48,7 +48,7 @@ aws-02-accounts-and-regions
 python3 code/main.py
 ```
 
-保持区域和可用区不变，将示例账户改为 `unknown`。恢复 `lab`，尝试区域 `west`；再回到 `east`，把可用区改为 `west-a`。向清单新增一个允许使用的可用区，用断言核对完整路径。
+在 `check_location` 的调用中，先把账户从 `lab` 改为 `unknown`。恢复 `lab` 后，把区域改为 `west`；再回到 `east`，把可用区改为 `west-a`。每次只改调用参数，不改清单。最后把 `east-c` 加入 `inventory["lab"]["east"]`，用断言核对完整路径。
 
 实验只在本地运行。除了现有示例，再设计一个反例。动手前写下输入、预期结果和理由。对照运行结果，判断差异究竟来自自己的推理错误，还是简化模型漏掉了一种情况。
 
@@ -69,7 +69,7 @@ python3 code/main.py
 python3 -m unittest discover -s code/tests -v
 ```
 
-随课示例输出 `approved fixture location`。三个反例分别在账户、区域和可用区检查时终止。结果不能用于验证真实的资源名或配置。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
+随课示例输出 `approved fixture location`。三个反例应依次返回 `unapproved account`、`unapproved region` 和 `unapproved zone`。结果不能用于验证真实的资源名或配置。如果初始结果不符，先恢复样例数据，再逐个字段修改、比较。重跑你设计的反例，完成本课测验。写下最容易选错的一项，简要说明错在哪里。
 
 ## 综合项目关联
 

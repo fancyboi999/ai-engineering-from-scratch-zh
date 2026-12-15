@@ -16,9 +16,9 @@
 
 ## 如何做决策
 
-本课依据上游于 2026 年 12 月 13 日核验的 [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html)（PDF 1.6 版）编写。本课程由社区独立制作，与 AWS 无隶属关系，也未获其背书、赞助或授权。课程不颁发认证证书，也不保证通过考试。
+本课依据上游于 2026 年 12 月 13 日核验的 [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html)编写。本课程由社区独立制作，与 AWS 无隶属关系，也未获其背书、赞助或授权。课程不颁发认证证书，也不保证通过考试。
 
-上游于 2026 年 12 月 13 日核验了官方 [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html)。网页版使用考试代码 DOP-C02，对应的[带版本号的 PDF](https://d1.awsstatic.com/training-and-certification/docs-devops-pro/AWS-Certified-DevOps-Engineer-Professional_Exam-Guide.pdf) 标注为 1.6 版。正式考试 180 分钟，共 75 题，其中 65 题计分，另有 10 题不计分且不做标记。未计入当地调整的费用为 300 美元，换算分数范围为 100 至 1,000 分，最低及格分数为 750。诊断测验和模拟考试提供原始分数，不换算为 AWS 分数。AWS 建议考生至少有两年 AWS 环境配置与运维经验，并具备软件开发生命周期（SDLC）和脚本编写经验。
+考试代码为 DOP-C02，[带版本号的 PDF](https://d1.awsstatic.com/training-and-certification/docs-devops-pro/AWS-Certified-DevOps-Engineer-Professional_Exam-Guide.pdf) 标注为 1.6 版。正式考试 180 分钟，共 75 题，其中 65 题计分，另有 10 题不计分且不做标记。基础费用为 300 美元，实际价格视当地调整而定，换算分数范围为 100 至 1,000 分，最低及格分数为 750。诊断测验和模拟考试提供原始分数，不换算为 AWS 分数。AWS 建议考生至少有两年 AWS 环境配置与运维经验，并具备软件开发生命周期（SDLC）和脚本编写经验。
 
 选服务前先读约束：什么会触发操作，涉及哪些账户和区域，允许的恢复时间和数据损失是多少，什么证据能证明操作有效。即使两个方案在技术上都可行，「运维开销最小」也可能改变答案。首次限时模拟时，每题可安排约 2 分 24 秒；标记拿不准的题目，留出复查时间。
 
