@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [102](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models&track=google-devops)
+**前置要求：** [102](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F102-release-apps-infrastructure-and-models&track=google-devops)
 **预计时间：** ~50 分钟
 
 ## 学习目标
@@ -46,7 +46,7 @@ google-103-error-budget
 
 ## 交付产物
 
-先复制一份[评审材料样例](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/google/lessons/103-manage-service-reliability/outputs/review.json)，再编辑副本。附上一份简短的决策记录，写清看到了什么证据、做了什么决定、下一步由谁负责、如何验证结果。模拟结果不能代替真实运行中的证据。
+先复制一份[评审材料样例](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/103-manage-service-reliability/outputs/review.json)，再编辑副本。附上一份简短的决策记录，写清看到了什么证据、做了什么决定、下一步由谁负责、如何验证结果。模拟结果不能代替真实运行中的证据。
 
 ## 验证
 
@@ -62,7 +62,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-把这份材料带到 [DevOps 发布综合项目](https://aiengineeringfromscratch.com/lesson?path=certifications%2Fgoogle%2Flessons%2F119-devops-release-capstone&track=google-devops)中。保留练习里的证据和反例，方便最终评审人员区分哪些控制措施已经验证，哪些尚未测试。
+把这份材料带到 [DevOps 发布综合项目](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F119-devops-release-capstone&track=google-devops)中。保留练习里的证据和反例，方便最终评审人员区分哪些控制措施已经验证，哪些尚未测试。
 
 ## 官方资料
 
