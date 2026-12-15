@@ -20,7 +20,7 @@
     { href: 'roadmap.html', label: '进度', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' }
   ];
   var NARRATION_VERSION = '20261021a';
-  var THEME_MENU_VERSION = '20261030a';
+  var THEME_MENU_VERSION = '20261215a';
   var STAR_NUDGE_VERSION = '20261103a';
   var HEADER_BASE = document.currentScript && document.currentScript.src
     ? new URL('.', document.currentScript.src).href
@@ -269,6 +269,7 @@
       try {
         var params = new URLSearchParams(location.search);
         var lessonPath = params.get('path') || '';
+        if (params.has('learningPath')) target = 'learning-paths.html';
         if (params.has('track') || params.has('fromTrack') || lessonPath.indexOf('certifications/') === 0) {
           target = 'certifications.html';
         }
@@ -316,11 +317,33 @@
     var routeLinks = Array.prototype.filter.call(nav.children, function (child) {
       return child.tagName === 'A';
     });
+    var groups = [
+      ['learn', '学习', 'how-to-learn catalog learning-paths index prereqs projects practice interviews certifications'],
+      ['reference', '查阅', 'skills manuals cheatsheets inside-an-ai-agent glossary landscape free-credits'],
+      ['yours', '我的学习', 'highlights'],
+      ['more', '更多', 'about']
+    ];
+    var sections = groups.map(function (group) {
+      var section = document.createElement('div');
+      section.className = 'header-nav-' + group[0];
+      section.setAttribute('role', 'group');
+      section.setAttribute('aria-label', group[1]);
+      var heading = document.createElement('span');
+      heading.className = 'header-nav-group';
+      heading.textContent = group[1];
+      section.appendChild(heading);
+      nav.appendChild(section);
+      return section;
+    });
     routeLinks.forEach(function (link) {
+      if (link.classList.contains('header-github')) return;
+      var key = link.getAttribute('data-header-page') || pageFile(link.href).replace(/\.html$/, '');
+      var group = groups.findIndex(function (row) { return row[2].split(' ').includes(key); });
+      sections[group < 0 ? 3 : group].appendChild(link);
       if (!link.hasAttribute('data-header-priority')) return;
       var target = pageFile(link.href);
       var marker = document.createComment('header-priority-' + target);
-      nav.insertBefore(marker, link);
+      link.parentNode.insertBefore(marker, link);
       priorityEntries.push({ link: link, marker: marker });
     });
 
@@ -372,7 +395,7 @@
       for (var i = 0; i < priorityEntries.length; i++) {
         var entry = priorityEntries[i];
         if (i < limit) priorityNav.appendChild(entry.link);
-        else nav.insertBefore(entry.link, entry.marker.nextSibling);
+        else entry.marker.parentNode.insertBefore(entry.link, entry.marker.nextSibling);
       }
       priorityNav.hidden = priorityEntries.length === 0;
     }
@@ -380,7 +403,7 @@
     function restorePriorityLinks() {
       for (var i = 0; i < priorityEntries.length; i++) {
         var entry = priorityEntries[i];
-        nav.insertBefore(entry.link, entry.marker.nextSibling);
+        entry.marker.parentNode.insertBefore(entry.link, entry.marker.nextSibling);
       }
       priorityNav.hidden = true;
     }
@@ -391,6 +414,7 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
       nav.hidden = !open;
+      if (open) nav.scrollTop = 0;
       if (restoreFocus && !open) toggle.focus();
     }
 
@@ -424,6 +448,9 @@
         event.preventDefault();
         setOpen(false, true);
       }
+    });
+    document.addEventListener('focusin', function (event) {
+      if (open && !header.contains(event.target) && !event.target.closest('#aifsThemeMenu')) setOpen(false, false);
     });
     document.addEventListener('aifs:overlayopen', function (event) {
       if (open && event.detail && event.detail.source === 'palette') setOpen(false, false);

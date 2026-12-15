@@ -1,6 +1,7 @@
 (function () {
   var root = document.documentElement;
-  var stored = localStorage.getItem('theme');
+  var stored;
+  try { stored = localStorage.getItem('theme'); } catch (_) {}
   if (stored) {
     root.setAttribute('data-theme', stored);
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -13,6 +14,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     populateCurriculumSummary();
+    initPhaseFilters();
     renderPhases();
     initStaggerIndex();
     initModal();
@@ -26,10 +28,10 @@
       return total + (Array.isArray(phase.lessons) ? phase.lessons.length : 0);
     }, 0);
     var values = {
-      mastheadLessonCount: lessonTotal + ' lessons',
-      mastheadPhaseCount: PHASES.length + ' phases',
-      prefaceLessonCount: lessonTotal + ' lessons',
-      prefacePhaseCount: PHASES.length + ' phases'
+      mastheadLessonCount: lessonTotal + ' 节课',
+      mastheadPhaseCount: PHASES.length + ' 个阶段',
+      prefaceLessonCount: lessonTotal + ' 节课',
+      prefacePhaseCount: PHASES.length + ' 个阶段'
     };
     Object.keys(values).forEach(function (id) {
       var target = document.getElementById(id);
@@ -51,18 +53,46 @@
       var current = root.getAttribute('data-theme');
       var next = current === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
+      try { localStorage.setItem('theme', next); } catch (_) {}
       updateThemeIcon();
     });
     updateThemeIcon();
+  }
+
+  var activePhases = null;
+  function applyPhaseFilters() {
+    if (!activePhases) return;
+    document.querySelectorAll('#phasesGrid .phase-card').forEach(function (card) {
+      card.hidden = !activePhases.includes(String(PHASES[card.dataset.phase].id));
+    });
+  }
+  function initPhaseFilters() {
+    var filters = document.querySelector('.phase-filters');
+    if (!filters || typeof PHASES === 'undefined' || !PHASES.length) return;
+    filters.hidden = false;
+    filters.addEventListener('click', function (event) {
+      var active = event.target.closest('button[data-phases]');
+      if (!active) return;
+      filters.querySelectorAll('button').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button === active));
+      });
+      activePhases = active.dataset.phases === 'all' ? null : active.dataset.phases.split(' ');
+      renderPhases();
+    });
   }
 
   function renderPhases() {
     var grid = document.getElementById('phasesGrid');
     if (!grid) return;
     var hasProgress = !!window.AIFSProgress;
+    var completed = hasProgress && window.AIFSProgress.completedLessonPaths
+      ? new Set(window.AIFSProgress.completedLessonPaths()) : null;
     var html = '';
     var nextMarked = false;
+    if (typeof PHASES === 'undefined' || !PHASES.length) {
+      grid.innerHTML = '<p>未能加载阶段，<a href="catalog.html">请打开课程表</a>。</p>';
+      return;
+    }
     grid.classList.add('phase-cards');
     for (var i = 0; i < PHASES.length; i++) {
       var p = PHASES[i];
@@ -71,7 +101,7 @@
       for (var j = 0; j < p.lessons.length; j++) {
         if (hasProgress && p.lessons[j].url) {
           var lp = window.AIFSProgress.extractPath(p.lessons[j].url);
-          if (lp && window.AIFSProgress.isLessonComplete(lp)) done++;
+          if (lp && (completed ? completed.has(lp) : window.AIFSProgress.isLessonComplete(lp))) done++;
         }
       }
       var count = done > 0 ? done + ' / ' + total : total + ' 节课';
@@ -98,6 +128,7 @@
       html += '</div>';
     }
     grid.innerHTML = html;
+    applyPhaseFilters();
 
     // Re-apply per-row stagger delays for the freshly created rows.
     initStaggerIndex();
@@ -297,6 +328,8 @@
     if (searchWrap) searchWrap.hidden = !p.lessons || p.lessons.length === 0;
 
     var hasProgress = !!window.AIFSProgress;
+    var completed = hasProgress && window.AIFSProgress.completedLessonPaths
+      ? new Set(window.AIFSProgress.completedLessonPaths()) : null;
     var userDone = 0;
     var html = '';
     var searchInput = document.getElementById('modalSearch');
@@ -306,7 +339,7 @@
       var l = p.lessons[i];
       var pathMatch = l.url ? l.url.match(/(phases\/[^/]+\/[^/]+)\/?$/) : null;
       var lessonPath = pathMatch ? pathMatch[1] : '';
-      var userComplete = hasProgress && lessonPath && window.AIFSProgress.isLessonComplete(lessonPath);
+      var userComplete = hasProgress && lessonPath && (completed ? completed.has(lessonPath) : window.AIFSProgress.isLessonComplete(lessonPath));
       if (userComplete) userDone++;
       if (query && (l.name || "").toLowerCase().indexOf(query) === -1) continue;
 
@@ -329,7 +362,7 @@
 
       var toggleHtml = '';
       if (hasProgress && canOpen) {
-        toggleHtml = '<button type="button" class="modal-lesson-toggle' + (userComplete ? ' done' : '') + '" data-path="' + lessonPath + '" title="' + (userComplete ? '标记为未完成' : '标记为已完成') + '" aria-label="' + (userComplete ? '标记为未完成' : '标记为已完成') + '"><span class="modal-lesson-check" aria-hidden="true">' + (userComplete ? '✓' : '') + '</span><span class="modal-lesson-toggle-label">' + (userComplete ? '已完成' : '标记完成') + '</span></button>';
+        toggleHtml = '<button type="button" class="modal-lesson-toggle' + (userComplete ? ' done' : '') + '" data-path="' + lessonPath + '" aria-pressed="' + userComplete + '" title="' + (userComplete ? '标记为未完成' : '标记为已完成') + '" aria-label="' + (userComplete ? '标记为未完成' : '标记为已完成') + '"><span class="modal-lesson-check" aria-hidden="true">' + (userComplete ? '✓' : '') + '</span><span class="modal-lesson-toggle-label">' + (userComplete ? '已完成' : '标记完成') + '</span></button>';
       }
       html += toggleHtml;
       html += '</div>';
@@ -347,11 +380,11 @@
         e.stopPropagation();
         var path = this.getAttribute('data-path');
         if (!path || !window.AIFSProgress) return;
-        if (window.AIFSProgress.isLessonComplete(path)) {
-          window.AIFSProgress.unmarkLessonComplete(path);
-        } else {
-          window.AIFSProgress.markLessonComplete(path);
-        }
+        var saved = this.getAttribute('aria-pressed') === 'true'
+          ? window.AIFSProgress.unmarkLessonComplete(path)
+          : window.AIFSProgress.markLessonComplete(path);
+        var status = document.getElementById('modalSaveStatus');
+        if (status) status.textContent = saved === false ? '进度未能保存，请检查浏览器存储权限。' : '进度已保存在浏览器本地。';
       });
     }
 

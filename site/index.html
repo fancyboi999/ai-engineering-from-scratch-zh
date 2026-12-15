@@ -73,6 +73,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261126a">
+  <link rel="stylesheet" href="course-home.css?v=20261215a">
   <link rel="stylesheet" href="next-step.css?v=a7a40c433bd4">
   <style>
     .manual-masthead {
@@ -1940,7 +1941,7 @@
       <p class="masthead-install-caption reveal" style="--stagger-delay: 160ms;">让 agent 成为你的导师：先做水平诊断，再生成个性化路线，并在终端中互动授课。<a href="skills.html">了解运作方式 <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section class="colophon container" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
+    <section class="colophon container course-sampler" id="what-is-ai-engineering" aria-labelledby="whatIsAiEngineeringTitle">
       <div class="colophon-grid">
         <h2 class="stat-block-title" id="whatIsAiEngineeringTitle">什么是 AI 工程？</h2>
         <div>
@@ -1948,6 +1949,65 @@
           <p id="course-facts">课程信息。课程数：<span data-fact="lessons">542</span>。阶段数：<span data-fact="phases">20</span>。编程语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。许可证：<span data-fact="license">MIT</span>。价格：免费，没有付费墙，也不用注册。课程最后更新：<span data-fact="updated">2026 年 12 月 15 日</span>。</p>
         </div>
       </div>
+      <figure class="descent" data-descent aria-labelledby="descentTitle">
+        <div class="descent-plot">
+          <svg viewBox="0 0 620 355" role="img" aria-labelledby="surfaceTitle surfaceDesc" focusable="false">
+            <title id="surfaceTitle">损失曲面上的梯度下降</title>
+            <desc id="surfaceDesc">高度表示模型取两种权重值时的误差。橙色圆点标出两项权重逐步更新的位置，最低点误差为零。</desc>
+            <defs>
+              <radialGradient id="bead" cx=".34" cy=".25" r=".8"><stop stop-color="#ffb56e"/><stop offset=".43" stop-color="#ff6327"/><stop offset="1" stop-color="#da3610"/></radialGradient>
+              <linearGradient id="terrain" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="300">
+                <stop stop-color="var(--bg)"/><stop offset="1" stop-color="var(--mesh-fill)"/>
+              </linearGradient>
+              <path id="descentPath" data-trajectory/>
+            </defs>
+            <g aria-hidden="true" class="descent-axes">
+              <path d="M34 190V63m-4 6 4-7 4 7M34 190l360 86 191-125m-551 39L224 65l360 86" stroke-dasharray="3 5"/>
+              <path d="M34 190l360 86 191-125" transform="translate(0 51)"/>
+              <path d="M34 190v51m360 35v51m191-176v51" stroke-dasharray="3 4"/>
+            </g>
+            <g data-mesh stroke-width=".93" stroke-linejoin="round" fill="url(#terrain)"></g>
+            <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <use href="#descentPath" stroke="var(--bg)" stroke-width="6"/>
+              <use href="#descentPath" stroke="var(--trace)" stroke-width="2.8"/>
+            </g>
+            <g data-dots fill="var(--trace)" stroke="var(--bg)" stroke-width="1.4"></g>
+            <g class="descent-notes" aria-hidden="true">
+              <path d="M141 34l24-23h38M338 263v59h-45"/>
+              <text x="213" y="17">起点</text>
+              <text x="282" y="328" text-anchor="end">最低点</text>
+            </g>
+            <g data-marker fill="url(#bead)" stroke="var(--bg)" stroke-width="2.5"><circle r="11"/></g>
+          </svg>
+          <div class="descent-loss">损失 <span data-loss></span></div>
+        </div>
+        <figcaption>
+          <div class="descent-heading">
+            <a id="descentTitle" href="/lessons/01-math-foundations/08-optimization/"><span>图 01</span> 梯度下降 <svg viewBox="0 0 16 16" width="14" height="14" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9"/></svg></a>
+            <label>学习率
+              <select aria-label="学习率">
+                <option value="0.08" data-hint="步子小，损失降得慢。试试学习率 0.30，比较第 10 步的结果。">0.08</option>
+                <option value="0.30" data-hint="点播放，看看模型怎样调整两个权重，让误差逐步减小。" selected>0.30</option>
+                <option value="1.50" data-hint="步子过大，越过了最低点。注意第 4 步的损失反而升高了。">1.50</option>
+              </select>
+            </label>
+          </div>
+          <div class="descent-controls" hidden>
+            <button type="button" data-play aria-label="播放梯度下降">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path class="descent-play" d="M5 3v14l12-7z"/>
+                <path class="descent-pause" d="M5 4h3.5v12H5zM12 4h3.5v12H12z"/>
+              </svg>
+            </button>
+            <input type="range" min="0" max="10" value="3" step="1" aria-label="梯度下降步数">
+            <span class="descent-index" aria-hidden="true">步数 <span data-index>3</span>/10</span>
+            <button type="button" data-reset aria-label="回到起点" title="回到起点">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1 5m-1-10v5h5"/></svg>
+            </button>
+          </div>
+          <p class="descent-hint" data-explain aria-live="polite">点播放，看看模型怎样调整两个权重，让误差逐步减小。</p>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">
@@ -1990,7 +2050,16 @@
     <section class="toc container" id="contents">
       <div class="toc-title reveal reveal--left">课程 · 20 个阶段 · 542 节课</div>
       <div class="toc-subtitle reveal" style="--stagger-delay: 80ms;">点开任意阶段查看它的课程。每节课在数学、代码、测试都写完后才会发布。</div>
+      <div class="phase-filters" role="group" aria-label="筛选课程" hidden>
+        <button type="button" data-phases="all" aria-pressed="true">全部阶段</button>
+        <button type="button" data-phases="0 1 2" aria-pressed="false">基础</button>
+        <button type="button" data-phases="3 4 5 6 7 8 9" aria-pressed="false">深度学习</button>
+        <button type="button" data-phases="10 11 12" aria-pressed="false">语言模型</button>
+        <button type="button" data-phases="13 14 15 16" aria-pressed="false">Agent</button>
+        <button type="button" data-phases="17 18 19" aria-pressed="false">生产实践</button>
+      </div>
       <div class="toc-list" id="phasesGrid"></div>
+      <noscript><a href="catalog.html">浏览课程表中的全部课程</a></noscript>
     </section>
 
     <section class="stat-block lesson-loop container" aria-labelledby="lessonLoopTitle">
@@ -2179,11 +2248,11 @@
     <section class="cert-spotlight container" id="certifications" aria-labelledby="certSpotlightTitle">
       <div class="cert-spotlight-card reveal">
         <div>
-          <div class="cert-spotlight-eyebrow">CLAUDE 认证 · 独立备考</div>
+          <div class="cert-spotlight-eyebrow">云与 AI 认证 · 独立备考</div>
           <h2 id="certSpotlightTitle">用真实系统训练认证决策</h2>
-          <p>四条 Claude 认证路线，仍然是这套课程的学法：逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
-          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong>4</strong> 条路线</span><span><strong>33</strong> 节认证课</span><span><strong>295</strong> 道原创评估题</span></p>
-          <p><small>不隶属于 Anthropic，不颁发证书，也不保证通过。</small></p>
+          <p>选择 AWS、Google Cloud 或 Claude 等认证路线，逐步理解、运行实验、交付可检查产物，再用诊断和限时模拟题找出薄弱决策。</p>
+          <p class="cert-spotlight-proof" aria-label="认证课程覆盖"><span><strong data-cert-stat="tracks">23</strong> 条路线</span><span><strong data-cert-stat="lessons">345</strong> 节认证课</span><span><strong data-cert-stat="questions">2143</strong> 道原创评估题</span></p>
+          <p><small>与各认证机构无隶属关系，不颁发证书，也不保证通过。</small></p>
         </div>
         <div class="cert-spotlight-actions">
           <a class="masthead-btn masthead-btn--primary" href="certifications.html">查看认证路线</a>
@@ -2251,7 +2320,7 @@
         <div class="modal-search-wrap" id="modalSearchWrap"><label for="modalSearch" class="modal-search-label">搜索本阶段课程</label><input class="modal-search" id="modalSearch" type="search" placeholder="输入课程名称" autocomplete="off"></div>
       <div class="modal-lessons" id="modalLessons"></div>
         <div class="modal-footer">
-          <span class="modal-footer-note">进度保存在浏览器本地，可导出/导入 JSON 跨设备同步</span>
+          <span class="modal-footer-note" id="modalSaveStatus" role="status">进度保存在浏览器本地，可导出/导入 JSON 跨设备同步</span>
           <button class="modal-export" id="modalExport" type="button">导出进度</button>
           <button class="modal-import" id="modalImport" type="button">导入进度</button>
           <input type="file" id="modalImportFile" accept="application/json,.json" style="display:none;">
@@ -2351,10 +2420,14 @@
       }
 
       syncStartLink();
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) syncStartLink();
+      });
       if (window.AIFSProgress) window.AIFSProgress.onChange(syncStartLink);
       if (window.AIFSNextStep) window.AIFSNextStep.render(document.getElementById('homeNextStep'), { onRender: syncStartLink });
     })();
   </script>
+  <script src="descent.js?v=20261215a" defer></script>
   <script src="reminder.js?v=20260709a"></script>
   <script src="header.js?v=20261126a" defer></script>
   <script src="cmdpalette.js?v=f0d77e612e0a" defer></script>

@@ -533,7 +533,7 @@
   }
 
   // ── Render results ───────────────────────────────────────────────────
-  function renderResults(results, keepActive) {
+  function renderResults(results, keepActive, finished) {
     var list = _listEl();
     if (!list) return;
     var previous = keepActive && _activeIdx >= 0 ? list.querySelectorAll('.cp-item')[_activeIdx] : null;
@@ -542,31 +542,21 @@
     var query = (_inputEl() ? _inputEl().value : '').trim();
 
     if (!query) {
-      var inventory = buildIndex();
-      var lessonCount = inventory.filter(function (item) { return item.kind === 'lesson'; }).length;
-      var certificationLessonCount = inventory.filter(function (item) { return item.kind === 'certification-lesson'; }).length;
-      var learningPathCount = inventory.filter(function (item) { return item.kind === 'learning-path'; }).length;
-      var artifactCount = inventory.filter(function (item) { return item.kind === 'artifact'; }).length;
-      var glossaryCount = inventory.filter(function (item) { return item.kind === 'glossary'; }).length;
-      var inventoryParts = [lessonCount + ' 节主课程'];
-      if (certificationLessonCount) {
-        inventoryParts.push(certificationLessonCount + ' 节认证课程');
-      }
-      inventoryParts.push(artifactCount + ' 项产出');
-      inventoryParts.push(glossaryCount + ' 个术语');
-      list.innerHTML =
-        '<li class="cp-empty" role="option" aria-disabled="true">' +
-        '可搜索：' + inventoryParts.join('、') +
-        '</li>';
-      _activeIdx = -1;
-      _clearActiveDescendant();
-      return;
+      results = [
+        { name: '浏览课程目录', url: '/catalog.html', pageType: '课程' },
+        { name: '选择学习路径', url: '/learning-paths.html', pageType: '路径' },
+        { name: '练一道 Python 题', url: '/practice', pageType: 'Practice' },
+        { name: '动手做项目', url: '/projects.html', pageType: '项目' },
+        { name: '准备面试', url: '/interviews', pageType: '面试' },
+        { name: '查询术语', url: '/glossary.html', pageType: '参考' },
+        { name: '打开我的高亮', url: '/highlights.html', pageType: '收藏' }
+      ].map(function (item) { return Object.assign({ kind: 'page' }, item); });
     }
 
     if (results.length === 0) {
       list.innerHTML =
         '<li class="cp-empty" role="option" aria-disabled="true">' +
-        '没有找到与 <em>' + escHtml(query) + '</em> 匹配的结果' +
+        (finished ? '没有找到与 <em>' + escHtml(query) + '</em> 匹配的结果' : '正在搜索课程…') +
         '</li>';
       _activeIdx = -1;
       _clearActiveDescendant();
@@ -776,7 +766,10 @@
   function searchPages(query) {
     _pageQuery = query;
     if (!query.trim()) return;
-    function isCurrent() { return _pageQuery === query; }
+    function isCurrent() { return _pageQuery === query && _isOpen; }
+    function finishEmptySearch() {
+      if (isCurrent() && !_listEl().querySelector('.cp-item')) renderResults([], false, true);
+    }
     loadPagefind().then(function (pagefind) {
       if (!pagefind || !isCurrent()) return null;
       return pagefind.debouncedSearch(query, {}, 160);
@@ -787,9 +780,10 @@
         return { local: local, pages: pages };
       });
     }).then(function (merged) {
-      if (!merged || !merged.pages.length || !isCurrent() || !_isOpen) return;
+      if (!isCurrent()) return;
+      if (!merged || !merged.pages.length) return finishEmptySearch();
       renderResults(mergePages(merged.local, merged.pages, PAGE_RESULTS), true);
-    }).catch(function () {});
+    }).catch(finishEmptySearch);
   }
 
   // ── Event handlers ───────────────────────────────────────────────────
@@ -816,7 +810,7 @@
       case 'ArrowUp':
         e.preventDefault();
         if (!count) return;
-        _activeIdx = (_activeIdx - 1 + count) % count;
+        _activeIdx = _activeIdx < 0 ? count - 1 : (_activeIdx - 1 + count) % count;
         _updateActive(items);
         break;
 
