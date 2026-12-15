@@ -73,7 +73,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[容器发布检查清单模板](../outputs/container-release-checklist.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[容器发布检查清单模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/144-container-images-and-orchestration/outputs/container-release-checklist.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 仓库、不可变标签和已部署摘要
 - 生命周期策略规则与保留的镜像

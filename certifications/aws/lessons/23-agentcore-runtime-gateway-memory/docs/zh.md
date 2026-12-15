@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [03](../../03-iam-and-temporary-credentials/docs/zh.md)、[20](../../20-strands-agents-and-agent-squad/docs/zh.md)、[22](../../22-mcp-servers-on-lambda-and-ecs/docs/zh.md)
+**前置要求：** [03](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials)、[20](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad)、[22](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F22-mcp-servers-on-lambda-and-ecs)
 **预计时间：** 约 70 分钟
 
 ## 学习目标
@@ -59,7 +59,7 @@ aws-23-agentcore-runtime-gateway-memory
 
 ## 交付产物
 
-从 [`outputs/agentcore-plan.json`](../outputs/agentcore-plan.json) 开始。其中描述了 Runtime 会话策略、Gateway 目标和授权、Memory 策略与命名空间，以及可观测性配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/agentcore-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/23-agentcore-runtime-gateway-memory/outputs/agentcore-plan.json) 开始。其中描述了 Runtime 会话策略、Gateway 目标和授权、Memory 策略与命名空间，以及可观测性配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -75,7 +75,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)按照这份计划部署。真实环境操作可选，需要先设预算；离线检查则必须完成。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)按照这份计划部署。真实环境操作可选，需要先设预算；离线检查则必须完成。
 
 ## 官方资料
 

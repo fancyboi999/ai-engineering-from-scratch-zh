@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [仓库指令、技能、钩子与 Agents CLI](../../24-repository-instructions-and-reusable-skills/docs/zh.md)
+**前置要求：** [仓库指令、技能、钩子与 Agents CLI](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F24-repository-instructions-and-reusable-skills)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -67,7 +67,7 @@ google-25-mcp-contract
 
 ## 交付产物
 
-[`outputs/mcp-tool-catalog.json`](../outputs/mcp-tool-catalog.json) 列出用于故障分流和创建工单的四个工具，明确输入结构、幂等要求、OAuth 2.0 权限和结构化错误码。
+[`outputs/mcp-tool-catalog.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/25-mcp-tool-contracts/outputs/mcp-tool-catalog.json) 列出用于故障分流和创建工单的四个工具，明确输入结构、幂等要求、OAuth 2.0 权限和结构化错误码。
 
 ## 验证
 

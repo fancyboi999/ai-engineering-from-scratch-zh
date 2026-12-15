@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [17](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)、[20](../../20-strands-agents-and-agent-squad/docs/zh.md)、[35](../../35-genai-evaluation-systems/docs/zh.md)
+**前置要求：** [17](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)、[20](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad)、[35](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F35-genai-evaluation-systems)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -21,7 +21,7 @@
 
 ## RAG 分层
 
-**检索。** 衡量是否找回了正确段落。像[第 17 课](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)那样对照标注的相关块计算命中率和前 k 召回率，也可以在 Bedrock RAG 评测作业中用模型评委衡量上下文相关性和覆盖度。
+**检索。** 衡量是否找回了正确段落。像[第 17 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)那样对照标注的相关块计算命中率和前 k 召回率，也可以在 Bedrock RAG 评测作业中用模型评委衡量上下文相关性和覆盖度。
 
 **生成。** 给定检索结果，衡量忠实度（不提出超出上下文的主张）、相对参考答案的正确性、完整性，以及引用精确率和覆盖率。
 
@@ -71,7 +71,7 @@ aws-36-rag-and-agent-evaluation
 
 ## 交付产物
 
-从 [`outputs/agent-eval-suite.json`](../outputs/agent-eval-suite.json) 开始。其中记录了各个场景的预期轨迹、实际运行和分层得分。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/agent-eval-suite.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/36-rag-and-agent-evaluation/outputs/agent-eval-suite.json) 开始。其中记录了各个场景的预期轨迹、实际运行和分层得分。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -87,7 +87,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的评测套件遵循这种格式。每个工具至少对应一个场景，还要有一个拒答场景。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的评测套件遵循这种格式。每个工具至少对应一个场景，还要有一个拒答场景。
 
 ## 官方资料
 

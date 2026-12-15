@@ -75,7 +75,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[测试证据记录模板](../outputs/test-evidence-log.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[测试证据记录模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/143-tests-events-and-ai-assisted-development/outputs/test-evidence-log.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 各样例文件、模拟的事件源和已检查的字段路径
 - 每个测试的层级和替换的组件

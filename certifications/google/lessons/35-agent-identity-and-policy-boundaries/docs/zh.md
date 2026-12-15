@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [延迟、成本、上下文缓存与发布控制](../../34-latency-cost-and-rollout-controls/docs/zh.md)
+**前置要求：** [延迟、成本、上下文缓存与发布控制](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F34-latency-cost-and-rollout-controls)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -55,7 +55,7 @@ google-35-identity-pab
 
 ## 交付产物
 
-[`outputs/identity-boundary-policy.json`](../outputs/identity-boundary-policy.json) 声明了 Agent Identity、按资源限定的 IAM 角色、PAB 绑定、VPC-SC 保护的服务及权限交集设置。
+[`outputs/identity-boundary-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/35-agent-identity-and-policy-boundaries/outputs/identity-boundary-policy.json) 声明了 Agent Identity、按资源限定的 IAM 角色、PAB 绑定、VPC-SC 保护的服务及权限交集设置。
 
 ## 验证
 

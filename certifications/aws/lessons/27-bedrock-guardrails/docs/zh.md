@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[19](../../19-prompt-management-and-governance/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[19](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance)
 **预计时间：** 约 65 分钟
 
 ## 学习目标
@@ -69,7 +69,7 @@ aws-27-bedrock-guardrails
 
 ## 交付产物
 
-从 [`outputs/guardrail-config.json`](../outputs/guardrail-config.json) 开始。其中包含防护策略、生产版本，以及已标注的放行与拦截样例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/guardrail-config.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/27-bedrock-guardrails/outputs/guardrail-config.json) 开始。其中包含防护策略、生产版本，以及已标注的放行与拦截样例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -85,7 +85,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 在每轮用户输入和每次回答上应用这套防护，并报告拦截率与误拦率。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 在每轮用户输入和每次回答上应用这套防护，并报告拦截率与误拦率。
 
 ## 官方资料
 

@@ -62,7 +62,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/183-schema-evolution-and-lineage-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/183-schema-evolution-and-lineage/outputs/decision-record.md)复制到 `learning-artifacts/aws/183-schema-evolution-and-lineage-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 记录新旧两份契约、有风险的读取程序、一个历史读取样例、迁移负责人和回滚链接，并为一个派生版本列出带有版本标识的数据源。
 

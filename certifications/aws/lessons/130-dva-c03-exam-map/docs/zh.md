@@ -71,7 +71,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[DVA-C03 分领域学习计划模板](../outputs/domain-study-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[DVA-C03 分领域学习计划模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/130-dva-c03-exam-map/outputs/domain-study-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 核对过的考试代码、指南网址和日期
 - 每周学习时长及脚本给出的分配结果

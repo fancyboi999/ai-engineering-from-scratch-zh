@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [用 SLO 和恢复演练运维云服务](../../65-reliability-and-operations/)
+**前置要求：** [用 SLO 和恢复演练运维云服务](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F65-reliability-and-operations)
 **预计时间：** ~60 分钟
 
 ## 学习目标

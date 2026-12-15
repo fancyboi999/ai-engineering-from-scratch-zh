@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [24](../../24-fm-api-integration-patterns/docs/zh.md)、[25](../../25-model-deployment-and-capacity/docs/zh.md)、[32](../../32-token-and-cost-optimization/docs/zh.md)
+**前置要求：** [24](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)、[25](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F25-model-deployment-and-capacity)、[32](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -17,16 +17,16 @@
 
 ## 核心概念
 
-任务 4.2 讲如何优化应用性能。生成式 AI 请求的关键路径上可能有输入防护、查询改写、检索、重排、生成、输出防护，以及各种工具调用。如果检索就要两秒，一味优化模型收效有限。先像[第 31 课](../../31-genai-monitoring-and-observability/docs/zh.md)那样，用追踪测量各阶段耗时。
+任务 4.2 讲如何优化应用性能。生成式 AI 请求的关键路径上可能有输入防护、查询改写、检索、重排、生成、输出防护，以及各种工具调用。如果检索就要两秒，一味优化模型收效有限。先像[第 31 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability)那样，用追踪测量各阶段耗时。
 
 ## 两个延迟指标
 
-**首个 token 延迟（TTFT）**是用户等到界面出现内容所需的时间，由生成之前的各项耗时加上模型处理 prompt 的时间决定，后者随输入长度增加。**总延迟**还包含生成时间，而生成时间随输出长度增加。采用流式传输（[第 24 课](../../24-fm-api-integration-patterns/docs/zh.md)）后，用户最先感受到的就是 TTFT。
+**首个 token 延迟（TTFT）**是用户等到界面出现内容所需的时间，由生成之前的各项耗时加上模型处理 prompt 的时间决定，后者随输入长度增加。**总延迟**还包含生成时间，而生成时间随输出长度增加。采用流式传输（[第 24 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)）后，用户最先感受到的就是 TTFT。
 
 ## 缩短关键路径
 
 - **并行执行。** 如果输入防护只影响是否放行最终回答，可将它和检索并行执行。拆分后的子查询也能并行检索。
-- **缩短 prompt。** 按[第 32 课](../../32-token-and-cost-optimization/docs/zh.md)的方法减少块数、裁剪历史并缓存 prompt，既能减少处理时间，也能降低费用。
+- **缩短 prompt。** 按[第 32 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization)的方法减少块数、裁剪历史并缓存 prompt，既能减少处理时间，也能降低费用。
 - **限制输出。** 要求简洁回答，设置 `maxTokens`。输出越长，生成时间越久。
 - **简单步骤用更快的模型。** 分类、路由和查询改写很少需要最大的模型。
 - **缓存。** 复用已有答案、重复查询的嵌入向量和不常变化的工具结果。
@@ -66,7 +66,7 @@ aws-33-latency-and-throughput-optimization
 
 ## 交付产物
 
-从 [`outputs/latency-budget.json`](../outputs/latency-budget.json) 开始。其中列出流水线各阶段的耗时、依赖关系和延迟预算。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/latency-budget.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/33-latency-and-throughput-optimization/outputs/latency-budget.json) 开始。其中列出流水线各阶段的耗时、依赖关系和延迟预算。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -82,7 +82,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的报告要列出测试对话中实测的首个 token 延迟和总延迟，并对照这份预算检查。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的报告要列出测试对话中实测的首个 token 延迟和总延迟，并对照这份预算检查。
 
 ## 官方资料
 

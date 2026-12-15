@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [用证据把关，完成云迁移](../../64-migration-and-implementation-gates/)
+**前置要求：** [用证据把关，完成云迁移](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F64-migration-and-implementation-gates)
 **预计时间：** ~35 分钟
 
 ## 学习目标

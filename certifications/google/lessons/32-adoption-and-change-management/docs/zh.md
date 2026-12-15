@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [优先落地高价值的生成式 AI 用例和工作流](../../31-use-case-and-workflow-prioritization/)、[用负责任的 AI、隐私控制和 SAIF 治理 AI 系统](../../05-responsible-ai-and-data-governance/)
+**前置要求：** [优先落地高价值的生成式 AI 用例和工作流](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F31-use-case-and-workflow-prioritization)、[用负责任的 AI、隐私控制和 SAIF 治理 AI 系统](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F05-responsible-ai-and-data-governance)
 **预计时间：** ~30 分钟
 
 ## 学习目标

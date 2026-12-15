@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [第 64 课](../../64-retrieval-and-embedding-optimization/docs/zh.md)、[第 68 课](../../68-foundation-model-hosting-and-capacity/docs/zh.md)
+**前置要求：** [第 64 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F64-retrieval-and-embedding-optimization)、[第 68 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F68-foundation-model-hosting-and-capacity)
 **预计时间：** 约 45 分钟
 
 ## 学习目标
@@ -64,7 +64,7 @@ python3 main.py 30
 
 ## 交付产物
 
-把[决策卡](../outputs/decision-card.md)复制到自己的学习目录。根据前面收集的证据填写，不要只抄程序最后打印的判断。记录一个被否决的备选方案，说明在什么条件下它反而更合适。写明谁负责验证生产环境中的假设、负责人应采集什么指标，以及出现哪些证据就需要重新评估这项决定。将示例记录的 ID 和测量值与生产记录分开。本地练习不需要账户、密钥或私有数据。
+把[决策卡](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/69-knowledge-base-indexing-and-refresh/outputs/decision-card.md)复制到自己的学习目录。根据前面收集的证据填写，不要只抄程序最后打印的判断。记录一个被否决的备选方案，说明在什么条件下它反而更合适。写明谁负责验证生产环境中的假设、负责人应采集什么指标，以及出现哪些证据就需要重新评估这项决定。将示例记录的 ID 和测量值与生产记录分开。本地练习不需要账户、密钥或私有数据。
 
 ## 验证
 

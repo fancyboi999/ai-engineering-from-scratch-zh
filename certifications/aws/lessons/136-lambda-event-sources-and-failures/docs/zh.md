@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[失败路径图模板](../outputs/failure-path-map.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[失败路径图模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/136-lambda-event-sources-and-failures/outputs/failure-path-map.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 各事件源、调用模式和重试方
 - 生效的重试次数、事件年龄或接收次数

@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [在 Agent Runtime 上部署 agent](../../30-agent-runtime-deployment/docs/zh.md)
+**前置要求：** [在 Agent Runtime 上部署 agent](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F30-agent-runtime-deployment)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -60,7 +60,7 @@ google-31-cloud-run-scale
 
 ## 交付产物
 
-[`outputs/cloud-run-service-spec.json`](../outputs/cloud-run-service-spec.json) 定义了 Cloud Run 服务、IAM 调用策略、扩缩容边界、密钥挂载、VPC 出站方式和灰度流量比例。
+[`outputs/cloud-run-service-spec.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/31-cloud-run-deployment/outputs/cloud-run-service-spec.json) 定义了 Cloud Run 服务、IAM 调用策略、扩缩容边界、密钥挂载、VPC 出站方式和灰度流量比例。
 
 ## 验证
 

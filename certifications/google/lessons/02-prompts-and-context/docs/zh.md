@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [分清生成式 AI 的能力与基础模型的局限](../../00-generative-ai-and-model-limits/)、[根据工作负载选择合适的 Google 基础模型](../../01-gemini-models-and-model-selection/)
+**前置要求：** [分清生成式 AI 的能力与基础模型的局限](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits)、[根据工作负载选择合适的 Google 基础模型](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection)
 **预计时间：** ~60 分钟
 
 ## 学习目标
@@ -160,4 +160,4 @@ Top-p 与最大输出 token 数：
 - [Google Cloud Generative AI Leader 考试指南](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf)
 - [Google AI 的 prompt 设计策略](https://ai.google.dev/gemini-api/docs/prompting-strategies)
 - [Google Cloud 的 prompt 工程概览](https://cloud.google.com/discover/what-is-prompt-engineering)
-- [深入学习上下文工程](../../../../../phases/11-llm-engineering/05-context-engineering/)
+- [深入学习上下文工程](https://aieng-zh.cn/lessons/11-llm-engineering/05-context-engineering/)

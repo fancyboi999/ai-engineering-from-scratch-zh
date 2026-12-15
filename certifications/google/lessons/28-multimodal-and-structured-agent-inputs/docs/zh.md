@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [会话、Memory Bank 与上下文管理](../../27-state-and-sessions/docs/zh.md)
+**前置要求：** [会话、Memory Bank 与上下文管理](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F27-state-and-sessions)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -61,7 +61,7 @@ google-28-multimodal-pipeline
 
 ## 交付产物
 
-[`outputs/multimodal-pipeline-spec.json`](../outputs/multimodal-pipeline-spec.json) 给出了各类媒体的处理上限、Cloud Storage URI 规则、JSON 输出契约、来源定位要求和结构修复重试上限。
+[`outputs/multimodal-pipeline-spec.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/28-multimodal-and-structured-agent-inputs/outputs/multimodal-pipeline-spec.json) 给出了各类媒体的处理上限、Cloud Storage URI 规则、JSON 输出契约、来源定位要求和结构修复重试上限。
 
 ## 验证
 

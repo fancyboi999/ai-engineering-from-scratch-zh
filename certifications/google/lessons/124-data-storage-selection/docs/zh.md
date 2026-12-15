@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [120](../../120-data-system-design/docs/zh.md)
+**前置要求：** [120](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F120-data-system-design)
 **预计时间：** ~55 分钟
 
 ## 学习目标
@@ -48,7 +48,7 @@ google-124-data-storage-selection
 
 ## 交付产物
 
-把 [`outputs/storage.json`](../outputs/storage.json) 复制到课程目录之外。文件提供了在线特征存储基准测试的参考样例。为副本另附一份清单，列出批准该方案还需要哪些生产环境观测结果。保留未经修改的样例，作为实验的对照。
+把 [`outputs/storage.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/124-data-storage-selection/outputs/storage.json) 复制到课程目录之外。文件提供了在线特征存储基准测试的参考样例。为副本另附一份清单，列出批准该方案还需要哪些生产环境观测结果。保留未经修改的样例，作为实验的对照。
 
 ## 验证
 
@@ -63,7 +63,7 @@ python3 -m unittest discover -s certifications/google/lessons/124-data-storage-s
 
 ## 综合项目关联
 
-将修正后的结果和至少一个刻意设计的失败案例带到[数据平台发布综合项目](../../139-data-platform-capstone/docs/zh.md)中。指出运维人员会在发布的哪个环节使用这份证据。把模拟得到的观测值标为合成数据，与实际测量结果区分开。
+将修正后的结果和至少一个刻意设计的失败案例带到[数据平台发布综合项目](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F139-data-platform-capstone)中。指出运维人员会在发布的哪个环节使用这份证据。把模拟得到的观测值标为合成数据，与实际测量结果区分开。
 
 ## 官方资料
 

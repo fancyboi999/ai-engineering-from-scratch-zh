@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [agent 评估数据集、执行轨迹与评分标准](../../32-agent-evaluation-datasets-and-rubrics/docs/zh.md)
+**前置要求：** [agent 评估数据集、执行轨迹与评分标准](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F32-agent-evaluation-datasets-and-rubrics)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -67,7 +67,7 @@ google-33-trace-debug
 
 ## 交付产物
 
-[`outputs/trace-regression-policy.json`](../outputs/trace-regression-policy.json) 声明 span 覆盖范围、MCP 与 A2A 间的追踪 ID 传递、个人信息脱敏规则、故障分层和 Cloud Build 阻断条件。
+[`outputs/trace-regression-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/33-regression-testing-and-trace-debugging/outputs/trace-regression-policy.json) 声明 span 覆盖范围、MCP 与 A2A 间的追踪 ID 传递、个人信息脱敏规则、故障分层和 Cloud Build 阻断条件。
 
 ## 验证
 

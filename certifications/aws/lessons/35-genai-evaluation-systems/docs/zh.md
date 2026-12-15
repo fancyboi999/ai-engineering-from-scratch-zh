@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [07](../../07-model-selection/docs/zh.md)、[19](../../19-prompt-management-and-governance/docs/zh.md)、[27](../../27-bedrock-guardrails/docs/zh.md)
+**前置要求：** [07](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection)、[19](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance)、[27](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)
 **预计时间：** 约 65 分钟
 
 ## 学习目标
@@ -17,7 +17,7 @@
 
 ## 核心概念
 
-任务 5.1 涵盖评测系统的实现。专业级场景题会问：怎么知道一个模型、prompt、检索变更或 agent 已经好到可以上线？如何发现退化？答案是可重复的评测，配好数据集、指标、评分方法和阈值，并将它们接入[第 26 课](../../26-enterprise-integration-architecture/docs/zh.md)介绍的发布流水线。
+任务 5.1 涵盖评测系统的实现。专业级场景题会问：怎么知道一个模型、prompt、检索变更或 agent 已经好到可以上线？如何发现退化？答案是可重复的评测，配好数据集、指标、评分方法和阈值，并将它们接入[第 26 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F26-enterprise-integration-architecture)介绍的发布流水线。
 
 ## 评分方法
 
@@ -37,8 +37,8 @@ Bedrock Evaluations 可以运行评测作业，不用自建评测框架。模型
 
 - 常见任务，比例贴近真实流量。
 - 边界案例，包括模糊问题、信息缺失、长输入和其他语言。
-- 安全案例，包括[第 28 课](../../28-prompt-injection-and-output-validation/docs/zh.md)介绍的攻击场景和必须拒绝的请求。
-- 用于[第 30 课](../../30-ai-governance-and-responsible-ai/docs/zh.md)中公平性检查的切片。
+- 安全案例，包括[第 28 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F28-prompt-injection-and-output-validation)介绍的攻击场景和必须拒绝的请求。
+- 用于[第 30 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F30-ai-governance-and-responsible-ai)中公平性检查的切片。
 
 给数据集管理版本。生产环境每修复一次故障，就把对应案例加入数据集。保留一部分不供 prompt 作者调优的留出数据，免得分数只反映过拟合程度。
 
@@ -70,7 +70,7 @@ aws-35-genai-evaluation-systems
 
 ## 交付产物
 
-从 [`outputs/evaluation-run.json`](../outputs/evaluation-run.json) 开始。其中记录了数据集构成、评委校准、各指标阈值、基线与候选分数。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/evaluation-run.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/35-genai-evaluation-systems/outputs/evaluation-run.json) 开始。其中记录了数据集构成、评委校准、各指标阈值、基线与候选分数。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -86,7 +86,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)必须在自己的数据集上运行评测，全部通过这些关卡后才能交付。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)必须在自己的数据集上运行评测，全部通过这些关卡后才能交付。
 
 ## 官方资料
 

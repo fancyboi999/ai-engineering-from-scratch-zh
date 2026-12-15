@@ -62,7 +62,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/186-data-quality-gates-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/186-data-quality-gates/outputs/decision-record.md)复制到 `learning-artifacts/aws/186-data-quality-gates-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 编写质量契约，包含分子、分母、阈值、能够指导处理的拒收原因代码，以及允许更新公开清单指针的确切条件。
 

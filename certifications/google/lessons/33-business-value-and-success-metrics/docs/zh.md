@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [评估模型输出并设计人工在环控制](../../04-output-evaluation-and-human-review/)、[优先落地高价值的生成式 AI 用例和工作流](../../31-use-case-and-workflow-prioritization/)
+**前置要求：** [评估模型输出并设计人工在环控制](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review)、[优先落地高价值的生成式 AI 用例和工作流](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F31-use-case-and-workflow-prioritization)
 **预计时间：** ~30 分钟
 
 ## 学习目标

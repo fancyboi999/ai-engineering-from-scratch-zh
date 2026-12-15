@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [把云端需求转化为架构决策](../../60-architecture-requirements-and-tradeoffs/)
+**前置要求：** [把云端需求转化为架构决策](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F60-architecture-requirements-and-tradeoffs)
 **预计时间：** ~35 分钟
 
 ## 学习目标

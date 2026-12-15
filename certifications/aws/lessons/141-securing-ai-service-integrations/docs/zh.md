@@ -68,7 +68,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[AI 集成安全评审模板](../outputs/ai-integration-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[AI 集成安全评审模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/141-securing-ai-service-integrations/outputs/ai-integration-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 允许的模型 ARN、调用主体和一个必须拒绝的模型
 - AI 服务访问路径和所用端点

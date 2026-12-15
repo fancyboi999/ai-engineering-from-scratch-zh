@@ -66,7 +66,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[数据流设计说明模板](../outputs/stream-design-note.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[数据流设计说明模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/134-streaming-data-with-kinesis/outputs/stream-design-note.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 按键描述的顺序要求
 - 分区键、取值数量和最繁忙分片的记录占比

@@ -72,7 +72,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[流水线评审模板](../outputs/pipeline-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[流水线评审模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/145-iac-and-pipelines/outputs/pipeline-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 阶段顺序和每个阶段传递的制品
 - 分支和标签的触发条件以及各自部署到的环境

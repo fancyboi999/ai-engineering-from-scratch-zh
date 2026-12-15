@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [03](../../03-iam-and-temporary-credentials/docs/zh.md)、[20](../../20-strands-agents-and-agent-squad/docs/zh.md)
+**前置要求：** [03](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials)、[20](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -31,7 +31,7 @@ Step Functions 可以显式承载这个循环：一个状态将会话和工具�
 - **超时。** 限制整个工作流的实际耗时（状态机或 Task 上的 `TimeoutSeconds`），也给每个 Lambda 工具设定时限。
 - **token 或费用预算。** 累计 token 数超出本次请求预算时停止。
 - **重复检测。** 连续两次用相同参数调用同一工具时停止。这常说明循环卡住了。
-- **熔断。** 对持续失败的工具停止调用，参见[第 13 课](../../13-cross-region-resilience/docs/zh.md)。
+- **熔断。** 对持续失败的工具停止调用，参见[第 13 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience)。
 
 每种停止都应有明确结果：给出部分答案并说明还缺什么，或转交人工处理。
 
@@ -69,7 +69,7 @@ aws-21-safeguarded-agent-workflows
 
 ## 交付产物
 
-从 [`outputs/agent-guardrails.json`](../outputs/agent-guardrails.json) 开始。其中包含循环限制、工具白名单、审批规则和一条示例追踪记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/agent-guardrails.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/21-safeguarded-agent-workflows/outputs/agent-guardrails.json) 开始。其中包含循环限制、工具白名单、审批规则和一条示例追踪记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -85,7 +85,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 必须设置迭代上限、超时和写入工具的审批规则。将这个文件用作它的策略。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 必须设置迭代上限、超时和写入工具的审批规则。将这个文件用作它的策略。
 
 ## 官方资料
 

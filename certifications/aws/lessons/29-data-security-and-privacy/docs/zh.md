@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [03](../../03-iam-and-temporary-credentials/docs/zh.md)、[16](../../16-vector-store-design/docs/zh.md)、[26](../../26-enterprise-integration-architecture/docs/zh.md)
+**前置要求：** [03](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials)、[16](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)、[26](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F26-enterprise-integration-architecture)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -17,7 +17,7 @@
 
 ## 核心概念
 
-任务 3.2 涵盖数据安全和隐私控制。生成式 AI 应用会把数据复制到很多位置：源存储桶、摄取暂存区、向量索引、对话记忆、调用日志、评测数据集和模型定制作业。每份副本都需要加密、访问控制和保留规则。Amazon Bedrock 不使用你的 prompt 和补全结果训练它提供的基座模型，也不把这些内容分享给模型提供商。但根据[第 09 课](../../09-shared-responsibility/docs/zh.md)介绍的责任共担模型，你要对自己在各服务中保存的数据负责。
+任务 3.2 涵盖数据安全和隐私控制。生成式 AI 应用会把数据复制到很多位置：源存储桶、摄取暂存区、向量索引、对话记忆、调用日志、评测数据集和模型定制作业。每份副本都需要加密、访问控制和保留规则。Amazon Bedrock 不使用你的 prompt 和补全结果训练它提供的基座模型，也不把这些内容分享给模型提供商。但根据[第 09 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F09-shared-responsibility)介绍的责任共担模型，你要对自己在各服务中保存的数据负责。
 
 ## 先盘点
 
@@ -33,7 +33,7 @@
 
 ## 访问控制
 
-把 IAM 策略限定到具体知识库、模型和索引的 ARN。支持时增加资源策略和条件键。多租户检索需要像[第 16 课](../../16-vector-store-design/docs/zh.md)那样，根据调用方身份强制执行元数据过滤。限制能读取调用日志的角色，因为日志常常包含整个系统中最敏感的数据。
+把 IAM 策略限定到具体知识库、模型和索引的 ARN。支持时增加资源策略和条件键。多租户检索需要像[第 16 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)那样，根据调用方身份强制执行元数据过滤。限制能读取调用日志的角色，因为日志常常包含整个系统中最敏感的数据。
 
 ## 日志与保留期限
 
@@ -63,7 +63,7 @@ aws-29-data-security-and-privacy
 
 ## 交付产物
 
-从 [`outputs/data-protection-plan.json`](../outputs/data-protection-plan.json) 开始。其中列出了每个存储的数据分类、加密密钥、读取者、PII 处理方式、区域和保留期限。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/data-protection-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/29-data-security-and-privacy/outputs/data-protection-plan.json) 开始。其中列出了每个存储的数据分类、加密密钥、读取者、PII 处理方式、区域和保留期限。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -79,7 +79,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的证据包中要包含对索引、记忆和日志的数据保护计划。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的证据包中要包含对索引、记忆和日志的数据保护计划。
 
 ## 官方资料
 

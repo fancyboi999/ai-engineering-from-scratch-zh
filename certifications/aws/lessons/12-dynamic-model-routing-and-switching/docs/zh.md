@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [07](../../07-model-selection/docs/zh.md)、[11](../../11-genai-solution-design/docs/zh.md)
+**前置要求：** [07](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection)、[11](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -36,7 +36,7 @@
 
 ### 按级别路由
 
-一个简单分类器（常用规则加小模型）为请求分级，并指定最低质量要求。路由器从实测质量达标的记录里选择最便宜的一项。简短的常见问题交给小模型，多文档分析交给大模型。如果系统先尝试便宜模型，置信度低时再升级，这叫模型级联。本实验实现分级路由，升级变体见[第 32 课](../../32-token-and-cost-optimization/docs/zh.md)。
+一个简单分类器（常用规则加小模型）为请求分级，并指定最低质量要求。路由器从实测质量达标的记录里选择最便宜的一项。简短的常见问题交给小模型，多文档分析交给大模型。如果系统先尝试便宜模型，置信度低时再升级，这叫模型级联。本实验实现分级路由，升级变体见[第 32 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization)。
 
 ### 托管替代方案
 
@@ -70,7 +70,7 @@ aws-12-dynamic-model-routing-and-switching
 
 ## 交付产物
 
-从 [`outputs/routing-config.json`](../outputs/routing-config.json) 开始。它的结构类似模型路由器的 AppConfig 自由格式配置文件。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/routing-config.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/12-dynamic-model-routing-and-switching/outputs/routing-config.json) 开始。它的结构类似模型路由器的 AppConfig 自由格式配置文件。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -86,7 +86,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 会从这种配置读取模型选择。切换模型就变成了带告警的配置发布。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 会从这种配置读取模型选择。切换模型就变成了带告警的配置发布。
 
 ## 官方资料
 

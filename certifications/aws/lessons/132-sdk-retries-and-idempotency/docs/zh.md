@@ -66,7 +66,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[重试策略模板](../outputs/retry-policy.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[重试策略模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/132-sdk-retries-and-idempotency/outputs/retry-policy.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 操作名、副作用和选定的幂等键
 - 哪些错误重试，哪些直接上报，分别说明理由

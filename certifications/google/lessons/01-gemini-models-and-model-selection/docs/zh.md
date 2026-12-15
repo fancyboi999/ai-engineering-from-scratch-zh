@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [分清生成式 AI 的能力与基础模型的局限](../../00-generative-ai-and-model-limits/)
+**前置要求：** [分清生成式 AI 的能力与基础模型的局限](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits)
 **预计时间：** ~60 分钟
 
 ## 学习目标

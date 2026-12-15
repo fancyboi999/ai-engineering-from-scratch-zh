@@ -70,7 +70,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[API 契约检查清单模板](../outputs/api-contract-checklist.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[API 契约检查清单模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/133-api-gateway-validation-and-stages/outputs/api-contract-checklist.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 必填字段和缺失时的状态码
 - 授权器类型，缺少凭据和凭据被拒时的状态码

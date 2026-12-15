@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [16](../../16-vector-store-design/docs/zh.md)
+**前置要求：** [16](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)
 **预计时间：** 约 65 分钟
 
 ## 学习目标
@@ -63,7 +63,7 @@ aws-17-chunking-embeddings-and-hybrid-search
 
 ## 交付产物
 
-从 [`outputs/retrieval-config.json`](../outputs/retrieval-config.json) 开始。其中包含分块、嵌入与混合设置，以及固定语料和带标注的查询。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/retrieval-config.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/17-chunking-embeddings-and-hybrid-search/outputs/retrieval-config.json) 开始。其中包含分块、嵌入与混合设置，以及固定语料和带标注的查询。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -79,7 +79,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的检索工具会用到你在本课调好的配置。保留这些标注查询，它们会成为评测集的一部分。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的检索工具会用到你在本课调好的配置。保留这些标注查询，它们会成为评测集的一部分。
 
 ## 官方资料
 

@@ -60,7 +60,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/181-catalog-and-partitions-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/181-catalog-and-partitions/outputs/decision-record.md)复制到 `learning-artifacts/aws/181-catalog-and-partitions-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 记录准备使用的筛选条件、预期覆盖的日期、现有的分区、估计的字节数，以及谁有权修改数据模式和分区。
 

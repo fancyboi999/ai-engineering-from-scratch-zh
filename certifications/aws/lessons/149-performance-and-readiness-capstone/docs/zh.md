@@ -75,7 +75,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[上线准备材料模板](../outputs/readiness-bundle.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[上线准备材料模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/149-performance-and-readiness-capstone/outputs/readiness-bundle.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 并发估值、预留和预置并发设置及理由
 - 内存测量数据和最终档位

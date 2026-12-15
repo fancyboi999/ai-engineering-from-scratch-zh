@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[15](../../15-data-validation-and-multimodal-inputs/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[15](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F15-data-validation-and-multimodal-inputs)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -67,7 +67,7 @@ aws-16-vector-store-design
 
 ## 交付产物
 
-从 [`outputs/vector-store-design.json`](../outputs/vector-store-design.json) 开始。其中记录了存储选型、元数据结构、索引布局、分片大小和维护计划。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/vector-store-design.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/16-vector-store-design/outputs/vector-store-design.json) 开始。其中记录了存储选型、元数据结构、索引布局、分片大小和维护计划。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -83,7 +83,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的检索工具从按此方案设计的存储读取数据，每次查询都强制检查访问元数据。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的检索工具从按此方案设计的存储读取数据，每次查询都强制检查访问元数据。
 
 ## 官方资料
 

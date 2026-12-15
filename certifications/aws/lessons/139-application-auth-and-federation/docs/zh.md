@@ -71,7 +71,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[身份流转表模板](../outputs/identity-flow-sheet.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[身份流转表模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/139-application-auth-and-federation/outputs/identity-flow-sheet.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 各主体（用户、工作负载、合作方账户）的凭据路径
 - API 核验的声明及各方法要求的授权范围

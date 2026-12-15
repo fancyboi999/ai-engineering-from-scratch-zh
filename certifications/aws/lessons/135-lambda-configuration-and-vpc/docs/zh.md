@@ -71,7 +71,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[Lambda 配置评审模板](../outputs/lambda-config-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[Lambda 配置评审模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/135-lambda-configuration-and-vpc/outputs/lambda-config-review.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 内存、超时、运行时、入口、层数和核对过的配额
 - 所有上下游超时设置

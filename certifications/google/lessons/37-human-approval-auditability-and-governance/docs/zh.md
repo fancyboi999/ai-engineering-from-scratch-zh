@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Model Armor、prompt 注入防护与数据边界](../../36-secrets-prompt-injection-and-data-boundaries/docs/zh.md)
+**前置要求：** [Model Armor、prompt 注入防护与数据边界](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F36-secrets-prompt-injection-and-data-boundaries)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -56,7 +56,7 @@ google-37-governance-audit
 
 ## 交付产物
 
-[`outputs/governance-audit-policy.json`](../outputs/governance-audit-policy.json) 声明操作风险分级、HITL 审批要求、不可篡改日志的留存设置、注册归属字段和紧急停用的时限承诺。
+[`outputs/governance-audit-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/37-human-approval-auditability-and-governance/outputs/governance-audit-policy.json) 声明操作风险分级、HITL 审批要求、不可篡改日志的留存设置、注册归属字段和紧急停用的时限承诺。
 
 ## 验证
 

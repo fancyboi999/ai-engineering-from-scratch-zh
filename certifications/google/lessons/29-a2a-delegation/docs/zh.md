@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [MCP 工具契约、模式与渐进式发现](../../25-mcp-tool-contracts/docs/zh.md)、[用 ADK 开发自定义 agent 与选择模型](../../26-adk-agent-development/docs/zh.md)
+**前置要求：** [MCP 工具契约、模式与渐进式发现](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F25-mcp-tool-contracts)、[用 ADK 开发自定义 agent 与选择模型](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F26-adk-agent-development)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -68,7 +68,7 @@ google-29-a2a-handoff
 
 ## 交付产物
 
-[`outputs/a2a-delegation-contract.json`](../outputs/a2a-delegation-contract.json) 定义了调用方编排器、Agent Registry 绑定、远程 Agent Card、必需处理的状态、OAuth 范围和委派深度上限。
+[`outputs/a2a-delegation-contract.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/29-a2a-delegation/outputs/a2a-delegation-contract.json) 定义了调用方编排器、Agent Registry 绑定、远程 Agent Card、必需处理的状态、OAuth 范围和委派深度上限。
 
 ## 验证
 

@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [14](../../14-custom-model-lifecycle/docs/zh.md)、[19](../../19-prompt-management-and-governance/docs/zh.md)、[27](../../27-bedrock-guardrails/docs/zh.md)
+**前置要求：** [14](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F14-custom-model-lifecycle)、[19](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance)、[27](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -25,7 +25,7 @@ AWS 为自家 AI 服务发布 AI Service Cards（AI 服务卡），说明预期�
 
 ## 血缘
 
-血缘要回答“什么产生了这个回答”。对于定制模型，像[第 14 课](../../14-custom-model-lifecycle/docs/zh.md)那样记录数据集版本和训练或定制作业。对每个请求，像[第 19 课](../../19-prompt-management-and-governance/docs/zh.md)那样记录 prompt 及防护配置的版本。用标签标出资源的负责人、数据分类和所属应用，让成本、访问评审和事故都能追溯到负责团队。SageMaker ML Lineage Tracking 能捕捉 SageMaker 工作流中数据集、作业和模型之间的关系。
+血缘要回答“什么产生了这个回答”。对于定制模型，像[第 14 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F14-custom-model-lifecycle)那样记录数据集版本和训练或定制作业。对每个请求，像[第 19 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance)那样记录 prompt 及防护配置的版本。用标签标出资源的负责人、数据分类和所属应用，让成本、访问评审和事故都能追溯到负责团队。SageMaker ML Lineage Tracking 能捕捉 SageMaker 工作流中数据集、作业和模型之间的关系。
 
 ## 审计与合规
 
@@ -64,7 +64,7 @@ aws-30-ai-governance-and-responsible-ai
 
 ## 交付产物
 
-从 [`outputs/governance-record.json`](../outputs/governance-record.json) 开始。其中包含一个发布版本的预期用途、血缘、评测和公平性结果、审计控制及批准记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/governance-record.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/30-ai-governance-and-responsible-ai/outputs/governance-record.json) 开始。其中包含一个发布版本的预期用途、血缘、评测和公平性结果、审计控制及批准记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -80,7 +80,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)会为 agent 交付这份记录。只有检查程序通过，才可批准发布。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)会为 agent 交付这份记录。只有检查程序通过，才可批准发布。
 
 ## 官方资料
 

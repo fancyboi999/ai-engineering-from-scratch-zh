@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [05](../../05-teardown-and-evidence/docs/zh.md)、[23](../../23-agentcore-runtime-gateway-memory/docs/zh.md)、[27](../../27-bedrock-guardrails/docs/zh.md)、[36](../../36-rag-and-agent-evaluation/docs/zh.md)
+**前置要求：** [05](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence)、[23](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory)、[27](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)、[36](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation)
 **预计时间：** 约 120 分钟
 
 ## 学习目标
@@ -19,17 +19,17 @@
 
 这个综合项目把全路线的内容汇成一个交付物：用单个 Strands agent 构建理赔助手。它通过 MCP 检索工具回答保单问题，通过第二个工具查询理赔状态，拒绝超出范围的请求，并运行在 AgentCore 上。这正是考试会描述的系统类型，项目里程碑也与 AWS 的 Agentic AI Demonstrated 微认证考查的实操技能对应。
 
-默认采用离线路径。每份产物都用本地样例验证，无须 AWS 账户。真实部署是可选项，必须先有预算。只有按[第 04 课](../../04-cost-guardrails/docs/zh.md)设好成本上限才能部署，结束后依照[第 05 课](../../05-teardown-and-evidence/docs/zh.md)清理全部资源并保留证据。
+默认采用离线路径。每份产物都用本地样例验证，无须 AWS 账户。真实部署是可选项，必须先有预算。只有按[第 04 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F04-cost-guardrails)设好成本上限才能部署，结束后依照[第 05 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F05-teardown-and-evidence)清理全部资源并保留证据。
 
 ## 里程碑
 
-1. **设计记录。** 按[第 11 课](../../11-genai-solution-design/docs/zh.md)列出需求、约束、决策与证据。结合[第 20 课](../../20-strands-agents-and-agent-squad/docs/zh.md)说明为什么选单个 agent 而非多 agent 团队。
-2. **prompt 与工具。** 准备带版本的系统 prompt（[第 19 课](../../19-prompt-management-and-governance/docs/zh.md)）、检索工具结构（[第 18 课](../../18-query-handling-and-retrieval-access/docs/zh.md)）和各工具的托管计划（[第 22 课](../../22-mcp-servers-on-lambda-and-ecs/docs/zh.md)）。
-3. **AgentCore 计划。** 包括 Runtime 会话策略、Gateway 目标和授权、按操作主体划分命名空间的 Memory 策略，以及追踪配置（[第 23 课](../../23-agentcore-runtime-gateway-memory/docs/zh.md)）。
-4. **安全。** 对输入与输出都应用防护（[第 27 课](../../27-bedrock-guardrails/docs/zh.md)），准备攻击测试集（[第 28 课](../../28-prompt-injection-and-output-validation/docs/zh.md)），设置循环限制，并给所有写入工具制定审批规则（[第 21 课](../../21-safeguarded-agent-workflows/docs/zh.md)）。
-5. **评测。** 测试套件要有目标断言、预期轨迹、至少一个拒答案例和每个指标的独立阈值（[第 35 课](../../35-genai-evaluation-systems/docs/zh.md)和[第 36 课](../../36-rag-and-agent-evaluation/docs/zh.md)）。
-6. **运维。** 提交每轮成本（[第 32 课](../../32-token-and-cost-optimization/docs/zh.md)）、延迟预算（[第 33 课](../../33-latency-and-throughput-optimization/docs/zh.md)）、监控计划（[第 31 课](../../31-genai-monitoring-and-observability/docs/zh.md)）和操作手册（[第 37 课](../../37-troubleshooting-genai-applications/docs/zh.md)）。
-7. **治理。** 提交附带血缘与审批的发布记录（[第 30 课](../../30-ai-governance-and-responsible-ai/docs/zh.md)）和数据保护计划（[第 29 课](../../29-data-security-and-privacy/docs/zh.md)）。
+1. **设计记录。** 按[第 11 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design)列出需求、约束、决策与证据。结合[第 20 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F20-strands-agents-and-agent-squad)说明为什么选单个 agent 而非多 agent 团队。
+2. **prompt 与工具。** 准备带版本的系统 prompt（[第 19 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F19-prompt-management-and-governance)）、检索工具结构（[第 18 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access)）和各工具的托管计划（[第 22 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F22-mcp-servers-on-lambda-and-ecs)）。
+3. **AgentCore 计划。** 包括 Runtime 会话策略、Gateway 目标和授权、按操作主体划分命名空间的 Memory 策略，以及追踪配置（[第 23 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory)）。
+4. **安全。** 对输入与输出都应用防护（[第 27 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)），准备攻击测试集（[第 28 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F28-prompt-injection-and-output-validation)），设置循环限制，并给所有写入工具制定审批规则（[第 21 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)）。
+5. **评测。** 测试套件要有目标断言、预期轨迹、至少一个拒答案例和每个指标的独立阈值（[第 35 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F35-genai-evaluation-systems)和[第 36 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation)）。
+6. **运维。** 提交每轮成本（[第 32 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization)）、延迟预算（[第 33 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F33-latency-and-throughput-optimization)）、监控计划（[第 31 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability)）和操作手册（[第 37 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F37-troubleshooting-genai-applications)）。
+7. **治理。** 提交附带血缘与审批的发布记录（[第 30 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F30-ai-governance-and-responsible-ai)）和数据保护计划（[第 29 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy)）。
 
 ## 证据包
 
@@ -67,7 +67,7 @@ aws-39-agentcore-agent-capstone
 
 ## 交付产物
 
-从 [`outputs/capstone-bundle.json`](../outputs/capstone-bundle.json) 开始。它概括了参考理赔 agent 的每个里程碑和它们之间的交叉引用。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/capstone-bundle.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/39-agentcore-agent-capstone/outputs/capstone-bundle.json) 开始。它概括了参考理赔 agent 的每个里程碑和它们之间的交叉引用。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 

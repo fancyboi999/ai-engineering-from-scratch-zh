@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [根据工作负载选择合适的 Google 基础模型](../../01-gemini-models-and-model-selection/)、[用外部依据和 RAG 让回答有据可查](../../03-grounding-and-retrieval/)
+**前置要求：** [根据工作负载选择合适的 Google 基础模型](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F01-gemini-models-and-model-selection)、[用外部依据和 RAG 让回答有据可查](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval)
 **预计时间：** ~35 分钟
 
 ## 学习目标

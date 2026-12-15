@@ -72,7 +72,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[数据保护登记表模板](../outputs/data-protection-register.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[数据保护登记表模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/140-encryption-and-sensitive-data/outputs/data-protection-register.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 各数据项的分类与保存位置
 - 静态和传输加密方式、密钥所属方

@@ -69,7 +69,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/199-rag-data-pipeline-capstone-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/199-rag-data-pipeline-capstone/outputs/decision-record.md)复制到 `learning-artifacts/aws/199-rag-data-pipeline-capstone-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 交付样例清单、生命周期与访问决策记录，以及重放、部分交付、完整替换和拒绝访问的测试证据。附上带版本的发布和回滚草图，包含如何检验读取路径与核实清理结果。
 

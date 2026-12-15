@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [16](../../16-vector-store-design/docs/zh.md)、[17](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)、[33](../../33-latency-and-throughput-optimization/docs/zh.md)
+**前置要求：** [16](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)、[17](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)、[33](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F33-latency-and-throughput-optimization)
 **预计时间：** 约 50 分钟
 
 ## 学习目标
@@ -27,7 +27,7 @@
 - **ef_construction**：构建时的候选列表大小。值越高，建图质量越好，耗时也越长。
 - **ef_search**：查询时的候选列表大小。值越高，召回率和查询延迟都会增加。
 
-逐步提高 `ef_search`，直到前 k 召回率达标就停止。继续调高往往只换来很小的收益，却要付出更多延迟。IVF 类索引也有类似参数，如倒排列表数量和探测列表数量。量化为字节向量或二进制向量可降低内存占用、加快搜索，但会损失部分召回。[第 17 课](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)介绍的嵌入降维也有类似效果。
+逐步提高 `ef_search`，直到前 k 召回率达标就停止。继续调高往往只换来很小的收益，却要付出更多延迟。IVF 类索引也有类似参数，如倒排列表数量和探测列表数量。量化为字节向量或二进制向量可降低内存占用、加快搜索，但会损失部分召回。[第 17 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)介绍的嵌入降维也有类似效果。
 
 ## 先过滤
 
@@ -39,11 +39,11 @@
 
 ## 扩展存储
 
-负载上升时若延迟很高，要检查存储本身的指标。OpenSearch Serverless 按 OpenSearch 计算单元扩展算力；托管 OpenSearch 域需要合适的分片大小和足量数据节点，参见[第 16 课](../../16-vector-store-design/docs/zh.md)；搭配 pgvector 的 Aurora 依赖实例内存容纳索引。增加副本能提高读取吞吐量。差异很大的内容可以分到独立索引，让每条查询只搜索必要的内容。
+负载上升时若延迟很高，要检查存储本身的指标。OpenSearch Serverless 按 OpenSearch 计算单元扩展算力；托管 OpenSearch 域需要合适的分片大小和足量数据节点，参见[第 16 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)；搭配 pgvector 的 Aurora 依赖实例内存容纳索引。增加副本能提高读取吞吐量。差异很大的内容可以分到独立索引，让每条查询只搜索必要的内容。
 
 ## 先测量，只改一项，再测量
 
-固定一套带标注的查询。每次改动都记录前 k 召回率和 p95 延迟。只接受两种结果：召回率仍然达标且延迟降低，或在[第 33 课](../../33-latency-and-throughput-optimization/docs/zh.md)规定的延迟预算内提高了召回率。
+固定一套带标注的查询。每次改动都记录前 k 召回率和 p95 延迟。只接受两种结果：召回率仍然达标且延迟降低，或在[第 33 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F33-latency-and-throughput-optimization)规定的延迟预算内提高了召回率。
 
 ## 实例分析
 
@@ -69,7 +69,7 @@ aws-34-retrieval-and-pipeline-performance
 
 ## 交付产物
 
-从 [`outputs/retrieval-tuning.json`](../outputs/retrieval-tuning.json) 开始。其中列出各组参数对应的实测召回率和延迟，以及选定配置、过滤模式与缓存设置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/retrieval-tuning.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/34-retrieval-and-pipeline-performance/outputs/retrieval-tuning.json) 开始。其中列出各组参数对应的实测召回率和延迟，以及选定配置、过滤模式与缓存设置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -85,7 +85,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的检索工具采用这里选定的参数，调参实验结果也是证据包的一部分。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的检索工具采用这里选定的参数，调参实验结果也是证据包的一部分。
 
 ## 官方资料
 

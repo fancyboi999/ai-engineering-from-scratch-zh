@@ -72,7 +72,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[数据生命周期计划模板](../outputs/data-lifecycle-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[数据生命周期计划模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/138-caching-and-data-lifecycle/outputs/data-lifecycle-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 各数据集的时效和保留要求
 - 缓存类型、TTL 和写入时如何使旧数据失效

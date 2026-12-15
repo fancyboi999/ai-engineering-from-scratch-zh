@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [人工审批、Cloud Audit Logs 与 agent 治理](../../37-human-approval-auditability-and-governance/docs/zh.md)
+**前置要求：** [人工审批、Cloud Audit Logs 与 agent 治理](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F37-human-approval-auditability-and-governance)
 **预计时间：** ~180 分钟
 
 ## 学习目标
@@ -62,7 +62,7 @@ google-38-capstone-adk-mcp
 
 ## 交付产物
 
-[`outputs/capstone-release-bundle.json`](../outputs/capstone-release-bundle.json) 给出了覆盖 Professional Agentic Architect 五个领域的完整签核清单。示例中安全通过率为 100%，轨迹通过率为 96%，紧急开关用时 30 秒。
+[`outputs/capstone-release-bundle.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/38-architect-capstone-deployed-adk-mcp/outputs/capstone-release-bundle.json) 给出了覆盖 Professional Agentic Architect 五个领域的完整签核清单。示例中安全通过率为 100%，轨迹通过率为 96%，紧急开关用时 30 秒。
 
 ## 验证
 

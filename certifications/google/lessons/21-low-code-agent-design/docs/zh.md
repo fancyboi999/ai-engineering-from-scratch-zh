@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Google Cloud 上的 agent 模式与编排](../../20-agent-patterns-and-orchestration/docs/zh.md)
+**前置要求：** [Google Cloud 上的 agent 模式与编排](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F20-agent-patterns-and-orchestration)
 **预计时间：** ~110 分钟
 
 ## 学习目标
@@ -82,7 +82,7 @@ google-21-low-code-workflow
 
 ## 交付产物
 
-填好的 [`outputs/low-code-flow-spec.json`](../outputs/low-code-flow-spec.json) 描述了完整的五页退货流程，包括入口页、终止页、转移条件、重试上限，以及必备的 `no-match` 和 `tool-error` 事件处理器。
+填好的 [`outputs/low-code-flow-spec.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/21-low-code-agent-design/outputs/low-code-flow-spec.json) 描述了完整的五页退货流程，包括入口页、终止页、转移条件、重试上限，以及必备的 `no-match` 和 `tool-error` 事件处理器。
 
 ## 验证
 

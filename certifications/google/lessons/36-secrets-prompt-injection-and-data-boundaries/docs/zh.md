@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Agent Identity、IAM 最小权限与策略边界](../../35-agent-identity-and-policy-boundaries/docs/zh.md)
+**前置要求：** [Agent Identity、IAM 最小权限与策略边界](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F35-agent-identity-and-policy-boundaries)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -56,7 +56,7 @@ google-36-model-armor
 
 ## 交付产物
 
-[`outputs/model-armor-defense.json`](../outputs/model-armor-defense.json) 声明了输入与输出的 Model Armor 模板、Cloud DLP 信息类型、间接注入防护、Secret Manager 绑定和 CMEK 密钥引用。
+[`outputs/model-armor-defense.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/36-secrets-prompt-injection-and-data-boundaries/outputs/model-armor-defense.json) 声明了输入与输出的 Model Armor 模板、Cloud DLP 信息类型、间接注入防护、Secret Manager 绑定和 CMEK 密钥引用。
 
 ## 验证
 

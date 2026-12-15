@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [用 ADK 开发自定义 agent 与选择模型](../../26-adk-agent-development/docs/zh.md)、[会话、Memory Bank 与上下文管理](../../27-state-and-sessions/docs/zh.md)
+**前置要求：** [用 ADK 开发自定义 agent 与选择模型](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F26-adk-agent-development)、[会话、Memory Bank 与上下文管理](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F27-state-and-sessions)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -64,7 +64,7 @@ google-30-runtime-choice
 
 ## 交付产物
 
-[`outputs/agent-runtime-deploy.json`](../outputs/agent-runtime-deploy.json) 写明运行时选择依据、依赖锁定、Agent Identity、可观测性钩子、预发布评测条件和回滚配置。
+[`outputs/agent-runtime-deploy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/30-agent-runtime-deployment/outputs/agent-runtime-deploy.json) 写明运行时选择依据、依赖锁定、Agent Identity、可观测性钩子、预发布评测条件和回滚配置。
 
 ## 验证
 

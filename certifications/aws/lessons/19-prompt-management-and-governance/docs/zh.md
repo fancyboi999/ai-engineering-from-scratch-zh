@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[11](../../11-genai-solution-design/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[11](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -65,7 +65,7 @@ aws-19-prompt-management-and-governance
 
 ## 交付产物
 
-从 [`outputs/prompt-registry.json`](../outputs/prompt-registry.json) 开始。其中记录了模板、已声明变量、版本、审批、防护配置关联、审计设置和回归用例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/prompt-registry.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/19-prompt-management-and-governance/outputs/prompt-registry.json) 开始。其中记录了模板、已声明变量、版本、审批、防护配置关联、审计设置和回归用例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -81,7 +81,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中 agent 使用的系统 prompt 是已注册且带版本的模板。每条提交的追踪记录都要包含该版本。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中 agent 使用的系统 prompt 是已注册且带版本的模板。每条提交的追踪记录都要包含该版本。
 
 ## 官方资料
 

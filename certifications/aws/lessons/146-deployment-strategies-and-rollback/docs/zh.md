@@ -79,7 +79,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[发布计划模板](../outputs/release-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[发布计划模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/146-deployment-strategies-and-rollback/outputs/release-plan.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 策略、部署配置及选择理由
 - 流量时间表和首次检查前的最大受影响比例

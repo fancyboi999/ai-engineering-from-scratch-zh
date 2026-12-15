@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [推动生成式 AI 落地与变革管理](../../32-adoption-and-change-management/)、[衡量生成式 AI 的业务价值、成本来源与投资回报](../../33-business-value-and-success-metrics/)
+**前置要求：** [推动生成式 AI 落地与变革管理](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F32-adoption-and-change-management)、[衡量生成式 AI 的业务价值、成本来源与投资回报](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F33-business-value-and-success-metrics)
 **预计时间：** ~45 分钟
 
 ## 学习目标

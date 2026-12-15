@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [07](../../07-model-selection/docs/zh.md)、[14](../../14-custom-model-lifecycle/docs/zh.md)、[24](../../24-fm-api-integration-patterns/docs/zh.md)
+**前置要求：** [07](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection)、[14](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F14-custom-model-lifecycle)、[24](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -21,7 +21,7 @@
 
 ## Amazon Bedrock 的选项
 
-**按需调用，Standard 等级。** 按输入与输出 token 付费，无须承诺用量，适合大部分新负载和变化较大的负载。吞吐量受账户在各模型、各区域的配额限制。可像[第 13 课](../../13-cross-region-resilience/docs/zh.md)那样使用跨区域推理配置，提高实际可用容量。
+**按需调用，Standard 等级。** 按输入与输出 token 付费，无须承诺用量，适合大部分新负载和变化较大的负载。吞吐量受账户在各模型、各区域的配额限制。可像[第 13 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience)那样使用跨区域推理配置，提高实际可用容量。
 
 **Priority 和 Flex 等级。** Bedrock 对受支持的模型提供不同服务等级。Priority 价格较高，可获得优先处理，适合对延迟敏感的客户请求。Flex 价格较低，需接受更长延迟，适合评测、摘要和无人实时等待的 agent 步骤。各等级都采用同步调用，可按请求选择。
 
@@ -39,7 +39,7 @@
 
 ## 用小模型降低延迟
 
-不是每个步骤都需要最大的模型。分类、路由和提取通常可交给较小模型或蒸馏模型，延迟和成本更低。Bedrock Model Distillation 用大教师模型针对你的 prompt 生成的输出训练较小的学生模型。切换前要像[第 07 课](../../07-model-selection/docs/zh.md)那样，在同一套评测集上验证小模型。
+不是每个步骤都需要最大的模型。分类、路由和提取通常可交给较小模型或蒸馏模型，延迟和成本更低。Bedrock Model Distillation 用大教师模型针对你的 prompt 生成的输出训练较小的学生模型。切换前要像[第 07 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection)那样，在同一套评测集上验证小模型。
 
 ## 常见坑
 
@@ -61,7 +61,7 @@ aws-25-model-deployment-and-capacity
 
 ## 交付产物
 
-从 [`outputs/capacity-plan.json`](../outputs/capacity-plan.json) 开始。其中列出了各工作负载的流量、延迟需求、部署选项和承诺期限。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/capacity-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/25-model-deployment-and-capacity/outputs/capacity-plan.json) 开始。其中列出了各工作负载的流量、延迟需求、部署选项和承诺期限。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -77,7 +77,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)记录每一步使用的服务等级：用户对话用 Standard，离线评测用 Flex。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)记录每一步使用的服务等级：用户对话用 Standard，离线评测用 Flex。
 
 ## 官方资料
 

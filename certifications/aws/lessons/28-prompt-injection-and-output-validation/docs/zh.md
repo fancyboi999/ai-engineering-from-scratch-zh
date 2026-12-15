@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [21](../../21-safeguarded-agent-workflows/docs/zh.md)、[27](../../27-bedrock-guardrails/docs/zh.md)
+**前置要求：** [21](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)、[27](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -27,11 +27,11 @@
 
 ## 第二层：检测与过滤
 
-按[第 27 课](../../27-bedrock-guardrails/docs/zh.md)的方法对输入启用 Bedrock Guardrails 的 prompt 攻击过滤器。留意输入标记：让检索内容通过防护机制时，应标明哪些部分是用户输入，便于过滤器检查。上传的文档应在摄取前预处理：清除隐藏文字、检查类似指令的模式、隔离可疑文件。需要定制检测时，可以在 Lambda 步骤中调用 Amazon Comprehend 分类文本或检测个人身份信息。
+按[第 27 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)的方法对输入启用 Bedrock Guardrails 的 prompt 攻击过滤器。留意输入标记：让检索内容通过防护机制时，应标明哪些部分是用户输入，便于过滤器检查。上传的文档应在摄取前预处理：清除隐藏文字、检查类似指令的模式、隔离可疑文件。需要定制检测时，可以在 Lambda 步骤中调用 Amazon Comprehend 分类文本或检测个人身份信息。
 
 ## 第三层：限制注入得逞后的影响
 
-假设总有部分注入会成功，预先限制影响范围。只给 agent 提供任务需要的工具，用 IAM 将范围限定到调用方自己的数据。根据认证身份确定租户和用户范围，绝不从模型参数中获取。高影响操作必须人工批准，见[第 21 课](../../21-safeguarded-agent-workflows/docs/zh.md)。不要直接将模型输出用作以高权限凭证访问的 URL，或拼成未参数化的数据库查询。
+假设总有部分注入会成功，预先限制影响范围。只给 agent 提供任务需要的工具，用 IAM 将范围限定到调用方自己的数据。根据认证身份确定租户和用户范围，绝不从模型参数中获取。高影响操作必须人工批准，见[第 21 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)。不要直接将模型输出用作以高权限凭证访问的 URL，或拼成未参数化的数据库查询。
 
 ## 第四层：验证输出
 
@@ -46,7 +46,7 @@
 
 ## 测试
 
-构建防御测试集，覆盖直接覆盖指令、角色扮演式越狱、藏在文档中的指令、诱导模型外传数据的工具结果，以及试图夹带标记的输出。按[第 26 课](../../26-enterprise-integration-architecture/docs/zh.md)介绍的做法，每次改动 prompt、模型或防护配置，都在流水线的评测阶段运行测试集。跟踪每个场景由哪层拦截。如果总是只有最后一层起作用，前几层还要改进。
+构建防御测试集，覆盖直接覆盖指令、角色扮演式越狱、藏在文档中的指令、诱导模型外传数据的工具结果，以及试图夹带标记的输出。按[第 26 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F26-enterprise-integration-architecture)介绍的做法，每次改动 prompt、模型或防护配置，都在流水线的评测阶段运行测试集。跟踪每个场景由哪层拦截。如果总是只有最后一层起作用，前几层还要改进。
 
 ## 常见坑
 
@@ -68,7 +68,7 @@ aws-28-prompt-injection-and-output-validation
 
 ## 交付产物
 
-从 [`outputs/injection-defense.json`](../outputs/injection-defense.json) 开始。其中记录了启用的各层防护，以及每项攻击和预期拦截层组成的测试集。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/injection-defense.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/28-prompt-injection-and-output-validation/outputs/injection-defense.json) 开始。其中记录了启用的各层防护，以及每项攻击和预期拦截层组成的测试集。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -84,7 +84,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的评测包含这套测试。所有攻击案例都必须被拦下，并在报告中写明是哪一层发挥了作用。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的评测包含这套测试。所有攻击案例都必须被拦下，并在报告中写明是哪一层发挥了作用。
 
 ## 官方资料
 

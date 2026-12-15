@@ -76,7 +76,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[发布清单模板](../outputs/release-manifest.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[发布清单模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/142-packaging-and-environment-config/outputs/release-manifest.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 源码提交、版本标签与制品摘要
 - 打包方式以及各项实际大小与上限的对比

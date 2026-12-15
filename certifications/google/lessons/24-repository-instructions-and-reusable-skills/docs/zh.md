@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱](../../23-coding-agents-on-google-cloud/docs/zh.md)
+**前置要求：** [Google Cloud 上的编程 agent：Antigravity、Claude Code 与沙箱](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F23-coding-agents-on-google-cloud)
 **预计时间：** ~115 分钟
 
 ## 学习目标
@@ -76,7 +76,7 @@ google-24-skills-precedence
 
 ## 交付产物
 
-[`outputs/customization-bundle.json`](../outputs/customization-bundle.json) 给出了锁定版本的技能条目、规则篇幅预算、工具调用前的安全钩子，以及 `agent` 和 `human` 两种 CLI 模式的配置。
+[`outputs/customization-bundle.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/24-repository-instructions-and-reusable-skills/outputs/customization-bundle.json) 给出了锁定版本的技能条目、规则篇幅预算、工具调用前的安全钩子，以及 `agent` 和 `human` 两种 CLI 模式的配置。
 
 ## 验证
 

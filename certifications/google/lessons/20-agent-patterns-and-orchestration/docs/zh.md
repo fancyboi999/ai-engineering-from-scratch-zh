@@ -95,7 +95,7 @@ google-20-agent-patterns
 
 ## 交付产物
 
-[`outputs/orchestration-plan.json`](../outputs/orchestration-plan.json) 给出了完整的迁移评估流程，包括专家分工、依赖关系、每个 agent 的预算、部分结果的传递方式和独立评审隔离。
+[`outputs/orchestration-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/20-agent-patterns-and-orchestration/outputs/orchestration-plan.json) 给出了完整的迁移评估流程，包括专家分工、依赖关系、每个 agent 的预算、部分结果的传递方式和独立评审隔离。
 
 ## 验证
 

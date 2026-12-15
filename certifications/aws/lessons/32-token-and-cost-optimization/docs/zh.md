@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [12](../../12-dynamic-model-routing-and-switching/docs/zh.md)、[25](../../25-model-deployment-and-capacity/docs/zh.md)、[31](../../31-genai-monitoring-and-observability/docs/zh.md)
+**前置要求：** [12](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching)、[25](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F25-model-deployment-and-capacity)、[31](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -21,7 +21,7 @@
 
 ## 按请求计量
 
-用 Converse API 返回的 `usage` 字段计算每次请求的费用，包括输入、输出 token 数，以及使用缓存时读写缓存的 token 数。像[第 31 课](../../31-genai-monitoring-and-observability/docs/zh.md)那样，在 CloudWatch 中按功能、租户和模型汇总。给资源打标签，用 AWS Cost Explorer 和 AWS Budgets 查看账户层面的费用并配置告警。
+用 Converse API 返回的 `usage` 字段计算每次请求的费用，包括输入、输出 token 数，以及使用缓存时读写缓存的 token 数。像[第 31 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability)那样，在 CloudWatch 中按功能、租户和模型汇总。给资源打标签，用 AWS Cost Explorer 和 AWS Budgets 查看账户层面的费用并配置告警。
 
 ## prompt 缓存
 
@@ -29,18 +29,18 @@ Bedrock prompt 缓存会保存稳定的 prompt 前缀，例如很长的系统 pr
 
 ## 裁剪上下文
 
-- 检索更少但质量更高的块。用[第 17 课](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)介绍的重排方法，发送 4 段强相关文本，而不是 15 段弱相关文本。
+- 检索更少但质量更高的块。用[第 17 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)介绍的重排方法，发送 4 段强相关文本，而不是 15 段弱相关文本。
 - 把较早的对话做成摘要，或只保留最近几轮加一份持续更新的记忆摘要。
 - 如果本次请求不可能用到某个工具，就移除它的定义。
 - 用 `maxTokens` 限制输出，并要求简洁的格式。冗长的回答费用更高，质量往往也更差。
 
 ## 选择成本更低的容量
 
-通过动态路由（[第 12 课](../../12-dynamic-model-routing-and-switching/docs/zh.md)）或 Intelligent Prompt Routing 把简单请求交给小模型。按[第 25 课](../../25-model-deployment-and-capacity/docs/zh.md)的建议，非交互调用使用 Flex 等级，离线作业采用批量推理，只有稳定的大流量才考虑预置吞吐量。反复出现的问题可以缓存完整回答：用 DynamoDB 或 ElastiCache 做精确匹配，或按嵌入相似度做语义缓存。语义缓存要设置严格的相似度阈值，来源一变就使缓存失效。
+通过动态路由（[第 12 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching)）或 Intelligent Prompt Routing 把简单请求交给小模型。按[第 25 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F25-model-deployment-and-capacity)的建议，非交互调用使用 Flex 等级，离线作业采用批量推理，只有稳定的大流量才考虑预置吞吐量。反复出现的问题可以缓存完整回答：用 DynamoDB 或 ElastiCache 做精确匹配，或按嵌入相似度做语义缓存。语义缓存要设置严格的相似度阈值，来源一变就使缓存失效。
 
 ## 预算保护
 
-设置每次请求的 token 预算、每个租户的每日配额和 AWS Budgets 月度告警。对于 agent，按[第 21 课](../../21-safeguarded-agent-workflows/docs/zh.md)的方法限制迭代次数和 token 总量。每次优化都要通过原来的评测集。更便宜的设计如果让质量跌破门槛，就不算优化。
+设置每次请求的 token 预算、每个租户的每日配额和 AWS Budgets 月度告警。对于 agent，按[第 21 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)的方法限制迭代次数和 token 总量。每次优化都要通过原来的评测集。更便宜的设计如果让质量跌破门槛，就不算优化。
 
 ## 常见坑
 
@@ -62,7 +62,7 @@ aws-32-token-and-cost-optimization
 
 ## 交付产物
 
-从 [`outputs/cost-plan.json`](../outputs/cost-plan.json) 开始。其中包含价格、流量、prompt 布局、缓存、上下文限制、路由与月度预算。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/cost-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/32-token-and-cost-optimization/outputs/cost-plan.json) 开始。其中包含价格、流量、prompt 布局、缓存、上下文限制、路由与月度预算。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -78,7 +78,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)按这个成本模型报告每轮费用，并为系统 prompt 和工具定义启用缓存。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)按这个成本模型报告每轮费用，并为系统 prompt 和工具定义启用缓存。
 
 ## 官方资料
 

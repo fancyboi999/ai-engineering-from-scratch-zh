@@ -62,7 +62,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/184-sql-and-query-efficiency-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/184-sql-and-query-efficiency/outputs/decision-record.md)复制到 `learning-artifacts/aws/184-sql-and-query-efficiency-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 写明源数据粒度与结果粒度、查询语句及其样例、手算的预期总额，以及要声称效率提高之前必须取得哪些真实扫描指标。
 

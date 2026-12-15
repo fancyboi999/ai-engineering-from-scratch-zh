@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [07](../../07-model-selection/docs/zh.md)、[12](../../12-dynamic-model-routing-and-switching/docs/zh.md)
+**前置要求：** [07](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F07-model-selection)、[12](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -61,7 +61,7 @@ aws-14-custom-model-lifecycle
 
 ## 交付产物
 
-从 [`outputs/model-lifecycle.json`](../outputs/model-lifecycle.json) 开始。其中记录了定制理由、注册表血缘、评测门槛、发布与退役计划。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/model-lifecycle.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/14-custom-model-lifecycle/outputs/model-lifecycle.json) 开始。其中记录了定制理由、注册表血缘、评测门槛、发布与退役计划。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -77,7 +77,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)通过 Bedrock 使用基座模型。如果你想添加适配器，先让它的记录通过本课的检查，再放入证据包。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)通过 Bedrock 使用基座模型。如果你想添加适配器，先让它的记录通过本课的检查，再放入证据包。
 
 ## 官方资料
 

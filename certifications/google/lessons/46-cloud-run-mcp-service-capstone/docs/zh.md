@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [40](../../40-projects-billing-and-quotas/docs/zh.md), [41](../../41-compute-and-deployment/docs/zh.md), [42](../../42-storage-and-data-solutions/docs/zh.md), [43](../../43-networking-and-infrastructure-as-code/docs/zh.md), [44](../../44-operating-cloud-solutions/docs/zh.md), [45](../../45-iam-and-workload-identity/docs/zh.md)
+**前置要求：** [40](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F40-projects-billing-and-quotas), [41](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F41-compute-and-deployment), [42](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F42-storage-and-data-solutions), [43](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F43-networking-and-infrastructure-as-code), [44](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F44-operating-cloud-solutions), [45](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F45-iam-and-workload-identity)
 **预计时间：** ~90 分钟
 
 ## 学习目标
@@ -48,7 +48,7 @@ google-46-mcp-release
 
 ## 交付产物
 
-以 [`outputs/mcp-release.json`](../outputs/mcp-release.json) 为起点，把修改保存到单独的 JSON 文件，方便与参考方案对照。
+以 [`outputs/mcp-release.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/46-cloud-run-mcp-service-capstone/outputs/mcp-release.json) 为起点，把修改保存到单独的 JSON 文件，方便与参考方案对照。
 
 ## 验证
 

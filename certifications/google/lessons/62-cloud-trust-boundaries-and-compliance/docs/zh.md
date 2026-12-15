@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [配置混合基础设施与 AI 工作负载](../../61-hybrid-infrastructure-and-ai-workloads/)
+**前置要求：** [配置混合基础设施与 AI 工作负载](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F61-hybrid-infrastructure-and-ai-workloads)
 **预计时间：** ~35 分钟
 
 ## 学习目标

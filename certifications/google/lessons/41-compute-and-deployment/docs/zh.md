@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [40](../../40-projects-billing-and-quotas/docs/zh.md)
+**前置要求：** [40](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F40-projects-billing-and-quotas)
 **预计时间：** ~55 分钟
 
 ## 学习目标
@@ -54,7 +54,7 @@ google-41-compute-fit
 
 ## 交付产物
 
-以 [`outputs/compute-fit.json`](../outputs/compute-fit.json) 为起点，把修改保存到单独的 JSON 文件，方便与参考方案对照。
+以 [`outputs/compute-fit.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/41-compute-and-deployment/outputs/compute-fit.json) 为起点，把修改保存到单独的 JSON 文件，方便与参考方案对照。
 
 ## 验证
 
@@ -70,7 +70,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-在 [Cloud Run MCP 综合项目](../../46-cloud-run-mcp-service-capstone/docs/zh.md)中提交计算平台选型的验证材料。单项检查通过并不意味着获准发布。
+在 [Cloud Run MCP 综合项目](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F46-cloud-run-mcp-service-capstone)中提交计算平台选型的验证材料。单项检查通过并不意味着获准发布。
 
 ## 官方资料
 

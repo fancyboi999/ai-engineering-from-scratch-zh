@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[13](../../13-cross-region-resilience/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[13](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -35,7 +35,7 @@
 
 ## 规范请求与响应
 
-消耗 token 之前先验证输入大小、必填字段与允许的内容类型。采用 Converse API 统一的消息格式，就能像[第 12 课](../../12-dynamic-model-routing-and-switching/docs/zh.md)那样通过配置切换模型。解析结构化输出时，要处理模型返回无效 JSON 的情况：带上修复指令重试一次，仍失败就明确报错并结束。记录 `stopReason`，若为 `max_tokens`，说明回答被截断，可能要续写或提高上限。
+消耗 token 之前先验证输入大小、必填字段与允许的内容类型。采用 Converse API 统一的消息格式，就能像[第 12 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching)那样通过配置切换模型。解析结构化输出时，要处理模型返回无效 JSON 的情况：带上修复指令重试一次，仍失败就明确报错并结束。记录 `stopReason`，若为 `max_tokens`，说明回答被截断，可能要续写或提高上限。
 
 ## 开发工具
 
@@ -61,7 +61,7 @@ aws-24-fm-api-integration-patterns
 
 ## 交付产物
 
-从 [`outputs/integration-plan.json`](../outputs/integration-plan.json) 开始。其中列出了各项工作负载的等待方、延迟预算、选定的调用方式和重试配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/integration-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/24-fm-api-integration-patterns/outputs/integration-plan.json) 开始。其中列出了各项工作负载的等待方、延迟预算、选定的调用方式和重试配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -77,7 +77,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 向用户流式返回回答，并在评测报告中记录首个 token 延迟。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 向用户流式返回回答，并在评测报告中记录首个 token 延迟。
 
 ## 官方资料
 

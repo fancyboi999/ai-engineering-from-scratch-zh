@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [24](../../24-fm-api-integration-patterns/docs/zh.md)、[29](../../29-data-security-and-privacy/docs/zh.md)
+**前置要求：** [24](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)、[29](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -27,7 +27,7 @@ Amazon Bedrock 按模型发布 CloudWatch 指标，包括 `Invocations`、`Invoc
 
 ## 日志
 
-模型调用日志把请求、响应和元数据写入 CloudWatch Logs 或 S3。可用 CloudWatch Logs Insights 查询，例如找出输出 token 最多的请求。按[第 29 课](../../29-data-security-and-privacy/docs/zh.md)所述保护这些日志。应用日志的每一行都要带上请求 ID、会话 ID、模型 ID、prompt 版本和防护版本。
+模型调用日志把请求、响应和元数据写入 CloudWatch Logs 或 S3。可用 CloudWatch Logs Insights 查询，例如找出输出 token 最多的请求。按[第 29 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy)所述保护这些日志。应用日志的每一行都要带上请求 ID、会话 ID、模型 ID、prompt 版本和防护版本。
 
 ## 追踪
 
@@ -46,7 +46,7 @@ RAG agent 处理单轮用户对话，可能调用三次模型、查询一次向�
 
 ## 模型和质量漂移
 
-用户问题变化、来源变旧或模型版本更新都可能引起质量漂移。按[第 35 课](../../35-genai-evaluation-systems/docs/zh.md)的做法，用生产流量抽样和固定的黄金测试集定时评测，将得分发布为指标。
+用户问题变化、来源变旧或模型版本更新都可能引起质量漂移。按[第 35 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F35-genai-evaluation-systems)的做法，用生产流量抽样和固定的黄金测试集定时评测，将得分发布为指标。
 
 ## 常见坑
 
@@ -68,7 +68,7 @@ aws-31-genai-monitoring-and-observability
 
 ## 交付产物
 
-从 [`outputs/monitoring-plan.json`](../outputs/monitoring-plan.json) 开始。其中列出指标、告警、日志字段、追踪设置和定时质量评测。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/monitoring-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/31-genai-monitoring-and-observability/outputs/monitoring-plan.json) 开始。其中列出指标、告警、日志字段、追踪设置和定时质量评测。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -84,7 +84,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的仪表盘按这份计划构建。证据包中还要包含一轮对话的追踪记录。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的仪表盘按这份计划构建。证据包中还要包含一轮对话的追踪记录。
 
 ## 官方资料
 

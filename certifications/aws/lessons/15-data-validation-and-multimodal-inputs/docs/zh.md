@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[11](../../11-genai-solution-design/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[11](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F11-genai-solution-design)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -66,7 +66,7 @@ aws-15-data-validation-and-multimodal-inputs
 
 ## 交付产物
 
-从 [`outputs/input-pipeline.json`](../outputs/input-pipeline.json) 开始。其中包含验证规则、各模态的路由、隔离位置、指标和示例记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/input-pipeline.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/15-data-validation-and-multimodal-inputs/outputs/input-pipeline.json) 开始。其中包含验证规则、各模态的路由、隔离位置、指标和示例记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -82,7 +82,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 需要为工具摄取文档。按本课的流水线处理它们，并保留隔离报告作为证据。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 需要为工具摄取文档。按本课的流水线处理它们，并保留隔离报告作为证据。
 
 ## 官方资料
 

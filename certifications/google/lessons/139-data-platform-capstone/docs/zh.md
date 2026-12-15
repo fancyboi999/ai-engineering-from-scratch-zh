@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [121](../../121-data-migration-validation/docs/zh.md), [126](../../126-analytics-and-data-sharing/docs/zh.md), [127](../../127-data-for-ml-and-rag/docs/zh.md), [128](../../128-data-workload-operations/docs/zh.md)
+**前置要求：** [121](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F121-data-migration-validation), [126](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F126-analytics-and-data-sharing), [127](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F127-data-for-ml-and-rag), [128](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F128-data-workload-operations)
 **预计时间：** ~90 分钟
 
 ## 学习目标
@@ -48,7 +48,7 @@ google-139-data-platform-capstone
 
 ## 交付产物
 
-将 [`outputs/release-evidence.json`](../outputs/release-evidence.json) 复制到本课目录外。文件中包含AI 数据发布证据的参考材料。在副本中另列一份清单，注明批准该方案前还必须在生产中观测哪些内容。将未经更改的样例留作对照。
+将 [`outputs/release-evidence.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/139-data-platform-capstone/outputs/release-evidence.json) 复制到本课目录外。文件中包含AI 数据发布证据的参考材料。在副本中另列一份清单，注明批准该方案前还必须在生产中观测哪些内容。将未经更改的样例留作对照。
 
 ## 验证
 

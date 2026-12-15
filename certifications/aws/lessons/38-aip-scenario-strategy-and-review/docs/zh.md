@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [10](../../10-aip-exam-blueprint-and-route/docs/zh.md)、[37](../../37-troubleshooting-genai-applications/docs/zh.md)
+**前置要求：** [10](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F10-aip-exam-blueprint-and-route)、[37](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F37-troubleshooting-genai-applications)
 **预计时间：** 约 50 分钟
 
 ## 学习目标
@@ -41,7 +41,7 @@ AIP-C01 共 75 题，180 分钟，其中有 10 道无法识别的不计分题，
 
 ## 按领域和任务复盘
 
-每次模拟考试后，为每道错题记下所属领域、任务描述、自己漏看的约束和对应的课程。按[第 10 课](../../10-aip-exam-blueprint-and-route/docs/zh.md)的计划规则，薄弱领域分到的复习时间占比至少要达到其考纲权重。原始得分率低于 60% 就算薄弱。先纠正理解，重读相关课程后再重考。背模拟题答案只会虚增分数，不会让你准备得更充分。
+每次模拟考试后，为每道错题记下所属领域、任务描述、自己漏看的约束和对应的课程。按[第 10 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F10-aip-exam-blueprint-and-route)的计划规则，薄弱领域分到的复习时间占比至少要达到其考纲权重。原始得分率低于 60% 就算薄弱。先纠正理解，重读相关课程后再重考。背模拟题答案只会虚增分数，不会让你准备得更充分。
 
 课程中的练习成绩是原始得分百分比，不是 AWS 量表分数，也不能预测能否通过考试。
 
@@ -49,12 +49,12 @@ AIP-C01 共 75 题，180 分钟，其中有 10 道无法识别的不计分题，
 
 | 题干关键词 | 回看课程 |
 |---|---|
-| 数据不得离开欧盟 | [第 13 课](../../13-cross-region-resilience/docs/zh.md)、[第 29 课](../../29-data-security-and-privacy/docs/zh.md) |
-| RAG 运维开销最小 | [第 16 课](../../16-vector-store-design/docs/zh.md)、[第 18 课](../../18-query-handling-and-retrieval-access/docs/zh.md) |
-| agent 必须把已有 API 当作工具 | [第 22 课](../../22-mcp-servers-on-lambda-and-ecs/docs/zh.md)、[第 23 课](../../23-agentcore-runtime-gateway-memory/docs/zh.md) |
-| 阻止有害内容或个人信息泄漏 | [第 27 课](../../27-bedrock-guardrails/docs/zh.md)、[第 28 课](../../28-prompt-injection-and-output-validation/docs/zh.md) |
-| 降低成本且不牺牲质量 | [第 32 课](../../32-token-and-cost-optimization/docs/zh.md) |
-| 找出回答变差的原因 | [第 36 课](../../36-rag-and-agent-evaluation/docs/zh.md)、[第 37 课](../../37-troubleshooting-genai-applications/docs/zh.md) |
+| 数据不得离开欧盟 | [第 13 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F13-cross-region-resilience)、[第 29 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F29-data-security-and-privacy) |
+| RAG 运维开销最小 | [第 16 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F16-vector-store-design)、[第 18 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access) |
+| agent 必须把已有 API 当作工具 | [第 22 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F22-mcp-servers-on-lambda-and-ecs)、[第 23 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory) |
+| 阻止有害内容或个人信息泄漏 | [第 27 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F27-bedrock-guardrails)、[第 28 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F28-prompt-injection-and-output-validation) |
+| 降低成本且不牺牲质量 | [第 32 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization) |
+| 找出回答变差的原因 | [第 36 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation)、[第 37 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F37-troubleshooting-genai-applications) |
 
 ## 常见坑
 
@@ -76,7 +76,7 @@ aws-38-aip-scenario-strategy-and-review
 
 ## 交付产物
 
-从 [`outputs/mock-review-log.json`](../outputs/mock-review-log.json) 开始。其中按领域记录了模拟成绩，以及每道错题对应的任务、漏看的约束和补习课程。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/mock-review-log.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/38-aip-scenario-strategy-and-review/outputs/mock-review-log.json) 开始。其中按领域记录了模拟成绩，以及每道错题对应的任务、漏看的约束和补习课程。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -92,7 +92,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-第二次全真模拟考试之前，先完成[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)。动手做这个项目，能把整条路线的大部分内容再复习一遍。
+第二次全真模拟考试之前，先完成[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)。动手做这个项目，能把整条路线的大部分内容再复习一遍。
 
 ## 官方资料
 

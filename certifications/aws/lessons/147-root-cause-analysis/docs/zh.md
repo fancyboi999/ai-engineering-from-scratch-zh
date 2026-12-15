@@ -73,7 +73,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[根因记录模板](../outputs/root-cause-record.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[根因记录模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/147-root-cause-analysis/outputs/root-cause-record.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 症状、起始时间和受影响比例
 - 查询、追踪和部署证据及其精确标识

@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [00](../../00-exam-guides-and-versions/docs/zh.md)、[01](../../01-aws-service-glossary/docs/zh.md)
+**前置要求：** [00](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F00-exam-guides-and-versions)、[01](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary)
 **预计时间：** 约 45 分钟
 
 ## 学习目标
@@ -45,7 +45,7 @@ AWS 认证生成式 AI 开发者专业级（考试代码 AIP-C01）检验开发�
 
 ### 服务名称
 
-全称包含缩写的服务，考试会用 Amazon SNS 等简称，考场帮助中可查对应关系。共享的[AWS 服务速查](../../01-aws-service-glossary/docs/zh.md)列出了本路线用到的名称。2026 年 3 月正式版接替测试版时，AWS 加入了 Amazon Bedrock AgentCore。因此早于 AgentCore 的备考资料并未完整覆盖考试内容。
+全称包含缩写的服务，考试会用 Amazon SNS 等简称，考场帮助中可查对应关系。共享的[AWS 服务速查](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F01-aws-service-glossary)列出了本路线用到的名称。2026 年 3 月正式版接替测试版时，AWS 加入了 Amazon Bedrock AgentCore。因此早于 AgentCore 的备考资料并未完整覆盖考试内容。
 
 ## 按权重和差距规划
 
@@ -65,7 +65,7 @@ aws-10-aip-exam-blueprint-and-route
 
 ## 交付产物
 
-从 [`outputs/study-plan.json`](../outputs/study-plan.json) 开始。其中记录了核验过的考试信息、指南版本和各领域的学时分配。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/study-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/10-aip-exam-blueprint-and-route/outputs/study-plan.json) 开始。其中记录了核验过的考试信息、指南版本和各领域的学时分配。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -81,7 +81,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-第 39 课的[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)要求提交证据包。把这份计划和证据包放在一起，就能说明每份证据对应哪些领域。
+第 39 课的[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)要求提交证据包。把这份计划和证据包放在一起，就能说明每份证据对应哪些领域。
 
 ## 官方资料
 

@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [通过 prompt 设计、上下文和采样控制模型行为](../../02-prompts-and-context/)、[用外部依据和 RAG 让回答有据可查](../../03-grounding-and-retrieval/)
+**前置要求：** [通过 prompt 设计、上下文和采样控制模型行为](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context)、[用外部依据和 RAG 让回答有据可查](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F03-grounding-and-retrieval)
 **预计时间：** ~60 分钟
 
 ## 学习目标
@@ -158,4 +158,4 @@ python3 -m unittest discover tests -v
 - [Google Cloud Generative AI Leader 考试指南](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf)
 - [Gemini Enterprise Agent Platform 上的生成式 AI 评估服务](https://cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-overview)
 - [Vertex AI 更名为 Gemini Enterprise Agent Platform 的说明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
-- [深入学习 LLM 评估](../../../../../phases/11-llm-engineering/10-evaluation/)
+- [深入学习 LLM 评估](https://aieng-zh.cn/lessons/11-llm-engineering/10-evaluation/)

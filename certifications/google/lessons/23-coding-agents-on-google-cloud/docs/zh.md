@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [在 Google Cloud 上集成企业数据与工作流](../../22-enterprise-data-and-workflow-integrations/docs/zh.md)
+**前置要求：** [在 Google Cloud 上集成企业数据与工作流](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F22-enterprise-data-and-workflow-integrations)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -78,7 +78,7 @@ google-23-coding-sandbox
 
 ## 交付产物
 
-[`outputs/coding-sandbox-policy.json`](../outputs/coding-sandbox-policy.json) 给出了 GKE 自动安全修补任务的配置，包括出站规则、MCP 工具范围、受保护路径和必经的验证步骤。
+[`outputs/coding-sandbox-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/23-coding-agents-on-google-cloud/outputs/coding-sandbox-policy.json) 给出了 GKE 自动安全修补任务的配置，包括出站规则、MCP 工具范围、受保护路径和必经的验证步骤。
 
 ## 验证
 

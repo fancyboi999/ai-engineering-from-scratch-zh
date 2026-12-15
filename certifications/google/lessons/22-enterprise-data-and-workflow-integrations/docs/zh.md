@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [用 Workflow Builder 和 CX Agent Studio 设计低代码 agent](../../21-low-code-agent-design/docs/zh.md)
+**前置要求：** [用 Workflow Builder 和 CX Agent Studio 设计低代码 agent](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F21-low-code-agent-design)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -79,7 +79,7 @@ google-22-enterprise-data
 
 ## 交付产物
 
-完整的 [`outputs/data-integration-manifest.json`](../outputs/data-integration-manifest.json) 记录三个受控连接器的 Agent Registry ID、查询时的 ACL 检查、重排配置、有效时间窗口和来源要求。
+完整的 [`outputs/data-integration-manifest.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/22-enterprise-data-and-workflow-integrations/outputs/data-integration-manifest.json) 记录三个受控连接器的 Agent Registry ID、查询时的 ACL 检查、重排配置、有效时间窗口和来源要求。
 
 ## 验证
 

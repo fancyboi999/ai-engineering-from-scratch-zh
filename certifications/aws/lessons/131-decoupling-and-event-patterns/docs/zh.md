@@ -69,7 +69,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[集成决策记录模板](../outputs/integration-decision.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[集成决策记录模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/131-decoupling-and-event-patterns/outputs/integration-decision.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 用一句话描述需求，说明谁等什么结果
 - 选定的集成方式及排除的两种备选方案

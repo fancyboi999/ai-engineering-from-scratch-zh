@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [在 Cloud Run 上部署自定义 agent 和 MCP 服务器](../../31-cloud-run-deployment/docs/zh.md)
+**前置要求：** [在 Cloud Run 上部署自定义 agent 和 MCP 服务器](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F31-cloud-run-deployment)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -59,7 +59,7 @@ google-32-eval-rubric
 
 ## 交付产物
 
-[`outputs/eval-suite-spec.json`](../outputs/eval-suite-spec.json) 定义了数据划分、对抗测试覆盖、轨迹约束、校准后的评分指标和晋级阈值。
+[`outputs/eval-suite-spec.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/32-agent-evaluation-datasets-and-rubrics/outputs/eval-suite-spec.json) 定义了数据划分、对抗测试覆盖、轨迹约束、校准后的评分指标和晋级阈值。
 
 ## 验证
 

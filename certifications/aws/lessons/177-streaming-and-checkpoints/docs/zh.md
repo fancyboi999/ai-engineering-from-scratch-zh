@@ -62,7 +62,7 @@ python3 code/main.py
 
 ## 交付产物
 
-将[决策记录](../outputs/decision-record.md)复制到 `learning-artifacts/aws/177-streaming-and-checkpoints-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
+将[决策记录](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/177-streaming-and-checkpoints/outputs/decision-record.md)复制到 `learning-artifacts/aws/177-streaming-and-checkpoints-decision-record.md`。记录原始实验和你运行的变体。保存输入、预期决策与实际决策，还要写清哪项假设一旦不成立，对决策的影响最大。只在产物中使用合成值，不要写入账号标识、真实记录内容或私有数据。
 
 用表格列出生产者使用的键、顺序保证的边界、游标的归属和可用的恢复来源。用一次失败过程说明最后提交的游标与工作进程最后看到的位置有什么不同。
 

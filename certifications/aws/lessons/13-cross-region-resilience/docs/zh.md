@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [02](../../02-accounts-and-regions/docs/zh.md)、[12](../../12-dynamic-model-routing-and-switching/docs/zh.md)
+**前置要求：** [02](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F02-accounts-and-regions)、[12](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F12-dynamic-model-routing-and-switching)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -59,7 +59,7 @@ aws-13-cross-region-resilience
 
 ## 交付产物
 
-从 [`outputs/resilience-policy.json`](../outputs/resilience-policy.json) 开始。其中包含推理配置选择、熔断器设置、回退链、降级消息和一组示例调用结果。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/resilience-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/13-cross-region-resilience/outputs/resilience-policy.json) 开始。其中包含推理配置选择、熔断器设置、回退链、降级消息和一组示例调用结果。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -75,7 +75,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)中的 agent 需要展示模型路径被限流时的行为。复用这份策略和熔断器回放结果作为证据。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)中的 agent 需要展示模型路径被限流时的行为。复用这份策略和熔断器回放结果作为证据。
 
 ## 官方资料
 

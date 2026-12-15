@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [优化云端流程和单位经济效益](../../63-process-optimization-and-cost/)
+**前置要求：** [优化云端流程和单位经济效益](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F63-process-optimization-and-cost)
 **预计时间：** ~35 分钟
 
 ## 学习目标

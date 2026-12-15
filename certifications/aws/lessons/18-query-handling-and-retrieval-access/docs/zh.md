@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [17](../../17-chunking-embeddings-and-hybrid-search/docs/zh.md)
+**前置要求：** [17](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F17-chunking-embeddings-and-hybrid-search)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -66,7 +66,7 @@ aws-18-query-handling-and-retrieval-access
 
 ## 交付产物
 
-从 [`outputs/retrieval-tool.json`](../outputs/retrieval-tool.json) 开始。其中包含 Converse 函数调用与 MCP 共用的工具规格，以及标注好的拆分案例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/retrieval-tool.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/18-query-handling-and-retrieval-access/outputs/retrieval-tool.json) 开始。其中包含 Converse 函数调用与 MCP 共用的工具规格，以及标注好的拆分案例。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -82,7 +82,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)里的 MCP 工具使用本课的结构。访问范围取决于 AgentCore 传来的调用方身份，而不是模型。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)里的 MCP 工具使用本课的结构。访问范围取决于 AgentCore 传来的调用方身份，而不是模型。
 
 ## 官方资料
 

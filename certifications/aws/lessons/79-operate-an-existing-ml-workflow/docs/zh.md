@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [第 60 课](../../60-data-quality-leakage-and-bias/docs/zh.md)、[第 66 课](../../66-human-and-rag-evaluation/docs/zh.md)、[第 72 课](../../72-release-gates-for-ml-and-ai/docs/zh.md)、[第 73 课](../../73-drift-alerts-and-response/docs/zh.md)、[第 75 课](../../75-endpoint-scaling-and-training-cost/docs/zh.md)、[第 76 课](../../76-agent-token-and-vector-cost/docs/zh.md)、[第 78 课](../../78-guardrails-scans-and-audit-evidence/docs/zh.md)
+**前置要求：** [第 60 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F60-data-quality-leakage-and-bias)、[第 66 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F66-human-and-rag-evaluation)、[第 72 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F72-release-gates-for-ml-and-ai)、[第 73 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F73-drift-alerts-and-response)、[第 75 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F75-endpoint-scaling-and-training-cost)、[第 76 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F76-agent-token-and-vector-cost)、[第 78 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F78-guardrails-scans-and-audit-evidence)
 **预计时间：** 约 45 分钟
 
 ## 学习目标
@@ -62,7 +62,7 @@ python3 main.py
 
 ## 交付产物
 
-把[就绪材料](../outputs/readiness-packet.json)和[决策卡](../outputs/decision-card.md)复制到自己的学习目录。附上各项检查结果，说明在线上启动金丝雀发布前还需要哪些证据，并针对三种故障分别提出回滚建议。给每项未通过的检查指定负责人，注明要复核的具体证据版本。保留原样例，以便复现初始的通过状态。不要放入账号 ID、密钥、客户数据或私有 prompt。
+把[就绪材料](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/79-operate-an-existing-ml-workflow/outputs/readiness-packet.json)和[决策卡](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/79-operate-an-existing-ml-workflow/outputs/decision-card.md)复制到自己的学习目录。附上各项检查结果，说明在线上启动金丝雀发布前还需要哪些证据，并针对三种故障分别提出回滚建议。给每项未通过的检查指定负责人，注明要复核的具体证据版本。保留原样例，以便复现初始的通过状态。不要放入账号 ID、密钥、客户数据或私有 prompt。
 
 ## 验证
 

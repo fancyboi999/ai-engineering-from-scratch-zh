@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[10](../../10-aip-exam-blueprint-and-route/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[10](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F10-aip-exam-blueprint-and-route)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -68,7 +68,7 @@ aws-11-genai-solution-design
 
 ## 交付产物
 
-从 [`outputs/design-record.json`](../outputs/design-record.json) 开始。其中包含需求、约束与决策对照表、概念验证计划和专项指南评审记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/design-record.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/11-genai-solution-design/outputs/design-record.json) 开始。其中包含需求、约束与决策对照表、概念验证计划和专项指南评审记录。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -84,7 +84,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)从这种格式的设计记录出发。综合项目的每个组件都应出现在决策表中。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)从这种格式的设计记录出发。综合项目的每个组件都应出现在决策表中。
 
 ## 官方资料
 

@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [03](../../03-iam-and-temporary-credentials/docs/zh.md)、[24](../../24-fm-api-integration-patterns/docs/zh.md)
+**前置要求：** [03](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F03-iam-and-temporary-credentials)、[24](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)
 **预计时间：** 约 55 分钟
 
 ## 学习目标
@@ -69,7 +69,7 @@ aws-26-enterprise-integration-architecture
 
 ## 交付产物
 
-从 [`outputs/integration-architecture.json`](../outputs/integration-architecture.json) 开始。其中描述了 API、事件规则、网络端点、身份与流水线各阶段。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/integration-architecture.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/26-enterprise-integration-architecture/outputs/integration-architecture.json) 开始。其中描述了 API、事件规则、网络端点、身份与流水线各阶段。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -85,7 +85,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)交付物包括流水线定义，其中的评测阶段要在部署前运行你的测试集。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)交付物包括流水线定义，其中的评测阶段要在部署前运行你的测试集。
 
 ## 官方资料
 

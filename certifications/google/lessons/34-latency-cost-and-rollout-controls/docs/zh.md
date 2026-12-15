@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [回归测试、OpenTelemetry 追踪与 CI 门禁](../../33-regression-testing-and-trace-debugging/docs/zh.md)
+**前置要求：** [回归测试、OpenTelemetry 追踪与 CI 门禁](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F33-regression-testing-and-trace-debugging)
 **预计时间：** ~120 分钟
 
 ## 学习目标
@@ -53,7 +53,7 @@ google-34-cost-rollout
 
 ## 交付产物
 
-[`outputs/cost-rollout-policy.json`](../outputs/cost-rollout-policy.json) 声明缓存有效期、模型路由档位、单请求费用与轮次上限、Cloud Monitoring SLO 阈值、成本标签和灰度回滚触发条件。
+[`outputs/cost-rollout-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/34-latency-cost-and-rollout-controls/outputs/cost-rollout-policy.json) 声明缓存有效期、模型路由档位、单请求费用与轮次上限、Cloud Monitoring SLO 阈值、成本标签和灰度回滚触发条件。
 
 ## 验证
 

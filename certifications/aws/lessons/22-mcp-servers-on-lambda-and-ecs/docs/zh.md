@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [18](../../18-query-handling-and-retrieval-access/docs/zh.md)、[21](../../21-safeguarded-agent-workflows/docs/zh.md)
+**前置要求：** [18](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access)、[21](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -32,7 +32,7 @@
 | 需要 GPU | 不可用 | Fargate 不支持，改用支持 GPU 的 EC2 实例运行 Amazon ECS |
 | 流量尖峰明显、平均水平低 | 能缩到零 | 需要维持最低任务数 |
 
-Lambda 托管的 MCP 服务器通常置于 API Gateway 或 Lambda 函数 URL 后面，按无状态方式运行。每个请求都带上所需的全部信息，适合“获取理赔状态”或“换算货币”等工具。若需要保留会话状态、长时间流式返回结果或运行无头浏览器，适合用 ECS，通常前置应用负载均衡器，配合服务自动伸缩。[第 23 课](../../23-agentcore-runtime-gateway-memory/docs/zh.md)中的 AgentCore Runtime 也能托管带会话隔离的 MCP 服务器；AgentCore Gateway 则能将已有 Lambda 函数和 API 变成 MCP 工具，不必另写服务器。
+Lambda 托管的 MCP 服务器通常置于 API Gateway 或 Lambda 函数 URL 后面，按无状态方式运行。每个请求都带上所需的全部信息，适合“获取理赔状态”或“换算货币”等工具。若需要保留会话状态、长时间流式返回结果或运行无头浏览器，适合用 ECS，通常前置应用负载均衡器，配合服务自动伸缩。[第 23 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory)中的 AgentCore Runtime 也能托管带会话隔离的 MCP 服务器；AgentCore Gateway 则能将已有 Lambda 函数和 API 变成 MCP 工具，不必另写服务器。
 
 ## 安全
 
@@ -70,7 +70,7 @@ aws-22-mcp-servers-on-lambda-and-ecs
 
 ## 交付产物
 
-从 [`outputs/mcp-hosting-plan.json`](../outputs/mcp-hosting-plan.json) 开始。其中列出各 MCP 工具、运行特征、托管选择和服务器安全设置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/mcp-hosting-plan.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/22-mcp-servers-on-lambda-and-ecs/outputs/mcp-hosting-plan.json) 开始。其中列出各 MCP 工具、运行特征、托管选择和服务器安全设置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -86,7 +86,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-用这套检查程序为[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)的 MCP 工具选择托管位置。把计划和通过检查时的输出放进证据包。
+用这套检查程序为[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)的 MCP 工具选择托管位置。把计划和通过检查时的输出放进证据包。
 
 ## 官方资料
 

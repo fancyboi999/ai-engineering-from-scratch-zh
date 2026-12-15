@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [分清生成式 AI 的能力与基础模型的局限](../../00-generative-ai-and-model-limits/)、[通过 prompt 设计、上下文和采样控制模型行为](../../02-prompts-and-context/)
+**前置要求：** [分清生成式 AI 的能力与基础模型的局限](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits)、[通过 prompt 设计、上下文和采样控制模型行为](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F02-prompts-and-context)
 **预计时间：** ~60 分钟
 
 ## 学习目标
@@ -158,4 +158,4 @@ python3 -m unittest discover tests -v
 - [Google Cloud Generative AI Leader 考试指南](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf)
 - [Google Cloud 引入外部依据概览](https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview)
 - [Vertex AI 更名为 Gemini Enterprise Agent Platform 的说明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes)
-- [深入学习 RAG 流水线](../../../../../phases/11-llm-engineering/06-rag/)
+- [深入学习 RAG 流水线](https://aieng-zh.cn/lessons/11-llm-engineering/06-rag/)

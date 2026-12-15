@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [122](../../122-batch-data-pipelines/docs/zh.md), [123](../../123-streaming-data-pipelines/docs/zh.md)
+**前置要求：** [122](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F122-batch-data-pipelines), [123](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F123-streaming-data-pipelines)
 **预计时间：** ~55 分钟
 
 ## 学习目标
@@ -48,7 +48,7 @@ google-128-data-workload-operations
 
 ## 交付产物
 
-将 [`outputs/recovery.json`](../outputs/recovery.json) 复制到本课目录外。文件中包含特征恢复演练的参考方案。在副本中另列一份清单，注明批准该方案前还必须在生产中观测哪些内容。将未经更改的样例留作对照。
+将 [`outputs/recovery.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/128-data-workload-operations/outputs/recovery.json) 复制到本课目录外。文件中包含特征恢复演练的参考方案。在副本中另列一份清单，注明批准该方案前还必须在生产中观测哪些内容。将未经更改的样例留作对照。
 
 ## 验证
 
@@ -63,7 +63,7 @@ python3 -m unittest discover -s certifications/google/lessons/128-data-workload-
 
 ## 综合项目关联
 
-把更正后的结果和至少一个有意制造的失败案例带到[数据平台发布综合项目](../../139-data-platform-capstone/docs/zh.md)。指出运维人员会在发布流程中的哪个环节使用这份证据。将模型模拟的观测值标为合成数据，与真实测量结果区分开来。
+把更正后的结果和至少一个有意制造的失败案例带到[数据平台发布综合项目](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F139-data-platform-capstone)。指出运维人员会在发布流程中的哪个环节使用这份证据。将模型模拟的观测值标为合成数据，与真实测量结果区分开来。
 
 ## 官方资料
 

@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [用 ADK 开发自定义 agent 与选择模型](../../26-adk-agent-development/docs/zh.md)
+**前置要求：** [用 ADK 开发自定义 agent 与选择模型](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F26-adk-agent-development)
 **预计时间：** ~125 分钟
 
 ## 学习目标
@@ -65,7 +65,7 @@ google-27-session-memory
 
 ## 交付产物
 
-[`outputs/session-memory-policy.json`](../outputs/session-memory-policy.json) 指定各层对应的 Google Cloud 服务、租户范围键、TTL 窗口、压缩规则及写入长期记忆前的个人信息过滤条件。
+[`outputs/session-memory-policy.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/27-state-and-sessions/outputs/session-memory-policy.json) 指定各层对应的 Google Cloud 服务、租户范围键、TTL 窗口、压缩规则及写入长期记忆前的个人信息过滤条件。
 
 ## 验证
 

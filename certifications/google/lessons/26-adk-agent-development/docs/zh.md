@@ -4,7 +4,7 @@
 
 **类型：** 动手构建
 **语言：** Python
-**前置要求：** [MCP 工具契约、模式与渐进式发现](../../25-mcp-tool-contracts/docs/zh.md)
+**前置要求：** [MCP 工具契约、模式与渐进式发现](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F25-mcp-tool-contracts)
 **预计时间：** ~130 分钟
 
 ## 学习目标
@@ -75,7 +75,7 @@ google-26-adk-lifecycle
 
 ## 交付产物
 
-[`outputs/adk-agent-blueprint.json`](../outputs/adk-agent-blueprint.json) 给出了多档模型路由、生命周期回调、`LoopAgent` 迭代上限和无需凭据的本地测试数据。
+[`outputs/adk-agent-blueprint.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/google/lessons/26-adk-agent-development/outputs/adk-agent-blueprint.json) 给出了多档模型路由、生命周期回调、`LoopAgent` 迭代上限和无需凭据的本地测试数据。
 
 ## 验证
 

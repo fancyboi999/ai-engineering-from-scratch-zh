@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [分清生成式 AI 的能力与基础模型的局限](../../00-generative-ai-and-model-limits/)、[评估模型输出并设计人工在环控制](../../04-output-evaluation-and-human-review/)
+**前置要求：** [分清生成式 AI 的能力与基础模型的局限](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits)、[评估模型输出并设计人工在环控制](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F04-output-evaluation-and-human-review)
 **预计时间：** ~60 分钟
 
 ## 学习目标
@@ -168,4 +168,4 @@ python3 -m unittest discover tests -v
 - [Google Cloud Generative AI Leader 考试指南](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf)
 - [Google 安全 AI 框架（SAIF）](https://safety.google/cybersecurity-advancements/saif/)
 - [Google Cloud Security Command Center](https://cloud.google.com/security-command-center)
-- [深入学习偏见与表征伤害](../../../../../phases/18-ethics-safety-alignment/20-bias-representational-harm/)
+- [深入学习偏见与表征伤害](https://aieng-zh.cn/lessons/18-ethics-safety-alignment/20-bias-representational-harm/)

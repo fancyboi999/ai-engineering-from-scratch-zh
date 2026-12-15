@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [分清生成式 AI 的能力与基础模型的局限](../../00-generative-ai-and-model-limits/)、[选择合适的 Google Cloud 生成式 AI 产品层级](../../30-google-cloud-product-selection/)
+**前置要求：** [分清生成式 AI 的能力与基础模型的局限](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F00-generative-ai-and-model-limits)、[选择合适的 Google Cloud 生成式 AI 产品层级](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F30-google-cloud-product-selection)
 **预计时间：** ~30 分钟
 
 ## 学习目标

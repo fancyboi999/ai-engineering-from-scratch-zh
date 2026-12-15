@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [06](../../06-bedrock-fundamentals/docs/zh.md)、[18](../../18-query-handling-and-retrieval-access/docs/zh.md)
+**前置要求：** [06](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F06-bedrock-fundamentals)、[18](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F18-query-handling-and-retrieval-access)
 **预计时间：** 约 65 分钟
 
 ## 学习目标
@@ -47,7 +47,7 @@ Agent Squad 通过存储接口保存聊天历史。默认的内存存储适合�
 
 ## 状态与记忆
 
-agent 需要短期状态，例如当前对话和工具结果，有时还需要长期记忆，例如跨会话的用户信息。两者都应保存在进程外。DynamoDB 可以存储聊天历史；[第 23 课](../../23-agentcore-runtime-gateway-memory/docs/zh.md)介绍的 AgentCore Memory 提供托管短期事件和长期记忆提取。
+agent 需要短期状态，例如当前对话和工具结果，有时还需要长期记忆，例如跨会话的用户信息。两者都应保存在进程外。DynamoDB 可以存储聊天历史；[第 23 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F23-agentcore-runtime-gateway-memory)介绍的 AgentCore Memory 提供托管短期事件和长期记忆提取。
 
 ## 常见坑
 
@@ -69,7 +69,7 @@ aws-20-strands-agents-and-agent-squad
 
 ## 交付产物
 
-从 [`outputs/agent-squad.json`](../outputs/agent-squad.json) 开始。其中描述了 Strands agent 使用的工具，以及带路由案例的 Agent Squad 配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/agent-squad.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/20-strands-agents-and-agent-squad/outputs/agent-squad.json) 开始。其中描述了 Strands agent 使用的工具，以及带路由案例的 Agent Squad 配置。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -85,7 +85,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)采用一个 Strands agent 搭配一个 MCP 工具。请在设计记录中说明为什么不需要 agent 团队。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)采用一个 Strands agent 搭配一个 MCP 工具。请在设计记录中说明为什么不需要 agent 团队。
 
 ## 官方资料
 

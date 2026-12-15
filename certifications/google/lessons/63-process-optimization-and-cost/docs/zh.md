@@ -4,7 +4,7 @@
 
 **类型：** 学习
 **语言：** Python
-**前置要求：** [设计云端信任边界并证明合规](../../62-cloud-trust-boundaries-and-compliance/)
+**前置要求：** [设计云端信任边界并证明合规](https://aieng-zh.cn/lesson?path=certifications%2Fgoogle%2Flessons%2F62-cloud-trust-boundaries-and-compliance)
 **预计时间：** ~35 分钟
 
 ## 学习目标

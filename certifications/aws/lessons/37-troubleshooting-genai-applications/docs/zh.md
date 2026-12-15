@@ -4,7 +4,7 @@
 
 **类型：** 构建
 **语言：** Python
-**前置要求：** [24](../../24-fm-api-integration-patterns/docs/zh.md)、[31](../../31-genai-monitoring-and-observability/docs/zh.md)、[36](../../36-rag-and-agent-evaluation/docs/zh.md)
+**前置要求：** [24](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F24-fm-api-integration-patterns)、[31](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F31-genai-monitoring-and-observability)、[36](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation)
 **预计时间：** 约 60 分钟
 
 ## 学习目标
@@ -34,7 +34,7 @@
 
 ## 上下文和输出问题
 
-**上下文溢出。** `ValidationException` 如果提到输入长度，说明 prompt 超出模型上下文窗口。像[第 32 课](../../32-token-and-cost-optimization/docs/zh.md)那样，裁剪历史、减少检索块数或生成摘要。
+**上下文溢出。** `ValidationException` 如果提到输入长度，说明 prompt 超出模型上下文窗口。像[第 32 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F32-token-and-cost-optimization)那样，裁剪历史、减少检索块数或生成摘要。
 
 **回答截断。** 若 `stopReason` 为 `max_tokens`，说明输出上限截断了回答。提高 `maxTokens` 或要求模型用更短的格式作答。
 
@@ -42,13 +42,13 @@
 
 ## 回答错误
 
-使用[第 36 课](../../36-rag-and-agent-evaluation/docs/zh.md)的分层方法。先看追踪：检索是否返回了相关块？没有，就检查分块、嵌入、过滤、同步时效和查询改写。已经返回，就检查 prompt 指令、依据检查和模型选型。如果质量在发布后突然下降，重点核对日志里的 prompt、模型或防护配置版本。
+使用[第 36 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F36-rag-and-agent-evaluation)的分层方法。先看追踪：检索是否返回了相关块？没有，就检查分块、嵌入、过滤、同步时效和查询改写。已经返回，就检查 prompt 指令、依据检查和模型选型。如果质量在发布后突然下降，重点核对日志里的 prompt、模型或防护配置版本。
 
 回答过时通常是因为来源变更后知识库尚未同步。检查上次摄取作业及其失败记录。文件类型不受支持或大小超限，导致摄取作业跳过文件，也会造成文档缺失。
 
 ## agent 的问题
 
-- **循环。** agent 反复调用同一工具。检查工具描述是否有歧义，返回更清楚的工具错误，并实施[第 21 课](../../21-safeguarded-agent-workflows/docs/zh.md)介绍的迭代和重复限制。
+- **循环。** agent 反复调用同一工具。检查工具描述是否有歧义，返回更清楚的工具错误，并实施[第 21 课](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F21-safeguarded-agent-workflows)介绍的迭代和重复限制。
 - **工具选错。** 改进工具名称和描述，减少职责重叠，检查工具选择准确率。
 - **工具故障。** 读工具自身的日志。Lambda 超时、工具角色缺少 IAM 权限、网关出站凭证错误，分别会出现不同消息。
 - **防护拦截。** 查看防护追踪，判断哪条策略被触发。若为误拦，调整对应配置。
@@ -77,7 +77,7 @@ aws-37-troubleshooting-genai-applications
 
 ## 交付产物
 
-从 [`outputs/incident-runbook.json`](../outputs/incident-runbook.json) 开始。其中记录了实际案例的症状、信号和团队采取的修复措施。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
+从 [`outputs/incident-runbook.json`](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/37-troubleshooting-genai-applications/outputs/incident-runbook.json) 开始。其中记录了实际案例的症状、信号和团队采取的修复措施。把自己的版本另存为单独的文件，以便和参考版本对照并重新运行检查。
 
 ## 验证
 
@@ -93,7 +93,7 @@ python3 -m unittest discover -s code/tests -v
 
 ## 综合项目关联
 
-[综合项目](../../39-agentcore-agent-capstone/docs/zh.md)要为构建过程中遇到的每一种故障交付对应的操作手册条目。
+[综合项目](https://aieng-zh.cn/lesson?path=certifications%2Faws%2Flessons%2F39-agentcore-agent-capstone)要为构建过程中遇到的每一种故障交付对应的操作手册条目。
 
 ## 官方资料
 

@@ -73,7 +73,7 @@ python3 code/main.py
 
 ## 交付产物
 
-把[访问模式表模板](../outputs/access-pattern-table.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
+把[访问模式表模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/137-dynamodb-keys-and-access-patterns/outputs/access-pattern-table.md)复制到 `learning-artifacts/aws/dva/`，另选一个模拟场景填写，不要照抄默认演示。记录以下信息：
 
 - 用一句话写出各访问模式和对应存储
 - 各 DynamoDB 查询使用的操作和索引
