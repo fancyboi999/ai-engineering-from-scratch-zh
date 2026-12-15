@@ -46,6 +46,7 @@ on:
       - "skills/**"
       - ".claude/skills/**"
       - "scripts/audit_certifications.py"
+      - "scripts/check_certification_editorial.py"
       - "scripts/check_mcpa_wire.py"
       - "scripts/mcpa_negative_fixtures.json"
       - "scripts/test_check_mcpa_wire.py"
@@ -159,7 +160,8 @@ jobs:
           中文数学公式 :: node scripts/check_lesson_math.js --katex "$RUNNER_TEMP/aieng-katex.cjs"
           速查表内容、覆盖与证据 :: node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality
           中文课程结构与站内链接 :: python3 scripts/audit_lessons.py --strict
-          Claude 认证课程合约 :: python3 scripts/audit_certifications.py
+          认证课程合约 :: python3 scripts/audit_certifications.py
+          云认证题库和中文编辑约束 :: python3 scripts/check_certification_editorial.py && python3 scripts/debias_certification_questions.py --provider aws --check && python3 scripts/debias_certification_questions.py --provider google --check
           认证学习计划调度回归 :: python3 scripts/test_audit_certifications.py
           MCPA wire checker 回归 :: python3 scripts/test_check_mcpa_wire.py
           MCPA 课程与认证题结构审计 :: python3 scripts/audit_mcpa.py

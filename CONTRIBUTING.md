@@ -35,6 +35,34 @@ NN-lesson-name/
 
 Claude 认证课使用独立的目录、测验和实验契约，见 [AGENTS.md](AGENTS.md#claude-认证契约)。
 
+## 分批同步认证课程
+
+一次同步可以固定同一个上游提交，不必把读者界面、几百节课、试题和生成文件混进一个 PR。记录起点、目标、负责的路径和未完成项。已检查到某个提交不等于所有内容都已上线。
+
+1. **先修入口。** 阅读器、页面路由和筛选独立修改。用已发布课程复现问题，带上无认证上下文的对照。预渲染入口、带 `track` / `fromTrack` 的链接、从仓库根启动的 `/site/` 预览都要能打开。
+2. **先共享，后分线。** 同一个目录由一个人负责；共享基础课及配套输出优先。每次只接一条能独立学习的路线，课程、实验、题库、模板、图表和清单作为一个可核验单元。缺少依赖时先留在工作分支，不发布半条路线。跨线链接和正式入口等目标已存在再接。
+3. **分开审校和生成。** 每批核对译名与产品名、命令、单位、判断条件和答案含义。按中文版说明实际跑默认样例、恰好达标的边界和一个失败样例，用相同输入操作交互图。区分内置数据、学员要自己构造的反例和额外练习。不要用同一组答案换序冒充不同情境。最后由整合人一次性重建这批涉及的跟踪产物。
+4. **每批先验收再推进。** 按目标分支跑 CI，验证同一提交的预览，再合并、核对生产页面和内容协商接口。后续批次应基于实际合入的主分支；若使用堆叠 PR，核实上层也触发检查。仅在验收后关闭相应 pending；未达站点收录门槛的条目继续保留。
+
+### 验证认证入口、分片和题目
+
+```bash
+node site/build.js
+node site/build.js --check
+python3 scripts/audit_certifications.py
+python3 scripts/audit_mcpa.py
+python3 scripts/check_certification_editorial.py
+python3 scripts/debias_certification_questions.py --provider aws --check
+python3 scripts/debias_certification_questions.py --provider google --check
+node --test site/test_certification_delivery.js site/test_certification_state.js site/test_teaching_contracts.js
+```
+
+这组检查补充而不取代 [本地验证](AGENTS.md#本地验证)。编辑检查只能发现已知模式，不代表全部内容经过逐字审校。课程的正文、测验与文件清单生成一份 JSON，每套测评独立生成一份。哈希以生成内容为准。不要提交 `site/certification-content/`，统计当前版本以目录引用为准，不统计本地旧缓存。
+
+生产入口的认证数据预算按 gzip 6 级单独核算，不含通用页面脚本、字体或图片。共享目录最多 110 KiB；单课另外最多 20 KiB，单套测评另外最多 32 KiB。先检查是否误把正文或整库带回目录，不要为消除失败直接提高上限。旧版缓存页面仍可使用兼容文件 `certification-data.js`，新入口不应请求它。
+
+用 `node scripts/serve-agent-site.js` 联调线上路由。浏览器检查分组导航、补充课程的返回链接、课末跳转、答题后刷新恢复和移动端布局。打开普通核心课不取认证数据，补充课和路线只取目录，打开具体认证课或测验时才多取一个分片。测试脚本 `scripts/test_ui_display.js` 会用真实浏览器验证这些入口的资源请求。
+
 ## 课程目录与站点数据
 
 `site/build.js` 读取 README、ROADMAP、课程正文、术语表和路径清单。更新课程时：
