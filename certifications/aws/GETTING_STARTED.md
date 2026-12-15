@@ -5,6 +5,8 @@
 3. 把本课的输出模板复制到 `learning-artifacts/aws/`，用自己的模拟场景填写。记下下一课和未解决的问题。
 4. 需要 AI 辅导时，可以对 agent 说：“请阅读 `skills/aws-certification/SKILL.md`，带我学习 AWS 共享基础课。我的目标考试是［名称和代码］。”Claude Code 会自动发现镜像 skill。
 
+备考 AWS 认证 AI 从业者时，按 [AIF-C01 路线](README.md#ai-从业者)学习，先做原创诊断测验，再完成实践实验和计时全真模拟考试。
+
 备考 [AI 商业策略师（AIB-C01）](tracks/aib-c01.json)时，可以从[第 80 课](lessons/80-aib-exam-and-decision-brief/docs/zh.md)开始，共享基础课为选修。先做诊断测验，完成策略备忘录，再用测试版计时模拟考试找出薄弱的目标。
 
 备考 [SAA-C03](https://aieng-zh.cn/certification?id=aws-saa-c03) 时，先做诊断测验，再通过模型服务、RAG 流水线和加速器成本决策学习架构设计。最后完成离线 MCP 检索综合项目和计时模拟考试。

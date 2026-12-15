@@ -71,6 +71,7 @@
     }
   ],
   "tracks": [
+    "aws-aif-c01",
     "aws-aib-c01",
     "aws-saa-c03",
     "aws-soa-c03"

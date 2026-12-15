@@ -27,9 +27,21 @@
 
 | 考试代码 | 认证 | 评测 | 官方指南 | 必修课程 |
 |---|---|---|---|---|
+| AIF-C01 | [AI 从业者](tracks/aif-c01.json) | 诊断测验（15 题）和全真模拟考试（65 题，90 分钟） | [AIF-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html) | 15 课 |
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
+
+### AI 从业者
+
+1. 初次接触 AWS，可以先读选修的[云从业者衔接指南](CLOUD_PRACTITIONER_BRIDGE.md)。
+2. 完成[诊断测验](assessments/aif-c01/diagnostic.json)，从[考试入门](lessons/40-exam-orientation/docs/zh.md)开始。
+3. 依照[路线清单](tracks/aif-c01.json)学习必修课程，随时查阅[服务术语表](SERVICE_GLOSSARY.md)。
+4. 完成[试点评审综合项目](lessons/54-ai-practitioner-capstone/docs/zh.md)，参加 [65 题全真模拟考试](assessments/aif-c01/mock-01.json)。
+
+AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2026 年 12 月 13 日整理的[核验记录](research/aif-c01.md)。模拟考试时长 90 分钟，每题四个选项，65 道题都计分。正式考试则有 15 道未标明的不计分题，多选题至少有五个选项。练习正确率不能换算为官方量表分数，也不能用来预测能否通过。
+
+所有实验均离线运行。如需在真实环境中验证某项决策，请先获得沙箱使用许可，选择区域，估算并审批总成本，设置支出告警。告警不会自动限制花费。只使用不敏感的样例数据，指定清理负责人，结束后核实已删除创建的资源、索引、日志存储，并撤销了临时授权。
 
 ### 解决方案架构师助理级
 
