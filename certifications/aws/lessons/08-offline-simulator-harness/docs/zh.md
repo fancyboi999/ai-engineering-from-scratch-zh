@@ -52,13 +52,17 @@ aws-08-offline-simulator-harness
 python3 code/main.py
 ```
 
-把 `third` 的结果改为 `invalid`，对比它和拒绝结果的标记。尝试未记录的标识符，观察框架如何报错而不是执行外部操作。为拼写错误的结果值增加一项反例测试。
+在 `code/main.py` 的本地副本中，每次只改一处样例。用同一条命令重跑，分别记录返回值或异常类型。
 
-实验只在本地运行。运行自己的场景前，写下输入和预期输出。如果结果不符，先找出导致差异的具体条件，再考虑改代码。这样才能分清是实现漏了某种情况，还是设计本就与你的预想不同。
+1. 把 `"third": "denied"` 改成 `"third": "invalid"`。两个结果名称不同，但 `retry_eligible` 都是 `False`。
+2. 在循环的三个用例名后追加 `"fourth"`，不要往样例字典里加同名键。程序应抛出 `KeyError`，不会转而调用云服务。
+3. 去掉刚加的 `"fourth"`，故意把 `"invalid"` 拼成 `"invlaid"`。这时能找到用例，却读不懂结果，因此抛出 `ValueError`。
+
+把第三步写成反例测试。如果有人将未知结果一律当作“拒绝”，测试能否及时报错？
 
 ## 交付产物
 
-将[fixture-matrix 模板](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/certifications/aws/lessons/08-offline-simulator-harness/outputs/fixture-matrix.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
+将[fixture-matrix 模板](https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/certifications/aws/lessons/08-offline-simulator-harness/outputs/fixture-matrix.md)复制到 `learning-artifacts/aws/`，用新的模拟场景填写。
 
 - 用例标识符及模拟场景说明
 - 预期决策和标准化结果
