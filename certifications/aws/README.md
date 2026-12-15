@@ -28,6 +28,7 @@
 | 考试代码 | 认证 | 评测 | 官方指南 | 必修课程 |
 |---|---|---|---|---|
 | AIF-C01 | [AI 从业者](tracks/aif-c01.json) | 诊断测验（15 题）和全真模拟考试（65 题，90 分钟） | [AIF-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html) | 15 课 |
+| AIP-C01 | [生成式 AI 开发者专业级](tracks/aip.json) | 诊断测验（20 题）与两套全真模拟考试（各 75 题，180 分钟） | [AIP-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html) | 40 课 |
 | MLA-C02 | [机器学习工程师助理级](tracks/mla-c02.json) · [在线学习](https://aieng-zh.cn/certification?id=aws-mla-c02) | [诊断测验（24 题）](assessments/mla-c02/diagnostic.json) 和两套模拟考试（[卷一](assessments/mla-c02/mock-01.json)、[卷二](assessments/mla-c02/mock-02.json)，各 85 题，170 分钟） | [MLA-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html) | 35 课 |
 | SCS-C03 | [安全专项](https://aieng-zh.cn/certification?id=aws-scs-c03) | [诊断测验（18 题）](assessments/scs-c03/diagnostic.json)和[全真模拟考试（65 题，170 分钟）](assessments/scs-c03/mock-01.json) | [SCS-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 课 |
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
@@ -47,6 +48,45 @@
 AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2026 年 12 月 13 日整理的[核验记录](research/aif-c01.md)。模拟考试时长 90 分钟，每题四个选项，65 道题都计分。正式考试则有 15 道未标明的不计分题，多选题至少有五个选项。练习正确率不能换算为官方量表分数，也不能用来预测能否通过。
 
 所有实验均离线运行。如需在真实环境中验证某项决策，请先获得沙箱使用许可，选择区域，估算并审批总成本，设置支出告警。告警不会自动限制花费。只使用不敏感的样例数据，指定清理负责人，结束后核实已删除创建的资源、索引、日志存储，并撤销了临时授权。
+
+### 生成式 AI 开发者专业级（AIP-C01）
+
+AIP-C01 路线从共享基础课（00–09）开始，接下来是第 10–39 课。所有实验都用本地样例离线运行。可选的真实环境练习需要自己的 AWS 账户，按第 04 课设置成本上限，按第 05 课清理资源并核实结果。
+
+| 课号 | 学习重点 |
+|---|---|
+| 10 | [读懂 AIP-C01 考纲并规划备考路线](lessons/10-aip-exam-blueprint-and-route/docs/zh.md) |
+| 11 | [从需求出发设计生成式 AI 解决方案](lessons/11-genai-solution-design/docs/zh.md) |
+| 12 | [无需重新部署，动态路由和切换基础模型](lessons/12-dynamic-model-routing-and-switching/docs/zh.md) |
+| 13 | [构建可跨区域容错的基础模型调用](lessons/13-cross-region-resilience/docs/zh.md) |
+| 14 | [管理定制模型的生命周期](lessons/14-custom-model-lifecycle/docs/zh.md) |
+| 15 | [验证并准备基础模型的输入数据](lessons/15-data-validation-and-multimodal-inputs/docs/zh.md) |
+| 16 | [为检索设计和维护向量存储](lessons/16-vector-store-design/docs/zh.md) |
+| 17 | [调优分块、嵌入与混合搜索](lessons/17-chunking-embeddings-and-hybrid-search/docs/zh.md) |
+| 18 | [改写查询并将检索封装为工具](lessons/18-query-handling-and-retrieval-access/docs/zh.md) |
+| 19 | [为 prompt 建立版本、测试与治理机制](lessons/19-prompt-management-and-governance/docs/zh.md) |
+| 20 | [用 Strands 构建 agent，用 Agent Squad 路由](lessons/20-strands-agents-and-agent-squad/docs/zh.md) |
+| 21 | [用停止条件、限额与人工复核约束 agent 循环](lessons/21-safeguarded-agent-workflows/docs/zh.md) |
+| 22 | [在 Lambda 和 Amazon ECS 上托管 MCP 工具](lessons/22-mcp-servers-on-lambda-and-ecs/docs/zh.md) |
+| 23 | [用 AgentCore Runtime、Gateway 和 Memory 运行 agent](lessons/23-agentcore-runtime-gateway-memory/docs/zh.md) |
+| 24 | [集成基础模型 API：同步、流式与异步](lessons/24-fm-api-integration-patterns/docs/zh.md) |
+| 25 | [选择模型部署方式与容量方案](lessons/25-model-deployment-and-capacity/docs/zh.md) |
+| 26 | [将生成式 AI 服务接入企业系统](lessons/26-enterprise-integration-architecture/docs/zh.md) |
+| 27 | [配置 Amazon Bedrock Guardrails](lessons/27-bedrock-guardrails/docs/zh.md) |
+| 28 | [防范 prompt 注入并验证输出](lessons/28-prompt-injection-and-output-validation/docs/zh.md) |
+| 29 | [保护生成式 AI 工作负载中的数据与隐私](lessons/29-data-security-and-privacy/docs/zh.md) |
+| 30 | [治理生成式 AI 系统，践行负责任的 AI](lessons/30-ai-governance-and-responsible-ai/docs/zh.md) |
+| 31 | [监控和追踪生成式 AI 应用](lessons/31-genai-monitoring-and-observability/docs/zh.md) |
+| 32 | [优化 token 用量与成本](lessons/32-token-and-cost-optimization/docs/zh.md) |
+| 33 | [降低延迟并提高吞吐量](lessons/33-latency-and-throughput-optimization/docs/zh.md) |
+| 34 | [优化检索和流水线性能](lessons/34-retrieval-and-pipeline-performance/docs/zh.md) |
+| 35 | [为基础模型输出构建评测系统](lessons/35-genai-evaluation-systems/docs/zh.md) |
+| 36 | [评估 RAG 流水线与 agent 执行轨迹](lessons/36-rag-and-agent-evaluation/docs/zh.md) |
+| 37 | [排查生成式 AI 应用故障](lessons/37-troubleshooting-genai-applications/docs/zh.md) |
+| 38 | [读懂 AIP-C01 场景题，复习薄弱领域](lessons/38-aip-scenario-strategy-and-review/docs/zh.md) |
+| 39 | [综合项目：在 AgentCore 上交付带安全防护和 MCP 工具的 Strands agent](lessons/39-agentcore-agent-capstone/docs/zh.md) |
+
+第 10 课前参加[诊断测验](assessments/aip/diagnostic.json)，第 37 课后完成[全真模拟考试 1](assessments/aip/mock-01.json)，综合项目后完成[全真模拟考试 2](assessments/aip/mock-02.json)。课程顺序、考纲权重和学习计划详见[路线清单](tracks/aip.json)。
 
 ### 机器学习工程师助理级（MLA-C02）
 

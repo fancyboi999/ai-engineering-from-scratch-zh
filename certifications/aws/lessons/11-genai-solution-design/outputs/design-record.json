@@ -1,0 +1,70 @@
+{
+  "request": "为理赔员汇总保险理赔文件，并附上引用",
+  "data_classification": "confidential",
+  "private_connectivity": true,
+  "allowed_regions": [
+    "eu-central-1",
+    "eu-west-1"
+  ],
+  "deployment_regions": [
+    "eu-central-1"
+  ],
+  "constraints": [
+    {
+      "id": "confidential",
+      "statement": "理赔文件属于机密"
+    },
+    {
+      "id": "residency-eu",
+      "statement": "数据留在欧盟境内"
+    },
+    {
+      "id": "latency-p95",
+      "statement": "p95 延迟低于 4 秒"
+    },
+    {
+      "id": "budget",
+      "statement": "每月预算 3,000 美元"
+    }
+  ],
+  "decisions": [
+    {
+      "constraint": "confidential",
+      "choice": "通过接口型 VPC 端点访问 Bedrock",
+      "evidence": "端点策略与流日志"
+    },
+    {
+      "constraint": "residency-eu",
+      "choice": "仅用欧盟区域和欧盟推理配置",
+      "evidence": "基础设施即代码中的区域清单与调用日志"
+    },
+    {
+      "constraint": "latency-p95",
+      "choice": "流式响应，使用小模型生成初稿",
+      "evidence": "压测报告"
+    },
+    {
+      "constraint": "budget",
+      "choice": "按请求设置 token 预算，按租户设置配额",
+      "evidence": "成本预测"
+    }
+  ],
+  "proof_of_concept": {
+    "eval_set_size": 50,
+    "metric": "评分细则得分",
+    "baseline": "现有的人工摘要",
+    "threshold": 0.8,
+    "models": [
+      "model-a",
+      "model-b"
+    ]
+  },
+  "lens_review": {
+    "operational-excellence": "在注册表中管理 prompt",
+    "security": "最小权限调用策略",
+    "reliability": "回退模型",
+    "performance-efficiency": "流式响应",
+    "cost-optimization": "token 预算",
+    "sustainability": "规模合适的模型"
+  }
+}

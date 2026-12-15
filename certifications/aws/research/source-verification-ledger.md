@@ -35,6 +35,15 @@
 
 专题核验记录：[DevOps 工程师专业级（DOP-C02）](dop-c02.md)。
 
+## AIP-C01
+
+| 核验日期 | 来源 | 采用的依据 |
+|---|---|---|
+| 2026-12-13 | [AIP-C01 认证页面](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/)、[AWS 认证公告](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/) | 65 道计分题、10 道不计分题，含单选和多选。量表分数范围为 100–1,000 分，750 分及格，证书有效期三年。测试版于 2026 年 3 月 31 日结束，同月正式版加入 Amazon Bedrock AgentCore。 |
+| 2026-12-13 | [AgentCore 概览](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)、[AgentCore Evaluations](https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations/) | Runtime 会话运行在隔离的微型虚拟机上，默认空闲超时 15 分钟，最长存活 8 小时；Gateway 目标和入站、出站授权；按操作主体与会话划分范围的 Memory 策略；会话、追踪和工具层级的评估器。 |
+| 2026-12-13 | [Guardrails 组件](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html)、[Bedrock API 错误码](https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html) | 内容过滤、prompt 攻击、禁止话题、词语过滤、个人身份信息拦截或掩码、上下文依据检查；区分 429 限流与 503 容量错误及相应的重试建议。 |
+| 2026-12-13 | [Bedrock 定价](https://aws.amazon.com/bedrock/pricing/)、[Strands 多 agent 模式](https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/) | Standard、Flex、Priority、Reserved、Batch 和 Provisioned Throughput 选项；prompt 缓存；Strands 的 agent 作为工具、工作流、图与群体协作模式。课程中的价格为模拟值，不是当前报价。 |
+
 ## MLA-C02
 
 上游于 2026 年 12 月 13 日通过 Exa 核验机器学习工程师助理级认证。指南未另列修订号，采用 **MLA-C02** 版[公开指南](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html)和 [PDF](https://docs.aws.amazon.com/pdfs/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.pdf)。路线中的十二项任务来自[版本对比](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html)，范围和命名依据[考试范围内的服务](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-in-scope-services.html)与[服务名称说明](https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-service-mentions.html)。
