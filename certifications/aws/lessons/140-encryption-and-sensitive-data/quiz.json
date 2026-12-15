@@ -57,7 +57,7 @@
       "options": [
         "ACM 公有证书",
         "KMS 非对称密钥",
-        "通过 ACM 使用 AWS Private CA",
+        "AWS Private CA",
         "磁盘上的 SSH 密钥对"
       ],
       "correct": 2,
