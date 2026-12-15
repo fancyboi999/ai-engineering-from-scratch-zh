@@ -542,9 +542,12 @@ test('prerendered supplemental lessons request an existing site-root bundle only
   const loader = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), match => match[1])
     .find(source => source.includes('window.__AIFS_CERTIFICATION_DATA_READY ='));
   assert.ok(loader, 'built lesson must contain the conditional loader');
-  for (const search of ['', '?fromTrack=google-paa', '?track=google-paa']) {
+  for (const [entry, search, prefix] of [
+    [route, '', ''], [route, '?fromTrack=google-paa', ''], [route, '?track=google-paa', ''],
+    ['/site/lesson.html', '?path=certifications/google/lessons/31-cloud-run-deployment', '/site'],
+  ]) {
     const requests = [];
-    const location = new URL(route + search, 'https://aieng-zh.cn');
+    const location = new URL(entry + search, 'https://aieng-zh.cn');
     const document = {
       createElement: tag => { assert.equal(tag, 'script'); return {}; },
       head: { appendChild: script => { requests.push(new URL(script.src, location).pathname); script.onload(); } },
@@ -552,15 +555,15 @@ test('prerendered supplemental lessons request an existing site-root bundle only
     vm.runInNewContext(loader, { window: { location }, document, URLSearchParams });
     assert.equal(requests.length, search ? 1 : 0);
     for (const request of requests) {
-      assert.match(request, /^\/certification-[a-z-]+\.js$/);
-      assert.ok(fs.existsSync(path.join(__dirname, request)), request);
+      assert.ok(request.startsWith(prefix + '/certification-'), request);
+      assert.ok(fs.existsSync(path.join(__dirname, request.slice(prefix.length))), request);
     }
   }
 });
 
 test('generated manual sections and the lesson reader load the current data bundles', () => {
   const lessonHtml = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
-  assert.ok(lessonHtml.includes(`script.src = '/certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
+  assert.ok(lessonHtml.includes(`var src = '/certification-data.js?v=${sharedScriptVersion('certification-data.js')}'`));
   const sectionRoot = path.join(__dirname, 'manual');
   if (!fs.existsSync(sectionRoot)) return;
   const pages = fs.readdirSync(sectionRoot, { recursive: true }).filter(name => name.endsWith('.html'));

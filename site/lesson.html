@@ -3183,7 +3183,9 @@
 
       window.__AIFS_CERTIFICATION_DATA_READY = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/certification-data.js?v=d054d7a59024';
+        // 正式站和从仓库根目录启动的 /site/ 预览共用同一个版本键。
+        var src = '/certification-data.js?v=d054d7a59024';
+        script.src = (window.location.pathname.indexOf('/site/') === 0 ? '/site' : '') + src;
         script.onload = resolve;
         script.onerror = function () { reject(new Error('certification-data.js 加载失败')); };
         document.head.appendChild(script);
