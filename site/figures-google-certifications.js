@@ -115,6 +115,11 @@
     });
   }
 
+  // SVG 宽度有限；英文术语保留在图下的当前结果和无障碍描述里。
+  function stripLabel(name) {
+    return name.replace(/（[A-Za-z][^（）]*）$/, '');
+  }
+
   function stageRail(svg, steps, step) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var gap = 272 / (steps.length - 1);
@@ -126,7 +131,7 @@
       var edge = i === 0 ? 'start' : i === steps.length - 1 ? 'end' : 'middle';
       add(svg, 'circle', { cx: x, cy: 30, r: 9, fill: i <= step ? BP : SURF, stroke: i <= step ? BP : RULE });
       txt(svg, x, 34, String(i + 1), i <= step ? BG : MUTE, STRONG);
-      txt(svg, edge === 'start' ? 6 : edge === 'end' ? 314 : x, i % 2 ? 58 : 12, item.name, i === step ? BP : MUTE, { 'text-anchor': edge, 'font-weight': i === step ? 700 : 400 });
+      txt(svg, edge === 'start' ? 6 : edge === 'end' ? 314 : x, i % 2 ? 58 : 12, stripLabel(item.name), i === step ? BP : MUTE, { 'text-anchor': edge, 'font-weight': i === step ? 700 : 400 });
     });
     var ring = svgEl('circle', { r: 11, fill: 'none', stroke: BP, 'stroke-width': 2 });
     ring.appendChild(anim('transform', '1;1.9', 1.8, { type: 'scale' }));
@@ -163,7 +168,7 @@
         config.choices.forEach(function (choice, i) {
           var value = Math.round(scores[i]);
           var color = i === best ? BP : MUTE;
-          txt(svg, 160, 13 + i * 26, choice.name, MUTE, SMALL);
+          txt(svg, 160, 13 + i * 26, stripLabel(choice.name), MUTE, SMALL);
           txt(svg, 310, 13 + i * 26, value + '%', color, { 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700 });
           add(svg, 'rect', { x: 160, y: 18 + i * 26, width: 150, height: 6, fill: RULE, 'fill-opacity': 0.6 });
           fill(svg, 18 + i * 26, value * 1.5, 6, color, 0.42 + i * 0.05);
