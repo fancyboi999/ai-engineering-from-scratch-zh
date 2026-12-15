@@ -7,6 +7,7 @@ AEFS 为 Google Cloud 的各项认证提供独立学习路线：
 | 选择生成式 AI 产品、治理风险并推动落地 | **已上线：** [Generative AI Leader（`gai-l`）](tracks/gai-l.json)，11 课、12 题诊断测验、50 题全真模拟考试，另有[Cloud Digital Leader 衔接指南](CLOUD_DIGITAL_LEADER_BRIDGE.md) | [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) |
 | 搭建、部署、运维和保护云工作负载 | **已上线：** [Associate Cloud Engineer（`ace`）](tracks/ace.json)，7 课、12 题诊断测验、50 题全真模拟考试，另有无需凭据的 Cloud Run MCP 综合项目，为 AI agent 提供政策检索 | [Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer) |
 | 按业务、安全和可靠性要求设计及运维云解决方案 | **已上线：** [Professional Cloud Architect（`pca`）](tracks/pca.json)，7 课、12 题诊断测验、56 题全真模拟考试，另有[两个原创练习案例](PCA_CASEBOOK.md)和架构决策材料 | [Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect) |
+| 治理交付流水线，保障生产系统可靠运行 | **已上线：** [Professional Cloud DevOps Engineer（`devops`）](tracks/devops.json)，7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练 | [Professional Cloud DevOps Engineer](https://cloud.google.com/learn/certification/cloud-devops-engineer) |
 
 可以使用 [Google 认证辅导技能](../../skills/google-certification/SKILL.md)选择路线、互动学习，并在 `GOOGLE-CERTIFICATION.md` 中记录进度。请兼容的 agent 使用 `google-certification`，或在 Claude Code 中运行 `/google-certification`。
 
@@ -15,5 +16,7 @@ AEFS 为 Google Cloud 的各项认证提供独立学习路线：
 考试指南链接及 Vertex AI 到 Gemini Enterprise Agent Platform 的名称变更见[来源核验记录](research/source-verification-ledger.md)。
 
 **ACE：** 先做[诊断测验](assessments/ace/diagnostic.json)，也可以打开[网页路线](https://aieng-zh.cn/certification?id=google-ace)互动答题。选 14 天或 28 天计划，依次完成第 40～46 课，再做 120 分钟的[全真模拟考试](assessments/ace/mock-01.json)。实验默认离线运行，综合项目中的云端操作手册可选。
+
+**DEVOPS：** 先做[诊断测验](assessments/devops/diagnostic.json)，也可以打开[网页路线](https://aieng-zh.cn/certification?id=google-devops)互动答题。选择 14 天或 28 天计划，完成第 100～105 课，在第 119 课演练发布后，参加[限时模拟考试](assessments/devops/mock-01.json)。
 
 AEFS 不隶属于 Google，最新考试信息请以 Google 官方页面为准。

@@ -8,6 +8,8 @@
 
 **Professional Cloud Architect（`PCA`）**：7 课、12 题诊断测验、56 题全真模拟考试，另有[两个原创练习案例](PCA_CASEBOOK.md)和架构决策材料。
 
+**Professional Cloud DevOps Engineer（`DEVOPS`）**：7 课、12 题诊断测验、50 题全真模拟考试，另有离线生产发布演练。
+
 本课程不隶属于 Google，未获 Google 的认可、赞助或授权。课程不颁发认证，也不保证通过考试。
 
 ## 已发布路线
@@ -17,6 +19,7 @@
 | GAI-L | [Google Cloud Generative AI Leader](tracks/gai-l.json) | 12 题诊断测验、50 题全真模拟考试（每套 90 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) | 11 课 |
 | ACE | [Google Cloud Associate Cloud Engineer](tracks/ace.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) | 7 课 |
 | PCA | [Google Cloud Professional Cloud Architect](tracks/pca.json) | 12 题诊断测验、56 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) | 7 课 |
+| DEVOPS | [Google Cloud Professional Cloud DevOps Engineer](tracks/devops.json) | 12 题诊断测验、50 题全真模拟考试（每套 120 分钟） | [考试指南 PDF](https://services.google.com/fh/files/misc/112326_professional_cloud_devops_engineer_exam_guide_english.pdf) | 7 课 |
 
 ## 课程索引
 
@@ -55,6 +58,16 @@
 - [64 · 用证据把关，完成云迁移](lessons/64-migration-and-implementation-gates/)
 - [65 · 用 SLO 和恢复演练运维云服务](lessons/65-reliability-and-operations/)
 - [66 · 用一套完整材料论证云架构方案](lessons/66-cloud-architecture-packet-capstone/)
+
+### Professional Cloud DevOps Engineer
+
+- [100 · 治理 DevOps 环境](lessons/100-govern-devops-environments/)
+- [101 · 构建并保护交付流水线](lessons/101-build-and-secure-delivery/)
+- [102 · 发布应用、基础设施和模型](lessons/102-release-apps-infrastructure-and-models/)
+- [103 · 管理服务可靠性与事故响应](lessons/103-manage-service-reliability/)
+- [104 · 观测工作负载与排查故障](lessons/104-observe-and-troubleshoot-workloads/)
+- [105 · 优化性能与成本](lessons/105-optimize-performance-and-cost/)
+- [119 · 演练一次 DevOps 生产发布](lessons/119-devops-release-capstone/)
 
 ## 入门与编写
 

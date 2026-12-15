@@ -1,0 +1,251 @@
+{
+  "id": "google-devops-diagnostic",
+  "version": 1,
+  "track": "google-devops",
+  "kind": "diagnostic",
+  "title": "Professional Cloud DevOps Engineer 诊断测验",
+  "timeLimitMinutes": 25,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "devops-diagnostic-001",
+      "domain": "delivery",
+      "objective": "审计部署，选择渐进式发布策略与成功指标",
+      "type": "single",
+      "prompt": "RAG 服务部署失去了生产权限，审核人员想知道谁改了流水线的 IAM 绑定。哪项证据最直接？",
+      "options": [
+        "Cloud Build 平均执行时长",
+        "Artifact Registry 当前漏洞清单",
+        "Cloud Audit Logs 中相关的管理员活动",
+        "Cloud Deploy 当前目标的流量分配"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "管理员活动审计记录能显示受支持的策略变更由哪个主体执行、做了什么操作。按涉及的资源和可能发生变更的时间范围过滤即可排查。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-002",
+      "domain": "observability",
+      "objective": "排查基础设施、交付、应用和遥测问题",
+      "type": "single",
+      "prompt": "发布后推理网关报错，但也可能是检索后端拒绝了请求。响应人员应该先看什么？",
+      "options": [
+        "调查每个后端服务的结算标签",
+        "只看调用方服务的部署进度",
+        "检查网关响应码和下游返回状态",
+        "比较两个无关项目的审计日志时间戳"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对照同一次失败调用的网关和下游状态，先区分是网关拒绝请求还是后端故障，再查相应组件的版本与日志。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-003",
+      "domain": "governance",
+      "objective": "使用声明式工具和自动化流程管理基础设施",
+      "type": "single",
+      "prompt": "团队希望用 Kubernetes 风格的声明管理向量计算任务依赖的云资源，并自动校正实际状态。哪种方案合适？",
+      "options": [
+        "在 Artifact Registry 记录资源 ID",
+        "用定时执行的 Logs Explorer 查询应用配置",
+        "将其声明为 Cloud Deploy 交付目标",
+        "用 Config Connector 资源管理"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Config Connector 使用 Kubernetes 风格的资源对象管理受支持的 Google Cloud 资源。通过持续协调状态，平台团队可以声明想要的结果，不必再手工维护另一份清单。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-004",
+      "domain": "reliability",
+      "objective": "定义服务水平指标、目标、协议（SLI、SLO、SLA）和错误预算策略",
+      "type": "single",
+      "prompt": "推理端点的错误预算刚刚耗尽，恰好又要回滚一个造成损害的模型版本。最合适的策略是什么？",
+      "options": [
+        "禁止所有变更，包括已批准的故障缓解操作",
+        "冻结非必要发布，允许缓解故障",
+        "重新定义计入统计的失败，恢复预算",
+        "下次发布前都忽略错误预算"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "冻结发布是为了减少额外风险，不应阻止恢复服务所必需的受控操作。应记录事故期间的例外，并用原来的用户侧指标确认健康路径已恢复。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-005",
+      "domain": "optimization",
+      "objective": "通过 FinOps、定价方案和针对不同工作负载的调整优化成本",
+      "type": "single",
+      "prompt": "一项服务长期有稳定、可预测的模型调用需求。哪种比较有助于选择吞吐方案？",
+      "options": [
+        "比较预配吞吐量（Provisioned Throughput）与按量付费",
+        "比较 webhook 延迟和项目层级标签",
+        "比较日志采样率和镜像扫描计划",
+        "比较制品库与审计日志接收器所在区域"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "应结合需求比较吞吐量的稳定性和成本。分别测量持续流量与突发峰值，才能让承诺购买的容量符合实际负载，无关配置不能回答这个问题。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-006",
+      "domain": "delivery",
+      "objective": "为应用、基础设施和机器学习制品构建带触发和审批机制的流水线",
+      "type": "single",
+      "prompt": "基础设施变更的目标是预发布项目，绝不能碰生产 RAG 索引。强制评审时应核查什么？",
+      "options": [
+        "模型推理端点的接受率",
+        "应用测试套件的测试数量",
+        "发布名称和工单标题是否一致",
+        "目标状态和计划中的资源变更"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "应按正确的项目和状态文件核对变更计划，确认执行时会实际改动哪些云资源。名称约定和应用测试数量都不能证明变更范围正确。",
+      "references": [
+        "certifications/google/lessons/102-release-apps-infrastructure-and-models"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-007",
+      "domain": "observability",
+      "objective": "为服务和智能体埋点并采集遥测数据",
+      "type": "single",
+      "prompt": "平台团队不想读取 HTTP 请求内容，只需估算推理子网与向量检索子网间的网络流量。哪项信号合适？",
+      "options": [
+        "VPC Flow Logs",
+        "Cloud Build 日志",
+        "Cloud Deploy 日志",
+        "链路跟踪片段"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "VPC 流日志汇总网络流量，构建和部署日志不会记录子网间的实际通信。若还需 HTTP 状态码或请求内容，则应改看应用遥测数据。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-008",
+      "domain": "governance",
+      "objective": "运维彼此隔离的预发布环境、生产环境与智能体环境",
+      "type": "single",
+      "prompt": "评估期间，agent 可能执行不可信的生成脚本。把脚本放在哪里运行最合适？",
+      "options": [
+        "能读取运行时密钥的构建节点",
+        "使用共享部署者身份的生产容器",
+        "使用受限身份的隔离沙箱",
+        "继承生产访问权限的工作站"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "隔离能限制生成代码可触及的资源。即使在沙箱内也应使用最小权限身份而非生产凭据，并限定可以使用的工具、凭据及网络范围。",
+      "references": [
+        "certifications/google/lessons/100-govern-devops-environments"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-009",
+      "domain": "reliability",
+      "objective": "通过流量控制、容量调整或回滚缓解故障",
+      "type": "single",
+      "prompt": "流量已从异常模型版本移走。哪项证据最能确认故障得到缓解？",
+      "options": [
+        "事故看板不再刷新错误数",
+        "路由更改命令以状态码零退出",
+        "候选容器的活跃副本数降至零",
+        "受影响群体的同一项用户侧 SLI 已恢复"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "控制面操作成功不代表客户体验已经恢复。应对受影响的用户群体使用同一个服务水平指标（SLI），按相同时间窗口和路由范围比较变更前后结果。",
+      "references": [
+        "certifications/google/lessons/103-manage-service-reliability"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-010",
+      "domain": "optimization",
+      "objective": "收集工作负载利用率、性能和优化建议等证据",
+      "type": "single",
+      "prompt": "平均 CPU 利用率很低，但午餐时段请求激增，推理 p95 延迟随之上升。调整资源规格前该看什么？",
+      "options": [
+        "去年的结算项目标签",
+        "按时间对齐的延迟和资源饱和度指标",
+        "已启用的 API 和配额总数",
+        "上季度的平均 CPU 利用率"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "平均值会掩盖突发流量和瓶颈。要把受影响时段和人群的延迟与资源饱和度对齐分析，按全天中位数缩减资源可能让短时过载更严重。",
+      "references": [
+        "certifications/google/lessons/105-optimize-performance-and-cost"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-011",
+      "domain": "delivery",
+      "objective": "通过扫描、来源追溯、证明和环境 IAM 保障软件供应链安全",
+      "type": "single",
+      "prompt": "外部贡献者修改了推理镜像的构建配置，需要进行静态代码检查。怎样设置合理的信任边界？",
+      "options": [
+        "在没有发布权限的环境运行检查",
+        "跳过检查直接部署",
+        "允许不可信代码选择自己的服务账号",
+        "每次检查都使用生产部署身份"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "不可信代码只能获得完成检查所需的有限权限。静态检查无需部署权，生产发布应由处理可信代码的专用流程和触发器负责。",
+      "references": [
+        "certifications/google/lessons/101-build-and-secure-delivery"
+      ]
+    },
+    {
+      "id": "devops-diagnostic-012",
+      "domain": "observability",
+      "objective": "管理仪表盘、指标、可采取行动的告警和通知路由",
+      "type": "single",
+      "prompt": "webhook 能收到测试告警，但没有响应人员负责处理。还缺什么？",
+      "options": [
+        "显示所有历史告警的看板",
+        "明确的负责团队和经过测试的升级路径",
+        "每条日志单独带一个用户 ID 标签",
+        "延长所有事件的保留期"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "送达只是第一步，还要有人负责响应和升级。应测试可操作的告警能否真正送到有能力确认告警并缓解故障的人手中。",
+      "references": [
+        "certifications/google/lessons/104-observe-and-troubleshoot-workloads"
+      ]
+    }
+  ]
+}
