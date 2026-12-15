@@ -1,0 +1,258 @@
+{
+  "id": "aws-dva-c03-diagnostic",
+  "version": 1,
+  "track": "aws-dva-c03",
+  "kind": "diagnostic",
+  "title": "开发者助理级诊断测验",
+  "timeLimitMinutes": 30,
+  "answerOrder": "balanced-shuffle",
+  "questions": [
+    {
+      "id": "dva-c03-diag-dev-001",
+      "domain": "development-with-aws-services",
+      "objective": "为托管在 AWS 上的应用编写代码",
+      "type": "single",
+      "prompt": "RAG 助手的回答事件要按模型 ID、依据评分等字段分发给多个目标，其中包括一家 SaaS 分析合作伙伴。什么服务最合适？",
+      "options": [
+        "每生成一个回答就启动一条 Step Functions 工作流",
+        "EventBridge 事件模式规则",
+        "让所有目标直接读取同一条 Kinesis 流",
+        "让所有目标轮流拉取同一个 SQS 标准队列"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "EventBridge 支持按事件模式向不同目标路由，也支持合作伙伴和 API 目标。共享队列会让消费者分摊消息，另外两种方案还需要自行编写路由逻辑。",
+      "references": [
+        "certifications/aws/lessons/131-decoupling-and-event-patterns",
+        "certifications/aws/lessons/01-aws-service-glossary"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-002",
+      "domain": "development-with-aws-services",
+      "objective": "为托管在 AWS 上的应用编写代码",
+      "type": "single",
+      "prompt": "回答函数通过 SDK 调用 Amazon Bedrock Runtime。遇到哪种错误不应该自动重试？",
+      "options": [
+        "ServiceUnavailable",
+        "AccessDeniedException",
+        "RequestTimeout",
+        "ThrottlingException"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "拒绝访问说明授权不满足要求，原样重试仍会失败。限流、服务暂时不可用和超时通常是短暂故障，适合设置上限并退避重试。",
+      "references": [
+        "certifications/aws/lessons/132-sdk-retries-and-idempotency"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-003",
+      "domain": "development-with-aws-services",
+      "objective": "开发 AWS Lambda 函数",
+      "type": "single",
+      "prompt": "上传文档到 S3 后，通知会异步调用嵌入函数。默认情况下，Lambda 对异步调用的函数错误重试几次，才丢弃事件或发送到指定目标？",
+      "options": [
+        "再试两次",
+        "不再重试",
+        "再试五次",
+        "直到成功"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "默认情况下，Lambda 对异步调用的函数错误再试两次，也可以把次数调低至零。之后事件会送往已配置的目标或死信队列，否则就会被丢弃。",
+      "references": [
+        "certifications/aws/lessons/136-lambda-event-sources-and-failures"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dev-004",
+      "domain": "development-with-aws-services",
+      "objective": "在应用开发中使用数据存储",
+      "type": "single",
+      "prompt": "用户重命名会话后立刻通过基表的 GetItem 重新加载，有时仍看到旧名称。开发者应该怎样改？",
+      "options": [
+        "在写入和读取之间加入随机延迟",
+        "提高这张表的写入容量配置",
+        "不再直接访问基表，而是通过已有的全局二级索引读取该记录",
+        "在 GetItem 中把 ConsistentRead 设为 true"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "对基表做强一致性读取可以拿到最新已提交的写入。全局二级索引只支持最终一致性读取，增加延迟或修改容量也不能保证读到最新值。",
+      "references": [
+        "certifications/aws/lessons/137-dynamodb-keys-and-access-patterns"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-001",
+      "domain": "security",
+      "objective": "使用 AWS 服务实现加密并管理敏感数据",
+      "type": "single",
+      "prompt": "回答函数每次执行都从 Secrets Manager 获取向量库密码，增加了开销和延迟。应怎么做？",
+      "options": [
+        "部署时把密码存进普通的明文环境变量",
+        "每天用定时任务获取一次密码，再发邮件给团队",
+        "将密码复制进代码，避免运行时查询",
+        "在处理函数外缓存密码，超时后刷新"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "在执行环境中缓存，例如使用 Parameters and Secrets 扩展，可以减少读取次数，同时跟进凭证轮换。硬编码或普通变量容易泄密，还会妨碍轮换。",
+      "references": [
+        "certifications/aws/lessons/140-encryption-and-sensitive-data",
+        "certifications/aws/lessons/135-lambda-configuration-and-vpc"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-002",
+      "domain": "security",
+      "objective": "为应用和 AWS 服务实现身份验证与授权",
+      "type": "single",
+      "prompt": "内部嵌入 API 的调用方全是采用 IAM 角色运行的 AWS 工作负载。应选 API Gateway 的哪种授权方式？",
+      "options": [
+        "用允许任意主体访问的资源策略",
+        "用 Cognito 用户池授权器处理登录",
+        "让所有调用者共用一把 API 密钥",
+        "IAM 授权和 SigV4 签名"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "IAM 授权可验证调用方签名和角色权限。用户池面向终端用户，API 密钥不能代替身份验证，完全开放的策略则会让所有主体都能访问。",
+      "references": [
+        "certifications/aws/lessons/139-application-auth-and-federation",
+        "certifications/aws/lessons/03-iam-and-temporary-credentials"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-sec-003",
+      "domain": "security",
+      "objective": "识别并降低应用开发中使用和接入 AI 服务的安全风险",
+      "type": "single",
+      "prompt": "Amazon Bedrock 已开启模型调用日志，提示中可能包含客户手机号。开发者应怎么做？",
+      "options": [
+        "为了方便审计，关闭日志目标的加密功能",
+        "永久保留全部日志，以便日后调查任何泄露",
+        "调用之前移除手机号，并限制日志的访问权限",
+        "请用户自行避免把手机号输入助手聊天框"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "减少进入日志的数据，并限制哪些人能读取日志，才能降低个人信息暴露风险。弱化加密或无限期留存都会增加风险，只提醒用户不能算有效控制。",
+      "references": [
+        "certifications/aws/lessons/141-securing-ai-service-integrations",
+        "certifications/aws/lessons/140-encryption-and-sensitive-data"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-001",
+      "domain": "testing-and-deployment",
+      "objective": "使用 AWS 持续集成与持续交付（CI/CD）服务部署代码",
+      "type": "single",
+      "prompt": "生产环境通过 Lambda 的 live 别名调用 RAG 回答函数。改写提示的新版发布后表现异常。最快的回退方式是什么？",
+      "options": [
+        "删除新版，然后重新发布代码",
+        "在控制台把 $LATEST 改回旧代码",
+        "将 live 别名重新指向上一版本",
+        "删除别名，让调用方退回到 $LATEST"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "别名是指向已发布版本的指针。把它移回原版本既快又准确。重新构建或修改 $LATEST 耗时更长，也会改变实际运行的内容。",
+      "references": [
+        "certifications/aws/lessons/146-deployment-strategies-and-rollback"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-002",
+      "domain": "testing-and-deployment",
+      "objective": "在 AWS 环境中实施应用测试并实现自动化",
+      "type": "single",
+      "prompt": "在 CodePipeline 中发布时，单元测试（包括用替身模拟模型调用的测试）放在哪里，才能在失败时拦住错误变更？",
+      "options": [
+        "任何部署阶段前的 CodeBuild 动作",
+        "每周独立运行一次的测试作业",
+        "生产环境部署完毕后的正式运行阶段",
+        "只约定各开发者在自己的笔记本上执行"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "CodeBuild 动作失败会在部署前停止流水线。等到生产部署后才测试为时已晚，每周一次或自愿运行也不能作为正式发布门槛。",
+      "references": [
+        "certifications/aws/lessons/145-iac-and-pipelines",
+        "certifications/aws/lessons/143-tests-events-and-ai-assisted-development"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-dep-003",
+      "domain": "testing-and-deployment",
+      "objective": "准备部署到 AWS 的应用产物",
+      "type": "single",
+      "prompt": "一个调用托管模型的小型推理 API 以 ECS 任务运行在 AWS Fargate 上。任务定义必须使用哪种网络模式？",
+      "options": [
+        "bridge",
+        "host",
+        "awsvpc",
+        "none"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Fargate 任务必须使用 awsvpc 模式，每个任务都会获得自己的弹性网络接口。bridge 和 host 模式适用于 EC2 启动类型。",
+      "references": [
+        "certifications/aws/lessons/144-container-images-and-orchestration"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-tro-001",
+      "domain": "troubleshooting-and-optimization",
+      "objective": "利用 AWS 服务与功能优化应用",
+      "type": "single",
+      "prompt": "批量上传文档时，嵌入函数返回 TooManyRequestsException。账户并发配额还剩很多，函数预留并发为 5。原因是什么？",
+      "options": [
+        "预留并发同时把该函数限制为最多五个并发执行",
+        "账户已经用尽该区域的 Lambda 并发配额",
+        "函数内存太小，不能足够快地启动新的执行环境",
+        "函数的超时时间太短，请求提前就被拒绝"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "预留并发既保障可用量也限定并发上限，所以第六个并发请求会被限流。账户还有空余配额，内存不足或超时并不会直接触发这里的调用限流。",
+      "references": [
+        "certifications/aws/lessons/149-performance-and-readiness-capstone",
+        "certifications/aws/lessons/147-root-cause-analysis"
+      ]
+    },
+    {
+      "id": "dva-c03-diag-tro-002",
+      "domain": "troubleshooting-and-optimization",
+      "objective": "利用 AWS 服务与功能优化应用",
+      "type": "single",
+      "prompt": "一个 SNS 主题把推理事件分发到多个 SQS 队列，每个订阅者只需要部分事件，其余全丢弃。怎样减少无效处理？",
+      "options": [
+        "让每个订阅者直接轮询主题获取对应类型",
+        "给每个订阅分别设置订阅筛选策略",
+        "延长各个订阅者所用的 SQS 可见性超时",
+        "将所有类型的消息分成更大的批次发给每个队列"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "筛选策略只向订阅投递匹配的消息，减少投递与处理开销。调整批大小或可见性超时不能过滤消息，SNS 主题也不是靠订阅者轮询的。",
+      "references": [
+        "certifications/aws/lessons/149-performance-and-readiness-capstone",
+        "certifications/aws/lessons/131-decoupling-and-event-patterns"
+      ]
+    }
+  ]
+}

@@ -3,7 +3,6 @@
   "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
   "pending": [
     "aws-aip",
-    "aws-dva-c03",
     "aws-sap-c03",
     "ac53ac798-review-ci-production"
   ],

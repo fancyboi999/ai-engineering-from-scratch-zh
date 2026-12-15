@@ -65,3 +65,10 @@ AWS [考试政策](https://aws.amazon.com/certification/policies/before-testing/
 | [领域 3：数据运维与支持（22%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html) | 3.1 用 AWS 服务自动处理数据；3.2 用 AWS 服务分析数据；3.3 维护和监控数据流水线；3.4 确保数据质量。 |
 | [领域 4：数据安全与治理（18%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html) | 4.1 应用身份验证机制；4.2 应用授权机制；4.3 确保数据加密和脱敏；4.4 准备审计日志；4.5 理解数据隐私与治理。 |
 | [考试范围内的服务](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-in-scope-services.html) | 清单并不详尽。涉及 S3 与 S3 Tables、Glue 与 Lake Formation、Athena、EMR、Redshift、Aurora、DynamoDB、Kinesis Data Streams、托管投递（Firehose）、MSK、DMS、MWAA、Step Functions、EventBridge、CloudWatch、CloudTrail、KMS、Macie 和 Bedrock。领域 4 还明确列出 IAM。 |
+
+## 开发者助理级（DVA-C03）
+
+| 核验日期 | 来源 | 采用的依据 |
+|---|---|---|
+| 2026-12-13 | [DVA-C03 指南](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html)、[认证页面](https://aws.amazon.com/certification/certified-developer-associate/) | 使用 AWS 服务开发 30%、安全 26%、测试和部署 22%、排障和优化 22%。65 题（50 题计分、15 题不计分），130 分钟。美国标价 150 美元，量表通过分数 720，有效期三年。DVA-C02 于 2026 年 11 月 30 日停考。架构设计、CI/CD 流水线设计、基础模型选型、提示工程和 RAG 架构设计不在范围内。 |
+| 2026-12-13 | [Lambda 与 SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html)、[Lambda 配额](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)、[Kinesis 配额](https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html)、[CodeDeploy 配置](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html)、[Bedrock 数据保护](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) | 第 130–149 课：队列可见性超时至少为函数超时的六倍；内存 10,240 MB、超时 1,800 秒、五个层、环境变量 4 KB；每个预置分片每秒写入 1 MB 或 1,000 条记录；预定义的金丝雀、线性和全量部署配置；Bedrock 不使用提示和回答训练模型。 |

@@ -33,6 +33,7 @@
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
 | DEA-C01 | [数据工程师助理级](https://aieng-zh.cn/certification?id=aws-dea-c01) | [诊断测验（16 题）](assessments/dea-c01/diagnostic.json)和[全真模拟考试（65 题，130 分钟）](assessments/dea-c01/mock-01.json) | [DEA-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html) | 16 课 |
+| DVA-C03 | [开发者助理级](https://aieng-zh.cn/certification?id=aws-dva-c03) | [诊断测验（12 题）](assessments/dva-c03/diagnostic.json)和[全真模拟考试（65 题，130 分钟）](assessments/dva-c03/mock-01.json) | [DVA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html) | 26 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
 | DOP-C02 | [DevOps 工程师专业级](https://aieng-zh.cn/certification?id=aws-dop-c02) | [诊断测验（20 题）](assessments/dop-c02/diagnostic.json)和[全真模拟考试（75 题，180 分钟）](assessments/dop-c02/mock-01.json) | [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html) | 21 课 |
 
@@ -82,3 +83,28 @@ AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2
 ### 数据工程师助理级
 
 [DEA-C01 路线](tracks/dea-c01.json)用 AI 数据流水线串联考点：捕获语料变更、准备模型特征与评估日志、核对加速器推理费用，最后发布受治理的 RAG 语料库。从[第 175 课](lessons/175-dea-exam-blueprint/docs/zh.md)起步，以[离线 RAG 综合项目](lessons/199-rag-data-pipeline-capstone/docs/zh.md)收尾。
+
+### 开发者助理级（DVA-C03）
+
+先完成共享基础课 00–03、06、08，再按下列顺序学习考试专项内容。所有实验都只在本地模拟 AWS 的行为。
+
+- [130 · 读懂 DVA-C03 开发者考试大纲](lessons/130-dva-c03-exam-map/docs/zh.md)
+- [131 · 用队列、主题和事件解耦组件](lessons/131-decoupling-and-event-patterns/docs/zh.md)
+- [132 · 用退避和幂等机制安全重试 SDK 调用](lessons/132-sdk-retries-and-idempotency/docs/zh.md)
+- [133 · 用 API Gateway 校验请求、转换数据和管理阶段](lessons/133-api-gateway-validation-and-stages/docs/zh.md)
+- [134 · 用 Kinesis Data Streams 处理有序数据流](lessons/134-streaming-data-with-kinesis/docs/zh.md)
+- [135 · 配置 Lambda 函数并访问私有资源](lessons/135-lambda-configuration-and-vpc/docs/zh.md)
+- [136 · 按事件来源处理 Lambda 调用失败](lessons/136-lambda-event-sources-and-failures/docs/zh.md)
+- [137 · 选择数据存储并按键查询 DynamoDB](lessons/137-dynamodb-keys-and-access-patterns/docs/zh.md)
+- [138 · 缓存读取结果，规划数据过期时间](lessons/138-caching-and-data-lifecycle/docs/zh.md)
+- [139 · 验证用户身份并授权调用 AWS](lessons/139-application-auth-and-federation/docs/zh.md)
+- [140 · 加密数据，保护密钥和个人信息](lessons/140-encryption-and-sensitive-data/docs/zh.md)
+- [141 · 保护调用托管 AI 服务的应用](lessons/141-securing-ai-service-integrations/docs/zh.md)
+- [142 · 打包函数，按环境管理配置](lessons/142-packaging-and-environment-config/docs/zh.md)
+- [143 · 用事件、模拟接口和 AI 辅助工具做测试](lessons/143-tests-events-and-ai-assisted-development/docs/zh.md)
+- [144 · 构建容器镜像并部署到 ECS 和 EKS](lessons/144-container-images-and-orchestration/docs/zh.md)
+- [145 · 用基础设施即代码与 CodePipeline 发布应用](lessons/145-iac-and-pipelines/docs/zh.md)
+- [146 · 安全切换流量与自动回滚](lessons/146-deployment-strategies-and-rollback/docs/zh.md)
+- [147 · 从日志、追踪和部署输出定位根因](lessons/147-root-cause-analysis/docs/zh.md)
+- [148 · 接入日志、指标、追踪和健康检查](lessons/148-observability-and-alerts/docs/zh.md)
+- [149 · 综合项目：调优并发与性能，验证上线准备](lessons/149-performance-and-readiness-capstone/docs/zh.md)

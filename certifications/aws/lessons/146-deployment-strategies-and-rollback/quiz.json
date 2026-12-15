@@ -7,8 +7,8 @@
       "stage": "pre",
       "question": "哪种预定义配置先向新模型版本切入 10% 流量，五分钟后再切入其余流量？",
       "options": [
-        "LambdaAllAtOnce",
         "LambdaLinear10PercentEvery1Minute",
+        "LambdaAllAtOnce",
         "ECSLinear10PercentEvery3Minutes",
         "LambdaCanary10Percent5Minutes"
       ],
@@ -32,9 +32,9 @@
       "question": "怎样让 CodeDeploy 在提示词版本出错时无需人工操作就切回流量？",
       "options": [
         "配置 CloudWatch 告警并启用自动回滚",
-        "在 Parameter Store 中记录旧版本名称",
         "为新版本的函数配置更大的内存",
-        "给旧镜像设置 ECR 生命周期规则"
+        "给旧镜像设置 ECR 生命周期规则",
+        "在 Parameter Store 中记录旧版本名称"
       ],
       "correct": 0,
       "explanation": "启用自动回滚后，关联到部署组的告警会在触发时让部署自动回滚。"
@@ -43,8 +43,8 @@
       "stage": "check",
       "question": "GPU 重排服务集群必须让旧任务集完整运行，以便立即切回。哪种策略合适？",
       "options": [
-        "金丝雀部署",
         "线性切流",
+        "金丝雀部署",
         "蓝绿部署",
         "滚动部署"
       ],
@@ -55,8 +55,8 @@
       "stage": "post",
       "question": "哪个 Lambda AppSpec 钩子可以在生产流量切换前向新模型版本发送已知问题？",
       "options": [
-        "AfterAllowTestTraffic",
         "ApplicationStop",
+        "AfterAllowTestTraffic",
         "ValidateService",
         "BeforeAllowTraffic"
       ],

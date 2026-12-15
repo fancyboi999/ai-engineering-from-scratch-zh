@@ -7,8 +7,8 @@
       "stage": "pre",
       "question": "DynamoDB 哪项操作会先读完整张对话表，再做筛选？",
       "options": [
-        "按主键 GetItem",
         "按一组键 BatchGetItem",
+        "按主键 GetItem",
         "在全局索引上执行 Query",
         "在表上执行 Scan"
       ],
@@ -19,8 +19,8 @@
       "stage": "check",
       "question": "已知会话 ID，需要最近一小时的对话恢复模型上下文。用哪个操作？",
       "options": [
-        "使用时间过滤器执行 Scan",
         "提供完整主键调用 GetItem",
+        "使用时间过滤器执行 Scan",
         "带键条件的 Query 查询",
         "附带条件的 PutItem 写入"
       ],
@@ -32,9 +32,9 @@
       "question": "评测团队想强一致读取差评记录，feedback 是 GSI 的分区键。哪项正确？",
       "options": [
         "GSI 读取只支持最终一致性",
-        "GSI 的强一致读取只消耗一半容量",
+        "必须先把 GSI 转换成 LSI 才能读取",
         "GSI 查询默认就是强一致读取",
-        "必须先把 GSI 转换成 LSI 才能读取"
+        "GSI 的强一致读取只消耗一半容量"
       ],
       "correct": 0,
       "explanation": "全局二级索引不提供强一致读取。若要求不能放宽，应调整访问方式或数据设计。"
@@ -56,9 +56,9 @@
       "question": "两名工程师都从版本 3 开始修改同一份 prompt 模板。如何避免更新丢失？",
       "options": [
         "写入时用条件表达式检查预期版本",
+        "第二次写入完成后再发起强一致读取",
         "提高表中预置的写入容量",
-        "在版本属性上建立全局二级索引",
-        "第二次写入完成后再发起强一致读取"
+        "在版本属性上建立全局二级索引"
       ],
       "correct": 0,
       "explanation": "写入前核对预期版本并更新版本号，可拒绝基于过期数据的写入，避免覆盖他人的改动。"
@@ -67,8 +67,8 @@
       "stage": "post",
       "question": "财务需要用临时 SQL 连接租户、token 用量与发票。哪种存储最合适？",
       "options": [
-        "Amazon S3 Glacier",
         "Amazon SQS 队列",
+        "Amazon S3 Glacier",
         "Amazon Aurora",
         "Amazon DynamoDB"
       ],

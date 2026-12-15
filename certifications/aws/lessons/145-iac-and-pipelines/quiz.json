@@ -8,9 +8,9 @@
       "question": "在控制台修改回答函数的提示词后，下一次流水线部署又把改动覆盖了。根因是什么？",
       "options": [
         "流水线部署的模板不含这次修改",
-        "CloudFormation 回滚了函数内存配置",
         "CodeBuild 缓存了较旧的 buildspec",
-        "Lambda 别名指向 $LATEST 版本"
+        "Lambda 别名指向 $LATEST 版本",
+        "CloudFormation 回滚了函数内存配置"
       ],
       "correct": 0,
       "explanation": "模板才是部署依据。只在控制台中修改、没有写回模板的内容，下一次部署就会被覆盖。"
@@ -33,8 +33,8 @@
       "options": [
         "Resources: 中含有 AWS::Lambda::Function",
         "Transform: AWS::Serverless-2016-10-31",
-        "Parameters: 中设置 Stage 默认值",
-        "Globals 部分包含 Runtime: python3"
+        "Globals 部分包含 Runtime: python3",
+        "Parameters: 中设置 Stage 默认值"
       ],
       "correct": 1,
       "explanation": "SAM 的 Transform 声明告诉 CloudFormation 要展开无服务器资源类型。"
@@ -43,10 +43,10 @@
       "stage": "check",
       "question": "生产环境只能从 v1.4.0 这样的发布标签部署。怎样强制执行？",
       "options": [
-        "将 Lambda 层锁定到发布标签",
+        "用 ECR 生命周期规则处理无标签镜像",
         "给旧发布记录设置 DynamoDB TTL",
         "在流水线触发器中按发布标签的模式筛选",
-        "用 ECR 生命周期规则处理无标签镜像"
+        "将 Lambda 层锁定到发布标签"
       ],
       "correct": 2,
       "explanation": "CodePipeline 的触发器可以根据分支和标签的匹配模式执行筛选。"
@@ -67,9 +67,9 @@
       "stage": "post",
       "question": "为什么生产阶段应部署构建阶段提供的产物和提示词版本，而不重新构建？",
       "options": [
-        "重新构建无法读取 buildspec",
-        "产物经过一个阶段就会过期",
         "CodePipeline 禁止重新构建",
+        "产物经过一个阶段就会过期",
+        "重新构建无法读取 buildspec",
         "让生产运行经过评测的版本"
       ],
       "correct": 3,
