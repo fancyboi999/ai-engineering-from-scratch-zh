@@ -1,0 +1,195 @@
+{
+  "id": "google-ace",
+  "slug": "ace",
+  "examCode": "ACE",
+  "credential": "Google Cloud Associate Cloud Engineer",
+  "shortName": "Associate Cloud Engineer",
+  "level": "Associate",
+  "accent": "blue",
+  "summary": "在 Google Cloud 上配置、部署和运维 AI 工作负载，再在 Cloud Run 上为 AI 智能体发布一款需要身份验证的政策检索工具。",
+  "audience": "负责在 Google Cloud 上部署和维护工作负载的云运维人员、平台工程师和开发者。",
+  "recommendedExperience": [
+    "Google 建议至少具备六个月的 Google Cloud 实践经验",
+    "没有硬性先修要求"
+  ],
+  "exam": {
+    "items": 50,
+    "questionCount": "50–60",
+    "timeLimitMinutes": 120,
+    "feeUsd": 125,
+    "validityMonths": 36,
+    "format": "单选和多选（50～60 题）",
+    "delivery": "线上监考或考试中心现场监考",
+    "guideVersion": "标准考试指南英文 PDF，未标日期",
+    "effective": "2026 年 12 月 13 日核验",
+    "officialGuideUrl": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"
+  },
+  "domains": [
+    {
+      "id": "cloud-environment",
+      "name": "搭建云解决方案环境",
+      "weight": 20,
+      "objectives": [
+        "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+        "配置结算账号、项目关联、预算、提醒和账单导出"
+      ]
+    },
+    {
+      "id": "planning-and-implementation",
+      "name": "规划并实施云解决方案",
+      "weight": 30,
+      "objectives": [
+        "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+        "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
+        "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+        "审核并实施基础设施即代码方案和 AI 辅助生成的计划"
+      ]
+    },
+    {
+      "id": "cloud-operations",
+      "name": "保障云解决方案正常运行",
+      "weight": 30,
+      "objectives": [
+        "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+        "管理数据生命周期、作业、备份、恢复和加密",
+        "运维 Cloud DNS、Cloud NAT、路由、地址和防火墙",
+        "结合指标、日志、诊断工具和服务健康状态排查故障"
+      ]
+    },
+    {
+      "id": "access-and-security",
+      "name": "配置访问权限与安全机制",
+      "weight": 20,
+      "objectives": [
+        "管理资源级 IAM、权限继承与角色选择",
+        "分离服务身份，使用无密钥身份模拟或工作负载身份联合"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "path": "certifications/google/lessons/40-projects-billing-and-quotas",
+      "domains": [
+        "cloud-environment"
+      ],
+      "role": "orientation",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/41-compute-and-deployment",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/42-storage-and-data-solutions",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/43-networking-and-infrastructure-as-code",
+      "domains": [
+        "planning-and-implementation"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/44-operating-cloud-solutions",
+      "domains": [
+        "cloud-operations"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/45-iam-and-workload-identity",
+      "domains": [
+        "access-and-security"
+      ],
+      "role": "core",
+      "required": true
+    },
+    {
+      "path": "certifications/google/lessons/46-cloud-run-mcp-service-capstone",
+      "domains": [
+        "cloud-environment",
+        "planning-and-implementation",
+        "cloud-operations",
+        "access-and-security"
+      ],
+      "role": "capstone",
+      "required": true
+    }
+  ],
+  "deepDives": [
+    {
+      "path": "certifications/google/lessons/30-agent-runtime-deployment",
+      "label": "部署 Agent Runtime",
+      "reason": "比较托管智能体会话与容器部署"
+    },
+    {
+      "path": "certifications/google/lessons/31-cloud-run-deployment",
+      "label": "部署 Cloud Run",
+      "reason": "练习为智能体和 MCP 工具配置伸缩及修订版本发布"
+    },
+    {
+      "path": "certifications/google/lessons/25-mcp-tool-contracts",
+      "label": "MCP 工具契约",
+      "reason": "接入真实客户端前，复习工具发现和输入验证"
+    },
+    {
+      "path": "certifications/google/lessons/05-responsible-ai-and-data-governance",
+      "label": "负责任的 AI 与数据治理",
+      "reason": "将工作负载控制措施拓展到 AI 数据治理"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "google-ace-diagnostic",
+      "path": "certifications/google/assessments/ace/diagnostic.json",
+      "kind": "diagnostic",
+      "title": "Associate Cloud Engineer 诊断测验",
+      "timeLimitMinutes": 25
+    },
+    {
+      "id": "google-ace-mock-01",
+      "path": "certifications/google/assessments/ace/mock-01.json",
+      "kind": "mock",
+      "title": "Associate Cloud Engineer 全真模拟考试",
+      "timeLimitMinutes": 120
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "ace-14-day",
+      "label": "14 天集中学习计划",
+      "durationDays": 14,
+      "hoursPerWeek": 8,
+      "milestones": [
+        "第 1～2 天：诊断测验、项目、配额和结算（40）",
+        "第 3～6 天：部署计算、存储和网络资源（41～43）",
+        "第 7～10 天：运维和工作负载身份（44～45）",
+        "第 11～12 天：验证政策检索服务的发布与清理流程（46）",
+        "第 13～14 天：完成 50 题模拟考试，回顾做错的决策"
+      ]
+    },
+    {
+      "id": "ace-28-day",
+      "label": "28 天稳步学习计划",
+      "durationDays": 28,
+      "hoursPerWeek": 4,
+      "milestones": [
+        "第 1 周：诊断测验、环境搭建、结算和计算资源（40～41）",
+        "第 2 周：存储、网络与基础设施即代码（42～43）",
+        "第 3 周：运维与访问控制（44～45）",
+        "第 4 周：综合项目、限时全真模拟考试与分考点复习（46）"
+      ]
+    }
+  ]
+}

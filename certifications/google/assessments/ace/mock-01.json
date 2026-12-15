@@ -1,0 +1,1021 @@
+{
+  "id": "google-ace-mock-01",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "google-ace",
+  "kind": "mock",
+  "title": "Associate Cloud Engineer 全真模拟考试",
+  "timeLimitMinutes": 120,
+  "questions": [
+    {
+      "id": "ace-mock-01-001",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "single",
+      "prompt": "自托管推理虚拟机每晚都要自动生成启动盘恢复点，不想每次重建镜像。该配置什么？",
+      "options": [
+        "GKE 水平自动扩缩容规则",
+        "Artifact Registry 清理规则",
+        "磁盘快照计划",
+        "Cloud Router 学习到的路由导出"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "快照计划可以自动保存磁盘恢复点，之后再从快照还原磁盘。GKE 扩缩容、路由导出和制品库清理都不会保留虚拟机磁盘内容。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-002",
+      "domain": "planning-and-implementation",
+      "objective": "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+      "type": "single",
+      "prompt": "本地标注团队要通过公共互联网加密连接云端 VPC，不打算订购专线。该选什么？",
+      "options": [
+        "带标签的公网 Cloud NAT 网关",
+        "使用专线的 Dedicated Interconnect",
+        "配置相应对端隧道的 HA VPN",
+        "云网络之间的 VPC 网络对等互连"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "HA VPN 通过互联网建立加密的 IPsec 隧道，并能配置冗余。Interconnect 需要安排线路，对等互连用于连接 VPC，NAT 则不是隧道。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-003",
+      "domain": "cloud-operations",
+      "objective": "结合指标、日志、诊断工具和服务健康状态排查故障",
+      "type": "single",
+      "prompt": "模型风险团队要查看留存的部分推理网关日志，但不能看到整个项目的日志。怎样设计？",
+      "options": [
+        "把分析师设为项目所有者，约定只用指定过滤条件",
+        "把匹配记录路由到专用日志桶，仅授权访问合适的视图",
+        "关闭默认日志保留，改用邮件混发未过滤的事件",
+        "把写入服务账号的长期密钥共享给所有分析师"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "带过滤条件的接收器、专用日志桶和视图能兼顾留存与限定查阅范围。让项目所有者自觉过滤不是权限控制，共享密钥也不利于追责。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-004",
+      "domain": "cloud-operations",
+      "objective": "结合指标、日志、诊断工具和服务健康状态排查故障",
+      "type": "multiple",
+      "prompt": "agent 的检索 RPC 很慢，团队还想按版本查找以往的推理错误。哪两种工具合适？",
+      "options": [
+        "用 Cloud Trace 查看请求的各段耗时",
+        "用 Cloud DNS 委派私有区域",
+        "在 Cloud Logging 中按版本过滤",
+        "导出 Cloud Billing 账单查看模型 SKU 费用"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "跟踪片段能显示请求时间花在哪一步，按版本筛选日志则能找到对应的错误详情。账单和 DNS 都无法提供这两种应用诊断信息。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-005",
+      "domain": "cloud-operations",
+      "objective": "管理数据生命周期、作业、备份、恢复和加密",
+      "type": "single",
+      "prompt": "更改客户管理的加密密钥（CMEK）策略后，政策索引数据库无法再读取备份。运维人员应检查什么？",
+      "options": [
+        "服务身份是否仍有使用该密钥所需的权限",
+        "预算告警通知渠道的成员",
+        "Pod 所在命名空间的 DNS 搜索后缀",
+        "分配给新版本的请求比例"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "服务身份必须具备相应的 KMS 权限，才能使用客户管理的加密密钥。调整流量比例、账单告警和 DNS 搜索设置都无法恢复密钥授权。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-006",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "GKE 上的向量计算进程要从 Cloud Storage 存储桶读取源文档，Pod 配置里不能留固定密钥。该怎样设置？",
+      "options": [
+        "启用 GKE 工作负载身份联合，仅授权访问所需存储桶",
+        "把每个 Pod 通过员工身份池映射到控制台用户",
+        "给集群所有 Kubernetes 节点授予基本 Editor 角色",
+        "向每个 Pod 挂载用户管理的服务账号密钥"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "GKE 工作负载身份联合支持 Kubernetes 工作负载无密钥访问。存储权限只授予所需的存储桶，避免依赖共享节点的权限或固定密钥。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-007",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "模型发布任务已使用身份联合，现需短暂地以权限有限的服务账号执行一次运维操作。哪种凭据方案合适？",
+      "options": [
+        "经授权模拟该服务账号，签发短期凭据",
+        "复用另一项生产服务的运行时身份",
+        "给构建任务授予目标组织的所有者角色",
+        "将可重复使用的 JSON 密钥存为普通构建产物"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "获授权的身份可以通过服务账号模拟取得临时凭据。使用可下载的密钥、无关的运行时身份或过宽授权，都会扩大风险或削弱操作的可追溯性。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-008",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "一段短小的处理程序要在 Cloud Storage 新增对象时记录一条信息，供下游生成向量。应怎样部署？",
+      "options": [
+        "把存储桶日志送到虚拟机启动脚本",
+        "将处理程序托管在 Cloud DNS 转发区域",
+        "通过 Eventarc 触发 Cloud Run 函数",
+        "每次上传都调整一次 GKE 节点池大小"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Eventarc 能把支持的存储桶事件传给函数。即使基础设施配置正确，同一事件也可能被多次投递，因此处理程序的写入仍要保证幂等。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-009",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "模型评估任务的部署者已有正确权限，但目标项目中所需的服务 API 尚未启用。最直接的前置操作是什么？",
+      "options": [
+        "为 API 错误消息配置告警",
+        "在部署用的 VPC 中增加一个公网子网",
+        "在目标项目中启用对应的 API",
+        "把资源纳入额度更高的预算"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "使用云服务通常要先在目标项目中启用它的 API。即使增加 IAM 授权、调整网络配置或设置告警，也不能启用缺少的服务。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-010",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "一款兼容的文稿撰写 agent 需要托管会话，不想由团队自己维护 HTTP 会话存储。应该部署到哪里？",
+      "options": [
+        "Gemini Enterprise Agent Platform 的 Agent Runtime",
+        "搭配自管会话数据库的 Cloud Run",
+        "为每个会话单独开实例的 Cloud Run 函数",
+        "使用手动打补丁的 GPU 镜像的 Compute Engine"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Agent Runtime 为兼容的 agent 提供托管执行环境和会话管理。其他方案要么还得自己管理会话，要么把状态绑定到随时可能销毁的实例。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-011",
+      "domain": "cloud-operations",
+      "objective": "管理数据生命周期、作业、备份、恢复和加密",
+      "type": "single",
+      "prompt": "评估团队想把新结果对象保存在 Standard 类别中，时间久了自动转到其他存储类别。应该配置什么？",
+      "options": [
+        "公共主机名的 Cloud DNS 过期规则",
+        "按对象年龄分流的 Cloud Run 版本条件",
+        "Cloud Storage 对象生命周期管理规则",
+        "为每个存储桶对象设置 BigQuery 表过期时间"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "对象生命周期管理能对满足指定条件的对象自动执行操作。DNS 到期、表过期和应用流量设置都不能改变存储桶中对象的存储类别。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-012",
+      "domain": "cloud-environment",
+      "objective": "配置结算账号、项目关联、预算、提醒和账单导出",
+      "type": "single",
+      "prompt": "GPU 实验的预算告警已提示用量达到 100%，但配有加速器的虚拟机还在运行。应如何理解？",
+      "options": [
+        "告警必须等到账单最终确定才生效",
+        "预算只发通知，不会自动限制消耗",
+        "Cloud Billing 已经停止记录费用",
+        "必须提高预算的金额阈值"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "预算默认是通知机制，不是强制消费上限。还要设置工作负载限制、制定资源清理计划，并另行核实实际费用，不能只看告警。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-013",
+      "domain": "cloud-operations",
+      "objective": "运维 Cloud DNS、Cloud NAT、路由、地址和防火墙",
+      "type": "single",
+      "prompt": "新的批量向量计算资源池分不到内部 IP。团队已确认工作节点子网的地址已耗尽。怎样解决？",
+      "options": [
+        "在不重叠的前提下扩大子网 IPv4 地址范围",
+        "把预算转到额度更高的付款账号",
+        "在项目里再建一个私有 DNS 区域",
+        "提高虚拟机启动盘的最大 IOPS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "扩展子网的主 IPv4 地址范围且不与现有网段重叠，就能增加可用的内部地址。DNS、磁盘吞吐量和结算审批对应的是其他问题。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-014",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "模型推理服务的部署者要挂接一个现有的运行时服务账号。除了部署权限，还应考虑授予哪个角色？",
+      "options": [
+        "每个部署目标的 Project Owner",
+        "仅针对该账号的 Service Account User",
+        "所有运行时账号的 Cloud Run Invoker",
+        "整个组织的 Service Account Token Creator"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Service Account User 包含以挂接的服务账号执行操作的权限。Token Creator 对应另一类委托授权，授予组织级权限或项目所有者角色则范围过大。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-015",
+      "domain": "cloud-operations",
+      "objective": "运维 Cloud DNS、Cloud NAT、路由、地址和防火墙",
+      "type": "single",
+      "prompt": "获授权 VPC 内的客户端需要把向量搜索 API 的私有域名解析到新的内部负载均衡器地址。应改哪里？",
+      "options": [
+        "Cloud DNS 私有区域中的相应记录",
+        "负载均衡器后端的容器镜像标签",
+        "Cloud Run 服务账号的 IAM 策略",
+        "项目 Cloud Billing 账单导出区域"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Cloud DNS 私有记录决定了获授权 VPC 客户端查询时得到的地址。结算账号、镜像版本和运行时身份策略都不能改变域名解析结果。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-016",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "multiple",
+      "prompt": "只允许一个内部 AI agent 调用政策检索 MCP 服务。哪两项设置能把调用权限和执行权限分开？",
+      "options": [
+        "授予所有已认证用户整个项目的访问权",
+        "沿用权限宽泛的部署者身份执行工具",
+        "挂接专用的运行时服务账号，仅授予必要的下游权限",
+        "只针对该服务给 agent 授予 Run Invoker"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "在服务级别授权指定调用方，再用独立的运行时身份限定服务能执行的下游操作。共享宽泛权限会破坏调用与执行之间的隔离。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity",
+        "certifications/google/lessons/46-cloud-run-mcp-service-capstone"
+      ]
+    },
+    {
+      "id": "ace-mock-01-017",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "政策检索冒烟测试中，agent 要保留工具调用的证据，但不能留下可复用的凭据。应保存什么？",
+      "options": [
+        "运行环境的全部环境变量副本",
+        "完整的 Authorization 请求头和持有者令牌",
+        "状态码、工具名和脱敏后的结果",
+        "部署服务账号的私钥文件"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "状态码和脱敏后的工具结果足以展示调用表现，无需暴露可复用令牌或其他敏感信息。发布证据中不应保留私钥、授权头或完整环境变量。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity",
+        "certifications/google/lessons/46-cloud-run-mcp-service-capstone"
+      ]
+    },
+    {
+      "id": "ace-mock-01-018",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "审计团队要在迁移前获取跨项目的服务和策略快照。从哪里开始最合适？",
+      "options": [
+        "只检查每个项目中活跃的 GKE 节点",
+        "查询各 Cloud Run 服务的错误预算图",
+        "按服务类别导出月度账单",
+        "在组织范围内查询 Cloud Asset Inventory"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Cloud Asset Inventory 可以在指定资源层级列举资源及受支持的策略信息。GKE 节点、账单和 SLO 看板各自只能反映其中一小部分。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-019",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "multiple",
+      "prompt": "团队正在建立用完即删的 Cloud Run 项目，用于仅靠 CPU 的检索服务。哪两项检查能确认产品可用且用量配额足够？",
+      "options": [
+        "确认目标区域支持所选产品",
+        "给账单导出表设置相同标签",
+        "检查相关范围内剩余配额是否足够",
+        "为内部主机名使用自定义 DNS 区域"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "产品在区域内可用和项目还有足够配额是两项独立条件，只满足其中一项不能保证部署成功。标签和 DNS 区域都无法回答这两个问题。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-020",
+      "domain": "cloud-environment",
+      "objective": "配置结算账号、项目关联、预算、提醒和账单导出",
+      "type": "single",
+      "prompt": "机器学习项目负责人想确认，预计费用即将超过月度限额时，能否提前收到预测告警。应检查哪项配置？",
+      "options": [
+        "Log Router 的默认排除过滤器",
+        "API 用量配额上调申请",
+        "项目预算的告警阈值规则",
+        "Cloud Run 各版本的流量分配"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "预算阈值规则既能按实际费用，也能按预测费用发出通知。配额、日志过滤和版本流量设置都不负责配置费用预测告警。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-021",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "运维人员能在控制台看到私有 Cloud Run 模型网关，但其他条件都正确的调用仍被拒绝。需要哪项授权？",
+      "options": [
+        "镜像仓库的 Artifact Registry Writer",
+        "运行时身份的 Service Account User",
+        "项目付款账号的 Billing Viewer",
+        "目标服务的 Run Invoker"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "查看服务元数据不等于获准调用服务。调用方需要目标服务上的调用权限，运行时身份和镜像发布者的权限则各有用途。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-022",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "项目要加速推理，运行环境只针对受支持的 NVIDIA CUDA GPU 编译。工程师应配置什么？",
+      "options": [
+        "内存容量相同的 TPU",
+        "启动盘 IOPS 更高的实例组",
+        "与运行环境兼容的 GPU 配置",
+        "核心数相同的自定义 CPU 机型"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "CUDA 是对 GPU 软件环境的明确要求，并非单纯需要更大内存或更高吞吐。等容量 TPU、更多 CPU 和更快的磁盘都不能替代兼容的 GPU。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-023",
+      "domain": "cloud-environment",
+      "objective": "配置结算账号、项目关联、预算、提醒和账单导出",
+      "type": "single",
+      "prompt": "成本管理团队要用 SQL 按时间分析 AI 沙箱中各 GPU 和存储计费项（SKU）的详细费用。应该配置什么？",
+      "options": [
+        "Cloud Monitoring 月度 CPU 使用告警",
+        "导出管理员活动事件的 Cloud Logging 接收器",
+        "将 Cloud Billing 账单导出到 BigQuery 数据集",
+        "跟踪项目元数据的 Cloud Asset Inventory 信息流"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "账单导出可以提供可查询的费用和用量明细。CPU 告警、项目元数据和审计记录有运维价值，但不能替代按计费项记录的历史账单。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-024",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
+      "type": "single",
+      "prompt": "全球库存服务需要能横向扩展、保持强一致性的关系型事务。哪项服务符合要求？",
+      "options": [
+        "Memorystore",
+        "Cloud Storage",
+        "Bigtable",
+        "Spanner"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Spanner 支持横向扩展的强一致关系型事务。Bigtable 提供宽列访问，Cloud Storage 保存对象，Memorystore 通常用作缓存。",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-025",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "multiple",
+      "prompt": "训练控制器需要 Kubernetes 自定义资源，但团队希望把节点管理交给平台。哪两项实施决策合适？",
+      "options": [
+        "让 kubectl 使用目标集群的上下文",
+        "为集群选择 GKE Autopilot",
+        "用 Cloud Run 作业充当 Kubernetes 控制器",
+        "把自定义资源安装在 Cloud Storage 存储桶中"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Autopilot 提供 Kubernetes API，无需团队日常管理节点；kubeconfig 上下文决定部署到哪个集群。Cloud Run 作业和对象存储都不提供该集群接口。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-026",
+      "domain": "cloud-environment",
+      "objective": "配置结算账号、项目关联、预算、提醒和账单导出",
+      "type": "single",
+      "prompt": "部门已有多个项目，想让现有结算账号为新项目付款。必须做什么？",
+      "options": [
+        "将结算账号移入新项目的 VPC",
+        "从新项目的 API 日志导出费用",
+        "将新项目关联到获批的结算账号",
+        "为项目新建 Cloud Identity 租户"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "必须有相应授权，才能把项目关联到有效的付款账号。配置网络、创建身份租户或导出日志都不会建立结算关系。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-027",
+      "domain": "cloud-operations",
+      "objective": "结合指标、日志、诊断工具和服务健康状态排查故障",
+      "type": "single",
+      "prompt": "多个相互独立的推理部署同时报错。运维人员可以在哪里查询与自己项目相关的云服务商故障？",
+      "options": [
+        "Cloud Billing 费用明细",
+        "Cloud Storage 清单报告",
+        "Cloud SQL 自动备份设置",
+        "Personalized Service Health"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Personalized Service Health 会显示与所配置项目相关的产品故障。存储清单、费用信息和数据库备份设置都不能确认服务商是否发生共同故障。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-028",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "组织在生产文件夹中禁止创建服务账号密钥。新的推理项目建在这个文件夹下。运维人员应预期什么？",
+      "options": [
+        "新项目继承并受该限制约束",
+        "项目所有者自动可以绕过限制",
+        "限制只跟随 Cloud Billing 结算账号",
+        "必须在新项目中手动重建该限制"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "组织策略会沿资源层级继承，因此新建的下级项目无需重复配置也能受到约束。仅拥有项目所有者权限，不能绕过上级设置的限制。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-029",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "一个部门要统一管理员工入职和离职，所有人对项目有相同的读取权限。怎样减少反复修改策略的工作？",
+      "options": [
+        "给每位新员工生成服务账号密钥",
+        "将预定义角色授予 Cloud Identity 群组",
+        "给每位读者安排单独的结算管理员",
+        "用每位读者的姓名创建防火墙来源标签"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "资源策略只需给群组授予一次角色，之后集中增删群组成员即可。密钥、结算管理员和防火墙标签都不适合管理普通员工的访问权。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-030",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "multiple",
+      "prompt": "模型镜像迁入私有仓库后，GKE 上的推理 Deployment 一直处于 ImagePullBackOff 状态。最直接的两项检查是什么？",
+      "options": [
+        "关闭其他工作负载的水平扩缩容",
+        "确认拉取镜像的身份有仓库读取权限",
+        "检查受影响 Pod 的事件和镜像引用",
+        "提高同一区域 Cloud Run 的最大实例数"
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Pod 事件会显示拉取失败的原因，读取私有镜像还必须有对应的仓库访问权限。调整扩缩容无法修复错误的镜像引用或缺失的授权。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-031",
+      "domain": "access-and-security",
+      "objective": "管理资源级 IAM、权限继承与角色选择",
+      "type": "single",
+      "prompt": "审计发现某个预定义角色几乎符合一项任务的要求，却多了不允许的修改权限，也没有更窄的合适角色。应考虑什么？",
+      "options": [
+        "创建只含必要且受支持权限的自定义角色",
+        "共享一个使用其他无关角色的服务账号",
+        "在整个组织范围内授予通配权限",
+        "授予基本 Editor 角色，约定不做更新"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "没有合适的预定义角色时，可用自定义角色组合满足最小权限要求的权限集。宽泛授权或共享身份只会保留甚至增加不适当的权限。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-032",
+      "domain": "planning-and-implementation",
+      "objective": "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+      "type": "single",
+      "prompt": "某项服务要向员工提供 HTTP 端点，只允许通过私有网络访问。应优先选什么？",
+      "options": [
+        "通用的 Cloud NAT 网关",
+        "外部应用负载均衡器",
+        "公开的 Terraform 状态存储桶",
+        "内部应用负载均衡器"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "内部应用负载均衡器为受支持的客户端提供私有 HTTP 入口。外部负载均衡器的前端面向公网，NAT 和状态存储则不提供这种入口。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-033",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "训练系统需要专用内核模块，还要直接管理操作系统软件包。哪种计算服务对这些操作限制最少？",
+      "options": [
+        "Compute Engine",
+        "Cloud Run 函数",
+        "BigQuery",
+        "Agent Runtime"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "虚拟机提供安装内核模块所需的操作系统管理权限。无服务器函数、托管 agent 运行环境和分析型数仓都不提供这一层的管理接口。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-mock-01-034",
+      "domain": "planning-and-implementation",
+      "objective": "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+      "type": "single",
+      "prompt": "向量嵌入端点的防火墙允许所有来源通过 HTTPS 访问，实际却只应允许检索子网连接。最小的针对性修改是什么？",
+      "options": [
+        "将入站来源限制为获批的子网地址范围",
+        "给 VPC 添加不受限制的出站允许规则",
+        "把规则移到单独的 Cloud Billing 结算账号",
+        "将 HTTPS 使用的 TCP 端口改成任意其他端口"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "限制入站流量的来源，能直接控制谁可以连接目标。仅更改端口、付款账号或出站规则都无法建立所要求的访问边界。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-035",
+      "domain": "cloud-operations",
+      "objective": "管理数据生命周期、作业、备份、恢复和加密",
+      "type": "single",
+      "prompt": "Dataflow 评估流水线已结束，本应写入的 BigQuery 表却是空的。运维人员应先检查什么？",
+      "options": [
+        "替换文件夹的审计日志保留策略",
+        "给不相关的 GKE 节点池增加容量",
+        "调高结算账号的通知阈值",
+        "查看 Dataflow 任务状态、输出量和错误指标"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Dataflow 任务状态、输出计数以及写入端错误能说明评估记录是否到达 BigQuery。扩容无关资源或修改告警阈值都不能帮助定位原因。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-036",
+      "domain": "planning-and-implementation",
+      "objective": "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+      "type": "single",
+      "prompt": "某款区域级外部负载均衡器支持选择网络层级，不需要大量使用 Google 全球骨干网，团队更看重降低网络成本。该比较什么？",
+      "options": [
+        "GKE Standard 和 Autopilot 节点池",
+        "Standard Tier 与 Premium Tier 的价格和覆盖范围",
+        "OAuth 令牌和服务账号 ID 令牌",
+        "Coldline 和 Archive 存储桶生命周期规则"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "网络服务层级会影响受支持资源的路由特性和服务覆盖范围。为区域级方案选择 Standard Tier 前，要先确认产品支持情况和实际费用。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-037",
+      "domain": "cloud-operations",
+      "objective": "结合指标、日志、诊断工具和服务健康状态排查故障",
+      "type": "single",
+      "prompt": "推理虚拟机需要采集基本看板没有的客户机系统日志和内存指标。应配置什么？",
+      "options": [
+        "给 Cloud NAT 增加预留外部地址",
+        "配置 Ops Agent 及所需的虚拟机遥测输入",
+        "给 Cloud Billing 资源添加 IAM 条件",
+        "为外部负载均衡器设置新的健康检查路径"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ops Agent 可以采集受支持的客户机系统及应用数据，并发送到 Google Cloud Observability。修改网络或结算策略不会增加这些遥测数据。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-038",
+      "domain": "access-and-security",
+      "objective": "管理资源级 IAM、权限继承与角色选择",
+      "type": "multiple",
+      "prompt": "审查整个文件夹的 IAM 权限时发现，一名承包商继承了访问权限，现在工作已不再需要。哪两步能找出来源并安全撤权？",
+      "options": [
+        "在授权源头移除不当的角色绑定或群组成员关系",
+        "删除项目的监控和日志配置",
+        "将结算账号转到新的付款资料下",
+        "找出继承的角色绑定和相关群组成员关系"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "要沿着继承关系追查到底是哪项角色授权或哪个群组提供了权限。直接在源头修正策略或成员关系，才能避免改动无关的运行配置。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-039",
+      "domain": "planning-and-implementation",
+      "objective": "审核并实施基础设施即代码方案和 AI 辅助生成的计划",
+      "type": "single",
+      "prompt": "Kubernetes 平台团队想用声明式 Kubernetes 对象管理受支持的 Google Cloud 资源，并自动让实际状态与声明保持一致。该用什么？",
+      "options": [
+        "Cloud Profiler",
+        "Config Connector",
+        "Managed Service for Prometheus",
+        "Storage Transfer Service"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Config Connector 将受支持的 Google Cloud 资源表示为 Kubernetes 自定义资源，并持续协调实际状态与期望状态。监控、性能分析和数据传输工具不提供这种管理能力。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-040",
+      "domain": "cloud-operations",
+      "objective": "运维 Cloud DNS、Cloud NAT、路由、地址和防火墙",
+      "type": "single",
+      "prompt": "私有网络中的向量计算进程依赖出站连接。DNS 正常，但连接失败与 Cloud NAT 高并发同时出现。该查什么？",
+      "options": [
+        "Cloud DNS 区域传送规则及 SOA 序列号",
+        "Cloud Storage 输出桶的生命周期规则",
+        "上轮备份生成的虚拟机镜像快照",
+        "Cloud NAT 端口分配和连接丢弃指标"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "即使 DNS 正常，高并发出站连接仍可能耗尽端口。先通过 NAT 遥测数据验证这一猜想，不要先改无关的 DNS 或数据管理设置。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-041",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "single",
+      "prompt": "托管助手部署失败，尚未开始提供服务，测试客户端只报了一个笼统的超时错误。接下来该查哪里？",
+      "options": [
+        "静态文档的 Cloud Storage 存储类别",
+        "另一个应用的 DNS 元数据",
+        "发票税务设置和预算百分比",
+        "托管 agent 的部署日志及服务身份"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "部署操作记录和运行日志能帮助区分资源准备、依赖、身份或应用本身的故障。仅凭客户端超时，无法判断部署在哪一步中断。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-042",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "single",
+      "prompt": "团队测量基线性能时，想让新版模型网关只接收少量 Cloud Run 请求。应配置什么？",
+      "options": [
+        "用启动探针选择用户流量百分比",
+        "在现有版本和新版本之间按比例分配流量",
+        "为同一服务设置两个无关的结算账号",
+        "按容器标签名设置 IAM 条件"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Cloud Run 按版本分流能建立受控的基线组和灰度组。结算设置、IAM 条件和启动探针都不能在健康版本之间按百分比分配请求。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-043",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "合作伙伴的员工要用自己的身份提供方登录 Google Cloud 控制台，公司不打算给他们发 Google 账号。应配置什么？",
+      "options": [
+        "为每个员工项目授予 Service Account User",
+        "为容器集群配置工作负载身份联合",
+        "为集中管理的虚拟机群配置 OS Login",
+        "为合作方员工配置 Workforce Identity Federation"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "员工身份联合可接入可信外部身份提供方管理的人员身份。工作负载身份联合和服务账号角色面向应用身份或委托授权，不适合这种人员接入场景。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-mock-01-044",
+      "domain": "access-and-security",
+      "objective": "管理资源级 IAM、权限继承与角色选择",
+      "type": "single",
+      "prompt": "开发者需要查看 Cloud Run 服务设置，但不得部署或修改服务。管理员应授予什么？",
+      "options": [
+        "配合短期凭据的 Project Editor",
+        "所有服务项目的 Cloud Run Developer",
+        "组织级的 Cloud Run Admin",
+        "在支持的最小范围内授予 Cloud Run Viewer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "预定义的 Viewer 角色可以查看设置而不能部署。缩短凭据有效期并不会减少多余权限，Admin、Editor 和 Developer 都超出了所需范围。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-045",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
+      "type": "single",
+      "prompt": "评估团队频繁读取模型构建产物，但只保留两周。哪种 Cloud Storage 类别最适合作为基准选择？",
+      "options": [
+        "Archive",
+        "Standard",
+        "Nearline",
+        "Coldline"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Standard 面向频繁访问，不收最低存储期费用。保留时间短、读取频繁时，较冷存储类别的低存储单价未必能带来成本优势。",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-046",
+      "domain": "access-and-security",
+      "objective": "管理资源级 IAM、权限继承与角色选择",
+      "type": "single",
+      "prompt": "生产组和测试组共用一条项目角色绑定，修改角色会同时影响两组。编辑前应确认什么？",
+      "options": [
+        "项目账单导出看板的时区",
+        "最大节点池中的 CPU 核数",
+        "Cloud Storage 生命周期扫描频率",
+        "绑定的资源范围及实际生效的访问权限"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "更改共享绑定前，要核实涉及的主体、继承策略和资源范围。这些信息决定哪些工作负载或团队可能失去访问权，和其他基础设施或结算细节无关。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-mock-01-047",
+      "domain": "planning-and-implementation",
+      "objective": "审核并实施基础设施即代码方案和 AI 辅助生成的计划",
+      "type": "multiple",
+      "prompt": "AI 辅助生成的基础设施方案要修改生产 VPC。应用前应做哪两项检查？",
+      "options": [
+        "给助手授予整个组织的管理权限",
+        "按需求核对目标项目、配置和策略",
+        "先执行，再从审计日志查看效果",
+        "检查基础设施变更计划中是否有破坏性操作"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "AI 生成的方案同样会改变基础设施。批准前必须审查目标范围和预期影响，事后审计和扩大助手权限都不能取代事前评审。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-mock-01-048",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "single",
+      "prompt": "GKE 上的检索 Deployment 要随 CPU 需求调整副本数量，现有节点容量充足。应使用哪项控制？",
+      "options": [
+        "GKE 节点池自动扩缩容",
+        "Compute Engine 实例调度计划",
+        "Horizontal Pod Autoscaler",
+        "Vertical Pod Autoscaler"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Horizontal Pod Autoscaler 按 CPU 利用率等指标调整副本数。纵向扩缩容调整单个 Pod 的资源请求，节点扩缩容则管理另一层的容量。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-049",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
+      "type": "multiple",
+      "prompt": "团队要从受支持的其他云服务商迁移大量模型评估结果，经暂存后加载到 BigQuery。应做哪两项规划？",
+      "options": [
+        "用 Cloud NAT 托管对象复制调度",
+        "在目标 BigQuery 数据集启用 VM Manager",
+        "确认存储桶与数据集的位置相互兼容",
+        "用 Storage Transfer Service 把对象暂存到 Cloud Storage"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Storage Transfer Service 能把支持的对象传入暂存桶，后续加载到 BigQuery 还要求位置兼容。NAT 和虚拟机群管理工具不负责这类加载。",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-mock-01-050",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "HTTP 检索后端运行在 Compute Engine 上，不能因单个可用区故障而失去全部副本。哪种设计合适？",
+      "options": [
+        "一台更大的实例，配均衡型启动盘",
+        "基于同一模板创建区域级托管实例组",
+        "在同一可用区的 Cloud NAT 后放两台机器",
+        "带多个虚拟机标签的单可用区非托管实例组"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "区域级托管实例组能把副本分布到多个可用区，并按统一模板管理。只在一个可用区增加容量，仍无法抵御整个可用区的故障。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    }
+  ]
+}

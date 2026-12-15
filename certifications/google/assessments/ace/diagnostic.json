@@ -1,0 +1,253 @@
+{
+  "id": "google-ace-diagnostic",
+  "version": 2,
+  "answerOrder": "balanced-shuffle",
+  "track": "google-ace",
+  "kind": "diagnostic",
+  "title": "Associate Cloud Engineer 诊断测验",
+  "timeLimitMinutes": 25,
+  "questions": [
+    {
+      "id": "ace-diagnostic-001",
+      "domain": "access-and-security",
+      "objective": "管理资源级 IAM、权限继承与角色选择",
+      "type": "single",
+      "prompt": "已移除模型推理项目中的角色绑定，一名承包商却仍有 Editor 权限。还该去哪里查找生效的授权？",
+      "options": [
+        "项目的账单导出配置",
+        "承包商账号的元数据标签",
+        "子网网关上的防火墙规则",
+        "从文件夹或组织继承的策略"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "角色可能来自上级资源的允许策略，只改项目本身未必能移除。应检查相关上级文件夹和组织的角色绑定，以及承包商所属的群组。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-002",
+      "domain": "cloud-operations",
+      "objective": "运维虚拟机、GKE、Cloud Run 和 Agent Runtime 上的工作负载",
+      "type": "single",
+      "prompt": "政策助手的 Cloud Run 新版本处理推理请求时超时，稳定版却正常。运维人员首先应做什么？",
+      "options": [
+        "延长故障版本的超时时间",
+        "将流量切回稳定版",
+        "更改注册表镜像所在的区域",
+        "把旧版的流量降至零"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "切回已知正常的版本，无需修改故障容器就能先恢复服务。调整超时、迁移镜像或把流量全部切到新版，都不能直接解除当前故障。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-003",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署存储、数据库和数据流水线，加载数据并保持冗余",
+      "type": "single",
+      "prompt": "评估团队要每小时用 SQL 汇总大量历史模型评分，不要求低延迟的逐行更新。哪项服务合适？",
+      "options": [
+        "Cloud Bigtable",
+        "Firestore",
+        "Cloud SQL",
+        "BigQuery"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "BigQuery 专为分析型扫描和聚合设计。Cloud SQL、Firestore 和 Bigtable 则分别更侧重事务更新、文档读取和按键访问等其他负载。",
+      "references": [
+        "certifications/google/lessons/42-storage-and-data-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-004",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "团队要创建 AI 实验沙箱，必须沿用限制外部 IP 地址的现有策略。应在哪里创建项目？",
+      "options": [
+        "设有该策略的沙箱文件夹中",
+        "单独的 Cloud Billing 结算账号下",
+        "标签相同的一组项目中",
+        "与生产环境相同的区域"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "文件夹能让其中的项目继承组织策略。标签、地理位置和付款账号虽可用于资源分组，却不会因此让项目自动套用这条策略。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-005",
+      "domain": "cloud-environment",
+      "objective": "配置结算账号、项目关联、预算、提醒和账单导出",
+      "type": "multiple",
+      "prompt": "财务团队希望 GPU 沙箱费用接近预算时收到提醒，还要有数据集用于分析历史开销。应配置哪两项？",
+      "options": [
+        "导出虚拟机变更的审计日志接收器",
+        "只针对沙箱项目的预算",
+        "沙箱项目的 CPU 配额",
+        "将 Cloud Billing 账单导出到 BigQuery"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "限定项目范围的预算能在沙箱开销达到阈值时发出通知，账单导出则提供历史用量数据。CPU 配额和虚拟机审计记录解决的是其他问题。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-006",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "agent 用为模型网关签发的 ID 令牌调用私有 Cloud Run 检索工具，身份验证失败。应该怎样改？",
+      "options": [
+        "使用运行时服务账号的私钥",
+        "将调用方添加到 Cloud Billing 结算账号",
+        "将 Cloud Run 容器迁到另一区域",
+        "签发以当前服务为受众的 ID 令牌"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "调用需认证的 Cloud Run 服务，令牌类型和目标受众必须正确，调用方还要有相应权限。更改区域或结算设置不能修复受众不匹配。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-007",
+      "domain": "planning-and-implementation",
+      "objective": "配置 VPC、网络连接、防火墙、负载均衡器和网络服务层级",
+      "type": "single",
+      "prompt": "两个团队要在各自项目中部署工作负载，同时共用集中管理的子网。哪种设计合适？",
+      "options": [
+        "两个使用相同 CIDR 的隔离网络",
+        "由宿主项目和服务项目组成的共享 VPC",
+        "每个项目各建一个 Cloud NAT 网关",
+        "一个挂接两个后端的公开负载均衡器"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "使用共享 VPC 时，宿主项目管理网络基础设施，服务项目将获批工作负载接入网络。重复使用 CIDR、负载均衡或出站 NAT 都不能共享子网。",
+      "references": [
+        "certifications/google/lessons/43-networking-and-infrastructure-as-code"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-008",
+      "domain": "planning-and-implementation",
+      "objective": "选择并部署计算资源，包括虚拟机、GKE、Cloud Run、函数和智能体运行时",
+      "type": "single",
+      "prompt": "模型评估任务能从检查点恢复，在线推理却不能中断。哪部分适合使用有折扣、可能被收回的计算资源？",
+      "options": [
+        "只有评估任务",
+        "两项服务共用一个 Spot 资源池",
+        "只有在线推理副本",
+        "都不适合，因为 Spot 资源属于可用区级别"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Spot 容量可能被平台收回。评估任务中断后可以从检查点继续，而题中的在线推理服务无法承受这种中断，因此只适合前者。",
+      "references": [
+        "certifications/google/lessons/41-compute-and-deployment"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-009",
+      "domain": "cloud-environment",
+      "objective": "配置云项目、资源层次结构、身份、API、区域可用性、资源清单和配额",
+      "type": "single",
+      "prompt": "向量计算工作池还需要本区域的 8 个 vCPU。机型受支持，但区域配额只剩 5 个。按原计划重试前应先做什么？",
+      "options": [
+        "在另一个项目中启用 Compute Engine",
+        "增加结算预算金额",
+        "申请提高区域 CPU 配额",
+        "将项目移到另一个文件夹"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "区域支持某个机型不代表项目配额足够。原请求需要 8 个 vCPU，超过了剩余的 5 个，增加预算或移动文件夹都不能补足配额。",
+      "references": [
+        "certifications/google/lessons/40-projects-billing-and-quotas"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-010",
+      "domain": "cloud-operations",
+      "objective": "管理数据生命周期、作业、备份、恢复和加密",
+      "type": "single",
+      "prompt": "团队每晚都备份数据库，并承诺能快速恢复。还缺哪项证据？",
+      "options": [
+        "可用备份快照的数量",
+        "审计日志的存储类别",
+        "一次有代表性的还原操作的实际耗时",
+        "备份计划的截图"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "只有给贴近实际场景的还原过程计时，才能验证恢复速度。备份元数据能说明有哪些备份，却不能证明恢复需要多久。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-011",
+      "domain": "cloud-operations",
+      "objective": "结合指标、日志、诊断工具和服务健康状态排查故障",
+      "type": "multiple",
+      "prompt": "运维团队希望应用计数器触发告警，同时在数仓中持久保存符合条件的日志。应选哪两项？",
+      "options": [
+        "将日志送入 BigQuery 的 Log Router 接收器",
+        "Cloud DNS 决策日志",
+        "调高 Cloud Run 最大实例数",
+        "Cloud Monitoring 指标告警"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Cloud Monitoring 指标告警可按配置条件检查应用计数器。Log Router 接收器能把匹配的日志送到 BigQuery 长期分析。DNS 日志和 Cloud Run 扩缩容都不能代替这两项功能。",
+      "references": [
+        "certifications/google/lessons/44-operating-cloud-solutions"
+      ]
+    },
+    {
+      "id": "ace-diagnostic-012",
+      "domain": "access-and-security",
+      "objective": "分离服务身份，使用无密钥身份模拟或工作负载身份联合",
+      "type": "single",
+      "prompt": "外部 CI 流水线构建模型推理容器，需要临时 Google 凭据，又不能保存密钥。应使用什么？",
+      "options": [
+        "为部署服务配置公开访问绑定",
+        "配置可信身份提供方的工作负载身份池",
+        "从 Cloud Identity 同步的用户密码",
+        "共享的虚拟机默认服务账号 JSON 密钥"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "工作负载身份池可与外部身份提供方建立信任，用外部凭据换取短期访问权。共享固定密钥或公开授予角色都会扩大访问范围。",
+      "references": [
+        "certifications/google/lessons/45-iam-and-workload-identity"
+      ]
+    }
+  ]
+}
