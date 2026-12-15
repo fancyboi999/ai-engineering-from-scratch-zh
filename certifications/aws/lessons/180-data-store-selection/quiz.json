@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "初选存储时首先看什么？",
       "options": [
+        "数据集的显示名称",
         "服务的推出顺序",
         "计费报表所在时区",
-        "数据集的显示名称",
         "负载的访问模式"
       ],
       "correct": 3,
@@ -20,8 +20,8 @@
       "options": [
         "Amazon DynamoDB",
         "AWS Glue Data Catalog",
-        "Amazon Redshift Spectrum",
-        "Amazon Managed Grafana"
+        "Amazon Managed Grafana",
+        "Amazon Redshift Spectrum"
       ],
       "correct": 0,
       "explanation": "DynamoDB 支持针对已知键发起定向读取，不必扫描整个数据集。"
@@ -32,8 +32,8 @@
       "options": [
         "数据流序列检查点",
         "关系型数据库引擎",
-        "对象归档清单",
-        "目录爬网程序的历史"
+        "目录爬网程序的历史",
+        "对象归档清单"
       ],
       "correct": 1,
       "explanation": "如果需要关系型事务语义，应选择能落实这些约束的关系型引擎。"
@@ -43,9 +43,9 @@
       "question": "偶尔对整理好的文件执行 SQL 查询，哪种方式合适？",
       "options": [
         "通过 IAM 管理服务角色",
-        "用 SQS 读取事件记录",
+        "用 CloudTrail 查密钥策略",
         "用 Athena 查询 S3 对象",
-        "用 CloudTrail 查密钥策略"
+        "用 SQS 读取事件记录"
       ],
       "correct": 2,
       "explanation": "Athena 可以直接查询保存在 S3 中的结构化数据湖文件。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "这里的向量索引是什么？",
       "options": [
-        "不可变的生产者事件日志",
         "权威的隐私授权登记表",
         "源数据的完整备份副本",
+        "不可变的生产者事件日志",
         "可以根据源数据重建的表示"
       ],
       "correct": 3,
@@ -67,8 +67,8 @@
       "question": "哪个存储专门面向分析型 SQL？",
       "options": [
         "Amazon Redshift",
-        "AWS Transfer Family",
         "AWS Secrets Manager",
+        "AWS Transfer Family",
         "Amazon EventBridge"
       ],
       "correct": 0,

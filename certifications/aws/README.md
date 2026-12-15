@@ -32,6 +32,7 @@
 | SCS-C03 | [安全专项](https://aieng-zh.cn/certification?id=aws-scs-c03) | [诊断测验（18 题）](assessments/scs-c03/diagnostic.json)和[全真模拟考试（65 题，170 分钟）](assessments/scs-c03/mock-01.json) | [SCS-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html) | 23 课 |
 | AIB-C01 | [AI 商业策略师](https://aieng-zh.cn/certification?id=aws-aib-c01) | 诊断测验（13 题）和测试版模拟考试（85 题，170 分钟） | [AIB-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html) | 10 课 |
 | SAA-C03 | [解决方案架构师助理级](https://aieng-zh.cn/certification?id=aws-saa-c03) | 诊断测验（17 题）和全真模拟考试（65 题，130 分钟） | [SAA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html) | 29 课 |
+| DEA-C01 | [数据工程师助理级](https://aieng-zh.cn/certification?id=aws-dea-c01) | [诊断测验（16 题）](assessments/dea-c01/diagnostic.json)和[全真模拟考试（65 题，130 分钟）](assessments/dea-c01/mock-01.json) | [DEA-C01 考试指南](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html) | 16 课 |
 | SOA-C03 | [云运维工程师助理级](https://aieng-zh.cn/certification?id=aws-soa-c03) | 诊断测验（15 题）和全真模拟考试（65 题，130 分钟） | [SOA-C03 考试指南](https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html) | 12 课 |
 | DOP-C02 | [DevOps 工程师专业级](https://aieng-zh.cn/certification?id=aws-dop-c02) | [诊断测验（20 题）](assessments/dop-c02/diagnostic.json)和[全真模拟考试（75 题，180 分钟）](assessments/dop-c02/mock-01.json) | [DOP-C02 考试指南](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html) | 21 课 |
 
@@ -77,3 +78,7 @@ AIF-C01 采用 2026 年 10 月 29 日发布的 1.2 版指南，详见上游于 2
 ### DevOps 工程师专业级
 
 [DOP-C02 路线](tracks/dop-c02.json)包括七节共享基础课和十四节专门课程（220–233），以 RAG 工作负载的发布与运维为主线。先读[服务速查](lessons/220-dop-orientation-and-glossary/docs/zh.md)，最后[演练推理服务的发布和恢复](lessons/233-devops-release-capstone/docs/zh.md)。
+
+### 数据工程师助理级
+
+[DEA-C01 路线](tracks/dea-c01.json)用 AI 数据流水线串联考点：捕获语料变更、准备模型特征与评估日志、核对加速器推理费用，最后发布受治理的 RAG 语料库。从[第 175 课](lessons/175-dea-exam-blueprint/docs/zh.md)起步，以[离线 RAG 综合项目](lessons/199-rag-data-pipeline-capstone/docs/zh.md)收尾。

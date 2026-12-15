@@ -6,8 +6,8 @@
       "stage": "pre",
       "question": "如何衡量 RAG 助手实际使用的索引是否新鲜？",
       "options": [
-        "最新工作进程镜像的年龄",
         "账号调用 API 的总次数",
+        "最新工作进程镜像的年龄",
         "处于活动状态的作业定义数",
         "距上次有效发布的时间"
       ],
@@ -19,8 +19,8 @@
       "question": "运维人员应去哪里查找应用诊断记录？",
       "options": [
         "Amazon CloudWatch Logs 条目",
-        "Lake Formation 授权",
         "AWS CloudTrail 事件历史",
+        "Lake Formation 授权",
         "AWS Billing and Cost Management 控制台"
       ],
       "correct": 0,
@@ -32,8 +32,8 @@
       "options": [
         "活跃工作进程的滞后计数器",
         "选定的 API 活动记录",
-        "每条数据内容的完整轨迹",
-        "质量检查拒收记录的总体比例"
+        "质量检查拒收记录的总体比例",
+        "每条数据内容的完整轨迹"
       ],
       "correct": 1,
       "explanation": "在已配置的范围内，CloudTrail 可以说明谁进行了哪项 API 操作。"
@@ -54,9 +54,9 @@
       "stage": "post",
       "question": "工作进程报告成功后，哪项检查能验证后续路径？",
       "options": [
+        "部署的 Lambda 版本列表",
         "IAM 凭据年龄图",
         "爬网程序定义数量",
-        "部署的 Lambda 版本列表",
         "实际读取已发布的版本"
       ],
       "correct": 3,
@@ -67,8 +67,8 @@
       "question": "每次运行唯一的 ID 通常应放在哪里？",
       "options": [
         "能够互相关联的日志条目",
-        "重复的归档类别标签",
         "SQL 表的业务键",
+        "重复的归档类别标签",
         "每个全局指标的维度中"
       ],
       "correct": 0,

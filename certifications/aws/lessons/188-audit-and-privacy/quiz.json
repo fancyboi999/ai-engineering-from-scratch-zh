@@ -6,9 +6,9 @@
       "stage": "pre",
       "question": "什么资源证据可以记录选定的 S3 对象读取操作？",
       "options": [
+        "Glue 表的分区数量",
         "账号预算和成本预测",
         "CloudWatch 内存使用率均值",
-        "Glue 表的分区数量",
         "CloudTrail 中的 S3 数据事件"
       ],
       "correct": 3,
@@ -32,8 +32,8 @@
       "options": [
         "Amazon Redshift Spectrum",
         "Amazon Macie 发现作业",
-        "AWS Transfer Family",
-        "Amazon EventBridge 事件总线规则"
+        "Amazon EventBridge 事件总线规则",
+        "AWS Transfer Family"
       ],
       "correct": 1,
       "explanation": "Macie 支持发现敏感数据，但不会自行修复发现的每一个问题。"
@@ -42,8 +42,8 @@
       "stage": "check",
       "question": "什么不应写入日常审计日志？",
       "options": [
-        "做出决策的时间戳",
         "受限角色的标识符",
+        "做出决策的时间戳",
         "访问 token 原值",
         "获批的策略修订号"
       ],
@@ -68,8 +68,8 @@
       "options": [
         "AWS Config 资源历史",
         "Kinesis 消费者检查点数据",
-        "Glue Data Catalog 中的某个表分区",
-        "加载清单中的总行数"
+        "加载清单中的总行数",
+        "Glue Data Catalog 中的某个表分区"
       ],
       "correct": 0,
       "explanation": "AWS Config 可以随时间记录受支持资源的配置及其变化。"

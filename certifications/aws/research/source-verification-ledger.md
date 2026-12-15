@@ -51,3 +51,17 @@
 AWS [考试政策](https://aws.amazon.com/certification/policies/before-testing/)列出的助理级标准费用是 150 美元。指南列明 50 道计分题和 15 道不计分题，量表分数范围为 100–1,000 分，720 分及格。不要据此推算测试版的计分题分布，也不能从测试版推断正式版时长。课程模拟卷明确按测试版题量和时长编写。受课程数据结构限制，多选题均为四个选项，AWS 指南则要求五个或更多。练习成绩为原始得分。
 
 每课都链接到对应决策的产品官方文档。实验使用模拟测量值，不代表服务配额、可用性或当前价格。使用线上资源前，查阅所链接的文档，核实所选模型、区域、部署模式和权限要求。
+
+## 数据工程师助理级（DEA-C01）
+
+上游于 2026 年 12 月 13 日直接核对 AWS 公开页面。核验时 Exa MCP 集成不可用，因此 DEA-C01 使用官方来源直接检索。
+
+| 来源 | 采用的依据 |
+|---|---|
+| [认证及预约信息](https://aws.amazon.com/certification/certified-data-engineer-associate/) | 助理级，65 题、130 分钟，美国标价 150 美元，有效期三年。可选 Pearson VUE 考试中心或在线监考。 |
+| [DEA-C01 指南](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html)、[修订记录](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-revisions.html) | 英文指南 1.2 版于 2026 年 11 月 26 日发布。发布日期不代表新考试正式切换的时间。50 题计分、15 题不计分；量表范围 100–1,000 分，720 分通过。课程模拟卷每题都计分，不给出量表分数。 |
+| [领域 1：数据摄取与转换（34%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html) | 1.1 摄取数据；1.2 转换和处理数据；1.3 编排数据流水线；1.4 运用编程概念。 |
+| [领域 2：数据存储管理（26%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html) | 2.1 选择存储；2.2 理解数据目录系统；2.3 管理数据生命周期；2.4 设计数据模型与结构演进方案。 |
+| [领域 3：数据运维与支持（22%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html) | 3.1 用 AWS 服务自动处理数据；3.2 用 AWS 服务分析数据；3.3 维护和监控数据流水线；3.4 确保数据质量。 |
+| [领域 4：数据安全与治理（18%）](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html) | 4.1 应用身份验证机制；4.2 应用授权机制；4.3 确保数据加密和脱敏；4.4 准备审计日志；4.5 理解数据隐私与治理。 |
+| [考试范围内的服务](https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-in-scope-services.html) | 清单并不详尽。涉及 S3 与 S3 Tables、Glue 与 Lake Formation、Athena、EMR、Redshift、Aurora、DynamoDB、Kinesis Data Streams、托管投递（Firehose）、MSK、DMS、MWAA、Step Functions、EventBridge、CloudWatch、CloudTrail、KMS、Macie 和 Bedrock。领域 4 还明确列出 IAM。 |
