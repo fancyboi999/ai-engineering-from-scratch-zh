@@ -1749,3 +1749,6 @@ html:not([data-lp-js]) [data-door-render] {
     transform: none;
   }
 }
+
+.lp-lab-link { line-height: 1.7; color: var(--ink-soft); }
+.lp-lab-link a { color: var(--blueprint); text-underline-offset: .2em; }

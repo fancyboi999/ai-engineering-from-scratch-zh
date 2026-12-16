@@ -32,7 +32,7 @@ const LEARN_HEADING = '边做边学';
 // 译者统一把上游的 “Learn it by building” 译为“边做边学”；英文标题仍识别，避免未译文件多出一节自动课程列表。
 const LEARN_HEADINGS = [LEARN_HEADING, 'Learn it by building'];
 const HIDDEN_KEYS = ['phrase', 'searches', 'difficulty', 'searches_date', 'searches_source'];
-const KEYS = ['slug', 'type', 'group', 'title', 'description', 'updated', 'lessons', 'sources', 'faq'].concat(HIDDEN_KEYS);
+const KEYS = ['slug', 'type', 'edition', 'group', 'title', 'description', 'updated', 'lessons', 'sources', 'faq'].concat(HIDDEN_KEYS);
 const KINDS = {
   comparison: {
     type: 'comparison',
@@ -274,6 +274,7 @@ function entryErrors(entry, context) {
   if (!SLUG.test(text('slug'))) errors.push('slug must be lowercase words joined by hyphens');
   else if (text('slug') !== path.basename(file, '.md')) errors.push(`slug "${data.slug}" must match the file name`);
   if (data.type !== kind.type) errors.push(`type must be "${kind.type}" for a file in ${kind.source}/`);
+  if (data.edition !== undefined && data.edition !== 'zh-original') errors.push('edition must be zh-original for a Chinese supplement; omit it for translations');
   const groups = (kind.groups || []).map(group => group.id);
   if (data.group !== undefined && !groups.includes(data.group)) errors.push(groups.length ? `group must be one of: ${groups.join(', ')}` : `group is not used for a file in ${kind.source}/`);
   if (!text('title')) errors.push('title is missing');
@@ -502,11 +503,29 @@ function moreHtml(entry, entries) {
   const others = Object.values(KINDS).filter(other => other !== kind && entries.some(item => item.kind === other));
   const list = peers.length ? `<ul class="hub-columns">${peers.map(peer => `<li><a href="${peer.href}">${escapeHtml(peer.data.title)}</a></li>`).join('')}</ul>` : '';
   const links = [`<a href="${kind.base}">${kind.all}</a>`].concat(others.map(other => `<a href="${other.base}">${other.all}</a>`), ['<a href="/catalog">课程目录</a>']);
-  return `<section class="hub-section" aria-labelledby="more"><h2 id="more">${kind.more}</h2>${list}<p>${links.join(' · ')}</p></section>`;
+  return `<nav class="hub-section" aria-labelledby="more"><h2 id="more">${kind.more}</h2>${list}<p>${links.join(' · ')}</p></nav>`;
 }
 
 function trail(entry) {
   return [{ name: '首页', href: '/' }, { name: entry.kind.crumb, href: entry.kind.base }, { name: entry.data.title, href: entry.href }];
+}
+
+// 同一份署名用于正文、Markdown 与结构化数据。中文版补充材料不冒充上游原文。
+function attribution(entry) {
+  if (entry.data.edition === 'zh-original') {
+    const label = '中文版补充 · AI 辅助编写';
+    const source = `${REPO}/blob/main/${entry.file}`;
+    return {
+      schema: { author: { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'AI 工程从零开始 · 简体中文版', url: `${ORIGIN}/` } },
+      html: `${label} · <a href="${escapeHtml(source)}">查看源码</a>`,
+      markdown: `${label} · [查看源码](${source})`,
+    };
+  }
+  return {
+    schema: { author: AUTHOR, translator: TRANSLATOR },
+    html: `原文作者 ${AUTHOR.name} · <a href="/about">中文版由 ${TRANSLATOR.name} 维护</a>`,
+    markdown: `原文作者：${AUTHOR.name}；中文版维护：${TRANSLATOR.name}`,
+  };
 }
 
 function pageJsonLd(entry, lessons) {
@@ -524,8 +543,7 @@ function pageJsonLd(entry, lessons) {
       inLanguage: 'zh-CN',
       isAccessibleForFree: true,
       dateModified: data.updated,
-      author: AUTHOR,
-      translator: TRANSLATOR,
+      ...attribution(entry).schema,
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${ORIGIN}/` },
       isPartOf: { '@type': 'Course', name: SITE_NAME, url: `${ORIGIN}/` },
       hasPart: lessons.map(lesson => ({ '@type': 'LearningResource', name: lesson.title, url: ORIGIN + lesson.href })),
@@ -549,7 +567,7 @@ function entryPage(entry, entries, context, assets) {
   const ledeHtml = renderMarkdown(lead).replace(/^<p>/, '<p class="hub-lede">');
   const main = `<main id="main" class="hub-page cmp-page"><div class="container hub-wrap">${breadcrumbHtml(trail(entry))}`
     + `<article><header class="hub-hero"><p class="hub-kicker">${kind.kicker}</p><h1>${escapeHtml(data.title)}</h1>${ledeHtml}`
-    + `<p class="cmp-updated">最后更新：<time datetime="${data.updated}">${longDate(data.updated)}</time> · 原文作者 ${AUTHOR.name} · <a href="/about">中文版由 ${TRANSLATOR.name} 维护</a></p></header>`
+    + `<p class="cmp-updated">最后更新：<time datetime="${data.updated}">${longDate(data.updated)}</time> · ${attribution(entry).html}</p></header>`
     + body.html
     + (body.hasLearn ? '' : learnHtml(lessons))
     + sourcesHtml(data.sources)
@@ -671,7 +689,7 @@ function entryMarkdown(entry, context) {
       .replace(/\[[^\]]*\]\((\/learn\/[a-z0-9-]+\/[a-z0-9-]+)\)/g, (whole, href) => (context.cleanLessons.has(href) ? `[${context.cleanLessons.get(href).title}](${href})` : whole))
       .replace(/\[[^\]]*\]\((\/lessons\/[a-z0-9-]+\/[a-z0-9-]+\/)\)/g, (whole, href) => (context.staticLessons.has(href) ? `[${context.staticLessons.get(href).title}](${href})` : whole));
   }));
-  const lines = [`# ${data.title}`, '', `规范页面：${ORIGIN}${entry.href}`, `最后更新：${data.updated}`, `原文作者：${AUTHOR.name}；中文版维护：${TRANSLATOR.name}`, '', body];
+  const lines = [`# ${data.title}`, '', `规范页面：${ORIGIN}${entry.href}`, `最后更新：${data.updated}`, attribution(entry).markdown, '', body];
   if (!proseLines(entry.body).some(isLearnHeading)) {
     lines.push('', `## ${LEARN_HEADING}`, '', '下面这些免费课程从零讲解每一步：', '');
     for (const lesson of data.lessons.map(item => context.lessons.get(item))) lines.push(`- [${lesson.title}](${ORIGIN}${lesson.href})\n  ${lessonMeta(lesson)}`);
