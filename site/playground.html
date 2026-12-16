@@ -35,7 +35,7 @@
       });
     }());
   </script>
-  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="style.css?v=20261216a">
   <link rel="stylesheet" href="code.css?v=20261106a">
   <style>
     html,
@@ -51,10 +51,52 @@
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
+    .pg-page:has(> .pg-page-note) {
+      display: grid;
+      place-items: center;
+    }
+
     .pg-page-note {
       max-width: 52ch;
+      margin: 24px;
+      padding: 28px;
+      border: 1px solid var(--rule);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .pg-page-note h1 {
+      margin: 0 0 12px;
+      font-size: 1.6rem;
+      color: var(--blueprint);
+    }
+
+    .pg-page-note p {
       margin: 0;
-      padding: 24px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .pg-page-note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pg-page-note-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--blueprint);
+      font-family: var(--font-mono);
+      font-size: .8rem;
+    }
+
+    .pg-page-note-actions a:first-child {
+      background: var(--blueprint);
+      color: var(--bg);
     }
   </style>
   <meta name="agent:instructions" content="用关键词或自然语言问题搜索本课程，不必逐页抓取。结果是来自课程、实战项目、术语表、手册、编程练习和面试题的中文段落，以 Markdown 返回，每段附来源页面 URL。">
@@ -84,16 +126,30 @@
       var path = new URLSearchParams(window.location.search).get('path') || '';
       var playground = window.AIFSPlayground;
 
-      function say(text) {
-        var note = document.createElement('p');
+      // 无法打开演练场时给出标题和可点的出口，而不是一行裸文字。
+      function say(text, links) {
+        var note = document.createElement('section');
         note.className = 'pg-page-note';
-        note.textContent = text;
+        var heading = document.createElement('h1');
+        heading.textContent = '代码演练场';
+        var body = document.createElement('p');
+        body.textContent = text;
+        var actions = document.createElement('div');
+        actions.className = 'pg-page-note-actions';
+        (links || [['/catalog.html', '浏览课程表']]).forEach(function (link) {
+          var a = document.createElement('a');
+          a.href = link[0];
+          a.textContent = link[1];
+          actions.appendChild(a);
+        });
+        note.append(heading, body, actions);
         main.textContent = '';
         main.appendChild(note);
       }
 
       if (!/^phases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(path)) {
-        say('请从课程页打开这个页面。地址里需要带上课程路径，例如 playground?path=phases/01-math-foundations/08-optimization。');
+        say('请从课程页打开这个页面。地址里需要带上课程路径，例如 playground?path=phases/01-math-foundations/08-optimization。',
+          [['/catalog.html', '浏览课程表'], ['/playground?path=phases/01-math-foundations/08-optimization', '打开示例演练场']]);
         return;
       }
 

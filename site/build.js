@@ -2233,7 +2233,7 @@ function withCard(html, type, id, spec) {
 }
 
 // 页面样式表一族的缓存键。样式表在浏览器缓存一天、HTML 只缓存五分钟，族内任一样式表内容变化都要升级此键。
-const SHARED_STYLE_VERSION = '20261215a';
+const SHARED_STYLE_VERSION = '20261216a';
 
 // 共享脚本按各自内容取缓存键：data.js 随每次课程内容变动重建，手工升级的键会漏掉。
 // 构建时间戳与 projects-data.js 顶层生成日期不参与计算，内容不变时键保持稳定，HTML 不会因跨日重建而产生差异。

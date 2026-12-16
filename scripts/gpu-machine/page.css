@@ -5,7 +5,7 @@
 .gm-eyebrow, .gm-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blueprint); margin: 0 0 8px; }
 .gm-hero .gm-eyebrow { margin-bottom: 4px; }
 .gm-hero-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; }
-.gm h1 { font-family: var(--font-display); font-size: clamp(1.9rem, min(4.4vw, 5.6vh), 3.2rem); line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); margin: 0; }
+.gm h1 { font-family: var(--font-display); font-size: clamp(1.9rem, min(4.4vw, 5.6vh), 3.2rem); line-height: 1.1; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); margin: 0 0 4px; }
 .gm-hook { font-size: 1.05rem; line-height: 1.4; margin: 0; color: var(--ink); }
 .gm-sub { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); margin-left: 8px; }
 .gm h2 { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blueprint); margin: 0 0 6px; }
