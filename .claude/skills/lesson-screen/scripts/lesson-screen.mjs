@@ -17,7 +17,7 @@ const isScreenName = (n) => SCREEN_NAME_RE.test(n);
 export const redact = (text) => String(text).replace(/key=[0-9a-f]{16,}/gi, 'key=...');
 export const urlHost = (h) => (h && h.includes(':') && !h.startsWith('[') ? `[${h}]` : h);
 const ASSET_RE = /^\/(?:s\/)?((?:figure-locales\/)?(?:lesson-figures|figure-manifest|figures(?:-[a-z0-9-]+)?))\.js$/;
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://aieng-zh.cn https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://aieng-zh.cn; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://aieng-zh.cn https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://aieng-zh.cn; font-src 'self' https://aieng-zh.cn; img-src 'self' data: blob: https://aieng-zh.cn; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
 function sessionPaths(dir) {
   const state = path.join(dir, 'state');

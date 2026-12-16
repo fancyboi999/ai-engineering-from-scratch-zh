@@ -67,6 +67,9 @@
 .m-part-title { line-height: 1.15; }
 .m-cover-title { line-height: 1.05; }
 .m-section-title { font-size: 52px; }
+.m-section-title code,
+.m-toc code,
+.m-action code { font: inherit; color: var(--m-accent); background: none; padding: 0; border: 0; }
 .m-thesis {
   font-style: italic;
   font-size: 1.12em;

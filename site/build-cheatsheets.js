@@ -42,7 +42,7 @@ const TRACKS = [
   ['manuals', '手册', []],
   ['projects', '项目', []],
 ];
-const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
+const FONT_LINK = '/fonts/fonts.css';
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const CHEATSHEET_CSS_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'cheatsheets.css'))).digest('hex').slice(0, 12);
 const CHEATSHEET_JS_VERSION = crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'cheatsheets.js'))).digest('hex').slice(0, 12);
@@ -1033,8 +1033,6 @@ function shell({ title, description, href, card, main, bodyClass, hue = 222, tra
 <meta name="twitter:image" content="${image}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONT_LINK}" rel="stylesheet">
 ${assets.head}
 <script>${THEME_SCRIPT}</script>${ld}
@@ -1376,7 +1374,7 @@ function checkLinks(built, root = REPO_ROOT) {
   for (const page of built.pages) {
     for (const match of page.html.matchAll(/\shref="([^"]+)"/g)) {
       const href = match[1].replace(/&amp;/g, '&');
-      if (/^https:\/\/fonts\.(?:googleapis|gstatic)\.com/.test(href) || href.startsWith('#')) continue;
+      if (href.startsWith('#')) continue;
       const asset = /^\/([a-z0-9./-]+\.(?:css|js|ico|svg|png))(?:\?.*)?$/.exec(href);
       if (asset) {
         if (!fs.existsSync(path.join(root, 'site', asset[1]))) broken.push({ page: page.href, href });

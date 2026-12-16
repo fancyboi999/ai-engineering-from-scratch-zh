@@ -165,7 +165,7 @@ test('each kind of task is present and every page carries its kind', () => {
 });
 
 test('only research pages link out, once, with nofollow and below the statement', () => {
-  const allowed = /^https:\/\/(?:aieng-zh\.cn\/|github\.com\/fancyboi999\/ai-engineering-from-scratch-zh(?:\/|$)|fonts\.googleapis\.com\/)/;
+  const allowed = /^https:\/\/(?:aieng-zh\.cn\/|github\.com\/fancyboi999\/ai-engineering-from-scratch-zh(?:\/|$))/;
   for (const item of built.pages) {
     const outbound = Array.from(item.html.matchAll(/<a\b[^>]*href="(https?:[^"]+)"[^>]*>/g)).filter(match => !allowed.test(match[1]));
     const problem = built.problems.find(entry => entry.href === item.href);

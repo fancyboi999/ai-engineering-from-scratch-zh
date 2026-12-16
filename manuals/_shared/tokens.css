@@ -33,7 +33,7 @@
   --m-rose-ink: #b0344d;
   --m-rose-fill: #f7e4e7;
 
-  --m-font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace;
+  --m-font-display: 'VT323', 'VT323 Fallback', ui-monospace, 'JetBrains Mono', monospace;
   --m-font-body: 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
   --m-font-mono: 'JetBrains Mono', ui-monospace, Consolas, 'Noto Sans CJK SC', 'PingFang SC', monospace;
 }

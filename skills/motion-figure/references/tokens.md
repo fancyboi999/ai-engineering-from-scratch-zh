@@ -35,7 +35,7 @@ var RULE = 'var(--rule-soft,#ddd)', WARN = 'var(--warn,#b8870f)';
 |---|---|---|
 | `--font-mono` | `'JetBrains Mono', ui-monospace, 'Consolas', monospace` | 全部 SVG 文字、控件标签、图头 |
 | `--font-body` | `'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', Georgia, serif` | 图注 |
-| `--font-display` | `'VT323', ui-monospace, 'JetBrains Mono', monospace` | 大型状态数字 |
+| `--font-display` | `'VT323', 'VT323 Fallback', ui-monospace, 'JetBrains Mono', monospace` | 大型状态数字 |
 
 ## 动态 token
 

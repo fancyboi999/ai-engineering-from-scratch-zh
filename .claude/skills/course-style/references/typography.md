@@ -7,7 +7,7 @@
 原样复制。站点与图表 token 使用同样的字体列表。
 
 ```css
---font-display: 'VT323', ui-monospace, 'JetBrains Mono', monospace;
+--font-display: 'VT323', 'VT323 Fallback', ui-monospace, 'JetBrains Mono', monospace;
 --font-body: 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', Georgia, serif;
 --font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
 --font-heading: var(--font-display);
@@ -20,9 +20,7 @@
 在文档 head 中用一次请求加载三种字体：
 
 ```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://aieng-zh.cn/fonts/fonts.css" rel="stylesheet">
 ```
 
 等宽字体只用 400、500、700 字重。衬线字体用 400 至 700。VT323 只有一种字重，因此标题设为 `font-weight: 400`。
