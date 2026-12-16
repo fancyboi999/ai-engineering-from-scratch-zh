@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 工程从零开始 · 简体中文版</title>
+  <title>AI 工程从零开始 · 免费中文开源课程与 Python 实战</title>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
-  <meta name="description" content="542 节课，20 个阶段。亲手构建数学、模型、训练器、分词器和 agent 循环——一次到位，全手写。">
+  <meta name="description" content="免费开源的中文 AI 工程课，20 个阶段、542 节课。用 Python 手写 Transformer 自注意力、做中文 RAG 检索和评估、测试 Agent 工具调用。入门示例无需显卡或 API 密钥。">
   <meta property="og:title" content="AI 工程从零开始 · 简体中文版">
-  <meta property="og:description" content="542 节课，20 个阶段。在引入任何框架之前，亲手写出反向传播、分词器、注意力机制和 agent 循环。Python、TypeScript、Rust、Julia、Go。">
+  <meta property="og:description" content="免费开源的中文 AI 工程课，20 个阶段、542 节课。用 Python 手写 Transformer 自注意力、做中文 RAG 检索和评估、测试 Agent 工具调用。入门示例无需显卡或 API 密钥。">
   <meta property="og:url" content="https://aieng-zh.cn/">
   <meta property="og:type" content="website">
   <meta name="twitter:title" content="AI 工程从零开始 · 简体中文版">
-  <meta name="twitter:description" content="542 节课，20 个阶段。在引入任何框架之前，亲手写出反向传播、分词器、注意力机制和 agent 循环。">
+  <meta name="twitter:description" content="免费开源的中文 AI 工程课，20 个阶段、542 节课。用 Python 手写 Transformer 自注意力、做中文 RAG 检索和评估、测试 Agent 工具调用。入门示例无需显卡或 API 密钥。">
   <link rel="canonical" href="https://aieng-zh.cn/">
   <link rel="alternate" type="application/atom+xml" title="站点更新" href="https://aieng-zh.cn/feed.xml">
   <script type="application/ld+json">
@@ -25,15 +25,14 @@
         "name": "AI 工程从零开始 · 简体中文版",
         "url": "https://aieng-zh.cn",
         "logo": "https://aieng-zh.cn/og-image.png",
-        "sameAs": ["https://github.com/fancyboi999/ai-engineering-from-scratch-zh", "https://github.com/rohitg00/ai-engineering-from-scratch", "https://github.com/rohitg00"],
-        "founder": { "@type": "Person", "name": "Rohit Ghumare", "url": "https://github.com/rohitg00" }
+        "sameAs": ["https://github.com/fancyboi999/ai-engineering-from-scratch-zh"]
       },
       {
         "@type": "WebSite",
         "@id": "https://aieng-zh.cn/#website",
         "url": "https://aieng-zh.cn",
         "name": "AI 工程从零开始 · 简体中文版",
-        "description": "一套免费、开源的课程，亲手实现每一个核心 AI 算法。",
+        "description": "免费开源的中文 AI 工程课程，包含代码、测验、在线练习和实战项目。",
         "publisher": { "@id": "https://aieng-zh.cn/#org" },
         "potentialAction": {
           "@type": "SearchAction",
@@ -45,8 +44,17 @@
         "@type": "Course",
         "@id": "https://aieng-zh.cn/#course",
         "name": "AI 工程从零开始 · 简体中文版",
-        "description": "542 节课，横跨 20 个阶段。在引入任何框架之前，亲手写出反向传播、分词器、注意力机制和 agent 循环。代码使用 Python、TypeScript、Rust、Julia 和 Go。",
+        "description": "免费开源的中文 AI 工程课，20 个阶段、542 节课。用 Python 手写 Transformer 自注意力、做中文 RAG 检索和评估、测试 Agent 工具调用。入门示例无需显卡或 API 密钥。",
         "provider": { "@id": "https://aieng-zh.cn/#org" },
+        "alternateName": "AI Engineering from Scratch 简体中文版",
+        "translationOfWork": {
+          "@type": "Course",
+          "name": "AI Engineering from Scratch",
+          "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+          "inLanguage": "en",
+          "author": { "@type": "Person", "name": "Rohit Ghumare", "url": "https://github.com/rohitg00" }
+        },
+        "translator": { "@type": "Person", "name": "fancy", "url": "https://github.com/fancyboi999" },
         "url": "https://aieng-zh.cn",
         "isAccessibleForFree": true,
         "inLanguage": "zh-CN",
@@ -60,7 +68,7 @@
           "availability": "https://schema.org/InStock",
           "url": "https://aieng-zh.cn/"
         },
-        "teaches": ["神经网络", "反向传播", "分词", "注意力机制", "大模型训练", "推理优化", "Agent 循环", "Model Context Protocol"],
+        "teaches": ["神经网络", "反向传播", "分词", "注意力机制", "大模型训练", "推理优化", "检索增强生成（RAG）", "Agent 循环", "Model Context Protocol"],
         "hasCourseInstance": {
           "@type": "CourseInstance",
           "courseMode": "online"
@@ -72,7 +80,7 @@
   <link href="/fonts/fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261216a">
   <link rel="stylesheet" href="certification-badges.css?v=20261216a">
-  <link rel="stylesheet" href="course-home.css?v=20261215a">
+  <link rel="stylesheet" href="course-home.css?v=20261216b">
   <link rel="stylesheet" href="next-step.css?v=06128226a56b">
   <style>
     .manual-masthead {
@@ -1872,7 +1880,7 @@
 
     <section class="manual-masthead container">
       <h1 class="manual-title">AI Engineering<br>from Scratch</h1>
-      <p class="manual-tagline reveal">542 节课，20 个阶段。每个算法都先从最原始的数学搭起来，然后才轮到框架登场。</p>
+      <p class="manual-tagline reveal">免费开源的中文 AI 工程课，20 个阶段、542 节课。会写 Python？<a href="#python-labs">先做一个不用显卡的实验</a>。</p>
       <div class="masthead-cta reveal" style="--stagger-delay: 80ms;">
         <a class="masthead-btn masthead-btn--primary" id="mastheadStart" href="/lessons/00-setup-and-tooling/01-dev-environment/">
           <span id="mastheadStartLabel">开始学习第一课</span>
@@ -1946,8 +1954,8 @@
       <div class="colophon-grid">
         <h2 class="stat-block-title" id="whatIsAiEngineeringTitle">什么是 AI 工程？</h2>
         <div>
-          <p>AI 工程是在机器学习模型之上构建可靠软件的实践：训练、微调、评估和部署模型，再把它们接入 agent 和产品。AI 工程从零开始是一套免费、开源的课程，用 <span data-fact="lessons">542</span> 节课、<span data-fact="phases">20</span> 个阶段讲授 AI 工程，每个算法都先从原始数学写起，再引入框架。</p>
-          <p id="course-facts">课程信息。课程数：<span data-fact="lessons">542</span>。阶段数：<span data-fact="phases">20</span>。编程语言：<span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>。许可证：<span data-fact="license">MIT</span>。价格：免费，没有付费墙，也不用注册。课程最后更新：<span data-fact="updated">2026 年 12 月 15 日</span>。</p>
+          <p>AI 工程要解决的是怎样让模型在软件里可靠地工作。比如客服助手答错了，怎么判断是没查到资料，还是读到了却用错了？这套课从数学原理讲到模型部署，你会亲手写代码、跑测试，再对照框架的实现。</p>
+          <p id="course-facts"><a href="about.html">《AI 工程从零开始》简体中文版</a>共 <span data-fact="phases">20</span> 个阶段、<span data-fact="lessons">542</span> 节课。代码使用 <span data-fact="languages">Python、TypeScript、Rust、Julia、Go</span>，采用 <span data-fact="license">MIT</span> 许可。课程免费，无需注册。课程最后更新：<span data-fact="updated">2026 年 12 月 15 日</span>。</p>
         </div>
       </div>
       <figure class="descent" data-descent aria-labelledby="descentTitle">
@@ -2009,6 +2017,29 @@
           <p class="descent-hint" data-explain aria-live="polite">点播放，看看模型怎样调整两个权重，让误差逐步减小。</p>
         </figcaption>
       </figure>
+    </section>
+
+    <section class="python-labs container" id="python-labs" aria-labelledby="pythonLabsTitle">
+      <h2 id="pythonLabsTitle">没有显卡，能学 AI 工程吗？</h2>
+      <p>能。下面的例子只用 Python 标准库，不用下载模型或申请 API 密钥。每个例子都附有运行结果，可以改一个输入再试。</p>
+      <ul>
+        <li>
+          <h3><a href="/how-to/evaluate-chinese-bm25">从零写中文 RAG 检索</a></h3>
+          <p>给问题加一个「的」，正确文档就从第三名升到第一名。用 BM25 排序，再算召回率，看看哪里出了问题。</p>
+          <a href="/how-to/evaluate-rag">分开评估检索和回答</a>
+        </li>
+        <li>
+          <h3><a href="/how-to/build-an-ai-agent">让 Agent 调用工具</a></h3>
+          <p>用脚本模拟模型。它先写错笔记名，收到报错后再试一次，最后用计算器算出营收增长率。</p>
+          <a href="/how-to/test-an-ai-agent">测试工具有没有重复执行</a>
+        </li>
+        <li>
+          <h3><a href="/how-to/check-causal-attention">手写 Transformer 自注意力</a></h3>
+          <p>只改最后一个输入，前面的输出也变了。对比三种写法，找出模型是怎么偷看后文的。</p>
+          <a href="/practice/scaled-dot-product-attention">在浏览器里写注意力函数</a>
+        </li>
+      </ul>
+      <p>想从后端转 AI 工程？试试<a href="/how-to/learn-ai-without-a-gpu">给客服助手做验收</a>，查清它为什么答非所问、重复建单。</p>
     </section>
 
     <section class="agent-tutor container" id="agent-tutor" aria-labelledby="agentTutorTitle">

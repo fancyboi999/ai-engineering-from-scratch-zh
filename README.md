@@ -5,13 +5,22 @@
   </picture>
 </p>
 
-实现模型内部机制、检索流水线和 agent 运行时。测试它们，分析失败，并保留代码与评估结果。
+[AI 工程从零开始 · 简体中文版](https://aieng-zh.cn/)是一套免费开源的 AI 工程课程。你会手写 Transformer 自注意力、搭建 RAG 知识库、实现 Agent 工具调用，再用测试查出错在哪一步。
 
 **[开始学习](https://aieng-zh.cn/lessons/00-setup-and-tooling/01-dev-environment/)** · **[选择路径](#learning-routes)** · **[试试实验](#interactive-lab)** · **[动手做项目](#project-challenges)** · **[浏览课程目录](#contents)**
 
 免费、开源，采用 MIT 许可。你可以在网站上学习，使用 coding agent，或在本地运行代码。
 
 > 542 节课，20 个阶段。Python、TypeScript、Rust、Julia、Go。
+
+**只有普通电脑，也能先试一节。** 这些示例只用 Python 标准库，附代码和预期输出，不需要显卡或 API 密钥。进阶课接入真实模型或云服务时，资源要求另见各课。
+
+| 你想解决的问题 | 动手试一遍 |
+| --- | --- |
+| 知识库明明有答案，怎么排到了第三？ | [从零实现中文 BM25 检索，算 Recall@k 和 MRR](https://aieng-zh.cn/how-to/evaluate-chinese-bm25) |
+| Agent 给工具传错参数，怎么让它继续？ | [用脚本模拟模型，写一个有轮数上限的工具调用循环](https://aieng-zh.cn/how-to/build-an-ai-agent) |
+| 改了后文，为什么前面的输出也变了？ | [手写 Transformer 自注意力，对比三种掩码](https://aieng-zh.cn/how-to/check-causal-attention) |
+| 后端工程师怎么开始做 AI 应用？ | [用客服助手练习回答验收和重复建单排查](https://aieng-zh.cn/how-to/learn-ai-without-a-gpu) |
 
 一条命令，把你的 coding agent 变成导师：
 

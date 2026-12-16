@@ -182,3 +182,55 @@
   .descent-controls input { min-width: 0; }
   .descent-loss { font-size: .7rem; }
 }
+
+/* 试学入口保持为静态正文；桌面并排对照，窄屏按阅读顺序排。 */
+.manual-tagline a, .python-labs a, #course-facts a {
+  color: var(--blueprint);
+  text-underline-offset: .2em;
+}
+.manual-tagline a, .python-labs p a, #course-facts a { text-decoration: underline; }
+.python-labs {
+  padding-block: clamp(32px, 5vw, 64px);
+  border-bottom: 1px solid var(--rule-soft);
+  line-height: 1.65;
+}
+.python-labs h2 {
+  color: var(--ink);
+  margin-bottom: 12px;
+  font: 650 clamp(1.4rem, 2.25vw, 2rem)/1.4 var(--font-body);
+  letter-spacing: -.02em;
+}
+.python-labs ul {
+  list-style: none;
+  margin: 26px 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+}
+.python-labs li {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--blueprint);
+  padding-top: 8px;
+}
+.python-labs h3 {
+  text-transform: none;
+  font: 650 1.12rem/1.5 var(--font-body);
+  letter-spacing: -.01em;
+}
+.python-labs li a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.python-labs li > a { margin-top: auto; font-size: .94rem; }
+.python-labs li p { color: var(--ink-soft); margin-block: 6px 10px; }
+.python-labs a:focus-visible, .manual-tagline a:focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: 4px;
+}
+@media (max-width: 840px) {
+  .python-labs ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .python-labs li p { margin-block: 0 4px; }
+}

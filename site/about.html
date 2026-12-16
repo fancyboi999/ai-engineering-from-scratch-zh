@@ -6,7 +6,7 @@
   <title>关于 · AI 工程从零开始 · 简体中文版</title>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
-  <meta name="description" content="本站是 AI 工程从零开始 的简体中文翻译版：一套免费、开源、MIT 许可的课程，把每个核心 AI 算法都从零手写一遍。">
+  <meta name="description" content="《AI 工程从零开始》简体中文版由 fancy 维护，基于 Rohit Ghumare 及社区的开源课程。查看课程来源、中文补充实验、学习成本和修订记录。">
   <link rel="canonical" href="https://aieng-zh.cn/about.html">
   <meta property="og:title" content="关于 · AI 工程从零开始 · 简体中文版">
   <meta property="og:description" content="本站为什么存在、由谁维护、如何构建。免费、开源、MIT 许可的简体中文翻译版。">
@@ -122,11 +122,15 @@
       <h1>关于本项目</h1>
       <nav class="course-routes" aria-label="浏览课程"><a href="learning-paths.html">找到学习起点 →</a><a href="catalog.html">浏览课程</a><a href="projects.html">动手做项目</a></nav>
 
-      <p class="lede">本站是 <strong>AI Engineering from Scratch</strong> 的简体中文翻译版。原项目是一套免费、开源的课程，把每个核心 AI 算法都从零手写一遍：20 个阶段、542 节课，从线性代数一路讲到自主 agent，覆盖 <span data-fact="languages-and">Python、TypeScript、Rust、Julia 和 Go</span>。本站负责把这些内容译成简体中文，让中文读者能直接学。</p>
+      <p class="lede">本站是 <strong>AI Engineering from Scratch</strong> 的简体中文翻译版。原项目是一套免费、开源的课程，把每个核心 AI 算法都从零手写一遍：20 个阶段、542 节课，从线性代数一路讲到自主 agent，覆盖 <span data-fact="languages-and">Python、TypeScript、Rust、Julia 和 Go</span>。除了上游译文，本站也提供面向中文读者的补充实验。</p>
 
       <h2>如何学习</h2>
       <p>从<a href="learning-paths.html">学习路径</a>选择目标，结合课程正文、概念推导、代码实验与测验学习。各课的“拿去用”章节提供产物说明，帮助你将学到的内容用于自己的项目。</p>
-      <p>333 节中文配音动画已上线，覆盖阶段 0–14 的全部课程，可在课程页内嵌播放，并提供直链与 B 站播放源。本站还提供 243 条<a href="glossary.html">术语解释</a>、交互图表、学习进度和 9 个 AI 导师技能。</p>
+      <p>部分课程配有中文动画和交互图表。遇到生词可以查<a href="glossary.html">术语表</a>（<span data-fact="glossary-terms">283</span> 个术语），也可以用<a href="skills.html">课程技能</a>让编程助手带你学习。</p>
+
+      <h2>什么可以免费做？</h2>
+      <p>课程免费阅读，无需注册。想先试试，可以用普通电脑做<a href="/how-to/evaluate-chinese-bm25">中文 RAG 检索实验</a>，或<a href="/how-to/check-causal-attention">手写自注意力</a>。这两份 Python 示例不用显卡或 API 密钥。<a href="/practice">编程练习</a>可以在浏览器里做。</p>
+      <p>有些进阶实验需要 GPU、云服务或模型 API，费用取决于你选用的服务。AI 导师使用你已有的编程助手及其额度。</p>
 
       <h2>如何构建</h2>
       <p>中文版依据上游课程翻译，章节标题和术语遵循仓库中的翻译契约。课程引用规范、论文和官方文档供读者核查；修订通过 GitHub Pull Request 评审和追踪。</p>
@@ -134,7 +138,7 @@
 
       <h2>由谁维护</h2>
       <p>简体中文翻译版由 <a href="https://github.com/fancyboi999" target="_blank" rel="noopener">fancy</a> 维护。原项目 <strong>AI Engineering from Scratch</strong> 由 <a href="https://github.com/rohitg00" target="_blank" rel="noopener">Rohit Ghumare</a> 及贡献者创建，感谢他们开源这套课程。项目采用 MIT 许可；分发副本或实质性部分时，须保留版权声明和许可声明。</p>
-      <p>课程正文与配套学习资源免费开放。实践所需的 GPU、云服务、模型 API 或 AI 导师宿主按相应服务商政策计费，资源要求见各课正文。</p>
+      <p>标有「中文版补充」的实验由本项目另行编写，页面注明 AI 辅助情况并链接源文件。示例中的客服资料为虚构数据。<a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh/blob/main/site/test_compare.js">自动化测试</a>会运行示例，逐行核对刊出的结果。</p>
 
       <h2>参与进来</h2>
       <ul>
@@ -169,11 +173,11 @@
     "isPartOf": { "@id": "https://aieng-zh.cn/#website" },
     "about": { "@id": "https://aieng-zh.cn/#course" },
     "mainEntity": {
+      "@id": "https://aieng-zh.cn/#org",
       "@type": "Organization",
-      "name": "AI Engineering from Scratch 简体中文版",
+      "name": "AI 工程从零开始 · 简体中文版",
       "url": "https://aieng-zh.cn",
-      "sameAs": ["https://github.com/fancyboi999/ai-engineering-from-scratch-zh", "https://github.com/fancyboi999"],
-      "founder": { "@type": "Person", "name": "Rohit Ghumare", "url": "https://github.com/rohitg00" }
+      "sameAs": ["https://github.com/fancyboi999/ai-engineering-from-scratch-zh"]
     }
   }
   </script>

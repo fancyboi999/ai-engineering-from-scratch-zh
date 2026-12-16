@@ -51,8 +51,8 @@ User-agent: Applebot
 Allow: /
 
 # --- Allowed: AI grounding / answer engines (drive citations) ---
-# Google-Extended 驱动 AI Overviews + Gemini grounding（AI 回答里最大的曝光面），
-# 允许它们：用「训练 opt-out」换「被引用的覆盖面」。
+# Google-Extended 控制部分模型训练和搜索以外的生成式产品对网页内容的使用。
+# 它不影响 Google 搜索收录、排名或 AI 概览：https://developers.google.com/crawling/docs/google-extended
 User-agent: Google-Extended
 Allow: /
 

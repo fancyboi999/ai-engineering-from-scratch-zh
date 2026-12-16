@@ -9,7 +9,7 @@ const compare = require('./build-compare');
 const code = require('./lib/code');
 const config = require('../vercel.json');
 const { lessonStaticPath } = require('../lib/hub-routes');
-const { collectPages, SOURCES } = require('./build-search');
+const { collectPages, searchHtml, SOURCES } = require('./build-search');
 const { writeHubSitemaps } = require('./build.js');
 const { stampCards } = require('../lib/og-cards');
 
@@ -233,6 +233,7 @@ test('bad sources stop the build and each problem names its file', t => {
     [source().replace('type: comparison', 'type: guide'), /type must be "comparison"/],
     [source().replace('updated: 2026-11-30', 'updated: 2026-02-31'), /updated must be a real date/],
     [source().replace('https://example.com/spec/first', 'http://example.com/spec'), /must be an https URL/],
+    [source({ extra: 'edition: anonymous\n' }), /edition must be zh-original/],
     [source({ extra: 'rank: 3\n' }), /unknown front matter key "rank"/],
     [source({ extra: 'group: tools\n' }), /group must be one of: concepts, courses/],
     [source().replace(/\| \| 甲[\s\S]*?大 \|\n/, '这里没有表格。\n'), /a comparison needs a Markdown table/],
@@ -244,6 +245,25 @@ test('bad sources stop the build and each problem names its file', t => {
   }
   const twice = fixture(t, { 'compare/guides/how-to-do-it.md': source({ slug: 'how-to-do-it', type: 'guide' }), 'compare/guides/do-it.md': source({ slug: 'do-it', type: 'guide' }) });
   assert.throws(() => compare.comparePages({ root: twice }), /\/how-to\/do-it is already used by compare\/guides\/do-it\.md/);
+});
+
+test('the Chinese course distinguishes its source and links to real labs without JavaScript', () => {
+  const home = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const graph = jsonLd(home);
+  const org = graph.find(entry => entry['@type'] === 'Organization');
+  const course = graph.find(entry => entry['@type'] === 'Course');
+  assert.deepEqual(org.sameAs, ['https://github.com/fancyboi999/ai-engineering-from-scratch-zh']);
+  assert.equal(course.provider['@id'], org['@id']);
+  assert.equal(course.translationOfWork.url, 'https://github.com/rohitg00/ai-engineering-from-scratch');
+  assert.equal(course.translator.url, 'https://github.com/fancyboi999');
+  const links = new Set(compare.comparePages().map(page => page.href));
+  const labs = /<section [^>]*id="python-labs"[^>]*>([\s\S]*?)<\/section>/.exec(home)[1];
+  assert.match(home, /href="#python-labs"/);
+  const targets = Array.from(labs.matchAll(/<a href="(\/how-to\/[a-z0-9-]+)"/g), match => match[1]);
+  for (const url of targets) assert.ok(links.has(url), url);
+  for (const id of ['evaluate-chinese-bm25', 'build-an-ai-agent', 'check-causal-attention', 'learn-ai-without-a-gpu']) {
+    assert.ok(targets.includes('/how-to/' + id), id);
+  }
 });
 
 test('every real comparison and guide builds into a complete page', () => {
@@ -274,9 +294,27 @@ test('every real comparison and guide builds into a complete page', () => {
     assert.match(main, new RegExp(`最后更新：<time datetime="${data.updated}">`), href);
     assert.doesNotMatch(main, /<h[23] id="">/, href);
     const [article, faq, crumbs] = jsonLd(html);
+    // Keep links crawlable, but don't index the titles of every sibling as this article's answers.
+    assert.match(main, /<nav class="hub-section" aria-labelledby="more">/, href);
+    const indexed = searchHtml(html, entry.kind.type);
+    assert.ok(indexed.includes('<h1>'), href);
+    assert.doesNotMatch(indexed, /id="more"/, href);
     assert.equal(article.headline, data.title, href);
     assert.equal(article.dateModified, data.updated, href);
-    assert.equal(article.author.name, 'Rohit Ghumare', href);
+    const md = built.files.get(`agent-pages${href}.md`);
+    if (data.edition === 'zh-original') {
+      assert.equal(article.author['@id'], ORIGIN + '/#org', href);
+      assert.ok(!article.translator, href);
+      for (const copy of [main, md]) {
+        assert.match(copy, /中文版补充 · AI 辅助编写/, href);
+        assert.ok(copy.includes('/blob/main/' + entry.file), href);
+        assert.doesNotMatch(copy, /原文作者|Rohit Ghumare/, href);
+      }
+    } else {
+      assert.equal(article.author.name, 'Rohit Ghumare', href);
+      assert.equal(article.translator.name, 'fancy', href);
+      assert.match(md, /原文作者：Rohit Ghumare/, href);
+    }
     assert.equal(faq.mainEntity.length, data.faq.length, href);
     const visible = Array.from(/<section class="hub-section hub-faq"[\s\S]*?<\/section>/.exec(main)[0].matchAll(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g), match => [compare.visibleText(match[1]), compare.visibleText(match[2])]);
     assert.deepEqual(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), visible, href);
@@ -468,6 +506,9 @@ test('the worked search, classification and agent examples print the published r
     'cosine-similarity-vs-dot-product': 2,
     'precision-vs-recall': 2,
     'guides/how-to-build-a-rag-pipeline': 1,
+    'guides/how-to-check-causal-attention': 1,
+    'guides/how-to-evaluate-chinese-bm25': 1,
+    'guides/how-to-learn-ai-without-a-gpu': 2,
     'guides/how-to-chunk-documents-for-rag': 1,
     'guides/how-to-evaluate-rag': 1,
     'guides/how-to-choose-a-classification-threshold': 1,
@@ -515,4 +556,14 @@ test('the calculator examples print what their pages show, report tool errors an
 
   assert.match(run(swap(agent.source, '"(1200 - 1000) / 1000 * 100"', '"1 / 1000"')), /\n {5}tool: 0\.001\n/);
   assert.equal(run(swap(loop.source, '"1200 * 0.15"', '"1 / 1000"')).split('\n')[0], 'calculator(1 / 1000) -> 0.001');
+});
+
+test('the causal-attention exercise catches masking after softmax', { skip: spawnSync('python3', ['--version']).status !== 0 }, () => {
+  const source = fs.readFileSync(path.join(ROOT, 'compare/guides/how-to-check-causal-attention.md'), 'utf8');
+  const [program, check] = Array.from(source.matchAll(/```python\n([^`]+)```/g), match => match[1]);
+  const run = snippet => spawnSync('python3', ['-I', '-c', program + '\n' + snippet], { encoding: 'utf8', timeout: 5000 });
+  assert.equal(run(check).status, 0);
+  const broken = run(check.replaceAll('先遮挡', '后清零'));
+  assert.notEqual(broken.status, 0);
+  assert.match(broken.stderr, /AssertionError/);
 });
