@@ -86,6 +86,11 @@
   border-block-end: 1px solid var(--rule);
 }
 
+/* Track pages reuse the head with flat children; the two-column grid is only for the index intro + stats. */
+.pr-track-page .pr-index-head {
+  display: block;
+}
+
 .pr-index-head h1 {
   margin-block-end: 16px;
   text-transform: none;
