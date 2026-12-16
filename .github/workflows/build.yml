@@ -88,6 +88,8 @@ on:
       - "scripts/ci/**"
       - "scripts/project_test.py"
       - "scripts/test_ui_display.js"
+      - "scripts/test_layout_patterns.js"
+      - "site/fonts/**"
       - "scripts/test_attribute_safety.js"
       - "scripts/test_project_layout.js"
       - "scripts/audit_figure_localization.js"
@@ -321,7 +323,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [display, safety]
+        group: [display, layout, safety]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -340,6 +342,8 @@ jobs:
           # 有界显示回归自身用多个浏览器窗口并发，单独占一台 runner；其余三项共用另一台。
           case "$GROUP" in
             display) node scripts/test_ui_display.js ;;
+            # 四类布局错位模式与字体加载失败时的标题断词，单独占一台 runner。
+            layout) node scripts/test_layout_patterns.js ;;
             safety)
               node scripts/ci/parallel.mjs <<'TASKS'
           属性注入安全 :: node scripts/test_attribute_safety.js

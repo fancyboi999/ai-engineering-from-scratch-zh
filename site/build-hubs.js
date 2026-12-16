@@ -20,7 +20,7 @@ const TERM_SOURCES = ['glossary/terms.md', 'glossary/pages.json'];
 const FORMULA_SPAN = /=|\^|\b(?:log2?|exp|sum|max|cos|sin|sqrt)\b|\s[*\/+-]\s|^\[\[/;
 const FORMULA_FUNCTIONS = /\b(?:log2?|ln|exp|sum|max|min|cos|sin|sqrt|abs)\b/g;
 const COMMAND_SPAN = /^(?:[a-z][\w.-]*\s+\S|\{)/;
-const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
+const FONT_LINK = '/fonts/fonts.css';
 const THEME_SCRIPT = "(function(){var r=document.documentElement,s='';try{s=localStorage.getItem('theme')||'';}catch(_){}r.setAttribute('data-theme',s||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));function i(){var e=document.getElementById('themeIcon');if(e)e.textContent=r.getAttribute('data-theme')==='light'?'N':'D';}document.addEventListener('DOMContentLoaded',function(){i();var b=document.getElementById('themeToggle');if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(_){}i();});});})();";
 const SITE_HEADER = renderHeader({ base: '/' });
 const HEAD_ASSETS = '<link rel="stylesheet" href="/style.css">\n<link rel="stylesheet" href="/hubs.css">';
@@ -521,8 +521,6 @@ function pageShell({ title, description, href, card, ogType, jsonLd, main }, con
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONT_LINK}" rel="stylesheet">
 ${context.headAssets}
 <script>${THEME_SCRIPT}</script>

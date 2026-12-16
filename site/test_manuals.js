@@ -610,7 +610,7 @@ test('Chinese web and offline print output use genuine URLs and mark historic ev
   assert.match(html, /href="manual-demo-101-print\.html">打印版/);
   assert.match(data, /"print": "manual-demo-101-print\.html"/);
   assert.doesNotMatch(data, /"pdf"/);
-  assert.doesNotMatch(print, /<script|fonts\.googleapis\.com/);
+  assert.doesNotMatch(print, /<script|fonts\.googleapis\.com|\/fonts\/fonts\.css/);
   assert.match(print, /name="robots" content="noindex"/);
   assert.match(html, /src="header\.js\?v=[a-z0-9]+"/);
   assert.match(index, /data-cmd-palette aria-label="搜索（⌘K）"/);

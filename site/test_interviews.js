@@ -121,7 +121,7 @@ test('two builds give the same bytes', () => {
 });
 
 test('no page links out of the site, except to the repository', () => {
-  const allowed = /^https:\/\/(?:aiengineeringfromscratch\.com\/|aieng-zh\.cn\/|github\.com\/(?:rohitg00|fancyboi999)\/ai-engineering-from-scratch(?:-zh)?(?:\/|$)|fonts\.googleapis\.com\/|fonts\.gstatic\.com)/;
+  const allowed = /^https:\/\/(?:aiengineeringfromscratch\.com\/|aieng-zh\.cn\/|github\.com\/(?:rohitg00|fancyboi999)\/ai-engineering-from-scratch(?:-zh)?(?:\/|$))/;
   for (const item of built.pages) {
     const outbound = Array.from(item.html.matchAll(/<a\b[^>]*href="(https?:[^"]+)"/g), match => match[1]).filter(url => !allowed.test(url));
     assert.deepEqual(outbound, [], item.href);

@@ -75,7 +75,7 @@
 
   --pg-font-code: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   --pg-font-label: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  --pg-font-readout: var(--font-display, 'VT323', ui-monospace, monospace);
+  --pg-font-readout: var(--font-display, 'VT323', 'VT323 Fallback', ui-monospace, monospace);
   --pg-font-prose: var(--font-body, 'Source Serif 4', Georgia, serif);
   --pg-ease: var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   --pg-press: 130ms;

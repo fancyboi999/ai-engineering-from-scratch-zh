@@ -153,9 +153,7 @@ const html = `<!DOCTYPE html>
   <meta property="og:type" content="website">
   <meta name="twitter:title" content="${TITLE} · 从零开始学 AI 工程">
   <meta name="twitter:description" content="${escape(HOOK)}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="/fonts/fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261015a">
   <script>
     (function () {

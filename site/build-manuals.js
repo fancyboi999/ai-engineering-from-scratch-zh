@@ -25,7 +25,7 @@ const CONTINUATION = /^\s{2,}\S/;
 const NESTED_ITEM = /^\s+([-*]|\d+\.)\s+/;
 const LISTING_LANGS = new Set(['json', 'jsonl', 'http', 'sse']);
 const SCHEMA = JSON.parse(fs.readFileSync(path.join(MANUALS, 'manual.schema.json'), 'utf8'));
-const FONT_LINK = 'https://fonts.googleapis.com/css2?family=VT323&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap';
+const FONT_LINK = '/fonts/fonts.css';
 const TAKEAWAYS_LABEL = '实践要点';
 const OUTCOME_PHRASE = '读完本节';
 const SOURCE_LINE = /^(?:Sources:|来源[：:])\s*/;
@@ -427,6 +427,15 @@ function newInline() {
   return { refs: [], repoLinks: [] };
 }
 
+// 章节标题里的行内代码（`sbx kit pack`）：HTML 中渲染为 <code>，纯文本场景（<title>、结构化数据）去掉反引号。
+function titleHtml(title) {
+  // 代码在 / = : 之后可换行，长命令在手机上按分隔符断开，而不是从单词中间断开。
+  return escapeHtml(title).replace(/`([^`]+)`/g, (_, code) => `<code>${code.replace(/([/=:])/g, '$1<wbr>')}</code>`);
+}
+function titleText(title) {
+  return String(title).replace(/`([^`]+)`/g, '$1');
+}
+
 function inlineHtml(source, where, acc) {
   const codes = [];
   let html = String(source).replace(/`([^`]+)`/g, (match, code) => { codes.push(code); return `\u0000${codes.length - 1}\u0000`; });
@@ -697,7 +706,7 @@ function renderAll(manual, acc) {
 }
 
 function tocHtml(manual, mode) {
-  const link = (href, kicker, title) => `<a href="#${href}"><span class="m-kicker">${kicker}</span><span>${escapeHtml(title)}</span></a>`;
+  const link = (href, kicker, title) => `<a href="#${href}"><span class="m-kicker">${kicker}</span><span>${titleHtml(title)}</span></a>`;
   const group = (accent, href, kicker, title, sections = []) => `<li class="m-toc-part" data-accent="${accent}">${link(href, kicker, title)}${sections.length ? `<ol>${sections.map(section => `<li>${link(section.anchor, section.id, section.title)}</li>`).join('')}</ol>` : ''}</li>`;
   const groups = [];
   if (manual.front) groups.push(group('grey', 's-front', '00', manual.front.title));
@@ -713,7 +722,7 @@ function docHtml(doc, mode, manual) {
   const anchor = ` id="${doc.anchor}"`;
   const number = front ? '00' : doc.id;
   const numberHtml = mode === 'web' && manual && !front ? `<a class="m-section-link" href="${sectionHref(manual, doc)}">${number}</a>` : number;
-  return `<section class="${front ? 'm-front-section' : 'm-section'}"${mode === 'print' ? '' : anchor} data-accent="${doc.accent}"><header class="m-section-head"${mode === 'print' ? anchor : ''}><div class="m-section-num">${numberHtml}</div><h1 class="m-section-title">${escapeHtml(doc.title)}</h1>${doc.thesisHtml ? `<p class="m-thesis">${doc.thesisHtml}</p>` : ''}</header>${doc.html}</section>`;
+  return `<section class="${front ? 'm-front-section' : 'm-section'}"${mode === 'print' ? '' : anchor} data-accent="${doc.accent}"><header class="m-section-head"${mode === 'print' ? anchor : ''}><div class="m-section-num">${numberHtml}</div><h1 class="m-section-title">${titleHtml(doc.title)}</h1>${doc.thesisHtml ? `<p class="m-thesis">${doc.thesisHtml}</p>` : ''}</header>${doc.html}</section>`;
 }
 
 function ditherHtml(seed, label, slim) {
@@ -822,8 +831,6 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical
 <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FONT_LINK}" rel="stylesheet">
 <link rel="stylesheet" href="${base}style.css?v=${HEADER_ASSET_VERSION}">
 ${highlights ? `<link rel="stylesheet" href="${base}highlights.css">\n` : ''}<style>${css}</style>
@@ -893,7 +900,7 @@ function sectionDescription(doc) {
 }
 
 function sectionTocHtml(manual, current) {
-  const link = (href, kicker, title, selected = false) => `<li><a href="${escapeHtml(href)}"${selected ? ' aria-current="page"' : ''}><span class="m-kicker">${escapeHtml(kicker)}</span><span>${escapeHtml(title)}</span></a></li>`;
+  const link = (href, kicker, title, selected = false) => `<li><a href="${escapeHtml(href)}"${selected ? ' aria-current="page"' : ''}><span class="m-kicker">${escapeHtml(kicker)}</span><span>${titleHtml(title)}</span></a></li>`;
   const groups = [];
   if (manual.front) groups.push(`<li class="m-toc-part" data-accent="grey"><ol>${link(sectionHref(manual, manual.front), '00', manual.front.title, manual.front === current)}</ol></li>`);
   for (const part of manual.parts) {
@@ -938,14 +945,14 @@ function sectionPage(manual, order, index, targets, modified) {
   const crumbs = [`<a href="/manuals">手册</a>`, `<a href="${manualUrl(manual)}">${escapeHtml(manual.title)}</a>`];
   if (part) crumbs.push(`<a href="${manualUrl(manual)}#${part.anchor}">${escapeHtml(`${part.label} · ${part.title}`)}</a>`);
   const pager = [];
-  if (index > 0) pager.push(`<a class="m-action" rel="prev" href="${sectionHref(manual, order[index - 1].doc)}">上一节：${escapeHtml(order[index - 1].doc.title)}</a>`);
+  if (index > 0) pager.push(`<a class="m-action" rel="prev" href="${sectionHref(manual, order[index - 1].doc)}">上一节：${titleHtml(order[index - 1].doc.title)}</a>`);
   pager.push(action(`${manualUrl(manual)}#${doc.anchor}`, '在完整手册中阅读'));
-  if (index < order.length - 1) pager.push(`<a class="m-action is-primary" rel="next" href="${sectionHref(manual, order[index + 1].doc)}">下一节：${escapeHtml(order[index + 1].doc.title)}</a>`);
+  if (index < order.length - 1) pager.push(`<a class="m-action is-primary" rel="next" href="${sectionHref(manual, order[index + 1].doc)}">下一节：${titleHtml(order[index + 1].doc.title)}</a>`);
   const trail = [
     { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_ORIGIN}/` },
     { '@type': 'ListItem', position: 2, name: '手册', item: `${SITE_ORIGIN}/manuals` },
     { '@type': 'ListItem', position: 3, name: manual.title, item: `${SITE_ORIGIN}${manualUrl(manual)}` },
-    { '@type': 'ListItem', position: 4, name: doc.title, item: canonical },
+    { '@type': 'ListItem', position: 4, name: titleText(doc.title), item: canonical },
   ];
   const body = retargetSectionLinks(docHtml(doc, 'web', manual), targets, pathName);
   const article = `<article class="manual m-section-page"><div class="m-kicker m-crumbs">${crumbs.join(' / ')}</div>${body}<nav class="m-cover-actions m-pager" aria-label="章节导航">${pager.join('')}</nav><p class="m-kicker m-section-pin">${escapeHtml(pinLine(manual))}；核验日期沿用上游记录，不代表本次中文同步重测。</p></article>`;
@@ -953,7 +960,7 @@ function sectionPage(manual, order, index, targets, modified) {
     {
       '@type': 'TechArticle',
       '@id': `${canonical}#article`,
-      headline: doc.title,
+      headline: titleText(doc.title),
       description,
       url: canonical,
       dateModified: modified,
@@ -962,8 +969,8 @@ function sectionPage(manual, order, index, targets, modified) {
     { '@type': 'BreadcrumbList', itemListElement: trail },
   ];
   return pageShell({
-    title: `${doc.title} · ${manual.title} · AI Engineering from Scratch`,
-    ogTitle: `${doc.title} · ${manual.title}`,
+    title: `${titleText(doc.title)} · ${manual.title} · AI Engineering from Scratch`,
+    ogTitle: `${titleText(doc.title)} · ${manual.title}`,
     description,
     canonical,
     noindex: false,
