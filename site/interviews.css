@@ -103,7 +103,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 88px;
-  line-height: 0.9;
+  line-height: 1.05;
   margin: 0.08em 0 0.12em;
   letter-spacing: 0.01em;
 }
@@ -291,7 +291,7 @@
 
 .iv-article { max-width: 780px; margin: 0 auto; min-width: 0; }
 .iv-q-head { border-left: 6px solid var(--iv-group, var(--iv-ink)); padding: 4px 0 18px 20px; margin-bottom: 28px; }
-.iv-q-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: 0.95; margin: 6px 0 12px; overflow-wrap: anywhere; }
+.iv-q-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: 1.1; margin: 6px 0 12px; overflow-wrap: anywhere; }
 .iv-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
 .iv-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 0; border: 1px solid var(--iv-ink); }
 .iv-spec div { padding: 10px 12px; min-width: 0; }

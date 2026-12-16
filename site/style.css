@@ -162,7 +162,8 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1;
+  /* 中文字形撑满字号，行高 1 会让多行标题上下贴住；1.12 给中文留出行间距。 */
+  line-height: 1.12;
   overflow-wrap: break-word;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -2923,20 +2924,36 @@ body .lesson-layout .lesson-sidebar:not(.open) { box-shadow: none; }
 @media (max-width: 680px) {
   body .catalog-table { display: block; min-width: 0; }
   body .catalog-table :is(tbody, thead) { display: block; }
+  /* Rows become cards on phones, so the header turns into a labelled row of sort buttons. */
   body .catalog-table thead tr {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--rule-soft);
+  }
+  body .catalog-table thead tr::before {
+    content: "排序";
+    margin-inline-end: 2px;
+    font: .72rem var(--font-mono);
+    letter-spacing: .08em;
+    color: var(--ink-mute);
   }
   body .catalog-page .catalog-table thead th {
     display: inline-flex;
     align-items: center;
-    min-height: 42px;
-    padding: 0 5px;
-    border: none;
+    min-height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--rule-soft);
+    background: var(--bg);
     font-size: .78rem;
+    cursor: pointer;
+  }
+  body .catalog-page .catalog-table thead th:not([aria-sort="none"]) {
+    border-color: var(--blueprint);
+    color: var(--blueprint);
   }
   body .catalog-page .catalog-table thead .catalog-done-col { display: none; }
   body .catalog-table th .sort-arrow:empty { margin: 0; }

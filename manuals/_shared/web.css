@@ -113,7 +113,7 @@
 .m-index-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 4px; }
 .m-index-body .m-draft-note { align-self: flex-start; }
 .m-index-pin { color: var(--m-ink-mute); overflow-wrap: anywhere; }
-.m-index .m-index-name { font-family: var(--m-font-display); font-weight: 400; font-size: 44px; line-height: 0.95; margin: 0.12em 0 0.08em; }
+.m-index .m-index-name { font-family: var(--m-font-display); font-weight: 400; font-size: 44px; line-height: 1.1; margin: 0.12em 0 0.08em; }
 .m-index .m-index-name a { text-decoration: none; }
 .m-index .m-index-name a:hover { color: var(--m-accent); }
 .m-index-subtitle { font-style: italic; font-size: 1.05em; line-height: 1.4; color: var(--m-ink-soft); margin: 0 0 0.6em; }

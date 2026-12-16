@@ -62,6 +62,10 @@
   line-height: 0.95;
   margin: 0;
 }
+/* 中文字身占满整个字号，0.95 的行高会让标题压住上方编号和下方简介。 */
+.m-section-title,
+.m-part-title { line-height: 1.15; }
+.m-cover-title { line-height: 1.05; }
 .m-section-title { font-size: 52px; }
 .m-thesis {
   font-style: italic;
