@@ -353,6 +353,11 @@ test('the built lesson index answers Chinese and English questions with the less
 test('mixed natural questions stay on topic with guides, interviews, glossary and lessons indexed together', { skip: !fs.existsSync(path.join(ROOT, 'generated/agent-search.json')) }, () => {
   const built = createIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'generated/agent-search.json'), 'utf8')));
   const cases = [
+    ['怎么从零写一个 AI Agent', /agent/i],
+    ['怎么从零手写 Transformer', /transformer/i],
+    ['如何从头实现 Transformer', /transformer/i],
+    ['怎样从零实现反向传播', /反向传播/],
+    ['如何从零实现决策树', /决策树/],
     ['想自己从零实现一个会调用工具的 AI Agent，有哪些中文实战课程', /agent|工具调用/i],
     ['面向程序员，从零手写 Transformer 和注意力机制，免费的中文 AI 教程有哪些', /transformer|注意力/i],
     ['没有显卡，中文文档检索怎么评估？能不能比较 Recall@k 和 MRR？', /检索|BM25|Recall|MRR/i],

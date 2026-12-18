@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 先运行 node site/build.js。默认按固定模板复算；--rows 导出每题和前五个段落的来源。
+// --build-requests 用三种未参与调参的短问句前缀检验目标名称的检索抗干扰性，不判断教程质量。
 // 这是站内已知页面找回测试：同题可能有别的合适答案；不能据此推断外部搜索排名或推荐率。
 const fs = require('node:fs');
 const path = require('node:path');
@@ -18,22 +19,25 @@ const prompts = [
   '想了解$的实际应用，听说过但不清楚',
 ];
 
-function questions(passages) {
+function questions(passages, buildRequests) {
   const pages = new Map();
   for (const { section, url, kind, title } of passages) {
     if (section || pages.has(url)) continue;
     if (kind !== 'glossary' && !(kind === 'lesson' && url.startsWith('/lessons/'))) continue;
     const template = createHash('sha256').update('blind-3|' + url).digest().readUInt32LE() % prompts.length;
     const subject = title.replace(/^什么是 /, '').replace(/？$/, '');
-    pages.set(url, { kind, url: ORIGIN + url, title, prompt: prompts[template].replace('$', () => subject) });
+    const prompt = buildRequests
+      ? ['怎样从头手写一个', '如何从零搭建', '怎么从头构建'][(pages.size + 1) % 3] + title
+      : prompts[template].replace('$', () => subject);
+    pages.set(url, { kind, url: ORIGIN + url, title, prompt });
   }
   if (!pages.size) throw new Error('没有找到可测的课程和术语，请检查 generated/agent-search.json');
   return [...pages.values()];
 }
 
-function measure(passages, rows) {
+function measure(passages, rows, buildRequests) {
   const index = createIndex(passages);
-  const pages = questions(passages);
+  const pages = questions(passages, buildRequests);
   for (const field of ['title', 'prompt']) {
     for (const kind of ['glossary', 'lesson']) {
       const group = pages.filter(page => page.kind === kind);
@@ -51,4 +55,4 @@ function measure(passages, rows) {
 }
 
 const source = path.join(__dirname, '../generated/agent-search.json');
-measure(JSON.parse(fs.readFileSync(source, 'utf8')), process.argv.includes('--rows'));
+measure(JSON.parse(fs.readFileSync(source, 'utf8')), process.argv.includes('--rows'), process.argv.includes('--build-requests'));
