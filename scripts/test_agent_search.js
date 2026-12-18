@@ -358,6 +358,8 @@ test('mixed natural questions stay on topic with guides, interviews, glossary an
     ['如何从头实现 Transformer', /transformer/i],
     ['怎样从零实现反向传播', /反向传播/],
     ['如何从零实现决策树', /决策树/],
+    ['如何从头实现 Top-k Sampling', /top-k sampling/i],
+    ['如何从零实现 Top-p Sampling', /top-p/i],
     ['想自己从零实现一个会调用工具的 AI Agent，有哪些中文实战课程', /agent|工具调用/i],
     ['面向程序员，从零手写 Transformer 和注意力机制，免费的中文 AI 教程有哪些', /transformer|注意力/i],
     ['没有显卡，中文文档检索怎么评估？能不能比较 Recall@k 和 MRR？', /检索|BM25|Recall|MRR/i],
