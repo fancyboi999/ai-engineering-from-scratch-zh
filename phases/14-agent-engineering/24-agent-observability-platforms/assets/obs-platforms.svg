@@ -14,65 +14,65 @@
     </style>
   </defs>
 
-  <text x="480" y="26" text-anchor="middle" class="title">agent 可观测性 2026：三个开源平台，三种侧重点</text>
+  <text x="480" y="26" text-anchor="middle" class="title">邮件助手的可观测性</text>
 
   <rect x="40" y="50" width="290" height="240" class="lf"/>
-  <text x="185" y="72" text-anchor="middle" class="head">Langfuse  MIT</text>
-  <text x="60" y="96" class="small">每月 6M+ 次 SDK 安装，19k+ Star</text>
+  <text x="185" y="72" text-anchor="middle" class="head">Langfuse · MIT 核心</text>
+  <text x="60" y="96" class="small">复盘会话</text>
   <rect x="60" y="108" width="250" height="30" class="box"/>
-  <text x="78" y="128" class="step">追踪 + prompt 管理</text>
+  <text x="78" y="128" class="step">链路追踪和 prompt 管理</text>
   <rect x="60" y="142" width="250" height="30" class="box"/>
-  <text x="78" y="162" class="step">LLM 评审、用户反馈、自定义评估</text>
+  <text x="78" y="162" class="step">裁判与用户反馈</text>
   <rect x="60" y="176" width="250" height="30" class="box"/>
-  <text x="78" y="196" class="step">会话重放、标注队列</text>
+  <text x="78" y="196" class="step">会话和标注队列</text>
   <rect x="60" y="210" width="250" height="30" class="box"/>
-  <text x="78" y="230" class="step">试验场 + prompt 实验</text>
+  <text x="78" y="230" class="step">调试与 prompt 实验</text>
   <rect x="60" y="244" width="250" height="40" class="box"/>
-  <text x="78" y="264" class="step">适合：包含 prompt 闭环的一体化方案</text>
-  <text x="78" y="280" class="small">prompt 版本关联 trace</text>
+  <text x="78" y="264" class="step">对照两轮请求</text>
+  <text x="78" y="280" class="small">把 prompt 版本关联到 trace</text>
 
   <rect x="340" y="50" width="290" height="240" class="px"/>
-  <text x="485" y="72" text-anchor="middle" class="head">Arize Phoenix  Elastic 2.0</text>
-  <text x="360" y="96" class="small">侧重 agent 专项评估</text>
+  <text x="485" y="72" text-anchor="middle" class="head">Arize Phoenix · ELv2</text>
+  <text x="360" y="96" class="small">复盘工具 span</text>
   <rect x="360" y="108" width="250" height="30" class="box"/>
-  <text x="378" y="128" class="step">trace 聚类 + 异常检测</text>
+  <text x="378" y="128" class="step">标注 trace 和 span</text>
   <rect x="360" y="142" width="250" height="30" class="box"/>
-  <text x="378" y="162" class="step">RAG 相关性与检索评估</text>
+  <text x="378" y="162" class="step">检查检索质量</text>
   <rect x="360" y="176" width="250" height="30" class="box"/>
-  <text x="378" y="196" class="step">OpenInference 自动插桩</text>
+  <text x="378" y="196" class="step">OpenInference 追踪</text>
   <rect x="360" y="210" width="250" height="30" class="box"/>
-  <text x="378" y="230" class="step">与托管 Arize AX 配套</text>
+  <text x="378" y="230" class="step">Prompt 版本</text>
   <rect x="360" y="244" width="250" height="40" class="box"/>
-  <text x="378" y="264" class="step">适合：RAG 相关性与漂移</text>
-  <text x="378" y="280" class="small">不提供 prompt 版本控制，可配合使用而非替代</text>
+  <text x="378" y="264" class="step">定位误发动作</text>
+  <text x="378" y="280" class="small">给工具 span 标明原因</text>
 
   <rect x="640" y="50" width="290" height="240" class="op"/>
-  <text x="785" y="72" text-anchor="middle" class="head">Comet Opik  Apache 2.0</text>
-  <text x="660" y="96" class="small">自动优化 + 护栏</text>
+  <text x="785" y="72" text-anchor="middle" class="head">Comet Opik · Apache 2.0</text>
+  <text x="660" y="96" class="small">复盘实验</text>
   <rect x="660" y="108" width="250" height="30" class="box"/>
-  <text x="678" y="128" class="step">自动执行 prompt A/B 实验</text>
+  <text x="678" y="128" class="step">Prompt 实验</text>
   <rect x="660" y="142" width="250" height="30" class="box"/>
-  <text x="678" y="162" class="step">护栏：PII 脱敏、主题限制</text>
+  <text x="678" y="162" class="step">内容检查</text>
   <rect x="660" y="176" width="250" height="30" class="box"/>
-  <text x="678" y="196" class="step">LLM 评审检测幻觉</text>
+  <text x="678" y="196" class="step">LLM 裁判</text>
   <rect x="660" y="210" width="250" height="30" class="box"/>
-  <text x="678" y="230" class="step">厂商基准：约为 Langfuse 的 14 倍</text>
+  <text x="678" y="230" class="step">Prompt 版本</text>
   <rect x="660" y="244" width="250" height="40" class="box"/>
-  <text x="678" y="264" class="step">适合：优化闭环</text>
-  <text x="678" y="280" class="small">厂商数值仅供方向参考，需自行测量</text>
+  <text x="678" y="264" class="step">逐份草稿对比</text>
+  <text x="678" y="280" class="small">查有没有新增失败</text>
 
   <rect x="40" y="310" width="880" height="200" class="shared"/>
-  <text x="480" y="332" text-anchor="middle" class="head">共同基础：OpenTelemetry GenAI span（第 23 课）</text>
+  <text x="480" y="332" text-anchor="middle" class="head">会话 s1 有两条 trace</text>
   <rect x="60" y="348" width="840" height="30" class="box"/>
-  <text x="78" y="368" class="step">三者均接收 OTel GenAI span；切换时无须重新插桩</text>
+  <text x="78" y="368" class="step">t1：run-A 允许发送 A，回执确认发送。</text>
   <rect x="60" y="382" width="840" height="30" class="box"/>
-  <text x="78" y="402" class="step">内容捕获：外部存储 + span 引用（保护 PII）</text>
+  <text x="78" y="402" class="step">t2：run-B 仅允许保存 B，回执却确认了发送。</text>
   <rect x="60" y="416" width="840" height="30" class="box"/>
-  <text x="78" y="436" class="step">89% 的组织使用 agent 可观测性（Maxim 实地数据，2026）</text>
+  <text x="78" y="436" class="step">把 unauthorized_send 标在工具 span send-B 上。</text>
   <rect x="60" y="450" width="840" height="30" class="box"/>
-  <text x="78" y="470" class="step">32% 的受访者认为质量是首要生产障碍</text>
+  <text x="78" y="470" class="step">两个工具调用都成功，只有第一次发送经过批准。</text>
   <rect x="60" y="484" width="840" height="22" class="box"/>
-  <text x="78" y="500" class="step">Datadog v1.37+ 原生映射 GenAI 属性，适合运维与 ML 混合团队</text>
+  <text x="78" y="500" class="step">共 2 条 trace、6 个 span、0 次运行时错误、1 次任务失败。</text>
 
-  <text x="480" y="540" text-anchor="middle" class="caption">没有评估的追踪只是昂贵日志；应组合 trace、LLM 评审与 prompt 版本管理。</text>
+  <text x="480" y="540" text-anchor="middle" class="caption">缺少 B 的回执就记为未知；重试前先回查服务状态。</text>
 </svg>

@@ -1,41 +1,41 @@
 ---
 name: obs-platform-wiring
-description: 选择可观测性平台（Langfuse、Phoenix、Opik、Datadog），并把 trace、评估和 prompt 版本接入现有 agent。
+description: 用服务记录核验 agent 操作，比较可观测性平台。
 version: 1.0.0
 phase: 14
 lesson: 24
 tags: [observability, langfuse, phoenix, opik, datadog, tracing]
 ---
 
-用户会给出一个 agent 运行时和产品需求。你负责选定可观测性平台，并搭好接入脚手架。
+为现有 agent 设计可复盘的 trace。已有观测平台时先用它。
 
-决策：
+## 定义判定
 
-1. 需要在一个地方同时做 prompt 管理和会话回放 -> **Langfuse**。
-2. 需要深入的 RAG 相关性分析和漂移/异常检测 -> **Phoenix**。
-3. 需要自动化 prompt 优化和 PII 护栏 -> **Opik**。
-4. 已经在用 Datadog -> **Datadog LLM Observability**（从 v1.37+ 起原生映射 GenAI）。
-5. 需要避开 ELv2 许可证 -> **Langfuse**（MIT）或 **Opik**（Apache 2.0）；纯开源分发时避开 Phoenix。
+1. 写下动作、目标和派发前需要的授权。
+2. 确定哪份服务记录能证明操作对该目标产生了什么效果。
+3. 写两个运行时状态完全相同的合成案例，其中仅一个操作符合用户要求。
+4. 删除一例的结果证据，写明重试前应回查的记录。
 
-输出：
+产品要求没说清授权时，记下待确认的问题，将结果标成未知。
 
-1. OTel GenAI 插桩（第 23 课），这是通用底座。
-2. 平台专属 SDK 或 OTel exporter 配置。
-3. 针对你所在领域的 LLM 评审评分细则（事实正确性、范围、语气、拒答质量）。
-4. 与 trace 关联的 prompt 版本管理（Langfuse），或 trace 聚类配置（Phoenix），或实验定义（Opik）。
-5. 对日志内容的护栏：PII 脱敏、机密清除。
-6. 仪表盘：会话健康度、失败分类、延迟分布、单会话成本。
+## 比较平台
 
-直接否决：
+让每个平台处理同一批案例。检查评审能否找到：
 
-- 不做评估就上线。光有 tracing 只是昂贵的日志。
-- 使用自己写的、没有外部验证的 LLM 评审。按 CRITIC 模式（第 05 课），评审需要外部工具来做事实核验。
-- 把 PII 存在 span 正文里。始终用外部存储 + 引用 ID。
+- 各动作的会话、trace 与父 span。
+- 实际用的 prompt 版本和目标对应的授权。
+- 服务回执与第一次违规的 span。
+- 两个版本在同一案例上的判定变化。
 
-拒绝规则：
+可以在 Langfuse 对比会话，在 Phoenix 标注工具 span，或在 Opik 比较 prompt 实验。推荐平台前核对部署、许可和留存要求。
 
-- 如果用户要"一个平台搞定一切"，拒绝，并给出上面的决策。没有哪个平台能在三个维度上都占优。
-- 如果产品没有为每个 agent 任务定义验收标准，拒绝交付评估。LLM 评审需要评分细则，评分细则需要产品决策。
-- 如果用户要"不采样，全部采集"，拒绝。trace 量随流量线性增长；规模上来后必须采样（头部采样或尾部采样）。
+## 交付实现
 
-输出：`instrumentation.py`、`judge.py`、`dashboards.md`，以及一份 `README.md`，说明平台选择、评分细则、采样策略和事故响应。结尾写"接下来读什么"：第 30 课（评估驱动开发）或第 26 课（失效模式分类）。
+- `instrumentation.py`：记录会话、trace、span、父节点和操作的不透明 ID，导出前去掉私密内容。
+- `judge.py`：逐条 trace 核对授权与实际结果，返回 span ID、理由和判定。需要解释判断的标准再交给模型。
+- `dashboards.md`：运行时错误、任务失败和结果未知分开显示，各自给出分母与抽样规则。
+- `README.md`：记录选型、访问控制和离线复现命令。
+
+重放时禁用写操作。工具重试时用操作 ID 关联各次尝试，并核对实际产生了几次不同的效果。
+
+第 26 课接着归类失败，第 30 课比较版本。

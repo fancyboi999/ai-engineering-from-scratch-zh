@@ -2,10 +2,10 @@
 id: agent-failure-modes
 title: agent 为什么失败
 code: WA
-subtitle: 识别失败类型，在轨迹中定位并设置门禁。检测器、MAST、重试风暴、PVE 与轨迹调试器。
+subtitle: 找出漏报的违规动作，算清失败率，再追到依赖错误结果的具体调用。
 hue: 0
 sources: phases/14-agent-engineering/25-multi-agent-debate, phases/14-agent-engineering/26-failure-modes-agentic, phases/14-agent-engineering/27-prompt-injection-defense, phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink, projects/agent-trace-debugger
-source_hash: 3d5e0b00cd3ba729
+source_hash: 04ce7c750a7f19f0
 ---
 
 ## 现象、原因与修正
@@ -15,8 +15,9 @@ from: phases/14-agent-engineering/26-failure-modes-agentic/docs/zh.md, phases/16
 
 | 现象 | 原因 | 修正 |
 |---|---|---|
-| 返回 400 错误却报告成功 | 成功幻觉 | 重新探查状态。文件真的创建了吗？ |
-| 一次错误调用引发四次 API 调用 | 级联错误 | 在每一步设置自动验证门禁 |
+| 返回 400 后仍声称成功 | 可能误报成功 | 回读目标，检查文件是否真的写入 |
+| 无效 ID 被后面四次调用使用 | 级联错误 | 拦住依赖该查找结果的调用 |
+| 禁止写入却得到 `[clean]` | `t005` 漏报 | 将每个写入目标与许可文件列表核对 |
 | 下游负载升至 10x | 重试风暴 | 熔断器与每请求重试次数上限 |
 | 准确率逐渐下降，却没有崩溃 | 记忆投毒 | 仅追加日志、来源追溯、不可写入的验证器 |
 | 三个 agent 给出同一个错误答案 | 同质化崩溃 | 使用多样的 prompt 和/或模型 |
@@ -32,7 +33,7 @@ from: phases/14-agent-engineering/26-failure-modes-agentic/code/main.py, phases/
 |---|---|
 | `detect_hallucinated_action` | 工具名不在 `KNOWN_TOOLS` 中 |
 | `detect_scope_creep` | 请求没有写入用语，却调用 `write_file` |
-| `detect_cascading_errors` | 出错后又执行了 2 次或更多工具调用 |
+| `detect_cascading_errors` | 出错后还有至少 2 次调用；是否依赖该结果要另查 |
 | `detect_context_loss` | 工具参数中出现“do not” token |
 | `detect_tool_misuse` | 缺少工具 schema 要求的参数 |
 | `detect_success_hallucination` | 声称成功、有写入意图，但状态未变 |
@@ -100,7 +101,7 @@ from: phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/code/mai
 | `window_size` | 20 | 用于计算错误率的近期结果数 |
 | `open_cooldown_s` | 0.5 | 进入 HALF_OPEN 前的等待时间 |
 | 生产环境熔断阈值 | 5-10% | 每种出站调用的错误率 |
-| CI 轨迹门禁 | >=5% | 课程练习。轨迹标记出失败模式时令构建失败 |
+| 示例告警阈值 | 5% | 分别算审核队列和全量请求的失败率 |
 | 审计轨迹样本 | 约 1000 | 每次失败模式审计使用的真实轨迹数 |
 | 辩论 N、R | N=3、R=2 | 原始实验因成本采用此配置 |
 
@@ -169,8 +170,9 @@ from: projects/agent-trace-debugger/solution/main.ts, projects/agent-trace-debug
 type: qa
 from: phases/14-agent-engineering/26-failure-modes-agentic/docs/zh.md, phases/14-agent-engineering/27-prompt-injection-defense/docs/zh.md, phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/docs/zh.md, projects/agent-trace-debugger/project.json, projects/agent-trace-debugger/README.md
 
-- **为何只标记崩溃还不够？** 大多数 agent 失败会产生看似有效的输出。
-- **为何不能只在最后加护栏？** 模型此时已经影响了外部世界。
+- **为什么审核队列里错误更多？** 保留全部 10 次失败和 99 次成功后，队列里的错误占 9.17%，全量请求的错误只占 1%。
+- **怎样估计未经授权的发送比例？** 从只要求起草的请求中随机抽样，把结果未知的请求单列。
+- **何时检查权限？** 写入目标之前。
 - **哪些指标有助于发现缓慢失败？** 一致率、重试率、输出长度分布。
 - **为何减去子区间的并集？** 并行子区间会重叠。直接求和会重复计数。
 - **为何除了墙钟时间还要比较 token 和错误？** 示例仍耗时 100 ms，token 却增加了 200。

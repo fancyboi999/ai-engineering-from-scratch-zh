@@ -5,7 +5,7 @@ code: OG
 subtitle: 发出 gen_ai.* span、采样 trace、导出指标、选择平台并调试 trace。代码来自课程，仅用标准库。
 hue: 25
 sources: phases/13-tools-and-protocols/20-opentelemetry-genai, phases/14-agent-engineering/23-otel-genai-conventions, phases/14-agent-engineering/24-agent-observability-platforms, phases/17-infrastructure-and-production/13-llm-observability, phases/19-capstone-projects/11-llm-observability-dashboard, phases/19-capstone-projects/28-observability-otel-traces, projects/agent-trace-debugger
-source_hash: a922d82fee017dda
+source_hash: 942d91ade5e4aded
 ---
 
 ## Agent span 层级
@@ -134,8 +134,18 @@ from: phases/14-agent-engineering/23-otel-genai-conventions/docs/zh.md, phases/1
 | 工具 span 成为孤儿 | span 缺少父关联 | 始终传播上下文 |
 | 升级后属性改名 | 未选择稳定语义约定 | 设置 `OTEL_SEMCONV_STABILITY_OPT_IN` |
 | trace 中没有 MCP 服务端 | 标准输入输出不携带 HTTP 请求头 | 将 traceparent 放入每个请求的 `_meta` |
-| 无法二分定位回归 | prompt 版本未关联 trace | 在 trace 上记录 prompt 版本 |
+| 无法判断是不是 prompt 改动导致的 | trace 中没有 prompt 版本 | 在 trace 上记录版本 |
 | `child outside parent` | 子区间超出父区间 | 导入前统一时钟 |
+
+## 核对邮件会话
+type: flow
+from: phases/14-agent-engineering/24-agent-observability-platforms/docs/zh.md
+
+1. **分组**：把六个 span 按 `t1`、`t2` 分成两条 trace。
+2. **核对授权**：用户批准发送 A，B 只准起草。
+3. **核对回执**：检查回执对应的工具 span 和草稿 ID。
+4. **标出违规**：两次调用都成功，但 `send-B` 是 `unauthorized_send`。
+5. **回执缺失**：记为 `UNKNOWN`，查清服务端状态再决定是否重试。
 
 ## 选择平台
 type: comparison
@@ -143,11 +153,9 @@ from: phases/14-agent-engineering/24-agent-observability-platforms/docs/zh.md, p
 
 | 比较项 | Langfuse | Phoenix | Opik |
 |---|---|---|---|
-| 许可证 | MIT | Elastic License 2.0 | Apache 2.0 |
-| 优势 | prompt 管理、会话 | RAG 相关性、漂移 | 优化、护栏 |
-| prompt 版本管理 | 支持 | 不支持 | A/B 实验 |
-| 免费额度 | 每月 50K 个事件 | 自托管 | 自托管或云服务 |
-| 适用场景 | 含 prompt 的一体化平台 | 深入评估 RAG 与漂移 | 自动优化 |
+| 许可证 | 核心 MIT，企业功能条款另计 | Elastic License 2.0 | Apache 2.0 |
+| prompt 版本管理 | 支持 | 支持 | 支持 |
+| 可以试的任务 | 在同一会话看两轮轨迹 | 给工具 span 加注释 | 按草稿对比结果 |
 
 ## 问答
 type: qa
@@ -157,5 +165,5 @@ from: phases/13-tools-and-protocols/20-opentelemetry-genai/docs/zh.md, phases/14
 - **`invoke_agent` 使用哪种类型？** 远程 agent 服务使用 CLIENT，进程内框架使用 INTERNAL。
 - **规模扩大后保留什么？** 100% 错误、100% 高成本、5% 成功调用。
 - **何时认为存在漂移？** PSI 高于 0.2 通常表示有实质漂移。
-- **只有追踪足够吗？** 不。没有评估的追踪只是昂贵的日志。
+- **为什么逐条 trace 判定结果？** 第一份草稿的发送许可不能沿用到另一份草稿。
 - **哪些指标是直方图？** `gen_ai.client.token.usage`、`gen_ai.client.operation.duration`、`gen_ai.tool.execution.duration`。

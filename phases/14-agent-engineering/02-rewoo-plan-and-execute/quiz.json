@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "为什么 ReAct 的 prompt 随深度二次方增长？",
+      "question": "ReWOO 把工作拆给哪三个角色？",
       "options": [
-        "模型每一步都把自己先前的输出从头重新分词",
-        "提供商按字节而非 token 计费，长 prompt 每步更贵",
-        "工具 schema 每次调用都完整复制，使 prompt 成倍增大",
-        "每一步都携带完整的先前上下文，含此前每个 thought 和 observation"
-      ],
-      "correct": 3,
-      "explanation": "ReAct 在每一步重新纳入先前的 thought 和 observation，使总 prompt 长度随深度的平方增长。"
-    },
-    {
-      "stage": "pre",
-      "question": "定义 ReWOO 的三角色拆分是什么？",
-      "options": [
-        "Planner、Workers、Solver",
-        "Reader、Writer、Reviewer",
-        "Generator、Critic、Optimizer",
-        "Actor、Evaluator、Reflector"
+        "规划器｜执行工具的 Worker｜作答器",
+        "行动器｜评估器｜反思器",
+        "生成器｜批评器｜优化器",
+        "阅读器｜写作器｜审核器"
       ],
       "correct": 0,
-      "explanation": "ReWOO 分离出发出 DAG 的 Planner、获取证据的 Workers，以及组合最终答案的 Solver。"
+      "explanation": "规划器先列出依赖图，Worker 取证，作答器根据结果写答案。"
     },
     {
       "stage": "check",
-      "question": "论文在 HotpotQA 上为 ReWOO 对比 ReAct 报告了哪些标志性数字？",
+      "question": "HotpotQA 准确率从 40.8% 升到 42.4%，提高了几个百分点？",
       "options": [
-        "token 多约 2 倍，准确率 +10",
-        "token 减少 10 倍，准确率 -2",
-        "token 减少约 5 倍，准确率绝对值提升 +4",
-        "token 相同，准确率 +1"
+        "3.9 个百分点",
+        "4.0 个百分点",
+        "0.4 个百分点",
+        "1.6 个百分点"
+      ],
+      "correct": 3,
+      "explanation": "42.4 减 40.8 是 1.6 个百分点；再除以原来的 40.8%，得到约 3.9% 的相对增幅。"
+    },
+    {
+      "stage": "check",
+      "question": "计划步骤里的 #E1 是什么？",
+      "options": [
+        "限制第一个节点工具调用次数的重试计数",
+        "告诉 Worker 该运行哪个修订版的计划编号",
+        "工具派发时由上游成功结果填入的占位符",
+        "上游 Worker 调用失败时返回的错误代码"
       ],
       "correct": 2,
-      "explanation": "相比 ReAct，ReWOO 在 HotpotQA 上报告了约 5 倍的 token 削减和 +4 的绝对准确率提升。"
+      "explanation": "执行器用上游步骤的成功值替换 #E1、#E2 等引用。"
     },
     {
       "stage": "check",
-      "question": "ReWOO 计划节点中像 #E1 这样的占位符意味着什么？",
+      "question": "E2 报 503，E3 需要 #E2，E4 与它无关。接下来怎么跑？",
       "options": [
-        "限制第一个节点证据获取次数的重试计数器",
-        "在派发时被替换为某个更早 worker 节点输出的引用",
-        "worker 1 的工具调用未完成时返回的错误码",
-        "planner 版本标识符，告诉 worker 运行哪一版计划"
+        "把错误文本交给 E3，再运行 E4",
+        "换一个模型，从头重跑完整计划",
+        "阻塞 E3，按原参数运行 E4",
+        "阻塞 E3 和 E4，等服务恢复"
       ],
-      "correct": 1,
-      "explanation": "计划节点使用像 #E1、#E2 这样的证据引用，执行器会用上游 worker 的输出来替换它们。"
-    },
-    {
-      "stage": "check",
-      "question": "为什么 ReWOO 比 ReAct 更能定位失败？",
-      "options": [
-        "ReWOO 对每个失败调用用更强模型最多重试十次，再运行 Solver",
-        "worker 的错误变成 Solver 在计划旁看到的字符串，所以降级是按节点而非按步骤的",
-        "worker 遇任何错误都让整个运行崩溃，从堆栈跟踪就能看出失败节点",
-        "Planner 在每次 worker 出错后重新发出新的 DAG，并丢弃所有早先证据"
-      ],
-      "correct": 1,
-      "explanation": "按节点的失败、加上上下文中的原始计划，让 Solver 能优雅降级，而不是在流式过程中从错误里推理出去。"
+      "correct": 2,
+      "explanation": "E3 需要人口，把错误文本传入可能误把 503 当数据。E4 不依赖 E2。"
     },
     {
       "stage": "post",
-      "question": "哪种任务形态比起朴素的 ReWOO 更适合 Plan-and-Act？",
+      "question": "哪种任务比起普通 ReWOO，更适合用 Plan-and-Act？",
       "options": [
-        "对一条短消息的单轮分类",
-        "基于一个搜索页的两步事实查找",
-        "有单个数值答案的纯算术问题",
-        "一条 40 步的 web 或移动端导航轨迹"
+        "只求一个数值结果的小算术题",
+        "将一条短消息归入某个固定类别",
+        "需要四十步的网页或移动端导航",
+        "从单一搜索页面做两步事实查询"
       ],
-      "correct": 3,
-      "explanation": "Plan-and-Act 是为长程（超过 30 步）的 web 和移动端 agent 而建的，单条 ReAct 轨迹在这种情况下会失去连贯性。"
+      "correct": 2,
+      "explanation": "Plan-and-Act 从动作序列生成训练计划，执行器在长任务中依据计划逐步操作。"
     },
     {
       "stage": "post",
-      "question": "ReWOO 的 planner 蒸馏结果对生产级 agent 意味着什么？",
+      "question": "ReWOO 的规划器蒸馏结果对部署有什么启发？",
       "options": [
-        "planner 一旦低于 7B 参数，规划质量就会急剧下降，无法再用",
-        "每一步都必须用前沿模型，包括最终答案合成",
-        "蒸馏必须使用从实时工具调用中收集、基于梯度的 RL 数据",
-        "小 planner（约 7B）能匹敌大教师模型，因为它不看 observation"
+        "小模型可以学习大模型生成的计划",
+        "只有线上调用采集的强化学习数据能蒸馏",
+        "出计划到写答案都必须用最强的模型",
+        "规划器一低于 7B 参数就会显著退步"
       ],
-      "correct": 3,
-      "explanation": "由于 planner 不看 observation，来自大教师模型的计划轨迹能干净地迁移到一个小的微调 planner 上。"
+      "correct": 0,
+      "explanation": "作者用 175B 模型生成的计划训练了 7B 规划器。替换前，先在自己的任务上测。"
     }
   ]
 }

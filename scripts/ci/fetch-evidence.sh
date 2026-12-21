@@ -16,6 +16,8 @@ spec() {
     cheatsheet-updated) echo "3f9715c62a3bedcffb68a260f1a65ee2dd9cc10a aifs-cheatsheet-evidence-updated phases manuals projects cheatsheets" ;;
     # SGLang 1.0 手册与 CAISSI 改名后刷新的速查表证据。
     cheatsheet-1206) echo "31b15de75b93b3f679e68a6c970d9b6f01ea5f86 aifs-cheatsheet-evidence-1206 phases manuals projects cheatsheets" ;;
+    # 上游 #938：仅为受影响四张速查表提供固定版本证据。
+    cheatsheet-938) echo "62947a10a2edf76f24a53f35dab18ad17d2eb9d1 aifs-cheatsheet-evidence-938 phases/11-llm-engineering/02-few-shot-cot phases/13-tools-and-protocols/20-opentelemetry-genai phases/14-agent-engineering phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink phases/17-infrastructure-and-production/13-llm-observability phases/19-capstone-projects/11-llm-observability-dashboard phases/19-capstone-projects/28-observability-otel-traces projects/agent-trace-debugger projects/prompt-regression-tester projects/report-judge" ;;
     # 题库场景证据：中文手册已翻译，逐字节比对只认英文上游。
     interview) echo "31b15de75b93b3f679e68a6c970d9b6f01ea5f86 aifs-interview-evidence manuals" ;;
     # 冻结图表计算 oracle，不依赖浅克隆的 lane 对象。
@@ -40,7 +42,7 @@ fetch() {
   rm -rf "$repo"
 }
 
-[ "$#" -gt 0 ] || { echo "usage: $0 <cheatsheet|cheatsheet-updated|cheatsheet-1206|interview|figure>..." >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: $0 <cheatsheet|cheatsheet-updated|cheatsheet-1206|cheatsheet-938|interview|figure>..." >&2; exit 2; }
 for name in "$@"; do spec "$name" >/dev/null; done
 pids=()
 for name in "$@"; do fetch "$name" & pids+=("$!"); done
@@ -54,6 +56,7 @@ for name in "$@"; do
     # 多个冻结版本的速查表证据按请求的名称拼成一个查找路径。
     cheatsheet-updated) roots="${roots:+$roots:}$ROOT/aifs-cheatsheet-evidence-updated" ;;
     cheatsheet-1206) roots="${roots:+$roots:}$ROOT/aifs-cheatsheet-evidence-1206" ;;
+    cheatsheet-938) roots="${roots:+$roots:}$ROOT/aifs-cheatsheet-evidence-938" ;;
     interview) echo "AIFS_EVIDENCE_ROOT=$ROOT/aifs-interview-evidence" >> "$ENV_FILE" ;;
     figure)
       echo "AIFS_FIGURE_FROZEN_ROOT=$ROOT/aifs-figure-frozen" >> "$ENV_FILE"

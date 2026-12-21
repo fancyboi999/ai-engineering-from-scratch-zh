@@ -5,7 +5,7 @@ code: RR
 subtitle: 选择、构建并终止 agent 推理循环。涵盖 ReAct、ReWOO、Reflexion、ToT、LATS、Self-Refine、CRITIC 和 CoT。
 hue: 280
 sources: phases/14-agent-engineering/01-the-agent-loop, phases/14-agent-engineering/02-rewoo-plan-and-execute, phases/14-agent-engineering/03-reflexion-verbal-rl, phases/14-agent-engineering/04-tree-of-thoughts-lats, phases/14-agent-engineering/05-self-refine-and-critic, phases/11-llm-engineering/02-few-shot-cot
-source_hash: 260e01a4270f8ac2
+source_hash: 4940ef7b8e56bf4b
 ---
 
 ## 四种模式对比
@@ -18,18 +18,18 @@ from: phases/14-agent-engineering/01-the-agent-loop/docs/zh.md, phases/14-agent-
 | 角色 | 思考、行动、观察 | 规划器、工作器、求解器 | 执行者、评估器、自我反思器 | 策略、价值函数、搜索 |
 | LLM 调用 | 每步一次 | 一次规划，一次求解 | 每次尝试执行一轮 | 每个节点一次 |
 | 观察结果 | 每一步都有 | 规划器不接收 | 作为反思进入下一次尝试 | 融入价值函数 |
-| token 成本 | 随深度增长 | HotpotQA 上约减少 5 倍 | 随缓冲区增长 | CoT 的 100-1000 倍 |
-| 论文结果 | ALFWorld 提高 34 个百分点 | HotpotQA 准确率提高 4 个百分点 | ALFWorld 上超过 ReAct | 24 点游戏：4% 提高到 74% |
+| token 成本 | 随深度增长 | 论文中 HotpotQA 上约为 ReAct 的 1/5 | 随缓冲区增长 | CoT 的 100-1000 倍 |
+| 论文结果 | ALFWorld 提高 34 个百分点 | HotpotQA 准确率由 40.8% 升至 42.4%（+1.6 个百分点） | ALFWorld 上超过 ReAct | 24 点游戏：4% 提高到 74% |
 | 主要故障 | 循环长度膨胀 | 计划静态不变 | 记忆腐化 | 评估器噪声 |
 
 ## 各种模式的适用条件
 type: concepts
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md, phases/14-agent-engineering/03-reflexion-verbal-rl/docs/zh.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/zh.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/zh.md
 
-- **ReAct**：短任务、未知环境、需要即时处理异常。
-- **ReWOO**：任务结构明确，工具已知，证据可并行获取。
-- **Plan-and-Execute**：类似 ReWOO，但部分执行后会重新规划。
-- **Plan-and-Act**：长程任务（>30 步），用于网页、移动端或电脑操作。
+- **ReAct**：每次工具返回都会决定下一步怎么走。
+- **ReWOO**：调用工具前就能列清哪些步骤依赖哪些结果。
+- **Plan-and-Execute**：中途拿到的新结果可能改变剩余计划。
+- **Plan-and-Act**：可用长序列的网页或移动端动作训练。
 - **Reflexion**：失败信号明确，且同类任务会反复出现。
 - **ToT / LATS**：价值函数便宜可靠，正确性比耗时更重要。
 - **Self-Refine**：没有外部验证器，由同一个模型生成并批评。
@@ -52,12 +52,12 @@ type: architecture
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/code/main.py, phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md
 
 ```arch
-node | q | 1,2 | 问题 | user_question | client
+node | q | 1,2 | 问题 | 用户请求 | client
 node | plan | 2,2 | 规划器 | 计划 DAG，不接收观察 | model
 node | e1 | 3,1 | 工作器 E1 | 搜索首都 | process
 node | e2 | 3,2 | 工作器 E2 | #E1 的人口 | process
 node | e3 | 3,3 | 工作器 E3 | round_million #E2 | process
-node | solve | 4,2 | 求解器 | 问题、计划、证据 | model
+node | solve | 4,2 | 求解器 | 计划和工作器的结果 | model
 edge | q | plan |
 edge | plan | e1 | 拓扑顺序
 edge | e1 | e2 | #E1
@@ -149,7 +149,8 @@ from: phases/14-agent-engineering/01-the-agent-loop/docs/zh.md, phases/14-agent-
 |---|---|---|
 | agent 遇到 400 错误仍声称成功 | 错误没有反馈给模型 | 将每个错误转成观察字符串 |
 | 网页向 agent 发号施令 | 信任边界失效 | 只有用户的直接指令才构成授权 |
-| "cyclic plan or unresolved reference" | 某一步引用了不存在的节点 | 修正计划中的 #E 引用 |
+| "cyclic plan or unresolved reference" | 有循环依赖或引用的节点不存在 | 修正计划中的 #E 引用 |
+| E3 返回 `blocked: E2` | E2 查人口失败 | 检查 E2。独立查询 E4 可以继续 |
 | 重跑越来越慢，建议过时 | 记忆腐化 | 压缩反思或设置 TTL |
 | 反思没有帮助 | 外部故障、网络中断 | 不保存偶发失败运行的反思 |
 | 批评总说没问题 | 走过场的审查循环 | 使用结构不同的 prompt |
@@ -159,7 +160,7 @@ from: phases/14-agent-engineering/01-the-agent-loop/docs/zh.md, phases/14-agent-
 type: qa
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/docs/zh.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/zh.md, phases/11-llm-engineering/02-few-shot-cot/docs/zh.md
 
-- **ReWOO 为什么使用更少 token？** ReAct 的 prompt 携带之前的每一步；ReWOO 工作器只接收工具调用。
+- **ReWOO 什么时候能省 token？** 工作器可不调用模型；ReAct 的模型每轮可能都要读完整历史。
 - **7B 模型为什么能规划？** 规划器不看观察结果，而是学习 175B 教师模型的计划。
 - **LATS 在 ToT 上增加了什么？** MCTS。LLM 同时充当策略、价值函数和自我反思器。
 - **Self-Refine 为什么保留历史？** 修订时会查看之前的输出与批评。没有历史，质量会大幅下降。
@@ -170,6 +171,7 @@ from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md, phases/1
 type: tips
 from: phases/14-agent-engineering/02-rewoo-plan-and-execute/docs/zh.md, phases/14-agent-engineering/04-tree-of-thoughts-lats/outputs/skill-search-policy.md, phases/14-agent-engineering/05-self-refine-and-critic/docs/zh.md
 
-- 从最简单的模式开始。一次工具调用加一段总结用不着 ReWOO。
-- 验证器通过后就停止修订循环，同时用 `max_iterations` 设置上限。
-- 将分支因子 K 保持在 3-5。K=10 会让成本暴涨。
+- 只查一次就直接调用工具。
+- E2 变化时重新计算依赖它的 E3。
+- 验证通过或达到 `max_iterations` 时停止。
+- 先试 K=3 到 5。K=10 会多跑不少分支。
