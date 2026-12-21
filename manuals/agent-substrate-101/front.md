@@ -2,9 +2,9 @@
 
 > 从发布镜像在 kind 集群上安装 Agent Substrate，用一次请求唤醒一个 actor，再结合我们的实测数据逐一掌握各个部分。
 
-本手册面向在 Kubernetes 上运行 agent、需要判断 Agent Substrate 是否适合自身的工程师。手册从一个能响应请求的集群讲起，一直讲到根据错误文本反查故障根因的对照表。
+本手册面向在 Kubernetes 上运行 agent、需要判断 Agent Substrate 是否适合自身的工程师。想先在本机看故障长什么样？从[看懂两个 worker 的预订记录](#s-workerpool-metrics)、[把两份恢复日志接起来](#s-actor-logs-and-traces)或[重放聊天请求](#s-a-chat-gateway)选一个开始。用仓库里的录制即可：聊天回放用 Python，日志示例用 jq，不需要 Docker、集群或模型账号。
 
-以下命令创建一个 kind 集群，从发布镜像安装 Agent Substrate v1.0.0，并创建一个 actor：
+如果要动手装集群，以下命令创建一个 kind 集群，从发布镜像安装 Agent Substrate v1.0.0，并创建一个 actor：
 
 ```bash
 git clone --branch v1.0.0 https://github.com/agent-substrate/substrate.git
@@ -45,6 +45,7 @@ actor 返回当前计数值，每次新请求都会加一。[第 2.1 节](#s-ins
 - 为 `WorkerPool` 规划容量，并说明池满时客户端会看到什么响应。
 - 编写出站策略、注入凭据，并在 Envoy 与 agentgateway 数据平面之间选型。
 - 根据报错文本查明 500 或 503 的成因，并用 `RevertActor` 将崩溃的 actor 恢复上线。
+- 用同一个 `trace_id` 还原一次慢恢复，算出聊天请求中在 1 秒内得到成功响应的比例。
 
 ## 本手册适合谁 {#s-front-who-this-manual-is-for}
 
@@ -66,7 +67,7 @@ Agent Substrate 官方文档描述每个对象和每个标志的用途，本手�
 
 第 1 部分用一页篇幅讲清 Substrate：它负责什么，以及一次请求如何从客户端到达 actor。第 2 部分完成安装并创建第一个 actor。第 3 部分深入 actor：模板、状态、挂起、恢复以及快照保留的内容。
 
-第 4 部分讨论容量：worker 池、沙箱类别与池满行为。第 5 部分讲身份，第 6 部分讲入站与出站双向网络。第 7 部分接入 kagent 与 agentgateway，并说明何时不该选用 Substrate。第 8 部分覆盖集群运维与排障，参考部分汇总速查表：
+第 4 部分讨论容量：worker 池、沙箱类别与池满行为。第 5 部分讲身份，第 6 部分讲入站与出站双向网络。第 7 部分接入 kagent 与 agentgateway，并说明何时不该选用 Substrate。第 8 部分用实际录制排查容量和请求耗时。第 9 部分动手做挂起器、agent、沙箱、故障演练和聊天网关。
 
 ```parts
 ```

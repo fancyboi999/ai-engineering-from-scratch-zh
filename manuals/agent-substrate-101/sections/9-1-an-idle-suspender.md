@@ -122,10 +122,35 @@ ts	actor	http	seconds	body
 
 60 秒后，两个名额仍被 `busy` 和 `bursty` 占着，而 `bursty` 已经安静了 55 秒。`rare` 的请求等满了 5 秒的暂存预算，然后返回 503。[请求暂存](#s-request-parking)解释了这段等待。
 
+## 回复已经发出，任务还在跑 {#s-an-idle-suspender-background-jobs}
+
+例如，actor 回了 HTTP 202，接着还要花 90 秒生成报告。代理只看到请求断开；空闲阈值是 30 秒时，它可能在报告完成前就挂起 actor。每分钟一次的用量采样赶不上这段空档；任务等数据库时，也可能几乎不耗 CPU。
+
+网关可以在返回 202 前登记任务 ID，等任务结果保存到 actor 外再移除。最后一个任务完成时重新开始计时。下面只演练判定逻辑，用 Python 就能跑，不启动集群：
+
+```python
+jobs = {"report", "index"}
+last = 0
+
+def due(now, open_requests):
+    return not jobs and open_requests == 0 and now - last >= 30
+
+assert not due(31, 0)
+jobs.remove("index")
+assert not due(60, 0)
+jobs.remove("report")
+last = 90
+assert not due(119, 0)
+assert not due(120, 1)
+assert due(120, 0)
+```
+
+这是给应用的扩展示例，不是上面录制的挂起器已经实现的功能。实际接入时，把任务集合、计时和待挂起标记放在同一把锁下；重启后先从持久任务记录恢复集合，再开启扫描。重复提交只登记一次，丢失心跳先查任务记录，不能当作完成。
+
 ## 设计的局限 {#s-an-idle-suspender-limits-of-the-design}
 
 - **它只看得到自己的流量。** 以其他方式到达 router 的请求不会重置计时器。请让所有流量都经过挂起器，否则挂起器会停掉一个正在使用的 actor。
-- **空闲指没有请求，不是没有工作。** 一个在回答之后继续计算的 actor 看起来也是空闲的。用量事件可以覆盖这种情况，代价是一分钟的延迟。
+- **请求结束后可能还有任务。** 当前挂起器没有任务清单，跑异步任务时要补上这项状态。
 - **状态只在一个进程里。** 重启会忘掉最近一次请求的时间。示例此时会读取每个 actor 的状态，并重新启动计时器。
 - **挂起期间可能有请求到达。** 示例会把新请求扣住，等它的挂起调用结束后再转发。你自己的挂起器需要对每个 actor 遵守同样的规则。以其他方式到达 router 的请求仍然会得到 503。
 - **示例使用 CLI。** 每次挂起都会启动一个进程，并使用 CLI 的共享身份。

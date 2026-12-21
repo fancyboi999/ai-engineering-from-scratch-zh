@@ -2,7 +2,7 @@
 
 > 本手册按权威性给来源排序，我们自己的录制运行排在最前，本页列出每一类来源，以及各节从中取用的内容。
 
-排序与[本手册如何编写](#s-ref-how-this-manual-was-made)一致。两个来源冲突时，以排名靠前的为准，并在对应章节里说明。所有来源都在 2026-11-12 读取或录制，距 Agent Substrate v1.0.0 发布一周。
+排序与[本手册如何编写](#s-ref-how-this-manual-was-made)一致。两个来源冲突时，以排名靠前的为准，并在对应章节里说明。原始集群录制于 2026-11-12 至 2026-11-13。离线练习使用这批旧记录；手册仍固定在 Agent Substrate v1.0.0。
 
 ## 来源排名 {#s-ref-sources-the-ranked-sources}
 
@@ -26,17 +26,17 @@
 |---|---|---|
 | A，从源码跑快速上手 | 每个安装步骤及其秒数，以及 buildx 失败 | 第 2 部分、[8.3](#s-symptom-cause-fix) |
 | B，生命周期 | 900 秒无请求，然后挂起、恢复、崩溃和回退 | 第 1 部分、第 3 部分 |
-| C，恢复与内存 | 持有 0 到 1,000 MiB 的 actor 从节点和从 bucket 恢复、挂起的时间，以及磁盘用量 | 第 3 部分、[8.1](#s-postgres-and-the-object-store) |
+| C，恢复与内存 | 持有 0 到 1,000 MiB 的 actor 从节点和从 bucket 恢复、挂起的时间，以及磁盘用量 | 第 3 部分、[8.1](#s-postgres-and-the-object-store)、[8.7](#s-actor-logs-and-traces) |
 | D，持久性 | 快照计时、丢失的节点副本、一次 `atelet` 重启和一次节点重启 | 第 3 部分、[8.2](#s-when-a-dependency-is-down) |
 | E，依赖丢失 | Postgres、`ate-api-server` 和 Kubernetes API server 不可用期间，每秒发一个请求 | [1.2](#s-one-request-from-client-to-actor)、[8.2](#s-when-a-dependency-is-down) |
 | F，出站 | 两个数据平面上的默认拒绝、允许的主机、拦截、透传和凭据注入 | 第 6 部分 |
 | G，数据平面 | 用发布镜像安装，以及 Envoy 与 agentgateway 的同一份清单 | 第 2 部分、第 6 部分、[7.2](#s-agentgateway) |
-| I，容量 | 一个满载的池，以及请求暂存演示 | 第 4 部分 |
+| I，容量 | 一个满载的池，以及请求暂存演示 | 第 4 部分、[8.6](#s-workerpool-metrics) |
 | J，进程在沙箱内死亡 | 一个自行退出的进程，和一个被内核因内存杀掉的进程 | [3.5](#s-crashed-and-revertactor)、[8.3](#s-symptom-cause-fix) |
 | K，kagent | 文档中的 kagent 安装、98 个轮次、并行轮次，以及仅文件快照保留的内容 | [7.1](#s-kagent-on-substrate) |
 | L，缺口补测 | 第一台客户机上的 microVM 类别，第二台客户机（16 vCPU、23 GB）上有两个 worker 节点的集群里的节点停机，以及节点重启后的 worker 恢复 | [4.2](#s-sandbox-classes)、[4.3](#s-placement)、[3.5](#s-crashed-and-revertactor)、[8.2](#s-when-a-dependency-is-down) |
 | M，Apple silicon | 用发布镜像安装，以及笔记本上三种规格的 actor | 第 2 部分、第 3 部分 |
-| N，示例 | 空闲挂起器、有状态 agent、工具沙箱和故障演练，在第二台客户机（16 vCPU、31 GB）上各自的安装里运行 | 第 9 部分 |
+| N，示例 | 空闲挂起器、有状态 agent、工具沙箱和故障演练，在第二台客户机（16 vCPU、31 GB）上各自的安装里运行 | 第 9 部分、[9.5](#s-a-chat-gateway) |
 | P，节点停机 | 在有两个 worker 节点的集群上的 13 个用例：停机期间和停机之后的回退、从标签救援、异步挂起的 actor、运行中的 actor，以及节点恢复 | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives)、[3.5](#s-crashed-and-revertactor)、[4.3](#s-placement)、[8.2](#s-when-a-dependency-is-down) |
 | Q，网络检查 | 在第二台客户机（16 vCPU、23 GB）上的八项检查：agentgateway 上的依赖丢失、规则移除后复用的连接、经 TLS 出站后面的模型网关、出站日志级别、作为切断手段的挂起、被修改的 Secret、router 端口和 CPU 限制 | [4.1](#s-workerpool)、第 6 部分、[7.2](#s-agentgateway)、[8.2](#s-when-a-dependency-is-down) |
 | R，Agent Executor | 在 Agent Substrate v1.0.0 上安装 Agent Executor 的最新提交，它的每个对象对应什么、生命周期耗时，以及文档与实测不一致之处 | [7.5](#s-agent-executor) |
@@ -84,6 +84,12 @@ Agent Substrate 文档的这些页面按标题引用。我们重复的每一条�
 | `kubectl ate` 参考 | [2.2](#s-kubectl-ate)、[命令参考](#s-ref-kubectl-ate) |
 
 这些页面中有三处陈述与发布版不符。快速上手说 Substrate 会挂起空闲的 actor，而我们的运行和代码都表明它不会。升级手册给出的示例版本并不存在。一个安装器标志的帮助文字说凭据提供方需要 Envoy，而该提供方在 agentgateway 上运行正常。
+
+### 离线练习的补充资料
+
+[Agent Substrate v1.0.0 的可观测性文档](https://github.com/agent-substrate/substrate/blob/v1.0.0/docs/guides/observability.md)和[指标注册表](https://github.com/agent-substrate/substrate/blob/v1.0.0/docs/metrics/registry/metrics.yaml)用于核对指标名和标签。[8.6](#s-workerpool-metrics)的容量估算与[8.7](#s-actor-logs-and-traces)的关联练习都基于仓库中的录制记录。
+
+[Prometheus 查询函数](https://prometheus.io/docs/prometheus/latest/querying/functions/)解释如何用 `rate` 处理计数器和重启。[9.5](#s-a-chat-gateway)的本地服务使用合成响应；章节中历史会话的结果来自 `capture/lab/N-demos/stateful-agent/`，并非本机实测耗时。
 
 ## 第 4 级：issue {#s-ref-sources-rank-4-issues}
 

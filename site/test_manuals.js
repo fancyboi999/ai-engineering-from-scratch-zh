@@ -660,7 +660,17 @@ test('capture/lab measured paragraphs resolve figure, heading, Mac, and summary 
   const links = [...html.matchAll(/href="([^"]+)"[^>]*>原始运行<\/a>/g)].map(match => match[1]);
   assert.equal(links.length, 159, `expected 159 lab evidence links, got ${links.length}`);
   const figcaps = [...html.matchAll(/<figcaption class="m-fig-cap">([\s\S]*?)<\/figcaption>/g)].map(match => match[1]);
-  assert.equal(figcaps.length, 76);
+  assert.equal(figcaps.length, 79); // 78 正文图表，加 1 幅封面
+  for (const [section, figure] of [
+    ['workerpool-metrics', 'fig-8-6'],
+    ['actor-logs-and-traces', 'fig-8-7'],
+    ['a-chat-gateway', 'fig-9-5'],
+  ]) {
+    assert.ok(html.includes(`id="s-${section}"`), section);
+    assert.ok(html.includes(`class="m-fig" id="${figure}"`), figure);
+    const page = fs.readFileSync(path.join(out, 'manual', `manual-${manual.id}`, `${section}.html`), 'utf8');
+    assert.ok(page.includes(`class="m-fig" id="${figure}"`), section);
+  }
   for (const cap of figcaps) assert.doesNotMatch(cap, /来源[：:]|capture\/lab\//);
   const prefix = 'https://github.com/fancyboi999/ai-engineering-from-scratch-zh/';
   for (const link of links) assert.ok(link.startsWith(prefix), link);
