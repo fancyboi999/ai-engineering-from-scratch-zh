@@ -122,6 +122,8 @@ actor 的生命周期日志揭示了时间花在哪里。在内存保真度下�
 
 这个结果与 [Substrate 上的 kagent 1.0](#s-kagent-on-substrate) 中的 kagent 运行不同，后者在卷保真度下的恢复耗时为 0.38 秒。kagent harness 是另一个镜像中的已编译程序。你自己使用的镜像决定了这个数字，因此在选型前请务必实测。
 
+用[聊天网关](#s-a-chat-gateway)重放两组录制，可以数出各有多少轮在 1 秒内成功返回，不需要再运行集群。
+
 ## 示例的局限 {#s-a-stateful-agent-actor-limits-of-the-demo}
 
 - 模型是模拟的。真实模型会给每个轮次增加它自己的耗时。

@@ -8,6 +8,7 @@
 |---|---|---|
 | 访问策略（access policy） | 一组绑定，在 API 上授予角色，作用于一个 atespace 或整个安装 | [5.2](#s-access-policies) |
 | actor | 一个隔离的工作负载，带有身份和状态。Substrate 可以把它挂起成快照，再在合适的 worker 上恢复。只要某个节点还保存着它的最新快照，它就在该节点上恢复 | [1.1](#s-what-substrate-does-and-what-it-leaves-to-you) |
+| actor UID | actor 从创建到删除期间的标识符。同名重建会得到新 UID。 | [8.7](#s-actor-logs-and-traces) |
 | actor JWT | 一个签名令牌，声明某个 actor 的身份。出站网关可以把它附加到出站请求上 | [5.3](#s-actor-jwts) |
 | `ACTOR_STATE_CRASHED` | 沙箱、worker 或恢复过程丢失的 actor 所处的状态。只有回退或删除才能让它离开这个状态。 | [3.5](#s-crashed-and-revertactor) |
 | `ActorTemplate` | 描述容器、资源限制和快照保真度的记录，由它创建的 actor 都遵循这些设置 | [3.1](#s-actortemplate-and-the-golden-snapshot) |
@@ -27,6 +28,7 @@
 | 绑定（binding） | 访问策略里的一条记录：一个角色，加上持有该角色的身份 | [5.2](#s-access-policies) |
 | 引导所有者（bootstrap owner） | 来自服务器 flag `--authz-bootstrap-owners` 的主体，始终持有全局 owner 角色 | [5.2](#s-access-policies) |
 | bucket | 保存持久快照的对象存储位置。在我们的集群里是 rustfs 上的 `ate-snapshots`。 | [8.1](#s-postgres-and-the-object-store) |
+| 聊天网关（chat gateway） | 接收一轮聊天请求、转给指定 actor，再将结果返回客户端的服务。 | [9.5](#s-a-chat-gateway) |
 | 崩溃（crashed） | 沙箱或 worker 丢失后，或恢复失败后，actor 所处的状态。只有回退或删除才能让它离开这个状态。 | [3.5](#s-crashed-and-revertactor) |
 | 凭据注入（credential injection） | 出站网关把出站请求的某个头替换成一个 actor 自己从不持有的密钥 | [6.5](#s-credential-injection) |
 | 凭据提供方（credential provider） | 把该密钥返回给出站网关的服务 | [6.5](#s-credential-injection) |
@@ -42,6 +44,7 @@
 | 黄金标签（golden tag） | Substrate 用来存放某个模板黄金快照的标签 | [3.1](#s-actortemplate-and-the-golden-snapshot) |
 | gVisor | 让 actor 在用户态内核下运行的沙箱类别。API 没有默认类别：每个 `WorkerPool` 只指定一个。计数器示例的池指定 gVisor。 | [4.2](#s-sandbox-classes) |
 | harness | 执行 agent 并决定何时挂起其 actor 的运行时。在 kagent 中，它也是指定 `WorkerPool` 和快照位置的对象。 | [7.1](#s-kagent-on-substrate) |
+| `HorizontalPodAutoscaler`（HPA） | Kubernetes 的副本数控制器，根据配置的指标计算工作负载需要多少副本。 | [8.6](#s-workerpool-metrics) |
 | 入站允许列表（ingress allowlist） | 路由器接受的客户端身份列表 | [5.1](#s-client-authentication) |
 | 安装器（installer） | 程序 `ate-setup`，从某个标签的检出目录安装和卸载 Agent Substrate | [2.1](#s-install-with-ate-setup) |
 | 拦截 CA（interception CA） | 证书颁发机构。出站网关对 `https` 规则向 actor 出示的证书，由它的密钥签发 | [6.4](#s-tls-interception) |
@@ -57,6 +60,7 @@
 | 暂存预算（parking budget） | 路由器在没有可用 worker 时保持请求等待的最长时间，超时后返回 503。默认是 5 秒。 | [4.4](#s-request-parking) |
 | 占位头（placeholder header） | actor 发送的请求头，其值并非真实密钥，而是用于指示网关进行替换 | [6.5](#s-credential-injection) |
 | 放置（placement） | 为要恢复的 actor 选择 worker | [4.3](#s-placement) |
+| PromQL | Prometheus 用来查询指标时间序列的语言。 | [8.6](#s-workerpool-metrics) |
 | 插件（plugin） | 二进制 `kubectl-ate`，`kubectl` 对每个以 `kubectl ate` 开头的命令都会运行它 | [2.2](#s-kubectl-ate) |
 | 预览功能（preview feature） | 默认关闭的功能，只有服务器 flag `--preview` 和客户端头都允许时才会开启 | [flag 参考](#s-ref-flags-and-gates) |
 | 主体（principal） | `ate-api-server` 从凭据中得出的身份，也是访问策略授予角色的对象名称 | [5.1](#s-client-authentication) |
@@ -75,11 +79,13 @@
 | 快照（snapshot） | actor 在一次挂起时保存的状态 | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives) |
 | 快照缓存（snapshot cache） | 节点上的目录，保存已下载的快照文件，供之后的恢复使用 | [8.1](#s-postgres-and-the-object-store) |
 | 快照保真度（snapshot fidelity） | 快照保存多少内容：只有 volumes，加上根文件系统，或再加上进程内存 | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives) |
+| span | 一条 trace 中的一段带计时的操作，例如下载快照。 | [8.7](#s-actor-logs-and-traces) |
 | SPIFFE ID | 客户端证书中的身份，例如 `spiffe://cluster.local/ns/ate-system/sa/atenet-client` | [5.1](#s-client-authentication) |
 | 常驻端口转发（standing port-forward） | 你一直保持打开的 `kubectl port-forward`，使并行的 CLI 调用不必各自重复建立端口转发 | [7.1](#s-kagent-on-substrate) |
 | 挂起（suspend） | 为运行中的 actor 写下快照，并释放它的 worker | [3.3](#s-suspendactor-and-resumeactor) |
 | `SuspendActor` | 为运行中的 actor 生成检查点、停止其沙箱并腾出它在 worker 上位置的调用 | [3.3](#s-suspendactor-and-resumeactor) |
 | 同步挂起（synchronous suspend） | 快照进入 bucket 之后才返回的挂起 | [3.3](#s-suspendactor-and-resumeactor) |
+| trace | 用同一个 `trace_id` 串起来的一次请求在不同组件中的记录。 | [8.7](#s-actor-logs-and-traces) |
 | 标签（tag） | 挂起 actor 的快照的命名副本，新 actor 可以从它启动 | [3.4](#s-snapshot-fidelity-and-where-a-snapshot-lives), [API 参考](#s-ref-api-methods) |
 | TLS 拦截（TLS interception） | 出站网关终止 actor 的 TLS 连接，并自己向主机打开一条连接，以便读取请求 | [6.4](#s-tls-interception) |
 | TLS 透传（TLS pass-through） | 出站网关检查服务器名称后，不读取内容，直接转发 TLS 连接 | [6.4](#s-tls-interception) |
