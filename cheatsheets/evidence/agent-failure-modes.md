@@ -1,5 +1,5 @@
 # Evidence: cheatsheets/agent-failure-modes.md
-upstream_revision: 45fa4084de6ba2f88fa96a41e69efa2166f868b3
+upstream_revision: 62947a10a2edf76f24a53f35dab18ad17d2eb9d1
 
 # 证据对照：agent 为什么失败
 
@@ -9,11 +9,12 @@ upstream_revision: 45fa4084de6ba2f88fa96a41e69efa2166f868b3
 
 Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases/14-agent-engineering/26-failure-modes-agentic, C = phases/14-agent-engineering/27-prompt-injection-defense, D = phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink, P = projects/agent-trace-debugger. d = docs/en.md, c = code/main.py.
 
-## 现象、原因与修正 (troubleshooting)
+## 现象、原因与修正
 
-原始区块：Symptoms, causes, fixes (troubleshooting, 8)
-- Success message on a 400, success hallucination, re-probe state (was the file actually created?): B/d:59, 68, 122
-- Phantom call triggers four API calls, cascading error, automated verification gates at every step: B/d:55, 63
+上游区块：Symptoms, causes, fixes (troubleshooting, 9)
+- Verify a success claim after a 400 by reading the target: B/d:69, 141
+- Four calls use one invalid ID, block dependent calls: B/d:57, 67
+- False negative in t005, compare each write to approved targets: B/d:3, 86-102, 139
 - 10x load, retry storm, circuit breakers plus capped retry budgets per request: D/d:86, 91
 - Gradual accuracy decay, memory poisoning, append-only log, provenance, unwritable verifier: D/d:99, 101
 - Same wrong answer, monoculture collapse: D/d:59. Diverse prompts and/or models: A/d:66
@@ -21,21 +22,21 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - Agent A thinks done while B executes, state drift, versioned shared state and state-sync checkpoints: D/d:36, 39, 41
 - Retrieved content overrides developer prompt, treat all retrieved content as untrusted, PVE: C/d:30, 44, 55
 
-## 五类常见模式及检测器 (command-table)
+## 五类常见模式及检测器
 
-原始区块：Five recurring modes and their detectors (command-table, 8)
+上游区块：Five recurring modes and their detectors (command-table, 8)
 - detect_hallucinated_action, KNOWN_TOOLS: B/c:34, 37-41
 - detect_scope_creep, write_file with no write word: B/c:44-52
-- detect_cascading_errors, error then downstream_ops >= 2: B/c:55-66
-- detect_context_loss, "do not" token in args: B/c:69-77
+- detect_cascading_errors counts calls after an error, verify the dependency: B/c:55-66, B/d:130
+- detect_context_loss, word after "do not" in arguments: B/c:69-77, B/d:86
 - detect_tool_misuse, required args subset of schema: B/c:80-95
 - detect_success_hallucination, write intent, success claim, state unchanged: B/c:98-105
 - tag(trace) over DETECTORS: B/c:108-119
-- python3 code/main.py, per-trace labels and aggregate distribution: B/d:90-94
+- python3 code/main.py, per-trace labels and aggregate distribution: B/d:77-84, B/c:186-196
 
-## MAST 根因分类 (concepts)
+## MAST 根因分类
 
-原始区块：MAST root categories (concepts, 6)
+上游区块：MAST root categories (concepts, 6)
 - 1642 traces, 7 open-source MAS, 41-86.7% failure rate: D/d:3
 - Specification Problems 41.77%, role ambiguity, underspecified task, implicit success criteria: D/d:20-24
 - Coordination Failures 36.94%, unsynchronized shared state, lost message, state drift: D/d:31-36
@@ -43,9 +44,9 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - Verification gaps most expensive per failure, silent: D/d:127
 - categorize_incident returns spec, coord, verify, unknown: D/c:31-38
 
-## 群体思维问题族 (glossary)
+## 群体思维问题族
 
-原始区块：Groupthink family (glossary, 6)
+上游区块：Groupthink family (glossary, 6)
 - Monoculture collapse, correlated_errors: D/d:59, D/c:43-44
 - Conformity bias, loudest peer, agreement_rate_spike: D/d:61, D/c:24, 45-46
 - Deficient ToM, coordination_drop_long_horizon: D/d:63, D/c:47-48
@@ -53,18 +54,18 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - Cascading reliability failures, retry_amplification: D/d:67, D/c:51-52
 - STRATUS detection, diagnosis, validation, 1.5x: D/d:105-109
 
-## 重试风暴 (flow)
+## 重试风暴
 
-原始区块：Retry storm (flow, 5)
+上游区块：Retry storm (flow, 5)
 1. Payment service fails 10%: D/d:74
 2. Each retry is a new order-inventory check: D/d:76-78
 3. Inventory 2x load, timing out: D/d:80-82
 4. Every order retries, 10x load, cluster down: D/d:84-88
 5. Circuit breaker short-circuits with cached or default results: D/d:91
 
-## 熔断器与风暴模拟器 (annotated-code)
+## 熔断器与风暴模拟器
 
-原始区块：Circuit breaker and storm simulator (annotated-code, 11 lines)
+上游区块：Circuit breaker and storm simulator (annotated-code, 11 lines)
 - CircuitBreaker starts BreakerState.CLOSED: D/c:64-69
 - allow() returns False while OPEN inside cooldown: D/c:79-85
 - record(ok) opens when error rate > failure_threshold: D/c:87-98
@@ -75,20 +76,20 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - simulate_retry_storm(200, use_breaker=True, seed=0): D/c:168
 - returns total_calls, successes, short_circuits: D/c:115, 138
 
-## 默认值与数字 (defaults)
+## 默认值与数字
 
-原始区块：Defaults and numbers (defaults, 7)
+上游区块：Defaults and numbers (defaults, 7)
 - failure_threshold 0.5: D/c:66
 - window_size 20: D/c:67
 - open_cooldown_s 0.5, then HALF_OPEN: D/c:68, 81-82
 - Production open threshold 5-10%: D/d:173
-- CI gate >=5% of traces: B/d:112
+- Compare a 5% alert threshold on retained and total requests: B/d:108-115, 132
 - ~1000 traces per audit: D/d:117
 - Debate N=3, R=2 due to cost: A/d:30
 
-## PVE：prompt、验证器、执行器 (architecture)
+## PVE：prompt、验证器、执行器
 
-原始区块：PVE: Prompt-Validator-Executor (architecture, 6 nodes, 6 edges)
+上游区块：PVE: Prompt-Validator-Executor (architecture, 6 nodes, 6 edges)
 - User message, source user_message: C/c:63, 127
 - Retrieved content web, memory: C/d:29, C/c:144, 154
 - Main model proposes ToolCall: C/d:55, C/c:41-45
@@ -96,9 +97,9 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - Executor runs approved call: C/d:77, C/c:74-82
 - Refusal, "try a different approach": C/d:57
 
-## 辩论拓扑 (comparison)
+## 辩论拓扑
 
-原始区块：Debate topologies (comparison, 6)
+上游区块：Debate topologies (comparison, 6)
 - Full mesh every peer, star spokes read only the hub: A/d:112-114
 - N=5, R=3 proposals, 15 for both: A/d:40-41
 - N=5, R=3 critique ops, 60 full mesh vs 12 star: A/d:40-41
@@ -106,9 +107,9 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - Required disagreement rounds, rotate or use multiple hubs: A/d:64-65
 - full_mesh_round, sparse_star_round: A/c:32, 43
 
-## agent 轨迹调试器 (task-table)
+## agent 轨迹调试器
 
-原始区块：Agent Trace Debugger (task-table, 6)
+上游区块：Agent Trace Debugger (task-table, 6)
 - --init: P/README.md:12
 - --stage 1 --strict: P/README.md:13
 - node cli.ts --input ... --baseline ... --json trace.json: P/README.md:21, 33
@@ -116,9 +117,9 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - parseTrace, validateTree, unionDuration, analyze, render: P/API.md:12-16
 - wall_time_delta_ms, token_delta, error_delta: P/solution/cli.ts:30-34
 
-## 轨迹调试器错误 (troubleshooting)
+## 轨迹调试器错误
 
-原始区块：Trace debugger errors (troubleshooting, 7)
+上游区块：Trace debugger errors (troubleshooting, 7)
 - invalid JSON line: P/solution/main.ts:27. Blank lines count in numbering: P/stages/01-parse/docs/en.md:13
 - invalid span line, end < start, tokens < 0, ok/error status, finite times: P/solution/main.ts:29-40
 - duplicate span id: P/solution/main.ts:46
@@ -127,11 +128,12 @@ Abbreviations: A = phases/14-agent-engineering/25-multi-agent-debate, B = phases
 - child outside parent: P/solution/main.ts:59-60. Normalize cross-machine clocks: P/README.md:46
 - format must be jsonl or otlp: P/solution/cli.ts:18-19
 
-## 问答 (qa)
+## 问答
 
-原始区块：Questions (qa, 5)
-- Tagging only crashes, valid-looking output: B/d:72
-- Guardrails at the end only, model already touched the world: C/d:64
+上游区块：Questions (qa, 6)
+- Selective retention, 10 errors and 99 successes, 1% versus 9.17%: B/d:108-115
+- Random sample of draft-only requests and separate unknowns: B/d:119-121
+- Permission check before writing: B/d:69, 102
 - Slow-failure proxies, agreement rate, retry rate, output-length distribution: D/d:138
 - Union of child intervals, parallel children overlap: P/project.json:87
 - 100 ms wall time while tokens rise by 200: P/README.md:38

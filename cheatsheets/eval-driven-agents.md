@@ -2,10 +2,10 @@
 id: eval-driven-agents
 title: 评估驱动的 Agent 开发
 code: ED
-subtitle: 运行评估用例、把关合并、按量规评审，并把关 prompt 与报告变更。使用 Python 标准库。
+subtitle: 按用例 ID 比较版本，核对必须完成的动作，再用人工判定校准评委。
 hue: 140
 sources: phases/14-agent-engineering/30-eval-driven-agent-development, phases/14-agent-engineering/38-verification-gates, phases/14-agent-engineering/39-reviewer-agent, projects/prompt-regression-tester, projects/report-judge
-source_hash: 2c31de1478efc81e
+source_hash: 704e7227cce059d4
 ---
 
 ## 从构建到签核
@@ -34,20 +34,20 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/zh.md
 
 | 比较项 | 静态基准 | 自定义离线评估 | 在线评估 |
 |---|---|---|---|
-| 示例 | SWE-bench Verified、GAIA、BFCL V4 | LLM 评委、执行、轨迹 | 会话重放、护栏告警 |
-| 用途 | 跨模型比较 | 你的产品形态 | 生产行为 |
-| 测量 | 通用能力 | 适合产品的正确补丁 | 每步成本与延迟 |
-| 注意 | 污染、32.67% 泄漏 | 评委也会产生幻觉 | 每次失败都对应一个新用例 |
+| 示例 | SWE-bench Verified、GAIA、BFCL V4 | 草稿回执、主题核对 | 线上请求抽样 |
+| 用途 | 跨模型比较 | 决定是否发布 | 测量失败频率 |
+| 测量 | 任务表现 | 逐用例比较结果变化 | 任务结果、成本和延迟 |
+| 注意 | 与训练数据重叠 | 用例或回执缺失 | 抽样偏差 |
 
 ## 评估器与优化器循环
 type: flow
 from: phases/14-agent-engineering/30-eval-driven-agent-development/code/main.py, phases/14-agent-engineering/30-eval-driven-agent-development/docs/zh.md
 
-1. **提议者**：`case.proposer(feedback)` 产生候选结果。
+1. **提议者**：`case.proposer(feedback)` 生成候选草稿。
 2. **评委**：`case.judge(candidate)` 返回是否通过及原因。
-3. **改进**：原因成为下一轮反馈。
-4. **停止**：达到 `max_rounds` 后，用例判失败。
-5. **CI 门槛**：`ci_gate` 阻止超过阈值的回归。
+3. **改进**：根据判定理由修改尚未发送的草稿。
+4. **停止**：通过就停止，最多做 `max_rounds` 轮。
+5. **CI 门槛**：必过项失败或总通过率跌幅超阈值时，`ci_gate` 阻止发布。
 
 ## 运行课程与项目
 type: command-table
@@ -104,7 +104,7 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/code/main.py,
 | 设置 | 默认值 | 说明 |
 |---|---|---|
 | `max_rounds` | 3 | 每个用例的评估与优化轮数 |
-| `regression_threshold` | 0.05 | 超过时 `ci_gate` 阻断 |
+| `regression_threshold` | 0.05 | 通过率最多下降 5 个百分点 |
 | `COVERAGE_FLOOR_DEFAULT` | 0.80 | 低于则阻断 |
 | `COVERAGE_REGRESSION_DELTA` | 0.01 | 比上次合并下降更多则阻断 |
 | `release_gate` `min_pass` | 1.0 | [0,1] 内的通过比例 |
@@ -149,10 +149,10 @@ from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/zh.md, p
 
 | 现象 | 原因 | 修正 |
 |---|---|---|
-| 评估分数无法解读 | 没有基线 | 保存最近已知正常的基线 |
-| 评委放行错误输出 | LLM 评委缺少外部依据 | 用外部工具为评委提供依据 |
-| 评估通过，生产失败 | 对评估过拟合 | 轮换用例 |
-| CI 误报 | 用例不稳定、不确定 | 固定种子，保存状态快照 |
+| 总分相同，却多了一种失败 | 有一题改对，抵消了另一题改错 | 按用例 ID 比对 |
+| 评委放行了不合格的草稿 | 整体一致率掩盖漏报 | 单独统计被人工拒绝却被评委接受的比例 |
+| 测试通过，生产仍有失败 | 缺少前几轮上下文 | 重放前几轮对话 |
+| 同一用例结果波动 | 初始状态不一致 | 保存输入和工具返回 |
 | `refused to start: VERIFY_OVERRIDE_SECRET is unset` | 没有覆盖密钥 | 设置环境变量；演示可设 `VERIFY_DEMO_MODE=1` |
 | `recording does not match cases` | 录制后用例列表变化 | 重新录制 |
 | `model/settings changed; explicitly allow this experiment` | 基线与候选配置不同 | 传入 `--allow-configuration-change` |
@@ -173,7 +173,7 @@ type: tips
 from: phases/14-agent-engineering/30-eval-driven-agent-development/docs/zh.md, phases/14-agent-engineering/38-verification-gates/docs/zh.md, phases/14-agent-engineering/39-reviewer-agent/docs/zh.md
 
 - 将评估与代码放在一起。每个 PR 都在 CI 中运行。
-- 将每条护栏与每条习得规则映射到评估用例。
+- 每个失败例配一个应通过的对照例。
 - 每个任务向 `outputs/verification/<task_id>.json` 写一份报告。
 - 仅在发布分支使用 `--strict`。它不是全局默认值。
 - 每次 prompt 变更后，在 10-20 个任务的校准集上运行评审者。

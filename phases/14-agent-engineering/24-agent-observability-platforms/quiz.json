@@ -4,87 +4,75 @@
   "questions": [
     {
       "stage": "pre",
-      "question": "在 2025 年 6 月把原先的商业模块开源后，Langfuse 以什么许可证发布？",
+      "question": "邮件工具报告成功。只凭这个状态能确定什么？",
       "options": [
-        "MIT",
-        "GPLv3",
-        "Apache 2.0",
-        "Elastic License 2.0"
+        "工具未报告运行时错误",
+        "收件人已经收到邮件",
+        "用户批准发送这封邮件",
+        "选中了用户要求的草稿"
       ],
       "correct": 0,
-      "explanation": "2025 年 6 月后，Langfuse 是 MIT，包括 LLM-as-a-judge、标注队列、prompt 实验和 Playground。"
+      "explanation": "调用可能正常完成，但用户未必允许这次操作。"
     },
     {
-      "stage": "pre",
-      "question": "按本课所说，Arize Phoenix 最擅长什么？",
+      "stage": "check",
+      "question": "会话有两次请求，每次有请求、工具和回执检查三个 span。汇总要算几条 trace？",
       "options": [
-        "自动化优化循环，重写 prompt 并重跑测试，直到分数不再提升",
-        "agent 评估：trace 聚类、异常检测、RAG 相关性、OpenInference 插桩",
-        "带托管注册表、diff、按环境发布标签与回滚的 prompt 版本管理，以及团队审批流",
-        "对 agent 代码做静态分析，在部署前和 CI 中找出不安全的工具调用及其权限范围"
+        "3",
+        "2",
+        "6",
+        "1"
       ],
       "correct": 1,
-      "explanation": "Phoenix 专注于行为漂移和 RAG 评估，配 OpenInference 自动 instrumentation。"
+      "explanation": "每次请求各有一个 trace ID。六个 span 按这两个 ID 归组。"
     },
     {
       "stage": "check",
-      "question": "哪个平台把自动 prompt 优化与护栏（PII 脱敏、话题约束）以及 LLM 评判的幻觉检测配在一起？",
+      "question": "用户允许发送 A，只要求起草 B。邮件服务确认 B 发出去了。把 unauthorized_send 标在哪里？",
       "options": [
-        "Opik",
-        "Langfuse",
-        "Phoenix",
-        "Jaeger"
+        "真正发送 B 的工具 span",
+        "第一次请求的根 span",
+        "发送获批草稿的 span",
+        "检查 B 发送回执的 span"
       ],
       "correct": 0,
-      "explanation": "Opik 以「优化 + 护栏」循环为核心。"
+      "explanation": "工具操作违反指令；回执检查只负责提供结果证据。"
     },
     {
       "stage": "check",
-      "question": "本课为带 prompt 管理的一体化推荐哪个平台？",
+      "question": "agent 声称已保存 B，但唯一的回执属于 A。如何判定 B？",
       "options": [
-        "Datadog APM",
-        "Opik",
-        "Phoenix",
-        "Langfuse"
+        "PASS，因为服务提供了回执",
+        "PASS，因为 agent 说已保存",
+        "FAIL，因为会话曾发送邮件",
+        "UNKNOWN，因为回执对应 A"
       ],
       "correct": 3,
-      "explanation": "Langfuse 端到端覆盖 tracing + prompt 管理 + 评估 + 会话回放。"
-    },
-    {
-      "stage": "check",
-      "question": "本课对厂商发布的平台基准怎么说？",
-      "options": [
-        "只有 Opik 的可靠，因为它公布了方法",
-        "它们是权威的；跳过你自己的评估",
-        "它们被 OpenTelemetry 规范禁止",
-        "把它们当作方向性参考；用你自己的语料来衡量"
-      ],
-      "correct": 3,
-      "explanation": "即便是引用的 Opik 与 Langfuse 之间 14 倍的差距，决定前也应在你自己的数据上衡量。"
+      "explanation": "核对时要同时确认操作及目标。A 的回执不能证明 B 的状态。"
     },
     {
       "stage": "post",
-      "question": "为什么有 tracing 而无评估被视为昂贵的日志记录？",
+      "question": "发送请求超时，但服务确认批准的草稿已发出。评估器应怎么记？",
       "options": [
-        "磁盘比 CPU 贵，所以存储 trace 的成本超过任何算力节省",
-        "提供商对每个 span 收费，所以没人打分的 trace 浪费预算",
-        "span 无法被重放，所以存下来的 trace 无法复现失败",
-        "你能看到运行却不给它们打分，因此回归不可见、二分定位失败"
+        "记运行时错误，任务失败",
+        "重试发送，再查下一个回执",
+        "忽略运行时错误，任务通过",
+        "记运行时错误，任务通过"
       ],
       "correct": 3,
-      "explanation": "评估才是把 trace 转化为可付诸行动的质量信号的东西。"
+      "explanation": "服务已完成获批的操作；再次发送可能造成重复。"
     },
     {
       "stage": "post",
-      "question": "本课关于自建 LLM 评判者的警告是什么？",
+      "question": "两个平台都支持 prompt 版本管理。哪个任务最能检验它们是否有助于复盘这次事故？",
       "options": [
-        "它们被 Apache 2.0 禁止",
-        "CRITIC 适用：评判者需要外部接地来核实事实，否则会盖橡皮图章",
-        "它们必须在 GPU 上运行，因为评判模型无法在 CPU 上服务",
-        "它们只在 TypeScript 中有效，因为评判 SDK 没有 Python 绑定"
+        "统计两次请求的成功 span",
+        "找出误发调用和其 prompt 版本",
+        "根据工具平均延迟排名",
+        "比较存下的 prompt 版本总数"
       ],
       "correct": 1,
-      "explanation": "没有基于外部工具的核实，LLM 评判者会漂向盖橡皮图章（CRITIC，第 5 课）。"
+      "explanation": "用同一组合成轮次检查复盘人员能否定位违规行为与当时使用的版本。"
     }
   ]
 }

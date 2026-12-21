@@ -17,79 +17,79 @@
     </style>
   </defs>
 
-  <text x="480" y="26" text-anchor="middle" class="title">评估驱动开发：三层评估与评估器优化器循环</text>
+  <text x="480" y="26" text-anchor="middle" class="title">评估 agent 的三种方式</text>
 
   <rect x="40" y="50" width="290" height="220" class="bench"/>
-  <text x="185" y="72" text-anchor="middle" class="head">1. 静态基准</text>
-  <text x="60" y="96" class="small">跨模型比较 + 回归门禁</text>
+  <text x="185" y="72" text-anchor="middle" class="head">1. 公开基准</text>
+  <text x="60" y="96" class="small">在同一任务上比较模型</text>
   <rect x="60" y="108" width="250" height="30" class="box"/>
   <text x="78" y="128" class="step">SWE-bench Verified（代码）</text>
   <rect x="60" y="140" width="250" height="30" class="box"/>
-  <text x="78" y="160" class="step">WebArena / OSWorld（网页/桌面）</text>
+  <text x="78" y="160" class="step">WebArena 与 OSWorld</text>
   <rect x="60" y="172" width="250" height="30" class="box"/>
-  <text x="78" y="192" class="step">GAIA（通用能力）</text>
+  <text x="78" y="192" class="step">GAIA（通用任务）</text>
   <rect x="60" y="204" width="250" height="30" class="box"/>
   <text x="78" y="224" class="step">BFCL V4（工具使用）</text>
   <rect x="60" y="236" width="250" height="28" class="box"/>
-  <text x="78" y="254" class="step">污染：始终报告并审计</text>
+  <text x="78" y="254" class="step">检查训练数据重叠</text>
 
   <rect x="340" y="50" width="290" height="220" class="custom"/>
   <text x="485" y="72" text-anchor="middle" class="head">2. 自定义离线评估</text>
-  <text x="360" y="96" class="small">匹配你的产品形态</text>
+  <text x="360" y="96" class="small">回放同一初始状态</text>
   <rect x="360" y="108" width="250" height="30" class="box"/>
-  <text x="378" y="128" class="step">LLM 评审（Langfuse、Phoenix、Opik）</text>
+  <text x="378" y="128" class="step">检查邮件标题</text>
   <rect x="360" y="140" width="250" height="30" class="box"/>
-  <text x="378" y="160" class="step">基于执行（运行补丁，检查测试）</text>
+  <text x="378" y="160" class="step">核对草稿 B 的回执</text>
   <rect x="360" y="172" width="250" height="30" class="box"/>
-  <text x="378" y="192" class="step">基于轨迹（OSWorld-Human）</text>
+  <text x="378" y="192" class="step">保留关于 A 的前一轮</text>
   <rect x="360" y="204" width="250" height="30" class="box"/>
-  <text x="378" y="224" class="step">固定种子、保存状态快照</text>
+  <text x="378" y="224" class="step">增加新会话对照</text>
   <rect x="360" y="236" width="250" height="28" class="box"/>
-  <text x="378" y="254" class="step">评估代码与产品代码相邻</text>
+  <text x="378" y="254" class="step">评估用例随代码维护</text>
 
   <rect x="640" y="50" width="290" height="220" class="online"/>
-  <text x="785" y="72" text-anchor="middle" class="head">3. 线上评估（生产）</text>
-  <text x="660" y="96" class="small">持续采样，并清除 PII</text>
+  <text x="785" y="72" text-anchor="middle" class="head">3. 线上评估</text>
+  <text x="660" y="96" class="small">持续抽样，脱敏</text>
   <rect x="660" y="108" width="250" height="30" class="box"/>
-  <text x="678" y="128" class="step">会话重放（Langfuse）</text>
+  <text x="678" y="128" class="step">选择符合条件的请求</text>
   <rect x="660" y="140" width="250" height="30" class="box"/>
-  <text x="678" y="160" class="step">护栏触发告警</text>
+  <text x="678" y="160" class="step">触发护栏时告警</text>
   <rect x="660" y="172" width="250" height="30" class="box"/>
-  <text x="678" y="192" class="step">逐步追踪成本与延迟</text>
+  <text x="678" y="192" class="step">逐步记录成本和延迟</text>
   <rect x="660" y="204" width="250" height="30" class="box"/>
-  <text x="678" y="224" class="step">失败标记（第 26 课）</text>
+  <text x="678" y="224" class="step">标记失效模式（第 26 课）</text>
   <rect x="660" y="236" width="250" height="28" class="box"/>
-  <text x="678" y="254" class="step">反馈到自定义用例</text>
+  <text x="678" y="254" class="step">增加一个回归用例</text>
 
   <rect x="40" y="290" width="880" height="220" class="loop"/>
-  <text x="480" y="312" text-anchor="middle" class="head">评估器优化器循环（Anthropic，通用化 Self-Refine）</text>
+  <text x="480" y="312" text-anchor="middle" class="head">发送前修改邮件标题</text>
 
   <rect x="60" y="328" width="200" height="50" class="box"/>
-  <text x="160" y="352" text-anchor="middle" class="step">提议器</text>
-  <text x="160" y="368" text-anchor="middle" class="small">输出候选方案</text>
+  <text x="160" y="352" text-anchor="middle" class="step">生成器</text>
+  <text x="160" y="368" text-anchor="middle" class="small">拟一个标题</text>
 
   <rect x="300" y="328" width="200" height="50" class="box"/>
   <text x="400" y="352" text-anchor="middle" class="step">评估器</text>
-  <text x="400" y="368" text-anchor="middle" class="small">判断通过或失败并说明原因</text>
+  <text x="400" y="368" text-anchor="middle" class="small">判定通过或失败，并给原因</text>
 
   <rect x="540" y="328" width="200" height="50" class="box"/>
-  <text x="640" y="352" text-anchor="middle" class="step">改进</text>
-  <text x="640" y="368" text-anchor="middle" class="small">将反馈返回提议器</text>
+  <text x="640" y="352" text-anchor="middle" class="step">再试一次</text>
+  <text x="640" y="368" text-anchor="middle" class="small">把反馈交给生成器</text>
 
   <rect x="780" y="328" width="130" height="50" class="box"/>
-  <text x="845" y="358" text-anchor="middle" class="step">通过后交付</text>
+  <text x="845" y="358" text-anchor="middle" class="step">接受草稿</text>
 
   <line x1="260" y1="353" x2="300" y2="353" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="500" y1="353" x2="540" y2="353" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="500" y1="353" x2="780" y2="353" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="640" y1="378" x2="160" y2="378" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M400 328 V320 H845 V328" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M640 378 V389 H160 V378" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <rect x="60" y="398" width="840" height="30" class="box"/>
-  <text x="78" y="418" class="step">2026 最佳实践：评估纳入 CI；相对基线退化 &gt;=5% 时阻止合并</text>
+  <text x="78" y="418" class="step">按用例 ID 配对；必过项失败则阻断发布。</text>
   <rect x="60" y="432" width="840" height="30" class="box"/>
-  <text x="78" y="452" class="step">每道护栏对应一个用例；每条经验规则对应一个失败用例</text>
+  <text x="78" y="452" class="step">示例要求全量通过率下降不超过五个百分点。</text>
   <rect x="60" y="466" width="840" height="30" class="box"/>
-  <text x="78" y="486" class="step">LLM 评审通过 CRITIC（外部工具）取得依据，避免评审幻觉</text>
+  <text x="78" y="486" class="step">按授权范围核对该草稿实际是否发送。</text>
 
-  <text x="480" y="540" text-anchor="middle" class="caption">评估不是最后一步，而是驱动阶段 14 每项选择的外循环。</text>
+  <text x="480" y="540" text-anchor="middle" class="caption">起草 B 时沿用工单号；发送授权仅适用于 A。</text>
 </svg>
