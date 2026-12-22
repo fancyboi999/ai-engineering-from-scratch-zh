@@ -328,7 +328,7 @@ function evidenceHtml(item, built) {
     const anchor = header.lines ? `#L${header.lines.replace('-', '-L')}` : '';
     const source = `<a href="${REPO}/blob/main/${header.source}${anchor}">${escapeHtml(header.source)}${header.lines ? `，行号 ${escapeHtml(header.lines)}` : ''}</a>`;
     const wrap = evidence.listing.split('\n').some(line => line.length > 160) ? ' iv-ev-wrap' : '';
-    return `<section class="iv-ev${wrap}" data-step="${index + 1}" aria-labelledby="ev-${index + 1}"><div class="iv-ev-head"><span class="iv-ev-n">${index + 1}<span>/${total}</span></span><div><h3 id="ev-${index + 1}">${escapeHtml(entry.label)}</h3><p class="iv-ev-note">${escapeHtml(localizedDisplayText(header.note))}</p></div></div>${renderCode(evidence.listing, header.lang, { label: `evidence/${entry.name}` })}<p class="iv-ev-src">来源：${source}</p></section>`;
+    return `<section class="iv-ev${wrap}" data-step="${index + 1}" aria-labelledby="ev-${index + 1}"><div class="iv-ev-head"><span class="iv-ev-n">${index + 1}<span>/${total}</span></span><div><h3 id="ev-${index + 1}">${inline(entry.label, item.file, built.root)}</h3><p class="iv-ev-note">${escapeHtml(localizedDisplayText(header.note))}</p></div></div>${renderCode(evidence.listing, header.lang, { label: `evidence/${entry.name}` })}<p class="iv-ev-src">来源：${source}</p></section>`;
   }).join('') + (total > 1 ? `<div class="iv-ev-next" data-ev-controls hidden><button class="iv-btn" type="button" data-ev-next>查看第 2/${total} 份证据</button><button class="iv-btn iv-btn-quiet" type="button" data-ev-all>显示全部</button></div>` : '');
 }
 

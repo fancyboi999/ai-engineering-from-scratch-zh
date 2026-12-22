@@ -81,6 +81,7 @@ test('a scenario page holds every evidence listing in order, each a step for the
     });
     assert.match(html, /data-ev-next/);
     assert.match(html, /<dl class="iv-spec">/);
+    for (const [, heading] of html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)) assert.doesNotMatch(heading, /`/, `${item.id}: literal backtick in "${heading}"`);
   }
 });
 

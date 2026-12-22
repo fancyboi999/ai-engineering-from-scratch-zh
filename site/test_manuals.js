@@ -207,6 +207,26 @@ test('chapter links target the full manual part or reference with exactly one fr
   assert.doesNotMatch(html, /href="[^"]*#[^"]*#/);
 });
 
+test('section titles with inline code show no literal backtick in headings, part lists or navigation', () => {
+  const title = '# Run `kit/<name>` & check';
+  const manual = manuals.loadManual(fixture({
+    'manual.json': manifest({ status: 'ready' }),
+    'README.md': '# Demo manual\n',
+    'sections/1-1-intro.md': SECTION.replace('# What demo is for', title),
+  }).dir);
+  const out = tempDir('manual-code-titles-');
+  manuals.writeWeb([manual], out, { only: manual.id });
+  const slug = 'manual/manual-demo-101/intro.html';
+  for (const file of ['manual-demo-101.html', 'manual-demo-101-print.html', slug]) {
+    const html = fs.readFileSync(path.join(out, file), 'utf8');
+    assert.doesNotMatch(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ''), /`kit/, file);
+    assert.ok(html.includes('Run <code>kit/<wbr>&lt;name&gt;</code> &amp; check'), file);
+  }
+  const section = fs.readFileSync(path.join(out, slug), 'utf8');
+  assert.match(section, /<title>Run kit\/&lt;name&gt; &amp; check · /);
+  assert.doesNotMatch(section.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1], /`/);
+});
+
 test('chapter fragment links remain in the current document and assets load at the site root', () => {
   const manual = manuals.loadManual(fixture({ 'manual.json': manifest({ status: 'ready' }), 'README.md': '# Demo manual\n' }).dir);
   const out = tempDir('manual-fragment-links-');
