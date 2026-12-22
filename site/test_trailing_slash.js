@@ -62,3 +62,12 @@ test('API and MCP addresses are not redirected', async () => {
     assert.equal((await request(path, { method })).location, undefined, path);
   }
 });
+
+test('HTML returned under /api/ resolves its assets and anchors against the canonical page', async () => {
+  for (const [path, page] of [['/api/v1/markdown?path=/about', '/about'], ['/api/v1/markdown', '/'], ['/api/markdown?path=/glossary/attention', '/']]) {
+    const { body } = await request(path);
+    assert.deepEqual(Array.from(body.matchAll(/<base href="([^"]*)">/g), match => match[1]), [page]);
+    assert.ok(body.indexOf('<base ') < body.search(/<(?:link|script)\b/), 'the base must precede every URL');
+  }
+  for (const page of ['/about', '/']) assert.doesNotMatch((await request(page)).body, /<base /);
+});
