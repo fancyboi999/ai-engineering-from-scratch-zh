@@ -578,8 +578,9 @@
       kept.push(html);
       return '\u0000' + (kept.length - 1) + '\u0000';
     }
-    text = text.replace(/`([^`]+)`/g, function (m, code) {
-      var escaped = escapeInline(code);
+    // 开头和结尾的反引号数量相同才算一段行内代码，内容因此可以包含反引号；两侧各去掉一个空格。
+    text = text.replace(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, function (m, ticks, code) {
+      var escaped = escapeInline(ticks.length > 1 ? code.replace(/^ ([\s\S]*) $/, '$1') : code);
       if (looksLikeMath(escaped)) return keep('<code class="math-tex" data-tex="' + escaped + '">' + escaped + '</code>');
       return keep('<code>' + escaped + '</code>');
     });

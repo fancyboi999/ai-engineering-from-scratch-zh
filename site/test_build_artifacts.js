@@ -215,6 +215,14 @@ test('课程元数据只在引言中生效，兼容中英文标点且不吞掉�
   assert.match(html, /<p class="drop-cap"><strong>警告：<\/strong> 不要跳过验证<\/p>/);
 });
 
+test('行内代码按成对的反引号数量匹配，内容可以包含反引号', () => {
+  const { parseMd } = require('./md-render');
+  assert.match(parseMd('按 `` Ctrl+` `` 切换终端'), /按 <code>Ctrl\+`<\/code> 切换终端/);
+  assert.match(parseMd('发送 `{"content": "```json"}`，继续'), /发送 <code>[^<]*```json[^<]*<\/code>，继续/);
+  assert.match(parseMd('围栏 ```` ```request ```` 结束'), /围栏 <code>```request<\/code> 结束/);
+  assert.match(parseMd('用 `a` 和 `b`'), /<code>a<\/code> 和 <code>b<\/code>/);
+});
+
 function loadMcpLabLogic() {
   const file = path.join(__dirname, 'figures-mcp.js');
   const source = fs.readFileSync(file, 'utf8');

@@ -16,7 +16,7 @@
 extractRequests(markdown:string):RequestStep[]
 ```
 
-只解析起始行恰为 ```request 的围栏，将其解析为 JSON。每个请求具有 id,method,path,status，以及可选的 body,assert,capture。方法为 GET/POST/PUT/PATCH/DELETE；path 以一个斜杠开头；预期状态为 100..599。Assert 将点分响应路径映射到预期 JSON 值。Capture 将变量名映射到 `{path,type:string|number|boolean}`。返回的 line 是从 1 开始的起始围栏行号。ID 必须唯一；最多 20 步。
+只解析起始行恰为 ```` ```request ```` 的围栏，将其解析为 JSON。每个请求具有 id,method,path,status，以及可选的 body,assert,capture。方法为 GET/POST/PUT/PATCH/DELETE；path 以一个斜杠开头；预期状态为 100..599。Assert 将点分响应路径映射到预期 JSON 值。Capture 将变量名映射到 `{path,type:string|number|boolean}`。返回的 line 是从 1 开始的起始围栏行号。ID 必须唯一；最多 20 步。
 
 初始工作区包含公开类型、函数桩、CLI 和原创输入 fixture。修改 `main.ts`；CLI 已提供。阶段累积推进，不替换先前实现。测试导入 `PROJECT_WORKSPACE` 选定的学习者工作区。
 
