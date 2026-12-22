@@ -288,6 +288,15 @@ test('the catalog shows planned programs without counting them as available trac
   assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
 });
 
+test('the catalog states the latest verification date of the available programs', () => {
+  const certifications = require('./build').certificationCatalog(require('./build').parseCertifications());
+  const latest = certifications.programs.filter(program => certifications.tracks.some(track => track.programId === program.id))
+    .map(program => program.lastVerified).sort().pop();
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const shown = new Date(latest).toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+  assert.ok(tab.el('certProgramMeta').innerHTML.includes('核验于 ' + shown));
+});
+
 test('the lesson reader follows the shared foundation order without an exam track', () => {
   const program = { id: 'demo', sharedLessons: Array.from({ length: 10 },
     (_, i) => 'certifications/demo/lessons/10' + i + '-foundation') };

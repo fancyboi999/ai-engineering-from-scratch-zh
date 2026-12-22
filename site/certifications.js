@@ -312,7 +312,7 @@
 
   function latestVerified(list) {
     return list.map(function (program) {
-      return program.verifiedAt || program.last核验于 || program.updatedAt || '';
+      return program.lastVerified || '';
     }).filter(Boolean).sort().pop() || '';
   }
 
