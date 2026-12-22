@@ -795,6 +795,8 @@
   }
 
   function _onKeyDown(e) {
+    // 组字时的回车和上下键属于输入法。Safari 先发 compositionend 再发 keydown，只能靠 229 识别。
+    if (e.isComposing || e.keyCode === 229) return;
     var list  = _listEl();
     var items = list ? list.querySelectorAll('.cp-item') : [];
     var count = items.length;
