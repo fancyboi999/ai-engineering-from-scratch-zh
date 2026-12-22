@@ -44,11 +44,31 @@
         return m ? m[1] : '课程';
       }
 
+      // 代码围栏可以缩进（列表项内的代码）。开始行返回缩进、围栏长度和语言，不是围栏则返回 null。
+      function openFence(line) {
+        var match = line.match(/^([ \t]*)(`{3,})(\w*)[^`]*$/);
+        return match && { indent: match[1].length, length: match[2].length, lang: match[3] };
+      }
+
+      // 结束围栏不短于开始围栏，也不比它缩进更深，否则属于代码内容（嵌套示例）。
+      function closesFence(line, fence) {
+        var match = line.match(/^([ \t]*)(`{3,})\s*$/);
+        return Boolean(match) && match[1].length <= fence.indent && match[2].length >= fence.length;
+      }
+
+      // 去掉围栏自身的缩进，保留代码内部的相对缩进。
+      function fencedLine(line, fence) {
+        var i = 0;
+        while (i < fence.indent && (line.charAt(i) === ' ' || line.charAt(i) === '\t')) i++;
+        return line.slice(i);
+      }
+
       function parseMd(md, options) {
         var renderCode = options && options.renderCode || renderCodeBlock;
         var lines = md.split(/\r?\n/);
         var out = '';
-        var inCodeBlock = false;
+        var codeFence = null;
+        var codeInList = false;
         var codeLang = '';
         var codeLines = [];
         var inTable = false;
@@ -94,7 +114,7 @@
             : '';
           var h = '<' + tag + startAttributes + '>';
           for (var li = 0; li < listItems.length; li++) {
-            h += '<li>' + inlineFormat(listItems[li]) + '</li>';
+            h += '<li>' + inlineFormat(listItems[li].text) + listItems[li].blocks + '</li>';
           }
           h += '</' + tag + '>';
           listItems = [];
@@ -150,12 +170,12 @@
         for (var i = 0; i < lines.length; i++) {
           var line = lines[i];
 
-          if (inCodeBlock) {
-            if (line.match(/^```\s*$/)) {
-              inCodeBlock = false;
+          if (codeFence) {
+            if (closesFence(line, codeFence)) {
               var raw = codeLines.join('\n');
+              var block = '';
               if (codeLang === 'math') {
-                out += mathBlock(raw);
+                block = mathBlock(raw);
               } else if (codeLang === 'figure') {
                 // escapeAttr 而非 escapeHtml：写入 HTML 属性，含 " 会截断属性值
                 // （lesson.html 旧实现的潜在 bug，抽取时顺带修正——审查发现）
@@ -163,25 +183,28 @@
                 var figureBase = 'figure-' + figureName;
                 figureAnchors[figureBase] = (figureAnchors[figureBase] || 0) + 1;
                 var figureId = figureBase + (figureAnchors[figureBase] > 1 ? '-' + figureAnchors[figureBase] : '');
-                out += '<div class="lesson-figure" data-figure="' + escapeAttr(raw.trim()) + '" id="' + figureId + '"></div>';
+                block = '<div class="lesson-figure" data-figure="' + escapeAttr(raw.trim()) + '" id="' + figureId + '"></div>';
               } else if (codeLang === 'mermaid') {
                 mermaidBlocks++;
-                out += '<div class="mermaid-container">';
-                out += '<div class="mermaid-block" data-mermaid-index="' + mermaidBlocks + '">';
-                out += '<div class="mermaid-toolbar">';
-                out += '<button type="button" class="mermaid-btn mermaid-expand" data-mermaid-index="' + mermaidBlocks + '">放大</button>';
-                out += '</div>';
-                out += '<pre class="mermaid mermaid-source" id="mermaid-' + mermaidBlocks + '">' + escapeHtml(raw) + '</pre>';
-                out += '<div class="mermaid-render" id="mermaid-render-' + mermaidBlocks + '"></div>';
-                out += '</div>';
-                out += '</div>';
+                block += '<div class="mermaid-container">';
+                block += '<div class="mermaid-block" data-mermaid-index="' + mermaidBlocks + '">';
+                block += '<div class="mermaid-toolbar">';
+                block += '<button type="button" class="mermaid-btn mermaid-expand" data-mermaid-index="' + mermaidBlocks + '">放大</button>';
+                block += '</div>';
+                block += '<pre class="mermaid mermaid-source" id="mermaid-' + mermaidBlocks + '">' + escapeHtml(raw) + '</pre>';
+                block += '<div class="mermaid-render" id="mermaid-render-' + mermaidBlocks + '"></div>';
+                block += '</div>';
+                block += '</div>';
               } else {
-                out += renderCode(raw, codeLang);
+                block = renderCode(raw, codeLang);
               }
+              if (codeInList) listItems[listItems.length - 1].blocks += block;
+              else out += block;
+              codeFence = null;
               codeLines = [];
               codeLang = '';
             } else {
-              codeLines.push(line);
+              codeLines.push(fencedLine(line, codeFence));
             }
             continue;
           }
@@ -211,13 +234,14 @@
         continue;
       }
 
-          var codeStart = line.match(/^```(\w*)/);
-          if (codeStart) {
-            out += flushList();
+          codeFence = openFence(line);
+          if (codeFence) {
+            // 缩进的围栏归属当前列表项，列表不中断、编号不重置；顶格围栏仍会结束列表。
+            codeInList = inList && codeFence.indent > 0;
+            if (!codeInList) out += flushList();
             out += flushTable();
             out += flushBlockquote();
-            inCodeBlock = true;
-            codeLang = codeStart[1] || '';
+            codeLang = codeFence.lang;
             codeLines = [];
             continue;
           }
@@ -327,7 +351,7 @@
               inList = true;
               listType = 'ul';
             }
-            listItems.push(ulMatch[1]);
+            listItems.push({ text: ulMatch[1], blocks: '' });
             continue;
           }
 
@@ -341,14 +365,17 @@
               listType = 'ol';
               listStart = Number(olMatch[1]);
             }
-            listItems.push(olMatch[2]);
+            listItems.push({ text: olMatch[2], blocks: '' });
             continue;
           }
 
-          if (inList && listType === 'ol' && line.trim() === '') {
+          if (inList && line.trim() === '') {
             var nextListLine = i + 1;
             while (nextListLine < lines.length && lines[nextListLine].trim() === '') nextListLine++;
-            if (nextListLine < lines.length && /^\d+\.\s+.+/.test(lines[nextListLine])) continue;
+            var nextLine = nextListLine < lines.length ? lines[nextListLine] : '';
+            if (listType === 'ol' && /^\d+\.\s+.+/.test(nextLine)) continue;
+            var nextFence = openFence(nextLine);
+            if (nextFence && nextFence.indent > 0) continue;
           }
 
           if (inList) {
@@ -443,7 +470,7 @@
   function extractMath(md) {
     var found = [];
     var lines = md.split(/\r?\n/);
-    var inCode = false;
+    var fence = null;
     var mathFence = [];
     var mathStart = 0;
     var block = null;
@@ -458,23 +485,21 @@
         }
         continue;
       }
-      var fence = line.match(/^```(\w*)/);
       if (fence) {
-        if (inCode === 'math') found.push({ display: true, tex: mathFence.join('\n').trim(), line: mathStart });
-        if (inCode) {
-          inCode = false;
-        } else {
-          inCode = fence[1] || 'code';
-          mathFence = [];
-          mathStart = i + 1;
+        if (!closesFence(line, fence)) {
+          mathFence.push(fencedLine(line, fence));
+          continue;
         }
+        if (fence.lang === 'math') found.push({ display: true, tex: mathFence.join('\n').trim(), line: mathStart });
+        fence = null;
         continue;
       }
-      if (inCode === 'math') {
-        mathFence.push(line);
+      fence = openFence(line);
+      if (fence) {
+        mathFence = [];
+        mathStart = i + 1;
         continue;
       }
-      if (inCode) continue;
       if (line.trim() === '$$') {
         block = [];
         continue;
@@ -553,8 +578,9 @@
       kept.push(html);
       return '\u0000' + (kept.length - 1) + '\u0000';
     }
-    text = text.replace(/`([^`]+)`/g, function (m, code) {
-      var escaped = escapeInline(code);
+    // 开头和结尾的反引号数量相同才算一段行内代码，内容因此可以包含反引号；两侧各去掉一个空格。
+    text = text.replace(/(`+)(?!`)([\s\S]*?[^`])\1(?!`)/g, function (m, ticks, code) {
+      var escaped = escapeInline(ticks.length > 1 ? code.replace(/^ ([\s\S]*) $/, '$1') : code);
       if (looksLikeMath(escaped)) return keep('<code class="math-tex" data-tex="' + escaped + '">' + escaped + '</code>');
       return keep('<code>' + escaped + '</code>');
     });
@@ -657,11 +683,15 @@
 
       function sectionHeadings(markdown) {
         var headings = [];
-        var fenced = false;
+        var fence = null;
         var lines = String(markdown || '').split(/\r?\n/);
         for (var i = 0; i < lines.length; i++) {
-          if (/^\s*```/.test(lines[i])) { fenced = !fenced; continue; }
-          if (fenced) continue;
+          if (fence) {
+            if (closesFence(lines[i], fence)) fence = null;
+            continue;
+          }
+          fence = openFence(lines[i]);
+          if (fence) continue;
           var match = lines[i].match(/^##\s+(.+?)\s*$/);
           if (match) headings.push({ id: slugify(match[1]), text: match[1] });
         }
@@ -898,6 +928,69 @@
         return code;
       }
 
+  // ── 课程页标题上下的固定区块 ──────────────────────────────
+  // 静态页在构建时输出，运行时页面在渲染时输出，之后由 lesson.html 绑定交互；
+  // 首帧就占好位置，脚本就绪后正文不再下移。按钮在绑定前保持 disabled。
+  function lessonLocationHtml(phase, hasSections) {
+    if (!phase && !hasSections) return '';
+    return '<nav class="lesson-location" aria-label="课程导航" data-markdown-ignore>' +
+      (phase ? '<a href="/catalog.html?phase=' + encodeURIComponent(phase.id) + '">阶段 ' + String(phase.id).padStart(2, '0') + ' / ' + escapeHtml(phase.name) + '</a>' : '') +
+      (hasSections ? '<form class="lesson-jump"><select required aria-label="跳转到章节" disabled><option value="">本页目录</option></select><button type="submit" disabled>前往</button></form>' : '') +
+      '</nav>';
+  }
+
+  function lessonVideoHtml(video) {
+    if (!video || !video.r2) return '';
+    return '<div class="lesson-video-banner" data-markdown-ignore data-pagefind-ignore>' +
+      '<div class="lesson-video-header" id="lvHeader" role="button" tabindex="0" aria-expanded="true">' +
+        '<span class="lesson-video-icon">▶</span>' +
+        '<span class="lesson-video-label">视频讲解</span>' +
+        (video.bilibili
+          ? '<span class="lesson-video-sources">' +
+              '<button class="lesson-video-src-btn active" data-src="r2" disabled>高清</button>' +
+              '<button class="lesson-video-src-btn" data-src="bili" disabled>Bilibili</button>' +
+            '</span>'
+          : '') +
+        '<button class="lesson-video-toggle" id="lvToggle" disabled>收起</button>' +
+      '</div>' +
+      // preload="none" 仅显示外壳，不预下载。
+      '<div class="lesson-video-body open" id="lvBody"><video controls preload="none" playsinline src="' + escapeAttr(video.r2) + '"></video></div>' +
+    '</div>';
+  }
+
+  function lessonActionStatus(doneCount, quizPassed) {
+    return '已完成 ' + doneCount + '/5 个检查点 · 测验' + (quizPassed ? '已通过' : '尚未通过');
+  }
+
+  function lessonActionPanelHtml() {
+    return '<aside id="lessonActionPanel" class="lesson-action-panel is-collapsed" aria-labelledby="lessonActionTitle" data-markdown-ignore data-pagefind-ignore>' +
+      '<div class="lesson-action-head"><div><h2 class="lesson-action-title" id="lessonActionTitle">把这节课落实成行动</h2>' +
+      '<p class="lesson-action-intro">用这组步骤把阅读转成可核查的证据。每个检查点独立记录，不等同于测验正确率。</p></div>' +
+      '<div class="lesson-action-status" role="status" aria-live="polite">' + lessonActionStatus(0, false) + '</div>' +
+      '<div class="lesson-action-buttons">' +
+      '<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场</button>' +
+      '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails" disabled>展开清单</button></div></div>' +
+      '<div class="lesson-action-details" id="lessonActionDetails" hidden></div></aside>';
+  }
+
+  // 课程信息（类型、语言、前置要求、时间）归到一行，行动清单紧跟其后；没有课程信息时跟在标题后。
+  function withLessonActionPanel(html) {
+    var facts = [];
+    var at = -1;
+    var body = html.replace(/<div class="lesson-meta-tag">[\s\S]*?<\/div>/g, function (fact, offset) {
+      if (at < 0) at = offset;
+      facts.push(fact);
+      return '';
+    });
+    var meta = '';
+    if (facts.length) meta = '<div class="lesson-meta">' + facts.join('') + '</div>';
+    else {
+      var title = body.indexOf('</h1>');
+      at = title < 0 ? 0 : title + '</h1>'.length;
+    }
+    return body.slice(0, at) + meta + lessonActionPanelHtml() + body.slice(at);
+  }
+
   var MDRender = {
     parseMd: parseMd,
     headingIds: headingIds,
@@ -921,6 +1014,10 @@
     renderCodeBlock: renderCodeBlock,
     codeKey: codeKey,
     prerenderedCode: prerenderedCode,
+    lessonLocationHtml: lessonLocationHtml,
+    lessonVideoHtml: lessonVideoHtml,
+    lessonActionStatus: lessonActionStatus,
+    withLessonActionPanel: withLessonActionPanel,
     regexHighlighter: regexHighlighter,
     highlightSyntax: highlightSyntax,
     escapeHtml: escapeHtml,

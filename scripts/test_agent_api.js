@@ -50,6 +50,26 @@ test('catalog paginates stable unique paths and validates typed inputs', () => {
   for (const args of [{ q: [] }, { limit: 51 }, { limit: 0 }, { limit: 1.2 }, { offset: -1 }, { q: 'a'.repeat(201) }, { kind: 'unknown' }, { extra: 1 }, null]) assert.throws(() => search(args), InputError);
 });
 
+test('catalog answers Chinese questions by topic words and keeps every-word matching', () => {
+  const entry = (path, title, description) => ({ path, kind: 'lesson', title, description, url: '', sourceUrl: '', markdown: '' });
+  const entries = [
+    entry('phases/a/attention', '注意力机制', '从零实现'), entry('phases/a/backprop', '从零实现反向传播', '梯度'),
+    entry('phases/a/eval', '评估与测试 LLM 应用', '指标'), entry('phases/a/llm', 'LLM 流水线', '训练'), entry('phases/a/what', '什么是机器学习', '入门'),
+  ];
+  const found = args => search(args, entries).items.map(item => item.path.split('/').pop());
+  assert.deepEqual(found({ q: '注意力机制是什么' }), ['attention']);
+  assert.deepEqual(found({ q: '什么是反向传播？' }), ['backprop']);
+  assert.deepEqual(found({ q: '怎么评估大模型' }), ['eval'], 'both 评估 and 大模型 must match');
+  assert.deepEqual(found({ q: '什么是机器学习' }), ['what'], 'a literal match is returned unchanged');
+  assert.deepEqual(found({ q: '什么是' }), ['what']);
+  assert.deepEqual(found({ q: '如何' }), [], 'question words alone must not match everything');
+  assert.deepEqual(found({ q: 'what is llm' }), [], 'English queries keep literal every-word matching');
+  const page = search({ q: '从零实现是什么', limit: 1 }, entries);
+  assert.deepEqual([page.total, page.nextOffset], [2, 1]);
+  assert.deepEqual(search({ q: '从零实现是什么', limit: 1, offset: 1 }, entries).nextOffset, null);
+  for (const q of ['什么是反向传播', '注意力机制是什么']) assert.ok(search({ q }).total > 0, q);
+});
+
 test('resource returns exact source without permitting traversal or URL fetching', () => {
   const fs = require('node:fs');
   const entry = readResource('phases/00-setup-and-tooling/01-dev-environment');

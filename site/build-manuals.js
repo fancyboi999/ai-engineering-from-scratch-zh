@@ -730,7 +730,7 @@ function ditherHtml(seed, label, slim) {
 }
 
 function partHtml(part, kicker, band = '') {
-  return `<section class="m-part" id="${part.anchor}" data-accent="${part.accent}">${band}<div class="m-kicker m-part-kicker">${kicker}</div><h1 class="m-part-title">${escapeHtml(part.title)}</h1>${part.thesis ? `<p class="m-part-thesis">${escapeHtml(part.thesis)}</p>` : ''}<ol class="m-part-list">${part.sections.map(section => `<li><span class="m-kicker">${section.id}</span><a href="#${section.anchor}">${escapeHtml(section.title)}</a></li>`).join('')}</ol></section>`;
+  return `<section class="m-part" id="${part.anchor}" data-accent="${part.accent}">${band}<div class="m-kicker m-part-kicker">${kicker}</div><h1 class="m-part-title">${escapeHtml(part.title)}</h1>${part.thesis ? `<p class="m-part-thesis">${escapeHtml(part.thesis)}</p>` : ''}<ol class="m-part-list">${part.sections.map(section => `<li><span class="m-kicker">${section.id}</span><a href="#${section.anchor}">${titleHtml(section.title)}</a></li>`).join('')}</ol></section>`;
 }
 
 function printUrl(manual) { return `manual-${manual.id}-print.html`; }
@@ -845,6 +845,7 @@ ${main}
 <script src="${base}data.js"></script>
 <script src="${base}content-source.js"></script>
 <script src="${base}header.js?v=${HEADER_ASSET_VERSION}" defer></script>
+<script src="${base}search-terms.js" defer></script>
 <script src="${base}cmdpalette.js" defer></script>
 <script src="${base}code-copy.js?v=${CODE_COPY_VERSION}" defer></script>
 <script>${shared('dither.js')}</script>

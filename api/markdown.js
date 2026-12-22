@@ -25,6 +25,11 @@ function readSiteFile(relativePath) {
   return fs.readFileSync(path.join(SITE_ROOT, relativePath), 'utf8');
 }
 
+// 页面里的资源和链接是相对地址，直接访问 /api/ 时以规范页面为基准；用页面地址而不是 /，页内 #锚点 才能指到该页面。
+function withPageBase(html, pagePath) {
+  return /<base\s/i.test(html) ? html : html.replace(/<head[^>]*>/i, head => `${head}\n<base href="${pagePath}">`);
+}
+
 function createHandler({ readSite = readSiteFile, readHubPages = () => JSON.parse(readSite('hub-pages.json')) } = {}) {
   let hubs;
   return (req, res) => {
@@ -95,7 +100,8 @@ function createHandler({ readSite = readSiteFile, readHubPages = () => JSON.pars
       send(200, 'text/markdown', readSite(page.markdown));
       return;
     }
-    send(200, 'text/html', readSite(file));
+    const html = readSite(file);
+    send(200, 'text/html', /^\/api\//.test(req.url || '') ? withPageBase(html, requestPath) : html);
   } catch (_) {
     problem(503, 'Service Unavailable', 'content_unavailable', '页面内容暂不可用，请稍后重试。');
   }

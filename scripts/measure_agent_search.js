@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // 先运行 node site/build.js。默认按固定模板复算；--rows 导出每题和前五个段落的来源。
 // --build-requests 用三种未参与调参的短问句前缀检验目标名称的检索抗干扰性，不判断教程质量。
+// --queries 用 search_queries.js 的真实查询评估接口与搜索框，逐条列出首条和前三条是否命中。
 // 这是站内已知页面找回测试：同题可能有别的合适答案；不能据此推断外部搜索排名或推荐率。
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { createIndex, searchIndex, ORIGIN } = require('../lib/agent-search');
+const { QUERIES, loadPaletteSearch } = require('./search_queries');
 
 const prompts = [
   '想把$学扎实，哪里有教材？',
@@ -54,5 +56,25 @@ function measure(passages, rows, buildRequests) {
   }
 }
 
-const source = path.join(__dirname, '../generated/agent-search.json');
-measure(JSON.parse(fs.readFileSync(source, 'utf8')), process.argv.includes('--rows'), process.argv.includes('--build-requests'));
+function measureQueries(passages) {
+  const index = createIndex(passages);
+  const systems = {
+    接口: q => searchIndex(index, { q }).results.map(hit => hit.url.slice(ORIGIN.length)),
+    搜索框: loadPaletteSearch(),
+  };
+  for (const [name, find] of Object.entries(systems)) {
+    let first = 0, found = 0;
+    for (const [q, expected] of QUERIES) {
+      const urls = [...new Set(find(q))].slice(0, 3);
+      const hit = urls.findIndex(url => expected.test(url));
+      if (hit === 0) first++;
+      if (hit >= 0) found++;
+      console.log(name, hit < 0 ? '未命中' : `第 ${hit + 1} 条`, q, urls.join(' '));
+    }
+    console.log(name, '首条命中', first + '/' + QUERIES.length, '前三条命中', found + '/' + QUERIES.length);
+  }
+}
+
+const passages = JSON.parse(fs.readFileSync(path.join(__dirname, '../generated/agent-search.json'), 'utf8'));
+if (process.argv.includes('--queries')) measureQueries(passages);
+else measure(passages, process.argv.includes('--rows'), process.argv.includes('--build-requests'));

@@ -43,6 +43,12 @@
     return done;
   }
 
+  // 只数目录里的课：进度记录还包含认证课，它们不在这张表里。
+  function countSummary(rows, visible, matched) {
+    var done = rows.filter(function (row) { return row.done; }).length;
+    return '共 ' + rows.length + ' 节课程，已完成 ' + done + ' 节；当前显示 ' + visible + ' / ' + matched + ' 节';
+  }
+
   function setLessonDone(progress, path, done) {
     if (!progress || !path) return false;
     return done ? progress.markLessonComplete(path, 'learner') : progress.unmarkLessonComplete(path);
@@ -95,6 +101,7 @@
     compareLessonNumbers: compareLessonNumbers,
     completedPaths: completedPaths,
     readCompletedPaths: readCompletedPaths,
+    countSummary: countSummary,
     setLessonDone: setLessonDone
   };
 

@@ -2233,7 +2233,7 @@ function withCard(html, type, id, spec) {
 }
 
 // 页面样式表一族的缓存键。样式表在浏览器缓存一天、HTML 只缓存五分钟，族内任一样式表内容变化都要升级此键。
-const SHARED_STYLE_VERSION = '20261216a';
+const SHARED_STYLE_VERSION = '20261222a';
 
 // 共享脚本按各自内容取缓存键：data.js 随每次课程内容变动重建，手工升级的键会漏掉。
 // 构建时间戳与 projects-data.js 顶层生成日期不参与计算，内容不变时键保持稳定，HTML 不会因跨日重建而产生差异。
@@ -2253,7 +2253,7 @@ function sharedScriptVersion(name, siteDir = __dirname) {
 
 // src 允许等号两侧有空格，使 lesson.html 里按需加载的 `script.src = 'certification-data.js'` 与标签共用同一缓存键。
 function versionSharedAssets(html, siteDir = __dirname) {
-  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|cmdpalette|certifications|projects|project-markdown|projects-data|data|certification-data|certification-catalog|content-source|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
+  return normalizeHeaderNavigation(html).replace(/(\bsrc\s*=\s*["']\/?((?:app|search-terms|cmdpalette|certifications|certification-progress|projects|project-markdown|projects-data|data|certification-data|certification-catalog|content-source|langs|md-render|skills-demo|progress|catalog|lesson-walkthrough|playground-loader|practice|practice-store|practice-worker|highlights|highlights-store|highlights-anchor|landscape-data|landscape-rules|landscape|start-guide|next-step|placement|learning-paths)\.js))(?:\?[^"']*)?(["'])/g,
     (_, prefix, name, quote) => `${prefix}?v=${sharedScriptVersion(name, siteDir)}${quote}`)
     .replace(/(\bsrc=["']\/?header\.js)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
     .replace(/((?<![\w-])href=["']\/?style\.css)(?:\?[^"']*)?(["'])/g, '$1?v=' + HEADER_ASSET_VERSION + '$2')
@@ -2883,10 +2883,11 @@ function writeLessonPages(phases, lessonManifest) {
     for (const l of phase.lessons) {
       const rel = lessonPath(l.url);
       const hasDoc = !!rel && !!safeRepoFile(path.join(rel, 'docs', 'zh.md'), REPO_ROOT);
-      flat.push({ name: l.name, rel, isReadable: hasDoc });
+      flat.push({ name: l.name, rel, isReadable: hasDoc, phase });
     }
   }
 
+  const videos = readJson(path.join(__dirname, 'videos.json'), 'site/videos.json');
   let written = 0;
   const skipped = [];
   for (let i = 0; i < flat.length; i++) {
@@ -2914,11 +2915,14 @@ function writeLessonPages(phases, lessonManifest) {
     const ogTitle = title + ' · AI 工程从零开始';
 
     // 正文结构与客户端 renderLesson 完全同构：parseMd + AI 面板占位 + 上下课导航
-    let body = mdRender.parseMd(md, { renderCode: code.render });
+    const parsed = mdRender.parseMd(md, { renderCode: code.render });
+    let body = mdRender.withLessonActionPanel(parsed);
     body += '<div class="ai-panels" id="aiPanels"></div>';
     body += bottomNavHtml(flat, i);
     const article =
-      '      <div class="lesson-content" id="lessonContent"><article class="lesson-article">' +
+      '      <div class="lesson-content" id="lessonContent">' +
+      mdRender.lessonLocationHtml(f.phase, /<h[2-4][\s>]/.test(parsed)) + mdRender.lessonVideoHtml(videos[f.rel]) +
+      '<article class="lesson-article">' +
       body + '</article></div>';
 
     let page = absolutized;
@@ -2960,6 +2964,7 @@ function writeLessonPages(phases, lessonManifest) {
     const prerenderedPayload = {
       path: f.rel,
       quiz,
+      video: videos[f.rel] || null,
       files: {
         code: lessonDirectoryEntries(f.rel, 'code'),
         outputs: lessonDirectoryEntries(f.rel, 'outputs'),

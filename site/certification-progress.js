@@ -390,12 +390,31 @@
     return draft;
   }
 
+  function editedAt(draft, questionId) {
+    var time = isRecord(draft.editedAt) ? draft.editedAt[questionId] : 0;
+    return isFiniteNumber(time) ? time : 0;
+  }
+
+  // 同一场作答的两份草稿按题合并，后改的优先；清空的题保留为空数组，所以取消勾选不会被旧副本恢复。
+  function mergeDrafts(base, other) {
+    var merged = Object.assign({}, base, { answers: Object.assign({}, base.answers), editedAt: {} });
+    if (base.touched || other.touched) merged.touched = true;
+    Object.keys(other.answers).forEach(function (questionId) {
+      if (!base.answers[questionId] || editedAt(other, questionId) > editedAt(base, questionId)) merged.answers[questionId] = other.answers[questionId];
+    });
+    Object.keys(merged.answers).forEach(function (questionId) {
+      merged.editedAt[questionId] = Math.max(editedAt(base, questionId), editedAt(other, questionId));
+    });
+    return merged;
+  }
+
   function getDraft(id, version) {
     var key = assessmentKey(id, version);
     if (!key) return null;
     var volatileDraft = volatileState.drafts[key] || null;
     var stored = storedDraft(key, version);
     if (!volatileDraft || !isDraftShape(volatileDraft, version)) return stored;
+    if (stored && stored.startedAt === volatileDraft.startedAt) return mergeDrafts(stored, volatileDraft);
     return stored && stored.startedAt > volatileDraft.startedAt ? stored : volatileDraft;
   }
 

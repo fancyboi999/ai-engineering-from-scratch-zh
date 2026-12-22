@@ -100,7 +100,6 @@ function createHandler({ manifest = readSite, render = renderCard } = {}) {
     try {
       if (!rendered.has(location)) {
         if (rendered.size >= RENDERED_LIMIT) rendered.delete(rendered.keys().next().value);
-        if (spec.image && spec.image !== "anatomy/inside-an-ai-agent-og.png") throw new Error("Unknown poster asset");
         rendered.set(location, spec.image ? readPoster(spec.image) : render(spec));
       }
     } catch (_) {

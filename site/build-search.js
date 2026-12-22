@@ -15,6 +15,8 @@ const SOURCES = [
   { type: 'Glossary', dir: 'hubs/glossary', url: name => `/glossary/${name}` },
   { type: 'Comparison', dir: 'hubs/compare', url: name => `/compare/${name}` },
   { type: 'How-to guide', dir: 'hubs/how-to', url: name => `/how-to/${name}` },
+  // hubs/index 里另有对比与指南的目录页，只列链接，不单独收录。
+  { type: 'Page', dir: 'hubs/index', only: ['free-credits'], url: name => `/${name}` },
 ];
 const DROP = /<(script|style|svg|textarea|nav|form|button|template|noscript)\b[\s\S]*?<\/\1>/gi;
 
@@ -37,6 +39,7 @@ function collectPages(siteDir = SITE) {
   const pages = [];
   for (const source of SOURCES) {
     for (const file of htmlFiles(path.join(siteDir, source.dir))) {
+      if (source.only && !source.only.includes(path.basename(file, '.html'))) continue;
       pages.push({ url: source.url(path.basename(file, '.html')), type: source.type, file });
     }
   }

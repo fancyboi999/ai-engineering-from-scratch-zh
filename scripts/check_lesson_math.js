@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const fs = require('node:fs');
 const path = require('node:path');
-const { extractMath } = require('../site/lesson-markdown');
+const { extractMath, parseMd } = require('../site/lesson-markdown');
 
 const root = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
@@ -29,7 +29,13 @@ for (const phase of fs.readdirSync(phasesDir).sort()) {
     const doc = path.join(phaseDir, lesson, 'docs', 'zh.md');
     if (!fs.existsSync(doc)) continue;
     docsScanned++;
-    for (const item of extractMath(fs.readFileSync(doc, 'utf8'))) {
+    const markdown = fs.readFileSync(doc, 'utf8');
+    // 渲染后仍可见的 $$ 说明块级定界符写进了行内，页面会原样显示它。
+    const visible = parseMd(markdown).replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, '');
+    for (const match of visible.matchAll(/.{0,20}\$\$.{0,20}/g)) {
+      failures.push(`${path.relative(root, doc)}: literal $$ in rendered text, use $...$ inline: ${match[0]}`);
+    }
+    for (const item of extractMath(markdown)) {
       count++;
       try {
         katex.renderToString(item.tex, { displayMode: item.display, throwOnError: true, strict: 'ignore' });

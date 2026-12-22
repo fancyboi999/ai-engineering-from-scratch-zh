@@ -114,6 +114,31 @@ test('an Escape that cancels IME composition leaves the palette open', () => {
   assert.equal(dialog.classList.contains('cp-open'), false);
 });
 
+test('Enter and arrows that belong to IME composition never leave the page', () => {
+  const { win, doc } = paletteHarness();
+  win.CmdPalette.open();
+  const result = doc.createElement('li');
+  result.setAttribute('data-href', '/lessons/x/');
+  result.scrollIntoView = () => {};
+  doc.getElementById('cpResults').querySelectorAll = () => [result];
+  win.location = { href: '/' };
+  const press = (key, fields) => {
+    const event = Object.assign(new Event('keydown', { cancelable: true }), { key }, fields);
+    doc.getElementById('cpInput').dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  // Safari 的 compositionend 早于 keydown：isComposing 已是 false，只剩 keyCode 229。
+  for (const fields of [{ isComposing: true }, { isComposing: false, keyCode: 229 }]) {
+    for (const key of ['ArrowDown', 'ArrowUp', 'Enter']) assert.equal(press(key, fields), false, key);
+    assert.equal(result.classList.contains('cp-item--active'), false);
+    assert.equal(win.location.href, '/');
+  }
+  assert.equal(press('ArrowDown'), true);
+  assert.equal(result.classList.contains('cp-item--active'), true);
+  press('Enter');
+  assert.equal(win.location.href, '/lessons/x/');
+});
+
 test('overlays close each other and the header steps aside for open popups', () => {
   const theme = read('theme-menu.js');
   assert.match(theme, /emit\('aifs:overlayopen', \{ source: 'theme-menu' \}\)/);

@@ -215,6 +215,14 @@ test('课程元数据只在引言中生效，兼容中英文标点且不吞掉�
   assert.match(html, /<p class="drop-cap"><strong>警告：<\/strong> 不要跳过验证<\/p>/);
 });
 
+test('行内代码按成对的反引号数量匹配，内容可以包含反引号', () => {
+  const { parseMd } = require('./md-render');
+  assert.match(parseMd('按 `` Ctrl+` `` 切换终端'), /按 <code>Ctrl\+`<\/code> 切换终端/);
+  assert.match(parseMd('发送 `{"content": "```json"}`，继续'), /发送 <code>[^<]*```json[^<]*<\/code>，继续/);
+  assert.match(parseMd('围栏 ```` ```request ```` 结束'), /围栏 <code>```request<\/code> 结束/);
+  assert.match(parseMd('用 `a` 和 `b`'), /<code>a<\/code> 和 <code>b<\/code>/);
+});
+
 function loadMcpLabLogic() {
   const file = path.join(__dirname, 'figures-mcp.js');
   const source = fs.readFileSync(file, 'utf8');
@@ -577,7 +585,7 @@ test('generated manual sections and the lesson reader load the current data bund
 });
 
 test('shared site asset families use the expected cache keys on every page', () => {
-  const release = '20261216a';
+  const release = '20261222a';
   const styleRelease = HEADER_ASSET_VERSION;
   const navigationRelease = HEADER_ASSET_VERSION;
   assert.match(navigationRelease, /^\d{8}[a-z]$/);
@@ -1722,11 +1730,12 @@ test('lesson pages hide the desktop sidebar on demand and remember the choice', 
   const attrs = {};
   const listeners = {};
   const sidebar = { inert: false, classList: { toggle(name, on) { on ? classes.add('sidebar:' + name) : classes.delete('sidebar:' + name); }, contains: name => classes.has('sidebar:' + name), remove: name => classes.delete('sidebar:' + name) }, contains: () => false };
-  const toggle = { setAttribute: (key, value) => { attrs[key] = value; }, addEventListener: (type, fn) => { listeners[type] = fn; }, contains: () => false };
+  let focused = 0;
+  const toggle = { setAttribute: (key, value) => { attrs[key] = value; }, addEventListener: (type, fn) => { listeners[type] = fn; }, contains: () => false, focus: () => { focused++; } };
   const media = { matches: true, addEventListener: (type, fn) => { listeners['media:' + type] = fn; } };
   const root = { classList: { toggle(name, on) { on ? classes.add(name) : classes.delete(name); } } };
   const make = () => vm.runInNewContext(script + '\ninitSidebarToggle;', {
-    document: { getElementById: id => (id === 'sidebarToggle' ? toggle : sidebar), documentElement: root, addEventListener() {} },
+    document: { getElementById: id => (id === 'sidebarToggle' ? toggle : sidebar), documentElement: root, addEventListener: (type, fn) => { listeners['document:' + type] = fn; } },
     window: { matchMedia: () => media, innerWidth: 1440 },
     localStorage: { getItem: key => (stored.has(key) ? stored.get(key) : null), setItem: (key, value) => stored.set(key, value) },
   });
@@ -1747,6 +1756,37 @@ test('lesson pages hide the desktop sidebar on demand and remember the choice', 
   listeners.click();
   assert.equal(classes.has('sidebar:open'), true);
   assert.equal(stored.get('aifs:lesson-sidebar-collapsed'), '1', 'the drawer does not change the desktop choice');
+
+  const drawer = () => ({ open: classes.has('sidebar:open'), inert: sidebar.inert, expanded: attrs['aria-expanded'] });
+  const press = key => {
+    const event = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    listeners['document:keydown'](event);
+    return event.defaultPrevented;
+  };
+  const OPEN = { open: true, inert: false, expanded: 'true' };
+  const CLOSED = { open: false, inert: true, expanded: 'false' };
+  assert.deepEqual(drawer(), OPEN);
+  assert.equal(press('Tab'), false);
+  assert.deepEqual(drawer(), OPEN);
+  assert.equal(press('Escape'), true);
+  assert.deepEqual(drawer(), CLOSED, 'a closed drawer cannot take keyboard focus');
+  assert.equal(focused, 1, 'Escape returns focus to the button that opened the drawer');
+  assert.equal(press('Escape'), false, 'Escape stays available to other panels while the drawer is closed');
+  listeners.click();
+  listeners['document:click']({ target: {} });
+  assert.deepEqual(drawer(), CLOSED);
+  assert.equal(focused, 1, 'a click elsewhere keeps its own focus');
+
+  listeners.click();
+  media.matches = true;
+  listeners['media:change']();
+  assert.equal(classes.has('sidebar-collapsed'), true, 'the desktop choice returns after leaving the narrow layout');
+  listeners.click();
+  assert.deepEqual(drawer(), { open: false, inert: false, expanded: 'true' });
+  assert.equal(press('Escape'), false, 'Escape does not hide the desktop sidebar');
+  media.matches = false;
+  listeners['media:change']();
+  assert.deepEqual(drawer(), CLOSED, 'the drawer starts closed after the breakpoint changes');
 });
 
 test('homepage uses consistent responsive grids for controls, routes, and curriculum rows', () => {
@@ -1986,8 +2026,7 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
   assert.doesNotMatch(lessonHtml, /data-correct=/);
   assert.match(lessonHtml, /在 Claude、Cursor、Codex、OpenClaw、Hermes/);
   assert.match(lessonHtml, /\/check-understanding/);
-  assert.match(lessonHtml, /把这节课落实成行动/);
-  assert.match(lessonHtml, /if \(article && !article\.querySelector\('#lessonActionPanel'\)\) renderLessonActionPanel\(article\)/);
+  assert.match(require('./md-render').withLessonActionPanel(''), /把这节课落实成行动/);
   assert.match(lessonHtml, /data-checkpoint="read"/);
   assert.match(lessonHtml, /data-checkpoint="built"/);
   assert.match(lessonHtml, /data-checkpoint="ran"/);
@@ -2038,7 +2077,13 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
     'the lesson must load the current content-addressed locale loader');
   assert.ok(lessonHtml.includes('<script src="progress.js?v=' + sharedScriptVersion('progress.js') + '"'));
   assert.match(fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8'), /providerBaseUrl \+ provider/);
-  assert.match(lessonHtml, /import\('https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@11/);
+  assert.match(lessonHtml, /mermaidPromise = import\(MERMAID_URL\)/);
+  const mermaidUrls = ['site/lesson.html', 'skills/lesson-screen/templates/frame.html'].map(name => (
+    fs.readFileSync(path.join(__dirname, '..', name), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@[^'"]+/g)
+  ));
+  assert.match(mermaidUrls[0][0], /mermaid@\d+\.\d+\.\d+\//, 'a floating major version can change every diagram without a commit');
+  assert.equal(mermaidUrls[0].length, 1, 'the version lives in one constant');
+  assert.deepEqual(mermaidUrls[1], mermaidUrls[0], 'lessons and lesson screens render with the same version');
 });
 
 test('MCP lesson labs override legacy figures with modern inspectable protocol outcomes', () => {
@@ -2926,10 +2971,12 @@ test('all shared headers render one complete menu before JavaScript runs', () =>
       .map(match => [new URL(match[1], 'https://aieng-zh.cn/' + file).href, match[2]]);
     assert.deepEqual(links, expected.map(([href, label]) => [new URL(href, 'https://aieng-zh.cn/').href, label]), file);
     assert.doesNotMatch(nav[1], /header-mobile-only/, file);
-    assert.equal((nav[1].match(/class="header-github"/g) || []).length, 1, file);
     assert.ok(html.includes('header.js?v=' + HEADER_ASSET_VERSION), file + ' has stale header.js');
     const shell = html.match(/<header\b[^>]*class="site-header"[^>]*>[\s\S]*?<\/header>/)[0];
     assert.equal((shell.match(/class="search-toggle"/g) || []).length, 1, file);
+    assert.equal((shell.match(/class="header-github"/g) || []).length, 1, file);
+    assert.equal((shell.match(/class="header-menu-toggle"/g) || []).length, 1, file);
+    assert.match(shell, /<script>[\s\S]*?header-pending[\s\S]*?<\/script>[\s\S]*?<nav class="header-nav"/, file);
     assert.match(shell, /<circle cx="11" cy="11" r="8"\/>/, file);
     assert.doesNotMatch(shell, /⌕/, file);
     assert.equal((shell.match(/id="themeToggle"/g) || []).length, 1, file);

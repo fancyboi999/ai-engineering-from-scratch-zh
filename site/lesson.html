@@ -30,11 +30,11 @@
   <link rel="canonical" href="https://aieng-zh.cn/lesson.html">
   <!-- AIFS:LESSON-SEO:END -->
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261216a">
-  <link rel="stylesheet" href="certifications.css?v=20261216a">
+  <link rel="stylesheet" href="style.css?v=20261222a">
+  <link rel="stylesheet" href="certifications.css?v=20261222a">
   <link rel="stylesheet" href="highlights.css?v=20261026a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261026a">
-  <link rel="stylesheet" href="code.css?v=20261106a">
+  <link rel="stylesheet" href="code.css?v=20261222a">
   <link rel="stylesheet" href="next-step.css?v=06128226a56b">
   <style>
     .scroll-progress {
@@ -3082,8 +3082,21 @@
       .lesson-playground-grip { display: none; }
     }
 
+    /* 没有脚本时这些控件不能用；阶段链接和视频本身仍可用。 */
+    @media (scripting: none) {
+      .lesson-jump,
+      .lesson-video-sources,
+      .lesson-video-toggle,
+      .lesson-action-panel { display: none; }
+    }
+
     @media print {
       .lesson-playground { display: none !important; }
+      /* 白纸上不能沿用深色主题的高亮色；图表的深色配色已写进 SVG，整体反相后保留色相。 */
+      [data-theme="dark"] .lesson-article .cb-head { color: var(--ink-soft); }
+      [data-theme="dark"] .lesson-article .cb pre * { color: var(--ink); }
+      [data-theme="dark"] .lesson-article .mermaid-render svg { filter: invert(1) hue-rotate(180deg); }
+      [data-theme="dark"] .lesson-article .mermaid-render foreignObject :is(p, span) { color: #fff; }
     }
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -3102,9 +3115,45 @@
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="site-header" data-header-theme-owner="page" data-header-narration="auto">
+  <script>(function () {
+  var root = document.documentElement, dismissed = '';
+  function offset() {
+    if (root.classList.contains('site-banner-pending')) root.style.setProperty('--site-banner-offset', Math.max(0, 45 - (window.pageYOffset || 0)) + 'px');
+  }
+  function paint(header, open) {
+    var toggle = header.querySelector('.header-menu-toggle');
+    header.classList.toggle('header-nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+  }
+  root.classList.add('header-pending');
+  try { dismissed = localStorage.getItem('aifs:banner:dismissed'); } catch (_) {}
+  if (dismissed !== 'manuals-zh-20261121') {
+    root.classList.add('site-banner-pending');
+    root.style.setProperty('--site-banner-h', '45px');
+    root.style.setProperty('--site-banner-offset', '45px');
+    window.addEventListener('scroll', offset, { passive: true });
+  }
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest && event.target.closest('.header-menu-toggle');
+    var header = toggle && toggle.closest('.site-header:not(.header-enhanced)');
+    if (header) paint(header, !header.classList.contains('header-nav-open'));
+  });
+  window.addEventListener('DOMContentLoaded', function () {
+    root.classList.remove('header-pending');
+    var header = document.querySelector('.site-header');
+    if (header.classList.contains('header-enhanced')) return;
+    paint(header, false);
+    if (root.classList.contains('site-banner-pending')) {
+      root.classList.remove('site-banner-pending');
+      root.style.removeProperty('--site-banner-h');
+      root.style.removeProperty('--site-banner-offset');
+    }
+  });
+})();</script>
   <div class="header-inner">
     <a href="index.html" class="logo"><span class="logo-icon" aria-hidden="true"></span><span class="logo-label">AI / FROM SCRATCH</span></a>
-    <nav class="header-nav" aria-label="主导航"><!-- Shared navigation: lib/site-navigation.js -->
+    <nav class="header-nav" id="siteNavigation" aria-label="主导航"><!-- Shared navigation: lib/site-navigation.js -->
 <a href="how-to-learn.html" data-header-page="how-to-learn">学习方法</a>
 <a href="skills.html" data-header-page="skills">Agent 技能</a>
 <a href="catalog.html" data-header-page="catalog" data-header-priority>课程表</a>
@@ -3122,9 +3171,10 @@
 <a href="landscape.html" data-header-page="landscape">工具全景</a>
 <a href="free-credits" data-header-page="free-credits">免费额度</a>
 <a href="certifications.html" data-header-page="certifications">认证</a>
-<a href="about.html" data-header-page="about">关于</a>
-<a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh" target="_blank" rel="noopener" class="header-github" aria-label="在 GitHub 查看 AI Engineering from Scratch 中文版"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><svg class="star-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.896l-7.416 3.517 1.48-8.279L0 9.306l8.332-1.151z"/></svg><span class="star-count" data-loading="true" aria-label="GitHub Star 数">…</span></a></nav>
+<a href="about.html" data-header-page="about">关于</a></nav>
+    <a href="https://github.com/fancyboi999/ai-engineering-from-scratch-zh" target="_blank" rel="noopener" class="header-github" aria-label="在 GitHub 查看 AI Engineering from Scratch 中文版"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><svg class="star-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.896l-7.416 3.517 1.48-8.279L0 9.306l8.332-1.151z"/></svg><span class="star-count" data-loading="true" aria-label="GitHub Star 数">…</span></a>
     <button class="search-toggle" type="button" data-cmd-palette aria-label="搜索（⌘K）" title="搜索（⌘K）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button><!--header-tools-->
+    <button class="header-menu-toggle" type="button" aria-controls="siteNavigation" aria-expanded="false" aria-label="打开导航"><span class="header-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <span class="header-narration-slot"></span>
     <button class="theme-toggle" id="themeToggle" aria-label="切换主题" type="button"><span class="theme-icon" id="themeIcon">N</span></button>
   </div>
@@ -3148,6 +3198,58 @@
     </div>
   </div>
 
+  <script id="headingHashKeeper">
+    // 地址带 #小节 时停在该标题。正文、quiz、figure、Mermaid、图片和公告条陆续改变页面高度，
+    // 每次变化都重新对齐；读者一操作，或页面因别的原因滚动，就不再干预。
+    (function (root) {
+      'use strict';
+      if (!root.ResizeObserver || root.location.hash.length < 2) return;
+      // 高亮分享和高亮定位由 highlights.js 读取地址并处理，这里不能动它们。
+      if (/^#(?:aifs-share=|hl-)/.test(root.location.hash)) return;
+      var id = root.location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (_) {}
+      var page = document.documentElement;
+      var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      var aligned = null;
+
+      function align() {
+        var target = document.getElementById(id);
+        if (!target || !target.getClientRects().length) return;
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        aligned = { top: root.scrollY, height: page.scrollHeight };
+      }
+
+      function onScroll() {
+        // 高度没变而位置变了：不是布局造成的，例如拖动滚动条、页内查找、朗读跟随。
+        if (aligned && page.scrollHeight === aligned.height && Math.abs(root.scrollY - aligned.top) > 1) release();
+      }
+
+      function release() {
+        observer.disconnect();
+        root.removeEventListener('scroll', onScroll);
+        inputs.forEach(function (type) { root.removeEventListener(type, release, true); });
+        if (document.readyState !== 'complete' && document.getElementById(id)) pauseNativeAnchor();
+      }
+
+      // 页面解析结束时浏览器会按地址里的 # 再滚一次，即使读者已经滚走；加载期间先拿掉它，加载完放回。
+      function pauseNativeAnchor() {
+        var hash = root.location.hash;
+        function setHash(value) {
+          try { root.history.replaceState(root.history.state, '', root.location.pathname + root.location.search + value); } catch (_) {}
+        }
+        setHash('');
+        root.addEventListener('load', function () {
+          root.setTimeout(function () { if (!root.location.hash) setHash(hash); }, 0);
+        }, { once: true });
+      }
+
+      var observer = new root.ResizeObserver(align);
+      observer.observe(document.body);
+      root.addEventListener('scroll', onScroll, { passive: true });
+      inputs.forEach(function (type) { root.addEventListener(type, release, { capture: true, passive: true }); });
+    }(window));
+  </script>
+
   <div class="lesson-layout">
     <aside class="lesson-sidebar" id="lessonSidebar"></aside>
     <main class="lesson-main" id="main">
@@ -3165,9 +3267,9 @@
     <aside class="toc-sidebar" id="tocSidebar" aria-hidden="true"></aside>
   </div>
 
-  <script src="md-render.js?v=430757f70e3b"></script>
+  <script src="md-render.js?v=52469e1e7f25"></script>
   <script src="build-meta.js?v=20261106a"></script>
-  <script src="data.js?v=b68ff1f4cfda"></script>
+  <script src="data.js?v=b82ab594fcb9"></script>
   <script>
     (function () {
       var path = '';
@@ -3175,6 +3277,12 @@
       try {
         var lessonParams = new URLSearchParams(window.location.search);
         path = lessonParams.get('path') || '';
+        // 地址末尾的斜杠不属于课程路径；先改正地址，后面所有读取 path 的脚本得到同一个值。
+        if (/[^/]\/+$/.test(path)) {
+          path = path.replace(/\/+$/, '');
+          lessonParams.set('path', path);
+          window.history.replaceState(null, '', window.location.pathname + '?' + lessonParams + window.location.hash);
+        }
         hasTrackContext = !!(lessonParams.get('track') || lessonParams.get('fromTrack'));
       } catch (_) {}
       var needsLesson = /^certifications\/[a-z0-9-]+\/lessons\/[a-z0-9-]+$/.test(path);
@@ -3195,7 +3303,7 @@
   </script>
   <script src="content-source.js?v=fa6a068cbde3"></script>
   <script src="playground-loader.js?v=4c51400329e1"></script>
-  <script src="progress.js?v=9a3ded0eaf67"></script>
+  <script src="progress.js?v=a0f335f0780c"></script>
   <script src="start-guide.js?v=2fd652124fc3"></script>
   <script src="next-step.js?v=3868dbe81b19"></script>
   <script src="highlights-anchor.js?v=33623843003c"></script>
@@ -3298,32 +3406,17 @@
         };
       }
 
-      root.AIFSLearningPathProgress = createStore(root.localStorage);
+      // 浏览器禁用站点存储时，读取 localStorage 本身就会抛错；此时只在内存里记录。
+      var storage = null;
+      try { storage = root.localStorage; } catch (_) {}
+      root.AIFSLearningPathProgress = createStore(storage);
     }(window));
   </script>
-  <script src="certification-progress.js?v=20260831a"></script>
+  <script src="certification-progress.js?v=db42fa650275"></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
-      fontFamily: '"JetBrains Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
-      themeVariables: {
-        fontSize: '13px'
-      },
-      flowchart: {
-        useMaxWidth: true,
-        htmlLabels: true,
-        nodeSpacing: 40,
-        rankSpacing: 50,
-        padding: 12
-      }
-    });
-    window._mermaidReady = mermaid;
-  </script>
-  <script src="header.js?v=20261216a" defer></script>
-  <script src="cmdpalette.js?v=77d806924e02" defer></script>
+  <script src="header.js?v=20261222a" defer></script>
+  <script src="search-terms.js?v=b74b67ff558a" defer></script>
+  <script src="cmdpalette.js?v=46c807494424" defer></script>
   <script src="lesson-figures.js?v=9ed45625eaea"></script>
   <script src="code-copy.js?v=20261106a" defer></script>
   <script src="figure-manifest.js?v=7c12a2e26dbd"></script>
@@ -3402,6 +3495,15 @@
       if (!lessonPath) {
         showError('未指定课程路径', '请在 URL 中添加 ?path=phases/01-math-foundations/01-linear-algebra-intuition。');
         return;
+      }
+
+      if (!prerendered && window.AIFSContentSource) {
+        try {
+          window.AIFSContentSource.repoUrl(lessonPath);
+        } catch (_) {
+          showLessonNotFound(lessonPath);
+          return;
+        }
       }
 
       if (window.AIFSProgress) {
@@ -4080,44 +4182,44 @@
         var collapsed = false;
         try { collapsed = localStorage.getItem(collapsedKey) === '1'; } catch (e) {}
 
-        function setOpen(open) {
-          sidebar.classList.toggle('open', open);
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var drawerOpen = false;
+
+        function sync() {
+          var visible = desktop.matches ? !collapsed : drawerOpen;
+          document.documentElement.classList.toggle('sidebar-collapsed', desktop.matches && collapsed);
+          sidebar.classList.toggle('open', !desktop.matches && drawerOpen);
+          // 移出屏幕的目录不能再用 Tab 聚焦。
+          sidebar.inert = !visible;
+          toggle.setAttribute('aria-expanded', visible ? 'true' : 'false');
+          toggle.setAttribute('aria-label', !desktop.matches ? '切换课程目录' : visible ? '隐藏课程目录' : '显示课程目录');
         }
 
-        function syncDesktop() {
-          var hidden = desktop.matches && collapsed;
-          document.documentElement.classList.toggle('sidebar-collapsed', hidden);
-          sidebar.inert = hidden;
-          if (desktop.matches) {
-            toggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
-            toggle.setAttribute('aria-label', hidden ? '显示课程目录' : '隐藏课程目录');
-          } else {
-            toggle.setAttribute('aria-expanded', sidebar.classList.contains('open') ? 'true' : 'false');
-            toggle.setAttribute('aria-label', '切换课程目录');
-          }
+        function setOpen(open) {
+          drawerOpen = open;
+          sync();
         }
 
         toggle.addEventListener('click', function () {
           if (desktop.matches) {
             collapsed = !collapsed;
             try { localStorage.setItem(collapsedKey, collapsed ? '1' : '0'); } catch (e) {}
-            syncDesktop();
+            sync();
             return;
           }
-          setOpen(!sidebar.classList.contains('open'));
+          setOpen(!drawerOpen);
         });
 
-        if (desktop.addEventListener) desktop.addEventListener('change', syncDesktop);
-        syncDesktop();
+        if (desktop.addEventListener) desktop.addEventListener('change', function () { setOpen(false); });
+        sync();
 
         document.addEventListener('click', function (e) {
-          if (window.innerWidth <= 900 && sidebar.classList.contains('open')) {
-            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
-              sidebar.classList.remove('open');
-              toggle.setAttribute('aria-expanded', 'false');
-            }
-          }
+          if (drawerOpen && !sidebar.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape' || !drawerOpen || e.defaultPrevented) return;
+          e.preventDefault();
+          setOpen(false);
+          toggle.focus();
         });
       }
 
@@ -4261,8 +4363,12 @@
               setTimeout(function () { fetchLesson(path, true); }, 600);
               return;
             }
-            showError('未找到课程', '无法获取位于 <code>' + escapeHtml(path) + '</code> 的课程，它可能还没有编写。');
+            showLessonNotFound(path);
           });
+      }
+
+      function showLessonNotFound(path) {
+        showError('未找到课程', '无法获取位于 <code>' + escapeHtml(path) + '</code> 的课程，它可能还没有编写。');
       }
 
       function showError(title, msg) {
@@ -4352,8 +4458,9 @@
         document.head.appendChild(s);
       }
 
-      var headingHashRestoreFrame = 0;
       var mermaidRenderSeq = 0;
+      // 锁定完整版本，与 skills/lesson-screen/templates/frame.html 一致。
+      var MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
       var mermaidPromise = null;
 
       function disposeTocRuntime() {
@@ -4373,30 +4480,13 @@
         if (window.AIFSFigureRuntime && root) window.AIFSFigureRuntime.disposeRoot(root);
         disposeTocRuntime();
         mermaidRenderSeq++;
-        if (headingHashRestoreFrame) {
-          window.cancelAnimationFrame(headingHashRestoreFrame);
-          headingHashRestoreFrame = 0;
-        }
         closeMermaidModal();
-      }
-
-      function restoreHeadingHash() {
-        if (!window.location.hash || window.location.hash.length < 2) return;
-        var id = window.location.hash.slice(1);
-        try { id = decodeURIComponent(id); } catch (_) {}
-        var target = document.getElementById(id);
-        if (!target) return;
-        if (headingHashRestoreFrame) window.cancelAnimationFrame(headingHashRestoreFrame);
-        headingHashRestoreFrame = window.requestAnimationFrame(function () {
-          headingHashRestoreFrame = 0;
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-        });
       }
 
       function renderLesson(md, codeBlocks) {
         var el = document.getElementById('lessonContent');
         disposeRenderedLesson(el);
-        var html = parseMd(md, { renderCode: window.AIFSLessonMarkdown.prerenderedCode(codeBlocks) });
+        var html = MDRender.withLessonActionPanel(parseMd(md, { renderCode: window.AIFSLessonMarkdown.prerenderedCode(codeBlocks) }));
         html += '<div class="ai-panels" id="aiPanels"></div>';
         html = addBottomNav(html);
         el.innerHTML = certificationDisclaimerHtml() + '<article class="lesson-article">' + html + '</article>';
@@ -4533,12 +4623,13 @@
       }
 
       function renderLessonActionPanel(article) {
-        if (!article || !window.AIFSProgress) return;
+        var panel = article && article.querySelector('#lessonActionPanel');
+        if (!panel) return;
+        if (!window.AIFSProgress) {
+          panel.remove();
+          return;
+        }
         var entry = currentFocusedPathEntry();
-        var panel = document.createElement('aside');
-        panel.id = 'lessonActionPanel';
-        panel.className = 'lesson-action-panel';
-        panel.setAttribute('aria-labelledby', 'lessonActionTitle');
         var tags = '<span class="lesson-action-tag">本地进度</span>';
         if (learningPathMode && learningPath) {
           tags += '<span class="lesson-action-tag">' + escapeHtml(learningPath.title || learningPath.id) + '</span>';
@@ -4546,14 +4637,7 @@
           if (entry && entry.minutes) tags += '<span class="lesson-action-tag">本课 ' + escapeHtml(String(entry.minutes)) + ' 分钟</span>';
           if (entry && entry.group) tags += '<span class="lesson-action-tag">分组 ' + escapeHtml(entry.group) + '</span>';
         }
-        panel.innerHTML =
-          '<div class="lesson-action-head"><div><h2 class="lesson-action-title" id="lessonActionTitle">把这节课落实成行动</h2>' +
-          '<p class="lesson-action-intro">用这组步骤把阅读转成可核查的证据。每个检查点独立记录，不等同于测验正确率。</p></div>' +
-          '<div class="lesson-action-status" role="status" aria-live="polite">已完成 0/5 个检查点</div>' +
-          '<div class="lesson-action-buttons">' +
-          (window.AIFSPlayground ? '<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场</button>' : '') +
-          '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails">展开清单</button></div></div>' +
-          '<div class="lesson-action-details" id="lessonActionDetails" hidden>' +
+        panel.querySelector('.lesson-action-details').innerHTML =
           '<div class="lesson-action-loop" aria-label="课程工作流检查点">' +
           '<button class="lesson-action-step" type="button" data-checkpoint="read"><span class="lesson-action-step-num">01</span><span class="lesson-action-step-title">阅读</span><span class="lesson-action-step-copy">理解主张与约束。</span></button>' +
           '<button class="lesson-action-step" type="button" data-checkpoint="built"><span class="lesson-action-step-num">02</span><span class="lesson-action-step-title">构建</span><span class="lesson-action-step-copy">创建或修改课程产出。</span></button>' +
@@ -4564,7 +4648,7 @@
           '<div class="lesson-action-run"><div class="lesson-action-label">从仓库运行</div>' +
           '<div class="lesson-action-command-row"><code class="lesson-action-command">正在查找独立的可运行文件</code><button class="lesson-action-copy" type="button" hidden>复制命令</button></div>' +
           '<p class="lesson-action-note">页面正在检查本课的 code 目录是否有独立入口。</p></div>' +
-          lessonActionPathHtml() + '</div></div>';
+          lessonActionPathHtml() + '</div>';
 
         var playgroundButton = panel.querySelector('.lesson-action-playground');
         if (playgroundButton) {
@@ -4579,6 +4663,7 @@
           actionToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
           actionToggle.textContent = open ? '收起清单' : '展开清单';
         }
+        actionToggle.disabled = false;
         var actionOpen = false;
         try { actionOpen = window.localStorage.getItem('aifs:lesson-checklist-open') === '1'; } catch (_) {}
         setLessonActionOpen(actionOpen);
@@ -4587,10 +4672,6 @@
           setLessonActionOpen(next);
           try { window.localStorage.setItem('aifs:lesson-checklist-open', next ? '1' : '0'); } catch (_) {}
         });
-
-        var anchor = article.querySelector('.lesson-meta') || article.querySelector('.learning-objectives, .motto, h1');
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
-        else article.insertBefore(panel, article.firstChild);
 
         panel.querySelectorAll('[data-checkpoint]').forEach(function (button) {
           button.addEventListener('click', function () {
@@ -4643,7 +4724,7 @@
         var ranCopy = panel.querySelector('[data-checkpoint="ran"] .lesson-action-step-copy');
         if (ranCopy) ranCopy.textContent = ranInBrowser ? '已在浏览器中运行。点击可取消标记。' : '执行对应程序或练习。';
         var status = panel.querySelector('.lesson-action-status');
-        if (status) status.textContent = '已完成 ' + doneCount + '/5 个检查点 · 测验' + (progress && progress.quizPassedAt ? '已通过' : '尚未通过');
+        if (status) status.textContent = MDRender.lessonActionStatus(doneCount, !!(progress && progress.quizPassedAt));
       }
 
       function certificationDisclaimerHtml() {
@@ -4708,14 +4789,7 @@
       function enhanceLesson() {
         var el = document.getElementById('lessonContent');
         var article = el && el.querySelector('.lesson-article');
-        var facts = article ? article.querySelectorAll(':scope > .lesson-meta-tag') : [];
-        if (facts.length) {
-          var meta = document.createElement('div');
-          meta.className = 'lesson-meta';
-          facts[0].before(meta);
-          facts.forEach(function (fact) { meta.appendChild(fact); });
-        }
-        if (article && !article.querySelector('#lessonActionPanel')) renderLessonActionPanel(article);
+        renderLessonActionPanel(article);
         addPlaygroundRunButtons(article);
         renderLessonNextStep(article);
 
@@ -4760,47 +4834,30 @@
         var article = document.querySelector('.lesson-article');
         if (!article) return;
 
-        function inject(manifest) {
-          var entry = manifest[path];
-          if (!entry || !entry.r2) return; // 该课暂无视频
+        function inject(entry) {
+          var html = MDRender.lessonVideoHtml(entry);
+          if (!html) return; // 该课暂无视频
 
-          var hasBili = !!(entry.bilibili);
-
-          var banner = document.createElement('div');
-          banner.className = 'lesson-video-banner';
-          banner.innerHTML =
-            '<div class="lesson-video-header" id="lvHeader" role="button" tabindex="0" aria-expanded="false">' +
-              '<span class="lesson-video-icon">▶</span>' +
-              '<span class="lesson-video-label">视频讲解</span>' +
-              (hasBili
-                ? '<span class="lesson-video-sources">' +
-                    '<button class="lesson-video-src-btn active" data-src="r2">高清</button>' +
-                    '<button class="lesson-video-src-btn" data-src="bili">Bilibili</button>' +
-                  '</span>'
-                : '') +
-              '<button class="lesson-video-toggle" id="lvToggle">展开</button>' +
-            '</div>' +
-            '<div class="lesson-video-body" id="lvBody">' +
-              '<video id="lvVideo" controls preload="none" playsinline></video>' +
-            '</div>';
-
-          article.parentNode.insertBefore(banner, article);
+          var banner = article.parentNode.querySelector('.lesson-video-banner');
+          if (!banner) {
+            article.insertAdjacentHTML('beforebegin', html);
+            banner = article.previousElementSibling;
+          }
 
           var header  = banner.querySelector('#lvHeader');
           var body    = banner.querySelector('#lvBody');
           var toggle  = banner.querySelector('#lvToggle');
-          var video   = banner.querySelector('#lvVideo');
           var srcBtns = banner.querySelectorAll('.lesson-video-src-btn');
-          var currentSrc = 'r2';
+          toggle.disabled = false;
+          srcBtns.forEach(function (btn) { btn.disabled = false; });
 
           function setSource(src) {
-            currentSrc = src;
             srcBtns.forEach(function (b) {
               b.classList.toggle('active', b.dataset.src === src);
             });
             if (src === 'r2') {
-              body.innerHTML = '<video id="lvVideo" controls preload="none" playsinline></video>';
-              body.querySelector('#lvVideo').src = entry.r2;
+              body.innerHTML = '<video controls preload="none" playsinline></video>';
+              body.firstChild.src = entry.r2;
             } else {
               // entry.bilibili 是裸 BV 号（投稿脚本回填的就是 bvid），需拼成 B 站播放器嵌入 URL，
               // 否则裸 BV 当 iframe src 会被当相对路径解析成 404。
@@ -4814,9 +4871,6 @@
             body.classList.add('open');
             toggle.textContent = '收起';
             header.setAttribute('aria-expanded', 'true');
-            if (currentSrc === 'r2' && video && !video.src) {
-              video.src = entry.r2;
-            }
           }
 
           function closePlayer() {
@@ -4838,36 +4892,31 @@
           srcBtns.forEach(function (btn) {
             btn.addEventListener('click', function () { setSource(btn.dataset.src); });
           });
-
-          openPlayer(); // 默认展开（preload="none" 仅显示外壳，不预下载，无带宽代价）
         }
 
-        if (_videoManifest) { inject(_videoManifest); return; }
+        if (prerendered) { inject(prerendered.video); return; }
+        if (_videoManifest) { inject(_videoManifest[path]); return; }
         fetch('/videos.json?v=1')
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) { if (data) { _videoManifest = data; inject(data); } })
+          .then(function (data) { if (data) { _videoManifest = data; inject(data[path]); } })
           .catch(function () {}); // 静默失败，不影响课程正文
       }
       // ──────────────────────────────────────────────────────────
 
       function addLessonLocation(article, sidebar) {
         var entry = flatLessons[currentLessonIndex];
-        var nav = document.createElement('nav');
-        nav.className = 'lesson-location';
-        nav.setAttribute('aria-label', '课程导航');
-        nav.setAttribute('data-markdown-ignore', '');
-        if (entry && entry.phaseId != null) {
-          var phase = document.createElement('a');
-          phase.href = '/catalog.html?phase=' + encodeURIComponent(entry.phaseId);
-          phase.textContent = '阶段 ' + String(entry.phaseId).padStart(2, '0') + ' / ' + entry.phaseName;
-          nav.appendChild(phase);
-        }
         var links = sidebar.querySelectorAll('.toc-link:not([data-toc-id="lessonActionTitle"])');
-        if (links.length) {
-          var jump = document.createElement('form');
-          jump.className = 'lesson-jump';
-          jump.innerHTML = '<select required aria-label="跳转到章节"><option value="">本页目录</option></select><button type="submit">前往</button>';
+        var nav = article.parentNode.querySelector('.lesson-location');
+        if (!nav) {
+          article.insertAdjacentHTML('beforebegin', MDRender.lessonLocationHtml(
+            entry && entry.phaseId != null ? { id: entry.phaseId, name: entry.phaseName } : null, links.length > 0));
+          nav = article.parentNode.querySelector('.lesson-location');
+        }
+        var jump = nav && nav.querySelector('.lesson-jump');
+        if (jump) {
           var select = jump.querySelector('select');
+          select.disabled = false;
+          jump.querySelector('button').disabled = false;
           links.forEach(function (link, index) {
             select.add(new Option(link.textContent, String(index)));
           });
@@ -4875,11 +4924,7 @@
             event.preventDefault();
             if (select.value !== '') links[Number(select.value)].click();
           });
-          nav.appendChild(jump);
         }
-        var previous = article.previousElementSibling;
-        if (previous && previous.classList.contains('lesson-location')) previous.remove();
-        if (nav.childElementCount) article.before(nav);
       }
 
       function buildTOC() {
@@ -5159,7 +5204,7 @@
       function loadMermaid() {
         if (window._mermaidReady) return Promise.resolve(window._mermaidReady);
         if (!mermaidPromise) {
-          mermaidPromise = import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+          mermaidPromise = import(MERMAID_URL)
             .then(function (module) { return initializeMermaid(module.default || module); })
             .catch(function (error) {
               mermaidPromise = null;
@@ -5503,7 +5548,6 @@
         }
 
         restoreQuizAnswers();
-        restoreHeadingHash();
       }
 
       function buildQuizHtml(questions, id, title) {
@@ -5704,18 +5748,19 @@
         }
 
         var nav = '<nav class="lesson-nav-bottom" aria-label="课程导航">';
-        var trackSuffix = certificationMode
-          ? '&track=' + encodeURIComponent(certificationTrack.id)
-          : learningPathMode ? '&learningPath=' + encodeURIComponent(learningPath.id) : '';
+        function navHref(lesson) {
+          if (learningPathMode) return learningPathLessonHref(lesson.path);
+          return lessonHref(lesson.path) + (certificationMode ? '&track=' + encodeURIComponent(certificationTrack.id) : '');
+        }
         if (prev) {
-          nav += '<a class="lesson-nav-btn prev" href="' + lessonHref(prev.path) + trackSuffix + '">';
+          nav += '<a class="lesson-nav-btn prev" href="' + navHref(prev) + '">';
           nav += '<span class="nav-label">&larr; 上一节</span>';
           nav += '<span class="nav-title">' + escapeHtml(prev.lessonName) + '</span>';
           nav += '</a>';
         }
         if (next) {
           var nextLocked = learningPathMode && learningPathEntryLocked(next);
-          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="' + lessonHref(next.path) + trackSuffix + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
+          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="' + navHref(next) + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
           nav += '<span class="nav-label" data-learning-path-gate-label>' + (nextLocked ? '尚未解锁' : '下一节 &rarr;') + '</span>';
           nav += '<span class="nav-title">' + escapeHtml(next.lessonName) + '</span>';
           nav += '</a>';
@@ -7177,6 +7222,9 @@
         if (window.AIFSProgress) window.AIFSProgress.onChange(refreshProgressUi);
 
         if (prerendered) {
+          // 静态页里的上一节、下一节按阶段顺序生成；按路线学习时换成路线自己的顺序。
+          var staticNav = learningPathMode && currentLessonIndex >= 0 && document.querySelector('.lesson-nav-bottom');
+          if (staticNav) staticNav.outerHTML = addBottomNav('');
           startQuizFetch(lessonPath);
           // 预渲染正文已经存在，只需要挂载增强逻辑和运行时 quiz。
           setTimeout(function () {

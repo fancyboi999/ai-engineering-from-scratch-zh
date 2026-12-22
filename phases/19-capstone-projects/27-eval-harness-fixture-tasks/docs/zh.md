@@ -34,7 +34,7 @@ flowchart LR
   F1[fixtures/task_001/<br/>task.json + expected/] --> Harness
   F2[fixtures/task_002/<br/>...] --> Harness
   Harness[Harness<br/>对每个任务：<br/>准备 / 跑 agent k 次采样 /<br/>验证每次采样 /<br/>记录延迟和成本]
-  Harness --> Report[EvalReport<br/>pass@1 / pass@k<br/>平均 ms / 平均成本]
+  Harness --> Report["EvalReport<br/>pass@1 / pass@k<br/>平均 ms / 平均成本"]
 ```
 
 一个 `FixtureTask` 是一个小 JSON，再加一个可选的 `expected/` 目录。JSON 至少声明：
@@ -63,7 +63,7 @@ flowchart TD
   Harness[EvalHarness] -->|加载| Task[FixtureTask<br/>goal / setup / verifier]
   Harness --> Loop[对每个任务：<br/>从 setup 准备 scratch 目录<br/>对 k 次采样：<br/>跑 candidate task, scratch_dir -> SampleResult<br/>验证采样, task -> bool<br/>记录逐任务聚合]
   Loop --> TaskReport[TaskReport<br/>task_id / k / passes / pass_rate<br/>mean_latency / mean_cost]
-  TaskReport -->|聚合| EvalReport[EvalReport<br/>总任务数 / pass@1 / pass@k / p95 延迟]
+  TaskReport -->|聚合| EvalReport["EvalReport<br/>总任务数 / pass@1 / pass@k / p95 延迟"]
 ```
 
 candidate 是一个 callable：`Callable[[FixtureTask, str], SampleResult]`。harness 自己用 `tempfile.mkdtemp()` 准备 scratch dir，并把路径当普通字符串传进去。harness 不关心 candidate 是怎么工作的。它可以是一个确定性 patch applier，也可以是真实 LLM agent，甚至是 fuzzer。harness 只认 `SampleResult` 这个契约。

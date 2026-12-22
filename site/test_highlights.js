@@ -714,7 +714,7 @@ test('the lesson page loads the highlight scripts and mounts after the table of 
   assert.ok(enhance.indexOf('buildTOC();') < enhance.indexOf('AIFSHighlights.mount('));
   assert.match(enhance, /lang: document.documentElement.lang/);
   assert.match(html, /var prerendered = window\.__PRERENDERED__/);
-  const dispose = html.slice(html.indexOf('function disposeRenderedLesson(root)'), html.indexOf('function restoreHeadingHash()'));
+  const dispose = html.slice(html.indexOf('function disposeRenderedLesson(root)'), html.indexOf('function renderLesson('));
   assert.match(dispose, /AIFSHighlights\.unmount\(\)/);
 });
 

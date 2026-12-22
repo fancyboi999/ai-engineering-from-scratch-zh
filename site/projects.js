@@ -274,7 +274,7 @@
     var showPlanned = document.getElementById('pjShowPlanned');
     if (!ladder) return;
 
-    var community = DATA.projects.filter(function (p) { return p.source === '社区'; }).length;
+    var community = DATA.projects.filter(function (p) { return p.source === 'community'; }).length;
     stats.innerHTML = [
       [DATA.projects.length, '可开始构建'],
       [DATA.planned.length, '规划中'],

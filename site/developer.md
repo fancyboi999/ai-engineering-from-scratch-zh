@@ -21,7 +21,7 @@ curl 'https://aieng-zh.cn/.well-known/search?q=attention'
 
 默认返回 Markdown：每个段落一个 `##` 标题（含 0 到 1 的相关度），随后是 `来源：`（页面 URL）、`类型：` 和段落正文。发送 `Accept: application/json` 获取 `{ "query", "results": [{ "url", "title", "section", "kind", "text", "score" }] }`。`limit` 为 1–20，默认 8；同一页面最多返回两段；`q` 最长 300 个字符。
 
-排序使用 BM25，作用于段落正文、章节标题和页面标题，不要求每个词都命中。分数接近时，课程段落排在其他类型之前。中文没有空格，索引和查询都按相邻两字切分，并去掉“什么”“如何”“的”等疑问词和虚词，所以可以直接用整句中文提问；英文术语、代码标识符按单词匹配。段落是不超过 1400 个字符的纯文本，不含代码块，也不含“练习”和“延伸阅读”章节。站内每个页面（课程、术语、阶段、编程练习、面试题、速查表、手册小节、实战项目和认证路线）在 `Accept: text/markdown` 时返回整页 Markdown，在路径后加 `.md` 也能取到同一份 Markdown。索引只覆盖简体中文内容，返回的课程 URL 是 `https://aieng-zh.cn/lessons/<phase>/<lesson>/`。
+排序使用 BM25，作用于段落正文、章节标题和页面标题，不要求每个词都命中。分数接近时，课程段落排在其他类型之前。中文没有空格，索引和查询都按相邻两字切分，并去掉“什么”“如何”“的”等疑问词和虚词，所以可以直接用整句中文提问；“提示词工程”“大模型”等常见说法会同时匹配本站的对应写法；标题越贴合查询，排得越前；英文术语、代码标识符按单词匹配。段落是不超过 1400 个字符的纯文本，不含代码块，也不含“练习”和“延伸阅读”章节。站内每个页面（课程、术语、阶段、编程练习、面试题、速查表、手册小节、实战项目和认证路线）在 `Accept: text/markdown` 时返回整页 Markdown，在路径后加 `.md` 也能取到同一份 Markdown。索引只覆盖简体中文内容，返回的课程 URL 是 `https://aieng-zh.cn/lessons/<phase>/<lesson>/`。
 
 该接口也接受 HTTP `QUERY` 方法（[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html)），问题放在纯文本正文或 JSON `{"q": "..."}` 中。`QUERY` 响应不缓存。`/api/v1/search` 是同一个处理器。
 
@@ -36,7 +36,7 @@ curl 'https://aieng-zh.cn/.well-known/search?q=attention'
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment`
 - `GET /api/v1/markdown?path=/about`
 
-搜索将每个查询词与标题、摘要和路径做不区分大小写的匹配，所有词都须匹配。`kind` 为 `all`、`lesson` 或 `project`，`limit` 为 1–50，`offset` 为 0–10000。按 `nextOffset` 继续分页，直至它为 null。排序在一次部署内稳定；需要一致快照时，部署更新后重新分页。
+搜索将每个查询词与标题、摘要和路径做不区分大小写的匹配，所有词都须匹配。中文整句原样匹配不到时，会去掉“什么是”之类的疑问词，再按剩下的主题词匹配，仍要求全部命中。`kind` 为 `all`、`lesson` 或 `project`，`limit` 为 1–50，`offset` 为 0–10000。按 `nextOffset` 继续分页，直至它为 null。排序在一次部署内稳定；需要一致快照时，部署更新后重新分页。
 
 把检索返回的 `path` 传给 resource 接口。`markdown` 是当前发布的中文源文件；其中的相对链接以 `sourceUrl` 为基准解析。本站只支持简体中文源：省略 `lang` 或传 `lang=zh`，其他语言返回 400，不请求上游翻译分支。
 

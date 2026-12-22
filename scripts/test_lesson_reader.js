@@ -197,6 +197,29 @@ test('MDRender ordered lists cannot continue across prose, headings, UL, code or
   assert.equal(MDRender.parseMd('- 甲\n\n- 乙'), '<ul><li>甲</li></ul><ul><li>乙</li></ul>', 'existing blank-separated UL behavior is unchanged');
 });
 
+test('MDRender indented fences stay inside their list item without resetting the numbering', () => {
+  const renderCode = (code, lang) => `<pre data-lang="${lang}">${code}</pre>`;
+  const render = md => MDRender.parseMd(md, { renderCode });
+  const code = '   ```python\n   def f():\n       return 1\n\n   ```';
+  const expected = '<ol><li>甲<pre data-lang="python">def f():\n    return 1\n</pre></li><li>乙</li></ol>';
+  assert.equal(render(`1. 甲\n\n${code}\n\n2. 乙`), expected);
+  assert.equal(render(`1. 甲\n${code}\n2. 乙`), expected, 'blank lines around the fence are optional');
+  assert.equal(render('- 甲\n\n  ```js\n  a\n  ```\n- 乙'), '<ul><li>甲<pre data-lang="js">a</pre></li><li>乙</li></ul>');
+  assert.equal(render('  ```js\n  a\n  ```\n\n正文'), '<pre data-lang="js">a</pre><p>正文</p>', 'an indented fence outside a list still renders');
+  assert.equal(render('1. 甲\n\n   ```math\n   x^2\n   ```'), '<ol><li>甲<div class="math-display" data-math="display">x^2</div></li></ol>');
+});
+
+test('MDRender closing fences match the opening length and indentation in every fence reader', () => {
+  const renderCode = (code, lang) => `<pre data-lang="${lang}">${code}</pre>`;
+  const nested = '````markdown\n```math\nx\n```\n## 示例标题\n````\n\n## 正文';
+  assert.equal(MDRender.parseMd(nested, { renderCode }), '<pre data-lang="markdown">```math\nx\n```\n## 示例标题</pre><h2 id="" class="">正文</h2>');
+  assert.deepEqual(MDRender.extractMath(nested), []);
+  assert.deepEqual(MDRender.sectionHeadings(nested).map(heading => heading.text), ['正文']);
+  const deeper = '```markdown\n1. 甲\n   ```\n   a\n   ```\n```';
+  assert.equal(MDRender.parseMd(deeper, { renderCode }), '<pre data-lang="markdown">1. 甲\n   ```\n   a\n   ```</pre>');
+  assert.equal(MDRender.parseMd('```a``` 正文', { renderCode }), '<p><code>a</code> 正文</p>', 'inline backticks do not open a block');
+});
+
 test('MDRender real open-weight-vlm-recipes exercises form one five-item list and keep escaping/code/paths', () => {
   const markdown = fs.readFileSync(path.join(root, 'phases/12-multimodal-ai/07-open-weight-vlm-recipes/docs/zh.md'), 'utf8');
   const exercises = markdown.split('## 练习')[1].split('## 关键术语')[0];
@@ -226,7 +249,7 @@ test('Mermaid HTML labels keep the measured CJK font and line height instead of 
   assert.match(labels[1], /text-align:\s*center\s*;/);
   const cjkFont = '"JetBrains Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
   assert.ok(labels[1].includes('font-family: ' + cjkFont));
-  assert.equal(source.split("fontFamily: '" + cjkFont + "'").length - 1, 3, 'initial, lazy and theme Mermaid renders must measure with the same CJK font');
+  assert.equal(source.split("fontFamily: '" + cjkFont + "'").length - 1, 2, 'initial and theme Mermaid renders must measure with the same CJK font');
 });
 
 test('lesson reader typography can shrink on narrow CJK viewports without changing desktop sizes', () => {

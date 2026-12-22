@@ -29,13 +29,17 @@ test('build.js publishes exports before loading the manual builder and has no re
 });
 
 test('all 542 static lessons preserve Chinese source rendering, canonical, quiz and Hub discovery', () => {
+  const videos = JSON.parse(read('videos.json'));
   let count = 0;
   for (const entry of Object.values(lessons).filter(entry => entry.path.startsWith('phases/'))) {
     const file = entry.path.replace(/^phases\//, 'lessons/') + '/index.html';
     const html = read(file);
     assert.ok(html.includes(`href="${entry.canonicalUrl}"`), file);
     assert.match(html, /window\.__PRERENDERED__ = /, file);
-    assert.match(html, /id="lessonContent"><article class="lesson-article">/, file);
+    // 首帧就要有的区块由构建直接输出；没有视频的课不留空位。
+    assert.match(html, /id="lessonContent"><nav class="lesson-location"[^>]*><a href="\/catalog\.html\?phase=\d+">[^<]+<\/a><form class="lesson-jump">.*?<\/nav>(?:<div class="lesson-video-banner"|<article class="lesson-article">)/, file);
+    assert.equal(html.includes('<div class="lesson-video-banner"'), !!videos[entry.path], file);
+    assert.equal(html.split('<aside id="lessonActionPanel"').length, 2, file);
     assert.ok(html.includes(`href="${entry.context.hub}"`), file);
     assert.match(html, /\/og\/lesson\/phases\/.+\.png\?v=[a-f0-9]+/, file);
     // 原站域名只允许出现在署名英文原文的那一行；canonical、OG 等其它位置不得指向原站。

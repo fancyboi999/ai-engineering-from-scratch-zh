@@ -312,7 +312,7 @@
 
   function latestVerified(list) {
     return list.map(function (program) {
-      return program.verifiedAt || program.last核验于 || program.updatedAt || '';
+      return program.lastVerified || '';
     }).filter(Boolean).sort().pop() || '';
   }
 
@@ -870,19 +870,42 @@
     assessmentTimer = null;
   }
 
-  function sittingConflict(assessment, version, draft) {
+  function savedSitting(assessment, version) {
     var progress = window.AIFSCertProgress;
-    if (!progress) return null;
+    var stored = null;
+    try {
+      stored = progress && typeof progress.getDraft === 'function' ? progress.getDraft(assessment.id, version) : null;
+    } catch (_) {}
+    return isRecord(stored) && String(stored.version) === String(version) && sittingStarted(stored) ? stored : null;
+  }
+
+  // 每次作答都立即写入存储，所以同一场作答以存储为准；本页还没开始时直接加入另一标签页已开始的作答。
+  function joinSavedSitting(assessment, version, draft) {
+    var stored = savedSitting(assessment, version);
+    if (!stored || (draft.startedAt && stored.startedAt !== draft.startedAt)) return false;
+    var joining = !draft.startedAt;
+    ['answers', 'editedAt'].forEach(function (name) { draft[name] = Object.assign({}, stored[name]); });
+    ['startedAt', 'deadlineAt', 'touched'].forEach(function (name) { draft[name] = stored[name]; });
+    return joining;
+  }
+
+  function showDraftAnswers(form, draft) {
+    Array.from(form.querySelectorAll('input[data-question]')).forEach(function (node) {
+      var selected = draft.answers[node.getAttribute('data-question')] || [];
+      node.checked = selected.indexOf(Number(node.value)) !== -1;
+      var option = node.closest('.cert-option');
+      if (option) option.classList.toggle('is-selected', node.checked);
+    });
+  }
+
+  function sittingConflict(assessment, version, draft) {
+    if (!window.AIFSCertProgress) return null;
     var submitted = draft.startedAt ? assessmentAttempts(assessment.id, version).find(function (attempt) {
       return attempt.startedAt === draft.startedAt;
     }) : null;
     if (submitted) return { attempt: submitted };
-    var stored = null;
-    try {
-      stored = typeof progress.getDraft === 'function' ? progress.getDraft(assessment.id, version) : null;
-    } catch (_) {}
-    if (isRecord(stored) && stored.startedAt !== draft.startedAt && String(stored.version) === String(version) && sittingStarted(stored)) return { draft: stored };
-    return null;
+    var stored = savedSitting(assessment, version);
+    return draft.startedAt && stored && stored.startedAt !== draft.startedAt ? { draft: stored } : null;
   }
 
   function resolveSittingConflict(mount, assessment, track, questions, conflict) {
@@ -903,7 +926,13 @@
       var view = assessmentView;
       if (!view) return;
       var conflict = sittingConflict(view.assessment, view.version, view.draft);
-      if (conflict) resolveSittingConflict(view.mount, view.assessment, view.track, view.questions, conflict);
+      if (conflict) {
+        resolveSittingConflict(view.mount, view.assessment, view.track, view.questions, conflict);
+        return;
+      }
+      var joined = joinSavedSitting(view.assessment, view.version, view.draft);
+      showDraftAnswers(view.form, view.draft);
+      if (joined) startTimer(view.mount, view.assessment, view.track, view.questions, view.draft);
     });
   }
 
@@ -950,21 +979,26 @@
         resolveSittingConflict(mount, assessment, track, questions, conflict);
         return;
       }
-      var starting = !draft.startedAt;
-      if (starting) {
+      var starting = joinSavedSitting(assessment, version, draft);
+      if (starting && draft.deadlineAt && Date.now() >= draft.deadlineAt) {
+        startTimer(mount, assessment, track, questions, draft);
+        return;
+      }
+      if (!draft.startedAt) {
+        starting = true;
         draft.startedAt = Date.now();
         draft.deadlineAt = limit ? draft.startedAt + limit * 60000 : 0;
       }
       draft.touched = true;
       if (question.type === 'multiple') {
-        draft.answers[qid] = Array.from(form.querySelectorAll('input[data-question="' + cssEscape(qid) + '"]:checked')).map(function (node) { return Number(node.value); });
+        var others = (draft.answers[qid] || []).filter(function (choice) { return choice !== Number(input.value); });
+        draft.answers[qid] = input.checked ? others.concat(Number(input.value)).sort(function (a, b) { return a - b; }) : others;
       } else {
         draft.answers[qid] = [Number(input.value)];
       }
-      Array.from(form.querySelectorAll('input[data-question="' + cssEscape(qid) + '"]')).forEach(function (node) {
-        var option = node.closest('.cert-option');
-        if (option) option.classList.toggle('is-selected', node.checked);
-      });
+      draft.editedAt = Object.assign({}, draft.editedAt);
+      draft.editedAt[qid] = Date.now();
+      showDraftAnswers(form, draft);
       if (window.AIFSCertProgress) window.AIFSCertProgress.saveDraft(assessment.id, version, draft);
       if (starting) startTimer(mount, assessment, track, questions, draft);
     });
@@ -972,14 +1006,9 @@
       event.preventDefault();
       submitAssessment(mount, assessment, track, questions, draft, false);
     });
-    assessmentView = { mount: mount, assessment: assessment, track: track, questions: questions, draft: draft, version: version };
+    assessmentView = { mount: mount, assessment: assessment, track: track, questions: questions, draft: draft, version: version, form: form };
     watchAssessmentProgress();
     startTimer(mount, assessment, track, questions, draft);
-  }
-
-  function cssEscape(value) {
-    if (window.CSS && window.CSS.escape) return window.CSS.escape(value);
-    return String(value).replace(/(["\\])/g, '\\$1');
   }
 
   function renderQuestion(question, index, selected, track) {
@@ -1028,6 +1057,7 @@
       resolveSittingConflict(mount, assessment, track, questions, conflict);
       return;
     }
+    joinSavedSitting(assessment, version, draft);
     assessmentView = null;
     if (timedOut && !sittingStarted(draft)) {
       if (progress) progress.clearDraft(assessment.id, version);
@@ -1121,7 +1151,9 @@
     mount.innerHTML = '<div class="assessment-shell cert-results"><div class="cert-breadcrumb"><a href="certifications.html">认证</a><span>/</span>' + (track ? '<a href="certification.html?id=' + encodeURIComponent(track.id) + '">' + esc(track.examCode || track.shortName || track.id) + '</a><span>/</span>' : '') + '<span>结果</span></div><section class="cert-results-summary" id="assessmentResultsSummary" tabindex="-1" aria-label="测评结果"><div class="cert-results-head"><div><div class="cert-eyebrow">练习结果</div><div class="cert-results-score">' + scoreSummary.percent + '%</div></div><div><strong>' + scoreSummary.correct + ' / ' + scoreSummary.total + ' 题完全正确</strong><p>' + (attempt.timedOut ? '计时结束时自动提交。' : '用时 ' + formatDuration(attempt.durationMs) + ' 后提交') + '</p></div></div><div class="cert-domain-score-grid">' + domainHtml + '</div><div class="cert-notice"><strong>不是官方量表分数</strong><p>这个百分比只衡量当前原创练习，不能预测或保证认证提供方的量表分数。</p></div>' + unsavedHtml + '<div class="cert-track-hero-actions"><button class="cert-action" type="button" id="assessmentRetake">开始新的作答</button>' + revisitHtml + (track ? '<a class="cert-action secondary" href="certification.html?id=' + encodeURIComponent(track.id) + '">返回路线</a>' : '') + '</div></section>' + remediationHtml + '<section aria-labelledby="reviewTitle"><div class="cert-section-heading"><div><div class="cert-eyebrow">复盘</div><h2 id="reviewTitle">决策与解析</h2></div><p>用每道错题定位需要复习的知识域和决策规则。</p></div>' + questions.map(function (question, index) { return renderReview(question, index, attemptAnswers[question.id] || [], track); }).join('') + '</section></div>';
     var retake = document.getElementById('assessmentRetake');
     if (retake) retake.addEventListener('click', function () {
-      if (window.AIFSCertProgress) window.AIFSCertProgress.clearDraft(assessment.id, assessmentVersion(assessment));
+      // 另一标签页可能已经开始新的一场：还没到时间就加入它，不清掉它的作答。
+      var running = savedSitting(assessment, assessmentVersion(assessment));
+      if (window.AIFSCertProgress && !(running && running.startedAt !== attempt.startedAt && (!running.deadlineAt || Date.now() < running.deadlineAt))) window.AIFSCertProgress.clearDraft(assessment.id, assessmentVersion(assessment));
       updateAssessmentResultUrl(assessment.id, false);
       renderAssessmentLoaded(mount, assessment, track, true);
       scrollToPageTop();

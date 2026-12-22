@@ -133,12 +133,12 @@ function loadTab({ storage, clock, page, search, certifications, elements = new 
     tick() { Array.from(intervals.values()).forEach(fn => fn()); },
     activeTimers: () => intervals.size,
     storageEvent(key) { (windowListeners.storage || []).forEach(fn => fn({ key })); },
-    answer(questionId, value) {
+    answer(questionId, value, checked = true) {
       const form = document.getElementById('assessmentForm');
       form.dispatch('change', {
         target: {
           value: String(value),
-          checked: true,
+          checked,
           matches: selector => selector === 'input[data-question]',
           getAttribute: name => (name === 'data-question' ? questionId : null),
         },
@@ -286,6 +286,15 @@ test('the catalog shows planned programs without counting them as available trac
   assert.match(tab.el('certProgramMeta').innerHTML, /Program 已开放/);
   assert.doesNotMatch(tab.el('certProgramMeta').innerHTML, /Preview/);
   assert.match(tab.el('certProgramNotice').innerHTML, /Not affiliated with the provider\./);
+});
+
+test('the catalog states the latest verification date of the available programs', () => {
+  const certifications = require('./build').certificationCatalog(require('./build').parseCertifications());
+  const latest = certifications.programs.filter(program => certifications.tracks.some(track => track.programId === program.id))
+    .map(program => program.lastVerified).sort().pop();
+  const tab = loadTab({ storage: sharedStorage(), clock: makeClock(START), page: 'catalog', certifications });
+  const shown = new Date(latest).toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' });
+  assert.ok(tab.el('certProgramMeta').innerHTML.includes('核验于 ' + shown));
 });
 
 test('the lesson reader follows the shared foundation order without an exam track', () => {
@@ -499,6 +508,132 @@ test('a storage event from another tab switches a stale sitting to the stored re
   assert.equal(storedAttempts(storage).length, 1);
 });
 
+// 带真实选项节点的作答表单，用来检查另一标签页的改动有没有显示出来。
+function answerForm(questions) {
+  const form = fakeElement('assessmentForm');
+  const inputs = questions.flatMap(question => question.options.map((_, value) => ({
+    question: question.id,
+    value: String(value),
+    checked: false,
+    getAttribute: name => (name === 'data-question' ? question.id : null),
+    closest: () => null,
+  })));
+  form.querySelectorAll = () => inputs;
+  form.checked = () => inputs.filter(input => input.checked).map(input => input.question + ':' + input.value);
+  return form;
+}
+
+function sharedSitting(timeLimitMinutes = 30) {
+  const storage = sharedStorage();
+  const clock = makeClock(START);
+  const certifications = certificationData(timeLimitMinutes);
+  const questions = certifications.assessmentsById['mock-a'].questions;
+  questions.push({ id: 'q3', domain: 'd1', type: 'multiple', prompt: 'Three?', options: ['a', 'b', 'c'], correct: [0, 1] });
+  const open = () => {
+    const form = answerForm(questions);
+    const tab = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications, elements: new Map([[form.id, form]]) });
+    return Object.assign(tab, { form, sync: () => tab.storageEvent('aifs:cert-progress:v2:' + encodeURIComponent('mock-a@1')) });
+  };
+  return { storage, clock, open, answers: () => storedMeta(storage).draft.answers };
+}
+
+test('two tabs answering the same sitting keep every answer and the latest change wins', () => {
+  const { clock, storage, open, answers } = sharedSitting();
+  const tabA = open();
+  tabA.answer('q1', 0);
+  const deadline = storedMeta(storage).draft.deadlineAt;
+  const tabB = open();
+  clock.time += MINUTE;
+  tabB.answer('q2', 1);
+  clock.time += MINUTE;
+  tabA.answer('q3', 2);
+  assert.deepEqual(answers(), { q1: [0], q2: [1], q3: [2] });
+  clock.time += MINUTE;
+  tabB.answer('q1', 1);
+  clock.time += MINUTE;
+  tabA.answer('q3', 0);
+  assert.deepEqual(answers(), { q1: [1], q2: [1], q3: [0, 2] });
+  assert.equal(storedMeta(storage).draft.deadlineAt, deadline);
+  assert.equal(storedMeta(storage).draft.startedAt, START);
+});
+
+test('clearing a choice reaches the other tab and is not brought back by it', () => {
+  const { open, answers } = sharedSitting();
+  const tabA = open();
+  tabA.answer('q3', 0);
+  tabA.answer('q3', 1);
+  const tabB = open();
+  tabA.answer('q3', 0, false);
+  tabB.answer('q2', 1);
+  assert.deepEqual(answers(), { q2: [1], q3: [1] });
+  tabA.answer('q3', 1, false);
+  tabB.sync();
+  assert.deepEqual(tabB.form.checked(), ['q2:1']);
+  tabB.answer('q1', 0);
+  assert.deepEqual(answers(), { q1: [0], q2: [1], q3: [] });
+});
+
+test('a tab opened before the first answer joins the running sitting without losing its own answer', () => {
+  const { clock, open, answers } = sharedSitting();
+  const tabA = open();
+  const tabB = open();
+  const tabC = open();
+  tabA.answer('q1', 0);
+  tabC.sync();
+  assert.deepEqual(tabC.form.checked(), ['q1:0']);
+  assert.equal(tabC.activeTimers(), 1);
+  clock.time += MINUTE;
+  tabB.answer('q2', 1);
+  assert.deepEqual(answers(), { q1: [0], q2: [1] });
+  assert.equal(tabB.activeTimers(), 1);
+  assert.deepEqual(tabB.form.checked(), ['q1:0', 'q2:1']);
+});
+
+test('submitting or timing out in one tab scores the answers given in the other', () => {
+  for (const finish of [(tab) => tab.submit(), (tab, clock) => { clock.time += 31 * MINUTE; tab.tick(); }]) {
+    const { storage, clock, open } = sharedSitting();
+    const tabA = open();
+    tabA.answer('q1', 0);
+    const tabB = open();
+    tabB.answer('q2', 1);
+    finish(tabA, clock);
+    assert.deepEqual(storedAttempts(storage).map(attempt => attempt.answers), [{ q1: [0], q2: [1] }]);
+    tabB.answer('q3', 0);
+    assert.equal(storedMeta(storage).draft, null);
+  }
+});
+
+test('starting again from the results joins a new sitting already running in another tab', () => {
+  const { clock, open, answers } = sharedSitting();
+  const tabA = open();
+  tabA.answer('q1', 0);
+  clock.time += MINUTE;
+  tabA.submit();
+  const tabB = open();
+  clock.time += MINUTE;
+  tabB.answer('q2', 1);
+  tabA.el('assessmentRetake').dispatch('click', {});
+  assert.deepEqual(answers(), { q2: [1] });
+  clock.time += 31 * MINUTE;
+  tabA.el('assessmentRetake').dispatch('click', {});
+  assert.doesNotMatch(tabA.el('assessmentMount').innerHTML, / checked/);
+});
+
+test('answers held in memory after a failed write merge with the other tab by question', () => {
+  const { storage, clock, open, answers } = sharedSitting();
+  const tabA = open();
+  tabA.answer('q1', 0);
+  const tabB = open();
+  storage.failWrites = true;
+  tabA.answer('q2', 0);
+  storage.failWrites = false;
+  clock.time += MINUTE;
+  tabB.answer('q1', 1);
+  clock.time += MINUTE;
+  tabA.answer('q3', 2);
+  assert.deepEqual(answers(), { q1: [1], q2: [0], q3: [2] });
+});
+
 test('a failed write does not hide attempts that are still readable', () => {
   const storage = sharedStorage();
   const clock = makeClock(START);
@@ -660,6 +795,7 @@ test('a started sitting whose answers were all cleared still records a timeout a
   certifications.assessmentsById['mock-a'].questions.push({ id: 'q3', domain: 'd1', type: 'multiple', prompt: 'Three?', options: ['a', 'b', 'c'], correct: [0, 1] });
   const tab = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications });
   tab.answer('q3', 0);
+  tab.answer('q3', 0, false);
   assert.deepEqual(storedMeta(storage).draft.answers, { q3: [] });
   clock.time += 31 * MINUTE;
   const back = loadTab({ storage, clock, page: 'assessment', search: '?id=mock-a', certifications });

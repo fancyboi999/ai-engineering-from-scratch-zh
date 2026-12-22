@@ -289,7 +289,10 @@
     var inner = header.querySelector('.header-inner');
     var nav = header.querySelector('.header-nav');
     var logo = header.querySelector('.logo');
-    if (!inner || !nav || !logo || inner.querySelector('.header-menu-toggle')) return;
+    if (!inner || !nav || !logo || header.classList.contains('header-enhanced')) return;
+    // 本脚本就绪前用户可能已经打开菜单或把焦点移进页头，接管后保持原状。
+    var wasOpen = header.classList.contains('header-nav-open');
+    var focused = document.activeElement;
 
     syncCurrentPage(header);
 
@@ -297,15 +300,16 @@
     if (!nav.id) nav.id = 'siteNavigation' + navId;
     if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', '主导航');
 
-    var toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'header-menu-toggle';
+    var toggle = inner.querySelector('.header-menu-toggle');
+    if (!toggle) {
+      // 浏览器缓存的旧页面里还没有静态按钮。
+      toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'header-menu-toggle';
+      toggle.innerHTML = '<span class="header-menu-icon" aria-hidden="true">'
+        + '<span></span><span></span><span></span></span>';
+    }
     toggle.setAttribute('aria-controls', nav.id);
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', '打开导航');
-    toggle.innerHTML = '<span class="header-menu-icon" aria-hidden="true">'
-      + '<span></span><span></span><span></span></span>';
-    inner.insertBefore(toggle, nav);
 
     var priorityNav = document.createElement('nav');
     priorityNav.className = 'header-priority-nav';
@@ -347,7 +351,7 @@
       priorityEntries.push({ link: link, marker: marker });
     });
 
-    var github = nav.querySelector('.header-github');
+    var github = inner.querySelector('.header-github');
     if (github) {
       github.setAttribute('data-header-persistent', 'true');
       inner.insertBefore(github, nav.nextSibling);
@@ -477,7 +481,9 @@
       observer.observe(inner, { childList: true });
     }
     syncLayout();
+    if (wasOpen) setOpen(true, false);
     header.classList.add('header-enhanced');
+    if (focused !== document.activeElement && inner.contains(focused)) focused.focus();
   }
 
   // Existing page handlers retain ownership. Newly equipped utility pages use
@@ -512,7 +518,7 @@
     function loadScript(name) {
       return new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = HEADER_BASE + name + '?v=20261126a';
+        script.src = HEADER_BASE + name + '?v=20261222a';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('search asset unavailable')); };
         document.head.appendChild(script);
@@ -523,6 +529,7 @@
       button.setAttribute('aria-busy', 'true');
       button.removeAttribute('data-search-error');
       if (!pending) pending = (typeof PHASES === 'undefined' ? loadScript('data.js') : Promise.resolve())
+        .then(function () { return loadScript('search-terms.js').catch(function () {}); }) // 缺少说法对照时搜索仍可用
         .then(function () { return loadScript('cmdpalette.js'); });
       pending.then(function () {
         button.removeAttribute('aria-busy');
@@ -573,10 +580,17 @@
   }
 
   function setupBanner() {
-    var header = document.querySelector('.site-header');
-    if (!header || !header.parentNode || document.documentElement.hasAttribute('data-poster') || document.querySelector('.site-banner') || bannerDismissed()) return;
-
     var root = document.documentElement;
+    root.classList.remove('site-banner-pending');
+    var header = document.querySelector('.site-header');
+    if (!header || !header.parentNode || root.hasAttribute('data-poster') || document.querySelector('.site-banner') || bannerDismissed()) {
+      if (!root.classList.contains('has-site-banner')) {
+        root.style.removeProperty('--site-banner-h');
+        root.style.removeProperty('--site-banner-offset');
+      }
+      return;
+    }
+
     var banner = document.createElement('aside');
     banner.className = 'site-banner';
     banner.setAttribute('aria-label', '手册公告');

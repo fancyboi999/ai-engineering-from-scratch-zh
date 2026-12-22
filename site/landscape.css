@@ -118,7 +118,7 @@
   justify-content: space-between;
   gap: 12px 28px;
   padding: 14px 22px;
-  color: #fff;
+  color: var(--bg);
   background: var(--blueprint);
 }
 .ls-promo-copy {
@@ -131,7 +131,6 @@
   letter-spacing: 0.12em;
   word-spacing: var(--ls-label);
   text-transform: uppercase;
-  opacity: 0.8;
 }
 .ls-promo h2 {
   font-family: var(--font-display);
@@ -140,7 +139,7 @@
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--bg);
   margin: 4px 0 6px;
 }
 .ls-promo p {
@@ -148,7 +147,7 @@
   font-size: 0.98rem;
   line-height: 1.4;
   text-wrap: pretty;
-  color: #fff;
+  color: var(--bg);
   margin: 0;
 }
 .ls-promo strong {
@@ -162,9 +161,9 @@
 }
 .ls-promo .ls-button {
   gap: 8px;
-  color: #fff;
+  color: var(--bg);
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.7);
+  border-color: color-mix(in srgb, var(--bg) 70%, transparent);
 }
 .ls-promo .ls-button-star {
   min-height: 46px;
@@ -172,8 +171,8 @@
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--blueprint);
-  background: #fff;
-  border-color: #fff;
+  background: var(--bg);
+  border-color: var(--bg);
 }
 .ls-star-count {
   font-variant-numeric: tabular-nums;
@@ -328,12 +327,11 @@
   word-spacing: var(--ls-label);
   text-transform: uppercase;
   white-space: nowrap;
-  color: #fff;
+  color: var(--bg);
 }
 .ls-group-count {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  opacity: 0.75;
 }
 .ls-row-wrap {
   display: flex;

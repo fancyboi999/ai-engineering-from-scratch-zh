@@ -45,7 +45,7 @@ function element(id, onHtml) {
   return node;
 }
 
-function page(kind, search, storage = new Map()) {
+function page(kind, search, storage = new Map(), extraProjects = []) {
   const nodes = {};
   const get = id => (nodes[id] = nodes[id] || element(id));
   const windowEvents = {};
@@ -77,7 +77,7 @@ function page(kind, search, storage = new Map()) {
   const window = {
     AIFS_PROJECTS: {
       levels: [{ level: 1, name: 'One', summary: '' }],
-      projects: [project],
+      projects: [project, ...extraProjects],
       planned: [{ id: 'later', title: 'Later', level: 1, source: 'core' }],
       roles: [{ id: 'builder', title: 'Builder', projects: ['mini-rag'] }],
     },
@@ -119,6 +119,12 @@ function page(kind, search, storage = new Map()) {
 }
 
 const settle = () => new Promise(resolve => setImmediate(resolve));
+
+test('the catalog counts community projects by their data value', () => {
+  const extra = [{ id: 'from-community', title: 'Community', level: 1, source: 'community', languages: [], stages: [] }];
+  assert.match(page('catalog', '').nodes.pjStats.innerHTML, /<strong>0<\/strong><span>社区贡献/);
+  assert.match(page('catalog', '', new Map(), extra).nodes.pjStats.innerHTML, /<strong>1<\/strong><span>社区贡献/);
+});
 
 test('the done button applies what its label says even when another tab changed the stage', async () => {
   const view = page('project', '?id=mini-rag&stage=ingest');

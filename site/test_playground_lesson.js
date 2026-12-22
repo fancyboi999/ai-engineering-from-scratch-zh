@@ -300,7 +300,7 @@ test('mapped lessons still list every file in the code folder', () => {
 });
 
 test('every lesson can open the Playground and run its Python blocks', () => {
-  assert.match(lesson, /<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场<\/button>/);
+  assert.match(require('./md-render').withLessonActionPanel(''), /<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场<\/button>/);
   assert.match(lesson, /playgroundAvailable\(\)\.then\(function \(ok\) \{ playgroundButton\.hidden = !ok; \}\);/);
   assert.match(lesson, /data-playground-open>打开演练场<\/button>/);
   assert.match(lesson, /article\.querySelectorAll\('\.cb\[data-lang="python"\]'\)/);
