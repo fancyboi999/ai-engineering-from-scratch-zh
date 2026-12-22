@@ -3084,6 +3084,11 @@
 
     @media print {
       .lesson-playground { display: none !important; }
+      /* 白纸上不能沿用深色主题的高亮色；图表的深色配色已写进 SVG，整体反相后保留色相。 */
+      [data-theme="dark"] .lesson-article .cb-head { color: var(--ink-soft); }
+      [data-theme="dark"] .lesson-article .cb pre * { color: var(--ink); }
+      [data-theme="dark"] .lesson-article .mermaid-render svg { filter: invert(1) hue-rotate(180deg); }
+      [data-theme="dark"] .lesson-article .mermaid-render foreignObject :is(p, span) { color: #fff; }
     }
   </style>
   <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
