@@ -180,6 +180,25 @@ assert.equal(request('/og/page/home.png', 'HEAD', absent).body, undefined);
 const broken = createHandler({ manifest() { return { cards }; }, render() { throw Error('render failure'); } });
 assert.equal(request(cardPath('page', 'home', cards['page/home']), 'GET', broken).statusCode, 500);
 
+// 每张已登记海报都要经过真实 handler 返回原图，并随部署函数一起打包。
+const posterCards = Object.entries(cards).filter(([, card]) => card.image);
+assert.ok(posterCards.length > 1);
+const ogBundle = JSON.parse(fs.readFileSync(path.join(__dirname, '../vercel.json'), 'utf8')).functions['api/og.js'].includeFiles;
+for (const [key, card] of posterCards) {
+  const poster = request(cardPath('page', key.slice('page/'.length), card));
+  assert.equal(poster.statusCode, 200, key);
+  assert.equal(poster.headers['Content-Type'], 'image/png');
+  assert.deepEqual(poster.body, fs.readFileSync(path.join(__dirname, '../site', card.image)), key);
+  assert.ok(ogBundle.includes(`site/${card.image}`), `${key} is missing from the api/og.js bundle`);
+}
+for (const image of ['anatomy/unknown-og.png', 'og-image.png', '../package.json']) {
+  const unknown = { ...cards['page/home'], image };
+  const strict = createHandler({ manifest() { return { cards: { 'page/unknown': unknown } }; } });
+  const result = request(cardPath('page', 'unknown', unknown), 'GET', strict);
+  assert.equal(result.statusCode, 500, image);
+  assert.equal(result.headers['Cache-Control'], 'no-store');
+}
+
 const outAt = process.argv.indexOf('--artifacts');
 if (outAt >= 0) {
   const out = process.argv[outAt + 1]; fs.mkdirSync(out, { recursive: true });
