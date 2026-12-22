@@ -149,3 +149,50 @@ test('a heading link lets go when something else scrolls the page, and never tou
   assert.equal(reader.window.location.hash, '#3-%E5%B0%8F%E8%8A%82');
 });
 
+function normalizedAddress(search) {
+  const window = { location: { search, pathname: '/lesson', hash: '#a' }, history: { state: null, replaceState(_s, _t, url) { window.address = url; } } };
+  const loads = [];
+  vm.runInNewContext(inlineScript(/__AIFS_CERTIFICATION_DATA_READY = new Promise/), {
+    window, URLSearchParams, Promise,
+    CERTIFICATIONS: { loadLesson: value => loads.push(value) },
+    document: { createElement: () => ({}), head: { appendChild(script) { script.onload(); } } },
+  });
+  return Promise.resolve(window.__AIFS_CERTIFICATION_DATA_READY).then(() => ({ address: window.address, loads }));
+}
+
+test('a trailing slash in the lesson path is removed before anything reads the address', async () => {
+  const core = await normalizedAddress('?path=phases/01-a/02-b/&learningPath=x');
+  assert.equal(new URL(core.address, 'https://example.test').searchParams.get('path'), 'phases/01-a/02-b');
+  assert.match(core.address, /&learningPath=x#a$/);
+  assert.deepEqual((await normalizedAddress('?path=certifications/claude/lessons/01-models//')).loads, ['certifications/claude/lessons/01-models']);
+  assert.equal((await normalizedAddress('?path=phases/01-a/02-b')).address, undefined);
+});
+
+test('a malformed lesson path shows the not found message instead of loading forever', () => {
+  const start = LESSON_HTML.indexOf('      if (!prerendered && window.AIFSContentSource) {');
+  const end = LESSON_HTML.indexOf('      var phaseMatch = lessonPath.match', start);
+  assert.ok(start > 0 && end > start);
+  const open = lessonPath => {
+    const calls = [];
+    const window = {
+      location: { hostname: 'example.test', pathname: '/lesson', href: 'https://example.test/lesson' },
+      AIFSProgress: { recordVisit: value => calls.push('visit ' + value) },
+    };
+    const context = vm.createContext({ window, URL, prerendered: null, lessonPath, showError: title => calls.push(title), escapeHtml: String });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, 'content-source.js'), 'utf8'), context);
+    vm.runInContext(readerFunction('showLessonNotFound') + '\n(function () {' + LESSON_HTML.slice(start, end) + '}());', context);
+    return calls;
+  };
+  for (const value of ['phases/../x', '/phases/a/b', 'phases/01-a', '<img src=x>', 'phases/a/b?c']) assert.deepEqual(open(value), ['未找到课程'], value);
+  assert.deepEqual(open('phases/01-a/02-b'), ['visit phases/01-a/02-b']);
+});
+
+test('path checks keep working in memory when the browser blocks site storage', () => {
+  const window = {};
+  Object.defineProperty(window, 'localStorage', { get() { throw new Error('SecurityError'); } });
+  vm.runInNewContext(inlineScript(/id="learningPathProgressRuntime"/), { window });
+  const store = window.AIFSLearningPathProgress;
+  assert.equal(store.isConfirmed('path', 'check'), false);
+  assert.equal(store.confirm('path', 'check'), true);
+  assert.equal(store.isConfirmed('path', 'check'), true);
+});
