@@ -90,14 +90,14 @@ test('the full navigation stays available when header.js never takes over', asyn
 
 test('dark tokens apply on screen only, so print keeps the light ones', async (t) => {
   await runPages(t, {
-    print: `${HEAD}<style>${read('code.css')}</style><style>${fs.readFileSync(path.join(__dirname, '..', 'manuals', '_shared', 'tokens.css'), 'utf8')}</style></head><body>${HELPERS}<script>
+    print: `${HEAD}<style>${read('code.css')}</style><style>${fs.readFileSync(path.join(__dirname, '..', 'manuals', '_shared', 'tokens.css'), 'utf8')}</style><style>${read('practice.css')}</style><style>${read('interviews.css')}</style></head><body>${HELPERS}<script>
       let screenBlocks = 0;
-      const isDark = rule => rule.selectorText === '[data-theme="dark"]';
+      const isDark = rule => /^\\[data-theme="dark"\\](?: \\.(?:pr|iv)-body)?$/.test(rule.selectorText);
       for (const sheet of document.styleSheets) for (const rule of sheet.cssRules) {
         check(!isDark(rule), 'dark tokens also reach print');
         if (rule.media && rule.media.mediaText === 'screen') screenBlocks += [...rule.cssRules].filter(isDark).length;
       }
-      check(screenBlocks === 3, 'found ' + screenBlocks + ' dark token blocks');
+      check(screenBlocks === 5, 'found ' + screenBlocks + ' dark token blocks');
     </script></body></html>`,
   }, [800]);
 });

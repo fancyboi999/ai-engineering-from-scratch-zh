@@ -67,7 +67,7 @@
       {
         name: 'list_course_catalog',
         title: '列出课程与项目',
-        description: '列出已发布的课程与项目，附资源路径、页面 URL 与源链接。query 中每个词都必须匹配标题、简介或路径。用 offset 分页。',
+        description: '列出已发布的课程与项目，附资源路径、页面 URL 与源链接。query 中每个词都必须匹配标题、简介或路径。中文整句原样匹配不到时，去掉疑问词后按主题词再匹配。用 offset 分页。',
         inputSchema: {
           type: 'object',
           properties: {

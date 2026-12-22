@@ -11,14 +11,16 @@
   color: var(--ink);
 }
 
-[data-theme="dark"] .pr-body {
-  --pr-easy: #7fd38a;
-  --pr-medium: #f0b44a;
-  --pr-hard: #ff8a7a;
-  --pr-pass: #7fd38a;
-  --pr-fail: #ff8a7a;
-  --pr-pass-tint: rgba(127, 211, 138, 0.1);
-  --pr-fail-tint: rgba(255, 138, 122, 0.1);
+@media screen {
+  [data-theme="dark"] .pr-body {
+    --pr-easy: #7fd38a;
+    --pr-medium: #f0b44a;
+    --pr-hard: #ff8a7a;
+    --pr-pass: #7fd38a;
+    --pr-fail: #ff8a7a;
+    --pr-pass-tint: rgba(127, 211, 138, 0.1);
+    --pr-fail-tint: rgba(255, 138, 122, 0.1);
+  }
 }
 
 .pr-page {
@@ -1145,7 +1147,9 @@ a.pr-tag:hover {
 .pr-kind-train { color: var(--pr-easy); }
 .pr-kind-lab { color: var(--pr-medium); }
 
-[data-theme="dark"] .pr-kind-research { color: #b49cff; }
+@media screen {
+  [data-theme="dark"] .pr-kind-research { color: #b49cff; }
+}
 
 .pr-kinds {
   display: grid;
