@@ -3185,6 +3185,56 @@
     </div>
   </div>
 
+  <script id="headingHashKeeper">
+    // 地址带 #小节 时停在该标题。正文、quiz、figure、Mermaid、图片和公告条陆续改变页面高度，
+    // 每次变化都重新对齐；读者一操作，或页面因别的原因滚动，就不再干预。
+    (function (root) {
+      'use strict';
+      if (!root.ResizeObserver || root.location.hash.length < 2) return;
+      var id = root.location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (_) {}
+      var page = document.documentElement;
+      var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      var aligned = null;
+
+      function align() {
+        var target = document.getElementById(id);
+        if (!target || !target.getClientRects().length) return;
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        aligned = { top: root.scrollY, height: page.scrollHeight };
+      }
+
+      function onScroll() {
+        // 高度没变而位置变了：不是布局造成的，例如拖动滚动条、页内查找、朗读跟随。
+        if (aligned && page.scrollHeight === aligned.height && Math.abs(root.scrollY - aligned.top) > 1) release();
+      }
+
+      function release() {
+        observer.disconnect();
+        root.removeEventListener('scroll', onScroll);
+        inputs.forEach(function (type) { root.removeEventListener(type, release, true); });
+        if (document.readyState !== 'complete') pauseNativeAnchor();
+      }
+
+      // 页面解析结束时浏览器会按地址里的 # 再滚一次，即使读者已经滚走；加载期间先拿掉它，加载完放回。
+      function pauseNativeAnchor() {
+        var hash = root.location.hash;
+        function setHash(value) {
+          try { root.history.replaceState(root.history.state, '', root.location.pathname + root.location.search + value); } catch (_) {}
+        }
+        setHash('');
+        root.addEventListener('load', function () {
+          root.setTimeout(function () { if (!root.location.hash) setHash(hash); }, 0);
+        }, { once: true });
+      }
+
+      var observer = new root.ResizeObserver(align);
+      observer.observe(document.body);
+      root.addEventListener('scroll', onScroll, { passive: true });
+      inputs.forEach(function (type) { root.addEventListener(type, release, { capture: true, passive: true }); });
+    }(window));
+  </script>
+
   <div class="lesson-layout">
     <aside class="lesson-sidebar" id="lessonSidebar"></aside>
     <main class="lesson-main" id="main">
@@ -4389,7 +4439,6 @@
         document.head.appendChild(s);
       }
 
-      var headingHashRestoreFrame = 0;
       var mermaidRenderSeq = 0;
       var mermaidPromise = null;
 
@@ -4410,24 +4459,7 @@
         if (window.AIFSFigureRuntime && root) window.AIFSFigureRuntime.disposeRoot(root);
         disposeTocRuntime();
         mermaidRenderSeq++;
-        if (headingHashRestoreFrame) {
-          window.cancelAnimationFrame(headingHashRestoreFrame);
-          headingHashRestoreFrame = 0;
-        }
         closeMermaidModal();
-      }
-
-      function restoreHeadingHash() {
-        if (!window.location.hash || window.location.hash.length < 2) return;
-        var id = window.location.hash.slice(1);
-        try { id = decodeURIComponent(id); } catch (_) {}
-        var target = document.getElementById(id);
-        if (!target) return;
-        if (headingHashRestoreFrame) window.cancelAnimationFrame(headingHashRestoreFrame);
-        headingHashRestoreFrame = window.requestAnimationFrame(function () {
-          headingHashRestoreFrame = 0;
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-        });
       }
 
       function renderLesson(md, codeBlocks) {
@@ -5540,7 +5572,6 @@
         }
 
         restoreQuizAnswers();
-        restoreHeadingHash();
       }
 
       function buildQuizHtml(questions, id, title) {

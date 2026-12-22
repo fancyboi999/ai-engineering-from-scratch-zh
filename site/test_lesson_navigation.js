@@ -85,3 +85,67 @@ test('a static lesson outside a learning path keeps the navigation from the buil
   assert.equal(openStaticLesson('phases/99-x/99-missing').unchanged, true);
 });
 
+function openAnchor(hash, { readyState = 'loading' } = {}) {
+  const source = inlineScript(/id="headingHashKeeper"/);
+  const listeners = {};
+  const page = { scrollHeight: 1000 };
+  const heading = { rendered: false, offset: 400, getClientRects() { return this.rendered ? [{}] : []; }, scrollIntoView() { window.scrollY = this.offset; } };
+  let resize = null;
+  const window = {
+    scrollY: 0,
+    location: { hash, pathname: '/lessons/a/b/', search: '?q=1' },
+    history: { state: null, replaceState(_state, _title, url) { window.location.hash = (url.match(/#.*/) || [''])[0]; } },
+    setTimeout: fn => fn(),
+    addEventListener(type, fn) { (listeners[type] = listeners[type] || new Set()).add(fn); },
+    removeEventListener(type, fn) { if (listeners[type]) listeners[type].delete(fn); },
+    ResizeObserver: function (fn) { this.observe = () => { resize = fn; }; this.disconnect = () => { resize = null; }; },
+  };
+  const document = { documentElement: page, body: {}, readyState, getElementById: id => (id === '3-小节' ? heading : null) };
+  vm.runInNewContext(source, { window, document });
+  return {
+    window,
+    page,
+    fire: type => [...(listeners[type] || [])].forEach(fn => fn({ type })),
+    layout(offset, height) { heading.rendered = true; heading.offset = offset; page.scrollHeight = height; if (resize) resize(); },
+  };
+}
+
+test('a heading link follows its heading while late content changes the page height', () => {
+  const reader = openAnchor('#3-%E5%B0%8F%E8%8A%82');
+  reader.layout(400, 2000);
+  assert.equal(reader.window.scrollY, 400);
+  reader.layout(900, 2500);
+  assert.equal(reader.window.scrollY, 900);
+  // 浏览器自己的滚动锚定在高度变化后触发 scroll，不能当成读者操作。
+  reader.page.scrollHeight = 3200;
+  reader.window.scrollY = 1000;
+  reader.fire('scroll');
+  reader.layout(1300, 3200);
+  assert.equal(reader.window.scrollY, 1300);
+});
+
+for (const input of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  test(`a heading link lets go for good after ${input}`, () => {
+    const reader = openAnchor('#3-%E5%B0%8F%E8%8A%82');
+    reader.layout(400, 2000);
+    reader.fire(input);
+    // 解析结束时浏览器会再按 # 滚动一次，加载完成前地址里不能留着它。
+    assert.equal(reader.window.location.hash, '');
+    reader.window.scrollY = 50;
+    reader.layout(900, 2500);
+    assert.equal(reader.window.scrollY, 50);
+    reader.fire('load');
+    assert.equal(reader.window.location.hash, '#3-%E5%B0%8F%E8%8A%82');
+  });
+}
+
+test('a heading link lets go when something else scrolls the page, and never touches a loaded address', () => {
+  const reader = openAnchor('#3-%E5%B0%8F%E8%8A%82', { readyState: 'complete' });
+  reader.layout(400, 2000);
+  reader.window.scrollY = 700;
+  reader.fire('scroll');
+  reader.layout(900, 2500);
+  assert.equal(reader.window.scrollY, 700);
+  assert.equal(reader.window.location.hash, '#3-%E5%B0%8F%E8%8A%82');
+});
+
