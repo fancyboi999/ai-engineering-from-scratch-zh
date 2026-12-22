@@ -79,7 +79,7 @@ caption: 逐行读。实线框来自 capture/out/12-validate.txt、12-pack.txt�
 
 录制套件未执行这三个命令，因为没有 registry 与签名身份；来源是帮助文本。`sbx kit sign` 默认无密钥，使用 CI provider 的 OIDC token 或浏览器登录。{{help-sbx sbx kit sign}}，不读此环境变量，避免能设置环境变量的程序选择 token。`--key` 用未加密 PEM 私钥签名。{{help-sbx sbx kit sign}}，本地目录的分离签名包写在 spec.yaml 旁的 kit.sig.bundle。
 
-`sbx kit push DIRECTORY REFERENCE` 按 `schemaVersion` 选择产物：`"1"` 为 ZIP，`"2{{help-sbx sbx kit push}}，带 --sign 时签名 manifest 并以 OCI referrer 附加 Sigstore 包。不论签名与否，{{help-sbx sbx kit push}}，每次还附加 SLSA 溯源证明；{{help-sbx sbx kit push}}，否则溯源不签名。`--tlog-upload=false` 不将私有 kit 写入 Rekor 日志。`pull` 要求{{help-sbx sbx kit pull}}，registry 支持 HTTPS。
+`sbx kit push DIRECTORY REFERENCE` 按 `schemaVersion` 选择产物：`"1"` 为 ZIP，`"2"` 为 tar+gzip 层，规格放在 config blob 中 {{help-sbx sbx kit push}}。带 `--sign` 时，推送会签名 manifest，并以 OCI referrer 附加 Sigstore 包 {{help-sbx sbx kit push}}。不论签名与否，每次推送还会以 OCI referrer 附加 SLSA 溯源证明 {{help-sbx sbx kit push}}；只有带 `--sign` 时，溯源证明才会签名 {{help-sbx sbx kit push}}。`--tlog-upload=false` 不将私有 kit 写入 Rekor 日志。`pull` 要求 registry 支持 HTTPS {{help-sbx sbx kit pull}}。
 
 发布后的 v3 镜像可用同一命令按引用签名，但{{docs-sbx Sign and verify kits}}，源目录或 Git 引用形式不能签名。
 

@@ -701,3 +701,22 @@ test('capture/lab measured paragraphs resolve figure, heading, Mac, and summary 
   assert.ok(links.includes(`${prefix}tree/main/manuals/agent-substrate-101/capture/lab`));
 });
 
+test('手册段落的行内代码反引号成对，正文没有被截断', () => {
+  const nodeFs = require('node:fs');
+  const nodePath = require('node:path');
+  const root = nodePath.join(__dirname, '..', 'manuals');
+  const broken = [];
+  for (const manual of nodeFs.readdirSync(root)) {
+    const dir = nodePath.join(root, manual, 'sections');
+    if (!nodeFs.existsSync(dir)) continue;
+    for (const file of nodeFs.readdirSync(dir).filter(name => name.endsWith('.md'))) {
+      let fence = '';
+      nodeFs.readFileSync(nodePath.join(dir, file), 'utf8').split('\n').forEach((line, index) => {
+        const mark = /^\s*(`{3,}|~{3,})/.exec(line);
+        if (mark) { fence = fence ? (line.trim().startsWith(fence) ? '' : fence) : mark[1]; return; }
+        if (!fence && line.replace(/(`+)(?!`)(.*?[^`])\1(?!`)/g, '').includes('`')) broken.push(`${manual}/${file}:${index + 1}`);
+      });
+    }
+  }
+  assert.deepEqual(broken, []);
+});

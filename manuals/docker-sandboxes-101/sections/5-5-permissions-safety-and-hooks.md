@@ -104,7 +104,7 @@ note: 三行中的第三行；restricted 每次调用各一行。
 {"agent_name": "root", "cwd": "$CAPTURE", "hook_event_name": "pre_tool_use", "safety_policy": "restricted", "session_id": "<uuid>", "tool_input": {"cmd": "rm -rf work/m101-nothing"}, "tool_name": "shell", "tool_use_id": "<call-id>"}
 ```
 
-`log-hook.sh` 将该行追加到文件，并输出 `"permission_decision":"allow"`。事件流中三个调用都出现 `pre_tool_use_pre_yolo` 和 `"allowed{{schema HookMatcherConfig}}，允许只是建议；拒绝或询问才会结束判断。
+`log-hook.sh` 将该行追加到文件，并输出 `"permission_decision":"allow"`。事件流中三个调用都出现 `pre_tool_use_pre_yolo` 和 `"allowed": true`，但 `rm` 仍被拒绝，strict 模式仍会询问 `pwd`。对抢先执行的 hook 来说，允许只是建议 {{schema HookMatcherConfig}}；拒绝或询问才会结束判断。
 
 每次调用还有两个 hooks：流中出现 `tool_input_transform` 和 `tool_response_transform`，即使没有文件声明。默认 `true` 的 `redact_secrets` 在这些事件安装内置 hook {{schema AgentConfig}}。hook 也可同时运行多次：一条消息请求三个命令时并行运行三次，其中两次同时追加日志（`capture/README.md`）。每条记录用一次 write 写入。
 

@@ -93,7 +93,7 @@ Error: sessions diverged
 
 **评估会话：** 含用户消息、预期工具调用及 `evals` 块的 JSON 会话 {{docs-agent Evaluation}}。块含 `relevance` 声明、`size` 和 `working_dir`。`eval` 在容器重放，评分工具调用 F1、评判模型相关性与长度。
 
-录制用 `--judge-model dmr/ai/qwen3:4b` 尝试三次。直接执行时，两项都报 `exec: "docker{{docs-agent Evaluation}}，judge 在宿主，无法访问该名称（`22-eval-gateway.txt`）。改为 `-e DOCKER_AGENT_MODELS_GATEWAY=…` 后只改变容器，两项都成功运行。
+录制用 `--judge-model dmr/ai/qwen3:4b` 尝试三次。直接执行时，两项都报 `exec: "docker": executable file not found in $PATH`，因为镜像 `docker/docker-agent:1.149.0` 中没有 `docker` CLI，无法查找 Model Runner（`22-eval.txt`）。改用 `--models-gateway http://model-runner.docker.internal/engines` 后，judge 检查先以 HTTP 403 失败。文档说明了原因：LLM judge 在宿主上运行，不在 eval 容器中 {{docs-agent Evaluation}}，而宿主无法访问该名称（`22-eval-gateway.txt`）。改为 `-e DOCKER_AGENT_MODELS_GATEWAY=…` 后只改变容器，两项都成功运行。
 
 ```listing
 title: 成功的 eval 运行
