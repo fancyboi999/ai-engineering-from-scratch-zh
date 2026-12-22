@@ -5741,18 +5741,19 @@
         }
 
         var nav = '<nav class="lesson-nav-bottom" aria-label="课程导航">';
-        var trackSuffix = certificationMode
-          ? '&track=' + encodeURIComponent(certificationTrack.id)
-          : learningPathMode ? '&learningPath=' + encodeURIComponent(learningPath.id) : '';
+        function navHref(lesson) {
+          if (learningPathMode) return learningPathLessonHref(lesson.path);
+          return lessonHref(lesson.path) + (certificationMode ? '&track=' + encodeURIComponent(certificationTrack.id) : '');
+        }
         if (prev) {
-          nav += '<a class="lesson-nav-btn prev" href="' + lessonHref(prev.path) + trackSuffix + '">';
+          nav += '<a class="lesson-nav-btn prev" href="' + navHref(prev) + '">';
           nav += '<span class="nav-label">&larr; 上一节</span>';
           nav += '<span class="nav-title">' + escapeHtml(prev.lessonName) + '</span>';
           nav += '</a>';
         }
         if (next) {
           var nextLocked = learningPathMode && learningPathEntryLocked(next);
-          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="' + lessonHref(next.path) + trackSuffix + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
+          nav += '<a class="lesson-nav-btn next' + (learningPathMode ? learningPathGateClass(next) : '') + '" href="' + navHref(next) + '"' + (learningPathMode ? learningPathGateAttributes(next) : '') + '>';
           nav += '<span class="nav-label" data-learning-path-gate-label>' + (nextLocked ? '尚未解锁' : '下一节 &rarr;') + '</span>';
           nav += '<span class="nav-title">' + escapeHtml(next.lessonName) + '</span>';
           nav += '</a>';
@@ -7214,6 +7215,9 @@
         if (window.AIFSProgress) window.AIFSProgress.onChange(refreshProgressUi);
 
         if (prerendered) {
+          // 静态页里的上一节、下一节按阶段顺序生成；按路线学习时换成路线自己的顺序。
+          var staticNav = learningPathMode && currentLessonIndex >= 0 && document.querySelector('.lesson-nav-bottom');
+          if (staticNav) staticNav.outerHTML = addBottomNav('');
           startQuizFetch(lessonPath);
           // 预渲染正文已经存在，只需要挂载增强逻辑和运行时 quiz。
           setTimeout(function () {
