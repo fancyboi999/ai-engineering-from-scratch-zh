@@ -160,6 +160,7 @@ jobs:
           data.js 已生成 :: grep -q "const PHASES" site/data.js
           课程数一致性（防 README/ROADMAP 课数漂移） :: node site/build.js --check
           中文数学公式 :: node scripts/check_lesson_math.js --katex "$RUNNER_TEMP/aieng-katex.cjs"
+          Mermaid 图表语法 :: npm install --prefix "$RUNNER_TEMP/mermaid" --no-save --no-package-lock --ignore-scripts mermaid@11.17.2 && node scripts/check_mermaid.mjs "$RUNNER_TEMP/mermaid/node_modules"
           速查表内容、覆盖与证据 :: node site/build-cheatsheets.js --check && node site/build-cheatsheets.js --check-quality
           中文课程结构与站内链接 :: python3 scripts/audit_lessons.py --strict
           Agent 轨迹与发布门禁 Python 回归 :: for lesson in phases/14-agent-engineering/{02-,24-,26-,30-}*; do python3 -m unittest discover -s "$lesson/code/tests" -p 'test_*.py' || exit 1; done
