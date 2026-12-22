@@ -53,32 +53,35 @@
   --dot-color: var(--paper-rule);
 }
 
-[data-theme="dark"] {
-  --bg: #0a0d1a;
-  --bg-surface: #131830;
-  --bg-surface-hover: #1b2244;
-  --ink: #e8e6dc;
-  --ink-soft: #a8a6a0;
-  --ink-mute: #96948e;
-  --rule: #e8e6dc;
-  --rule-soft: rgba(232, 230, 220, 0.18);
-  --paper-rule: rgba(232, 230, 220, 0.08);
+/* 只在屏幕上切换深色：打印在白纸上，沿用上面的浅色变量。 */
+@media screen {
+  [data-theme="dark"] {
+    --bg: #0a0d1a;
+    --bg-surface: #131830;
+    --bg-surface-hover: #1b2244;
+    --ink: #e8e6dc;
+    --ink-soft: #a8a6a0;
+    --ink-mute: #96948e;
+    --rule: #e8e6dc;
+    --rule-soft: rgba(232, 230, 220, 0.18);
+    --paper-rule: rgba(232, 230, 220, 0.08);
 
-  --blueprint: #6b8eff;
-  --blueprint-tint: rgba(107, 142, 255, 0.12);
-  --blueprint-tint-strong: rgba(107, 142, 255, 0.22);
+    --blueprint: #6b8eff;
+    --blueprint-tint: rgba(107, 142, 255, 0.12);
+    --blueprint-tint-strong: rgba(107, 142, 255, 0.22);
 
-  --status-complete: #6b8eff;
-  --status-in-progress: #c8c6c0;
-  --status-planned: #4a4a48;
-  --warn: #d4a83d;
+    --status-complete: #6b8eff;
+    --status-in-progress: #c8c6c0;
+    --status-planned: #4a4a48;
+    --warn: #d4a83d;
 
-  --code-bg: #131830;
-  --modal-bg: #0f1424;
-  --overlay-bg: rgba(10, 13, 26, 0.78);
-  --header-bg: rgba(10, 13, 26, 0.94);
+    --code-bg: #131830;
+    --modal-bg: #0f1424;
+    --overlay-bg: rgba(10, 13, 26, 0.78);
+    --header-bg: rgba(10, 13, 26, 0.94);
 
-  --accent-hover: #8aa5ff;
+    --accent-hover: #8aa5ff;
+  }
 }
 
 *,

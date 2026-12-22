@@ -22,23 +22,26 @@
   --cb-a-white: #4a4a4a;
 }
 
-[data-theme="dark"] {
-  --cb-mute: #8f8d88;
-  --cb-k: #8aa5ff;
-  --cb-s: #9ed39a;
-  --cb-n: #f2a07b;
-  --cb-f: #c9a6ff;
-  --cb-v: #e3c06b;
-  --cb-c: #8f8d88;
-  --cb-p: #b8b6b0;
-  --cb-a-black: #8f8d88;
-  --cb-a-red: #ff8a80;
-  --cb-a-green: #9ed39a;
-  --cb-a-yellow: #e3c06b;
-  --cb-a-blue: #8aa5ff;
-  --cb-a-magenta: #f0a0e8;
-  --cb-a-cyan: #7fd6df;
-  --cb-a-white: #e8e6dc;
+/* 只在屏幕上切换深色：打印在白纸上，沿用上面的浅色变量。 */
+@media screen {
+  [data-theme="dark"] {
+    --cb-mute: #8f8d88;
+    --cb-k: #8aa5ff;
+    --cb-s: #9ed39a;
+    --cb-n: #f2a07b;
+    --cb-f: #c9a6ff;
+    --cb-v: #e3c06b;
+    --cb-c: #8f8d88;
+    --cb-p: #b8b6b0;
+    --cb-a-black: #8f8d88;
+    --cb-a-red: #ff8a80;
+    --cb-a-green: #9ed39a;
+    --cb-a-yellow: #e3c06b;
+    --cb-a-blue: #8aa5ff;
+    --cb-a-magenta: #f0a0e8;
+    --cb-a-cyan: #7fd6df;
+    --cb-a-white: #e8e6dc;
+  }
 }
 
 code,
