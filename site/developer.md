@@ -36,7 +36,7 @@ curl 'https://aieng-zh.cn/.well-known/search?q=attention'
 - `GET /api/v1/resource?path=phases%2F00-setup-and-tooling%2F01-dev-environment`
 - `GET /api/v1/markdown?path=/about`
 
-搜索将每个查询词与标题、摘要和路径做不区分大小写的匹配，所有词都须匹配。`kind` 为 `all`、`lesson` 或 `project`，`limit` 为 1–50，`offset` 为 0–10000。按 `nextOffset` 继续分页，直至它为 null。排序在一次部署内稳定；需要一致快照时，部署更新后重新分页。
+搜索将每个查询词与标题、摘要和路径做不区分大小写的匹配，所有词都须匹配。中文整句原样匹配不到时，会去掉“什么是”之类的疑问词，再按剩下的主题词匹配，仍要求全部命中。`kind` 为 `all`、`lesson` 或 `project`，`limit` 为 1–50，`offset` 为 0–10000。按 `nextOffset` 继续分页，直至它为 null。排序在一次部署内稳定；需要一致快照时，部署更新后重新分页。
 
 把检索返回的 `path` 传给 resource 接口。`markdown` 是当前发布的中文源文件；其中的相对链接以 `sourceUrl` 为基准解析。本站只支持简体中文源：省略 `lang` 或传 `lang=zh`，其他语言返回 400，不请求上游翻译分支。
 

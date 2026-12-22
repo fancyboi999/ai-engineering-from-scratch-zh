@@ -249,6 +249,7 @@
         {
           "name": "q",
           "in": "query",
+          "description": "不区分大小写，每个词都须命中标题、摘要或路径。中文整句原样匹配不到时，去掉疑问词后按主题词再匹配。",
           "schema": {
             "type": "string",
             "maxLength": 200,
