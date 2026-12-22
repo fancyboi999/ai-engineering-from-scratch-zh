@@ -928,6 +928,69 @@
         return code;
       }
 
+  // ── 课程页标题上下的固定区块 ──────────────────────────────
+  // 静态页在构建时输出，运行时页面在渲染时输出，之后由 lesson.html 绑定交互；
+  // 首帧就占好位置，脚本就绪后正文不再下移。按钮在绑定前保持 disabled。
+  function lessonLocationHtml(phase, hasSections) {
+    if (!phase && !hasSections) return '';
+    return '<nav class="lesson-location" aria-label="课程导航" data-markdown-ignore>' +
+      (phase ? '<a href="/catalog.html?phase=' + encodeURIComponent(phase.id) + '">阶段 ' + String(phase.id).padStart(2, '0') + ' / ' + escapeHtml(phase.name) + '</a>' : '') +
+      (hasSections ? '<form class="lesson-jump"><select required aria-label="跳转到章节" disabled><option value="">本页目录</option></select><button type="submit" disabled>前往</button></form>' : '') +
+      '</nav>';
+  }
+
+  function lessonVideoHtml(video) {
+    if (!video || !video.r2) return '';
+    return '<div class="lesson-video-banner" data-markdown-ignore data-pagefind-ignore>' +
+      '<div class="lesson-video-header" id="lvHeader" role="button" tabindex="0" aria-expanded="true">' +
+        '<span class="lesson-video-icon">▶</span>' +
+        '<span class="lesson-video-label">视频讲解</span>' +
+        (video.bilibili
+          ? '<span class="lesson-video-sources">' +
+              '<button class="lesson-video-src-btn active" data-src="r2" disabled>高清</button>' +
+              '<button class="lesson-video-src-btn" data-src="bili" disabled>Bilibili</button>' +
+            '</span>'
+          : '') +
+        '<button class="lesson-video-toggle" id="lvToggle" disabled>收起</button>' +
+      '</div>' +
+      // preload="none" 仅显示外壳，不预下载。
+      '<div class="lesson-video-body open" id="lvBody"><video controls preload="none" playsinline src="' + escapeAttr(video.r2) + '"></video></div>' +
+    '</div>';
+  }
+
+  function lessonActionStatus(doneCount, quizPassed) {
+    return '已完成 ' + doneCount + '/5 个检查点 · 测验' + (quizPassed ? '已通过' : '尚未通过');
+  }
+
+  function lessonActionPanelHtml() {
+    return '<aside id="lessonActionPanel" class="lesson-action-panel is-collapsed" aria-labelledby="lessonActionTitle" data-markdown-ignore data-pagefind-ignore>' +
+      '<div class="lesson-action-head"><div><h2 class="lesson-action-title" id="lessonActionTitle">把这节课落实成行动</h2>' +
+      '<p class="lesson-action-intro">用这组步骤把阅读转成可核查的证据。每个检查点独立记录，不等同于测验正确率。</p></div>' +
+      '<div class="lesson-action-status" role="status" aria-live="polite">' + lessonActionStatus(0, false) + '</div>' +
+      '<div class="lesson-action-buttons">' +
+      '<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场</button>' +
+      '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails" disabled>展开清单</button></div></div>' +
+      '<div class="lesson-action-details" id="lessonActionDetails" hidden></div></aside>';
+  }
+
+  // 课程信息（类型、语言、前置要求、时间）归到一行，行动清单紧跟其后；没有课程信息时跟在标题后。
+  function withLessonActionPanel(html) {
+    var facts = [];
+    var at = -1;
+    var body = html.replace(/<div class="lesson-meta-tag">[\s\S]*?<\/div>/g, function (fact, offset) {
+      if (at < 0) at = offset;
+      facts.push(fact);
+      return '';
+    });
+    var meta = '';
+    if (facts.length) meta = '<div class="lesson-meta">' + facts.join('') + '</div>';
+    else {
+      var title = body.indexOf('</h1>');
+      at = title < 0 ? 0 : title + '</h1>'.length;
+    }
+    return body.slice(0, at) + meta + lessonActionPanelHtml() + body.slice(at);
+  }
+
   var MDRender = {
     parseMd: parseMd,
     headingIds: headingIds,
@@ -951,6 +1014,10 @@
     renderCodeBlock: renderCodeBlock,
     codeKey: codeKey,
     prerenderedCode: prerenderedCode,
+    lessonLocationHtml: lessonLocationHtml,
+    lessonVideoHtml: lessonVideoHtml,
+    lessonActionStatus: lessonActionStatus,
+    withLessonActionPanel: withLessonActionPanel,
     regexHighlighter: regexHighlighter,
     highlightSyntax: highlightSyntax,
     escapeHtml: escapeHtml,

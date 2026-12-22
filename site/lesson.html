@@ -3082,6 +3082,14 @@
       .lesson-playground-grip { display: none; }
     }
 
+    /* 没有脚本时这些控件不能用；阶段链接和视频本身仍可用。 */
+    @media (scripting: none) {
+      .lesson-jump,
+      .lesson-video-sources,
+      .lesson-video-toggle,
+      .lesson-action-panel { display: none; }
+    }
+
     @media print {
       .lesson-playground { display: none !important; }
       /* 白纸上不能沿用深色主题的高亮色；图表的深色配色已写进 SVG，整体反相后保留色相。 */
@@ -4476,7 +4484,7 @@
       function renderLesson(md, codeBlocks) {
         var el = document.getElementById('lessonContent');
         disposeRenderedLesson(el);
-        var html = parseMd(md, { renderCode: window.AIFSLessonMarkdown.prerenderedCode(codeBlocks) });
+        var html = MDRender.withLessonActionPanel(parseMd(md, { renderCode: window.AIFSLessonMarkdown.prerenderedCode(codeBlocks) }));
         html += '<div class="ai-panels" id="aiPanels"></div>';
         html = addBottomNav(html);
         el.innerHTML = certificationDisclaimerHtml() + '<article class="lesson-article">' + html + '</article>';
@@ -4613,12 +4621,13 @@
       }
 
       function renderLessonActionPanel(article) {
-        if (!article || !window.AIFSProgress) return;
+        var panel = article && article.querySelector('#lessonActionPanel');
+        if (!panel) return;
+        if (!window.AIFSProgress) {
+          panel.remove();
+          return;
+        }
         var entry = currentFocusedPathEntry();
-        var panel = document.createElement('aside');
-        panel.id = 'lessonActionPanel';
-        panel.className = 'lesson-action-panel';
-        panel.setAttribute('aria-labelledby', 'lessonActionTitle');
         var tags = '<span class="lesson-action-tag">本地进度</span>';
         if (learningPathMode && learningPath) {
           tags += '<span class="lesson-action-tag">' + escapeHtml(learningPath.title || learningPath.id) + '</span>';
@@ -4626,14 +4635,7 @@
           if (entry && entry.minutes) tags += '<span class="lesson-action-tag">本课 ' + escapeHtml(String(entry.minutes)) + ' 分钟</span>';
           if (entry && entry.group) tags += '<span class="lesson-action-tag">分组 ' + escapeHtml(entry.group) + '</span>';
         }
-        panel.innerHTML =
-          '<div class="lesson-action-head"><div><h2 class="lesson-action-title" id="lessonActionTitle">把这节课落实成行动</h2>' +
-          '<p class="lesson-action-intro">用这组步骤把阅读转成可核查的证据。每个检查点独立记录，不等同于测验正确率。</p></div>' +
-          '<div class="lesson-action-status" role="status" aria-live="polite">已完成 0/5 个检查点</div>' +
-          '<div class="lesson-action-buttons">' +
-          (window.AIFSPlayground ? '<button class="lesson-action-playground" type="button" data-playground-open hidden>演练场</button>' : '') +
-          '<button class="lesson-action-toggle" type="button" aria-expanded="false" aria-controls="lessonActionDetails">展开清单</button></div></div>' +
-          '<div class="lesson-action-details" id="lessonActionDetails" hidden>' +
+        panel.querySelector('.lesson-action-details').innerHTML =
           '<div class="lesson-action-loop" aria-label="课程工作流检查点">' +
           '<button class="lesson-action-step" type="button" data-checkpoint="read"><span class="lesson-action-step-num">01</span><span class="lesson-action-step-title">阅读</span><span class="lesson-action-step-copy">理解主张与约束。</span></button>' +
           '<button class="lesson-action-step" type="button" data-checkpoint="built"><span class="lesson-action-step-num">02</span><span class="lesson-action-step-title">构建</span><span class="lesson-action-step-copy">创建或修改课程产出。</span></button>' +
@@ -4644,7 +4646,7 @@
           '<div class="lesson-action-run"><div class="lesson-action-label">从仓库运行</div>' +
           '<div class="lesson-action-command-row"><code class="lesson-action-command">正在查找独立的可运行文件</code><button class="lesson-action-copy" type="button" hidden>复制命令</button></div>' +
           '<p class="lesson-action-note">页面正在检查本课的 code 目录是否有独立入口。</p></div>' +
-          lessonActionPathHtml() + '</div></div>';
+          lessonActionPathHtml() + '</div>';
 
         var playgroundButton = panel.querySelector('.lesson-action-playground');
         if (playgroundButton) {
@@ -4659,6 +4661,7 @@
           actionToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
           actionToggle.textContent = open ? '收起清单' : '展开清单';
         }
+        actionToggle.disabled = false;
         var actionOpen = false;
         try { actionOpen = window.localStorage.getItem('aifs:lesson-checklist-open') === '1'; } catch (_) {}
         setLessonActionOpen(actionOpen);
@@ -4667,10 +4670,6 @@
           setLessonActionOpen(next);
           try { window.localStorage.setItem('aifs:lesson-checklist-open', next ? '1' : '0'); } catch (_) {}
         });
-
-        var anchor = article.querySelector('.lesson-meta') || article.querySelector('.learning-objectives, .motto, h1');
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
-        else article.insertBefore(panel, article.firstChild);
 
         panel.querySelectorAll('[data-checkpoint]').forEach(function (button) {
           button.addEventListener('click', function () {
@@ -4723,7 +4722,7 @@
         var ranCopy = panel.querySelector('[data-checkpoint="ran"] .lesson-action-step-copy');
         if (ranCopy) ranCopy.textContent = ranInBrowser ? '已在浏览器中运行。点击可取消标记。' : '执行对应程序或练习。';
         var status = panel.querySelector('.lesson-action-status');
-        if (status) status.textContent = '已完成 ' + doneCount + '/5 个检查点 · 测验' + (progress && progress.quizPassedAt ? '已通过' : '尚未通过');
+        if (status) status.textContent = MDRender.lessonActionStatus(doneCount, !!(progress && progress.quizPassedAt));
       }
 
       function certificationDisclaimerHtml() {
@@ -4788,14 +4787,7 @@
       function enhanceLesson() {
         var el = document.getElementById('lessonContent');
         var article = el && el.querySelector('.lesson-article');
-        var facts = article ? article.querySelectorAll(':scope > .lesson-meta-tag') : [];
-        if (facts.length) {
-          var meta = document.createElement('div');
-          meta.className = 'lesson-meta';
-          facts[0].before(meta);
-          facts.forEach(function (fact) { meta.appendChild(fact); });
-        }
-        if (article && !article.querySelector('#lessonActionPanel')) renderLessonActionPanel(article);
+        renderLessonActionPanel(article);
         addPlaygroundRunButtons(article);
         renderLessonNextStep(article);
 
@@ -4840,47 +4832,30 @@
         var article = document.querySelector('.lesson-article');
         if (!article) return;
 
-        function inject(manifest) {
-          var entry = manifest[path];
-          if (!entry || !entry.r2) return; // 该课暂无视频
+        function inject(entry) {
+          var html = MDRender.lessonVideoHtml(entry);
+          if (!html) return; // 该课暂无视频
 
-          var hasBili = !!(entry.bilibili);
-
-          var banner = document.createElement('div');
-          banner.className = 'lesson-video-banner';
-          banner.innerHTML =
-            '<div class="lesson-video-header" id="lvHeader" role="button" tabindex="0" aria-expanded="false">' +
-              '<span class="lesson-video-icon">▶</span>' +
-              '<span class="lesson-video-label">视频讲解</span>' +
-              (hasBili
-                ? '<span class="lesson-video-sources">' +
-                    '<button class="lesson-video-src-btn active" data-src="r2">高清</button>' +
-                    '<button class="lesson-video-src-btn" data-src="bili">Bilibili</button>' +
-                  '</span>'
-                : '') +
-              '<button class="lesson-video-toggle" id="lvToggle">展开</button>' +
-            '</div>' +
-            '<div class="lesson-video-body" id="lvBody">' +
-              '<video id="lvVideo" controls preload="none" playsinline></video>' +
-            '</div>';
-
-          article.parentNode.insertBefore(banner, article);
+          var banner = article.parentNode.querySelector('.lesson-video-banner');
+          if (!banner) {
+            article.insertAdjacentHTML('beforebegin', html);
+            banner = article.previousElementSibling;
+          }
 
           var header  = banner.querySelector('#lvHeader');
           var body    = banner.querySelector('#lvBody');
           var toggle  = banner.querySelector('#lvToggle');
-          var video   = banner.querySelector('#lvVideo');
           var srcBtns = banner.querySelectorAll('.lesson-video-src-btn');
-          var currentSrc = 'r2';
+          toggle.disabled = false;
+          srcBtns.forEach(function (btn) { btn.disabled = false; });
 
           function setSource(src) {
-            currentSrc = src;
             srcBtns.forEach(function (b) {
               b.classList.toggle('active', b.dataset.src === src);
             });
             if (src === 'r2') {
-              body.innerHTML = '<video id="lvVideo" controls preload="none" playsinline></video>';
-              body.querySelector('#lvVideo').src = entry.r2;
+              body.innerHTML = '<video controls preload="none" playsinline></video>';
+              body.firstChild.src = entry.r2;
             } else {
               // entry.bilibili 是裸 BV 号（投稿脚本回填的就是 bvid），需拼成 B 站播放器嵌入 URL，
               // 否则裸 BV 当 iframe src 会被当相对路径解析成 404。
@@ -4894,9 +4869,6 @@
             body.classList.add('open');
             toggle.textContent = '收起';
             header.setAttribute('aria-expanded', 'true');
-            if (currentSrc === 'r2' && video && !video.src) {
-              video.src = entry.r2;
-            }
           }
 
           function closePlayer() {
@@ -4918,36 +4890,31 @@
           srcBtns.forEach(function (btn) {
             btn.addEventListener('click', function () { setSource(btn.dataset.src); });
           });
-
-          openPlayer(); // 默认展开（preload="none" 仅显示外壳，不预下载，无带宽代价）
         }
 
-        if (_videoManifest) { inject(_videoManifest); return; }
+        if (prerendered) { inject(prerendered.video); return; }
+        if (_videoManifest) { inject(_videoManifest[path]); return; }
         fetch('/videos.json?v=1')
           .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (data) { if (data) { _videoManifest = data; inject(data); } })
+          .then(function (data) { if (data) { _videoManifest = data; inject(data[path]); } })
           .catch(function () {}); // 静默失败，不影响课程正文
       }
       // ──────────────────────────────────────────────────────────
 
       function addLessonLocation(article, sidebar) {
         var entry = flatLessons[currentLessonIndex];
-        var nav = document.createElement('nav');
-        nav.className = 'lesson-location';
-        nav.setAttribute('aria-label', '课程导航');
-        nav.setAttribute('data-markdown-ignore', '');
-        if (entry && entry.phaseId != null) {
-          var phase = document.createElement('a');
-          phase.href = '/catalog.html?phase=' + encodeURIComponent(entry.phaseId);
-          phase.textContent = '阶段 ' + String(entry.phaseId).padStart(2, '0') + ' / ' + entry.phaseName;
-          nav.appendChild(phase);
-        }
         var links = sidebar.querySelectorAll('.toc-link:not([data-toc-id="lessonActionTitle"])');
-        if (links.length) {
-          var jump = document.createElement('form');
-          jump.className = 'lesson-jump';
-          jump.innerHTML = '<select required aria-label="跳转到章节"><option value="">本页目录</option></select><button type="submit">前往</button>';
+        var nav = article.parentNode.querySelector('.lesson-location');
+        if (!nav) {
+          article.insertAdjacentHTML('beforebegin', MDRender.lessonLocationHtml(
+            entry && entry.phaseId != null ? { id: entry.phaseId, name: entry.phaseName } : null, links.length > 0));
+          nav = article.parentNode.querySelector('.lesson-location');
+        }
+        var jump = nav && nav.querySelector('.lesson-jump');
+        if (jump) {
           var select = jump.querySelector('select');
+          select.disabled = false;
+          jump.querySelector('button').disabled = false;
           links.forEach(function (link, index) {
             select.add(new Option(link.textContent, String(index)));
           });
@@ -4955,11 +4922,7 @@
             event.preventDefault();
             if (select.value !== '') links[Number(select.value)].click();
           });
-          nav.appendChild(jump);
         }
-        var previous = article.previousElementSibling;
-        if (previous && previous.classList.contains('lesson-location')) previous.remove();
-        if (nav.childElementCount) article.before(nav);
       }
 
       function buildTOC() {

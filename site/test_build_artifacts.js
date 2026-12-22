@@ -2026,8 +2026,7 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
   assert.doesNotMatch(lessonHtml, /data-correct=/);
   assert.match(lessonHtml, /在 Claude、Cursor、Codex、OpenClaw、Hermes/);
   assert.match(lessonHtml, /\/check-understanding/);
-  assert.match(lessonHtml, /把这节课落实成行动/);
-  assert.match(lessonHtml, /if \(article && !article\.querySelector\('#lessonActionPanel'\)\) renderLessonActionPanel\(article\)/);
+  assert.match(require('./md-render').withLessonActionPanel(''), /把这节课落实成行动/);
   assert.match(lessonHtml, /data-checkpoint="read"/);
   assert.match(lessonHtml, /data-checkpoint="built"/);
   assert.match(lessonHtml, /data-checkpoint="ran"/);

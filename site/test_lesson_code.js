@@ -220,7 +220,7 @@ test('runtime lesson rendering consumes the fetched fragments', () => {
 
 test('prerendered lesson pages render code with the build highlighter', () => {
   const build = fs.readFileSync(path.join(__dirname, 'build.js'), 'utf8');
-  assert.ok(/let body = mdRender\.parseMd\(md, \{ renderCode: code\.render \}\);/.test(build), 'prerender must use lib/code');
+  assert.ok(/mdRender\.parseMd\(md, \{ renderCode: code\.render \}\);/.test(build), 'prerender must use lib/code');
   assert.ok(/^const code = require\('\.\/lib\/code'\);$/m.test(build), 'build.js must load lib/code');
 });
 

@@ -2883,10 +2883,11 @@ function writeLessonPages(phases, lessonManifest) {
     for (const l of phase.lessons) {
       const rel = lessonPath(l.url);
       const hasDoc = !!rel && !!safeRepoFile(path.join(rel, 'docs', 'zh.md'), REPO_ROOT);
-      flat.push({ name: l.name, rel, isReadable: hasDoc });
+      flat.push({ name: l.name, rel, isReadable: hasDoc, phase });
     }
   }
 
+  const videos = readJson(path.join(__dirname, 'videos.json'), 'site/videos.json');
   let written = 0;
   const skipped = [];
   for (let i = 0; i < flat.length; i++) {
@@ -2914,11 +2915,14 @@ function writeLessonPages(phases, lessonManifest) {
     const ogTitle = title + ' · AI 工程从零开始';
 
     // 正文结构与客户端 renderLesson 完全同构：parseMd + AI 面板占位 + 上下课导航
-    let body = mdRender.parseMd(md, { renderCode: code.render });
+    const parsed = mdRender.parseMd(md, { renderCode: code.render });
+    let body = mdRender.withLessonActionPanel(parsed);
     body += '<div class="ai-panels" id="aiPanels"></div>';
     body += bottomNavHtml(flat, i);
     const article =
-      '      <div class="lesson-content" id="lessonContent"><article class="lesson-article">' +
+      '      <div class="lesson-content" id="lessonContent">' +
+      mdRender.lessonLocationHtml(f.phase, /<h[2-4][\s>]/.test(parsed)) + mdRender.lessonVideoHtml(videos[f.rel]) +
+      '<article class="lesson-article">' +
       body + '</article></div>';
 
     let page = absolutized;
@@ -2960,6 +2964,7 @@ function writeLessonPages(phases, lessonManifest) {
     const prerenderedPayload = {
       path: f.rel,
       quiz,
+      video: videos[f.rel] || null,
       files: {
         code: lessonDirectoryEntries(f.rel, 'code'),
         outputs: lessonDirectoryEntries(f.rel, 'outputs'),
