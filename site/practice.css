@@ -662,6 +662,15 @@ a.pr-tag:hover {
   margin: 0 0 12px;
 }
 
+.pr-statement :is(ul, ol) {
+  padding-inline-start: 1.6em;
+}
+
+/* 渲染器把编号步骤下的子列表输出为同级元素，后面的编号列表带 start 续号；据此缩进子列表。 */
+.pr-statement ol + ul:has(+ ol[start]) {
+  margin-inline-start: 1.6em;
+}
+
 .pr-statement table {
   width: 100%;
   border-collapse: collapse;
