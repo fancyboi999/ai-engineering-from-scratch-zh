@@ -603,6 +603,22 @@ test('submitting or timing out in one tab scores the answers given in the other'
   }
 });
 
+test('starting again from the results joins a new sitting already running in another tab', () => {
+  const { clock, open, answers } = sharedSitting();
+  const tabA = open();
+  tabA.answer('q1', 0);
+  clock.time += MINUTE;
+  tabA.submit();
+  const tabB = open();
+  clock.time += MINUTE;
+  tabB.answer('q2', 1);
+  tabA.el('assessmentRetake').dispatch('click', {});
+  assert.deepEqual(answers(), { q2: [1] });
+  clock.time += 31 * MINUTE;
+  tabA.el('assessmentRetake').dispatch('click', {});
+  assert.doesNotMatch(tabA.el('assessmentMount').innerHTML, / checked/);
+});
+
 test('answers held in memory after a failed write merge with the other tab by question', () => {
   const { storage, clock, open, answers } = sharedSitting();
   const tabA = open();
