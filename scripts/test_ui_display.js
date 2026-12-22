@@ -141,8 +141,8 @@ async function main() {
       await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/glossary.html` });
       let loaded = false;
       for (let attempt = 0; attempt < 100; attempt++) {
-        // 导航是静态 HTML，header.js 延迟执行后才插入菜单按钮；等按钮出现再量布局。
-        loaded = await evaluate("!!document.querySelector('.header-nav[aria-label=\"主导航\"]') && !!document.querySelector('.header-inner > .header-menu-toggle') && !!document.querySelector('.glossary-index-groups a')");
+        // 导航是静态 HTML，header.js 延迟执行后才接管；等接管完成再量布局。
+        loaded = await evaluate("!!document.querySelector('.header-nav[aria-label=\"主导航\"]') && !!document.querySelector('.site-header.header-enhanced .header-menu-toggle') && !!document.querySelector('.glossary-index-groups a')");
         if (loaded) break;
         await delay(50);
       }
@@ -206,7 +206,7 @@ async function main() {
         await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/${page}` });
         let ready = false;
         for (let attempt = 0; attempt < 100; attempt++) {
-          ready = await evaluate("document.readyState==='complete' && !!document.querySelector('.header-menu-toggle')");
+          ready = await evaluate("document.readyState==='complete' && !!document.querySelector('.header-enhanced')");
           if (ready) break;
           await delay(50);
         }
@@ -263,7 +263,7 @@ async function main() {
       await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
       await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/index.html` });
       for (let attempt = 0; attempt < 100; attempt++) {
-        if (await evaluate("document.readyState==='complete' && !!document.querySelector('.header-menu-toggle') && !!document.querySelector('.course-phase-discovery')")) break;
+        if (await evaluate("document.readyState==='complete' && !!document.querySelector('.header-enhanced') && !!document.querySelector('.course-phase-discovery')")) break;
         await delay(50);
       }
       for (const theme of ['light', 'dark']) {
@@ -465,7 +465,7 @@ async function main() {
     await command('Network.setBlockedURLs', { urls: ['*cmdpalette.js*'] });
     await command('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/contact.html` });
     for (let attempt = 0; attempt < 100; attempt++) {
-      if (await evaluate("document.readyState==='complete' && !!document.querySelector('.header-menu-toggle')")) break;
+      if (await evaluate("document.readyState==='complete' && !!document.querySelector('.header-enhanced')")) break;
       await delay(50);
     }
     assert.equal(await evaluate("typeof CmdPalette"), 'undefined');

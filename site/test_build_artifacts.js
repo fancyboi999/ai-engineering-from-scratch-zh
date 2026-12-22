@@ -577,7 +577,7 @@ test('generated manual sections and the lesson reader load the current data bund
 });
 
 test('shared site asset families use the expected cache keys on every page', () => {
-  const release = '20261216a';
+  const release = '20261222a';
   const styleRelease = HEADER_ASSET_VERSION;
   const navigationRelease = HEADER_ASSET_VERSION;
   assert.match(navigationRelease, /^\d{8}[a-z]$/);
@@ -2926,10 +2926,12 @@ test('all shared headers render one complete menu before JavaScript runs', () =>
       .map(match => [new URL(match[1], 'https://aieng-zh.cn/' + file).href, match[2]]);
     assert.deepEqual(links, expected.map(([href, label]) => [new URL(href, 'https://aieng-zh.cn/').href, label]), file);
     assert.doesNotMatch(nav[1], /header-mobile-only/, file);
-    assert.equal((nav[1].match(/class="header-github"/g) || []).length, 1, file);
     assert.ok(html.includes('header.js?v=' + HEADER_ASSET_VERSION), file + ' has stale header.js');
     const shell = html.match(/<header\b[^>]*class="site-header"[^>]*>[\s\S]*?<\/header>/)[0];
     assert.equal((shell.match(/class="search-toggle"/g) || []).length, 1, file);
+    assert.equal((shell.match(/class="header-github"/g) || []).length, 1, file);
+    assert.equal((shell.match(/class="header-menu-toggle"/g) || []).length, 1, file);
+    assert.match(shell, /<script>[\s\S]*?header-pending[\s\S]*?<\/script>[\s\S]*?<nav class="header-nav"/, file);
     assert.match(shell, /<circle cx="11" cy="11" r="8"\/>/, file);
     assert.doesNotMatch(shell, /⌕/, file);
     assert.equal((shell.match(/id="themeToggle"/g) || []).length, 1, file);
