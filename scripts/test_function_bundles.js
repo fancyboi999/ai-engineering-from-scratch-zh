@@ -36,6 +36,21 @@ test('deployment routing compiles with the Vercel platform parser', () => {
     }
   }
 });
+
+test('the compiled trailing-slash redirect stays on this host and skips slash-canonical and API paths', () => {
+  const { routes } = getTransformedRoutes(config);
+  const redirect = pathname => {
+    const route = routes.find(entry => entry.status === 308 && new RegExp(entry.src).test(pathname));
+    return route && pathname.replace(new RegExp(route.src), route.headers.Location);
+  };
+  assert.equal(redirect('/about/'), '/about');
+  assert.equal(redirect('/compare/rag-vs-mcp/'), '/compare/rag-vs-mcp');
+  assert.equal(redirect('/project/'), '/project');
+  for (const pathname of ['/', '/about', '/lessons/a/b/', '/project/a/', '/project/a/b/', '/learn/a/b/', '/api/', '/api/v1/', '/mcp/', '//evil.com/', '/%2F%2Fevil.com/', '/\\evil.com/', '/a//evil.com/']) {
+    assert.equal(redirect(pathname), undefined, pathname);
+  }
+});
+
 const sourceOnly = [
   /^scripts\//,
   /^projects\/(?!.*\/docs\/zh\.md$)/,

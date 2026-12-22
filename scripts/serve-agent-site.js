@@ -87,7 +87,35 @@ function createServer() {
     };
     res.setHeader('Cache-Control', 'no-store');
     try {
-      const url = new URL(req.url, 'http://127.0.0.1');
+      const url = new URL('http://127.0.0.1' + req.url);
+      const isFile = name => {
+        const filename = path.resolve(SITE, '.' + name);
+        return !name.endsWith('/') && filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
+      };
+      const served = name => {
+        const pathname = name.split('?')[0];
+        return handlers[pathname] || isFile(pathname);
+      };
+      // 同 Vercel：routes 先于 redirects 匹配，命中 routes 的地址不再跳转。
+      let route = null;
+      for (const rule of config.routes) {
+        const match = url.pathname.match(new RegExp('^' + rule.src + '$'));
+        if (!match || (rule.methods && !rule.methods.includes(req.method)) || !matches(rule, req)) continue;
+        const target = rule.dest && rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
+        // 同 Vercel：check 为 true 且目标不存在时跳过这条规则（连同它的响应头），继续匹配。
+        if (rule.check && !served(target)) continue;
+        route = { rule, target };
+        break;
+      }
+      for (const rule of route ? [] : config.redirects || []) {
+        const { names, regex } = compile(rule.source);
+        const match = url.pathname.match(regex);
+        const params = match && conditionParams(rule, req, url);
+        if (!params) continue;
+        const destination = Object.entries(params).reduce((out, [name, value]) => out.replace(`:${name}`, value), fill(rule.destination, names, match));
+        res.writeHead(rule.permanent ? 308 : 307, { Location: destination + url.search });
+        return res.end();
+      }
       // The lesson reader resolves local repository sources at /phases or
       // /certifications. Keep the preview on the current checkout.
       if (/^\/(?:phases|certifications)\//.test(url.pathname)) {
@@ -100,49 +128,23 @@ function createServer() {
         if (req.method === 'HEAD') return res.end();
         return fs.createReadStream(filename).pipe(res);
       }
-      for (const rule of config.redirects || []) {
-        const { names, regex } = compile(rule.source);
-        const match = url.pathname.match(regex);
-        const params = match && conditionParams(rule, req, url);
-        if (!params) continue;
-        const destination = Object.entries(params).reduce((out, [name, value]) => out.replace(`:${name}`, value), fill(rule.destination, names, match));
-        res.writeHead(rule.permanent ? 308 : 307, { Location: destination + url.search });
-        return res.end();
-      }
       for (const rule of config.headers) {
         const matched = headerMatch(rule, url.pathname);
         if (!matched || !conditionParams(rule, req, url)) continue;
         for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));
       }
-      const isFile = name => {
-        const filename = path.resolve(SITE, '.' + name);
-        return filename.startsWith(SITE + path.sep) && fs.existsSync(filename) && fs.statSync(filename).isFile();
-      };
-      const served = name => {
-        const pathname = name.split('?')[0];
-        return handlers[pathname] || isFile(pathname);
-      };
       let destination = url.pathname;
-      let routed = false;
-      for (const rule of config.routes) {
-        const match = url.pathname.match(new RegExp('^' + rule.src + '$'));
-        if (match && (!rule.methods || rule.methods.includes(req.method)) && matches(rule, req)) {
-          if (!rule.dest) {
-            res.writeHead(rule.status || 404, rule.headers || {});
-            return res.end();
-          }
-          const target = rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
-          // 同 Vercel：check 为 true 且目标不存在时跳过这条规则（连同它的响应头），继续匹配。
-          if (rule.check && !served(target)) continue;
-          destination = target;
-          for (const [name, value] of Object.entries(rule.headers || {})) res.setHeader(name, value);
-          routed = true;
-          break;
+      if (route) {
+        if (!route.rule.dest) {
+          res.writeHead(route.rule.status || 404, route.rule.headers || {});
+          return res.end();
         }
+        destination = route.target;
+        for (const [name, value] of Object.entries(route.rule.headers || {})) res.setHeader(name, value);
       }
-      if (!routed && destination === '/') destination = '/index.html';
+      if (!route && destination === '/') destination = '/index.html';
       // 同 Vercel：重写到不存在的文件时继续匹配后面的规则（例如不存在的术语页落到协商 404）。
-      if (!routed && !served(destination)) {
+      if (!route && !served(destination)) {
         for (const rule of config.rewrites) {
           const current = destination.split('?')[0];
           const match = /:\w/.test(rule.source) ? current.match(compile(rule.source).regex) : rule.source === current && [];
