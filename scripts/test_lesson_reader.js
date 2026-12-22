@@ -249,7 +249,7 @@ test('Mermaid HTML labels keep the measured CJK font and line height instead of 
   assert.match(labels[1], /text-align:\s*center\s*;/);
   const cjkFont = '"JetBrains Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
   assert.ok(labels[1].includes('font-family: ' + cjkFont));
-  assert.equal(source.split("fontFamily: '" + cjkFont + "'").length - 1, 3, 'initial, lazy and theme Mermaid renders must measure with the same CJK font');
+  assert.equal(source.split("fontFamily: '" + cjkFont + "'").length - 1, 2, 'initial and theme Mermaid renders must measure with the same CJK font');
 });
 
 test('lesson reader typography can shrink on narrow CJK viewports without changing desktop sizes', () => {

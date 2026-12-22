@@ -3399,25 +3399,6 @@
   </script>
   <script src="certification-progress.js?v=20260831a"></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'default' : 'dark',
-      fontFamily: '"JetBrains Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif',
-      themeVariables: {
-        fontSize: '13px'
-      },
-      flowchart: {
-        useMaxWidth: true,
-        htmlLabels: true,
-        nodeSpacing: 40,
-        rankSpacing: 50,
-        padding: 12
-      }
-    });
-    window._mermaidReady = mermaid;
-  </script>
   <script src="header.js?v=20261216a" defer></script>
   <script src="cmdpalette.js?v=77d806924e02" defer></script>
   <script src="lesson-figures.js?v=9ed45625eaea"></script>
@@ -4462,6 +4443,8 @@
       }
 
       var mermaidRenderSeq = 0;
+      // 锁定完整版本，与 skills/lesson-screen/templates/frame.html 一致。
+      var MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
       var mermaidPromise = null;
 
       function disposeTocRuntime() {
@@ -5250,7 +5233,7 @@
       function loadMermaid() {
         if (window._mermaidReady) return Promise.resolve(window._mermaidReady);
         if (!mermaidPromise) {
-          mermaidPromise = import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+          mermaidPromise = import(MERMAID_URL)
             .then(function (module) { return initializeMermaid(module.default || module); })
             .catch(function (error) {
               mermaidPromise = null;

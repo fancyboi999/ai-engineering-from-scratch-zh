@@ -2070,7 +2070,13 @@ test('lesson reader keeps learning-path context and renders a copyable full-dept
     'the lesson must load the current content-addressed locale loader');
   assert.ok(lessonHtml.includes('<script src="progress.js?v=' + sharedScriptVersion('progress.js') + '"'));
   assert.match(fs.readFileSync(path.join(__dirname, 'lesson-figures.js'), 'utf8'), /providerBaseUrl \+ provider/);
-  assert.match(lessonHtml, /import\('https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@11/);
+  assert.match(lessonHtml, /mermaidPromise = import\(MERMAID_URL\)/);
+  const mermaidUrls = ['site/lesson.html', 'skills/lesson-screen/templates/frame.html'].map(name => (
+    fs.readFileSync(path.join(__dirname, '..', name), 'utf8').match(/https:\/\/cdn\.jsdelivr\.net\/npm\/mermaid@[^'"]+/g)
+  ));
+  assert.match(mermaidUrls[0][0], /mermaid@\d+\.\d+\.\d+\//, 'a floating major version can change every diagram without a commit');
+  assert.equal(mermaidUrls[0].length, 1, 'the version lives in one constant');
+  assert.deepEqual(mermaidUrls[1], mermaidUrls[0], 'lessons and lesson screens render with the same version');
 });
 
 test('MCP lesson labs override legacy figures with modern inspectable protocol outcomes', () => {
