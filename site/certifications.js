@@ -870,19 +870,42 @@
     assessmentTimer = null;
   }
 
-  function sittingConflict(assessment, version, draft) {
+  function savedSitting(assessment, version) {
     var progress = window.AIFSCertProgress;
-    if (!progress) return null;
+    var stored = null;
+    try {
+      stored = progress && typeof progress.getDraft === 'function' ? progress.getDraft(assessment.id, version) : null;
+    } catch (_) {}
+    return isRecord(stored) && String(stored.version) === String(version) && sittingStarted(stored) ? stored : null;
+  }
+
+  // 每次作答都立即写入存储，所以同一场作答以存储为准；本页还没开始时直接加入另一标签页已开始的作答。
+  function joinSavedSitting(assessment, version, draft) {
+    var stored = savedSitting(assessment, version);
+    if (!stored || (draft.startedAt && stored.startedAt !== draft.startedAt)) return false;
+    var joining = !draft.startedAt;
+    ['answers', 'editedAt'].forEach(function (name) { draft[name] = Object.assign({}, stored[name]); });
+    ['startedAt', 'deadlineAt', 'touched'].forEach(function (name) { draft[name] = stored[name]; });
+    return joining;
+  }
+
+  function showDraftAnswers(form, draft) {
+    Array.from(form.querySelectorAll('input[data-question]')).forEach(function (node) {
+      var selected = draft.answers[node.getAttribute('data-question')] || [];
+      node.checked = selected.indexOf(Number(node.value)) !== -1;
+      var option = node.closest('.cert-option');
+      if (option) option.classList.toggle('is-selected', node.checked);
+    });
+  }
+
+  function sittingConflict(assessment, version, draft) {
+    if (!window.AIFSCertProgress) return null;
     var submitted = draft.startedAt ? assessmentAttempts(assessment.id, version).find(function (attempt) {
       return attempt.startedAt === draft.startedAt;
     }) : null;
     if (submitted) return { attempt: submitted };
-    var stored = null;
-    try {
-      stored = typeof progress.getDraft === 'function' ? progress.getDraft(assessment.id, version) : null;
-    } catch (_) {}
-    if (isRecord(stored) && stored.startedAt !== draft.startedAt && String(stored.version) === String(version) && sittingStarted(stored)) return { draft: stored };
-    return null;
+    var stored = savedSitting(assessment, version);
+    return draft.startedAt && stored && stored.startedAt !== draft.startedAt ? { draft: stored } : null;
   }
 
   function resolveSittingConflict(mount, assessment, track, questions, conflict) {
@@ -903,7 +926,13 @@
       var view = assessmentView;
       if (!view) return;
       var conflict = sittingConflict(view.assessment, view.version, view.draft);
-      if (conflict) resolveSittingConflict(view.mount, view.assessment, view.track, view.questions, conflict);
+      if (conflict) {
+        resolveSittingConflict(view.mount, view.assessment, view.track, view.questions, conflict);
+        return;
+      }
+      var joined = joinSavedSitting(view.assessment, view.version, view.draft);
+      showDraftAnswers(view.form, view.draft);
+      if (joined) startTimer(view.mount, view.assessment, view.track, view.questions, view.draft);
     });
   }
 
@@ -950,21 +979,26 @@
         resolveSittingConflict(mount, assessment, track, questions, conflict);
         return;
       }
-      var starting = !draft.startedAt;
-      if (starting) {
+      var starting = joinSavedSitting(assessment, version, draft);
+      if (starting && draft.deadlineAt && Date.now() >= draft.deadlineAt) {
+        startTimer(mount, assessment, track, questions, draft);
+        return;
+      }
+      if (!draft.startedAt) {
+        starting = true;
         draft.startedAt = Date.now();
         draft.deadlineAt = limit ? draft.startedAt + limit * 60000 : 0;
       }
       draft.touched = true;
       if (question.type === 'multiple') {
-        draft.answers[qid] = Array.from(form.querySelectorAll('input[data-question="' + cssEscape(qid) + '"]:checked')).map(function (node) { return Number(node.value); });
+        var others = (draft.answers[qid] || []).filter(function (choice) { return choice !== Number(input.value); });
+        draft.answers[qid] = input.checked ? others.concat(Number(input.value)).sort(function (a, b) { return a - b; }) : others;
       } else {
         draft.answers[qid] = [Number(input.value)];
       }
-      Array.from(form.querySelectorAll('input[data-question="' + cssEscape(qid) + '"]')).forEach(function (node) {
-        var option = node.closest('.cert-option');
-        if (option) option.classList.toggle('is-selected', node.checked);
-      });
+      draft.editedAt = Object.assign({}, draft.editedAt);
+      draft.editedAt[qid] = Date.now();
+      showDraftAnswers(form, draft);
       if (window.AIFSCertProgress) window.AIFSCertProgress.saveDraft(assessment.id, version, draft);
       if (starting) startTimer(mount, assessment, track, questions, draft);
     });
@@ -972,14 +1006,9 @@
       event.preventDefault();
       submitAssessment(mount, assessment, track, questions, draft, false);
     });
-    assessmentView = { mount: mount, assessment: assessment, track: track, questions: questions, draft: draft, version: version };
+    assessmentView = { mount: mount, assessment: assessment, track: track, questions: questions, draft: draft, version: version, form: form };
     watchAssessmentProgress();
     startTimer(mount, assessment, track, questions, draft);
-  }
-
-  function cssEscape(value) {
-    if (window.CSS && window.CSS.escape) return window.CSS.escape(value);
-    return String(value).replace(/(["\\])/g, '\\$1');
   }
 
   function renderQuestion(question, index, selected, track) {
@@ -1028,6 +1057,7 @@
       resolveSittingConflict(mount, assessment, track, questions, conflict);
       return;
     }
+    joinSavedSitting(assessment, version, draft);
     assessmentView = null;
     if (timedOut && !sittingStarted(draft)) {
       if (progress) progress.clearDraft(assessment.id, version);
