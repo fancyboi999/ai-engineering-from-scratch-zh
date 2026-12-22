@@ -529,6 +529,7 @@
       button.setAttribute('aria-busy', 'true');
       button.removeAttribute('data-search-error');
       if (!pending) pending = (typeof PHASES === 'undefined' ? loadScript('data.js') : Promise.resolve())
+        .then(function () { return loadScript('search-terms.js'); })
         .then(function () { return loadScript('cmdpalette.js'); });
       pending.then(function () {
         button.removeAttribute('aria-busy');

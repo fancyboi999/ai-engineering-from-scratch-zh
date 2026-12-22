@@ -845,6 +845,7 @@ ${main}
 <script src="${base}data.js"></script>
 <script src="${base}content-source.js"></script>
 <script src="${base}header.js?v=${HEADER_ASSET_VERSION}" defer></script>
+<script src="${base}search-terms.js" defer></script>
 <script src="${base}cmdpalette.js" defer></script>
 <script src="${base}code-copy.js?v=${CODE_COPY_VERSION}" defer></script>
 <script>${shared('dither.js')}</script>

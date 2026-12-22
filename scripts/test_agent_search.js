@@ -12,6 +12,7 @@ const { markdownText } = require('../site/build-search');
 const handler = require('../api/v1/search');
 const config = require('../vercel.json');
 const spec = require('../site/openapi.json');
+const { QUERIES } = require('./search_queries');
 
 const ROOT = path.join(__dirname, '..');
 const passages = [
@@ -372,6 +373,21 @@ test('mixed natural questions stay on topic with guides, interviews, glossary an
     const [first] = searchIndex(built, { q }).results;
     assert.match(first.title + ' ' + first.section, topic, q);
   }
+});
+
+test('real queries find their topic first, and question words never decide the ranking', { skip: !fs.existsSync(path.join(ROOT, 'generated/agent-search.json')) }, () => {
+  const built = createIndex(JSON.parse(fs.readFileSync(path.join(ROOT, 'generated/agent-search.json'), 'utf8')));
+  const paths = q => [...new Set(searchIndex(built, { q }).results.map(result => result.url.slice(ORIGIN.length)))];
+  const second = new Set(['大模型微调']); // 首条是《端到端 LLM 与微调流水线》速查表，主题相符但地址里没有微调字样。
+  for (const [q, expected] of QUERIES) {
+    const top = paths(q).slice(0, 3);
+    assert.ok((second.has(q) ? top : top.slice(0, 1)).some(url => expected.test(url)), `${q}: ${top.join(' ')}`);
+  }
+  assert.ok(paths('提示词工程').slice(0, 3).includes('/lessons/11-llm-engineering/01-prompt-engineering/'));
+  assert.ok(paths('怎么评估大模型').slice(0, 3).includes('/lessons/11-llm-engineering/10-evaluation/'));
+  assert.match(paths('安全对齐')[0], /^\/lessons\/18-ethics-safety-alignment\//);
+  assert.deepEqual(paths('RAG 是什么').slice(0, 3), paths('什么是RAG？').slice(0, 3));
+  assert.ok(paths('是什么').length, 'a query of question words alone still returns what matches it literally');
 });
 
 const ARD_URN = /^urn:air:(?<publisher>[a-zA-Z0-9.-]+):(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(?::(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$/;

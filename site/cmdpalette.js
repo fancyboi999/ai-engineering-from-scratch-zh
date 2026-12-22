@@ -24,6 +24,10 @@
   var PAGEFIND_URL = '/pagefind/pagefind.js' + (scriptVersion ? '?v=' + scriptVersion[1] : '');
   var PAGE_RESULTS = 6;
 
+  // 疑问词与中文说法对照和搜索接口共用 search-terms.js；脚本缺失时退回按空格拆词。
+  var searchTerms = typeof AIFSSearchTerms !== 'undefined' ? AIFSSearchTerms
+    : typeof module !== 'undefined' && module.exports && typeof require === 'function' ? require('./search-terms.js') : null;
+
   // ── Module state ─────────────────────────────────────────────────────
   var _index      = null;   // lazy-built flat array of searchable items
   var _activeIdx  = -1;
@@ -85,6 +89,7 @@
       { kind: 'page', id: 'page:how-to-learn', name: '学习方法', summary: '如何理解课程、运行实验、交付产物并完成练习', url: '/how-to-learn.html' },
       { kind: 'page', id: 'page:skills', name: 'Agent 技能', summary: '课程导师、水平诊断和图表制作技能', url: '/skills.html' },
       { kind: 'page', id: 'page:inside-an-ai-agent', name: 'Agent 内部机制', summary: '交互探索上下文、工具调用和控制循环', url: '/inside-an-ai-agent.html' },
+      { kind: 'page', id: 'page:free-credits', name: '免费额度', summary: '创业团队、开源维护者与研究者可申请的云服务、GPU 算力与 AI 工具免费额度', url: '/free-credits' },
       { kind: 'page', id: 'page:cheatsheets', name: '主题速查表', summary: '查看、复制和打印 AI 工程常用公式、命令与排错方法', url: '/cheatsheets' },
       { kind: 'page', id: 'page:landscape', name: 'AI 工程工具全景', summary: '按用途分类的开源与闭源 AI 工程工具图谱，关联对应课程', url: '/landscape.html' }
     ];
@@ -255,20 +260,39 @@
   }
 
   // ── Scoring ──────────────────────────────────────────────────────────
-  function scoreItem(item, q) {
+  // 同一次查询会用几种写法比较，小写文本每个条目只算一次。
+  function lowerFields(item) {
+    if (!item.lower) {
+      item.lower = {
+        name:     item.name.toLowerCase(),
+        summary:  (item.summary   || '').toLowerCase(),
+        keywords: (item.keywords  || '').toLowerCase(),
+        phase:    (item.phaseName || '').toLowerCase(),
+        lang:     (item.lang      || '').toLowerCase(),
+        type:     (item.type      || '').toLowerCase(),
+        says:     (item.says      || '').toLowerCase()
+      };
+    }
+    return item.lower;
+  }
+
+  // q 是一种写法；groups 是查询的各个主题词，每个主题词带可互换的写法和权重。
+  function scoreItem(item, q, groups) {
     // q is already lowercased + trimmed by the caller
-    var name     = item.name.toLowerCase();
-    var summary  = (item.summary  || '').toLowerCase();
-    var keywords = (item.keywords || '').toLowerCase();
-    var phase    = (item.phaseName || '').toLowerCase();
-    var lang     = (item.lang  || '').toLowerCase();
-    var type     = (item.type  || '').toLowerCase();
-    var says     = (item.says  || '').toLowerCase();
+    var text     = lowerFields(item);
+    var name     = text.name;
+    var summary  = text.summary;
+    var keywords = text.keywords;
+    var phase    = text.phase;
+    var lang     = text.lang;
+    var type     = text.type;
+    var says     = text.says;
 
     var s = 0;
 
     // Exact full-name match — highest priority
-    if (name === q) return 200;
+    // 括号里的全称或缩写不影响判断：「LoRA」就是「LoRA (Low-Rank Adaptation)」。
+    if (name === q || name.replace(/\s*[（(].*$/, '') === q) return 200;
 
     // Substring matches in name (most important signal)
     if (name.startsWith(q))          s += 100;
@@ -276,16 +300,16 @@
     if (item.kind === 'learning-path' && name.startsWith(q)) s += 100;
 
     // Multi-word query: every word must appear somewhere in name
-    var words = q.split(/\s+/).filter(Boolean);
-    if (words.length > 1) {
-      var allInName = words.every(function (w) { return name.indexOf(w) !== -1; });
-      if (allInName) {
+    if (groups.length > 1) {
+      var inName = share(groups, name);
+      if (inName === 1) {
         s += (s === 0 ? 65 : 20);
       } else {
-        // Weaker: every word spread across name + summary + keywords + phase
-        var blob = name + ' ' + summary + ' ' + keywords + ' ' + phase;
-        var allInBlob = words.every(function (w) { return blob.indexOf(w) !== -1; });
-        if (allInBlob) s += 15;
+        // Weaker: words spread across name + summary + keywords + phase.
+        // 罕见的主题词权重高：标题命中它，胜过只在正文里凑齐所有词。
+        var inBlob = share(groups, name + ' ' + summary + ' ' + keywords + ' ' + phase);
+        if (inBlob === 1) s += 30 + 40 * inName;
+        else if (inName >= 0.5) s += 15 * inBlob + 40 * inName;
       }
     }
 
@@ -298,7 +322,7 @@
     if (type.indexOf(q)     !== -1) s += 10;
 
     // Single-word fallback: word-boundary prefix match on name tokens
-    if (s === 0 && words.length === 1) {
+    if (s === 0 && groups.length === 1) {
       var nameParts = name.split(/[\s\-–—:,]+/).filter(Boolean);
       for (var i = 0; i < nameParts.length; i++) {
         if (nameParts[i].startsWith(q)) { s += 30; break; }
@@ -311,15 +335,46 @@
     return s;
   }
 
+  function includesAny(text, spellings) {
+    return spellings.some(function (word) { return text.indexOf(word) !== -1; });
+  }
+
+  // 文本命中了哪些主题词，按权重折算成 0 到 1。
+  function share(groups, text) {
+    var hit = 0;
+    var total = 0;
+    groups.forEach(function (group) {
+      total += group.weight;
+      if (includesAny(text, group.spellings)) hit += group.weight;
+    });
+    return hit === total ? 1 : hit / total;
+  }
+
+  // 主题词在越少的标题里出现，权重越高。
+  function subjects(query, items) {
+    var found = searchTerms ? searchTerms.topics(query) : [];
+    if (!found.length) found = query.split(/\s+/).map(function (word) { return [word]; });
+    return found.map(function (spellings) {
+      var count = found.length > 1 ? items.filter(function (item) { return includesAny(lowerFields(item).name, spellings); }).length : 0;
+      return { spellings: spellings, weight: Math.log(1 + items.length / (1 + count)) };
+    });
+  }
+
   function search(query) {
     var q = query.trim().toLowerCase();
     if (!q) return [];
 
     var items   = buildIndex();
     var results = [];
+    var groups  = subjects(q, items);
+    // 单个主题词逐一试它的写法；多个主题词合在一起比较。原查询始终参与，精确标题不会丢。
+    var variants = groups.length === 1 ? groups[0].spellings.slice()
+      : [groups.map(function (group) { return group.spellings[0]; }).join(' ')];
+    if (variants.indexOf(q) === -1) variants.push(q);
 
     for (var i = 0; i < items.length; i++) {
-      var s = scoreItem(items[i], q);
+      var s = 0;
+      for (var v = 0; v < variants.length; v++) s = Math.max(s, scoreItem(items[i], variants[v], groups));
       if (s > 0) results.push({ item: items[i], s: s });
     }
 

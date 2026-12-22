@@ -189,7 +189,9 @@ test('the search helper builds filtered records and indexes the main content', (
     fs.writeFileSync(path.join(site, 'practice', 'index.html'), '<main><h1>Practice</h1></main>');
     fs.writeFileSync(path.join(site, 'practice', 'adam.html'), '<main><h1>Adam</h1></main>');
     fs.writeFileSync(path.join(site, 'manual', 'manual-demo-101', 'start.html'), '<main><h1>Start</h1></main>');
-    assert.deepEqual(collectPages(site).map(page => [page.url, page.type]), [['/practice/adam', 'Practice'], ['/practice', 'Practice'], ['/manual-demo-101/start', 'Manual']]);
+    fs.mkdirSync(path.join(site, 'hubs', 'index'), { recursive: true });
+    for (const name of ['compare', 'free-credits']) fs.writeFileSync(path.join(site, 'hubs', 'index', `${name}.html`), '<main><h1>Hub</h1></main>');
+    assert.deepEqual(collectPages(site).map(page => [page.url, page.type]), [['/practice/adam', 'Practice'], ['/practice', 'Practice'], ['/free-credits', 'Page'], ['/manual-demo-101/start', 'Manual']]);
   } finally {
     fs.rmSync(site, { recursive: true, force: true });
   }
