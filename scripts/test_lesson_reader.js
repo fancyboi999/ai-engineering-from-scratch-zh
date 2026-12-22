@@ -217,7 +217,7 @@ test('MDRender closing fences match the opening length and indentation in every 
   assert.deepEqual(MDRender.sectionHeadings(nested).map(heading => heading.text), ['正文']);
   const deeper = '```markdown\n1. 甲\n   ```\n   a\n   ```\n```';
   assert.equal(MDRender.parseMd(deeper, { renderCode }), '<pre data-lang="markdown">1. 甲\n   ```\n   a\n   ```</pre>');
-  assert.equal(MDRender.parseMd('```a``` 正文', { renderCode }), '<p>``<code>a</code>`` 正文</p>', 'inline backticks do not open a block');
+  assert.equal(MDRender.parseMd('```a``` 正文', { renderCode }), '<p><code>a</code> 正文</p>', 'inline backticks do not open a block');
 });
 
 test('MDRender real open-weight-vlm-recipes exercises form one five-item list and keep escaping/code/paths', () => {
