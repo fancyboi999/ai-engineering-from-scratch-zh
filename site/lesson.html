@@ -3204,6 +3204,8 @@
     (function (root) {
       'use strict';
       if (!root.ResizeObserver || root.location.hash.length < 2) return;
+      // 高亮分享和高亮定位由 highlights.js 读取地址并处理，这里不能动它们。
+      if (/^#(?:aifs-share=|hl-)/.test(root.location.hash)) return;
       var id = root.location.hash.slice(1);
       try { id = decodeURIComponent(id); } catch (_) {}
       var page = document.documentElement;
@@ -3226,7 +3228,7 @@
         observer.disconnect();
         root.removeEventListener('scroll', onScroll);
         inputs.forEach(function (type) { root.removeEventListener(type, release, true); });
-        if (document.readyState !== 'complete') pauseNativeAnchor();
+        if (document.readyState !== 'complete' && document.getElementById(id)) pauseNativeAnchor();
       }
 
       // 页面解析结束时浏览器会按地址里的 # 再滚一次，即使读者已经滚走；加载期间先拿掉它，加载完放回。
@@ -3410,7 +3412,7 @@
       root.AIFSLearningPathProgress = createStore(storage);
     }(window));
   </script>
-  <script src="certification-progress.js?v=20260831a"></script>
+  <script src="certification-progress.js?v=db42fa650275"></script>
   <script src="reminder.js?v=20260709a"></script>
   <script src="header.js?v=20261222a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>

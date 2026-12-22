@@ -139,6 +139,14 @@ for (const input of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
   });
 }
 
+for (const hash of ['#aifs-share=abc', '#hl-abc', '#missing']) {
+  test(`reader input while loading keeps ${hash} in the address`, () => {
+    const reader = openAnchor(hash);
+    reader.fire('wheel');
+    assert.equal(reader.window.location.hash, hash);
+  });
+}
+
 test('a heading link lets go when something else scrolls the page, and never touches a loaded address', () => {
   const reader = openAnchor('#3-%E5%B0%8F%E8%8A%82', { readyState: 'complete' });
   reader.layout(400, 2000);
