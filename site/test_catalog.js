@@ -78,6 +78,15 @@ test('lessons completed on the lesson page show as done in the catalog', () => {
   assert.deepEqual(Object.keys(catalog.completedPaths(null)), []);
 });
 
+test('the completed count covers only lessons listed in the catalog', () => {
+  const { api } = loadProgress();
+  api.markLessonComplete(LESSON_PATH, 'learner');
+  api.markLessonComplete('certifications/claude/lessons/01-models', 'learner');
+  const done = catalog.readCompletedPaths(api);
+  const rows = [LESSON_PATH, 'phases/00-setup-and-tooling/05-jupyter-notebooks'].map(path => ({ path, done: !!done[path] }));
+  assert.equal(catalog.countSummary(rows, 2, 2), '共 2 节课程，已完成 1 节；当前显示 2 / 2 节');
+});
+
 test('legacy v1 completions appear as done in the catalog', () => {
   const { api } = loadProgress({
     'aifs:progress:v1': JSON.stringify({ lessons: { [LESSON_PATH]: { completedAt: 1700000000000 } } }),

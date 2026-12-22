@@ -1368,7 +1368,7 @@
           });
 
           var visibleRows = rows.slice(0, visibleLimit);
-          countEl.textContent = '共 ' + allRows.length + ' 节课程，已完成 ' + Object.keys(completedPaths).length + ' 节；当前显示 ' + visibleRows.length + ' / ' + rows.length + ' 节';
+          countEl.textContent = window.AIFSCatalog.countSummary(allRows, visibleRows.length, rows.length);
           tableWrap.setAttribute('aria-busy', 'false');
           var remaining = rows.length - visibleRows.length;
           progressiveActions.hidden = remaining <= 0;
