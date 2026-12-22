@@ -20,7 +20,9 @@
  *         checkpointSources: { "<checkpoint>": string },
  *         completedAt: number | null,
  *         completionSource: string,
- *         visitedAt: number
+ *         quizVersion: string,   // 仅认证课程：answers 对应的题目版本
+ *         visitedAt: number,
+ *         ...                    // 未知字段原样保留，旧页面不会删掉新字段
  *       }
  *     },
  *     updatedAt: number
@@ -78,27 +80,40 @@
     return sources;
   }
 
+  function isRecord(value) {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function normalizeAnswers(raw) {
+    var answers = {};
+    if (!isRecord(raw)) return answers;
+    Object.keys(raw).forEach(function (qid) {
+      var answer = raw[qid];
+      if (!isRecord(answer) || !Number.isInteger(answer.picked) || answer.picked < 0) return;
+      answers[qid] = Object.assign({}, answer, { correct: answer.correct === true, t: timestamp(answer.t) || 0 });
+    });
+    return answers;
+  }
+
   function normalizeLesson(raw, fromLegacy) {
-    raw = raw && typeof raw === 'object' ? raw : {};
-    var checkpoints = raw.checkpoints && typeof raw.checkpoints === 'object'
-      ? raw.checkpoints
-      : {};
+    raw = isRecord(raw) ? raw : {};
+    var checkpoints = isRecord(raw.checkpoints) ? raw.checkpoints : {};
     var legacyCompletion = timestamp(raw.completedAt);
-    var lesson = {
-      answers: raw.answers && typeof raw.answers === 'object' ? raw.answers : {},
+    var lesson = Object.assign({}, raw, {
+      answers: normalizeAnswers(raw.answers),
       quizPassedAt: timestamp(raw.quizPassedAt) || (fromLegacy ? legacyCompletion : null),
-      checkpoints: {
+      checkpoints: Object.assign({}, checkpoints, {
         readAt: timestamp(checkpoints.readAt),
         builtAt: timestamp(checkpoints.builtAt),
         ranAt: timestamp(checkpoints.ranAt),
         evidenceAt: timestamp(checkpoints.evidenceAt)
-      },
+      }),
       completedAt: legacyCompletion,
-      completionSource: String(raw.completionSource || (fromLegacy && legacyCompletion ? 'migrated-v1' : '')),
+      completionSource: cleanSource(raw.completionSource) || (fromLegacy && legacyCompletion ? 'migrated-v1' : ''),
       visitedAt: timestamp(raw.visitedAt) || 0
-    };
+    });
     lesson.checkpointSources = normalizeSources(raw.checkpointSources, lesson.checkpoints);
-    if (raw.quizVersion !== undefined) lesson.quizVersion = raw.quizVersion;
+    if (typeof raw.quizVersion !== 'string' && typeof raw.quizVersion !== 'number') delete lesson.quizVersion;
     return lesson;
   }
 
@@ -106,7 +121,7 @@
     var state = emptyState();
     if (!raw || typeof raw !== 'object' || !raw.lessons || typeof raw.lessons !== 'object') return state;
     for (var path in raw.lessons) {
-      if (!Object.prototype.hasOwnProperty.call(raw.lessons, path)) continue;
+      if (!Object.prototype.hasOwnProperty.call(raw.lessons, path) || !isRecord(raw.lessons[path])) continue;
       state.lessons[path] = normalizeLesson(raw.lessons[path], fromLegacy);
     }
     state.updatedAt = timestamp(raw.updatedAt) || 0;
@@ -351,45 +366,83 @@
     notify(read());
   });
 
+  function earliest(a, b) {
+    return a && b ? Math.min(a, b) : a || b || null;
+  }
+
+  function hasQuizRecord(lesson) {
+    return !!lesson.quizPassedAt || Object.keys(lesson.answers).length > 0;
+  }
+
+  function lastQuizActivity(lesson) {
+    return Object.keys(lesson.answers).reduce(function (latest, qid) {
+      return Math.max(latest, lesson.answers[qid].t);
+    }, lesson.quizPassedAt || 0);
+  }
+
+  // 题号按位置生成，换了题目版本后同一题号指向另一道题。
+  // 所以版本不同时答案、通过时间和版本号整组取自最近作答的一侧，不逐题混合。
+  function mergeQuiz(local, remote) {
+    var from = null;
+    if (!hasQuizRecord(remote)) from = local;
+    else if (!hasQuizRecord(local)) from = remote;
+    else if (String(local.quizVersion || '') !== String(remote.quizVersion || '')) {
+      from = lastQuizActivity(remote) > lastQuizActivity(local) ? remote : local;
+    }
+    if (from) return { answers: from.answers, quizPassedAt: from.quizPassedAt, quizVersion: from.quizVersion };
+
+    var answers = Object.assign({}, remote.answers, local.answers);
+    Object.keys(remote.answers).forEach(function (qid) {
+      if (remote.answers[qid].t > answers[qid].t) answers[qid] = remote.answers[qid];
+    });
+    return {
+      answers: answers,
+      quizPassedAt: earliest(local.quizPassedAt, remote.quizPassedAt),
+      quizVersion: local.quizVersion
+    };
+  }
+
+  function mergeLesson(local, remote) {
+    // 先保留双方全部字段（同名未知字段以本机为准），再对已知字段定义冲突规则。
+    var merged = Object.assign({}, remote, local, mergeQuiz(local, remote));
+    if (merged.quizVersion === undefined) delete merged.quizVersion;
+
+    merged.checkpoints = Object.assign({}, remote.checkpoints, local.checkpoints);
+    merged.checkpointSources = {};
+    for (var name in CHECKPOINT_FIELDS) {
+      var field = CHECKPOINT_FIELDS[name];
+      var at = earliest(local.checkpoints[field], remote.checkpoints[field]);
+      merged.checkpoints[field] = at;
+      // 来源说明的是那一次记录，跟着被采用的时间走。
+      var source = (at === local.checkpoints[field] && local.checkpointSources[name]) ||
+        (at === remote.checkpoints[field] && remote.checkpointSources[name]);
+      if (source) merged.checkpointSources[name] = source;
+    }
+
+    merged.completedAt = earliest(local.completedAt, remote.completedAt);
+    merged.completionSource = (merged.completedAt === local.completedAt && local.completionSource) ||
+      (merged.completedAt === remote.completedAt && remote.completionSource) || '';
+    merged.visitedAt = Math.max(local.visitedAt, remote.visitedAt);
+    return merged;
+  }
+
   /**
-   * Merge a remote state into the local state using per-lesson timestamps.
-   * - completedAt: once non-null on either side, stays non-null (completion is irreversible).
-   *   If both sides completed, keep the earlier timestamp (first completion time).
-   * - answers: per qid, keep the entry with the larger t (later answer wins).
-   * - visitedAt: keep the larger value.
+   * 合并两份进度。只在一侧出现的课程和字段原样保留；两侧都有时：
+   * - completedAt、quizPassedAt、各检查点：完成不可撤销，取较早一次的时间和来源。
+   * - answers：同一题目版本内逐题取较新的作答；版本不同见 mergeQuiz。
+   * - visitedAt：取较新值。
    */
   function mergeStates(local, remote) {
-    var merged = { lessons: {}, updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0) };
-    var allPaths = {};
-    for (var k in local.lessons) allPaths[k] = true;
-    for (var k in remote.lessons) allPaths[k] = true;
-    for (var path in allPaths) {
-      var l = local.lessons[path] || {};
-      var r = remote.lessons[path] || {};
-      var mergedAnswers = {};
-      var allQids = {};
-      var lAnswers = l.answers || {};
-      var rAnswers = r.answers || {};
-      for (var q in lAnswers) allQids[q] = true;
-      for (var q in rAnswers) allQids[q] = true;
-      for (var qid in allQids) {
-        var la = lAnswers[qid], ra = rAnswers[qid];
-        if (!la) { mergedAnswers[qid] = ra; continue; }
-        if (!ra) { mergedAnswers[qid] = la; continue; }
-        mergedAnswers[qid] = (la.t || 0) >= (ra.t || 0) ? la : ra;
+    local = normalizeState(local, false);
+    remote = normalizeState(remote, false);
+    var merged = emptyState();
+    merged.updatedAt = Math.max(local.updatedAt, remote.updatedAt);
+    merged.lessons = Object.assign({}, remote.lessons, local.lessons);
+    Object.keys(remote.lessons).forEach(function (path) {
+      if (Object.prototype.hasOwnProperty.call(local.lessons, path)) {
+        merged.lessons[path] = mergeLesson(local.lessons[path], remote.lessons[path]);
       }
-      var completedAt = null;
-      if (l.completedAt && r.completedAt) {
-        completedAt = Math.min(l.completedAt, r.completedAt);
-      } else {
-        completedAt = l.completedAt || r.completedAt;
-      }
-      merged.lessons[path] = {
-        answers: mergedAnswers,
-        completedAt: completedAt,
-        visitedAt: Math.max(l.visitedAt || 0, r.visitedAt || 0)
-      };
-    }
+    });
     return merged;
   }
 
@@ -558,7 +611,8 @@
   function importJSON(text) {
     var remote;
     try {
-      remote = JSON.parse(text);
+      // 导入文件不可信：丢掉会改写对象原型的键。
+      remote = JSON.parse(text, function (key, value) { return key === '__proto__' ? undefined : value; });
     } catch (e) {
       return { ok: false, error: 'JSON 解析失败：文件内容不是有效的 JSON。' };
     }
