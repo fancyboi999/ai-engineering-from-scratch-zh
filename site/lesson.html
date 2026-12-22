@@ -4167,44 +4167,44 @@
         var collapsed = false;
         try { collapsed = localStorage.getItem(collapsedKey) === '1'; } catch (e) {}
 
-        function setOpen(open) {
-          sidebar.classList.toggle('open', open);
-          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var drawerOpen = false;
+
+        function sync() {
+          var visible = desktop.matches ? !collapsed : drawerOpen;
+          document.documentElement.classList.toggle('sidebar-collapsed', desktop.matches && collapsed);
+          sidebar.classList.toggle('open', !desktop.matches && drawerOpen);
+          // 移出屏幕的目录不能再用 Tab 聚焦。
+          sidebar.inert = !visible;
+          toggle.setAttribute('aria-expanded', visible ? 'true' : 'false');
+          toggle.setAttribute('aria-label', !desktop.matches ? '切换课程目录' : visible ? '隐藏课程目录' : '显示课程目录');
         }
 
-        function syncDesktop() {
-          var hidden = desktop.matches && collapsed;
-          document.documentElement.classList.toggle('sidebar-collapsed', hidden);
-          sidebar.inert = hidden;
-          if (desktop.matches) {
-            toggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
-            toggle.setAttribute('aria-label', hidden ? '显示课程目录' : '隐藏课程目录');
-          } else {
-            toggle.setAttribute('aria-expanded', sidebar.classList.contains('open') ? 'true' : 'false');
-            toggle.setAttribute('aria-label', '切换课程目录');
-          }
+        function setOpen(open) {
+          drawerOpen = open;
+          sync();
         }
 
         toggle.addEventListener('click', function () {
           if (desktop.matches) {
             collapsed = !collapsed;
             try { localStorage.setItem(collapsedKey, collapsed ? '1' : '0'); } catch (e) {}
-            syncDesktop();
+            sync();
             return;
           }
-          setOpen(!sidebar.classList.contains('open'));
+          setOpen(!drawerOpen);
         });
 
-        if (desktop.addEventListener) desktop.addEventListener('change', syncDesktop);
-        syncDesktop();
+        if (desktop.addEventListener) desktop.addEventListener('change', function () { setOpen(false); });
+        sync();
 
         document.addEventListener('click', function (e) {
-          if (window.innerWidth <= 900 && sidebar.classList.contains('open')) {
-            if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
-              sidebar.classList.remove('open');
-              toggle.setAttribute('aria-expanded', 'false');
-            }
-          }
+          if (drawerOpen && !sidebar.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape' || !drawerOpen || e.defaultPrevented) return;
+          e.preventDefault();
+          setOpen(false);
+          toggle.focus();
         });
       }
 

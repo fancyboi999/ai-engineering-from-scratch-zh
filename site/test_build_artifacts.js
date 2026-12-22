@@ -1722,11 +1722,12 @@ test('lesson pages hide the desktop sidebar on demand and remember the choice', 
   const attrs = {};
   const listeners = {};
   const sidebar = { inert: false, classList: { toggle(name, on) { on ? classes.add('sidebar:' + name) : classes.delete('sidebar:' + name); }, contains: name => classes.has('sidebar:' + name), remove: name => classes.delete('sidebar:' + name) }, contains: () => false };
-  const toggle = { setAttribute: (key, value) => { attrs[key] = value; }, addEventListener: (type, fn) => { listeners[type] = fn; }, contains: () => false };
+  let focused = 0;
+  const toggle = { setAttribute: (key, value) => { attrs[key] = value; }, addEventListener: (type, fn) => { listeners[type] = fn; }, contains: () => false, focus: () => { focused++; } };
   const media = { matches: true, addEventListener: (type, fn) => { listeners['media:' + type] = fn; } };
   const root = { classList: { toggle(name, on) { on ? classes.add(name) : classes.delete(name); } } };
   const make = () => vm.runInNewContext(script + '\ninitSidebarToggle;', {
-    document: { getElementById: id => (id === 'sidebarToggle' ? toggle : sidebar), documentElement: root, addEventListener() {} },
+    document: { getElementById: id => (id === 'sidebarToggle' ? toggle : sidebar), documentElement: root, addEventListener: (type, fn) => { listeners['document:' + type] = fn; } },
     window: { matchMedia: () => media, innerWidth: 1440 },
     localStorage: { getItem: key => (stored.has(key) ? stored.get(key) : null), setItem: (key, value) => stored.set(key, value) },
   });
@@ -1747,6 +1748,37 @@ test('lesson pages hide the desktop sidebar on demand and remember the choice', 
   listeners.click();
   assert.equal(classes.has('sidebar:open'), true);
   assert.equal(stored.get('aifs:lesson-sidebar-collapsed'), '1', 'the drawer does not change the desktop choice');
+
+  const drawer = () => ({ open: classes.has('sidebar:open'), inert: sidebar.inert, expanded: attrs['aria-expanded'] });
+  const press = key => {
+    const event = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+    listeners['document:keydown'](event);
+    return event.defaultPrevented;
+  };
+  const OPEN = { open: true, inert: false, expanded: 'true' };
+  const CLOSED = { open: false, inert: true, expanded: 'false' };
+  assert.deepEqual(drawer(), OPEN);
+  assert.equal(press('Tab'), false);
+  assert.deepEqual(drawer(), OPEN);
+  assert.equal(press('Escape'), true);
+  assert.deepEqual(drawer(), CLOSED, 'a closed drawer cannot take keyboard focus');
+  assert.equal(focused, 1, 'Escape returns focus to the button that opened the drawer');
+  assert.equal(press('Escape'), false, 'Escape stays available to other panels while the drawer is closed');
+  listeners.click();
+  listeners['document:click']({ target: {} });
+  assert.deepEqual(drawer(), CLOSED);
+  assert.equal(focused, 1, 'a click elsewhere keeps its own focus');
+
+  listeners.click();
+  media.matches = true;
+  listeners['media:change']();
+  assert.equal(classes.has('sidebar-collapsed'), true, 'the desktop choice returns after leaving the narrow layout');
+  listeners.click();
+  assert.deepEqual(drawer(), { open: false, inert: false, expanded: 'true' });
+  assert.equal(press('Escape'), false, 'Escape does not hide the desktop sidebar');
+  media.matches = false;
+  listeners['media:change']();
+  assert.deepEqual(drawer(), CLOSED, 'the drawer starts closed after the breakpoint changes');
 });
 
 test('homepage uses consistent responsive grids for controls, routes, and curriculum rows', () => {
