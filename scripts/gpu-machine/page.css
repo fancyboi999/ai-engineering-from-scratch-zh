@@ -59,11 +59,11 @@
 .gm-btn:hover, .gm-btn:focus-visible { background: var(--ink); color: var(--bg); }
 .gm-btn:active { transform: scale(0.97); }
 .gm-btn:disabled { opacity: .4; cursor: default; }
-.gm-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
-.gm-btn--primary:hover, .gm-btn--primary:focus-visible { background: var(--accent-hover); color: #fff; }
+.gm-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
+.gm-btn--primary:hover, .gm-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint, #fff); }
 .gm-btn--break { border-style: dashed; }
 .gm-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.gm-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: #fff; }
+.gm-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: var(--on-blueprint, #fff); }
 .gm-switches { gap: 10px 18px; font-family: var(--font-mono); font-size: 0.82rem; }
 .gm-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
 .gm-switch input { appearance: none; width: 34px; height: 18px; border: 1px solid var(--ink); background: var(--bg); position: relative; cursor: pointer; margin: 0; flex: none; }
@@ -331,10 +331,10 @@
 .gm-stepbtn:disabled { cursor: default; }
 .gm-stepbtn[data-status="later"] { opacity: .55; }
 .gm-stepbtn[data-status="done"] { opacity: .35; }
-.gm-stepbtn[data-status="running"] { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
-.gm-stepbtn[data-status="running"] .gm-num { border-color: #fff; }
+.gm-stepbtn[data-status="running"] { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
+.gm-stepbtn[data-status="running"] .gm-num { border-color: var(--on-blueprint, #fff); }
 .gm-stepbtn[data-status="next"] { border-color: var(--blueprint); color: var(--blueprint); animation: gm-pulse 1.4s ease-in-out infinite; }
-.gm-stepbtn[data-status="next"] .gm-num { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
+.gm-stepbtn[data-status="next"] .gm-num { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
 @keyframes gm-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blueprint) 45%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blueprint) 0%, transparent); } }
 .gm-restart { display: inline-block; margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--blueprint); }
 .gm h2.gm-gap { margin-top: 18px; }

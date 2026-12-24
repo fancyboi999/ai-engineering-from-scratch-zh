@@ -942,16 +942,16 @@
   function lessonVideoHtml(video) {
     if (!video || !video.r2) return '';
     return '<div class="lesson-video-banner" data-markdown-ignore data-pagefind-ignore>' +
-      '<div class="lesson-video-header" id="lvHeader" role="button" tabindex="0" aria-expanded="true">' +
+      '<div class="lesson-video-header" id="lvHeader">' +
         '<span class="lesson-video-icon">▶</span>' +
         '<span class="lesson-video-label">视频讲解</span>' +
         (video.bilibili
           ? '<span class="lesson-video-sources">' +
-              '<button class="lesson-video-src-btn active" data-src="r2" disabled>高清</button>' +
-              '<button class="lesson-video-src-btn" data-src="bili" disabled>Bilibili</button>' +
+              '<button class="lesson-video-src-btn active" data-src="r2" aria-pressed="true" disabled>高清</button>' +
+              '<button class="lesson-video-src-btn" data-src="bili" aria-pressed="false" disabled>Bilibili</button>' +
             '</span>'
           : '') +
-        '<button class="lesson-video-toggle" id="lvToggle" disabled>收起</button>' +
+        '<button class="lesson-video-toggle" id="lvToggle" aria-label="收起视频讲解" aria-expanded="true" aria-controls="lvBody" disabled>收起</button>' +
       '</div>' +
       // preload="none" 仅显示外壳，不预下载。
       '<div class="lesson-video-body open" id="lvBody"><video controls preload="none" playsinline src="' + escapeAttr(video.r2) + '"></video></div>' +

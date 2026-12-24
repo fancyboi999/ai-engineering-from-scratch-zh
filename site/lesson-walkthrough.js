@@ -231,7 +231,7 @@
 
     on(close, 'click', dismiss);
     on(back, 'click', function () {
-      var current = unpin(false);
+      var current = unpin(true);
       if (!current) return;
       current.dismissed = true;
       root.scrollTo({ top: Math.max(0, pageTop(current.figure) - headerOffset() - 16), behavior: scrollBehavior() });

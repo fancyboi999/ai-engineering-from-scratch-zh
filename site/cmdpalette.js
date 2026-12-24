@@ -34,7 +34,7 @@
   var _isOpen     = false;
   var _prevFocus  = null;
   var _pagefind   = null;
-  var _pageQuery  = '';
+  var _pageRequest = null;
 
   function learningPathEntryPath(entry) {
     return typeof entry === 'string' ? entry : entry && entry.path ? entry.path : '';
@@ -477,6 +477,7 @@
         '</div>' +
         '<ul class="cp-results" id="cpResults"' +
         ' role="listbox" aria-label="搜索结果"></ul>' +
+        '<div class="cp-status" id="cpStatus" role="status"></div>' +
         '<div class="cp-footer">' +
           '<span class="cp-footer-group">' +
             '<kbd>↑</kbd><kbd>↓</kbd>' +
@@ -510,6 +511,14 @@
   function _palEl()   { return document.getElementById(PALETTE_ID); }
   function _inputEl() { return document.getElementById('cpInput'); }
   function _listEl()  { return document.getElementById('cpResults'); }
+
+  // 结果数量和「没有结果」只在画面上可见；搜索稳定后写进 status 区供读屏播报。
+  function _announceResults() {
+    var status = document.getElementById('cpStatus');
+    if (!status) return;
+    var count = _listEl().querySelectorAll('.cp-item').length;
+    status.textContent = count ? '找到 ' + count + ' 条结果' : '没有找到匹配的结果';
+  }
 
   function _clearActiveDescendant() {
     var input = _inputEl();
@@ -819,11 +828,16 @@
   }
 
   function searchPages(query) {
-    _pageQuery = query;
+    var request = _pageRequest = {};
+    var status = document.getElementById('cpStatus');
+    if (status && !query.trim()) status.textContent = '';
     if (!query.trim()) return;
-    function isCurrent() { return _pageQuery === query && _isOpen; }
+    // 同一个词会因补空格等输入重复触发，按请求而不是按词判断是否过期，避免重复播报。
+    function isCurrent() { return _pageRequest === request && _isOpen; }
     function finishEmptySearch() {
-      if (isCurrent() && !_listEl().querySelector('.cp-item')) renderResults([], false, true);
+      if (!isCurrent()) return;
+      if (!_listEl().querySelector('.cp-item')) renderResults([], false, true);
+      _announceResults();
     }
     loadPagefind().then(function (pagefind) {
       if (!pagefind || !isCurrent()) return null;
@@ -838,6 +852,7 @@
       if (!isCurrent()) return;
       if (!merged || !merged.pages.length) return finishEmptySearch();
       renderResults(mergePages(merged.local, merged.pages, PAGE_RESULTS), true);
+      _announceResults();
     }).catch(finishEmptySearch);
   }
 

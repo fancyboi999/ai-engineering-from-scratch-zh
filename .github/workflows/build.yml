@@ -102,6 +102,9 @@ concurrency:
   group: build-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+permissions:
+  contents: read
+
 # 检查按依赖和耗时拆成并行 job，互相独立的检查在 job 内由 scripts/ci/parallel.mjs 并发运行；
 # 每个 job 的检查集合与拆分前的单个 build job 相同，只改变调度方式。
 jobs:
@@ -180,6 +183,7 @@ jobs:
           Agent 内容协商、REST 和 MCP 协议 :: node scripts/test_agent_negotiation.js && node scripts/test_agent_api.js && node scripts/test_api_state.js && node scripts/test_agent_wire.js
           Agent 搜索接口与发现元数据 :: node --test scripts/test_agent_search.js
           WebMCP 工具注册 :: node --test site/test_webmcp.js
+          外链提取回归 :: python3 -m unittest scripts.test_link_check
           Issue 表单与 PR 模板 :: python3 scripts/test_issue_templates.py
           Agent 可读性与公开资源契约 :: python3 scripts/test_agent_readiness.py
           Agent Markdown 页面族、.md 地址与正文覆盖 :: node --test scripts/test_agent_markdown.js

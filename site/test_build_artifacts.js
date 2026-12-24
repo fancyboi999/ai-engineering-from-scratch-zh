@@ -585,7 +585,7 @@ test('generated manual sections and the lesson reader load the current data bund
 });
 
 test('shared site asset families use the expected cache keys on every page', () => {
-  const release = '20261222a';
+  const release = '20261224a';
   const styleRelease = HEADER_ASSET_VERSION;
   const navigationRelease = HEADER_ASSET_VERSION;
   assert.match(navigationRelease, /^\d{8}[a-z]$/);

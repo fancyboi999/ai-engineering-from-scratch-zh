@@ -30,9 +30,9 @@
   <link rel="canonical" href="https://aieng-zh.cn/lesson.html">
   <!-- AIFS:LESSON-SEO:END -->
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222a">
-  <link rel="stylesheet" href="certifications.css?v=20261222a">
-  <link rel="stylesheet" href="highlights.css?v=20261026a">
+  <link rel="stylesheet" href="style.css?v=20261224a">
+  <link rel="stylesheet" href="certifications.css?v=20261224a">
+  <link rel="stylesheet" href="highlights.css?v=20261224a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261026a">
   <link rel="stylesheet" href="code.css?v=20261222a">
   <link rel="stylesheet" href="next-step.css?v=06128226a56b">
@@ -341,6 +341,7 @@
     .lesson-video-src-btn {
       font-family: var(--font-mono);
       font-size: 0.7rem;
+      min-height: 24px;
       padding: 2px 8px;
       border-radius: 4px;
       border: 1px solid var(--rule-soft);
@@ -1975,7 +1976,7 @@
       letter-spacing: 0.12em;
       padding: 2px 8px;
       border: 1px solid var(--blueprint);
-      color: var(--blueprint);
+      color: var(--accent-hover);
       background: var(--blueprint-tint);
       white-space: nowrap;
     }
@@ -1984,7 +1985,7 @@
     .output-badge.skill,
     .output-badge.other {
       border-color: var(--blueprint);
-      color: var(--blueprint);
+      color: var(--accent-hover);
       background: var(--blueprint-tint);
     }
 
@@ -2149,7 +2150,7 @@
       max-width: 100%;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--blueprint);
+      color: var(--accent-hover);
       background: var(--blueprint-tint);
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -3267,7 +3268,7 @@
     <aside class="toc-sidebar" id="tocSidebar" aria-hidden="true"></aside>
   </div>
 
-  <script src="md-render.js?v=52469e1e7f25"></script>
+  <script src="md-render.js?v=e96786e2ff48"></script>
   <script src="build-meta.js?v=20261106a"></script>
   <script src="data.js?v=b82ab594fcb9"></script>
   <script>
@@ -3309,7 +3310,7 @@
   <script src="highlights-anchor.js?v=33623843003c"></script>
   <script src="highlights-store.js?v=f2c6a9e80796"></script>
   <script src="highlights.js?v=196673df0857"></script>
-  <script src="lesson-walkthrough.js?v=6b24221a738c"></script>
+  <script src="lesson-walkthrough.js?v=b712f6d37cab"></script>
   <script id="learningPathProgressRuntime">
     (function (root) {
       'use strict';
@@ -3414,10 +3415,10 @@
   </script>
   <script src="certification-progress.js?v=db42fa650275"></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script src="header.js?v=20261222a" defer></script>
+  <script src="header.js?v=20261224a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
-  <script src="cmdpalette.js?v=46c807494424" defer></script>
-  <script src="lesson-figures.js?v=9ed45625eaea"></script>
+  <script src="cmdpalette.js?v=b7abd024c566" defer></script>
+  <script src="lesson-figures.js?v=db80da8864a6"></script>
   <script src="code-copy.js?v=20261106a" defer></script>
   <script src="figure-manifest.js?v=7c12a2e26dbd"></script>
   <script src="figures-manifest.js?v=1a84a933cdad"></script>
@@ -4854,6 +4855,7 @@
           function setSource(src) {
             srcBtns.forEach(function (b) {
               b.classList.toggle('active', b.dataset.src === src);
+              b.setAttribute('aria-pressed', String(b.dataset.src === src));
             });
             if (src === 'r2') {
               body.innerHTML = '<video controls preload="none" playsinline></video>';
@@ -4870,24 +4872,21 @@
           function openPlayer() {
             body.classList.add('open');
             toggle.textContent = '收起';
-            header.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', '收起视频讲解');
+            toggle.setAttribute('aria-expanded', 'true');
           }
 
           function closePlayer() {
             body.classList.remove('open');
             toggle.textContent = '展开';
-            header.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', '展开视频讲解');
+            toggle.setAttribute('aria-expanded', 'false');
           }
 
+          // 整条标题栏可点；键盘操作交给里面的原生按钮，点击会冒泡到这里。
           header.addEventListener('click', function (e) {
             if (e.target.closest('.lesson-video-src-btn')) return;
             body.classList.contains('open') ? closePlayer() : openPlayer();
-          });
-          header.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              body.classList.contains('open') ? closePlayer() : openPlayer();
-            }
           });
           srcBtns.forEach(function (btn) {
             btn.addEventListener('click', function () { setSource(btn.dataset.src); });

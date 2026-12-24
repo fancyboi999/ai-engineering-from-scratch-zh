@@ -459,7 +459,8 @@ test('routes serve the new pages without colliding with existing ones', async t 
     assert.equal(config.rewrites[markdownPage].destination, `/agent-pages/${name}/:page.md`);
     assert.ok(config.redirects.some(rule => rule.source === `/hubs/${name}/:page([a-z0-9-]+).html` && rule.destination === `/${name}/:page` && rule.permanent));
     assert.ok(htmlPage < config.rewrites.findIndex(rule => rule.source === '/api/:missing*'));
-    for (const rule of config.routes) assert.ok(!new RegExp(`^${rule.src}$`).test(`/${name}/some-page`) && !new RegExp(`^${rule.src}$`).test(`/${name}`), `${rule.src} takes /${name}`);
+    // continue 规则只附加响应头后继续匹配，不会截走页面。
+    for (const rule of config.routes.filter(rule => !rule.continue)) assert.ok(!new RegExp(`^${rule.src}$`).test(`/${name}/some-page`) && !new RegExp(`^${rule.src}$`).test(`/${name}`), `${rule.src} takes /${name}`);
     for (const rule of config.redirects) {
       if (rule.source.startsWith('/hubs/')) continue;
       const pattern = new RegExp(`^${rule.source.replace(/:\w+\(([^)]+)\)/g, '($1)').replace(/:\w+\*?/g, '[^/]+')}$`);

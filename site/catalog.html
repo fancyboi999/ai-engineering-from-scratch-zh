@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://aieng-zh.cn/catalog.html">
   <link rel="alternate" type="application/atom+xml" title="站点更新" href="https://aieng-zh.cn/feed.xml">
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222a">
+  <link rel="stylesheet" href="style.css?v=20261224a">
   <style>
     .catalog-page {
       padding: 100px 0 80px;
@@ -198,6 +198,11 @@
       color: var(--ink);
     }
 
+    .catalog-table .catalog-group-row a,
+    .catalog-table .catalog-group-row a:hover {
+      color: var(--accent-hover);
+    }
+
     .catalog-group-count {
       margin-left: 10px;
       color: var(--ink-mute);
@@ -213,15 +218,17 @@
 
     /* 课名后的 GitHub 源码小图标:弱于课名的次要入口 */
     .catalog-table .catalog-src {
+      display: inline-block;
+      min-width: 24px;
+      margin-right: -12px;
+      line-height: 24px;
       font-size: 0.78rem;
       color: var(--text-muted);
-      opacity: 0.55;
       text-decoration: none;
     }
 
     .catalog-table .catalog-src:hover {
       color: var(--accent);
-      opacity: 1;
     }
 
     .catalog-status-dot {
@@ -1189,9 +1196,9 @@
   <script src="data.js?v=b82ab594fcb9"></script>
   <script src="progress.js?v=a0f335f0780c"></script>
   <script src="catalog.js?v=f7bcaef95d2b"></script>
-  <script src="header.js?v=20261222a" defer></script>
+  <script src="header.js?v=20261224a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
-  <script src="cmdpalette.js?v=46c807494424" defer></script>
+  <script src="cmdpalette.js?v=b7abd024c566" defer></script>
   <script>
     (function () {
       var root = document.documentElement;

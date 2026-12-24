@@ -17,6 +17,11 @@ test('deployment routing compiles with the Vercel platform parser', () => {
   const transformed = getTransformedRoutes(config);
   assert.ok(!transformed.error, transformed.error && transformed.error.message);
   assert.ok(transformed.routes.length > 0, 'the complete deployment routes must be compiled');
+  // routes 先于 headers 生效，命中后不再往下走；安全响应头必须在所有会截断的路由之前附加，否则首页和专题页拿不到。
+  const [security] = transformed.routes;
+  assert.equal(security.continue, true);
+  assert.deepEqual(security.headers, { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+  for (const pathname of ['/', '/catalog', '/phase/agent-engineering', '/og/lesson/x.png', '/mcp']) assert.match(pathname, new RegExp(security.src), pathname);
   const staticMarkdown = config.routes.filter(route => route.dest && route.dest.startsWith('/agent-pages/practice/'));
   assert.equal(staticMarkdown.length, 3);
   for (const route of staticMarkdown) {

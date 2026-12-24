@@ -21,7 +21,7 @@
 .mi-error { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
 .mi-error[hidden] { display: none; }
 .mi-btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
-.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
+.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
 .mi-btn--small { min-height: 28px; padding: 3px 9px; font-size: 0.7rem; }
 .mi-btn:disabled, .mi-sample:disabled { opacity: 0.5; cursor: progress; }
 .mi-close { width: 36px; height: 36px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; }

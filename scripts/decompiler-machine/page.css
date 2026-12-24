@@ -59,11 +59,11 @@
 .dm-btn:hover, .dm-btn:focus-visible { background: var(--ink); color: var(--bg); }
 .dm-btn:active { transform: scale(0.97); }
 .dm-btn:disabled { opacity: .4; cursor: default; }
-.dm-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: #fff; }
-.dm-btn--primary:hover, .dm-btn--primary:focus-visible { background: var(--accent-hover); color: #fff; }
+.dm-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
+.dm-btn--primary:hover, .dm-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint, #fff); }
 .dm-btn--break { border-style: dashed; }
 .dm-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.dm-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: #fff; }
+.dm-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: var(--on-blueprint, #fff); }
 .dm-switches { gap: 10px 18px; font-family: var(--font-mono); font-size: 0.82rem; }
 .dm-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
 .dm-switch input { appearance: none; width: 34px; height: 18px; border: 1px solid var(--ink); background: var(--bg); position: relative; cursor: pointer; margin: 0; flex: none; }
