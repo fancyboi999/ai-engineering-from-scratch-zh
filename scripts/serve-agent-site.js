@@ -104,6 +104,10 @@ function createServer() {
         const target = rule.dest && rule.dest.replace(/\$(\d+)/g, (_, n) => match[Number(n)]);
         // 同 Vercel：check 为 true 且目标不存在时跳过这条规则（连同它的响应头），继续匹配。
         if (rule.check && !served(target)) continue;
+        if (rule.continue) {
+          for (const [name, value] of Object.entries(rule.headers || {})) res.setHeader(name, value);
+          continue;
+        }
         route = { rule, target };
         break;
       }
@@ -128,7 +132,8 @@ function createServer() {
         if (req.method === 'HEAD') return res.end();
         return fs.createReadStream(filename).pipe(res);
       }
-      for (const rule of config.headers) {
+      // 同 Vercel：命中 routes 的请求不再套用 headers。
+      for (const rule of route ? [] : config.headers) {
         const matched = headerMatch(rule, url.pathname);
         if (!matched || !conditionParams(rule, req, url)) continue;
         for (const header of rule.headers) res.setHeader(header.key, fill(header.value, matched.names, matched.match));

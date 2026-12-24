@@ -34,7 +34,7 @@
   var _isOpen     = false;
   var _prevFocus  = null;
   var _pagefind   = null;
-  var _pageQuery  = '';
+  var _pageRequest = null;
 
   function learningPathEntryPath(entry) {
     return typeof entry === 'string' ? entry : entry && entry.path ? entry.path : '';
@@ -828,9 +828,12 @@
   }
 
   function searchPages(query) {
-    _pageQuery = query;
+    var request = _pageRequest = {};
+    var status = document.getElementById('cpStatus');
+    if (status && !query.trim()) status.textContent = '';
     if (!query.trim()) return;
-    function isCurrent() { return _pageQuery === query && _isOpen; }
+    // 同一个词会因补空格等输入重复触发，按请求而不是按词判断是否过期，避免重复播报。
+    function isCurrent() { return _pageRequest === request && _isOpen; }
     function finishEmptySearch() {
       if (!isCurrent()) return;
       if (!_listEl().querySelector('.cp-item')) renderResults([], false, true);

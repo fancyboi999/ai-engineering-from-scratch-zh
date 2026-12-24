@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="AI agent 内部机制 · 从零开始学 AI 工程">
   <meta name="twitter:description" content="AI agent 如何工作？禁用机器部件，观察每个部件的作用。">
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222a">
+  <link rel="stylesheet" href="style.css?v=20261224a">
   <script>
     (function () {
       var root = document.documentElement;
@@ -194,11 +194,11 @@
 .am-btn:hover, .am-btn:focus-visible { background: var(--ink); color: var(--bg); }
 .am-btn:active { transform: scale(0.97); }
 .am-btn:disabled { opacity: .4; cursor: default; }
-.am-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint); }
-.am-btn--primary:hover, .am-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint); }
+.am-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
+.am-btn--primary:hover, .am-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint, #fff); }
 .am-btn--break { border-style: dashed; }
 .am-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.am-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: var(--on-blueprint); }
+.am-btn--primary[aria-pressed="true"] { background: var(--blueprint); color: var(--on-blueprint, #fff); }
 .am-switches { gap: 10px 18px; font-family: var(--font-mono); font-size: 0.82rem; }
 .am-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
 .am-switch input { appearance: none; width: 34px; height: 18px; border: 1px solid var(--ink); background: var(--bg); position: relative; cursor: pointer; margin: 0; flex: none; }
@@ -394,7 +394,7 @@ body[data-am-exporting] .am-stage { pointer-events: none; }
 .mi-error { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); color: var(--warn); font-family: var(--font-mono); font-size: 0.78rem; overflow-wrap: anywhere; }
 .mi-error[hidden] { display: none; }
 .mi-btn { min-height: 36px; padding: 6px 14px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.76rem; cursor: pointer; }
-.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint); }
+.mi-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
 .mi-btn--small { min-height: 28px; padding: 3px 9px; font-size: 0.7rem; }
 .mi-btn:disabled, .mi-sample:disabled { opacity: 0.5; cursor: progress; }
 .mi-close { width: 36px; height: 36px; border: 1px solid var(--rule-soft); background: var(--bg); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
@@ -641,7 +641,7 @@ body[data-am-exporting] .am-stage { pointer-events: none; }
       });
     })();
   </script>
-  <script src="header.js?v=20261222a" defer></script>
+  <script src="header.js?v=20261224a" defer></script>
   <script>(() => {
 const K = (() => {
 const AZIMUTH = 45;

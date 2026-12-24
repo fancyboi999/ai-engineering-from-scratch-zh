@@ -21,7 +21,7 @@
   ];
   var NARRATION_VERSION = '20261021a';
   var THEME_MENU_VERSION = '20261215a';
-  var STAR_NUDGE_VERSION = '20261103a';
+  var STAR_NUDGE_VERSION = '20261224a';
   var HEADER_BASE = document.currentScript && document.currentScript.src
     ? new URL('.', document.currentScript.src).href
     : '';
@@ -518,7 +518,7 @@
     function loadScript(name) {
       return new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = HEADER_BASE + name + '?v=20261222a';
+        script.src = HEADER_BASE + name + '?v=20261224a';
         script.onload = resolve;
         script.onerror = function () { script.remove(); reject(new Error('search asset unavailable')); };
         document.head.appendChild(script);

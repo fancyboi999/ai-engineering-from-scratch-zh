@@ -194,13 +194,13 @@
 .pr-btn-primary {
   background: var(--blueprint);
   border-color: var(--blueprint);
-  color: var(--on-blueprint);
+  color: var(--on-blueprint, #fff);
 }
 
 .pr-btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: var(--on-blueprint);
+  color: var(--on-blueprint, #fff);
 }
 
 .pr-btn-quiet {

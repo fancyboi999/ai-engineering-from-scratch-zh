@@ -2083,7 +2083,7 @@ html:not(.header-pending) .site-header:not(.header-enhanced) .header-menu-toggle
 /* Highlighted match inside results */
 .cp-results mark {
   background: var(--blueprint-tint-strong);
-  color: var(--blueprint);
+  color: var(--accent-hover);
   padding: 0 1px;
   font-style: normal;
   border-radius: 2px;

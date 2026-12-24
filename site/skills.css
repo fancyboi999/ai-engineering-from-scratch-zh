@@ -106,9 +106,9 @@
 .sk-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 40px; padding: 22px; border: 1px solid var(--ink); background: var(--bg-surface); }
 .sk-cta p { flex: 1 1 260px; margin: 0; font-family: var(--font-display); font-size: 2rem; line-height: 1; text-transform: uppercase; }
 .sk-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
-.sk-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint); }
+.sk-btn--primary { background: var(--blueprint); border-color: var(--blueprint); color: var(--on-blueprint, #fff); }
 .sk-btn:hover, .sk-btn:focus-visible { background: var(--ink); color: var(--bg); }
-.sk-btn--primary:hover, .sk-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint); }
+.sk-btn--primary:hover, .sk-btn--primary:focus-visible { background: var(--accent-hover); color: var(--on-blueprint, #fff); }
 
 @media (max-width: 760px) {
   .sk { padding-top: 84px; }

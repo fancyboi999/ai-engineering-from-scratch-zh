@@ -152,6 +152,12 @@ test('the deployed routes negotiate unknown paths and the API index', async () =
       assert.equal(html.status, 404, route);
       assert.equal(await html.text(), notFoundHtml, route);
     }
+    for (const route of ['/', '/catalog', '/phase/agent-engineering', '/style.css', '/__agent-404-probe']) {
+      const { headers } = await get(route, 'text/html');
+      assert.equal(headers.get('x-content-type-options'), 'nosniff', route);
+      assert.equal(headers.get('x-frame-options'), 'SAMEORIGIN', route);
+      assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin', route);
+    }
     const markdownRefused = await get('/__agent-404-probe', 'text/markdown;q=0, text/html');
     assert.equal(markdownRefused.status, 404);
     assert.match(markdownRefused.headers.get('content-type'), /^text\/html/, 'q=0 does not select Markdown');
