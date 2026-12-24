@@ -13,6 +13,7 @@
 
 - [ ] 改了被跟踪页面的生成器（如 `site/build-skills.js`、`scripts/*-machine/build.mjs`）时，已重跑并提交其输出
 - [ ] `site/data.js` 是中文仓跟踪产物：站点数据变动后已重建并一并提交；其他构建重写的文件已还原（`git checkout -- <文件>`）
+- [ ] 改了共享样式或 `vercel.json` 时，已按 `CONTRIBUTING.md` 的「共享样式与部署配置」升级版本号并运行对应检查
 - [ ] 新增静态页面已在 `lib/og-cards.js` 的 `PAGES` 中登记
 - [ ] 未用上游英文域名、GitHub 链接或营销数据覆盖中文保护层（保留 `aieng-zh.cn` 与中文仓链接）
 - [ ] 提交标题为中文、带约定式前缀，如 `fix(site): 修复 <问题>`，不超过 72 字符

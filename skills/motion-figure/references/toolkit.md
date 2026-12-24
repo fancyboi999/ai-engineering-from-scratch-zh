@@ -66,8 +66,8 @@ context-budget {"windowK": 64}
   var LF = window.LF;
   if (!LF) { return; }
   var el = LF.el, svgEl = LF.svgEl, slider = LF.slider;
-  var INK = 'var(--ink,#1a1a1a)', MUTE = 'var(--ink-mute,#7a7a78)';
-  var BP = 'var(--blueprint,#3553ff)', WARN = 'var(--warn,#b8870f)';
+  var INK = 'var(--ink,#1a1a1a)', MUTE = 'var(--ink-mute,#666660)';
+  var BP = 'var(--blueprint,#3553ff)', WARN = 'var(--warn,#855f00)';
   var RULE = 'var(--rule-soft,rgba(26,26,26,0.16))';
 
   function contextBudget(host, cfg) {
@@ -148,7 +148,7 @@ request-path
   if (!LF) { return; }
   var el = LF.el, svgEl = LF.svgEl;
   var SPL = '0.23 1 0.32 1';
-  var INK = 'var(--ink,#1a1a1a)', MUTE = 'var(--ink-mute,#7a7a78)';
+  var INK = 'var(--ink,#1a1a1a)', MUTE = 'var(--ink-mute,#666660)';
   var BP = 'var(--blueprint,#3553ff)', SURF = 'var(--bg-surface,#f3f1e8)';
   var RULE = 'var(--rule-soft,rgba(26,26,26,0.16))';
 
@@ -288,8 +288,8 @@ request-path
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Figure preview</title>
 <style>
-:root { --bg: #fafaf5; --bg-surface: #f3f1e8; --ink: #1a1a1a; --ink-soft: #4a4a4a; --ink-mute: #7a7a78; --rule-soft: rgba(26, 26, 26, 0.16); --blueprint: #3553ff; --warn: #b8870f; --font-mono: 'JetBrains Mono', ui-monospace, monospace; --font-body: Georgia, serif; }
-[data-theme="dark"] { --bg: #0a0d1a; --bg-surface: #131830; --ink: #e8e6dc; --ink-soft: #a8a6a0; --ink-mute: #7a7878; --rule-soft: rgba(232, 230, 220, 0.18); --blueprint: #6b8eff; --warn: #d4a83d; }
+:root { --bg: #fafaf5; --bg-surface: #f3f1e8; --ink: #1a1a1a; --ink-soft: #4a4a4a; --ink-mute: #666660; --rule-soft: rgba(26, 26, 26, 0.16); --blueprint: #3553ff; --warn: #855f00; --font-mono: 'JetBrains Mono', ui-monospace, monospace; --font-body: Georgia, serif; }
+[data-theme="dark"] { --bg: #0a0d1a; --bg-surface: #131830; --ink: #e8e6dc; --ink-soft: #a8a6a0; --ink-mute: #96948e; --rule-soft: rgba(232, 230, 220, 0.18); --blueprint: #6b8eff; --warn: #d4a83d; }
 body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
 .lf { max-width: 760px; margin: 28px auto; border: 1px solid var(--rule-soft); }
 .lf-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule-soft); font: 0.68rem var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }

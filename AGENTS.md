@@ -156,6 +156,8 @@ node scripts/test_tts.js
 CHROME_PATH=<chrome> NODE_PATH=<含 puppeteer-core 的目录>/node_modules node scripts/audit_lesson_figures.js
 ```
 
+改动共享样式、颜色 token 或 `vercel.json` 时，先读 [CONTRIBUTING.md 的「共享样式与部署配置」](CONTRIBUTING.md#共享样式与部署配置)。
+
 项目与手册整合还需运行：
 
 ```bash
@@ -187,4 +189,4 @@ node scripts/check_og_cards.js --require-manifests
 
 ---
 
-最后审校：2026-10-26。
+最后审校：2026-12-24。

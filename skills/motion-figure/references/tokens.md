@@ -12,21 +12,21 @@
 | `--bg-surface` | `#f3f1e8` | `#131830` | 框填充 |
 | `--ink` | `#1a1a1a` | `#e8e6dc` | 主要标签 |
 | `--ink-soft` | `#4a4a4a` | `#a8a6a0` | 次要线与标签 |
-| `--ink-mute` | `#7a7a78` | `#7a7878` | 坐标轴标签、其他序列 |
+| `--ink-mute` | `#666660` | `#96948e` | 坐标轴标签、其他序列 |
 | `--rule-soft` | `rgba(26, 26, 26, 0.16)` | `rgba(232, 230, 220, 0.18)` | 框描边、轨道、网格 |
 | `--blueprint` | `#3553ff` | `#6b8eff` | 唯一强调色，图表主体 |
 | `--blueprint-tint` | `rgba(53, 83, 255, 0.08)` | `rgba(107, 142, 255, 0.12)` | 按下或激活背景 |
 | `--blueprint-tint-strong` | `rgba(53, 83, 255, 0.18)` | `rgba(107, 142, 255, 0.22)` | 合并或选中单元格 |
-| `--warn` | `#b8870f` | `#d4a83d` | 第二状态：超预算、失败、另一类别 |
+| `--warn` | `#855f00` | `#d4a83d` | 第二状态：超预算、失败、另一类别 |
 
-颜色写作 `var(--token,<light value>)`，例如 `var(--ink-mute,#7a7a78)`。
+颜色写作 `var(--token,<light value>)`，例如 `var(--ink-mute,#666660)`。
 
 课程模块文件顶部声明的颜色常量：
 
 ```js
 var INK = 'var(--ink,#1a1a1a)', SOFT = 'var(--ink-soft,#555)', MUTE = 'var(--ink-mute,#777)';
 var BP = 'var(--blueprint,#3553ff)', BG = 'var(--bg,#fafaf5)', SURF = 'var(--bg-surface,#eee)';
-var RULE = 'var(--rule-soft,#ddd)', WARN = 'var(--warn,#b8870f)';
+var RULE = 'var(--rule-soft,#ddd)', WARN = 'var(--warn,#855f00)';
 ```
 
 ## 字体

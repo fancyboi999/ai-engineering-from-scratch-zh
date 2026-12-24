@@ -48,7 +48,8 @@ tags: [design-system, tokens, typography, writing, accessibility]
 - 所有颜色写成 CSS 变量。十六进制值只能作为 `var()` 的默认值。
 - 每个 token 都要定义明暗两种值，缺少深色值是缺陷。
 - 正文只用 `--ink` 或 `--ink-soft`。
-- 正文不用 `--ink-mute` 或 `--warn`，它们在纸张色上的对比度不足 4.5:1。
+- `--ink-mute` 只用于标签和元信息，`--warn` 只用于警告状态。
+- 蓝底上的文字用 `--on-blueprint`，不写死白色。
 - 保留四种固定语义色：玫红表示失败，灰色表示范围外，琥珀表示生命周期，青色表示持久状态。
 - 只有纸张点阵和虚线分隔条可用渐变。卡片和图框使用直角。
 
@@ -89,7 +90,7 @@ tags: [design-system, tokens, typography, writing, accessibility]
 - [ ] 所有颜色都是 `var(--token)`，每个 token 都有明暗值。
 - [ ] 页面只用一个强调色。
 - [ ] 正文没有使用 `--ink-mute` 或 `--warn`。
-- [ ] 字体从统一 Google Fonts 链接加载，字体栈与 `references/typography.md` 一致。
+- [ ] 字体从 `references/typography.md` 中的本站链接加载，字体栈与 `references/typography.md` 一致。
 - [ ] 每张图都有符合 `references/labels-and-layout.md` 的标签。
 - [ ] 标签不使用破折号分隔。
 - [ ] 每个过渡都用动态 token，并包含减少动态效果的代码。
@@ -103,6 +104,6 @@ tags: [design-system, tokens, typography, writing, accessibility]
 - `references/typography.md`：字体栈、字体链接、字号与标签样式。
 - `references/labels-and-layout.md`：FIG_ 格式、文件名、卡片布局与图框。
 - `references/plain-english.md`：完整写作规则、禁用词与检查器。
-- `references/accessibility.md`：焦点、触摸目标、图表标记、主题初始化与减少动态效果。
+- `references/accessibility.md`：焦点、控件与播报、触摸目标、图表标记、主题初始化与减少动态效果。
 
 仓库中的源值在 `site/style.css`、`manuals/_shared/tokens.css` 和 `scripts/audit_manuals.js`。
