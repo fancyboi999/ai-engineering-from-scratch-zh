@@ -15,13 +15,15 @@
   --paper-rule: rgba(26, 26, 26, 0.08);
 
   --blueprint: #3553ff;
+  /* 蓝底上的文字：深色主题的蓝更亮，白字只有 3:1，改用深色字。 */
+  --on-blueprint: #fff;
   --blueprint-tint: rgba(53, 83, 255, 0.08);
   --blueprint-tint-strong: rgba(53, 83, 255, 0.18);
 
   --status-complete: #3553ff;
   --status-in-progress: #4a4a4a;
   --status-planned: #b8b6ad;
-  --warn: #b8870f;
+  --warn: #855f00;
 
   --code-bg: #efece0;
   --modal-bg: #fafaf5;
@@ -67,6 +69,7 @@
     --paper-rule: rgba(232, 230, 220, 0.08);
 
     --blueprint: #6b8eff;
+    --on-blueprint: #0a0d1a;
     --blueprint-tint: rgba(107, 142, 255, 0.12);
     --blueprint-tint-strong: rgba(107, 142, 255, 0.22);
 
@@ -136,7 +139,7 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
   background: var(--blueprint);
-  color: #fff;
+  color: var(--on-blueprint);
   font-family: var(--font-mono);
   font-size: 0.9rem;
   text-decoration: none;
@@ -1908,6 +1911,15 @@ html:not(.header-pending) .site-header:not(.header-enhanced) .header-menu-toggle
   caret-color: var(--blueprint);
 }
 
+.cp-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .cp-input::placeholder {
   color: var(--ink-mute);
 }
@@ -2531,7 +2543,7 @@ body[data-palette-open] {
 .tts-from-here:hover {
   background: var(--blueprint);
   border-color: var(--blueprint);
-  color: #fff;
+  color: var(--on-blueprint);
 }
 
 .tts-from-here[hidden] {

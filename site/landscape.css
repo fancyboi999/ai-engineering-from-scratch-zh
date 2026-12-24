@@ -207,7 +207,7 @@
   transform: scale(0.97);
 }
 .ls-button-primary {
-  color: #fff;
+  color: var(--on-blueprint);
   background: var(--blueprint);
   border-color: var(--blueprint);
 }
@@ -279,7 +279,7 @@
   transform: scale(0.97);
 }
 .ls-segment button[aria-pressed="true"] {
-  color: #fff;
+  color: var(--on-blueprint);
   background: var(--blueprint);
 }
 .ls-count {
@@ -933,7 +933,7 @@
   font-size: 0.52rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--on-blueprint);
   background: var(--blueprint);
   padding: 2px 5px;
 }
@@ -941,7 +941,7 @@
   display: none;
 }
 .ls-badge-sponsor {
-  color: #fff;
+  color: var(--on-blueprint);
   background: var(--blueprint);
   border-color: var(--blueprint);
 }

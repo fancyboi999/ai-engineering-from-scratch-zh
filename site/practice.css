@@ -1,6 +1,6 @@
 .pr-body {
   --pr-easy: #1f7a4d;
-  --pr-medium: #a86a00;
+  --pr-medium: #8f5a00;
   --pr-hard: #c0392b;
   --pr-pass: #1f7a4d;
   --pr-fail: #c0392b;
@@ -194,17 +194,13 @@
 .pr-btn-primary {
   background: var(--blueprint);
   border-color: var(--blueprint);
-  color: #fff;
-}
-
-[data-theme="dark"] .pr-btn-primary {
-  color: #0a0d1a;
+  color: var(--on-blueprint);
 }
 
 .pr-btn-primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: #fff;
+  color: var(--on-blueprint);
 }
 
 .pr-btn-quiet {

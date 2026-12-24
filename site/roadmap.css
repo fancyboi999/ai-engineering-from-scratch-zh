@@ -771,7 +771,7 @@
   font-size: 0.56rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--blueprint);
+  color: var(--accent-hover);
 }
 
 .roadmap-recommendation button {

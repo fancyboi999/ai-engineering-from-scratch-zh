@@ -198,6 +198,10 @@
       color: var(--ink);
     }
 
+    .catalog-table .catalog-group-row a {
+      color: var(--accent-hover);
+    }
+
     .catalog-group-count {
       margin-left: 10px;
       color: var(--ink-mute);
@@ -213,15 +217,17 @@
 
     /* 课名后的 GitHub 源码小图标:弱于课名的次要入口 */
     .catalog-table .catalog-src {
+      display: inline-block;
+      min-width: 24px;
+      line-height: 24px;
+      text-align: center;
       font-size: 0.78rem;
       color: var(--text-muted);
-      opacity: 0.55;
       text-decoration: none;
     }
 
     .catalog-table .catalog-src:hover {
       color: var(--accent);
-      opacity: 1;
     }
 
     .catalog-status-dot {
@@ -1191,7 +1197,7 @@
   <script src="catalog.js?v=f7bcaef95d2b"></script>
   <script src="header.js?v=20261222a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
-  <script src="cmdpalette.js?v=46c807494424" defer></script>
+  <script src="cmdpalette.js?v=db8adbddf99a" defer></script>
   <script>
     (function () {
       var root = document.documentElement;

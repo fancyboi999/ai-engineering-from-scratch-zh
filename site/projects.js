@@ -565,7 +565,7 @@
       var pct = Math.round((done / project.stages.length) * 100);
       document.getElementById('pjProgress').innerHTML =
         '<div class="pj-progress-head"><span>你的进度</span><strong>' + done + ' / ' + project.stages.length + '</strong></div>' +
-        '<div class="pj-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+        '<div class="pj-bar" role="progressbar" aria-label="项目进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
         '<p class="pj-small">这是保存在本浏览器中的自报进度。要获取证书，请在下方导入评分证据。</p>';
       var list = document.getElementById('pjStageList');
       var active = document.activeElement;

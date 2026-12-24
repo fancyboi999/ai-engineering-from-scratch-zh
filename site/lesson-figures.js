@@ -1636,14 +1636,13 @@
 
   function loadFigureProviders(root) {
     var providers = requiredProviders(root);
-    return providers.reduce(function (chain, provider) {
-      return chain.then(function () {
-        return loadProvider(provider).catch(function (error) {
-          console.warn(error.message);
-          return null;
-        });
+    // 并行下载；script.async = false 保证仍按 provider 顺序执行，后注册的覆盖先注册的。
+    return Promise.all(providers.map(function (provider) {
+      return loadProvider(provider).catch(function (error) {
+        console.warn(error.message);
+        return null;
       });
-    }, Promise.resolve()).then(function () { return providers; });
+    })).then(function () { return providers; });
   }
 
   window.mountLessonFigures = mountLessonFigures;

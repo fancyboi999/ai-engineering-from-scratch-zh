@@ -313,7 +313,7 @@ mark.aifs-hl.aifs-hl-flash {
 
 .aifs-hl-btn-primary:hover {
   background: var(--blueprint, #3553ff);
-  color: #fff;
+  color: var(--on-blueprint, #fff);
 }
 
 .aifs-hl-btn-danger {

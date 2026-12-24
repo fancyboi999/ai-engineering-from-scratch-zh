@@ -1083,7 +1083,7 @@
   <script src="progress.js?v=a0f335f0780c"></script>
   <script src="header.js?v=20261222a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
-  <script src="cmdpalette.js?v=46c807494424" defer></script>
+  <script src="cmdpalette.js?v=db8adbddf99a" defer></script>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1428,8 +1428,8 @@
           html += '<div class="glossary-entry-topline"><div class="glossary-entry-meta">';
           html += '<span class="glossary-entry-index">参考 ' + referenceNumber + '</span>';
           html += '<span class="glossary-entry-category">' + escapeHtml(entry.category) + '</span></div>';
-          html += '<div class="glossary-entry-actions"><button class="glossary-read-aloud" type="button" data-tts-start aria-label="朗读 ' + escapeHtml(entry.term) + '">朗读术语</button>';
-          html += '<button class="glossary-copy-link" type="button" data-copy-slug="' + escapeHtml(entry.slug) + '" aria-label="复制 ' + escapeHtml(entry.term) + ' 的链接">复制链接</button></div></div>';
+          html += '<div class="glossary-entry-actions"><button class="glossary-read-aloud" type="button" data-tts-start aria-label="朗读术语 ' + escapeHtml(entry.term) + '">朗读术语</button>';
+          html += '<button class="glossary-copy-link" type="button" data-copy-slug="' + escapeHtml(entry.slug) + '" aria-label="复制链接：' + escapeHtml(entry.term) + '">复制链接</button></div></div>';
           html += '<h4 class="glossary-term-heading" id="' + escapeHtml(entry.slug) + '-title" dir="auto">' + escapeHtml(entry.term) + '</h4>';
           if (entry.aliases.length) {
             html += '<p class="glossary-aliases">又称 · ' + escapeHtml(entry.aliases.join(' · ')) + '</p>';

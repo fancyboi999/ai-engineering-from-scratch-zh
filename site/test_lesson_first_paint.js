@@ -41,6 +41,14 @@ test('first paint controls stay disabled until the reader binds them, and text i
   }
 });
 
+test('the video bar nests no buttons, so Enter on a source switches it', () => {
+  const video = lessonVideoHtml({ r2: 'https://example.test/a.mp4', bilibili: 'BV1' });
+  assert.doesNotMatch(video, /role="button"|tabindex/);
+  assert.match(video, /id="lvToggle" aria-label="收起视频讲解" aria-expanded="true" aria-controls="lvBody"/);
+  const lesson = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
+  assert.doesNotMatch(lesson, /header\.addEventListener\('keydown'/);
+});
+
 test('the reader reuses the shared templates instead of its own copies', () => {
   const lesson = fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8');
   for (const name of ['lessonLocationHtml', 'lessonVideoHtml', 'withLessonActionPanel']) assert.ok(lesson.includes('MDRender.' + name + '('), name);

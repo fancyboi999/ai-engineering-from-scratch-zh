@@ -32,9 +32,9 @@
 
   function paintStatus(node, status) {
     node.setAttribute('data-status', status);
-    node.setAttribute('aria-label', STATUS_LABELS[status]);
     node.setAttribute('title', STATUS_LABELS[status]);
     if (node.classList.contains('pr-status-wide')) node.textContent = STATUS_LABELS[status];
+    else node.setAttribute('aria-label', STATUS_LABELS[status]);
   }
 
   function paintStatuses() {

@@ -357,3 +357,9 @@ test('a solved badge is repainted when a new task version asks for a new pass', 
   assert.equal(page.nodes.status.getAttribute('data-status'), 'attempted');
 });
 
+test('the editor help says how to leave the editor with the keyboard', () => {
+  const html = page(built.problems[0].href).html;
+  const help = /<p class="pr-editor-help" id="editor-help"[^>]*>([\s\S]*?)<\/p>/.exec(html)[1];
+  assert.match(html, /aria-describedby="editor-help"/);
+  assert.match(help, /<kbd>Esc<\/kbd> 再按 <kbd>Tab<\/kbd>/);
+});
