@@ -5,7 +5,7 @@
     + '.dither canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;}'
     + '.dither .dk,.dither .dl{position:absolute;bottom:7px;font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#1a1a1a);background:var(--bg,#fafaf5);padding:2px 7px;border:1px solid var(--ink,#1a1a1a);pointer-events:none;line-height:1.5;}'
     + '.dither .dk{left:8px;}'
-    + '.dither .dl{right:8px;color:var(--ink-mute,#7a7a78);border-color:var(--rule-soft,rgba(26,26,26,.16));opacity:0;transition:opacity 200ms ease;}'
+    + '.dither .dl{right:8px;color:var(--ink-mute,#666660);border-color:var(--rule-soft,rgba(26,26,26,.16));opacity:0;transition:opacity 200ms ease;}'
     + '@media (hover:hover) and (pointer:fine){.dither:hover .dl{opacity:1;}}'
     + '@media (max-width:600px){.dither{height:84px;}.dither.slim{height:50px;}.dither .dl{display:none;}}';
   var style = document.createElement('style');

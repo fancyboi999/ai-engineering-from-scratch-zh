@@ -82,6 +82,28 @@ node --test site/test_certification_delivery.js site/test_certification_state.js
 构建产物的改动应与源文件相符。课程、时长、术语或路径更新都可能改变站点数据。
 `site/lessons/`、`site/sitemap.xml`、`site/llms.txt` 等忽略文件由部署构建生成。
 
+## 共享样式与部署配置
+
+HTML 在浏览器最多缓存 5 分钟，样式表缓存 1 天。改了样式却不升级版本号，回访读者会用旧样式渲染新页面。
+
+- 改 `site/style.css` 或 `site/header.js`：升级 `lib/site-navigation.js` 的 `HEADER_ASSET_VERSION`。
+- 改 `certifications.css`、`roadmap.css`、`projects.css`、`landscape.css` 等共用样式表：升级 `site/build.js` 的 `SHARED_STYLE_VERSION`，并同步 `site/test_build_artifacts.js` 中的 `release`。
+- 改其他在 HTML 里写死日期版本号的样式表，例如 `highlights.css`、`code.css`、`lesson-walkthrough.css`：在每个引用它的 HTML 中升级 `?v=`。
+- 改由 `site/header.js` 按需加载的脚本：升级该文件中对应的版本号。
+- 其余共享脚本多按内容自动取版本号。升级后运行 `node site/build.js`，提交受影响的页面。
+
+颜色取值以 `site/style.css` 为准。增改颜色 token 时，同步 `skills/course-style/references/tokens.md` 和 `skills/motion-figure/references/tokens.md`；`site/test_design_tokens.js` 会检查两边一致。
+
+Vercel 先匹配 `vercel.json` 的 `routes`，命中后不再套用 `headers`。需要覆盖全站的响应头写在 `routes` 首条，并设置 `"continue": true`；写在 `headers` 里，首页、阶段页和术语页都拿不到。
+修改 `vercel.json` 后运行：
+
+```bash
+node scripts/test_agent_negotiation.js
+node --test scripts/test_agent_search.js site/test_compare.js
+```
+
+`scripts/test_function_bundles.js` 用 Vercel 的路由编译器检查同一份配置，依赖安装方式见 [build.yml](.github/workflows/build.yml)。部署后用 `curl -I` 复核线上响应头。
+
 ## 代码演练场
 
 `site/build.js` 还会用 esbuild 打包代码演练场（Playground）：`site/playground/` 的源码打包到
