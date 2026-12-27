@@ -8023,6 +8023,624 @@
         "file": "solvimon.png",
         "source": "https://framerusercontent.com/images/aVVjPuwDxkur2l8HZii40N8Zd8.png"
       }
+    },
+    {
+      "slug": "claude-ambassadors",
+      "name": "Claude Ambassadors",
+      "provider": "Anthropic",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "每月 Claude API 额度、社区活动经费、周边、预发布版本使用权，并可参加 Builders Council。没有直接报酬。",
+      "summary": "每月 Claude API 额度、活动经费、抢先体验和周边",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 Claude 构建产品，并带领一个 Claude 开发者或构建者社区",
+        "每季度完成一次社区贡献",
+        "不得在核心业务与 Anthropic 竞争的公司担任大使。如不确定是否适用，请在申请中披露该身份。"
+      ],
+      "apply": "通过 Apply now 说明你构建过什么、打算举办什么活动。优秀候选人会受邀进行简短通话。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://claude.com/community/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "claude.svg",
+        "source": "https://claude.com/icon.svg"
+      }
+    },
+    {
+      "slug": "cerebras-ambassador-program",
+      "name": "Cerebras Ambassador Program",
+      "provider": "Cerebras",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "用于项目和演示的算力额度、Cafe Compute 活动的场地与餐饮经费，并可直接联系 Cerebras 团队和大使网络。",
+      "summary": "Cerebras 算力额度与本地开发者活动预算",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "能在当地召集开发者的 AI 构建者",
+        "举办 Cafe Compute 活动，并向 Cerebras 反馈意见"
+      ],
+      "apply": "点击 Apply to be an Ambassador，进入页面链接的表单。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.cerebras.ai/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "convex-developer-champions",
+      "name": "Convex Developer Champions",
+      "provider": "Convex",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "为一个最多五人的团队免费提供 Convex Professional 套餐，另有私密 Discord、反馈机会和受资助的会议差旅。仅包含套餐自带的资源用量。",
+      "summary": "一个团队可免费使用 Convex Professional 套餐",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 Convex 构建产品的 Convex Discord 社区活跃成员",
+        "免费套餐不得转让或转售"
+      ],
+      "apply": "点击 Apply here 完成申请，Convex 团队成员会跟进。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.convex.dev/champions",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "convex.png",
+        "source": "https://www.convex.dev/favicon.ico?favicon.0-xvzi-2x5h06.ico"
+      }
+    },
+    {
+      "slug": "firecrawl-ambassadors",
+      "name": "Firecrawl Ambassadors",
+      "provider": "Firecrawl",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "起步为每六个月一期 250K 额度，活跃期间按月发放，可用于 Firecrawl 和 Firecrawl Alexandria。表现突出者的年度额度可提高到 1M。获批活动可获得预算和参会者额度。",
+      "summary": "起步每年 500K Firecrawl 与 Alexandria 额度，按表现最高可到 1M",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 Firecrawl 注册邮箱以及 X 或 GitHub 主页申请",
+        "每月贡献两篇常规帖子或演示、三篇短帖或梗图，或一场活动"
+      ],
+      "apply": "在表单中填写个人主页和你想构建的内容。有名额时，Firecrawl 会分批审核。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.firecrawl.dev/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "firecrawl.png",
+        "source": "https://www.firecrawl.dev/favicon.png"
+      }
+    },
+    {
+      "slug": "modal-ambassadors",
+      "name": "Modal Ambassadors",
+      "provider": "Modal",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "用于项目和活动参与者的 Modal 额度，场地、餐饮和奖品经费，抢先体验，以及与 Modal 团队交流的机会。首期为六个月。",
+      "summary": "Modal 额度与受资助的本地 AI 构建者活动",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "能召集技术构建者的人",
+        "十周内举办首场活动，并在每场活动后提交回顾",
+        "披露参与的其他大使计划"
+      ],
+      "apply": "通过 Apply to Join 介绍你的社区和活动经验。入围者会受邀通话。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://modal.com/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "modal.svg",
+        "source": "https://modal.com/assets/favicon.svg"
+      }
+    },
+    {
+      "slug": "kimi-ambassador-program",
+      "name": "Kimi Ambassador Program",
+      "provider": "Moonshot AI",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "Kimi API 额度、项目与本地活动资源、与 Kimi 团队的反馈交流，以及展示作品的机会。页面未说明额度金额。",
+      "summary": "Kimi API 额度、社区支持与直接合作",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向全球的构建者、创作者和社区组织者"
+      ],
+      "apply": "点击 Apply Now 填写 Kimi 问卷。合适的申请者可能会受邀面试。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.kimi.ai/lp/kimi-ambassador",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "kimi.svg",
+        "source": "https://www.kimi.ai/news/kimi-for-science-program"
+      }
+    },
+    {
+      "slug": "context-dev-ambassadors",
+      "name": "Context.dev Ambassador Program",
+      "provider": "Context.dev",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "活跃期间每 30 天获得 100,000 促销 API 额度，在 90 天试点期内最多发放三次，限一个指定的 Context 组织使用。额度不会改变该组织的订阅。",
+      "summary": "90 天试点期内每 30 天 100,000 Context.dev API 额度",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向全球的开发者、技术创作者和社区组织者，须符合服务使用资格",
+        "没有最低关注者数量要求",
+        "公开分享大使工作成果时须披露获得的额度"
+      ],
+      "apply": "在页面上提交申请。Context.dev 力争在五个工作日内回复。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.context.dev/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "command-code-ambassadors",
+      "name": "Command Code Ambassadors",
+      "provider": "Command Code",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "每月 Command Code 额度、抢先体验、周边和展示作品的机会。这不是付费岗位。",
+      "summary": "每月 Command Code 额度、抢先体验和周边",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向全球使用 Command Code 构建并分享作品的人，包括学生和爱好者"
+      ],
+      "apply": "通过页面链接的申请表说明你想为社区构建什么。申请滚动审核。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://commandcode.ai/community/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "computesdk-ambassadors",
+      "name": "ComputeSDK Ambassador Program",
+      "provider": "ComputeSDK",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "起步获得 $100 ComputeSDK 额度。连续三个月发帖的构建者每月获得 $250。进入排行榜前三后，可受邀成为 Lead，每月获得 $500。",
+      "summary": "起步 $100 ComputeSDK 额度；仅限受邀的 Lead 级别每月最高 $500",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "在 X 上分享自己构建内容的开发者",
+        "在 X 简介中加入大使标识，披露获得的额度，并在七天内发布首篇帖子"
+      ],
+      "apply": "注册后，在 X 上私信 @computesdk，附上注册邮箱、你在构建什么、一篇过往帖子，以及打算用额度构建什么。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.computesdk.com/ambassadors",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "factory-guild",
+      "name": "The Factory Guild",
+      "provider": "Factory",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "Apprentice 获得完整的 Max 套餐额度，Craftsman 获得 Ultra 套餐额度，Artisan 获得无限额度。指导、周边和抢先体验因等级而异。",
+      "summary": "Droid 套餐额度、指导、周边和抢先体验",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 Factory 构建作品并公开分享",
+        "入选与晋级取决于提交作品的质量"
+      ],
+      "apply": "通过 Apply to the Guild 提交项目链接。新候选人须与 Guild Council 面谈。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://factory.com/ambassador",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "heygen-ambassadors",
+      "name": "HeyGen Ambassador Program",
+      "provider": "HeyGen",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "免费的 HeyGen 生成额度、私密社区访问权限，并可申请资助来举办 AI 视频工作坊和活动。",
+      "summary": "免费 HeyGen 生成额度，并可申请活动资助",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向希望带领社区并举办活动的 AI 视频创作者"
+      ],
+      "apply": "点击 Apply now，进入页面链接的 Typeform。HeyGen 滚动审核申请。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.heygen.com/geniverse/ambassador-program",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "nebius-fellows",
+      "name": "Nebius Fellows",
+      "provider": "Nebius",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors"
+      ],
+      "offer": "额度与技术资源、抢先或独家产品体验，以及与 Nebius DevRel 合作的机会。页面未说明额度金额。",
+      "summary": "Nebius 额度、产品抢先体验与 DevRel 合作",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "积极为 AI 做贡献的人，包括工程师、开源贡献者、技术创作者、社区负责人和黑客松构建者"
+      ],
+      "apply": "在 Nebius Fellows 页面通过 Apply now 提交申请。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://nebius.com/fellows",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "nebius.png",
+        "source": "https://nebius.com/favicon/favicon-96x96.png"
+      }
+    },
+    {
+      "slug": "exa-for-open-source",
+      "name": "Exa for Open Source",
+      "provider": "Exa",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "每个项目每月最高 $10,000 Exa API 额度，部分入选项目每月还可获得最高 $1,000 现金。赞助额度每月重置，仅可用于 Exa API。Exa 还提供集成支持。",
+      "summary": "每月最高 $10,000 Exa API 额度；部分入选项目可获现金赞助",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 OSI 认可许可证的 GitHub 公开仓库的维护者",
+        "Fork、已归档或已停用的仓库不符合资格",
+        "没有最低提交数要求"
+      ],
+      "apply": "在 Builder Grant 表单中填写仓库信息和资助用途。Exa 会审核每份申请，并向获批者发送邮件。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://exa.ai/oss",
+      "checked_on": "2026-12-25",
+      "notes": "现金赞助与每月 API 额度分开计算。",
+      "logo": {
+        "file": "exa.svg",
+        "source": "https://exa.ai/icon.svg"
+      }
+    },
+    {
+      "slug": "browserstack-for-open-source",
+      "name": "BrowserStack Open Source Program",
+      "provider": "BrowserStack",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "免费无限使用 Live、Automate 和 Percy 进行桌面端与移动端测试，含五个用户和五个并行会话。资格在项目存续期间有效。",
+      "summary": "无限使用 BrowserStack Live、Automate 和 Percy 做桌面端与移动端测试",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向开源项目",
+        "提供项目 URL"
+      ],
+      "apply": "使用页面上的注册表单，提供账户信息和项目 URL。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.browserstack.com/open-source",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "docker-sponsored-open-source",
+      "name": "Docker-Sponsored Open Source Program",
+      "provider": "Docker",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "核心贡献者可获得为期一年、可续期的 Docker Team 订阅，含 Docker Desktop 和 15 个并发自动构建。符合条件的 Docker Hub 镜像可获得认证徽章。",
+      "summary": "免费一年 Docker Team 订阅与 Docker Hub 认证徽章",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "Docker Hub 仓库公开，且公开源代码符合 Open Source Initiative 的定义",
+        "镜像或依赖须定期更新，且项目不得以商业化为目标",
+        "权益仅授予项目负责人和核心提交者"
+      ],
+      "apply": "通过 Apply here 提交页面链接的 Airtable 申请表。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.docker.com/community/open-source/application/",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "sentry-for-open-source",
+      "name": "Sentry for Open Source",
+      "provider": "Sentry",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "免费赞助账户，含 Business 功能、500 万个错误、10 亿个 span、100,000 次回放，以及供五位活跃贡献者使用的 Seer。页面未列出期限。",
+      "summary": "免费 Sentry 赞助套餐，含 Business 功能，无期限限制",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向采用 Apache 或 MIT 等许可证的开源项目"
+      ],
+      "apply": "在页面的赞助表单中填写你的信息和项目详情。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://sentry.io/for/open-source/",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "sentry.png",
+        "source": "https://sentry.io/favicon.ico"
+      }
+    },
+    {
+      "slug": "gitlab-for-open-source",
+      "name": "GitLab for Open Source",
+      "provider": "GitLab",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "免费使用 GitLab Ultimate（自托管或 SaaS），含 50,000 计算分钟，按该计划的成本系数计算。资格每年续期，不含技术支持。",
+      "summary": "符合条件的开源项目可获 GitLab Ultimate 和 50,000 计算分钟",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "命名空间内的所有项目都必须使用 OSI 认可的许可证",
+        "GitLab 群组或实例以及源代码都必须公开",
+        "组织不得以营利为目的，但可接受用于维持项目的捐赠"
+      ],
+      "apply": "先点击 Join the program，再点击 Apply now 提交 GitLab 申请。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://about.gitlab.com/solutions/open-source/",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "gitlab.png",
+        "source": "https://about.gitlab.com/images/ico/favicon-192x192.png"
+      }
+    },
+    {
+      "slug": "testmu-ai-for-open-source",
+      "name": "TestMu AI Open Source Program",
+      "provider": "TestMu AI",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为 Web 和移动项目提供免费测试许可证，另有指导和专属支持。服务商还将资金赞助列为权益之一。",
+      "summary": "为开源项目提供免费的 Web 与移动端测试、指导和支持",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "可公开访问、采用有效开源许可证的项目",
+        "以近期贡献证明项目处于活跃开发中"
+      ],
+      "apply": "通过 Apply Now 提供仓库 URL 和项目详情。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.testmuai.com/open-source/",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "codecov-for-open-source",
+      "name": "Codecov for Open Source",
+      "provider": "Codecov",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "免费的测试覆盖率报告，包括在 pull request 中评论，向贡献者展示改动对覆盖率的影响。",
+      "summary": "为开源项目提供免费代码覆盖率报告和 pull request 评论",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向开源项目"
+      ],
+      "apply": "点击 Register For Free 注册，然后连接你的开源仓库。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://about.codecov.io/for/open-source/",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "supabase-partner-program",
+      "name": "Supabase Partner Program",
+      "provider": "Supabase",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "为符合条件的集成和解决方案免费提供合作伙伴目录收录、联合营销和发布支持。",
+      "summary": "Supabase 合作伙伴目录收录、联合营销和发布支持",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "集成合作伙伴须构建可与 Supabase 配合使用的工具、扩展、连接器或服务",
+        "解决方案合作伙伴须在 Supabase 上为客户交付项目"
+      ],
+      "apply": "选择集成或解决方案合作伙伴，并在表单中说明你的服务对象以及如何与 Supabase 对接。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://supabase.com/partners",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "airtable-services-partners",
+      "name": "Airtable Services Partner Program",
+      "provider": "Airtable",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "免费的服务合作伙伴培训与认证。获认证的合作伙伴由专属合作伙伴经理提供支持，并可能获得客户线索推荐和分包机会。",
+      "summary": "免费合作伙伴认证、技术培训，并可能获得客户线索推荐",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "提供 Airtable 实施服务的组织",
+        "Airtable 会审核专业能力、服务能力和交付规模",
+        "认证须完成培训和测试"
+      ],
+      "apply": "点击 Apply now，进入 Airtable 合作伙伴申请。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.airtable.com/partners",
+      "checked_on": "2026-12-25",
+      "logo": null
+    },
+    {
+      "slug": "n8n-partner-program",
+      "name": "n8n Partner Program",
+      "provider": "n8n",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "免费的合作伙伴方向，包括面向技术合作伙伴的认证节点、MCP server 或模型，以及面向通过审核的教育合作伙伴的官方课程收录。权益因方向而异。",
+      "summary": "免费合作伙伴方向，涵盖认证集成、实施和教育",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "技术合作伙伴包括构建集成的软件、AI 和基础设施公司",
+        "专家合作伙伴须有活跃的 n8n 客户，OEM 方向可能要求承诺用量"
+      ],
+      "apply": "选择方向，并使用页面链接的 Become a partner 申请表。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://n8n.io/partners/",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "n8n.svg",
+        "source": "https://svgl.app/library/n8n.svg"
+      }
+    },
+    {
+      "slug": "vercel-partner-program",
+      "name": "Vercel Partner Program",
+      "provider": "Vercel",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "符合条件的合作伙伴可通过联合营销、专家名录和推荐触达 Vercel 开发者。Vercel 在 Marketplace 中列出技术集成，在专家目录中列出解决方案合作伙伴。",
+      "summary": "面向技术与解决方案合作伙伴的 Vercel 联合营销、收录和推荐",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向技术提供商，以及与 Vercel 合作的代理机构等解决方案合作伙伴"
+      ],
+      "apply": "使用页面上的申请表，选择 Technology Partner 或 Solution Partner。Vercel 审核后会跟进。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://vercel.com/partners",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "vercel.png",
+        "source": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-144x144.png"
+      }
+    },
+    {
+      "slug": "elevenlabs-partner-program",
+      "name": "ElevenLabs Partner Program",
+      "provider": "ElevenLabs",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "免费加入，获批后可进行商机登记，并获得销售资料以及免费的 Partner Academy 培训与认证。随着认证数量和 ElevenLabs 收入增长，更高级别可获得更多权益。",
+      "summary": "免费合作伙伴培训、商机登记，并与 ElevenLabs 联合销售",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "面向将 ElevenLabs 带给客户的组织，包括系统集成商和技术公司",
+        "获接受的申请者须签署合作伙伴协议和保密协议"
+      ],
+      "apply": "点击 Apply now 进入合作伙伴申请。获批后登录 Partner Portal 完成入驻。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://elevenlabs.io/become-a-partner",
+      "checked_on": "2026-12-25",
+      "logo": {
+        "file": "elevenlabs.png",
+        "source": "https://elevenlabs.io/favicon.ico"
+      }
+    },
+    {
+      "slug": "hubspot-technology-partner-program",
+      "name": "HubSpot Technology Partner Program",
+      "provider": "HubSpot",
+      "category": "partner",
+      "audience": [
+        "partners",
+        "developers"
+      ],
+      "offer": "开发者可在 HubSpot Marketplace 上架获批的集成。联合营销、应用认证资格等更多权益取决于合作伙伴级别。",
+      "summary": "面向应用开发者的 HubSpot Marketplace 上架机会与分级合作伙伴权益",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "构建能解决客户需求、并符合 HubSpot 质量与资格要求的集成",
+        "提交审批前，至少有三个真实客户的活跃安装正在使用该集成"
+      ],
+      "apply": "构建集成并提交 HubSpot 的 Ecosystem Quality 审批。获批即表示合作开始。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.hubspot.com/partners/technology",
+      "checked_on": "2026-12-25",
+      "logo": null
     }
   ]
 }

@@ -1,5 +1,5 @@
 name: "免费额度：推荐一个项目"
-description: 为 /free-credits 目录推荐一个免费额度项目。
+description: 为 /free-credits 目录推荐一个免费额度或权益项目。
 title: "免费额度："
 body:
   - type: markdown
@@ -75,6 +75,9 @@ body:
         - AI 与开发者工具
         - 云与基础设施
         - 其他权益
+        - 大使计划
+        - 合作伙伴计划
+        - 开源计划
     validations:
       required: true
   - type: input
