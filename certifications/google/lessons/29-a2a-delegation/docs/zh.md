@@ -49,7 +49,7 @@ flowchart LR
 
 生产中的 A2A 集成要约定四件事：
 
-1. **Agent Card（`/.well-known/agent.json` 或 Agent Registry 条目）**：声明 `name`、`url`、`version`、`authentication` 认证方式（OAuth 2.0 / OIDC）、所支持的 `skills` 和 `capabilities`，如流式传输 `streaming` 与推送通知 `pushNotifications`。
+1. **Agent Card（`/.well-known/agent-card.json` 或 Agent Registry 条目）**：声明 `name`、`url`、`version`、`authentication` 认证方式（OAuth 2.0 / OIDC）、所支持的 `skills` 和 `capabilities`，如流式传输 `streaming` 与推送通知 `pushNotifications`。
 2. **处理任务状态**：调用者要处理 `submitted`（已提交）、`working`（执行中）、`input-required`（暂停，补充信息或取得人工批准）、`completed`（返回结构化产物）和 `failed`（返回错误类型及能否重试）。
 3. **不转发高权限管理员密钥**：调用者用自己的 **Agent Identity** 和有限的 OAuth 范围认证，远端只允许它使用明确获准的技能。
 4. **限制超时和转交次数**：配置 `max_task_timeout_sec` 和 `max_delegation_depth`，避免 `Agent A -> Agent B -> Agent A` 这样的环形委派导致死锁或无限循环。
