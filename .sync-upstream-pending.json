@@ -3,8 +3,7 @@
   "target": "74b7f8d023c8f9e62df672c8914f53cb51501731",
   "pending": [
     "ac53ac798-kimchi-landscape-min-stars",
-    "74b7f8d02-compare-922-935-user-decision",
-    "74b7f8d02-content-credits-production-verification"
+    "74b7f8d02-compare-922-935-user-decision"
   ],
   "decisions": [
     {
@@ -591,6 +590,13 @@
         "compare/",
         "site/build-compare.js",
         "site/test_compare.js"
+      ]
+    },
+    {
+      "scope": "课程勘误、免费额度与工具全景批次（74b7f8d）线上验收并关闭（2026-12-27）",
+      "decision": "#210 squash 合并为 026d2c548，PR 检查 22 项通过、1 项按条件跳过。生产实测：免费额度页、提示词工程课（HTML 与 .md）、模型评估课、A2A 委派课、提示词速查表均为 HTTP 200 并含新内容，页面 canonical 正确；工具全景数据含 TinyFish；免费额度页 7 个分类的计数与筛选结果一致。关闭 74b7f8d02-content-credits-production-verification。",
+      "paths": [
+        ".sync-upstream-pending.json"
       ]
     }
   ]
