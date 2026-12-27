@@ -1,0 +1,9 @@
+{
+  "name": "TinyFish",
+  "url": "https://www.tinyfish.ai/",
+  "category": "search",
+  "description": "面向 AI agent 的网页搜索、页面抓取与浏览器 agent API，并提供托管的 MCP server。",
+  "open_source": false,
+  "x": "Tiny_Fish",
+  "logo": "tinyfish.png"
+}

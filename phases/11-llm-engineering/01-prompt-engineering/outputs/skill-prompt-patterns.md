@@ -13,6 +13,8 @@ tags: [prompt-engineering, patterns, llm, temperature, cross-model, few-shot, ch
 
 ## 模式决策矩阵
 
+Temperature 一列只适用于支持它的模型。Claude 4.7 及之后、推理强度高于 `none` 的 GPT-6 系列以及 Gemini 4 会拒绝或忽略它，在这些模型上改设推理强度。
+
 | 任务类型 | 主模式 | 辅助模式 | Temperature | 需要 few-shot 吗？ |
 |-----------|----------------|-------------------|-------------|-----------------|
 | 数据抽取 | Template Fill | Few-Shot | 0.0 | 需要（2-3 个示例） |
@@ -32,9 +34,9 @@ tags: [prompt-engineering, patterns, llm, temperature, cross-model, few-shot, ch
 
 **Few-Shot 模式**：输出格式比内容更重要时使用。模型需要输出特定的 JSON 结构、CSV 格式或分类标签时，示例比指令更有效。经验法则：简单格式给 2-3 个示例，复杂或有歧义的格式给 5 个以上。
 
-**Chain-of-Thought 模式**：用于数学、逻辑、多步分析，以及任何需要模型“写出推导过程”的任务。在推理任务上能把准确率提高 10-40%（Wei et al., 2022）。简单的事实查询或抽取不要用，它只会浪费 token。
+**Chain-of-Thought 模式**：用于数学、逻辑、多步分析，以及任何需要模型“写出推导过程”的任务。对没有内置推理能力的模型帮助最大（Wei et al., 2022）。用推理模型时，先调高推理强度。简单的事实查询或抽取不要用，它只会浪费 token。
 
-**Template Fill 模式**：用于每条输出都必须结构相同的结构化抽取。配合 temperature=0.0，并明确规定缺失字段填 "N/A"，效果最好。
+**Template Fill 模式**：用于每条输出都必须结构相同的结构化抽取。配合结构化输出或明确的格式规则，并规定缺失字段填 "N/A"，效果最好。
 
 **Critique 模式**：质量比速度更重要时使用。模型先生成，再自我批评，然后改进。token 成本大约翻倍，但准确性和完整性明显提升。最适合高风险输出（报告、建议、面向公众的内容）。
 
@@ -50,7 +52,7 @@ tags: [prompt-engineering, patterns, llm, temperature, cross-model, few-shot, ch
 
 ## 跨模型兼容性
 
-按在 GPT-4o、Claude 3.5 Sonnet、Gemini 1.5 Pro 和 Llama 3 上表现的一致程度排序：
+下面是对 GPT、Claude、Gemini 和开源权重模型的粗略初始预期，不是基准测试结果，请用自己的用例测试：
 
 | 模式 | 跨模型一致性 | 说明 |
 |---------|------------------------|-------|
@@ -58,9 +60,9 @@ tags: [prompt-engineering, patterns, llm, temperature, cross-model, few-shot, ch
 | Template Fill | 非常高 | 结构明确，几乎没有发散空间 |
 | Chain-of-Thought | 高 | 所有主流模型都支持 "think step by step" |
 | Persona | 高 | 到处都管用，但不同模型对角色具体程度的反应不同 |
-| Guardrail | 中等 | Claude 对 guardrail 遵守得最严格；GPT-4o 在长对话中有时会偏离 |
+| Guardrail | 中等 | 遵守程度因模型而异；要测试长对话 |
 | Critique | 中等 | 自我批评的质量因模型而差异很大 |
-| Meta-Prompt | 中等 | GPT-4o 和 Claude 写出的 prompt 风格不同 |
+| Meta-Prompt | 中等 | 不同模型写出的 prompt 风格不同 |
 | Boundary | 中低 | 拒答行为各不相同；要逐个模型测试 |
 
 ## 常见错误
@@ -68,8 +70,8 @@ tags: [prompt-engineering, patterns, llm, temperature, cross-model, few-shot, ch
 1. **什么都用 Chain-of-Thought**：CoT 会增加 token 和延迟。只在需要推理步骤时用。
 2. **约束太多**：超过 5-7 条约束，模型就会开始漏掉一些。优先保留最重要的 3 条。
 3. **角色与约束互相矛盾**："你是一名创意作家" + "绝不使用比喻" 会让模型无所适从。
-4. **不指定 temperature**：需要确定性输出时，却把 temperature 留在默认值（通常是 1.0）。
-5. **在模型之间复制粘贴 prompt**：一定要测试。为 GPT-4o 调好的 prompt 在 Claude 上可能表现更差，反过来也一样。
+4. **不检查设置**：给拒绝 `temperature` 的模型传了这个参数，或者在意成本却没有设置推理强度。
+5. **在模型之间复制粘贴 prompt**：一定要测试。为某个模型调好的 prompt，换一个模型可能表现更差。
 6. **忽略 system 消息**：把所有内容都塞进 user 消息，而不是用 system 消息承载持久规则。
 7. **过度依赖否定约束**："不要做 X、Y、Z、A、B、C" 不如 "只做 W" 有效。正向表述给了模型一个清晰的目标。
 

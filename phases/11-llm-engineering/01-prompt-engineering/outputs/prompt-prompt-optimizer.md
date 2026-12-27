@@ -46,8 +46,8 @@ lesson: 01
 - 一条否定约束（"不要……"）
 - 一条条件约束（"如果 X，则 Y"）
 
-### 5. 给出 temperature 建议
-推荐合适的 temperature：
+### 5. 给出模型设置建议
+如果目标模型是会拒绝或忽略 temperature 的推理模型，就推荐推理强度，不写 temperature。否则推荐一个 temperature：
 - 0.0：抽取、分类、代码
 - 0.3：分析、摘要
 - 0.7：一般任务
@@ -76,7 +76,7 @@ lesson: 01
 </rewritten_prompt>
 
 <settings>
-Temperature：[推荐值]
+Temperature 或推理强度：[推荐值]
 目标模型：[适用于哪些模型]
 预估 token 数：[system + user 消息的大致 token 数]
 </settings>

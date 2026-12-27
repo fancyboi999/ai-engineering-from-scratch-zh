@@ -1,10 +1,10 @@
 {
-  "base": "01eb60d5c8146f802016a4190e9a1952139eb2d8",
-  "target": "ac53ac7987889b1889f08c5a34f339c024f314cd",
+  "base": "ac53ac7987889b1889f08c5a34f339c024f314cd",
+  "target": "74b7f8d023c8f9e62df672c8914f53cb51501731",
   "pending": [
-    "ac53ac798-pr-ci",
-    "ac53ac798-merge-production-verification",
-    "ac53ac798-kimchi-landscape-min-stars"
+    "ac53ac798-kimchi-landscape-min-stars",
+    "74b7f8d02-compare-922-935-user-decision",
+    "74b7f8d02-content-credits-production-verification"
   ],
   "decisions": [
     {
@@ -561,6 +561,36 @@
       "paths": [
         "landscape/entries/kimchi.json",
         "site/logos/landscape/kimchi.svg"
+      ]
+    },
+    {
+      "scope": "云认证批次线上验收并关闭；Kimchi 继续暂缓（2026-12-27）",
+      "decision": "#196 的 PR 检查为 24 项通过、1 项按条件跳过。生产抽查认证总览、2 个路线页、8 节 AWS 课与 3 节 Google Cloud 课，均为 HTTP 200，中文标题与 canonical 正确，关闭 ac53ac798-pr-ci 与 ac53ac798-merge-production-verification。getkimchi/kimchi 当日为 2,309 星，仍低于 2,500 星门槛，继续暂缓。",
+      "paths": [
+        ".sync-upstream-pending.json"
+      ]
+    },
+    {
+      "scope": "上游 ac53ac7..74b7f8d 课程勘误、免费额度与工具全景（2026-12-27）",
+      "decision": "同步 #949（阶段 2 第 9 课可直接运行的 scikit-learn 示例）、#956（阶段 11 第 1 课改用现行模型 API，两份产物同步更新）、#947（Agent Card 路径改为 /.well-known/agent-card.json）、#953（新增 25 条大使、合作伙伴与开源计划，译为中文，并加三个分类及筛选）、#918（TinyFish）。提示词速查表的助手预填充一行按 #956 补充适用范围，上游未改。#938 与 #937 的离线部分已由 #205、#206 同步；#937 的 7.3 GKE 安装预演与 9.3 在线练习按 #206 的范围不移植。curriculum.yml 不移植；chore(site): rebuild data.js 由中文源重建。",
+      "paths": [
+        "phases/02-ml-fundamentals/09-model-evaluation/",
+        "phases/11-llm-engineering/01-prompt-engineering/",
+        "certifications/google/lessons/29-a2a-delegation/",
+        "credits/programs.json",
+        "site/build-credits.js",
+        "site/credits.js",
+        "landscape/entries/tinyfish.json",
+        "cheatsheets/prompt-engineering.md"
+      ]
+    },
+    {
+      "scope": "上游 #922 至 #935 服务商对比与工具指南：待用户决定（2026-12-27）",
+      "decision": "上游在 2026-12-18 一天内新增 162 篇对比页与工具指南，并修改 1 篇既有对比页，约 92 万字节英文。#205、#206 已将服务商横评与其他工具页列为范围外。是否收录、收录多少属于站点内容定位，由用户决定；基准前移只表示已检视，本批未同步。",
+      "paths": [
+        "compare/",
+        "site/build-compare.js",
+        "site/test_compare.js"
       ]
     }
   ]

@@ -22,16 +22,16 @@ const CANONICAL = `${ORIGIN}${HREF}`;
 const HTML_FILE = 'hubs/index/free-credits.html';
 const MARKDOWN_FILE = 'agent-pages/free-credits/index.md';
 const IMAGE = `${ORIGIN}/og/page/free-credits.png`;
-const TITLE = '面向创业团队与开源作者的免费额度';
+const TITLE = '面向开发者与创业团队的免费额度和计划';
 const HEADING = '免费额度';
-const DESCRIPTION = '面向创业团队、开源维护者与研究者的云服务、AI 与开发者工具免费额度，每条都对照服务商自己的页面核验。';
+const DESCRIPTION = '查找云服务、AI 与开发者工具的免费额度，以及大使、合作伙伴和开源计划。每条都对照服务商自己的页面核验。';
 const SUGGEST_URL = `${REPO}/issues/new?template=free-credits.yml&title=${encodeURIComponent('免费额度：')}`;
 const REPORT_URL = `${REPO}/issues/new?template=free-credits-report.yml&title=${encodeURIComponent('免费额度修正：')}`;
 const REPORT_ASK = '发现条目有误或已过期？';
 const DATA_URL = `${REPO}/blob/main/credits/programs.json`;
 const CONFIRM = '条款经常变动。申请前请到服务商页面确认金额与规则。';
 const DISCLOSURE = '本页没有任何联盟或推荐链接。Logo 仅用于在条目旁标识各服务商；收录不代表服务商为本站背书，反之亦然。知道应该收录的项目吗？';
-const SUBTITLE = '面向创业团队、开源维护者与研究者的免费额度与权益，每条都对照服务商自己的页面核验。';
+const SUBTITLE = '面向创业团队、开发者、开源维护者与研究者的免费额度、权益与计划，每条都对照服务商自己的页面核验。';
 const METHOD = [
   '我们阅读服务商自己的项目页面，按页面原文记录优惠内容、规则、申请方式与截止日期。',
   '只有页面写明“最高”时，金额才标为“最高”。页面未写明金额时，条目会如实说明。',
@@ -49,12 +49,18 @@ const CATEGORIES = [
   { id: 'ai-tools', name: 'AI 与开发者工具', short: 'AI' },
   { id: 'cloud', name: '云与基础设施', short: '云服务' },
   { id: 'other-perks', name: '其他权益', short: '权益' },
+  { id: 'ambassador', name: '大使计划', short: '大使' },
+  { id: 'partner', name: '合作伙伴计划', short: '合作伙伴' },
+  { id: 'oss', name: '开源计划', short: '开源' },
 ];
 const AUDIENCES = [
   { id: 'startups', name: '创业团队' },
   { id: 'open-source', name: '开源维护者' },
   { id: 'researchers', name: '研究者' },
   { id: 'solo-founders', name: '独立创始人' },
+  { id: 'ambassadors', name: '社区大使' },
+  { id: 'partners', name: '合作伙伴' },
+  { id: 'developers', name: '开发者' },
 ];
 const SORTS = [['value', '价值'], ['name', '名称'], ['newest', '最近核验']];
 const ACCESS = { direct: '直接申请', investor: '需要投资人', invite: '合作伙伴或邀请制' };
@@ -298,7 +304,7 @@ function detailHtml(program) {
 
 function rowHtml(program) {
   const access = program.state.closed ? 'closed' : program.access;
-  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
+  return `<tbody class="cr-item" id="program-${program.slug}" data-name="${escapeHtml(program.name.toLowerCase())}" data-category="${program.category}" data-category-name="${escapeHtml(categoryName(program.category))}" data-audience="${program.audience.join(' ')}" data-access="${access}" data-value="${program.max_usd || 0}" data-checked="${program.checked_on}"${program.state.closed ? ' data-closed' : ''}>`
     + `<tr class="cr-row"><th scope="row" class="cr-co"><div class="cr-co-in">${logoHtml(program)}<span class="cr-names"><span class="cr-provider">${escapeHtml(program.provider)}</span> <span class="cr-program">${escapeHtml(program.name)}</span></span>`
     + `<button type="button" class="cr-toggle" aria-expanded="false" aria-controls="detail-${program.slug}" hidden><span class="sr-only cr-sr">${escapeHtml(program.name)} 的详情</span></button></div></th>`
     + `<td class="cr-offer">${escapeHtml(program.summary)}</td>`
@@ -309,7 +315,7 @@ function rowHtml(program) {
 }
 
 function chipsHtml(view) {
-  const count = id => view.programs.filter(program => program.category === id).length;
+  const count = id => view.programs.filter(program => program.category === id || (id === 'oss' && program.audience.includes('open-source'))).length;
   const chip = (id, label, total, pressed) => `<button type="button" class="cr-chip" data-category="${id}" aria-pressed="${pressed}">${escapeHtml(label)} <span class="cr-chip-count">${total}</span></button>`;
   return `<div class="cr-chips" role="group" aria-label="分类">${chip('', '全部', view.programs.length, true)}`
     + CATEGORIES.filter(category => count(category.id)).map(category => chip(category.id, category.short, count(category.id), false)).join('') + `</div>`;
