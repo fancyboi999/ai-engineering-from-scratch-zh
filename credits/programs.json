@@ -8633,7 +8633,7 @@
       "access": "direct",
       "eligibility": [
         "构建能解决客户需求、并符合 HubSpot 质量与资格要求的集成",
-        "提交审批前，至少有三个真实客户的活跃安装正在使用该集成"
+        "提交审批前，至少有三个活跃安装，且均来自已在使用该集成的真实客户"
       ],
       "apply": "构建集成并提交 HubSpot 的 Ecosystem Quality 审批。获批即表示合作开始。",
       "deadline": null,
