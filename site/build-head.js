@@ -75,7 +75,8 @@ function withSearchHead(html, file = '') {
   if (!/property="og:site_name"/.test(head)) add(`<meta property="og:site_name" content="${SITE_NAME}">`);
   if (!/property="og:locale"/.test(head)) add('<meta property="og:locale" content="zh_CN">');
   if (!/<meta name="robots"/i.test(head)) add('<meta name="robots" content="max-image-preview:large">');
-  if (noindex || !facts.canonical || !facts.title) return head + parts.rest;
+  // 接口模板的标题、og:url 等由 api/ 和预渲染按每课每路线写入，这里补会多出一份指向模板地址的标签。
+  if (noindex || TEMPLATES.has(file) || !facts.canonical || !facts.title) return head + parts.rest;
 
   if (!/property="og:title"/.test(head)) add(`<meta property="og:title" content="${escapeAttribute(facts.title)}">`);
   if (facts.description && !/property="og:description"/.test(head)) add(`<meta property="og:description" content="${escapeAttribute(facts.description)}">`);
@@ -83,7 +84,7 @@ function withSearchHead(html, file = '') {
   if (!/property="og:type"/.test(head)) add('<meta property="og:type" content="website">');
 
   // 根目录的导航页才由这里生成；其他页面的结构化数据由各自构建器负责。
-  if (file.includes('/') || TEMPLATES.has(file)) return head + parts.rest;
+  if (file.includes('/')) return head + parts.rest;
   const own = new RegExp(`<script type="application/ld\\+json" id="${JSON_LD_ID}">[\\s\\S]*?</script>`);
   const jsonLd = pageJsonLd(file, facts);
   if (own.test(head)) head = head.replace(own, () => jsonLd);

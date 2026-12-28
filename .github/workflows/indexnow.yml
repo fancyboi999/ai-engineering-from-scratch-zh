@@ -8,15 +8,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: indexnow
-  cancel-in-progress: true
-
 jobs:
   submit:
     if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # 放在 job 级：预览部署的事件会被上面的 if 跳过，不会取消正在进行的正式提交。
+    concurrency:
+      group: indexnow
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
         with:

@@ -36,7 +36,31 @@ test('不覆盖已有字段，不给 noindex 页、接口模板和子目录页�
   assert.equal(pageName('路线图 · AI 工程从零开始 · 简体中文版'), '路线图');
 });
 
-test('术语中文名都对应真实术语，且非空', () => {
+test('每个页面最多一个 og:url，且与 canonical 一致', () => {
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : entry.name.endsWith('.html') ? [path.join(dir, entry.name)] : []));
+  const check = (html, label) => {
+    const urls = [...html.matchAll(/property="og:url" content="([^"]*)"/g)].map(match => match[1]);
+    const canonical = (/<link rel="canonical" href="([^"]*)"/.exec(html) || [])[1];
+    assert.ok(urls.length <= 1, `${label}: ${urls.join(' ')}`);
+    if (urls.length && canonical) assert.equal(urls[0], canonical, label);
+  };
+  const files = fs.readdirSync(__dirname).filter(name => name.endsWith('.html')).map(name => path.join(__dirname, name)).concat(walk(path.join(__dirname, 'lessons')), walk(path.join(__dirname, 'hubs')), walk(path.join(__dirname, 'project')));
+  for (const file of files) check(fs.readFileSync(file, 'utf8').split('</head>')[0], path.relative(__dirname, file));
+  for (const [api, url] of [['lesson', '/lesson?path=certifications%2Faws%2Flessons%2F100-architecture-decisions'], ['certification', '/certification?id=aws-aip']]) {
+    let body = '';
+    const res = { setHeader() {}, end(value) { body = String(value); } };
+    require(`../api/${api}`)({ method: 'GET', url, headers: { host: 'aieng-zh.cn' }, query: Object.fromEntries(new URL(url, 'https://aieng-zh.cn').searchParams) }, res);
+    assert.equal(body.split('<meta property="og:url"').length, 2, api);
+    check(body.split('</head>')[0], api);
+  }
+});
+
+test('服务端写好标题时，浏览器脚本不改写', () => {
+  assert.match(fs.readFileSync(path.join(__dirname, 'lesson.html'), 'utf8'), /if \(!document\.getElementById\('lessonJsonLd'\)\) \{\s*document\.title =/);
+  assert.match(fs.readFileSync(path.join(__dirname, 'certifications.js'), 'utf8'), /function renderTrackSeo\(track\) \{[^}]*certificationJsonLd'\)\) return;/);
+});
+
+test('术语中文名都含汉字', () => {
   const names = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'glossary', 'zh-names.json'), 'utf8'));
   for (const [slug, name] of Object.entries(names)) assert.ok(/[\p{Script=Han}]/u.test(name), slug);
 });

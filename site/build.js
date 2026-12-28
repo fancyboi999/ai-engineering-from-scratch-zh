@@ -840,7 +840,9 @@ function trackSeoTitle(track, title, program = {}) {
 function certificationLessonSeoTitle(title, program) {
   const name = String(program.name || '').replace(/课程$/, '');
   const branded = `${title} - ${name}备考`;
-  return name && branded.length <= 60 ? branded : seoTitleFor(title);
+  if (!name) return seoTitleFor(title);
+  // 标题太长时截短课名，保留所属认证。
+  return branded.length <= 60 ? branded : `${truncateText(title, 60 - ` - ${name}备考`.length)} - ${name}备考`;
 }
 
 function disambiguateDuplicateSeoTitles(entries) {

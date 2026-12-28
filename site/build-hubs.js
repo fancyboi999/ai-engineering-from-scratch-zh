@@ -376,7 +376,9 @@ function plainInline(text) {
 // 读者常搜「idempotency 中文」「vit 是什么」，标题和 H1 要同时含英文名与中文名。
 function termLabel(term, { full = true } = {}) {
   if (!term.zhName) return full ? term.term : shortName(term.term);
-  const inner = full && (/\(([^)]+)\)/.exec(term.term) || [])[1];
+  // 括号里是缩写全称才写进来；「Adam (Optimizer)」这类单词说明不写。
+  const note = full && (/\(([^)]+)\)/.exec(term.term) || [])[1];
+  const inner = note && (/[\s-]/.test(note) || isAcronym(note)) ? note : '';
   return `${shortName(term.term)}（${inner ? `${inner}，` : ''}${term.zhName}）`;
 }
 
