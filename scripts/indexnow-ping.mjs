@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // 把站点地图里的 URL 通过 IndexNow 提交给必应等搜索引擎，加快新页面收录。
 //
-// 用法（合并上线、key 文件可访问之后手动运行）：
+// 用法（站点已部署、key 文件可访问之后运行）：
 //   node scripts/indexnow-ping.mjs            # 读取线上 sitemap.xml 并提交
 //   node scripts/indexnow-ping.mjs --dry-run  # 只打印将要提交的批次，不发请求
 //   node scripts/indexnow-ping.mjs --sitemap site/sitemap.xml
+//   node scripts/indexnow-ping.mjs --since-days 2  # 只提交 lastmod 在最近 2 天内的页面
+//
+// 正式站每次部署成功后，.github/workflows/indexnow.yml 会用 --since-days 自动运行；
+// 协议要求只提交有变化的页面，全量提交留给标题、结构化数据等全站性改动后手动执行。
 //
 // IndexNow key 与验证文件由 site/build-feed.js 在构建时生成到站点根目录
 // （/<key>.txt）。提交前脚本会先确认线上 key 文件可访问，避免白提交。
@@ -25,6 +29,12 @@ const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const sitemapArg = args.indexOf('--sitemap');
 const sitemapPath = sitemapArg >= 0 ? args[sitemapArg + 1] : null;
+const sinceArg = args.indexOf('--since-days');
+const sinceDays = sinceArg >= 0 ? Number(args[sinceArg + 1]) : null;
+if (sinceArg >= 0 && !(Number.isInteger(sinceDays) && sinceDays > 0)) {
+  console.error('--since-days 需要一个正整数。');
+  process.exit(1);
+}
 
 async function loadSitemap() {
   if (sitemapPath) return readFileSync(sitemapPath, 'utf8');
@@ -35,8 +45,13 @@ async function loadSitemap() {
 
 function parseUrls(xml) {
   const urls = [];
-  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const url = match[1].replace(/&amp;/g, '&').trim();
+  const cutoff = sinceDays ? new Date(Date.now() - sinceDays * 86400000).toISOString().slice(0, 10) : '';
+  for (const block of xml.split('<url>').slice(1)) {
+    const loc = /<loc>([^<]+)<\/loc>/.exec(block);
+    if (!loc) continue;
+    // 没有 lastmod 的页面无法判断是否变化，按天筛选时不提交。
+    if (cutoff && ((/<lastmod>([^<]+)<\/lastmod>/.exec(block) || [])[1] || '') < cutoff) continue;
+    const url = loc[1].replace(/&amp;/g, '&').trim();
     if (url.startsWith(`${ORIGIN}/`) || url === ORIGIN) urls.push(url);
   }
   return [...new Set(urls)];
@@ -53,6 +68,10 @@ async function assertKeyLive() {
 
 async function main() {
   const urls = parseUrls(await loadSitemap());
+  if (!urls.length && sinceDays) {
+    console.log(`最近 ${sinceDays} 天没有页面更新，不提交。`);
+    return;
+  }
   if (!urls.length) throw new Error('sitemap 里没有本站 URL，停止提交。');
   const batches = [];
   for (let i = 0; i < urls.length; i += BATCH) batches.push(urls.slice(i, i + BATCH));

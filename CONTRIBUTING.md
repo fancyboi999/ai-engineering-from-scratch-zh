@@ -104,6 +104,13 @@ node --test scripts/test_agent_search.js site/test_compare.js
 
 `scripts/test_function_bundles.js` 用 Vercel 的路由编译器检查同一份配置，依赖安装方式见 [build.yml](.github/workflows/build.yml)。部署后用 `curl -I` 复核线上响应头。
 
+## 搜索与 AI 可见性
+
+- 站名、`og:locale`、大图预览许可和导航页结构化数据由 `site/build-head.js` 在构建末尾统一补齐，新页面不必手写；站名统一为「AI 工程从零开始」。
+- 由脚本渲染的列表（项目、认证路线）要同时输出静态链接，且用规范地址：多数 AI 爬虫不执行脚本。`site/test_build_head.js` 会检查项目页和认证课都有静态入口。
+- 服务端已写好标题和结构化数据的页面，浏览器脚本不要再改写，搜索引擎读的是渲染后的结果。
+- 正式站部署成功后，`.github/workflows/indexnow.yml` 自动把最近两天更新的页面提交给必应等搜索引擎。改动全站标题或结构化数据后，手动运行一次 `node scripts/indexnow-ping.mjs`。
+
 ## 代码演练场
 
 `site/build.js` 还会用 esbuild 打包代码演练场（Playground）：`site/playground/` 的源码打包到

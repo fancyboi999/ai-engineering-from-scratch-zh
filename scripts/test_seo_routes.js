@@ -563,6 +563,15 @@ test('certification route renders a crawlable track with an id-only canonical', 
   assert.match(response.body, /path=phases%2F14-agent-engineering%2F01-the-agent-loop&amp;fromTrack=claude-example/);
 });
 
+test('certification route links every lesson in the track without JavaScript', function () {
+  const assets = makeAssets();
+  const track = Object.values(assets.certification.manifest.tracks)[0];
+  track.lessons = Array.from({ length: 30 }, (_, index) => ({ path: `certifications/claude/lessons/${String(index).padStart(2, '0')}-x`, title: `课程 ${index}` }));
+  const handler = certificationApi.createHandler({ loadAssets: function () { return assets.certification; } });
+  const response = invoke(handler, { method: 'GET', url: '/certification?id=claude-example', query: { id: 'claude-example' } });
+  assert.equal((response.body.match(/<li><a href="\/lesson\?path=certifications/g) || []).length, 30);
+});
+
 test('certification route keeps the real track hero around its server-rendered fallback', function () {
   const assets = makeAssets();
   assets.certification.template = fs.readFileSync(path.join(__dirname, '..', 'site', 'certification.html'), 'utf8');

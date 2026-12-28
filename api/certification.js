@@ -242,12 +242,11 @@ function certificationMarkdown(entry, trackId, html) {
 
 function certificationFallback(entry, trackId) {
   const lessons = trackLessons(entry);
-  const visibleLessons = lessons.slice(0, 12);
-  const lessonItems = visibleLessons.map(function (lesson) {
+  // 全部课程都列出来：这是不执行脚本的搜索与 AI 爬虫找到认证课的入口。
+  const lessonItems = lessons.map(function (lesson) {
     const href = trackLessonHref(lesson, trackId);
     return `<li><a href="${escapeHtml(href)}">${escapeHtml(lesson.title)}</a></li>`;
   }).join('');
-  const remaining = lessons.length - visibleLessons.length;
   const summary = entry.summary || entry.description || entry.excerpt;
 
   return [
@@ -257,7 +256,6 @@ function certificationFallback(entry, trackId) {
     summary ? `        <p class="cert-track-summary">${escapeHtml(summary)}</p>` : '',
     `        <p>这条免费社区学习路线按明确顺序组织了 ${lessons.length} 节实践课程，并连接原创诊断和练习。它不颁发证书，也不复刻受保护的考试题目。</p>`,
     lessonItems ? `        <h2 data-markdown-ignore>路线课程</h2><ol data-markdown-ignore>${lessonItems}</ol>` : '',
-    remaining > 0 ? `        <p data-markdown-ignore>交互路线中还有 ${remaining} 节课程。</p>` : '',
     `        <div class="cert-track-hero-actions" data-markdown-ignore><a class="cert-action" href="/certifications.html">全部认证路线</a><a class="cert-action secondary" href="${escapeHtml(canonicalForTrack(trackId))}">打开交互路线</a></div>`,
     '      </div>',
   ].filter(Boolean).join('\n');

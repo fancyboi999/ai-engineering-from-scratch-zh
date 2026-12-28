@@ -825,6 +825,26 @@ function lessonLink(entry) {
   } : null;
 }
 
+// 考生按考试代码搜索（「AIP-C01 备考」）。只有带连字符的才是考试方公布的代码；
+// Google Cloud 的 ACE、PCA 等是本站内部简称，GAI-L 同理，不放进标题。
+function trackSeoTitle(track, title, program = {}) {
+  const code = /-/.test(track.examCode || '') && !String(track.id).startsWith('google-') ? track.examCode : '';
+  const mark = code ? `（${code}）` : '';
+  // 官方英文全称太长时改用「厂商 + 中文简称」，不截断。
+  const short = `${program.shortName || ''} ${track.shortName || ''}`.trim();
+  const full = `${title}${mark || (/[A-Za-z0-9]$/.test(title) ? ' ' : '')}备考`;
+  return seoTitleFor(full.length <= 48 || !short ? full : `${short}${mark}认证备考`);
+}
+
+// 认证课标题常是「架构决策」这类通用词，补上所属认证，搜索结果里才分得清。
+function certificationLessonSeoTitle(title, program) {
+  const name = String(program.name || '').replace(/课程$/, '');
+  const branded = `${title} - ${name}备考`;
+  if (!name) return seoTitleFor(title);
+  // 标题太长时截短课名，保留所属认证。
+  return branded.length <= 60 ? branded : `${truncateText(title, 60 - ` - ${name}备考`.length)} - ${name}备考`;
+}
+
 function disambiguateDuplicateSeoTitles(entries) {
   const entriesByTitle = new Map();
   for (const entry of entries) {
@@ -932,6 +952,7 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
     const entry = {
       path: lesson.path,
       ...docSeo,
+      seoTitle: certificationLessonSeoTitle(docSeo.title, program),
       context: {
         kind: 'certification',
         programId: program.id || '',
@@ -1020,7 +1041,7 @@ function buildSeoManifests(phases, certifications, learningPaths = []) {
     tracks[track.id] = {
       id: track.id,
       title,
-      seoTitle: seoTitleFor(title),
+      seoTitle: trackSeoTitle(track, title, programsById.get(track.programId)),
       description,
       excerpt,
       // 页面正文不能使用会按元标签长度截断的 SEO 摘要，否则可能遗漏考试版本提醒。
@@ -1135,12 +1156,13 @@ function renderCatalogDiscovery(phases, lessonManifest) {
   return rows.join('\n');
 }
 
-function renderCertificationTrackDiscovery(track, certificationManifest, hasSharedRoute) {
+// 静态目录链接到课程的规范地址（不带 track），与站点地图和 canonical 一致；
+// 脚本运行后由 certifications.js 换成带路线上下文的链接。
+function renderCertificationTrackDiscovery(track, certificationManifest) {
   const seo = certificationManifest.tracks[track.id];
   if (!seo) return '';
-  const trackQuery = hasSharedRoute ? '&track=' + encodeURIComponent(track.id) : '';
   const links = seo.lessons.map(lesson =>
-    `                <li><a href="${htmlEscape(lessonHref(lesson.path) + trackQuery)}">${htmlEscape(lesson.title)}</a></li>`
+    `                <li><a href="${htmlEscape(lessonHref(lesson.path))}">${htmlEscape(lesson.title)}</a></li>`
   ).join('\n');
   return `            <article class="cert-track-card" data-generated-discovery="certification">\n` +
     `              <h3><a href="${htmlEscape(certificationHref(track.id))}">${htmlEscape(seo.title)}</a></h3>\n` +
@@ -1165,10 +1187,9 @@ function renderCertificationProgramLinks(program) {
 
 function renderCertificationDiscovery(certifications, certificationManifest) {
   return (certifications.programs || []).map(program => {
-    const sharedLessons = Array.isArray(program.sharedLessons) ? program.sharedLessons : [];
     const cards = (certifications.tracks || [])
       .filter(track => track.programId === program.id)
-      .map(track => renderCertificationTrackDiscovery(track, certificationManifest, sharedLessons.length > 0))
+      .map(track => renderCertificationTrackDiscovery(track, certificationManifest))
       .filter(Boolean)
       .join('\n');
     if (!cards && program.status !== 'planned') return '';
@@ -1239,6 +1260,14 @@ function replaceGeneratedDiscovery(filePath, startMarker, endMarker, content) {
   if (!pattern.test(source)) throw new Error(`${path.basename(filePath)} is missing generated discovery markers`);
   const updated = source.replace(pattern, `${startMarker}\n${content}\n          ${endMarker}`);
   fs.writeFileSync(filePath, updated, 'utf8');
+}
+
+// 项目列表由 projects.js 渲染；这里写入静态链接，让不执行脚本的搜索与 AI 爬虫也能找到每个项目。
+function writeProjectDiscovery(projects) {
+  const items = projects.map(project =>
+    `<li><a href="/project/${htmlEscape(project.id)}/">${htmlEscape(project.title)}</a>：${htmlEscape(project.summary)}</li>`
+  ).join('\n');
+  replaceGeneratedDiscovery(path.join(__dirname, 'projects.html'), '<!-- GENERATED:PROJECT-DISCOVERY:START -->', '<!-- GENERATED:PROJECT-DISCOVERY:END -->', `<ul data-generated-discovery="project">\n${items}\n</ul>`);
 }
 
 function annotateDates(lessonManifest, dates = lessonDates()) {
@@ -2498,6 +2527,7 @@ const ARTIFACTS = ${JSON.stringify(artifacts, null, 2)};
   feedBuilder.writeIndexNowKey();
   writeLessonPages(phases, seoManifests.lessonManifest);
   writeProjectPages(projects, ogCards.cards);
+  writeProjectDiscovery(projects.projects);
   require('./build-agents').build({ phases, glossaryTerms, roadmapPrereqs });
 }
 
@@ -2888,6 +2918,9 @@ function writeLessonPages(phases, lessonManifest) {
   }
 
   const videos = readJson(path.join(__dirname, 'videos.json'), 'site/videos.json');
+  const titleCounts = new Map();
+  for (const entry of Object.values((lessonManifest && lessonManifest.lessons) || {})) titleCounts.set(entry.title, (titleCounts.get(entry.title) || 0) + 1);
+  const repeatedTitles = new Set([...titleCounts].filter(([, count]) => count > 1).map(([title]) => title));
   let written = 0;
   const skipped = [];
   for (let i = 0; i < flat.length; i++) {
@@ -2909,9 +2942,14 @@ function writeLessonPages(phases, lessonManifest) {
     }
 
     const title = mdRender.extractTitle(md);
-    const desc = mdRender.lessonDescription(md);
+    const seoEntry = (lessonManifest && lessonManifest.lessons[f.rel]) || {};
+    // 课程开头的一句话常常很短或很长，单独作搜索摘要时信息不够或被截断；
+    // 这时改用清单里由标题、学习目标和正文组成的摘要。
+    const tagline = mdRender.lessonDescription(md);
+    const desc = seoEntry.description && (tagline.length < 60 || tagline.length > 160) ? seoEntry.description : tagline;
     const url = SITE_ORIGIN + lessonStaticHref(f.rel);
-    const docTitle = title + ' - AI 工程从零开始';
+    // 两节课同名时（如两节「视觉 Transformer」），清单标题带阶段名以便区分。
+    const docTitle = repeatedTitles.has(title) && seoEntry.seoTitle ? seoEntry.seoTitle : title + ' - AI 工程从零开始';
     const ogTitle = title + ' · AI 工程从零开始';
 
     // 正文结构与客户端 renderLesson 完全同构：parseMd + AI 面板占位 + 上下课导航
@@ -3059,7 +3097,7 @@ function writeProjectPages(projects, ogCards) {
 
   for (const project of projects.projects) {
     const projectUrl = `${SITE_ORIGIN}/project/${project.id}/`;
-    const projectTitle = `${project.title} - 项目 - 从零开始学 AI 工程`;
+    const projectTitle = `${project.title} - 项目 - AI 工程从零开始`;
     const projectDesc = project.summary || project.tagline;
     const stagesLabel = `${project.stages.length} 个阶段`;
     const hoursLabel = `${project.hours} 小时`;
@@ -3135,7 +3173,7 @@ function writeProjectPages(projects, ogCards) {
       // 第 1 阶段页把 canonical 交给总览页，避免 Google 判为重复页后自行改选。
       // projects.js 的 updateProjectSeo 在运行时按同一规则改写 canonical。
       const stageCanonical = stage === project.stages[0] ? projectUrl : stageUrl;
-      const stageTitle = `${stage.title} - ${project.title} - 项目 - 从零开始学 AI 工程`;
+      const stageTitle = `${stage.title} - ${project.title} - 项目 - AI 工程从零开始`;
       const stageDesc = stage.summary || `${project.title} 的第 ${stage.number} 阶段：${stage.title}`;
       const difficultyLabels = { starter: '入门', builder: '构建', engineer: '工程', systems: '系统', frontier: '前沿', core: '核心' };
       const difficultyLabel = difficultyLabels[stage.difficulty] || stage.difficulty || '';

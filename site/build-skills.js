@@ -239,24 +239,24 @@ function build({ siteDir = __dirname } = {}) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>技能 - 从零开始学 AI 工程</title>
+  <title>技能 - AI 工程从零开始</title>
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
   <meta name="description" content="从零开始学 AI 工程的编程 agent 技能：开始学习、讲解课程、认证备考，以及制作图表和手册。">
   <link rel="canonical" href="${ORIGIN}/skills.html">
   <link rel="alternate" type="text/markdown" href="${ORIGIN}/skills.md">
-  <meta property="og:title" content="技能 · 从零开始学 AI 工程">
+  <meta property="og:title" content="技能 · AI 工程从零开始">
   <meta property="og:description" content="${total} 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
   <meta property="og:image" content="${ORIGIN}/og/page/skills.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="编程 agent 技能 - 从零开始学 AI 工程">
+  <meta property="og:image:alt" content="编程 agent 技能 - AI 工程从零开始">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${ORIGIN}/og/page/skills.png">
-  <meta name="twitter:image:alt" content="编程 agent 技能 - 从零开始学 AI 工程">
+  <meta name="twitter:image:alt" content="编程 agent 技能 - AI 工程从零开始">
   <meta property="og:url" content="${ORIGIN}/skills.html">
   <meta property="og:type" content="website">
-  <meta name="twitter:title" content="技能 · 从零开始学 AI 工程">
+  <meta name="twitter:title" content="技能 · AI 工程从零开始">
   <meta name="twitter:description" content="${total} 个编程 agent 技能：课程辅导、水平测验、认证备考，以及图表和手册工具。">
   <link href="/fonts/fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261015a">

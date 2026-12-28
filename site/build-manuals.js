@@ -857,8 +857,8 @@ ${highlightsScripts(highlights)}</body>
 
 function webPage(manual) {
   return pageShell({
-    title: `${manual.title}: ${manual.subtitle} - AI Engineering from Scratch`,
-    ogTitle: `${manual.title} · AI Engineering from Scratch`,
+    title: `${manual.title}: ${manual.subtitle} - AI 工程从零开始`,
+    ogTitle: `${manual.title} · AI 工程从零开始`,
     description: manual.summary,
     canonical: `${SITE_ORIGIN}/${pageName(manual.id)}`,
     noindex: manual.status === 'draft',
@@ -970,7 +970,7 @@ function sectionPage(manual, order, index, targets, modified) {
     { '@type': 'BreadcrumbList', itemListElement: trail },
   ];
   return pageShell({
-    title: `${titleText(doc.title)} · ${manual.title} · AI Engineering from Scratch`,
+    title: `${titleText(doc.title)} · ${manual.title} · AI 工程从零开始`,
     ogTitle: `${titleText(doc.title)} · ${manual.title}`,
     description,
     canonical,
@@ -1023,8 +1023,8 @@ function indexPage(listed) {
   const gives = INDEX_GIVES.map(([label, text]) => `<li><span class="m-kicker">${label}</span><p>${text}</p></li>`).join('');
   const body = listed.length ? `<div class="m-index-grid">${listed.map(manualCard).join('')}</div>` : '<p class="m-index-empty">尚无已发布的手册。</p>';
   return pageShell({
-    title: '手册 - AI Engineering from Scratch',
-    ogTitle: '手册 · AI Engineering from Scratch',
+    title: '手册 - AI 工程从零开始',
+    ogTitle: '手册 · AI 工程从零开始',
     description: '固定版本的技术手册，从用途讲到每次请求与响应。',
     canonical: `${SITE_ORIGIN}/manuals.html`,
     noindex: !listed.some(manual => manual.status === 'ready'),

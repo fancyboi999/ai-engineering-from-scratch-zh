@@ -526,6 +526,8 @@
   }
 
   function renderTrackSeo(track) {
+    // 服务端已写好标题、摘要和 canonical；搜索引擎读渲染后的页面，这里再改会把它们换成较差的版本。
+    if (document.getElementById('certificationJsonLd')) return;
     var name = track.credential || track.title || track.shortName || track.id;
     document.title = name + ' - 免费认证备考';
     var description = track.summary || '免费、独立的认证备考路线，包含课程和原创练习。';

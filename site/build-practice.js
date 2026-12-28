@@ -369,7 +369,7 @@ function shell({ title, description, href, main, bodyClass, jsonLd, robots, trai
 <meta property="og:image" content="${image}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="从零开始的 AI 工程">
+<meta property="og:site_name" content="AI 工程从零开始">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
@@ -628,7 +628,7 @@ function buildPractice({ root = REPO_ROOT, siteDir = __dirname, versionHtml = ht
   const pages = [{
     file: 'index.html',
     href: BASE,
-    html: shell({ title: 'AI 工程动手练习 - 从零开始的 AI 工程', description: `来自课程的 ${built.problems.length} 道 AI 工程练习题，可在浏览器中运行 Python 代码并查看分层检查结果。`, href: BASE, main: indexMain(built), bodyClass: 'pr-body', jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI 工程动手练习', inLanguage: 'zh-CN', itemListElement: built.problems.map((problem, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + problem.href, name: problem.meta.title })) } }, assets),
+    html: shell({ title: 'AI 工程动手练习 - AI 工程从零开始', description: `来自课程的 ${built.problems.length} 道 AI 工程练习题，可在浏览器中运行 Python 代码并查看分层检查结果。`, href: BASE, main: indexMain(built), bodyClass: 'pr-body', jsonLd: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI 工程动手练习', inLanguage: 'zh-CN', itemListElement: built.problems.map((problem, index) => ({ '@type': 'ListItem', position: index + 1, url: ORIGIN + problem.href, name: problem.meta.title })) } }, assets),
   }];
   for (const track of built.tracks) {
     pages.push({ file: `tracks/${track.id}.html`, href: track.href, html: shell({ title: `${track.title} - 练习路径`, description: `${track.summary} 共 ${track.problems.length} 题，可在浏览器中练习。`, href: track.href, main: trackMain(track, built), bodyClass: 'pr-body', trail: [{ name: '练习', href: BASE }, { name: track.title, href: track.href }] }, assets) });
