@@ -248,11 +248,13 @@ function build() {
   const split = splitLlms();
   const pages = injectAgentMeta();
   const heads = injectAgentHead();
+  const searchHeads = require('./build-head').injectSearchHead(SITE, htmlFiles(SITE));
   const ard = writeArdManifest();
   const directives = injectAgentDirective();
   const markdown = injectMarkdownDirective();
   console.log(`已写入 ${passages} 个搜索段落到 generated/agent-search.json；${split ? '已把 llms.txt 拆成精简索引和 llms-full.txt' : 'llms.txt 已是拆分后的版本'}；已为 ${pages} 个页面补上 Agent 搜索元数据。`);
   console.log(`已在 ${directives} 个 HTML 页面和 ${markdown} 个 Markdown 页面加入 Agent 提示。`);
+  console.log(`已为 ${searchHeads} 个页面补齐站名、语言、图片预览许可或导航页结构化数据。`);
   console.log(`已写入 ${ard} 条 ARD 记录到 ard.json，并在 ${heads} 个页面链接 ARD 清单与 WebMCP 脚本。`);
 }
 

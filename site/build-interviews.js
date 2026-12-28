@@ -138,7 +138,7 @@ function shell({ title, description, href, main, jsonLd, type = 'article', trail
 <meta property="og:image" content="${image}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="AI Engineering from Scratch">
+<meta property="og:site_name" content="AI 工程从零开始">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">

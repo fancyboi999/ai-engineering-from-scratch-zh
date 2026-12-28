@@ -5,10 +5,10 @@
   <link rel="icon" href="/favicon.ico?v=20260831a" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=20260831a" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>项目集 - 从零开始学 AI 工程</title>
+  <title>项目集 - AI 工程从零开始</title>
   <meta name="description" content="从简单到进阶，构建真实 AI 项目。每个项目交付有用产物、分阶段测试和学习指导，欢迎社区投稿。">
   <link rel="canonical" href="https://aieng-zh.cn/projects.html">
-  <meta property="og:title" content="项目集 · 从零开始学 AI 工程">
+  <meta property="og:title" content="项目集 · AI 工程从零开始">
   <meta property="og:description" content="从简单到进阶构建真实 AI 项目，逐阶段评分。">
   <link href="/fonts/fonts.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261224a">
@@ -22,6 +22,12 @@
   <meta name="agent:documentation" content="https://aieng-zh.cn/docs">
   <link rel="ard" href="/.well-known/ard.json">
   <script src="/webmcp.js" defer></script>
+  <meta property="og:site_name" content="AI 工程从零开始">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:url" content="https://aieng-zh.cn/projects.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json" id="pageJsonLd">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://aieng-zh.cn/projects.html","url":"https://aieng-zh.cn/projects.html","name":"项目集","description":"从简单到进阶，构建真实 AI 项目。每个项目交付有用产物、分阶段测试和学习指导，欢迎社区投稿。","inLanguage":"zh-CN","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://aieng-zh.cn/#website","name":"AI 工程从零开始","url":"https://aieng-zh.cn"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://aieng-zh.cn/"},{"@type":"ListItem","position":2,"name":"项目集","item":"https://aieng-zh.cn/projects.html"}]}]}</script>
 <meta property="og:image" content="https://aieng-zh.cn/og/page/projects.png?v=4b2827034394">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -144,7 +150,90 @@
       </div>
       <p class="pj-role-note" id="pjRoleNote" hidden></p>
       <p class="pj-count" id="pjCount" role="status"></p>
-<div class="pj-ladder" id="pjLadder" aria-live="polite"></div>
+<div class="pj-ladder" id="pjLadder" aria-live="polite">
+<!-- GENERATED:PROJECT-DISCOVERY:START -->
+<ul data-generated-discovery="project">
+<li><a href="/project/csv-repair-workbench/">CSV 修复工作台</a>：通过明确的转换序列，帮助表格所有者修复不一致标签、日期和缺失值。预览每个变化单元格，将有歧义的情况留待审核，导出清理后的 CSV、可复用转换配方和 HTML 对比。</li>
+<li><a href="/project/json-schema-output-guard/">JSON Schema 输出守卫</a>：为模型输出契约提供 schema 预检和有界修复回执。在应用边界调用 guard(raw,schema)，或调用 repair(generate,schema,maxAttempts)，其中 generate 接收结构化 Issue[] 和从 1 开始的尝试编号。</li>
+<li><a href="/project/prompt-regression-tester/">Prompt 回归测试器</a>：通过明确检查、配对回归和可复现发布门禁，比较录制响应上的 prompt 版本。</li>
+<li><a href="/project/skill-validator/">SKILL.md 验证器与加载器</a>：构建有界 Agent Skills 加载器，具有刻意精简的 frontmatter 语法、严格元数据验证、安全引用路径和渐进披露。支持的 YAML 子集明确；不支持形式失败，不会猜测。</li>
+<li><a href="/project/token-counter-and-cost-meter/">Token 计数器与成本计量器</a>：构建显式近似分词器、精确已记录用量记账、价目表成本计算和预算准入。估算明确标记，绝不当作 provider 分词器计数。价格是 fixture 输入，不是当前 provider 定价结论。</li>
+<li><a href="/project/download-folder-sort-desk/">下载文件夹整理台</a>：结合文件元数据、内容哈希和可解释的分类评分，帮助整理本地下载文件。生成无冲突的目标提案和重复文件组，再导出 HTML 审核台和 JSON 移动计划，供其他文件管理器消费。</li>
+<li><a href="/project/bookmark-path-organizer/">书签阅读路径整理器</a>：帮助读者从导出的杂乱书签中整理出有用的集合。保守地归一化 URL、合并完全重复项，根据保存的标题和笔记为用户定义的主题评分，并将可编辑阅读路径导出为 HTML 和 JSON。</li>
+<li><a href="/project/tiny-coding-agent/">微型编码 agent</a>：构建有界编码循环，在一次性工作区应用精确补丁，通过允许列表工具契约运行真实测试。</li>
+<li><a href="/project/dataset-split-auditor/">数据集划分审计器</a>：点名导致内容泄漏和事件泄漏记录的数据集门禁。向 CLI 传入 {train,test} 记录，或传入 {records} 并指定 --split 0.25 --seed experiment-1。在 CI 中添加 --check，划分不可用时返回 exit2。</li>
+<li><a href="/project/glossary-hovercard-publisher/">术语悬浮卡发布器</a>：帮助教育者使用经过审核的术语表和最长短语匹配，为现有课程 HTML 添加上下文定义。保留代码与链接，支持键盘可访问的定义，并导出独立注解课程和可复用术语文件。</li>
+<li><a href="/project/vocabulary-autocomplete-pad/">词汇自动补全写作板</a>：用 token 计数、前缀和短词语历史构建小型本地自动补全模型，帮助作者复用自己的术语。显示每条建议背后的证据，导出交互式写作板及可移植词汇模型，供其他编辑器使用。</li>
+<li><a href="/project/semantic-notes-search/">语义笔记搜索</a>：用显式同义词扩展和归一化 TF-IDF 分数搜索本地笔记。解释每个匹配，不把检索藏在托管嵌入服务里。</li>
+<li><a href="/project/api-tutorial-runner/">API 教程运行器</a>：帮助文档作者验证一连串 HTTP 示例。解析显式请求块，只替换先前响应中已声明的变量，并针对本地 fixture 或明确选择的测试端点运行。生成关联源文档的报告，暴露过时示例，让助手提出需审核的修正建议。</li>
+<li><a href="/project/csv-sql-question-workbench/">CSV 问答工作台</a>：向 CSV 提问，检查实际执行的 SQL，保留可复现的只读答案回执。</li>
+<li><a href="/project/pr-review-reporter/">PR 审查报告器</a>：本地补丁审查产物，保留 Git 行级证据，可作为 SARIF 接入 CI。使用 --diff - 从 stdin 读取；使用 --repo /path --base REF --head REF 获取只读 Git diff；或使用 --candidates recorded-findings.json，对照提供的补丁验证另一位审查者的发现。</li>
+<li><a href="/project/ui-string-localization-workbench/">UI 字符串本地化工作台</a>：帮助小型产品团队本地化 JSON 消息目录，同时保留稳定键、变量占位符和上下文备注。在 UI 预览中比较已记录或真实 provider 的提案，要求审查有歧义的字符串，并导出已批准 locale 目录和未解决字符串队列。</li>
+<li><a href="/project/postmortem-writer/">事故复盘撰写器</a>：把 JSONL 事故日志与审查决定变成 HTML 证据工作台、精确引文检查、有负责人的行动项及绑定来源的批准回执。</li>
+<li><a href="/project/changelog-writer-from-git/">从 Git 生成变更日志</a>：读取真实的 Git 修订范围，保留迁移页脚和 revert 引用，再导出可复现的 Markdown 及来源回执。</li>
+<li><a href="/project/meeting-notes-to-actions/">会议笔记转行动项</a>：关联来源的承诺收件箱，只有明确审核决策后才可导出。使用 schema_version1 的 actions.json 回执，带稳定的行动 id 和原始源行。CSV 列为 id、owner、due 和 task，只包含已批准行动。</li>
+<li><a href="/project/feedback-theme-board/">反馈主题看板</a>：用可检查的短语证据为产品反馈分组，统计不同来源，并导出本地 issue 草稿。</li>
+<li><a href="/project/chart-storyboard-builder/">图表故事板构建器</a>：帮助社区组织者依据列的角色，明确选择聚合方式和图表形式，解释小型数据集。把每条注释绑定到绘制的数值，展示缺失数据与坐标轴选择，导出 SVG 图表序列、HTML 及机器可读的图表规格。</li>
+<li><a href="/project/diagram-reading-companion/">图表阅读助手</a>：帮助教育者把编写好的 SVG 图表和显式节点边清单变成可用键盘导航的说明。检查被引用节点是否存在，展示分支与环，让作者审核阅读顺序，并导出无障碍 HTML 导览和图 JSON。</li>
+<li><a href="/project/infrastructure-plan-explainer/">基础设施计划解释器</a>：为审核拟议变更的开发者读取保存的 Terraform 计划 JSON。保留未知与敏感值标记，区分替换和原地更新，追踪声明的依赖。生成解释链接到精确计划地址的审核简报；绝不应用计划。</li>
+<li><a href="/project/subtitle-localization-desk/">字幕本地化工作台</a>：帮助课程创作者通过词表、可选真实翻译 provider 和明确审核步骤，本地化附带 WebVTT 字幕。保留 cue 标识与时间戳，标记超过选定阅读预算的文本，导出审核后字幕和并排 HTML 工作台。</li>
+<li><a href="/project/field-notes-map-builder/">实地笔记地图构建器</a>：帮助社区制图小组探索包含坐标、笔记和可选照片的观测。校验位置，用明确距离规则为附近记录分组，审核时保留原始观测，并导出 GeoJSON、独立地图和观测表。</li>
+<li><a href="/project/workshop-materials-planner/">工作坊物料规划器</a>：帮助工作坊主持人核对每位参与者的材料、可复用设备和库存快照。通过显式单位转换与声明共享规则计算缺口，让无法换算数量保持可见，导出装箱清单及参与人数对比。</li>
+<li><a href="/project/doc-qa-with-citations/">带引用的文档问答与 LangChain</a>：区分精确来源支持和问题相关性的引用回执。导入 query(directory, question, model)。模型回调返回 JSON {source:chunk_id,quote:exact_text}。--response 接受已记录响应并应用同一门禁。</li>
+<li><a href="/project/skill-router/">技能路由器</a>：利用可解释的关键词评分、路径规则、权限门禁和依赖排序，将请求路由至技能。</li>
+<li><a href="/project/inbox-triage-desk/">收件箱分流台</a>：将导出的邮件变成有证据支撑的审核队列和未发送回复草稿。</li>
+<li><a href="/project/sensitive-text-redaction-gate/">敏感文本脱敏门禁</a>：检测 ASCII 邮件模式、有效 IPv4 地址和显式字面标识符。合并重叠跨度，替换其并集，不在回执中泄露原值；导出脱敏 JSONL 和可检查的 HTML 台账。</li>
+<li><a href="/project/dataset-contract-gate/">数据集契约门禁</a>：定义小型版本化数据契约，检查字段类型和边界，找出重复组内的每一行，将接受记录与隔离记录分开导出。CLI 退出码控制摄取门禁，源行报告解释失败原因。</li>
+<li><a href="/project/document-extraction-desk/">文档抽取审核台</a>：从文本文档抽取结构化字段，检查精确来源片段，导出前批准有歧义的值。</li>
+<li><a href="/project/calendar-focus-planner/">日历专注计划器</a>：找到日历中的真实空闲时间，安排优先任务，并解释哪些任务放不下。</li>
+<li><a href="/project/log-volume-reduction-lab/">日志量缩减实验</a>：帮助工程师为助手构建紧凑的日志上下文。学习有界模板分组、计数和代表性示例，再用专门编写的故障 fixture 比较均匀采样和稀有度感知采样。导出压缩后的 JSONL 和覆盖报告，显示丢失了哪些重要事件。</li>
+<li><a href="/project/source-grounded-study-coach/">有来源依据的学习教练</a>：构建带来源证据和可见复习计划的练习题。</li>
+<li><a href="/project/service-ownership-navigator/">服务归属导航器</a>：把编写的服务目录、仓库归属规则与 runbook 链接合并为本地目录。在请求路径上解析归属，显示冲突和缺失的 runbook，用文件级证据回答交接问题。导出静态站点和 JSON 查询接口，不发送通知。</li>
+<li><a href="/project/local-model-eval-harness/">本地模型评估工具</a>：可复现的本地模型录制与对比产物，展示覆盖率和置信度误差。record.py 写出 cli.py 使用的同一 {manifest,source,labels,records} 契约。--baseline 仅比较标签指纹相同的记录；--min-accuracy 提供本地 CI 门禁。</li>
+<li><a href="/project/retrieval-evaluation-lab/">检索评估实验室</a>：用精确率、召回率、倒数排名和折扣增益衡量排序质量，同时展示重复与缺失判断。</li>
+<li><a href="/project/catalog-record-linker/">目录记录关联器</a>：帮助图书馆员或组织者核对两份 CSV 导出中不一致的条目记录。利用规范化字段和 token 相似度生成候选配对，收集明确的匹配决定，导出保留来源的映射表及经过审核的合并目录。</li>
+<li><a href="/project/research-report-agent/">研究报告 agent</a>：构建深度研究工具背后的流水线：搜索语料库，提取精确片段，规划研究，只依据证据写作，验证每条主张，发布带脚注和轨迹的 HTML 报告，再用已提交的公开评估 fixture 评分。</li>
+<li><a href="/project/plain-language-rewrite-desk/">简明语言改写台</a>：用可见的句子和词汇指标、保护术语以及可选的真实改写 provider，帮助技术作者修改晦涩文字。比较原始与提案段落，显示数字变化和定义缺失，仅导出作者接受的修订及 Markdown 变更记录。</li>
+<li><a href="/project/configuration-drift-explainer/">配置漂移解释器</a>：帮助开发者比较声明的默认值、环境覆盖值和观测到的 JSON 配置。保留优先级与脱敏规则，展示被覆盖的值，把每条解释关联到源文件或变量名。导出漂移报告，让助手无需接收秘密值也能使用。</li>
+<li><a href="/project/agent-trace-debugger/">Agent 跟踪调试器</a>：用前后对比的回归报告解释重叠、自身耗时和失败 span 的 token 开销。从你的埋点中逐行导出 Span JSON 对象，并在 CI 中把 trace.json 与 trace.html 一起保留。</li>
+<li><a href="/project/agent-budget-planner/">Agent 预算规划器</a>：识别费用回执的预算控制器，让不确定的支出始终可见。导入 execute_jobs，并提供 invoke(job) -&gt; (value, actual_cost)。只有费率和回执确实已换算为该单位时，才使用 unit=nano_dollars。</li>
+<li><a href="/project/harness-bench/">Harness 基准测试</a>：针对同一有序案例与模型配置比较基线、错误重试和证据策略。统计实际调用，拒绝不可比回执，重放有限记录或调用配置的 HTTP 模型。</li>
+<li><a href="/project/kubernetes-event-storyboard/">Kubernetes 事件分镜</a>：帮助值班工程师检查导出的 Kubernetes 事件和工作负载快照。对重复事件分组，区分观察时间与发生时间，将每项调查建议关联到对象身份和发布修订版本。导出 HTML 时间线及供助手使用的脱敏 JSON 上下文包。</li>
+<li><a href="/project/rag-freshness-pipeline/">RAG 新鲜度流水线</a>：构建内容寻址文档索引，支持删除追踪、版本检查和新鲜度感知检索。</li>
+<li><a href="/project/skill-scanner/">Skill 供应链扫描器</a>：构建离线提示扫描器，保留 UTF-8 偏移，报告显式策略模式，对独立发现项评分，输出审查门禁。它是透明启发式，不是恶意软件检测器，也不承诺未标记 skill 安全。</li>
+<li><a href="/project/binary-inspector/">二进制检查器</a>：检查你自行编译的程序。输入 ELF64 目标文件、COFF 目标文件、PE32+ 映像或 Mach-O 64 文件，输出格式、架构、节和段的权限与熵。读取符号并用小型 Itanium 解码器还原 C++ 名称，报告导入、导出、重定位、链式修正和字符串所属的节。以未剥离符号的构建为基准评价函数入口识别，生成 JSON 报告、带字节图的 HTML 报告以及两个构建的差异。</li>
+<li><a href="/project/support-agent-with-google-adk/">使用 Google ADK 的支持 agent</a>：构建脱敏且获授权的支持审核，保留回复和证据，再通过真实 Google ADK agent 运行同一政策。</li>
+<li><a href="/project/decision-tradeoff-explorer/">决策取舍探索器</a>：帮助社区团队使用用户提供的标准表和支撑笔记比较实际项目方案。应用明确约束、加权评分和敏感性分析，让缺失值保持可见，并导出交互式 HTML 决策看板和可复用决策记录。</li>
+<li><a href="/project/multi-agent-code-review-panel/">多 agent 代码审查小组</a>：一个审查分歧工作台，用来衡量法定票数何时有帮助、何时会掩盖发现。输入中的 files 将名称映射到文本或行数组。可选的 reviewers 包含 id、cost、findings 记录。预期标签使用 {file,line,rule}；报告记录源指纹，以及各审查者与共识的对比指标。</li>
+<li><a href="/project/tool-contract-migration-checker/">工具契约迁移检查器</a>：现有 agent 仍按旧参数形状调用工具时，帮助工具作者安全地演进可调用接口。比较新旧 schema 中有文档说明的子集，为必填字段和收窄的取值生成反例，并用两个校验器回放已保存的调用。最后为 CI 导出兼容性报告和可审查的迁移夹具。</li>
+<li><a href="/project/llm-gateway-with-fallbacks/">带回退的 LLM 网关</a>：构建本地非流式 HTTP 代理，具有真实 provider 回退、每 provider 环境凭据、响应限制和单一总截止时间。用回环服务器验证完整线路。</li>
+<li><a href="/project/report-judge/">报告评审器</a>：审计句子级引用，测试词汇支持，用配对不确定性区间比较报告修订。</li>
+<li><a href="/project/memory-server/">持久化记忆服务器</a>：具有修订历史的持久化记忆工作台，为 REST 和 MCP 提供统一边界。在环境中设置 MEMORY_TOKEN，运行 node cli.ts --data-dir memory-data --serve --port 8788。REST 和 MCP 共享同一存储；token 不写入文件。</li>
+<li><a href="/project/database-migration-rehearsal/">数据库迁移演练</a>：让开发者或编码 agent 在可丢弃的数据库副本上提出 SQLite 迁移。记录前后的模式和行数不变量，测试声明的回滚步骤，展示不可逆变化。导出机器可读演练回执和审核页面，不触碰源数据库。</li>
+<li><a href="/project/streaming-answer-recovery/">流式回答恢复</a>：为集成助手输出的开发者构建浏览器回答视图和本地事件流。处理拆分的 UTF-8 字节、事件 ID、重连、取消和部分引用。区分中断的草稿与完成的回答，并提供可下载的事件轨迹来复现渲染故障。</li>
+<li><a href="/project/typed-workflow-agent-with-mastra/">用 Mastra 构建类型化工作流 agent</a>：构建类型化批准工作流，再通过本地 SQLite 存储保留并恢复真实 Mastra 挂起状态。</li>
+<li><a href="/project/community-learning-path-finder/">社区学习路径规划器</a>：帮助学习者从明确的工作坊与资源目录中选择可行顺序。结合前置依赖图、声明的目标和时间预算，解释选择每项资源的原因，导出可编辑的 HTML 学习地图以及供其他课程平台使用的机器可读路径。</li>
+<li><a href="/project/visual-evidence-library/">视觉证据库</a>：用可检查的坐标证据，查找截图和图表中的文本。</li>
+<li><a href="/project/web-change-brief/">网页变更简报</a>：将嘈杂 HTML 快照变为精确可读文本变更的小报告。</li>
+<li><a href="/project/workflow-hooks/">自纠正工作流 hook</a>：将有来源且重复出现的纠正转为限定范围的规则，原子持久化，只执行显式批准的规则。</li>
+<li><a href="/project/voice-note-transcriber-pipeline/">语音笔记转录流水线</a>：使用真实可选 HTTP 识别器，将选定 WAV 转成可检查的转录与字幕审核页，并提供如实标注的离线语音 fixture。</li>
+<li><a href="/project/skill-installer/">跨 agent 技能安装器</a>：校验本地技能包，转换 agent 元数据，验证内容摘要，并在不覆盖学习者修改的前提下原子安装。</li>
+<li><a href="/project/retry-storm-lab/">重试风暴实验</a>：帮助 SDK 作者在大量客户端同时失败时选择重试行为。用确定性服务模型回放并发客户端，对比有界退避、抖动和共享重试预算，再对本地 HTTP fixture 运行同一策略。导出放大效应与恢复时间线，以及可复用客户端策略。</li>
+<li><a href="/project/mcp-at-scale/">MCP 工具发现工作台</a>：一个限定范围的 MCP 清单服务器，在可测量的上下文预算内发现 schema。运行 python3 cli.py /absolute/inventory.json --serve 启动 stdio 服务器。tools/call catalog_search 接受 query、max_chars 和 k；响应返回选中的公共 schema 及其字符数。</li>
+<li><a href="/project/rust-agent-shell/">Rust 流式 agent 工具壳</a>：构建真实 stdin/stdout Rust 动作循环，包含有界读取、显式命令语法、路径包含约束和流式 JSON 事件。</li>
+<li><a href="/project/cloud-agent-with-aws-strands/">使用 AWS Strands 的云端 agent</a>：限定范围的云端故障读取器，为每次缓存命中和重试保留执行回执。导入 run(payload, provider)。provider 只接收经过校验的操作和范围内资源。可选 Strands 模型提出计划，但绝不会绕过确定性校验器。</li>
+<li><a href="/project/hedged-request-lab/">对冲请求实验室</a>：帮助客户端开发者评估安全读取的延迟重复请求。只在可配置延迟后发第二次尝试，接受首个有效响应，分别记录取消、迟到完成和重复服务工作。从受控本地端点导出有界 HTTP 客户端及延迟与工作量报告。</li>
+<li><a href="/project/tool-call-firewall/">工具调用防火墙</a>：构建默认拒绝策略评估器，具有有界参数、角色权限、一次性批准、结构化审计日志。产物是库门禁；应用须在每次真实工具执行前放置它。</li>
+<li><a href="/project/durable-agent-jobs/">持久化 agent 任务</a>：构建持久化本地报告队列，具有版本租约、不可变输入、幂等输出回执和可复现的 worker 进程崩溃恢复。</li>
+<li><a href="/project/desktop-control/">桌面控制后端</a>：可审计的坐标与帧动作运行器，生成可复现的前后像素产物。Backend trait 是可复用边界。TSV 使用 capture、click&lt;TAB&gt;x&lt;TAB&gt;y&lt;TAB&gt;generation 和 type&lt;TAB&gt;text；运行器拒绝未知动作，调用上限为 32。</li>
+<li><a href="/project/sandbox-ladder/">沙箱策略规划器</a>：选择建模隔离策略，检查可选本地 Docker 调用，用观测的无害探针对比请求控制。</li>
+<li><a href="/project/signed-webhook-inbox/">签名 webhook 收件箱</a>：帮助开发者将外部事件送进 agent 工作流，不丢重试，也不接受被改载荷。按原创签名方案验证原始正文，执行时间戳限制，分派前存储稳定交付身份。导出 HTTP 接收器与重放 CLI，区分传输重试和新业务事件。</li>
+<li><a href="/project/distributed-eval-farm/">分布式评估集群协调器</a>：构建持久化同主机评估协调器，划分已记录预测，将分片租给真实 worker 进程，拦截过期完成，并保留绑定数据集的回执。</li>
+<li><a href="/project/browser-agent/">浏览器 agent</a>：一份表单运行回执：先检查请求的值，再相信成功横幅。以实现 observe、act 和 capture 的适配器替换 Driver。只有在启动教学 fixture 的服务并设置 BROWSE_BIN 后，才运行 cli.ts --live。</li>
+<li><a href="/project/self-improving-skill-loop/">自改进技能循环</a>：从标注开发集错误改进显式路由技能，晋升前要求独立评估门禁。</li>
+<li><a href="/project/mini-decompiler/">迷你反编译器</a>：支持明确限定的 x86-64 子集，将你编译的 ELF 可重定位目标文件中的函数转换为结构化 C。重新编译输出，在输入网格上执行差分测试，比较屏蔽重定位字段后的字节，并生成列出全部未知项的证据报告。</li>
+</ul>
+          <!-- GENERATED:PROJECT-DISCOVERY:END --></div>
     </section>
 
     <section class="pj-container pj-section" id="submit" aria-labelledby="submitTitle">

@@ -16,6 +16,7 @@ const MAX_COVERED_LESSONS = 8;
 const CORE_TERMS = 20;
 const MAX_LESSON_LINKS = 6;
 const TERM_PAGE_DATA = path.join('glossary', 'pages.json');
+const TERM_ZH_NAMES = path.join('glossary', 'zh-names.json');
 const TERM_SOURCES = ['glossary/terms.md', 'glossary/pages.json'];
 const FORMULA_SPAN = /=|\^|\b(?:log2?|exp|sum|max|cos|sin|sqrt)\b|\s[*\/+-]\s|^\[\[/;
 const FORMULA_FUNCTIONS = /\b(?:log2?|ln|exp|sum|max|min|cos|sin|sqrt|abs)\b/g;
@@ -371,6 +372,14 @@ function plainInline(text) {
   return String(text || '').replace(/`([^`]+)`/g, '$1');
 }
 
+// 术语名连同缩写全称和通行中文名：「DPO（Direct Preference Optimization，直接偏好优化）」。
+// 读者常搜「idempotency 中文」「vit 是什么」，标题和 H1 要同时含英文名与中文名。
+function termLabel(term, { full = true } = {}) {
+  if (!term.zhName) return full ? term.term : shortName(term.term);
+  const inner = full && (/\(([^)]+)\)/.exec(term.term) || [])[1];
+  return `${shortName(term.term)}（${inner ? `${inner}，` : ''}${term.zhName}）`;
+}
+
 function termTitle(term, override) {
   if (override) return override;
   const suffixes = [];
@@ -378,8 +387,18 @@ function termTitle(term, override) {
   if (term.example) suffixes.push('定义与示例');
   if (term.confusion) suffixes.push('定义与常见混淆');
   suffixes.push('定义');
-  const candidates = [term.term, shortName(term.term)].flatMap(name => suffixes.map(suffix => `${name}：${suffix}`));
-  return fitTitle(candidates.concat(truncateText(`${shortName(term.term)}：定义`, 60)));
+  const names = [termLabel(term), termLabel(term, { full: false })];
+  const candidates = names.flatMap(name => suffixes.map(suffix => `${name}${name.endsWith('）') ? '' : ' '}是什么？${suffix}`));
+  return fitTitle(candidates.concat(truncateText(`${shortName(term.term)} 是什么？定义`, 60)));
+}
+
+// 定义常常直接从「一种……」开始；摘要前补上术语名，搜索结果单独看也知道在解释什么。
+function termDescription(term) {
+  const answer = plainInline(term.means);
+  const inner = (/\(([^)]+)\)/.exec(term.term) || [])[1];
+  const opening = answer.slice(0, 40).toLowerCase();
+  const named = [shortName(term.term), inner, term.zhName].some(name => name && opening.startsWith(name.toLowerCase()));
+  return clipSentences(named ? answer : `${termLabel(term, { full: false })}：${answer}`, 160);
 }
 
 // 定义和示例里的公式与命令（反引号内）单独排成代码块，方便搜索结果和 AI 回答直接引用。
@@ -412,7 +431,7 @@ function blockHtml(spans) {
 }
 
 function termQuestions(term) {
-  const questions = [{ id: 'definition', question: `什么是 ${term.term}？`, answer: term.means }];
+  const questions = [{ id: 'definition', question: `什么是 ${termLabel(term)}？`, answer: term.means }];
   if (term.whyItMatters) questions.push({ id: 'why-it-matters', question: `${term.term} 为什么重要？`, answer: term.whyItMatters });
   if (term.confusion) questions.push({ id: 'common-confusion', question: `${term.term} 有哪些常见混淆？`, answer: term.confusion });
   return questions;
@@ -544,6 +563,7 @@ function termPage(model, context) {
   const crumbs = [{ name: '首页', href: '/' }, { name: '术语表', href: '/glossary' }, { name: term.term, href }];
   const view = termView(model, context);
   const { questions } = view;
+  const alternateNames = [...new Set([term.zhName, ...term.aliases].filter(Boolean))];
   const answer = id => questions.find(item => item.id === id);
   const neighbor = offset => {
     const other = context.alphabetical[context.alphabetical.indexOf(model) + offset];
@@ -593,7 +613,7 @@ function termPage(model, context) {
 
   return pageShell({
     title: view.title,
-    description: clipSentences(plainInline(view.answer), 160),
+    description: termDescription(term),
     href,
     card: `term/${model.slug}`,
     ogType: 'article',
@@ -603,7 +623,7 @@ function termPage(model, context) {
         inLanguage: 'zh-CN',
         '@id': `${canonical}#term`,
         name: term.term,
-        ...(term.aliases.length ? { alternateName: term.aliases } : {}),
+        ...(alternateNames.length ? { alternateName: alternateNames } : {}),
         description: plainInline(view.answer),
         url: canonical,
         inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': `${ORIGIN}/glossary#terms`, name: 'AI 工程术语表', url: `${ORIGIN}/glossary` },
@@ -840,10 +860,18 @@ function readTermData(root) {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 }
 
-function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, versionHtml = html => html, cheatsheets = {}, termData = readTermData(root), comparisons = {}, dates = () => '', termDates = new Map() }) {
+function readTermZhNames(root) {
+  const file = path.join(root, TERM_ZH_NAMES);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+}
+
+function buildHubs({ phases, prerequisites, glossary, categories, lessonManifest, minutes = {}, root = REPO_ROOT, siteDir = __dirname, versionHtml = html => html, cheatsheets = {}, termData = readTermData(root), termZhNames = readTermZhNames(root), comparisons = {}, dates = () => '', termDates = new Map() }) {
   const phaseModels = buildPhaseModels(phases, prerequisites, lessonManifest, minutes, root);
   for (const phase of phaseModels) phase.sheets = cheatsheets[phase.slug] || [];
-  const termModels = buildTermModels(glossary, phaseModels);
+  const unnamed = Object.keys(termZhNames).filter(slug => !glossary.some(term => term.slug === slug));
+  if (unnamed.length) throw new Error(`${TERM_ZH_NAMES} 中的术语不在 glossary/terms.md：${unnamed.join(', ')}`);
+  const named = glossary.map(term => (termZhNames[term.slug] ? { ...term, zhName: termZhNames[term.slug] } : term));
+  const termModels = buildTermModels(named, phaseModels);
   const context = {
     phaseModels,
     termModels,

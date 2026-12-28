@@ -76,6 +76,15 @@ test('build-hubs: 中文正文、导航、FAQ、JSON-LD 和 canonical', t => {
   assert.deepEqual(hubs.lessonTerms[lessonPath], [{ term: 'Backpropagation', href: '/glossary/backpropagation' }]);
 });
 
+test('build-hubs: 术语中文名进入标题、H1、摘要与结构化数据，未知 slug 报错', t => {
+  const input = options(temporaryDirectory(t));
+  const { html } = buildHubs({ ...input, termZhNames: { backpropagation: '反向传播' } }).termPages[0];
+  assert.match(html, /<title>Backpropagation（反向传播）是什么？/);
+  assert.match(html, /<h1>什么是 Backpropagation（反向传播）？<\/h1>/);
+  assert.match(html, /"alternateName":\["反向传播"/);
+  assert.throws(() => buildHubs({ ...input, termZhNames: { missing: '不存在' } }), /zh-names\.json/);
+});
+
 test('build-hubs: 读取中文阶段 README 的起始课、前置要求、命令和记录', t => {
   const root = temporaryDirectory(t);
   const directory = path.join(root, 'phases/01-math-foundations');

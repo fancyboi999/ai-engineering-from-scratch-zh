@@ -68,6 +68,10 @@
 | `Sources` | `来源` |
 | `Why it's called that` | `名称由来` |
 
+### 术语中文名
+
+`glossary/zh-names.json` 以术语 slug 为键登记通行的中文名，用在术语页的标题、H1、摘要和 `alternateName` 里，让搜索「idempotency 中文」「vit 是什么」的读者能找到。它是中文站独有数据，不写进随上游同步的 `terms.md`。新增术语时一并登记；没有通行译名的（如 CUDA、BM25、Logits）不登记，不自造译名。正文仍按下表保留英文。
+
 ### 专业术语
 
 | 英文 | 中文 |

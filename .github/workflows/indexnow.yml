@@ -1,0 +1,29 @@
+name: IndexNow
+
+# 正式站部署成功后，把最近更新的页面提交给必应等支持 IndexNow 的搜索引擎。
+# 必应索引也是多个 AI 搜索产品的来源，新页面越早收录越早能被引用。
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: 提交最近两天更新的页面
+        run: node scripts/indexnow-ping.mjs --since-days 2
