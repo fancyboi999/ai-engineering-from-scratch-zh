@@ -38,22 +38,6 @@ npx skills add fancyboi999/ai-engineering-from-scratch-zh
 
 > 本项目是 [Rohit Ghumare](https://github.com/rohitg00) 及社区创建的 [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch) 的**简体中文衍生版**，由 [fancy](https://github.com/fancyboi999) 维护。课程内容与结构跟随上游，中文翻译遵循 [TRANSLATION.md](TRANSLATION.md)。
 
-### 特别鸣谢
-
-<p align="center">
-  <a href="https://www.ipwo.net/?ref=githubgoofishcli">
-    <img src="assets/ipwo-banner.png" alt="IPWO 住宅代理：稳定连接、全球节点、多协议支持" width="95%">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.ipwo.net/?ref=githubgoofishcli"><ins>IPWO</ins></a> 拥有 9000 万+ 活跃住宅 IP 资源，覆盖 195+ 个国家和地区。<br>
-  提供动态住宅代理、静态住宅代理及不限量住宅代理。<br>
-  适用于网页抓取、数据采集、浏览器自动化、跨境业务等场景。<br>
-  我们订阅使用 Claude / Claude Code 时采用住宅 IP，长期使用稳定。<br>
-  支持<a href="https://www.ipwo.net/?ref=githubgoofishcli"><ins>免费测试</ins></a>，<strong>9 折优惠码：</strong><code>0203</code>
-</p>
-
 ## 为什么要从零构建
 
 调用框架会把最容易出错的部分藏起来。损失变成 NaN，或者 agent 反复调用同一个工具时，亲手写过小版本的人知道该去哪里找原因。大多数课程先让你写出并运行这个小版本，再展示生产级工具在哪里完成同样的工作。
