@@ -1,9 +1,0 @@
-{
-  "name": "Fluence",
-  "url": "https://fluence.ai",
-  "category": "gpu-clouds",
-  "description": "按需租用 GPU 容器与虚拟机的 GPU 云，算力来自多家数据中心服务商。",
-  "open_source": false,
-  "x": "fluence_project",
-  "logo": "fluence.png"
-}

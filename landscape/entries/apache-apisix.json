@@ -1,9 +1,0 @@
-{
-  "name": "Apache APISIX",
-  "url": "https://apisix.apache.org/ai-gateway/",
-  "category": "gateways",
-  "description": "将请求路由到多家模型服务商的网关，支持负载均衡、重试与 token 限额。",
-  "open_source": true,
-  "repo": "https://github.com/apache/apisix",
-  "logo": "apache-apisix.svg"
-}

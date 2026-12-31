@@ -2,8 +2,7 @@
   "name": "Depot",
   "url": "https://depot.dev",
   "category": "sandboxes",
-  "description": "用于运行 agent 及其代码的沙箱，另提供容器构建、CI 运行器与远程构建缓存。",
+  "description": "高速容器构建与 CI 运行器服务。",
   "open_source": false,
-  "x": "depotdev",
   "logo": "depot.png"
 }
