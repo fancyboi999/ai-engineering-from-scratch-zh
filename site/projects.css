@@ -522,9 +522,11 @@
   transition: transform var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out);
 }
 
-.pj-card.is-ready:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--blueprint);
+@media (hover: hover) and (pointer: fine) {
+  .pj-card.is-ready:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--blueprint);
+  }
 }
 
 .pj-card.is-planned {

@@ -103,8 +103,12 @@
 .m-index-gives .m-kicker { color: var(--m-accent); }
 .m-index-gives p { margin: 0; font-size: 0.94em; line-height: 1.5; color: var(--m-ink-soft); }
 .m-index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
-.m-index-card { display: flex; flex-direction: column; border: 1px solid var(--m-ink); box-shadow: 3px 3px 0 var(--m-ink); background: var(--m-paper); margin: 0; min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.m-index-card:hover, .m-index-card:focus-within { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--m-accent); }
+.m-index-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--m-ink); box-shadow: 3px 3px 0 var(--m-ink); background: var(--m-paper); margin: 0; min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.m-index-card:focus-within { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--m-accent); }
+@media (hover: hover) and (pointer: fine) { .m-index-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--m-accent); } }
+/* 标题链接铺满卡片；重播按钮和操作链接浮在上面。 */
+.m-index-name a::after { content: ""; position: absolute; inset: 0; }
+.m-index-card button, .m-index-card a:not(.m-index-name a) { position: relative; z-index: 1; }
 .m-index-card .m-plate { margin: 0; border-bottom: 1px solid var(--m-ink); }
 .m-index-card .m-plate .m-fig-box { border: 0; }
 .m-index-card .m-plate .m-fig-cap { display: none; }
@@ -163,3 +167,5 @@
 .m-web .m-section-pin { color: var(--m-ink-mute); margin-top: 18px; }
 .m-sidebar .m-toc a[aria-current="page"] { color: var(--m-ink); font-weight: 650; }
 .m-sidebar .m-toc-label a { color: inherit; text-decoration: none; }
+.cb-head .m-evidence { position: relative; }
+.cb-head .m-evidence::after { content: ""; position: absolute; inset: -10px -8px; }

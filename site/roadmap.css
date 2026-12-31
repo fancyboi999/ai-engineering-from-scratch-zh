@@ -759,6 +759,7 @@
 .roadmap-action:active { transform: scale(0.98); }
 
 .roadmap-recommendation {
+  position: relative;
   margin-top: 24px;
   padding: 16px;
   border: 1px solid var(--blueprint);
@@ -772,6 +773,13 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-hover);
+}
+
+/* 按钮铺满整个推荐框 */
+.roadmap-recommendation button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .roadmap-recommendation button {
@@ -808,6 +816,7 @@
   .roadmap-node:hover .roadmap-node-surface { transform: translate(-2px, -2px); }
   .roadmap-node:hover .roadmap-node-card { stroke: var(--blueprint); }
   .roadmap-node.is-dimmed:hover .roadmap-node-surface { opacity: 0.68; }
+  .roadmap-recommendation:hover { background: var(--blueprint-tint-strong); }
   .roadmap-action:hover { border-color: var(--blueprint); color: var(--blueprint); }
   .roadmap-action-primary:hover { background: var(--accent-hover); color: var(--bg); }
 }
@@ -914,7 +923,10 @@
 .roadmap-practice-section .roadmap-section-head p { margin: 0; color: var(--ink-soft); }
 .roadmap-practice-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .roadmap-practice-links a { display: grid; gap: 6px; height: 100%; padding: 16px; border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--bg); color: inherit; text-decoration: none; transition: transform var(--motion-feedback) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out); }
-.roadmap-practice-links a:hover, .roadmap-practice-links a:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--blueprint); }
+.roadmap-practice-links a:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--blueprint); }
+@media (hover: hover) and (pointer: fine) {
+  .roadmap-practice-links a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--blueprint); }
+}
 .roadmap-practice-links strong { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.1; }
 .roadmap-practice-links span { font-size: 0.92rem; color: var(--ink-soft); }
 @media (max-width: 860px) {

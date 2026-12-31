@@ -352,6 +352,7 @@
   grid-template-columns: 22px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: start;
+  position: relative;
   padding: 16px 4px;
   border-block-end: 1px solid var(--rule-soft);
 }
@@ -364,7 +365,8 @@
   display: none;
 }
 
-.pr-row:hover {
+.pr-row:hover,
+.pr-track-step:hover {
   background: var(--blueprint-tint);
 }
 
@@ -374,6 +376,19 @@
   font-size: 0.98rem;
   color: var(--ink);
   text-decoration: none;
+}
+
+/* 标题链接铺满整行；行内其他链接浮在上面。 */
+.pr-row-title::after,
+.pr-kinds a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pr-row-lesson a {
+  position: relative;
+  z-index: 1;
 }
 
 .pr-row-title:hover {
@@ -495,9 +510,11 @@ a.pr-tag:hover {
   transition: transform var(--motion-press) var(--ease-out), box-shadow var(--motion-press) var(--ease-out);
 }
 
-.pr-track a:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-lg);
+@media (hover: hover) and (pointer: fine) {
+  .pr-track a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard-lg);
+  }
 }
 
 .pr-track-name {
@@ -541,13 +558,13 @@ a.pr-tag:hover {
   transition: transform var(--motion-enter) var(--ease-out);
 }
 
-.pr-how ul {
+.pr-how ul:not(.pr-kinds) {
   margin: 16px 0 0;
   padding-inline-start: 20px;
   max-width: 820px;
 }
 
-.pr-how li + li {
+.pr-how ul:not(.pr-kinds) > li + li {
   margin-block-start: 6px;
 }
 
@@ -1102,9 +1119,20 @@ a.pr-tag:hover {
   border-block-start: 1px solid var(--rule);
 }
 
+.pr-pager > * {
+  flex: 1 1 0;
+}
+
 .pr-pager a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   color: var(--blueprint);
 }
+
+.pr-pager a[rel="prev"] { justify-content: flex-start; }
+.pr-pager a[rel="next"] { justify-content: flex-end; text-align: right; }
 
 .pr-site-foot {
   max-width: 1240px;
@@ -1157,8 +1185,13 @@ a.pr-tag:hover {
 }
 
 .pr-kinds li {
+  position: relative;
   padding: 12px;
   border: 1px solid var(--rule-soft);
+}
+
+.pr-kinds li:hover {
+  border-color: var(--blueprint);
 }
 
 .pr-kinds a {
@@ -1343,7 +1376,13 @@ a.pr-tag:hover {
 
   .pr-pager {
     flex-direction: column;
+    gap: 0;
   }
+
+  .pr-pager > * { flex: none; }
+
+  .pr-pager a,
+  .pr-pager a[rel="next"] { justify-content: flex-start; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
