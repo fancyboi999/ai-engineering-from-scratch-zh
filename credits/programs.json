@@ -8749,7 +8749,7 @@
       "max_usd": null,
       "access": "direct",
       "eligibility": [
-        "采用认可的开源许可证的非商业项目，创建至少一年，并有五名经常贡献者",
+        "采用认可的开源许可证的非商业项目，创建至少一年，并有五名持续参与的贡献者",
         "至少两名维护者任职于不同公司",
         "将 Datadog 用于直接支持该项目的基础设施或应用"
       ],
@@ -8796,8 +8796,8 @@
       "audience": [
         "open-source"
       ],
-      "offer": "开源组织每月最高可获 400,000 额度，用于 Linux、Arm 和 Docker 构建；另有 30,000 额度用于 macOS 和 Windows 构建。",
-      "summary": "每月最高 400,000 额度，用于 Linux、Arm 和 Docker 构建",
+      "offer": "开源组织每月最高可获 400,000 点构建额度（credits），用于 Linux、Arm 和 Docker 构建；另有 30,000 点用于 macOS 和 Windows 构建。",
+      "summary": "每月最高 400,000 点构建额度，用于 Linux、Arm 和 Docker",
       "max_usd": null,
       "access": "direct",
       "eligibility": [
@@ -8902,7 +8902,7 @@
       "max_usd": null,
       "access": "direct",
       "eligibility": [
-        "年满 18 岁，并有兴趣使用 AWS 构建",
+        "年满 18 岁，并有兴趣用 AWS 构建应用",
         "评选侧重于能帮助 AWS 构建者、可公开访问的技术贡献"
       ],
       "apply": "在项目页面加入候补名单；这并不等于申请当前一期。",
@@ -9012,7 +9012,7 @@
       "access": "direct",
       "eligibility": [
         "希望在校园里建立技术社区的学生",
-        "使用 GitHub 账户访问申请"
+        "需使用 GitHub 账户登录，才能进入申请页面"
       ],
       "apply": "在 7 月的申请窗口期内，点击 Campus Experts 网站上的 Apply 链接，并用 GitHub 登录。",
       "deadline": null,
@@ -9065,7 +9065,7 @@
       "max_usd": null,
       "access": "invite",
       "eligibility": [
-        "具备高级或专家级 MongoDB 知识，并有教育或支持社区的经历"
+        "具备高级或专家级 MongoDB 知识，并有向社区传授知识或提供支持的经历"
       ],
       "apply": "须由 MongoDB 员工、现任 Champion 或往届成员提名。",
       "deadline": null,
