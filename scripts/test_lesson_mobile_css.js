@@ -39,4 +39,10 @@ const narrowMermaidToolbar = lessonHtml.match(
 assert(narrowMermaidToolbar, '移动端 Mermaid 工具栏必须避让固定目录按钮');
 assert.match(narrowMermaidToolbar[1], /padding-right:\s*44px\s*;/, '工具栏右侧必须空出目录按钮宽度与间距');
 
+const navButtonRules = [...lessonHtml.matchAll(/^\s*\.lesson-nav-btn\s*\{([^{}]*)\}/gm)];
+assert(navButtonRules.length, 'lesson.html 缺少 .lesson-nav-btn 样式');
+for (const [, body] of navButtonRules) {
+  assert.doesNotMatch(body, /(?:^|[\s;])(?:max-)?width:/, '上一节、下一节链接必须铺满所在网格列，不能只有部分区域可点');
+}
+
 console.log('lesson mobile CSS contract tests passed');
