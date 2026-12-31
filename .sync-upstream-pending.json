@@ -629,6 +629,17 @@
       "paths": [
         ".sync-upstream-pending.json"
       ]
+    },
+    {
+      "scope": "撤下厂商自荐工具：Apache APISIX、Fluence、Zipline 与 Depot 描述更新（2026-12-31）",
+      "decision": "用户指出中文站与这些厂商没有利益关系，不应替其推广。核对上游 PR：#966 由 Zipline CTO 提交，#959、#967、#969 的提交者分别任职于 Depot、API7.ai、Fluence。撤下 #216 新增的三个条目及图标，Depot 描述恢复原文。此后上游新增或改写的厂商工具条目默认不同步，除非课程内容实际用到。",
+      "paths": [
+        "landscape/entries/apache-apisix.json",
+        "landscape/entries/fluence.json",
+        "landscape/entries/zipline.json",
+        "landscape/entries/depot.json",
+        "site/logos/landscape/"
+      ]
     }
   ]
 }
