@@ -1681,9 +1681,11 @@
       background: transparent;
       border: 0;
       text-decoration: none;
-      transition: border-color 0.15s, background 0.15s;
-      max-width: 48%;
+      transition: background 0.15s;
     }
+
+    /* 覆盖 .lesson-article a 的正文链接下划线 */
+    .lesson-nav-bottom a { border-bottom: 0; }
 
     .lesson-nav-btn + .lesson-nav-btn { border-left: 1px solid var(--rule-soft); }
 
@@ -2836,7 +2838,7 @@
         border-left: 0;
         border-top: 1px solid var(--rule-soft);
       }
-      .lesson-nav-btn { max-width: 100%; min-height: 78px; }
+      .lesson-nav-btn { min-height: 78px; }
       .lesson-nav-btn.next { text-align: left; }
     }
 
