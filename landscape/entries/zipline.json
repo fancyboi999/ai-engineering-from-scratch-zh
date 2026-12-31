@@ -1,0 +1,8 @@
+{
+  "name": "Zipline",
+  "url": "https://zipline.fast",
+  "category": "sandboxes",
+  "description": "在 2 至 64 vCPU 的 Linux 虚拟机上运行 GitHub Actions 任务，每个任务使用一台新机器。",
+  "open_source": false,
+  "logo": "zipline.svg"
+}

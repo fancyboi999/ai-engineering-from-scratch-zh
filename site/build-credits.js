@@ -33,12 +33,13 @@ const CONFIRM = '条款经常变动。申请前请到服务商页面确认金额
 const DISCLOSURE = '本页没有任何联盟或推荐链接。Logo 仅用于在条目旁标识各服务商；收录不代表服务商为本站背书，反之亦然。知道应该收录的项目吗？';
 const SUBTITLE = '面向创业团队、开发者、开源维护者与研究者的免费额度、权益与计划，每条都对照服务商自己的页面核验。';
 const METHOD = [
+  '只收录官方条款明确写有面向软件构建者的具体权益、资格规则和申请方式的项目。',
   '我们阅读服务商自己的项目页面，按页面原文记录优惠内容、规则、申请方式与截止日期。',
   '只有页面写明“最高”时，金额才标为“最高”。页面未写明金额时，条目会如实说明。',
   '已结束或截止日期已过的项目会移到底部，并标注“已关闭”。',
 ];
 const METHOD_DATA = '每条都标注核验日期。数据见';
-const MAX_PNG_BYTES = 20 * 1024;
+const MAX_LOGO_BYTES = 20 * 1024;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TRACKING_PARAM = /^(?:ref|refer|referrer|referral|ref_src|ref_id|via|aff|affiliate|aff_id|partner|promo|source|src|campaign|utm_[a-z_]+|gclid|fbclid|msclkid|mc_[a-z]+|_hs[a-z]+|igshid)$/i;
@@ -141,7 +142,7 @@ function logoProblems(logo, label, logoDir) {
   const bytes = fs.readFileSync(file);
   const type = logo.file.endsWith('.svg') ? 'svg' : 'png';
   const image = imageProblems(type, bytes).map(problem => `${label}: ${problem}`);
-  if (type === 'png' && bytes.length > MAX_PNG_BYTES) image.push(`${label}: PNG logo is larger than ${MAX_PNG_BYTES / 1024} KB`);
+  if (bytes.length > MAX_LOGO_BYTES) image.push(`${label}: ${type.toUpperCase()} logo is larger than ${MAX_LOGO_BYTES / 1024} KB`);
   return image;
 }
 
@@ -331,7 +332,7 @@ function toolsHtml(view) {
 }
 
 function tableHtml(view) {
-  return `<table class="cr-table" id="creditsTable"><caption class="sr-only cr-sr">免费额度项目，按价值从高到低排列</caption>`
+  return `<table class="cr-table" id="creditsTable"><caption class="sr-only cr-sr">面向构建者的免费额度与计划</caption>`
     + `<thead><tr><th scope="col">公司</th><th scope="col">优惠内容</th><th scope="col">申请途径</th><th scope="col" class="cr-num">最高额度</th></tr></thead>`
     + view.programs.map(rowHtml).join('')
     + `<tbody class="cr-empty" id="creditsEmpty" data-markdown-ignore hidden><tr><td colspan="4">没有符合当前筛选条件的项目。</td></tr></tbody></table>`;
