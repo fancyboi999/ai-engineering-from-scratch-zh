@@ -2,8 +2,7 @@
   "base": "74b7f8d023c8f9e62df672c8914f53cb51501731",
   "target": "84cd2571e6946d679671e83239899043b2e0f638",
   "pending": [
-    "ac53ac798-kimchi-landscape-min-stars",
-    "84cd2571e-credits-landscape-production-verification"
+    "ac53ac798-kimchi-landscape-min-stars"
   ],
   "decisions": [
     {
@@ -622,6 +621,13 @@
         "landscape/entries/zipline.json",
         "landscape/entries/depot.json",
         "site/logos/landscape/"
+      ]
+    },
+    {
+      "scope": "免费额度与工具全景批次（84cd257）线上验收并关闭（2026-12-31）",
+      "decision": "#216 squash 合并为 e2c0e5bee，PR 检查 21 项通过、3 项按条件跳过。生产实测：免费额度页（HTML 与 .md）、工具全景页为 HTTP 200 并含新内容，canonical 正确；325 条图标全部加载；筛选“开源”后切换到被隐藏条目的链接会清除筛选并展开；工具全景数据含 Apache APISIX、Fluence、Zipline 与新的 Depot 描述。关闭 84cd2571e-credits-landscape-production-verification。",
+      "paths": [
+        ".sync-upstream-pending.json"
       ]
     }
   ]
