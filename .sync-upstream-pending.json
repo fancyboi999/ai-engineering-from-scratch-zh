@@ -1,8 +1,9 @@
 {
-  "base": "ac53ac7987889b1889f08c5a34f339c024f314cd",
-  "target": "74b7f8d023c8f9e62df672c8914f53cb51501731",
+  "base": "74b7f8d023c8f9e62df672c8914f53cb51501731",
+  "target": "84cd2571e6946d679671e83239899043b2e0f638",
   "pending": [
-    "ac53ac798-kimchi-landscape-min-stars"
+    "ac53ac798-kimchi-landscape-min-stars",
+    "84cd2571e-credits-landscape-production-verification"
   ],
   "decisions": [
     {
@@ -605,6 +606,22 @@
         "compare/",
         "site/build-compare.js",
         "site/test_compare.js"
+      ]
+    },
+    {
+      "scope": "上游 74b7f8d..84cd257 免费额度与工具全景（2026-12-31）",
+      "decision": "同步 #975（新增 15 条开源与大使计划并译为中文，14 条既有条目补真实图标，条目直达链接在筛选隐藏或页内切换时也能展开，图标 20 KB 上限扩展到 SVG）、#967（Apache APISIX，17,499 星）、#969（Fluence）、#966（Zipline）、#959（Depot 描述）。Fluence 与 Zipline 为闭源工具，已核实自有域名下有上线产品与公开文档。#975 同时删除 Super for Startups 且未说明理由；2026-12-31 核对其官方页面仍列 $5,000、12 个月、0% 股权与申请入口，中文仓保留该条目及图标。不移植：#975 的每周额度跟踪（credits.yml、track_credits.js，会定期自动开 issue；目录校验已由 build.yml 覆盖）、#970 的上游 Product Hunt / Star History / Trendshift 徽章与多语言 README；chore(site): rebuild data.js 由中文源重建。getkimchi/kimchi 当日为 2,312 星，仍低于 2,500 星门槛，继续暂缓。",
+      "paths": [
+        "credits/programs.json",
+        "site/logos/credits/",
+        "site/credits.js",
+        "site/build-credits.js",
+        "site/test_credits.js",
+        "landscape/entries/apache-apisix.json",
+        "landscape/entries/fluence.json",
+        "landscape/entries/zipline.json",
+        "landscape/entries/depot.json",
+        "site/logos/landscape/"
       ]
     }
   ]

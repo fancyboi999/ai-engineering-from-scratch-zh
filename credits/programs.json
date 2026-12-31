@@ -540,7 +540,7 @@
       "deadline": null,
       "status": "open",
       "url": "https://superprotocol.com/developers/startups",
-      "checked_on": "2026-12-07",
+      "checked_on": "2026-12-31",
       "logo": {
         "file": "super-protocol.svg",
         "source": "https://superprotocol.com/icon.svg"
@@ -1679,7 +1679,10 @@
       "status": "open",
       "url": "https://www.resemble.ai/start/builders-grant-startup-program",
       "checked_on": "2026-12-07",
-      "logo": null
+      "logo": {
+        "file": "resemble.png",
+        "source": "https://cdn.prod.website-files.com/69bc3de63d285e297507b3ef/6b22b3cd6a369c4936759263_resemble%20webclip.png"
+      }
     },
     {
       "slug": "runware-startup-program",
@@ -8072,7 +8075,10 @@
       "status": "open",
       "url": "https://www.cerebras.ai/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "cerebras.png",
+        "source": "https://cdn.sanity.io/images/e4qjo92p/production/4e196f90b4cd97d5704179d155d215180f463dca-512x512.png?w=128&h=128&fit=max"
+      }
     },
     {
       "slug": "convex-developer-champions",
@@ -8200,7 +8206,10 @@
       "status": "open",
       "url": "https://www.context.dev/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "context-dev.png",
+        "source": "https://www.context.dev/apple-touch-icon.png"
+      }
     },
     {
       "slug": "command-code-ambassadors",
@@ -8222,7 +8231,10 @@
       "status": "open",
       "url": "https://commandcode.ai/community/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "command-code.png",
+        "source": "https://commandcode.ai/favicon/2024/android-chrome-192x192.png"
+      }
     },
     {
       "slug": "computesdk-ambassadors",
@@ -8245,7 +8257,10 @@
       "status": "open",
       "url": "https://www.computesdk.com/ambassadors",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "computesdk.png",
+        "source": "https://www.computesdk.com/favicon-96x96.png"
+      }
     },
     {
       "slug": "factory-guild",
@@ -8268,7 +8283,10 @@
       "status": "open",
       "url": "https://factory.com/ambassador",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "factory.svg",
+        "source": "https://factory.com/favicon.svg"
+      }
     },
     {
       "slug": "heygen-ambassadors",
@@ -8290,7 +8308,10 @@
       "status": "open",
       "url": "https://www.heygen.com/geniverse/ambassador-program",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "heygen.png",
+        "source": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico"
+      }
     },
     {
       "slug": "nebius-fellows",
@@ -8366,7 +8387,10 @@
       "status": "open",
       "url": "https://www.browserstack.com/open-source",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "browserstack.png",
+        "source": "https://bstackprod.kinsta.cloud/wp-content/themes/browserstack/img/brand-v2/apple-touch-icon.png"
+      }
     },
     {
       "slug": "docker-sponsored-open-source",
@@ -8390,7 +8414,10 @@
       "status": "open",
       "url": "https://www.docker.com/community/open-source/application/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "docker.svg",
+        "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg"
+      }
     },
     {
       "slug": "sentry-for-open-source",
@@ -8465,7 +8492,10 @@
       "status": "open",
       "url": "https://www.testmuai.com/open-source/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "testmu-ai.png",
+        "source": "https://www.testmuai.com/favicon.png"
+      }
     },
     {
       "slug": "codecov-for-open-source",
@@ -8487,7 +8517,10 @@
       "status": "open",
       "url": "https://about.codecov.io/for/open-source/",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "codecov.png",
+        "source": "https://about.codecov.io/wp-content/themes/codecov/assets/brand/icons/favicons/favicon-96x96.png"
+      }
     },
     {
       "slug": "supabase-partner-program",
@@ -8511,7 +8544,10 @@
       "status": "open",
       "url": "https://supabase.com/partners",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "supabase.png",
+        "source": "https://supabase.com/favicon/apple-icon-180x180.png"
+      }
     },
     {
       "slug": "airtable-services-partners",
@@ -8536,7 +8572,10 @@
       "status": "open",
       "url": "https://www.airtable.com/partners",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "airtable.png",
+        "source": "https://www.airtable.com/favicon.ico"
+      }
     },
     {
       "slug": "n8n-partner-program",
@@ -8640,7 +8679,403 @@
       "status": "open",
       "url": "https://www.hubspot.com/partners/technology",
       "checked_on": "2026-12-25",
-      "logo": null
+      "logo": {
+        "file": "hubspot.png",
+        "source": "https://www.hubspot.com/hubfs/HubSpot_Logos/HubSpot-Inversed-Favicon.png"
+      }
+    },
+    {
+      "slug": "jetbrains-licenses-for-open-source",
+      "name": "Licenses for Open Source Development",
+      "provider": "JetBrains",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为符合条件的维护者免费提供 JetBrains All Products Pack 订阅。",
+      "summary": "符合条件的开源维护者可免费使用 All Products Pack",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "维护一个成熟的开源项目，项目处于活跃开发中，并对开发者社区有广泛影响"
+      ],
+      "apply": "按项目页面上的开源支持申请流程提交。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.jetbrains.com/community/opensource/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "jetbrains.svg",
+        "source": "https://www.jetbrains.com/icon.svg"
+      }
+    },
+    {
+      "slug": "vercel-open-source-program",
+      "name": "Vercel Open Source Program",
+      "provider": "Vercel",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "三年内共 $3,600 Vercel 平台额度，另有第三方入门礼包和社区支持。Vercel 额度不适用于 Marketplace 服务。",
+      "summary": "三年共 $3,600 Vercel 额度，另有入门礼包",
+      "max_usd": 3600,
+      "access": "direct",
+      "eligibility": [
+        "积极维护一个托管在 Vercel 上或计划托管在 Vercel 上的开源项目",
+        "能展示可衡量的影响力或增长潜力，并遵守行为准则",
+        "额度只能用于该开源项目"
+      ],
+      "apply": "目前已停止接受申请。下一期开放时间请查看项目页面。",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://vercel.com/open-source-program",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "vercel.png",
+        "source": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-144x144.png"
+      }
+    },
+    {
+      "slug": "datadog-for-open-source",
+      "name": "Datadog for Open Source Projects",
+      "provider": "Datadog",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "免费使用 Datadog 可观测性与安全产品。Datadog 可能限制主机数、计算单元或遥测事件数量。",
+      "summary": "符合条件的项目可免费使用 Datadog 可观测性与安全产品",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "采用认可的开源许可证的非商业项目，创建至少一年，并有五名持续参与的贡献者",
+        "至少两名维护者任职于不同公司",
+        "将 Datadog 用于直接支持该项目的基础设施或应用"
+      ],
+      "apply": "提交项目页面上的表单。Datadog 会逐一审核申请。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.datadoghq.com/partner/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "datadog.png",
+        "source": "https://corp.dd-static.net/img/favicons/dd-favicon.png"
+      }
+    },
+    {
+      "slug": "algolia-docsearch",
+      "name": "DocSearch",
+      "provider": "Algolia",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为开源文档和技术文档提供免费托管搜索，含定期索引和可配置的搜索界面。",
+      "summary": "为开源与技术文档提供免费托管搜索和索引",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "拥有可供索引的开源文档或技术文档网站"
+      ],
+      "apply": "使用 DocSearch 页面上的注册链接。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://docsearch.algolia.com/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "algolia.svg",
+        "source": "https://www.algolia.com/files/live/sites/algolia-assets/files/icons/algolia-logo-for-favicon.svg"
+      }
+    },
+    {
+      "slug": "circleci-open-source-plan",
+      "name": "CircleCI Open Source Plan",
+      "provider": "CircleCI",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "开源组织每月最高可获 400,000 点构建额度（credits），用于 Linux、Arm 和 Docker 构建；另有 30,000 点用于 macOS 和 Windows 构建。",
+      "summary": "每月最高 400,000 点构建额度，用于 Linux、Arm 和 Docker",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用 CircleCI 的开源套餐构建开源项目"
+      ],
+      "apply": "注册后，按页面链接的开源设置文档配置你的仓库。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://circleci.com/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "circleci.png",
+        "source": "https://d2qm0z2kzhiwa.cloudfront.net/assets/apple-touch-icon-ae782d6339f660e1c51fe68f58d7f0bb.png"
+      }
+    },
+    {
+      "slug": "sonarqube-for-open-source",
+      "name": "SonarQube for OSS",
+      "provider": "Sonar",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为开源项目提供免费的 SonarQube 分析，检查代码质量与安全性。",
+      "summary": "为开源项目提供免费 SonarQube 分析",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "拥有可供分析的开源项目"
+      ],
+      "apply": "通过 SonarQube for OSS 链接创建组织并连接项目。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.sonarsource.com/open-source/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "sonar.png",
+        "source": "https://www.sonarsource.com/app-icon.png"
+      }
+    },
+    {
+      "slug": "appveyor-open-source-plan",
+      "name": "AppVeyor Open-source Plan",
+      "provider": "AppVeyor",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为公开项目提供免费托管 CI/CD，项目数量不限，含一个并发任务、五个自托管任务和社区支持。",
+      "summary": "免费托管 CI/CD，公开项目数量不限",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用公开项目才符合开源套餐的条件"
+      ],
+      "apply": "在托管 CI/CD 定价页的 Open-source 一栏选择免费账户。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.appveyor.com/pricing/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "appveyor.png",
+        "source": "https://www.appveyor.com/assets/img/favicons/apple-touch-icon.png"
+      }
+    },
+    {
+      "slug": "coveralls-for-open-source",
+      "name": "Coveralls for Open Source",
+      "provider": "Coveralls",
+      "category": "oss",
+      "audience": [
+        "open-source"
+      ],
+      "offer": "为开源项目提供免费的托管测试覆盖率报告。",
+      "summary": "为开源仓库提供免费托管测试覆盖率报告",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "使用开源仓库"
+      ],
+      "apply": "点击 Use Coveralls for Free，然后连接你的仓库。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://coveralls.io/pricing",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "coveralls.png",
+        "source": "https://coveralls.io/apple-touch-icon-precomposed.png"
+      }
+    },
+    {
+      "slug": "aws-community-builders",
+      "name": "AWS Community Builders",
+      "provider": "AWS",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "AWS 促销额度、与 AWS 团队交流的网络研讨会，以及发布技术内容和活动演讲方面的支持。会员资格免费，每期一年。",
+      "summary": "AWS 额度、技术网络研讨会与社区内容支持",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "年满 18 岁，并有兴趣用 AWS 构建应用",
+        "评选侧重于能帮助 AWS 构建者、可公开访问的技术贡献"
+      ],
+      "apply": "在项目页面加入候补名单；这并不等于申请当前一期。",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://builder.aws.com/community/community-builders",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "aws.png",
+        "source": "https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png"
+      }
+    },
+    {
+      "slug": "google-developer-experts",
+      "name": "Google Developer Experts",
+      "provider": "Google",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "演讲与交流机会、Google 主办活动的邀请、新产品和新功能的抢先体验，并列入 GDE 名录。",
+      "summary": "产品抢先体验、Google 活动与专家交流",
+      "max_usd": null,
+      "access": "invite",
+      "eligibility": [
+        "年满 18 岁，并能用英语面试和沟通",
+        "具备 Google 技术专长，并对开发者社区有重要贡献"
+      ],
+      "apply": "申请前，先联系 Google 员工或现任 Google Developer Expert 获取推荐。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://developers.google.com/community/experts/faq",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "google-developers.png",
+        "source": "https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/developers/images/touchicon-180-new.png"
+      }
+    },
+    {
+      "slug": "cncf-ambassadors",
+      "name": "CNCF Ambassador Program",
+      "provider": "CNCF",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "社区工作方面的支持与培训、与其他大使的交流、活动折扣，以及向 CNCF 提供意见的机会。",
+      "summary": "社区支持、培训、交流与活动折扣",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "年满 18 岁，并同意每年签署 Ambassador Standards of Excellence",
+        "至少在两个领域有贡献，例如 CNCF 项目工作、活动组织、公开演讲、指导或内容创作"
+      ],
+      "apply": "2026 年一期的申请已截止。后续日期请查看申请页面。",
+      "deadline": "2026-07-12",
+      "status": "closed",
+      "url": "https://www.cncf.io/people/ambassadors/application-process/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "cncf.svg",
+        "source": "https://www.cncf.io/wp-content/themes/cncf-twenty-two/images/favicon.svg"
+      }
+    },
+    {
+      "slug": "docker-captains",
+      "name": "Docker Captains",
+      "provider": "Docker",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "产品 Beta 版使用权、学习经费、私密 Slack 社区、Docker 周边与折扣，并可直接联系 Docker 员工。",
+      "summary": "Docker Beta 版使用权、学习经费与私密社区",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "年满 18 岁，具备 Docker 专长，活跃于社区并有重要贡献",
+        "符合项目页面列出的顾问、思想领袖或社区贡献者标准之一",
+        "遵守 Docker 社区行为准则"
+      ],
+      "apply": "使用 Captains 页面链接的申请表，说明你如何符合标准。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.docker.com/community/captains/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "docker.svg",
+        "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg"
+      }
+    },
+    {
+      "slug": "github-campus-experts",
+      "name": "GitHub Campus Experts",
+      "provider": "GitHub",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "为学生社区负责人提供培训与支持，内容包括公开演讲、技术写作和社区管理。",
+      "summary": "为学生技术社区负责人提供培训与支持",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "希望在校园里建立技术社区的学生",
+        "需使用 GitHub 账户登录，才能进入申请页面"
+      ],
+      "apply": "在 7 月的申请窗口期内，点击 Campus Experts 网站上的 Apply 链接，并用 GitHub 登录。",
+      "deadline": null,
+      "status": "closed",
+      "url": "https://githubcampus.expert/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "github.svg",
+        "source": "https://github.githubassets.com/favicons/favicon.svg"
+      }
+    },
+    {
+      "slug": "grafana-champions",
+      "name": "Grafana Champions",
+      "provider": "Grafana Labs",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "活动邀请、贡献推广、周边商店访问权限，以及与 Champions 和 Grafana 员工共用的私密 Slack 频道。",
+      "summary": "Grafana 活动邀请、贡献展示与私密社区",
+      "max_usd": null,
+      "access": "direct",
+      "eligibility": [
+        "每年至少完成四次核心贡献，例如技术内容、演讲或开源工作",
+        "通过每月会议和私密 Slack 频道保持联系"
+      ],
+      "apply": "点击 Champions 页面上的 Apply today。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://grafana.com/community/champions/",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "grafana-labs.svg",
+        "source": "https://a-us.storyblok.com/f/567658451994139/143x24/8360e7918b/grafana-header-logo.svg"
+      }
+    },
+    {
+      "slug": "mongodb-champions",
+      "name": "MongoDB Champions Program",
+      "provider": "MongoDB",
+      "category": "ambassador",
+      "audience": [
+        "ambassadors",
+        "developers"
+      ],
+      "offer": "产品预览与路线图访问权限、同行网络与年度峰会、演讲机会，以及公开演讲和内容创作指导。",
+      "summary": "MongoDB 产品预览、同行交流与演讲支持",
+      "max_usd": null,
+      "access": "invite",
+      "eligibility": [
+        "具备高级或专家级 MongoDB 知识，并有向社区传授知识或提供支持的经历"
+      ],
+      "apply": "须由 MongoDB 员工、现任 Champion 或往届成员提名。",
+      "deadline": null,
+      "status": "open",
+      "url": "https://www.mongodb.com/community/champions",
+      "checked_on": "2026-12-30",
+      "logo": {
+        "file": "mongodb.png",
+        "source": "https://www.mongodb.com/favicon.ico"
+      }
     }
   ]
 }
