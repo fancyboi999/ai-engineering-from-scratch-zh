@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://aieng-zh.cn/catalog.html">
   <link rel="alternate" type="application/atom+xml" title="站点更新" href="https://aieng-zh.cn/feed.xml">
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224a">
+  <link rel="stylesheet" href="style.css?v=20261231a">
   <style>
     .catalog-page {
       padding: 100px 0 80px;
@@ -173,6 +173,15 @@
       vertical-align: middle;
     }
 
+    /* 课名链接铺满单元格；源码图标浮在上面。 */
+    .catalog-table td { position: relative; }
+
+    .catalog-table .catalog-lesson-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
     .catalog-table tr:last-child td {
       border-bottom: none;
     }
@@ -218,6 +227,8 @@
 
     /* 课名后的 GitHub 源码小图标:弱于课名的次要入口 */
     .catalog-table .catalog-src {
+      position: relative;
+      z-index: 1;
       display: inline-block;
       min-width: 24px;
       margin-right: -12px;
@@ -1200,7 +1211,7 @@
   <script src="data.js?v=124b01134e83"></script>
   <script src="progress.js?v=a0f335f0780c"></script>
   <script src="catalog.js?v=f7bcaef95d2b"></script>
-  <script src="header.js?v=20261224a" defer></script>
+  <script src="header.js?v=20261231a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
   <script src="cmdpalette.js?v=b7abd024c566" defer></script>
   <script>

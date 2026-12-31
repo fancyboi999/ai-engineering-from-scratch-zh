@@ -1061,6 +1061,19 @@ p.dropcap::first-letter {
   color: var(--blueprint);
 }
 
+/* 小按钮外观不变，触控热区向外扩到约 44px。 */
+.copy-btn,
+.copy-chip {
+  position: relative;
+}
+
+.copy-btn::after,
+.copy-chip::after {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
+}
+
 .site-footer {
   border-top: 1px solid var(--rule-soft);
   padding: 32px 0;
@@ -1100,6 +1113,11 @@ p.dropcap::first-letter {
 .footer-links a:hover {
   color: var(--blueprint);
   border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .footer-links { row-gap: 0; }
+  .footer-links a { padding-block: 12px; }
 }
 
 .fade-in {

@@ -30,8 +30,8 @@
   <link rel="canonical" href="https://aieng-zh.cn/lesson.html">
   <!-- AIFS:LESSON-SEO:END -->
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224a">
-  <link rel="stylesheet" href="certifications.css?v=20261224a">
+  <link rel="stylesheet" href="style.css?v=20261231a">
+  <link rel="stylesheet" href="certifications.css?v=20261231a">
   <link rel="stylesheet" href="highlights.css?v=20261224a">
   <link rel="stylesheet" href="lesson-walkthrough.css?v=20261026a">
   <link rel="stylesheet" href="code.css?v=20261222a">
@@ -2104,11 +2104,6 @@
       background: var(--code-bg);
       border: 1px solid var(--rule-soft);
       padding: 18px;
-      transition: border-color 0.15s;
-    }
-
-    .code-card:hover {
-      border-color: var(--blueprint);
     }
 
     .code-card-header {
@@ -2833,6 +2828,20 @@
         flex-direction: column;
         gap: 4px;
       }
+      /* 小按钮外观不变，触控热区向外扩到约 44px。 */
+      .lesson-video-src-btn,
+      .lesson-video-toggle,
+      .mermaid-btn,
+      .continue-link { position: relative; }
+      .lesson-video-src-btn::after,
+      .lesson-video-toggle::after,
+      .mermaid-btn::after,
+      .continue-link::after {
+        content: "";
+        position: absolute;
+        inset: -10px -4px;
+      }
+      .continue-links { gap: 18px; }
       .lesson-nav-bottom { grid-template-columns: minmax(0, 1fr); }
       .lesson-nav-btn + .lesson-nav-btn {
         border-left: 0;
@@ -3420,7 +3429,7 @@
   </script>
   <script src="certification-progress.js?v=db42fa650275"></script>
   <script src="reminder.js?v=20260709a"></script>
-  <script src="header.js?v=20261224a" defer></script>
+  <script src="header.js?v=20261231a" defer></script>
   <script src="search-terms.js?v=b74b67ff558a" defer></script>
   <script src="cmdpalette.js?v=b7abd024c566" defer></script>
   <script src="lesson-figures.js?v=db80da8864a6"></script>

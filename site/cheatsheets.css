@@ -629,12 +629,20 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 14px;
+  gap: 0 14px;
 }
 
 .cs-pager a {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   color: var(--ph);
 }
+
+.cs-pager a[rel="prev"] { justify-content: flex-start; }
+.cs-pager a[rel="next"] { justify-content: flex-end; text-align: right; }
 
 .cs-stamp {
   display: flex;
@@ -803,9 +811,11 @@
   transition: transform var(--motion-press) var(--ease-out), box-shadow var(--motion-feedback) var(--ease-out);
 }
 
-.cs-tile a:hover {
-  box-shadow: 4px 4px 0 var(--ph);
-  transform: translate(-1px, -1px);
+@media (hover: hover) and (pointer: fine) {
+  .cs-tile a:hover {
+    box-shadow: 4px 4px 0 var(--ph);
+    transform: translate(-1px, -1px);
+  }
 }
 
 .cs-tile .cs-code {

@@ -282,8 +282,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
-  padding-block: 24px;
+  gap: 0 12px;
+  padding-block: 12px;
   border-block-end: 1px solid var(--rule-soft);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -291,7 +291,16 @@
 }
 
 .hub-pager a {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  min-height: 44px;
   overflow-wrap: anywhere;
+}
+
+.hub-pager a[rel="next"] {
+  justify-content: flex-end;
+  text-align: right;
 }
 
 .hub-source {
